@@ -9,7 +9,7 @@ import {buildCyclePresentation,presentationCycleOptions,PRESENTATION_DAYS} from 
 import {GAME_LIST} from '../src/data/learnGamesData.js';
 import {LEARN_GAMES} from '../src/components/learn/games/games/index.js';
 import {BUILD_PARTS} from '../src/utils/burrowBuildersRules.js';
-import {HOP_AND_STOP_PAGES,HOP_AND_STOP_ACTIONS,hopAndStopActionImage} from '../src/data/hopAndStop.js';
+import {HOP_AND_STOP_PAGES,HOP_AND_STOP_ACTIONS,HOP_AND_STOP_MEDIA,hopAndStopActionImage} from '../src/data/hopAndStop.js';
 
 export const IMAGE_PATTERN = /\.(?:png|jpe?g|webp|gif|svg)$/i;
 const SOURCE_PATTERN = /\.(?:js|jsx|mjs|css|json|html)$/i;
@@ -152,7 +152,7 @@ export function collectAppVisualReviewInventory(
       .map(({ delivery }) => delivery);
     addRuntimeObjectImages(root, byPath, guidedDeliveries, "runtime-guided-reading-delivery");
     addRuntimeObjectImages(root, byPath, storyQuests, "runtime-story-quests");
-    addRuntimeObjectImages(root, byPath, [HOP_AND_STOP_PAGES.map(page=>page.image),Object.keys(HOP_AND_STOP_ACTIONS).map(hopAndStopActionImage)], "runtime-hop-and-stop");
+    addRuntimeObjectImages(root, byPath, [HOP_AND_STOP_PAGES.map(page=>page.image),Object.keys(HOP_AND_STOP_ACTIONS).map(hopAndStopActionImage),HOP_AND_STOP_MEDIA.hopPoster], "runtime-hop-and-stop");
     addRuntimeObjectImages(root, byPath, collectPresentRuntimeImageBindings().map(row=>row.path), "runtime-present-document");
     addRuntimeObjectImages(root, byPath, GAME_LIST.filter(game=>!game.hidden&&LEARN_GAMES[game.id]).map(game=>game.menuArt), 'runtime-game-menu');
     addRuntimeObjectImages(root, byPath, ['meadow','dino','moonwood'].flatMap(world=>BUILD_PARTS.map(part=>`/game-assets/physical-arcade/burrow-builders/thumbnails/${world}-${part}-v1.png`)), 'runtime-burrow-model-thumbnails');

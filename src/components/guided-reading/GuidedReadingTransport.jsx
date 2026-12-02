@@ -6,7 +6,7 @@ import "./guidedReadingTransport.css";
 
 export default function GuidedReadingTransport({
   title, pageIndex, pageCount, readerCopy, audio, onPrevious, onNext, onFinish,
-  isReviewMode, isFullscreen, onToggleFullscreen, onClose, lineFocusEnabled,
+  isReviewMode, isFullscreen, onToggleFullscreen, onClose, followAlongControl = null, lineFocusEnabled,
   onToggleLineFocus, discussion, onGoToPage, returnLabel, onAssignStudentBook = null,
   bookAnalysis = null, student = false
 }) {
@@ -142,6 +142,7 @@ export default function GuidedReadingTransport({
             <button aria-pressed={lineFocusEnabled} className="lp-button lp-button-secondary" onClick={onToggleLineFocus} type="button">
               {readerCopy.lineFocus}
             </button>
+            {followAlongControl}
             {!isFullscreen && <button className="lp-button lp-button-secondary" onClick={() => {
               optionsRef.current.open = false;
               optionsRef.current.querySelector("summary")?.focus();

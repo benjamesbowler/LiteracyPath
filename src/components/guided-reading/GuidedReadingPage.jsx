@@ -44,6 +44,11 @@ import {
   splitGuidedReadingParagraphs,
   splitGuidedReadingSentences as sentenceParts
 } from "../../utils/guidedReading/readAloudPolicy.js";
+import { GUIDED_READING_SENTENCE_TIMINGS } from "../../data/guidedReadingSentenceTimings.js";
+import {
+  guidedReadingSentenceAtTime,
+  matchingGuidedReadingSentenceIntervals
+} from "../../utils/guidedReading/followAlong.js";
 import {
   DECODING_SUPPORT_STAGES,
   appendDecodingSupportEvent,
@@ -101,6 +106,17 @@ import "../../styles/buddy-reader.css";
 
 const GUIDED_READING_MEDIA_VERSION = "20260603-continuity-1";
 const GUIDED_READING_WORD_RATE = 0.9;
+
+function readingPageParagraphs(book, page) {
+  const text = page?.text || "";
+  return book?.readingBandProfile === "read-aloud" ? splitGuidedReadingParagraphs(text) : [sentenceParts(text)];
+}
+
+function getFollowAlongIntervals(book, page, audioPath) {
+  const timing = GUIDED_READING_SENTENCE_TIMINGS[book?.id]?.[page?.pageNumber];
+  if (!timing) return null;
+  return matchingGuidedReadingSentenceIntervals(timing, page.text, audioPath, readingPageParagraphs(book, page).flat().length);
+}
 
 function withGuidedReadingMediaVersion(src = "") {
   return withRepairedGuidedReadingImageVersion(src, GUIDED_READING_MEDIA_VERSION);
@@ -573,6 +589,8 @@ export function GuidedReadingPage({
   const [readerOpen, setReaderOpen] = useState(false);
   const [readerInteractionMode, setReaderInteractionMode] = useState("reading");
   const [lineFocusEnabled, setLineFocusEnabled] = useState(false);
+  const [followAlongEnabled, setFollowAlongEnabled] = useState(false);
+  const [narrationCue, setNarrationCue] = useState(null);
   const [focusedSentenceIndex, setFocusedSentenceIndex] = useState(0);
   const [highlightedWordIndex, setHighlightedWordIndex] = useState(null);
   const [highlightedSentenceIndex, setHighlightedSentenceIndex] = useState(null);
@@ -580,7 +598,7 @@ export function GuidedReadingPage({
   const [isPageAudioPlaying, setIsPageAudioPlaying] = useState(false);
   const [isWholeBookReading, setIsWholeBookReading] = useState(false);
   const [isReadAloudLoading, setIsReadAloudLoading] = useState(false);
-  const [loadingWordAudioIndex, setLoadingWordAudioIndex] = useState(null);
+  const [loadingWordAudio, setLoadingWordAudio] = useState(null);
   const [activeDecodingSupport, setActiveDecodingSupport] = useState(null);
   const [selectedMarkWord, setSelectedMarkWord] = useState(null);
   const [isReadAloudPaused, setIsReadAloudPaused] = useState(false);
@@ -819,9 +837,7 @@ export function GuidedReadingPage({
       .filter(Boolean)
   )].slice(0, 3);
   const readingTokens = tokenizeReadingText(page?.text || "");
-  const pageParagraphs = selectedBook?.readingBandProfile === "read-aloud"
-    ? splitGuidedReadingParagraphs(page?.text || "")
-    : [sentenceParts(page?.text || "")];
+  const pageParagraphs = readingPageParagraphs(selectedBook, page);
   const pageSentenceEntries = pageParagraphs.flatMap((sentences, paragraphIndex) =>
     sentences.map(sentence => ({ sentence, paragraphIndex })));
   const pageSentences = pageSentenceEntries.map(entry => entry.sentence);
@@ -843,6 +859,21 @@ export function GuidedReadingPage({
     }];
   const sentenceParagraphGroups = pageParagraphs.map((_, paragraphIndex) =>
     sentenceTokenGroups.filter(group => group.paragraphIndex === paragraphIndex));
+  const followAlongIntervals = readAloudControlsEnabled && getFollowAlongIntervals(selectedBook, page, currentPageAudioPath);
+  const currentNarrationCue = followAlongEnabled && isPageAudioPlaying && narrationCue?.intervals === followAlongIntervals
+    ? narrationCue
+    : null;
+  const followAlongControl = followAlongIntervals ? (
+    <button
+      aria-pressed={followAlongEnabled}
+      className={`lp-button lp-button-secondary${followAlongEnabled ? " active" : ""}`}
+      onClick={() => setFollowAlongEnabled(value => !value)}
+      type="button"
+    >
+      Follow along
+    </button>
+  ) : null;
+
   const typeCards = ["fiction", "nonfiction"]
     .map(type => getGuidedReadingTypeStats(type, runtimeGuidedReadingBooks, bookAnalyses))
     .filter(card => card.count > 0);
@@ -1212,6 +1243,7 @@ export function GuidedReadingPage({
 
   function changeBook(bookId, requestedIndex = null, readAgain = false) {
     stopReaderAudio();
+    setFollowAlongEnabled(false);
     setSelectedBookId(bookId);
     const nextBook = runtimeGuidedReadingBooks.find(item => item.id === bookId);
     const saved = getCurrentGuidedReadingRecord(nextBook, guidedReadingRecords);
@@ -1350,6 +1382,22 @@ export function GuidedReadingPage({
     else goToPreviousPage();
   }
 
+  function trackPageNarrationCues(audio, readingPage, audioPath, ownsPlayback) {
+    const intervals = getFollowAlongIntervals(selectedBook, readingPage, audioPath);
+    const expectedUrl = intervals && new URL(audioPath, document.baseURI).href;
+    // Keep the position available when Follow along is enabled during playback or a pause.
+    const syncSentence = intervals ? () => {
+      if (!ownsPlayback() || (audio.currentSrc || audio.src) !== expectedUrl) return;
+      const sentenceIndex = guidedReadingSentenceAtTime(intervals, audio.currentTime);
+      setNarrationCue(previous => previous?.intervals === intervals && previous.sentenceIndex === sentenceIndex
+        ? previous
+        : { intervals, sentenceIndex });
+    } : null;
+    audio.ontimeupdate = syncSentence;
+    audio.onseeked = syncSentence;
+    return syncSentence;
+  }
+
   function stopPageAudio() {
     wholeBookAbortRef.current?.abort();
     wholeBookAbortRef.current = null;
@@ -1365,6 +1413,7 @@ export function GuidedReadingPage({
       window.speechSynthesis.cancel();
     }
     setHighlightedSentenceIndex(null);
+    setNarrationCue(null);
     setIsPageAudioPlaying(false);
     setIsWholeBookReading(false);
     setIsReadAloudLoading(false);
@@ -1385,7 +1434,8 @@ export function GuidedReadingPage({
       return;
     }
 
-    stopPageAudio();
+    if (followAlongEnabled) stopReaderAudio();
+    else stopPageAudio();
     if (!automatic) {
       const previous = getCurrentGuidedReadingRecord(selectedBook, guidedReadingRecords);
       const previousStats = previous.pageStats || {};
@@ -1416,8 +1466,12 @@ export function GuidedReadingPage({
       audio.volume = applyLearnerAudioIntensity(1);
       pageAudioRef.current = audio;
       setIsReadAloudPaused(false);
+      const ownsPlayback = () => pageAudioRef.current === audio;
+      const syncSentence = trackPageNarrationCues(audio, page, currentPageAudioPath, ownsPlayback);
       audio.onplaying = () => {
-        if (pageAudioRef.current === audio) setIsPageAudioPlaying(true);
+        if (!ownsPlayback()) return;
+        setIsPageAudioPlaying(true);
+        syncSentence?.();
       };
       audio.onended = () => {
         if (pageAudioRef.current !== audio) return;
@@ -1426,6 +1480,7 @@ export function GuidedReadingPage({
         setIsReadAloudLoading(false);
         setIsReadAloudPaused(false);
         setHighlightedSentenceIndex(null);
+        setNarrationCue(null);
         if (buddyTurn?.reader === "leda") {
           setBuddyHeardPages(previous => previous.includes(pageIndex) ? previous : [...previous, pageIndex]);
         }
@@ -1505,7 +1560,8 @@ export function GuidedReadingPage({
       || controller.signal.aborted
       || wholeBookAbortRef.current !== controller
     ) return;
-    const audioPath = getGuidedReadingPageAudioPath(selectedBook.pages[startIndex] || {});
+    const readingPage = selectedBook.pages[startIndex];
+    const audioPath = getGuidedReadingPageAudioPath(readingPage);
     if (!audioPath) {
       wholeBookAbortRef.current = null;
       setIsWholeBookReading(false);
@@ -1544,11 +1600,15 @@ export function GuidedReadingPage({
       wholeBookSequenceAudioRef.current = audio;
       pageAudioRef.current = audio;
       const ownsPlayback = () => pageAudioRef.current === audio && wholeBookAbortRef.current === controller;
+      const syncSentence = trackPageNarrationCues(audio, readingPage, audioPath, ownsPlayback);
       audio.onplaying = () => {
-        if (ownsPlayback()) setIsPageAudioPlaying(true);
+        if (!ownsPlayback()) return;
+        setIsPageAudioPlaying(true);
+        syncSentence?.();
       };
       audio.onended = async () => {
         if (!ownsPlayback()) return;
+        setNarrationCue(null);
         setIsPageAudioPlaying(false);
         setIsReadAloudPaused(false);
         const hasNextPage = autoAdvanceReadAloudRef.current
@@ -1595,7 +1655,8 @@ export function GuidedReadingPage({
 
   async function startWholeBookReadAloud() {
     if (!selectedBook) return;
-    stopPageAudio();
+    if (followAlongEnabled) stopReaderAudio();
+    else stopPageAudio();
     touchBookProgress(pageIndex, {
       readWholeBookButtonUses: Number(record.readWholeBookButtonUses || 0) + 1,
       lastReadWholeBookAt: new Date().toISOString()
@@ -1769,11 +1830,14 @@ export function GuidedReadingPage({
       wordSupportPlaybackTokenRef.current = playbackToken;
       stopWordSupportAudio();
     }
-    setLoadingWordAudioIndex(wordIndex);
     const resolvedAudioPath = findExistingGuidedReadingWordAudio(word);
     if (playbackToken !== wordSupportPlaybackTokenRef.current) {
       return resolvedAudioPath;
     }
+    setLoadingWordAudio({ wordIndex, playbackToken });
+    const clearLoading = () => setLoadingWordAudio(current => (
+      current?.playbackToken === playbackToken ? null : current
+    ));
     if (!resolvedAudioPath) {
       if (import.meta.env.DEV) {
         console.warn("Missing Guided Reading word audio:", {
@@ -1784,7 +1848,7 @@ export function GuidedReadingPage({
       }
       setAudioNotice("Word audio is not ready for this word yet.");
       brieflyHighlightWord(wordIndex);
-      setLoadingWordAudioIndex(null);
+      clearLoading();
       return "";
     }
 
@@ -1803,9 +1867,11 @@ export function GuidedReadingPage({
         if (wordSupportAudioRef.current === audio) wordSupportAudioRef.current = null;
       };
       await audio.play();
-      setLoadingWordAudioIndex(null);
+      clearLoading();
       return resolvedAudioPath;
     } catch (error) {
+      clearLoading();
+      if (playbackToken !== wordSupportPlaybackTokenRef.current) return "";
       if (import.meta.env.DEV) {
         console.warn("Guided Reading word audio failed to play:", {
           word: word?.text || "",
@@ -1816,7 +1882,6 @@ export function GuidedReadingPage({
         });
       }
       setAudioNotice("Word audio is not ready for this word yet.");
-      setLoadingWordAudioIndex(null);
       return "";
     }
   }
@@ -1936,6 +2001,7 @@ export function GuidedReadingPage({
       return;
     }
 
+    if (followAlongEnabled && (pageAudioRef.current || wholeBookAbortRef.current)) stopPageAudio();
     requestDecodingSupport(word, wordIndex);
   }
 
@@ -2525,6 +2591,7 @@ export function GuidedReadingPage({
                 isFullscreen={isReaderFullscreen}
                 onToggleFullscreen={isStudentMode ? closeReader : toggleReaderFullscreen}
                 onClose={closeReader}
+                followAlongControl={followAlongControl}
                 lineFocusEnabled={lineFocusEnabled}
                 onToggleLineFocus={() => {
                   setLineFocusEnabled(value => !value);
@@ -2674,6 +2741,7 @@ export function GuidedReadingPage({
                   >
                     {readerCopy.lineFocus}
                   </button>
+                  {followAlongControl}
                   {!activeGroupSession && <button className="lp-button lp-button-secondary" onClick={toggleReaderFullscreen} type="button">
                     {isReaderFullscreen ? readerCopy.exitFullScreen : readerCopy.fullScreen}
                   </button>}
@@ -2847,7 +2915,7 @@ export function GuidedReadingPage({
                 <div className={`guided-page-reading${isPageAudioPlaying ? " guided-page-listening" : ""}`}>
                   <AutoFitReadingText
                     aria-label="Page text"
-                    className={`guided-page-text ${readerInteractionMode} ${lineFocusEnabled ? "line-focus-enabled" : ""}`}
+                    className={`guided-page-text ${readerInteractionMode} ${lineFocusEnabled ? "line-focus-enabled" : ""}${currentNarrationCue ? " follow-along-active" : ""}`}
                     layoutVersion={readerLayoutVersion}
                     lineHeight={readingMeasure.lineHeight}
                     maxFontSize={readingMeasure.maxFontSizePx}
@@ -2860,8 +2928,9 @@ export function GuidedReadingPage({
                       <span
                         className={[
                           "guided-sentence",
-                          highlightedSentenceIndex === group.sentenceIndex ? "active" : "",
-                          lineFocusEnabled && focusedSentenceIndex === group.sentenceIndex ? "line-focused" : ""
+                          currentNarrationCue?.sentenceIndex === group.sentenceIndex ? "guided-sentence--narrating" : "",
+                          !currentNarrationCue && highlightedSentenceIndex === group.sentenceIndex ? "active" : "",
+                          !currentNarrationCue && lineFocusEnabled && focusedSentenceIndex === group.sentenceIndex ? "line-focused" : ""
                         ].filter(Boolean).join(" ")}
                         key={`sentence-${group.sentenceIndex}`}
                       >
@@ -2876,7 +2945,7 @@ export function GuidedReadingPage({
                           const trailing = after.match(/^\S+/)?.[0] || "";
                           const mark = displayedWordMarks?.[item.wordIndex] || "";
                           const isHighlighted = highlightedWordIndex === item.wordIndex;
-                          const isWordAudioLoading = loadingWordAudioIndex === item.wordIndex;
+                          const isWordAudioLoading = loadingWordAudio?.wordIndex === item.wordIndex;
 
                           return (
                             <span className="guided-word-run" key={`word-${group.sentenceIndex}-${item.index}-${item.wordIndex}`}>

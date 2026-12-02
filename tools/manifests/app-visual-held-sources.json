@@ -14525,8 +14525,8 @@
       }
     ],
     "graph": {
-      "count": 1588,
-      "sha256": "0732ed1720fb41f7d35d6ff862ff3bcc19a8a4ec5899dda8609515a6acc54b66",
+      "count": 1609,
+      "sha256": "22c37ea853f719e2818048eca6e56014347c6a43b6e4489cc58cc9c02b81c70a",
       "modules": [
         "demos/sound-seekers/assets/audio/brook-complete.mp3",
         "demos/sound-seekers/assets/audio/brook.mp3",
@@ -14806,6 +14806,7 @@
         "src/components/MetricDefinition.jsx",
         "src/components/PhonicsLearnPage.jsx",
         "src/components/PresentPage.jsx",
+        "src/components/ProgressSafeReload.jsx",
         "src/components/ProgressSyncNotice.jsx",
         "src/components/RouteLoadingFallback.jsx",
         "src/components/SchoolNameInput.jsx",
@@ -15173,11 +15174,13 @@
         "src/components/learn/phonics/woodland-letters.css",
         "src/components/learning/LearningTeachingCard.jsx",
         "src/components/progress/LiteracyMockFreshAction.jsx",
+        "src/components/progress/LiteracyMockHeader.jsx",
         "src/components/progress/LiteracyMockImage.jsx",
         "src/components/progress/LiteracyMockPage.jsx",
         "src/components/progress/LiteracyMockPassage.jsx",
         "src/components/progress/LiteracyMockQuestion.jsx",
         "src/components/progress/LiteracyMockReport.jsx",
+        "src/components/progress/LiteracyMockSpelling.jsx",
         "src/components/progress/LiteracyPracticeReport.jsx",
         "src/components/progress/ProgressCheckPage.jsx",
         "src/components/progress/ProgressCheckReportsPanel.jsx",
@@ -15394,12 +15397,13 @@
         "src/data/generated/ledaRuntimeSupplement.generated.js",
         "src/data/generated/ledaWordAudio.generated.js",
         "src/data/generated/literacyMockAudioV11.generated.js",
-        "src/data/generated/literacyMockClassPractice.generated.js",
         "src/data/generated/literacyMockRuntimeAudio.generated.js",
         "src/data/generated/literacyMockRuntimeV10.generated.js",
         "src/data/generated/literacyMockRuntimeV11.generated.js",
         "src/data/generated/literacyMockRuntimeV12.generated.js",
         "src/data/generated/literacyMockRuntimeV13.generated.js",
+        "src/data/generated/literacyMockRuntimeV14.generated.js",
+        "src/data/generated/literacyMockRuntimeV15.generated.js",
         "src/data/generated/literacyMockV1.generated.js",
         "src/data/generated/literacyMockV2.generated.js",
         "src/data/generated/literacyMockV3.generated.js",
@@ -15430,6 +15434,7 @@
         "src/data/guidedReadingNextStepsBooks.js",
         "src/data/guidedReadingPublication.js",
         "src/data/guidedReadingRegenBooks.js",
+        "src/data/guidedReadingSentenceTimings.js",
         "src/data/guidedReadingSeriesBooks.js",
         "src/data/guidedReadingSmallStepsBooks.js",
         "src/data/guidedReadingSmallStepsDescriptions.js",
@@ -15510,6 +15515,9 @@
         "src/data/literacyMockRetakeComprehension.js",
         "src/data/literacyMockRetakeFoundations.js",
         "src/data/literacyMockRetakeVocabulary.js",
+        "src/data/literacyMockReviewedComprehension.js",
+        "src/data/literacyMockReviewedFoundations.js",
+        "src/data/literacyMockReviewedLanguage.js",
         "src/data/literacyMockRuntimeBank.js",
         "src/data/literacyMockRuntimeContract.js",
         "src/data/literacyMockSessionCore.js",
@@ -15524,6 +15532,9 @@
         "src/data/literacyMockV11AudioHistory.js",
         "src/data/literacyMockV12.js",
         "src/data/literacyMockV13.js",
+        "src/data/literacyMockV14.js",
+        "src/data/literacyMockV14Items.js",
+        "src/data/literacyMockV15.js",
         "src/data/literacyMockV4.js",
         "src/data/literacyMockV5.js",
         "src/data/literacyMockV6.js",
@@ -15674,10 +15685,13 @@
         "src/features/soundSeekers/rounded/campaignRestorations.js",
         "src/features/soundSeekers/rounded/campaignSceneArt.generated.json",
         "src/features/soundSeekers/rounded/campaignSummary.js",
+        "src/features/soundSeekers/rounded/campaignTrailView.js",
         "src/features/soundSeekers/rounded/campaignWorld.js",
         "src/features/soundSeekers/rounded/campaignWorldLayouts.js",
         "src/features/soundSeekers/rounded/campaignWorldSurface.js",
+        "src/features/soundSeekers/rounded/campaignWorldTrails.js",
         "src/features/soundSeekers/rounded/rounded-campaign.css",
+        "src/features/soundSeekers/soundSeekersEntry.js",
         "src/features/soundSeekers/v3/campaignStorage.js",
         "src/features/soundSeekers/v3/content/campaign.js",
         "src/features/soundSeekers/v3/content/campaignLanguage.js",
@@ -15751,6 +15765,7 @@
         "src/policy/literacyMockBlueprint.js",
         "src/policy/literacyMockBoundaryPolicy.js",
         "src/policy/literacyMockBoundaryV9.js",
+        "src/policy/literacyMockContinuousRouting.js",
         "src/policy/literacyMockDemandV10.js",
         "src/policy/literacyMockDemandV11.js",
         "src/policy/literacyMockDemandV12.js",
@@ -15760,6 +15775,7 @@
         "src/policy/literacyMockDemandV9.js",
         "src/policy/literacyMockProgressionV11.js",
         "src/policy/literacyMockQuestionLimit.js",
+        "src/policy/literacyMockReviewedDemand.js",
         "src/policy/literacyMockRhymeDemandReview.js",
         "src/policy/literacyMockTransformationDemandReview.js",
         "src/policy/literacyMockVersions.js",
@@ -15945,6 +15961,7 @@
         "src/utils/guidedReading/decodingSupport.js",
         "src/utils/guidedReading/decodingSupportEvidence.js",
         "src/utils/guidedReading/editions.js",
+        "src/utils/guidedReading/followAlong.js",
         "src/utils/guidedReading/mediaVersion.js",
         "src/utils/guidedReading/phonicsPageAnalyzer.js",
         "src/utils/guidedReading/readAloudPacing.js",
@@ -15977,6 +15994,7 @@
         "src/utils/literacyMockBoundaryPlanner.js",
         "src/utils/literacyMockCollectionNotice.js",
         "src/utils/literacyMockConditions.js",
+        "src/utils/literacyMockFocusCache.js",
         "src/utils/literacyMockNarration.js",
         "src/utils/literacyMockOfflineMedia.js",
         "src/utils/literacyMockOutbox.js",
@@ -16018,10 +16036,12 @@
         "src/utils/present/presentationPowerPoint.js",
         "src/utils/present/presentationPowerPointPlan.js",
         "src/utils/present/presentationSentenceRounds.js",
+        "src/utils/present/presentationViewport.js",
         "src/utils/printCertificate.js",
         "src/utils/progressKeys.js",
         "src/utils/progressMerge.js",
         "src/utils/progressQueue.js",
+        "src/utils/progressReloadGuard.js",
         "src/utils/progressStorageCodec.js",
         "src/utils/progressSync.js",
         "src/utils/questActionAudio.js",
@@ -16059,6 +16079,7 @@
         "src/utils/rhymePopV2Levels.js",
         "src/utils/rocketRunRounds.js",
         "src/utils/sentenceExpressLevels.js",
+        "src/utils/shortVowelTeachingSequence.js",
         "src/utils/skillsPracticeModel.js",
         "src/utils/skillsPracticeProgress.js",
         "src/utils/soundBeatSession.js",
@@ -16118,8 +16139,8 @@
         "src/utils/workshopObjects.js"
       ],
       "edges": {
-        "count": 3796,
-        "sha256": "4ec29501bea73be7a663ba400ec9878651feeddac1c0a12628543b018bc78a46"
+        "count": 3872,
+        "sha256": "21fe29da4e88bd2ba29cbe312636d791f9f2a58a3533c3d7cef139d4e2ae7c29"
       },
       "issues": [],
       "dynamic": []
@@ -16273,7 +16294,6 @@
         "/images/child-mode/vocabulary/cut.webp",
         "/images/child-mode/vocabulary/fin.webp",
         "/images/child-mode/vocabulary/gum.webp",
-        "/images/child-mode/vocabulary/hang.webp",
         "/images/child-mode/vocabulary/potato.webp",
         "/images/child-mode/vocabulary/red.webp",
         "/images/child-mode/vocabulary/sink.webp",
@@ -16344,9 +16364,9 @@
         "/media/vocabulary/images/pink.webp",
         "/media/vocabulary/images/pop.webp",
         "/media/vocabulary/images/ran.webp",
+        "/media/vocabulary/images/ray.webp",
         "/media/vocabulary/images/rim.webp",
         "/media/vocabulary/images/rip.webp",
-        "/media/vocabulary/images/say.webp",
         "/media/vocabulary/images/sheep.webp",
         "/media/vocabulary/images/shut.webp",
         "/media/vocabulary/images/shy.webp",
@@ -16354,17 +16374,14 @@
         "/media/vocabulary/images/tan.webp",
         "/media/vocabulary/images/think.webp",
         "/media/vocabulary/images/tip.webp",
-        "/media/vocabulary/images/try.webp",
-        "/media/vocabulary/images/way.webp",
         "/media/vocabulary/images/wet.webp",
-        "/media/vocabulary/images/why.webp",
         "/media/vocabulary/images/win.webp",
         "/media/vocabulary/images/yawn.webp",
         "/media/vocabulary/images/yell.webp",
         "/media/vocabulary/images/yum.webp"
       ],
-      "count": 223,
-      "sha256": "f0ff0e20553f9ba73ee7eb3c78d94554219761934dad81993d7e37e2aaea11a3",
+      "count": 219,
+      "sha256": "8aa3401963d5ab2404f2fa9b5aa3f3fe7675b91863f6bc31876f90a6d1001158",
       "sources": [
         "src/components/quest/bookCharacterAvatar.js",
         "src/features/soundSeekers/rounded/campaignPlayfield.js"
@@ -16372,16 +16389,16 @@
     },
     "finite": {
       "allBindings": {
-        "count": 101989,
-        "sha256": "cc5d79097e9a95d8a4c580ca2b32f95c12b7319c114f2d74dfdbc059e4cbb427"
+        "count": 116769,
+        "sha256": "2bcba9fad6da5757673af39787f23b88fdcd318bf42cebe86261f5ce9bde4e5f"
       },
       "positiveBindings": {
-        "count": 83060,
-        "sha256": "6b83729d62eee73d26eb9a6b027d0d0e0ea58a5cfa225b4405d345c3aa7f4d6d"
+        "count": 97856,
+        "sha256": "3577f97f61690c94b03f7069a2346f054e0f143b1287f09191046b89bde75c7e"
       },
       "coverage": {
         "count": 65,
-        "sha256": "8059802b2fb74289ca4ecaf314bbd201b37660204bca8b10c23569a15195d9a4",
+        "sha256": "8c72d88b09c2854daae8a5dd84183cd66b3c1817d96ccc7d778133327cdae2b1",
         "surfaces": [
           "Admin Media QA historical and current review thumbnails",
           "Adventure exact picture pools/foils/compounds; LETTER_EXAMPLES sound-only and HFW matching text-only",
@@ -16403,7 +16420,7 @@
           "Growing Garden all forward/reverse targets",
           "Legacy Arcade Practice family root and every FAMILY_OBJECTS candidate rendered by PhonicsPlayConstruction",
           "Letter Leap all shared finite CVC_WORDS",
-          "MAP all accepted V1–V12 historical/current resume",
+          "MAP all accepted historical/current resume",
           "Phonics Alphabet",
           "Present",
           "Rally complete BANKS word column",
@@ -16451,8 +16468,8 @@
         ]
       },
       "historicalBranches": {
-        "count": 17,
-        "sha256": "21531301fccdbba60821b1db7c88e8e7a8fd4e1f2df479365a0bc3263a35ba9c",
+        "count": 21,
+        "sha256": "ba9c8aa474d1ae1fd3d1365eda9161a4cc08654282e40ba336fe754ee6368b56",
         "branches": [
           {
             "version": "literacy-mock-v1",
@@ -16527,6 +16544,38 @@
             "uniqueImages": 284
           },
           {
+            "version": "literacy-mock-v14",
+            "mixed": false,
+            "total": 12639,
+            "eligible": 12190,
+            "withdrawn": 449,
+            "uniqueImages": 660
+          },
+          {
+            "version": "literacy-mock-v14",
+            "mixed": true,
+            "total": 2874,
+            "eligible": 2866,
+            "withdrawn": 8,
+            "uniqueImages": 332
+          },
+          {
+            "version": "literacy-mock-v15",
+            "mixed": false,
+            "total": 12639,
+            "eligible": 12193,
+            "withdrawn": 446,
+            "uniqueImages": 727
+          },
+          {
+            "version": "literacy-mock-v15",
+            "mixed": true,
+            "total": 2796,
+            "eligible": 2796,
+            "withdrawn": 0,
+            "uniqueImages": 431
+          },
+          {
             "version": "literacy-mock-v2",
             "mixed": false,
             "total": 3976,
@@ -16594,14 +16643,14 @@
       },
       "evaluator": {
         "path": "tools/auditFiniteImageBindings.mjs",
-        "sha256": "436b63e65fff6bc9f9a4be4016a0cde7c492b47a2e6243b57d917c675336865b",
+        "sha256": "efbfaaa98a339d53ca11411911694f55e946d19f31ecdf01bb827c4cd7c8ebb5",
         "validatorPath": "tools/lib/inactiveImageRetirement.mjs",
         "validatorSha256": "2036e5ece62b6a5305adf252e34124fb9d821f83ea2ead95348ed8710b59406e"
       }
     },
     "historicalAdministrativeSources": {
       "cohort": "tools/manifests/app-visual-historical-review-sources.json",
-      "cohortSha256": "0ac54ef37dab5bf18a295180e0f3ba6ae4a81d5b50bef1ced84fb253d239fe57",
+      "cohortSha256": "9f7421106aea16542c7556d0a052dea6cee97c46c04d221e3b97d579f8ddf62c",
       "sourcePins": [
         {
           "path": "src/components/admin/MediaQaReviewPage.jsx",
@@ -16673,8 +16722,8 @@
         }
       ],
       "questionDomains": {
-        "count": 80,
-        "sha256": "974aa2009b22db770b63b195ddc6bbbb555b8d03d5ee8e1d11f54c7890bd3f02"
+        "count": 84,
+        "sha256": "af913a5bb260835712078cb68d27f75b0526fa7f195cc309fc11162bc7d0e52c"
       },
       "mergedQaRows": 14557,
       "errors": [],
@@ -16684,8 +16733,8 @@
       }
     },
     "runtimeSources": {
-      "count": 1782,
-      "sha256": "3fe4a52ddf8e1fa24f1bf57ba04f31a974440261e23c0a4d4f22e88470b2bb68",
+      "count": 1804,
+      "sha256": "bb4f1a85f8462ae4eafb4b86931cc87f2934def0114e2693bec4a363acfe69cf",
       "files": [
         {
           "path": "demos/sound-seekers/chapter.config.mjs",
@@ -16741,7 +16790,7 @@
         },
         {
           "path": "demos/sound-seekers/src/chapter/Chapter.jsx",
-          "sha256": "43823b7b5204cc4878447f0af03fa957b7214f844ab69aaafeef3352d40f44bd"
+          "sha256": "8c206f452a62332462fdeb5aaf7a25e0b43fd0420853d7e310bfae62e02410ac"
         },
         {
           "path": "demos/sound-seekers/src/chapter/content.js",
@@ -16765,7 +16814,7 @@
         },
         {
           "path": "demos/sound-seekers/src/chapter/storage.js",
-          "sha256": "c1993acd1a778101ab63ed70dcea1f40a6870d2f129981de1e74e676c50966e1"
+          "sha256": "d4d9a82ca33b955c56f276d2ee65404b255bd7c7cdda6f9579ee54b40d27f4a4"
         },
         {
           "path": "demos/sound-seekers/src/chapter/ui.jsx",
@@ -16929,7 +16978,7 @@
         },
         {
           "path": "src/App.css",
-          "sha256": "a286087e98926e02960ff98b9c1c248cacab2d3ca3f44d6f3a06dc90ff7f7f6a"
+          "sha256": "8636e9f1d122e67fb34e628e149d65400f099f17516282fa9e4f43cb5d5067a4"
         },
         {
           "path": "src/App.jsx",
@@ -17029,7 +17078,7 @@
         },
         {
           "path": "src/appState/useAppSessionController.js",
-          "sha256": "3a9804ac7f2af082d9f89229be590ad92e9159110229acacbcf0fe94bdf416e8"
+          "sha256": "9821056e74b81ac8d253fd94c7e4ae9bca08f729e8b03bf972435fbfe580bd6e"
         },
         {
           "path": "src/assessment-media-evidence-preview.jsx",
@@ -17065,7 +17114,7 @@
         },
         {
           "path": "src/child-surfaces-preview.jsx",
-          "sha256": "6f42d62676423a078109dcd7b162c1cef9d74ca9b521abf1b20213ff4591e3cf"
+          "sha256": "17379c43d3efac5baeebb36081988d47900a824b6efb41b3ff6ac8b6634dc4fe"
         },
         {
           "path": "src/components/action-songs/HopAndStopLibraryCard.jsx",
@@ -17073,7 +17122,7 @@
         },
         {
           "path": "src/components/action-songs/HopAndStopUnit.jsx",
-          "sha256": "379d6e8cf8a56ccf23d923f53ae364a86f91e6dad6e901e5ae8aa98bbe080b42"
+          "sha256": "5c70a5af00e68a4faa3803a05eee087f373134ea24f551895b8766b3b21feff7"
         },
         {
           "path": "src/components/action-songs/useHopAndStopPublished.js",
@@ -17101,7 +17150,7 @@
         },
         {
           "path": "src/components/admin/AdminUsageInsightsPanel.jsx",
-          "sha256": "aadc8fea84d86449690bfeedb61a3364f92425449bd707d5191584056fb63ab6"
+          "sha256": "1ef6284dc0d3b833f7e2249db62bd2057b4970d0c628726bb5dfc29082d8cb38"
         },
         {
           "path": "src/components/admin/CalibrationMonitoringPanel.jsx",
@@ -17137,7 +17186,7 @@
         },
         {
           "path": "src/components/AppCrashFallback.jsx",
-          "sha256": "93bdd5c8b14c1852da31147eb1acfca8298c76084fe4ee57eaf805038d3c5e95"
+          "sha256": "d65d2cd9a0425df400b263cc31f7873bda9ef31bdde646f8cae064ecfa0f9ed8"
         },
         {
           "path": "src/components/AppPages.jsx",
@@ -17145,7 +17194,7 @@
         },
         {
           "path": "src/components/AppSurface.jsx",
-          "sha256": "75893b52ed3e8ec40cb1dfc22ca2f7fcf384808cd82dbf34e2d4293fdd01c05c"
+          "sha256": "3fc26989742114ba2dd736425a72a3e970c055a2e0a45b721f03f4fb6a71fbed"
         },
         {
           "path": "src/components/assessment/assessment-start-guide.css",
@@ -17245,15 +17294,15 @@
         },
         {
           "path": "src/components/comprehension/comprehension.css",
-          "sha256": "64e1cbaca04e79108d7cbf91ed0742aefb7180b0500f568e80f3298551e9f4d8"
+          "sha256": "a5f9c7fb381cc89580fadc2edef34389131256283f704d1ce7909a3f82756ee4"
         },
         {
           "path": "src/components/comprehension/ComprehensionLesson.jsx",
-          "sha256": "4a624f5a36232eff141b6b993b6e16961bb05e77ce2b5e48ab91f58094ac6633"
+          "sha256": "9596e7885db1d6c8d547f36e5cf084d5b64351037ced755f3d8228b2968267f3"
         },
         {
           "path": "src/components/comprehension/ComprehensionPage.jsx",
-          "sha256": "27c53767ffebd6cb3e961b25e2e11be02a91b933a2995a28944bd04470ce13ef"
+          "sha256": "33863af87af09ed72f5e168cc130c0baec633f9c5902d2f935a7be7f93247ff9"
         },
         {
           "path": "src/components/comprehension/lessonPaging.js",
@@ -17289,7 +17338,7 @@
         },
         {
           "path": "src/components/cycle-practice/CyclePracticePage.jsx",
-          "sha256": "7bdf9cacebed11737b8f31ac7df9d5e5fa4186b2a5eef271162f0e1d65dde592"
+          "sha256": "f8f7ce271de59139c6b58f7470e6c7e46301be7fed0d5429952c34d1c35ab5ca"
         },
         {
           "path": "src/components/cycle-practice/cyclePracticeRecovery.js",
@@ -17329,7 +17378,7 @@
         },
         {
           "path": "src/components/elQuest/ElSkillsQuest.jsx",
-          "sha256": "103f1590af66f343ecfda200b4fbded488389c77aaec75d37283a53dddc2d473"
+          "sha256": "6a0d7f037c702bec06487df9b4b64ad9e49e91bd839f96bba7a84458abc7a610"
         },
         {
           "path": "src/components/elQuest/mechanics/AdventureMechanicRenderer.jsx",
@@ -17357,23 +17406,23 @@
         },
         {
           "path": "src/components/ErrorBoundary.jsx",
-          "sha256": "edc3aaafcd79599c66a80445c25de706c61cf8a4711036a1bc04b4ab42fd1f07"
+          "sha256": "2103e9e455e33d6f9aab9e9730873ad9ed8612ad06c3d842113a70c06a9d276e"
         },
         {
           "path": "src/components/family/FamilyReportDialog.jsx",
-          "sha256": "541902aca05720d75be33abbc3690a5ecf41d39d71e21dc86b6e47c44652bf18"
+          "sha256": "32c9140639f19d36e369f35ba18409230b686c23c96b7978810cce420a65fda9"
         },
         {
           "path": "src/components/family/ParentApp.jsx",
-          "sha256": "1d2ef37b2d9ce20caa01b814eade9c5fd7b39029ed3e66c1497fa747446072ea"
+          "sha256": "80d5613ce0e31a9bfda990ec8822452355a0b5eb0273d753ff77a726516c3455"
         },
         {
           "path": "src/components/family/ParentAreaPage.jsx",
-          "sha256": "1273ac1cbbbde758df944b95d32cdc3a0d8dd752bf45f68574eb2816814fe0f0"
+          "sha256": "831fbd456ffeec160f36dfab9e45fbeb4aff14a307a1d50c46af73370c478a4c"
         },
         {
           "path": "src/components/FinishedReportPage.jsx",
-          "sha256": "6fd9903f270a937ef7608da48630816435fec8f369db92035b83b025b3280766"
+          "sha256": "194243644b62df9a5a72053b2ce9a897e2421eb2ac2e00a3b09528fdc4a2055f"
         },
         {
           "path": "src/components/guided-reading/BookDiscussionPanel.jsx",
@@ -17401,7 +17450,7 @@
         },
         {
           "path": "src/components/guided-reading/CycleShortsLibrary.jsx",
-          "sha256": "3b7150e518846fd37d06ac580c557255e4a1c82dafe612d656d46b79a20a5864"
+          "sha256": "4a1b66465a9bed326cafb9dc33d714e462add77bb67a5a3fb3abba7c9401907b"
         },
         {
           "path": "src/components/guided-reading/DecodableBookGuide.jsx",
@@ -17409,7 +17458,7 @@
         },
         {
           "path": "src/components/guided-reading/GuidedReadingPage.jsx",
-          "sha256": "4d5d238e33f09e693768acb8f97823c4d07dd25e59c5bd854b1c14b11c690516"
+          "sha256": "c703d6d1f9d499132084edf8a84d364b71a2638990a5bdf5c3cda570ad7db433"
         },
         {
           "path": "src/components/guided-reading/guidedReadingTransport.css",
@@ -17417,7 +17466,7 @@
         },
         {
           "path": "src/components/guided-reading/GuidedReadingTransport.jsx",
-          "sha256": "89028214a786565ac64da4403ee75a9981f6ecc4fb6ad226a22089013879dc23"
+          "sha256": "9e9404b2323ff2771bff7761c3bc3df36c2f946d272f321b17d4218957824945"
         },
         {
           "path": "src/components/guided-reading/ImmersiveReader.jsx",
@@ -17445,7 +17494,7 @@
         },
         {
           "path": "src/components/HollowPage.jsx",
-          "sha256": "a340a04982e180f85a208bd6ca93edb3193ba9c2c6e9083acc17818144e36f58"
+          "sha256": "305e2302529c5c3f5821a402cd8266deb6bbb9e7e23a857e138a129812744f7f"
         },
         {
           "path": "src/components/learn/games/arcadeLearningContext.js",
@@ -17453,11 +17502,11 @@
         },
         {
           "path": "src/components/learn/games/arcadeRecommendation.js",
-          "sha256": "0cb903be3ab15517fcddce10ae3115a0fa94e08a0633a0a8591c2b74fb4e144d"
+          "sha256": "5a173e082f4e0cdbed9db2c34f8e7c15056ec218f42569e54b6e169ba265b2ee"
         },
         {
           "path": "src/components/learn/games/GameArcadeHub.jsx",
-          "sha256": "e45b185b79ab60a376485eca910adc501e054a9c582595a7d50c3e099fd27cb7"
+          "sha256": "0c1f91440446020df160be5df9c1028a93496b34605032c42ef814e92cc19aee"
         },
         {
           "path": "src/components/learn/games/GamePlayer.jsx",
@@ -17501,15 +17550,15 @@
         },
         {
           "path": "src/components/learn/games/games/burrowBuildersCanvasWorld.js",
-          "sha256": "cc9e0cc2b260af6c310a42a7d1857e811fe857cfd0e78f7ea16eceebb127a215"
+          "sha256": "9822cc34767edd19984a612942c14345e354cd9ddff735bbcd8ba9e05a681f95"
         },
         {
           "path": "src/components/learn/games/games/BurrowBuildersGame.css",
-          "sha256": "6e745537ff84353fba914e9e00e20bf966e1984aecceb61203088909d28e70bb"
+          "sha256": "3271b337e12320c2b6c32d1a672ff1f21ffe5537548ae6e3556c85ed6debc0ed"
         },
         {
           "path": "src/components/learn/games/games/BurrowBuildersGame.jsx",
-          "sha256": "56c95a814887b697f41c7f28594ee417f55b0c9e4e62216ff92eff633c5f6d9c"
+          "sha256": "07ee43625c0ef5aa0cd9e55beda8fc30c753009e99405ce2ab7e32091586228d"
         },
         {
           "path": "src/components/learn/games/games/burrowPartMeshes.js",
@@ -17517,11 +17566,11 @@
         },
         {
           "path": "src/components/learn/games/games/burrowPointerInput.js",
-          "sha256": "f8b22804a0455a68525e6965fcd00f879f0b72f8ebc62f48505bf318b695c044"
+          "sha256": "06e9654f14810a1c21b28e7559e8cf09f97cec72da1a2c7d976e0cbf00ba3dd0"
         },
         {
           "path": "src/components/learn/games/games/burrowPresentation.js",
-          "sha256": "b0948b3f34667bbc7fccb60bd8f0d067aa023f7c628bb9be011a6dcb6ab3898c"
+          "sha256": "1637db57154f33b6af634a3fb265ef8edbb01bd3a5152fe347ce45c2948adc33"
         },
         {
           "path": "src/components/learn/games/games/CVCWordBuilder.jsx",
@@ -17541,7 +17590,7 @@
         },
         {
           "path": "src/components/learn/games/games/GrammarGrindGame.jsx",
-          "sha256": "da965e56ae25e14e59c5854a2b021868d2206388ff5bbe5d279da4dff8ee1647"
+          "sha256": "77369702b2199c0ce82b81632e8be4b116efe904119bce7d9ec11868e004fd9b"
         },
         {
           "path": "src/components/learn/games/games/index.js",
@@ -17577,7 +17626,7 @@
         },
         {
           "path": "src/components/learn/games/games/LetterLeapGame.jsx",
-          "sha256": "b4181ae8bc9b26fbe2482a1f3644d68155023460e13b3cb5c297f9c057e0d1bb"
+          "sha256": "c8eddbfec905b8f42f056fe0b1917e9daa5457e6233ff61a647d164970fd88e8"
         },
         {
           "path": "src/components/learn/games/games/letterLeapLearning.js",
@@ -17593,7 +17642,7 @@
         },
         {
           "path": "src/components/learn/games/games/letterLeapSceneKit.js",
-          "sha256": "9f37beb1db08d643d0abb5067ede819fd6aefc89864545525914320d91410ccb"
+          "sha256": "6cab0ef4d6a95dc56e8491c084151211555061d5f82787555a1eedbf85143922"
         },
         {
           "path": "src/components/learn/games/games/letterLeapSession.js",
@@ -17613,7 +17662,7 @@
         },
         {
           "path": "src/components/learn/games/games/phonics-recognition-overhaul.css",
-          "sha256": "01893fa4caac61662d09c0d2f13e7d5ca4eb1b491fdcd773d933f265759abaf2"
+          "sha256": "6fb6c2a35b9dc6b3086ec5e83f4c820dcc602de088f4254e10bd34d54ebf035f"
         },
         {
           "path": "src/components/learn/games/games/phonics-sentence-worlds.css",
@@ -17645,7 +17694,7 @@
         },
         {
           "path": "src/components/learn/games/games/PopTheWord.jsx",
-          "sha256": "18dd9617f7bd39bc102512edefb1084bd8ed8662008beace3b2c2498c538fbc6"
+          "sha256": "fe4a44498e2fbca2ee5134dc2e745d6e2954b4be7d435ee28cdaea9ae6242735"
         },
         {
           "path": "src/components/learn/games/games/Ps1ArcadeGame.jsx",
@@ -17709,7 +17758,7 @@
         },
         {
           "path": "src/components/learn/games/games/reelReadPresentation.jsx",
-          "sha256": "8344b53ff98fd9055d662984b9c0a745e352569c743f5bdc137d78e820d2bcde"
+          "sha256": "587c09c6546a678eb9c84e70c67b67f512cee0093256fc3e08eb8b775f46c94d"
         },
         {
           "path": "src/components/learn/games/games/reelReadRenderMotion.js",
@@ -17729,7 +17778,7 @@
         },
         {
           "path": "src/components/learn/games/games/rhymePopEngine.js",
-          "sha256": "fdb63364fb4d58b3b0aa0fcc0d0c3181d324c975eeeaab97d7f6de3e6b3e2c99"
+          "sha256": "bc347c36edd19384ff132f96c93b1297cd21283c356fe09a8952711d2e7dc324"
         },
         {
           "path": "src/components/learn/games/games/RhymePopGame.css",
@@ -18021,7 +18070,7 @@
         },
         {
           "path": "src/components/learn/games/games/SpellSkateWorld.css",
-          "sha256": "3c173be2565389c40a84c1d76c13914f1ee765e28dbc523fad1d6aa69eac807c"
+          "sha256": "3d0013b9459f57140f335b8b1934a1fbdf652cb0d08a8427178e79c85b17d4b1"
         },
         {
           "path": "src/components/learn/games/games/sportsCanvasRenderer.js",
@@ -18069,7 +18118,7 @@
         },
         {
           "path": "src/components/learn/games/games/StarGalleryArcadeGame.jsx",
-          "sha256": "8e1bedfa5d7944ed7698fd54aefaafbc52c29e8bd79f124a91afba7a94fe21e4"
+          "sha256": "bb2e18ae51c756f33ffcc00cb8ea7b40c57022d4f682d3da38d4a4c7dc431a9a"
         },
         {
           "path": "src/components/learn/games/games/starGalleryArt.generated.js",
@@ -18149,11 +18198,11 @@
         },
         {
           "path": "src/components/learn/games/games/TowerTumbleGame.css",
-          "sha256": "96cbe9d6d47acf94982b3bc6bd01f6710e261c8e346716961265d8b2c8d12b86"
+          "sha256": "688ab5c0ec4af8f249d853aac485d56819c80fbece149138fd1136c359864d59"
         },
         {
           "path": "src/components/learn/games/games/TowerTumbleGame.jsx",
-          "sha256": "cc78d9049e70f4ca4654dac9b1847c64c6b42189006806dfdb0f1b5617802e4f"
+          "sha256": "83470c17d4c090f87feb6a9649b618d0c669bcb21c1f3c08dd0c18b51567a553"
         },
         {
           "path": "src/components/learn/games/games/towerTumbleRenderMotion.js",
@@ -18253,11 +18302,11 @@
         },
         {
           "path": "src/components/learn/games/games/WordClimbGame.css",
-          "sha256": "cef2b1f7b986236b3f85da37366b0df9a03e7898e29b561b346cac5430a80718"
+          "sha256": "49b93731fc22923f46e47fa52049ec93541fcd196f41dc8617ea6dae8870567a"
         },
         {
           "path": "src/components/learn/games/games/WordClimbGame.jsx",
-          "sha256": "c2e72a2c9392806469893ab90cc5b4cf9e7ab6b522a55a33fae1a116775f930c"
+          "sha256": "ca5ad4178941b7c2536cef2c5c0e8ddda231aec1999fd3562f8a39a76bb234f8"
         },
         {
           "path": "src/components/learn/games/games/wordClimbInput.js",
@@ -18521,7 +18570,7 @@
         },
         {
           "path": "src/components/learn/games/shared/useRecordedPracticeCue.js",
-          "sha256": "b6bec9c1bb413d94abffba453fb49e02043a26d36ee5569e54c0b824417d3cb6"
+          "sha256": "9a32e945956ae10e9e202c302d041c8a425c93d0aa0f32a63c948f7f58227d19"
         },
         {
           "path": "src/components/learn/games/shared/WorkshopObjectAction.jsx",
@@ -18597,11 +18646,11 @@
         },
         {
           "path": "src/components/learn/phonics/cvc/WorkshopFamilyPicker.jsx",
-          "sha256": "14f78f8a5bba836362c04c33388a127ff7501e631542f1efa34f2dd93f6555db"
+          "sha256": "65c7b06d4013dc08faf7c174410b8a98a47b84eaae146897e79d9e80b8c2917c"
         },
         {
           "path": "src/components/learn/phonics/LearningPracticeTask.jsx",
-          "sha256": "1b0709d74d8e31fdb36c25f500eeb71bf1eab48bf03bd70b9a468566e2f0d62e"
+          "sha256": "78f422b26f262809813bf989a5f233f2ede3c172b493dcf1b05985204d3017bb"
         },
         {
           "path": "src/components/learn/phonics/letters-practice.css",
@@ -18613,7 +18662,7 @@
         },
         {
           "path": "src/components/learn/phonics/PhonicsAlphabetPicker.jsx",
-          "sha256": "e7062be6888fd8e66a7b4d286b21966fc06510f96e7cc4e29283cdd28dc828a5"
+          "sha256": "7d2c4499db7d6838b590a4d3e01bca4dc2f8588d211b99036712c6289ce24eb8"
         },
         {
           "path": "src/components/learn/phonics/PhonicsLearningFlow.jsx",
@@ -18633,7 +18682,7 @@
         },
         {
           "path": "src/components/LearnAreaPage.jsx",
-          "sha256": "1d3457c192e266f11cdc021e01949c6be512943a23049e3632412b7d5424c7c2"
+          "sha256": "de787a0960c45ad0ab205c0bd4853866a7a1ebfc1d2ddb96a675348551e62b2c"
         },
         {
           "path": "src/components/learning/LearningTeachingCard.jsx",
@@ -18649,7 +18698,7 @@
         },
         {
           "path": "src/components/PresentPage.jsx",
-          "sha256": "531cf72686b7a3fd1cd875a6dabf6405324257eac289640ebc760b8b63adbdf9"
+          "sha256": "22b462ea2930bc4d84cfe4ce4113438425fd9424ee387ebe63fb0db56d8ad8c4"
         },
         {
           "path": "src/components/progress/IndependentProgressCheckPage.jsx",
@@ -18660,24 +18709,32 @@
           "sha256": "383993b937dc611aa23e58fdeb3568698654989ba76a9ef1204bdd1406373418"
         },
         {
+          "path": "src/components/progress/LiteracyMockHeader.jsx",
+          "sha256": "794ebdf1b89a46dfe614c3817ffa643dc9822db00905b7c81b9f50f32c345d15"
+        },
+        {
           "path": "src/components/progress/LiteracyMockImage.jsx",
           "sha256": "019e952cdae342a76d7fb29f1b8fca4adf72a3349e3a3a03d504f8f0a8b09a2d"
         },
         {
           "path": "src/components/progress/LiteracyMockPage.jsx",
-          "sha256": "de04b0424337dc9126822af8d7694111dbf2a21488abc1a2042e54530491eb41"
+          "sha256": "975c9253f28a018bb14372a39ebd024752922f33eacf46ee95068e394e2d5621"
         },
         {
           "path": "src/components/progress/LiteracyMockPassage.jsx",
-          "sha256": "89eb1458c059307fcf06469a3469b0db58a04a27900ce16afa72713d7b7f2a1a"
+          "sha256": "7774f2411056b54085aca1f93cf443d8626889b25dad8fb75513bb8a8e56f1ca"
         },
         {
           "path": "src/components/progress/LiteracyMockQuestion.jsx",
-          "sha256": "54cfd733bd4c78fbb64871278e8988ec8a7b592c1f4effe71bee06ee6ffa2292"
+          "sha256": "9fb3a8fca73eb81617b455008d367b7a581d362be98383061abe400f71029802"
         },
         {
           "path": "src/components/progress/LiteracyMockReport.jsx",
-          "sha256": "77d2e27d24439ed2c27b8af6369e08373ccad9d7e8e3d698d4d09e085028dbcc"
+          "sha256": "4702e96bf45ac709d8191d6db06f6f9ea2b6fe9f19adc8ad74cb89a218dde558"
+        },
+        {
+          "path": "src/components/progress/LiteracyMockSpelling.jsx",
+          "sha256": "0eaeecd1bd6beda461b13e535c9f53c334d5085fe9ee09d4484029ae1bb9dd09"
         },
         {
           "path": "src/components/progress/LiteracyPracticeControls.jsx",
@@ -18697,11 +18754,15 @@
         },
         {
           "path": "src/components/progress/ProgressCheckReportsPanel.jsx",
-          "sha256": "5324fa729d900cfc35167b9df234ae9f86b656258433777da725751ffb1ee216"
+          "sha256": "a8d86d1b04987e8a1bc8d66ac85a7489f7a37e9b53e9402c1c7d8d8e1ef4e318"
         },
         {
           "path": "src/components/progress/TeacherLiteracyMockPanel.jsx",
-          "sha256": "40442567b1b3c964b93f9484dfd963dc1f0f47f837aa1cbc4687edbed880e3aa"
+          "sha256": "0daa126f1364cc14857d71d9fd261b721db72bd5b7748626bd936c2ee2a9085f"
+        },
+        {
+          "path": "src/components/ProgressSafeReload.jsx",
+          "sha256": "85203db5fe68a110fdbdc168514a72aeeca51df39e6ebc324d96af0d1270960c"
         },
         {
           "path": "src/components/ProgressSyncNotice.jsx",
@@ -18817,7 +18878,7 @@
         },
         {
           "path": "src/components/reports/ElClassReportDocument.jsx",
-          "sha256": "44bb9c412d7dd5674acd5703d65f2f92980b991f2f240bfae4ee67f07f2dcd75"
+          "sha256": "e939a177614c2a1f0eba84ac0688ae4f3f5a543fe43b9643bfa1f0b6589f7d3a"
         },
         {
           "path": "src/components/reports/ElFormalAssessmentsPanel.jsx",
@@ -18833,7 +18894,7 @@
         },
         {
           "path": "src/components/reports/SimpleStudentReportViews.jsx",
-          "sha256": "402304466ed05e57735e3c30dca74599b251528f038249c869df3437696b5049"
+          "sha256": "e7b58358376f8b5979120d59ab30b7c586560d94f67940ec4e064b3fa114fc50"
         },
         {
           "path": "src/components/reports/StudentReportShell.jsx",
@@ -18845,7 +18906,7 @@
         },
         {
           "path": "src/components/reports/StudentReportViews.jsx",
-          "sha256": "ed8f8d074b9c0913757569a6b0e4856140e8443a035937188a908a7e5f4702e6"
+          "sha256": "0f44460f721c195b76af07a6ef7f82e17a2fc598d906df2b51441daa107f6ba7"
         },
         {
           "path": "src/components/reports/TeacherActivityHistory.jsx",
@@ -18893,7 +18954,7 @@
         },
         {
           "path": "src/components/StoryQuestPlayer.jsx",
-          "sha256": "d06ce4f64a07f891aebacbccb1041e267e28cb94cd9b4ff913035b3d5a08b31a"
+          "sha256": "ef31794227d9d522d4affa2ff0f89c86611fb61c65fd56ec1dab61267ffa297d"
         },
         {
           "path": "src/components/StoryQuestSpeaker.jsx",
@@ -18909,7 +18970,7 @@
         },
         {
           "path": "src/components/student-sessions/StudentSessionSetup.jsx",
-          "sha256": "77a7579c686b69df386bffe1a4fa43c7ec6315fc7215f93d5a9c5cb4735cb362"
+          "sha256": "4d111b9d84c7bac49b89b3102a1d465ab3006edf34f550c67e7bda5973563e09"
         },
         {
           "path": "src/components/student-sessions/StudentSessionSetupDialog.jsx",
@@ -18917,15 +18978,15 @@
         },
         {
           "path": "src/components/StudentAdventureMapPage.jsx",
-          "sha256": "e45f322f62edab3edd521d988da4b38b49f97e603a33608c9e272ee5d8031953"
+          "sha256": "283d46c31e661ed28922ebdbf1b98824ee3de31c655a9aafc5ffccb51fad36a0"
         },
         {
           "path": "src/components/StudentBooksPage.jsx",
-          "sha256": "51d041145faed538fe7fb11ee387a82ae855ba1b0d91ac41efacd94e2c2b9e3f"
+          "sha256": "8e99bad7e5957d9729c15d021cb25d2846359c97542952be00761c00163af36c"
         },
         {
           "path": "src/components/StudentEntryPage.jsx",
-          "sha256": "234a51fb293d956b78d83b00a045bbd7ddb87bed4fec046fcb49761f39e66e22"
+          "sha256": "a0a8841d9e87ce573983717511ce486b462e924ae8bbdae617f0374afb27925a"
         },
         {
           "path": "src/components/StudentGlassShell.jsx",
@@ -18933,11 +18994,11 @@
         },
         {
           "path": "src/components/StudentHomePage.jsx",
-          "sha256": "41dad5a7ca6c7ca48a9cd62dc9c7cb03f711593260227b316156a23a63fc74d0"
+          "sha256": "e682e4bf9e14a8b2c91ab0a742105e183752e51dce444e8bb77b5951e24d6e9e"
         },
         {
           "path": "src/components/StudentLoginFlow.jsx",
-          "sha256": "519d6409d7f471c0a88b80c793583963b03fe299f161901776d084b778a8fbd4"
+          "sha256": "a002620d9ba6ac5ec4591d026ac0ae583de32e60c4f2998de2e2f689ee38c64a"
         },
         {
           "path": "src/components/StudentRail.jsx",
@@ -18965,7 +19026,7 @@
         },
         {
           "path": "src/components/StudentStoryQuestsPage.jsx",
-          "sha256": "bee1705d4e6748163890b728e4945d31621bb46c48d20cede155d61f45b71cc1"
+          "sha256": "0a4c06c687334057624732722f90d636f2d70f5f31c490697700e304f8da8f75"
         },
         {
           "path": "src/components/StudentWelcomeGuide.jsx",
@@ -18981,11 +19042,11 @@
         },
         {
           "path": "src/components/teacher/family/FamilySharingPanel.jsx",
-          "sha256": "6cc9f012119f78160e8d59abd144e1109d45eb9d6d7f31084b519c319d617a3d"
+          "sha256": "46ee557e839c4a0a0b3405ad46a50e5e5d36e2e51ccfbe08d63fbdf2ceee86d1"
         },
         {
           "path": "src/components/teacher/InterventionLoop.jsx",
-          "sha256": "2a813775d826adae5401db4ee6f1da1a0725550427478183e98c5963e9673fcb"
+          "sha256": "b5a47002af822967119b416923724dc245954e89717f9b162a966c2a4d8906b7"
         },
         {
           "path": "src/components/teacher/LearnerDataRightsDialog.jsx",
@@ -19045,7 +19106,7 @@
         },
         {
           "path": "src/components/teacher/TeacherIntentPage.jsx",
-          "sha256": "88ae47b4b70f98dd8f82aa1b457aa22442abcdfd19525bbd0b52f73c4ea8bb90"
+          "sha256": "ebe353b2030ba8db96a6895014bda0daddd76a02a242a9c4788211a0577cd821"
         },
         {
           "path": "src/components/teacher/teacherPagination.js",
@@ -19069,7 +19130,7 @@
         },
         {
           "path": "src/components/teacher/TeacherWholeClassPractice.jsx",
-          "sha256": "3d96571fade4952fb99f74a372ec4d71e98c597cb4467201298828acbb96b99c"
+          "sha256": "aa8c6a8590c55b0da8cabead107b8fa75f70746828a81d1a526e8d805878f790"
         },
         {
           "path": "src/components/teacher/TeacherWorkflowHelp.jsx",
@@ -19105,7 +19166,7 @@
         },
         {
           "path": "src/components/teacher/wholeClassPracticeModel.js",
-          "sha256": "01ccc457b2e238f2928cc7f19b40608feb59d58c158cac7fd3d43e883c9d40f3"
+          "sha256": "8044fa01a9081e6e2a87b1a2520e129d41d646bc0a59cc5e1d3df0ccb5b04e8d"
         },
         {
           "path": "src/components/TeacherAssessmentsPage.jsx",
@@ -19121,11 +19182,11 @@
         },
         {
           "path": "src/components/TeacherStudentsPage.jsx",
-          "sha256": "60511410e9af643a47ad2f1819d720f0237491bf29db5cac87408ca1f2cb1032"
+          "sha256": "1c522ed38d80a0961b1c19a6670fc053b853c573a23945eab5f2e873dbd87713"
         },
         {
           "path": "src/components/TeacherTodayPage.jsx",
-          "sha256": "0127374a2886cd862dcc2c9d0e9b127d338941d8166887a5583b326085781199"
+          "sha256": "995e0787cc9f4246b98fb3976a5169f15007157e0364f0931e143fcace4c4b01"
         },
         {
           "path": "src/components/transfer/TransferMissionCard.jsx",
@@ -19145,7 +19206,7 @@
         },
         {
           "path": "src/components/WorksheetGeneratorPage.jsx",
-          "sha256": "ecb84f722802ecfec88c1c92228fe6df0556c93c060c057901f1aeb6659643de"
+          "sha256": "a906efc6db64e5fa378d7cb11b603e3028570bba948cc434d21ba893e304feb3"
         },
         {
           "path": "src/components/WorksheetPreview.jsx",
@@ -19153,7 +19214,7 @@
         },
         {
           "path": "src/content/appVisualAssetReviews.generated.js",
-          "sha256": "58402c9dbaff825ed7f69560d43ec41cf805e6d254a5c326b81855d57562b867"
+          "sha256": "a5cd6df91bfa60d595248f0f71f27d74e7e9ccb86deea167bbc4d95dac0f595d"
         },
         {
           "path": "src/content/assessments/curriculumReleaseBoard.generated.js",
@@ -19209,11 +19270,11 @@
         },
         {
           "path": "src/content/comprehension/additionalPassages.js",
-          "sha256": "705dd0feb03506fd8df85b03efcb9fdf4fb01d415269eba083dbf3c0d179d8fe"
+          "sha256": "e6292d421ab31ccd3514ec3594b816d2a705478d89fe9ace3766848e877d6e25"
         },
         {
           "path": "src/content/comprehension/audio.generated.js",
-          "sha256": "e70b5ef3f2cea090406e4200b0e10d3a039590bea6dae85a9c1e59734975112c"
+          "sha256": "7aae8a2d2b4f004086f08010448cf0b6d088e55a974f6245fb779febb5a8c20e"
         },
         {
           "path": "src/content/comprehension/audio.js",
@@ -19221,19 +19282,19 @@
         },
         {
           "path": "src/content/comprehension/audioManifest.generated.json",
-          "sha256": "c4632f9d044ba16f2e72738d26bb431f0fc19c17983c890fba1ffc499273270f"
+          "sha256": "f4b836cbec27e53fa4eef61898d679c9662238048718eb34a5f4f01aa6be343e"
         },
         {
           "path": "src/content/comprehension/expansionPassages.js",
-          "sha256": "de8ed2ab8ae50ee42c98d51ea2753285343423d112a062af0d5f6243d17a30d3"
+          "sha256": "e2c0cc262ff63b88940ce4e8445a4cc00a8c6bcd52e44f1d72b0cbd0729021fa"
         },
         {
           "path": "src/content/comprehension/expansionPassagesA.js",
-          "sha256": "7deec5bf0db5639c2f23e76e713b1bd33166856804e8a9aac497f29b7af2554c"
+          "sha256": "ea9613cdcebe10cc57e3cfdf4b9c4fd8fbec9fb32b496080e903fcf8d00787f3"
         },
         {
           "path": "src/content/comprehension/expansionPassagesB.js",
-          "sha256": "a3a2edf6ebddb61debd5513b69cc1c8fa360f8670eefc63a944ce8ab68a7d736"
+          "sha256": "6234fedb7ccf9c9a55ff05ec09def3534ffb724d971a149f5212d981c214d138"
         },
         {
           "path": "src/content/comprehension/groupCompletion.js",
@@ -19241,15 +19302,15 @@
         },
         {
           "path": "src/content/comprehension/passages.js",
-          "sha256": "6bd64c531d2d29598c4aaa4603aaa24c79ca10033fc53d541724d69a6bc6afd9"
+          "sha256": "33b1b3ca0897bf5acd874f76c806965f7007610947bffbc11299ba85d272bd8d"
         },
         {
           "path": "src/content/comprehension/phonics.js",
-          "sha256": "fca69c7c36d634f208179f25285489b88f5d146acd00f33341449e8bef6cb383"
+          "sha256": "779c7dcff131600307f808feee9f561504d35e3be117e2fe5cb7969968fc6cca"
         },
         {
           "path": "src/content/comprehension/pictures.js",
-          "sha256": "0f07d6bb6944972737c437bbf9198cf05706b47a3acce65417f2bee0a75aa80f"
+          "sha256": "c2db653047e993156f612f80d4e7cf7405521a4226ff783a1eca545014204087"
         },
         {
           "path": "src/content/comprehension/playback.js",
@@ -19257,19 +19318,19 @@
         },
         {
           "path": "src/content/comprehension/practice.js",
-          "sha256": "e94e39faab6c76bf47a466d9de86d40dca25069adc5ba0b164cc5091e4f8c4e3"
+          "sha256": "7a0b28e740a67f3fa97987e6e01acbc7f737c92463292fd3119ebc621e53ee49"
         },
         {
           "path": "src/content/comprehension/print.js",
-          "sha256": "088b314b517d9514f9c20c09dae251da28586db048b82af9866c851cb2780192"
+          "sha256": "780a556e93c17e06a73b081a203615233162a2a9b131424d66ce0c1e53bbb8c7"
         },
         {
           "path": "src/content/cycle-shorts/audio.generated.js",
-          "sha256": "cf46b3de3b4d6129542fbd86bb52e1caf8af369e83404a69e263eebab47a6c37"
+          "sha256": "e6e6b2ec653568b9fdc7f8a69faca86a9daef9b552870cc1b51bd620dfc9d918"
         },
         {
           "path": "src/content/cycle-shorts/audioManifest.generated.json",
-          "sha256": "25d89d653677556c64a9a15c49783106e1c4cc08a262b274bb9cd1308187483b"
+          "sha256": "7fe3df88162105375c4dbe0abdb3b0fb2e1113e72cb1cf827584bc5a54f51e2c"
         },
         {
           "path": "src/content/cycle-shorts/passages.js",
@@ -19537,7 +19598,7 @@
         },
         {
           "path": "src/copy/childCopy.js",
-          "sha256": "3b1adfbb52c258c56535033f05f2ae6d864f59c05ac07480f0c904f3e7fe1657"
+          "sha256": "a3e0112aff3a5bd64bf33fb6360d41b346e388bc0855ad0604de3402ef3685bc"
         },
         {
           "path": "src/copy/familyCopy.js",
@@ -19605,7 +19666,7 @@
         },
         {
           "path": "src/data/assessmentHistoryStore.js",
-          "sha256": "75c606421b03670629f9031d257eef8bb16e6149374910af7dc4a8e4cd831c9a"
+          "sha256": "77569785e3976e8090559e33e0ac1f40cda52b68e73827cdbda3c5a4c163ed01"
         },
         {
           "path": "src/data/assessmentImageStyleBlocklist.js",
@@ -19641,7 +19702,7 @@
         },
         {
           "path": "src/data/benchmarkObservationSummary.js",
-          "sha256": "1858427bb53b304aa206b026e8044581a88ecdf47f78deb5e2e17737d36555f8"
+          "sha256": "1e32c8853c23bbebc2d17c24fad96b9db4efc218950c37920318fb55c005ee16"
         },
         {
           "path": "src/data/blendPatternData.js",
@@ -19657,7 +19718,7 @@
         },
         {
           "path": "src/data/boundaries/classes.js",
-          "sha256": "d0209fe2049d41a510ef3a4ad2cd126d2e4cff6853f47fd5f24b88d9f939aef6"
+          "sha256": "74714ee1ca0ac6b2bd2056dc0d7f5b956b2d233305ad428020533641b283ecf3"
         },
         {
           "path": "src/data/boundaries/client.js",
@@ -19673,7 +19734,7 @@
         },
         {
           "path": "src/data/boundaries/facade.js",
-          "sha256": "cb7b7d6f3e3e24b19e885d4f6cdec7023f687e1954aa28e4365a6a70e867db66"
+          "sha256": "286d925a47202fe7b1fdd55d2780741cd133ed97c1eb069c32e0c84357c194c1"
         },
         {
           "path": "src/data/boundaries/guardians.js",
@@ -19829,7 +19890,7 @@
         },
         {
           "path": "src/data/elFormalAssessmentReportBuilder.js",
-          "sha256": "864699ccbf86f13d0d04b67116c617751f0e0430456fe638136281384d70dfc0"
+          "sha256": "ae37bb3d7404c8237162f7406526e979a85c7cca41ec88c32cf1b0e5c372e574"
         },
         {
           "path": "src/data/elSkillsBlockCycles.js",
@@ -19889,7 +19950,7 @@
         },
         {
           "path": "src/data/generated/assessmentLedaGaps.generated.js",
-          "sha256": "f56dd0ea917389b201da426dd7e413ef1f729614341dec69cc88bbdf06f16524"
+          "sha256": "dbdb40e164e2c397e8052f2454b2fe7cd2258a51b2192850aa06776d96cfed07"
         },
         {
           "path": "src/data/generated/audioChoiceKeys.generated.js",
@@ -19897,7 +19958,7 @@
         },
         {
           "path": "src/data/generated/audioFilePaths.generated.js",
-          "sha256": "e0430f607b418daad196b3dc105e9b323c4a074b0659433006a99ccc953995c0"
+          "sha256": "75f9dd05e850629130c41b262ef005cec75a1ad6c476ff0fce75d30fca883509"
         },
         {
           "path": "src/data/generated/audioGuidedReadingPaths.generated.js",
@@ -19909,7 +19970,7 @@
         },
         {
           "path": "src/data/generated/audioQuestPaths.generated.js",
-          "sha256": "c6823d18b235cb989c77ff26f9f3129f209155d751c6684fdb2d7f044a26116b"
+          "sha256": "1fcf7c852300fd1a8b914eb8d6a1dabbbed33f154ad17225576ae9f32db4a2d1"
         },
         {
           "path": "src/data/generated/cyclePracticeInstructionAudio.generated.js",
@@ -20008,6 +20069,14 @@
           "sha256": "e195cee9f57600386f941d544cbee1ee523ed8e5c56c08c010ee369a94bc5c49"
         },
         {
+          "path": "src/data/generated/literacyMockRuntimeV14.generated.js",
+          "sha256": "1d666685546f28f9080a3ed33b8531b5872f1eb4ddf5df7ba95ad9369a35d019"
+        },
+        {
+          "path": "src/data/generated/literacyMockRuntimeV15.generated.js",
+          "sha256": "f8052ad04269554816f97521b1a6b8caa66f86825916b70c0d935192a630def6"
+        },
+        {
           "path": "src/data/generated/literacyMockV1.generated.js",
           "sha256": "518685e429cd998ae92552980e89beb07fc2c6206f9fe390ef2babaf1ea1154a"
         },
@@ -20089,7 +20158,7 @@
         },
         {
           "path": "src/data/guidedReadingBooks.js",
-          "sha256": "abb446848b4bfece42b29324576e3c1c01b1b9276382a0ace677e0a2285906e5"
+          "sha256": "35243bf0e4d10d72973527513c904907f628a1594cc992f9f9b96c45e0566082"
         },
         {
           "path": "src/data/guidedReadingBridgeBooks.js",
@@ -20156,6 +20225,10 @@
           "sha256": "7f7495d60ae1ff635c56995622fb0dbcbd509528a627527bed0a3479aa611acd"
         },
         {
+          "path": "src/data/guidedReadingSentenceTimings.js",
+          "sha256": "45dfb1d2dc9d5d43cf42034169d9c6c03ca7038c6db5cf10392519752ae49c8b"
+        },
+        {
           "path": "src/data/guidedReadingSeriesBooks.js",
           "sha256": "c14ba1bff9bbe058a2cf0781c6ddfdddd714f4b00892008a37a90aabdea9e3d5"
         },
@@ -20213,7 +20286,7 @@
         },
         {
           "path": "src/data/hopAndStop.js",
-          "sha256": "b6d4b6391df3db95cad717a4421629583c988a454d388cb5e037438bbce0d2b8"
+          "sha256": "8c1387c63fce2ecce5a7c87b54d771bd02fbbc04ffabac056f7a54f83eec5e8d"
         },
         {
           "path": "src/data/importedVocabularyMediaManifest.js",
@@ -20293,7 +20366,7 @@
         },
         {
           "path": "src/data/literacyMockBank.js",
-          "sha256": "f820e6b87a84611fbe710f60b9b1029f875ed37865ce61e6c31bbc14e2656f6a"
+          "sha256": "94dc8ea1e689861e646217e4021440015b48ac39160e184256f7a6e98327c2fe"
         },
         {
           "path": "src/data/literacyMockBeginnerReadingV12.js",
@@ -20409,7 +20482,7 @@
         },
         {
           "path": "src/data/literacyMockImageDelivery.js",
-          "sha256": "87d5a0758a5373c88d15eeb2092b52b5a10102f6099c6313bc140dbedad46537"
+          "sha256": "6d43e7deabe2546b45e584a2ccd2256e1a126865bc8a0de008ec8a7993d91342"
         },
         {
           "path": "src/data/literacyMockItems.js",
@@ -20484,16 +20557,28 @@
           "sha256": "ca38f35e06df778141e641361173423a2bbbd081f46d81f1c346d121b0f9c9a5"
         },
         {
+          "path": "src/data/literacyMockReviewedComprehension.js",
+          "sha256": "989fd1b49d0d897b78f1a5b28e62cf5ab104226c5202f6113592c49b02367dfe"
+        },
+        {
+          "path": "src/data/literacyMockReviewedFoundations.js",
+          "sha256": "15c47442118d59fd5112a241f3cce8963126de5f02632b252b3bcfe367c6780e"
+        },
+        {
+          "path": "src/data/literacyMockReviewedLanguage.js",
+          "sha256": "1a2ee44ecf5c28bf26f76d39d2068abf09fae36f1ecba63a3be7c22edd34b054"
+        },
+        {
           "path": "src/data/literacyMockRuntimeBank.js",
-          "sha256": "cb7abc70fd75bbda5dc209715c8e3fca9c299be500dea866daead1058009dc92"
+          "sha256": "154794f140d10744f31c9073f23ffab5a6d5eab7cdfb326412d215c9d5becc08"
         },
         {
           "path": "src/data/literacyMockRuntimeContract.js",
-          "sha256": "99f35e7495141e7defd4ddf98efde92cc3e92f4b5b2fc583df8b32fa5e9cef35"
+          "sha256": "25f436dd3fd690c1e5098116fac6b5e5bfb2b4677da05a3682585adee3523fb9"
         },
         {
           "path": "src/data/literacyMockSessionCore.js",
-          "sha256": "9e92589226beba7109efadc5a99b82c5e4a868f37aa5c45b34456112a63fabd2"
+          "sha256": "29290d08d29cb533eb2e08bda19eebaf32114f77eaf3eb6c5dc22f353461cec5"
         },
         {
           "path": "src/data/literacyMockSkillsSourceHistory.js",
@@ -20538,6 +20623,18 @@
         {
           "path": "src/data/literacyMockV13.js",
           "sha256": "93c813a484de3d3a9542b636bafaea8fa910dc9d4f35086197583cda3e334b06"
+        },
+        {
+          "path": "src/data/literacyMockV14.js",
+          "sha256": "ec35effa264c5a78d0d587367fb290f6b8f93d25118d4fa8cf03398550f8909f"
+        },
+        {
+          "path": "src/data/literacyMockV14Items.js",
+          "sha256": "7913e699d36437717bf3fe4cfd3a6ec88d93a3cbc8c043502e5d62a5d98e74a3"
+        },
+        {
+          "path": "src/data/literacyMockV15.js",
+          "sha256": "69016e5053159988e1ae9d2589cad558595af2577731c30c47ab3996136c3779"
         },
         {
           "path": "src/data/literacyMockV4.js",
@@ -20649,15 +20746,15 @@
         },
         {
           "path": "src/data/mll/l1TransferModel.js",
-          "sha256": "aa46f7c85b61a0d0d5166d817d494cbecb49abec8244a020b3a6685c3da2a048"
+          "sha256": "fc7b6819d248d3d5943575336466e2183a630fd03ab282f966baa69f02b80bb0"
         },
         {
           "path": "src/data/mll/mllReportBuilder.js",
-          "sha256": "44884128a876f367c21daa60e7a21222d87961e585d4dfee75663b825b6b73a3"
+          "sha256": "df66a38b1a3d706d3f39e3e19366b653805d09be2facafcea95a862479813e19"
         },
         {
           "path": "src/data/mll/mllStudentProfile.js",
-          "sha256": "e96f420864f00ef643f281dad4ca2b571a846309173992364f1818df39870e3b"
+          "sha256": "5efa42e4b5b19bc8b787d88e19fc843549a20ac4ceabcd6292d519cde6d07c2c"
         },
         {
           "path": "src/data/mll/widaCanDoBank.js",
@@ -20681,11 +20778,11 @@
         },
         {
           "path": "src/data/parentAreaModel.js",
-          "sha256": "0b27a3d842b53a78b756d82e3caabffae709701f4a62f7e67dba271abe84eac3"
+          "sha256": "aaa8ba7d71588089374cea6df5a38a744b609807af5befe24ff673075cc33ed2"
         },
         {
           "path": "src/data/parentReleaseSnapshot.js",
-          "sha256": "2f97b769a23cdbee351032dbe157efa66a7eb7d40d95b7215b5fc2a830f73345"
+          "sha256": "c53af5cec6817e0248617cf1f65b38c2a838b9d66e108457e724ab1df5e18db6"
         },
         {
           "path": "src/data/phonemeAudioBank.js",
@@ -20705,7 +20802,7 @@
         },
         {
           "path": "src/data/presentDailyReading.js",
-          "sha256": "4c4ecdb774b994c46a9bb55cc0b9f44ad62bc12670af4e41e87f5978738b220a"
+          "sha256": "c24d6be9d8487f81b3a189aa5e9b653717ff59e2b0fc89817902db10d005f0ec"
         },
         {
           "path": "src/data/presentSentenceContrasts.js",
@@ -20793,7 +20890,7 @@
         },
         {
           "path": "src/data/reportAudienceTemplates.js",
-          "sha256": "33ec934fc8221e3871272be8f93d1cf08626c3ebeeecbf06d6219a6a67957acd"
+          "sha256": "1b85b9983ef00d1a70c8826b5b54759833707dce6a27a048b3f8f812e1b90c1a"
         },
         {
           "path": "src/data/reportingEvidenceModel.js",
@@ -20801,7 +20898,7 @@
         },
         {
           "path": "src/data/reportingSystem.js",
-          "sha256": "aa252fc976401bf23390be8b1f2d785633d77c54dd256f2d2ef14cc5e3171028"
+          "sha256": "ca79940bc75bb3379e64058289c29233be2143f08ccf3d470bd308d22e799819"
         },
         {
           "path": "src/data/rhymeGroups.js",
@@ -20845,7 +20942,7 @@
         },
         {
           "path": "src/data/storyQuestLedaAudio.js",
-          "sha256": "f5cba4ea3113331fada2b28d3256a26455d711ae895fae89a119d3d06ad1e63d"
+          "sha256": "340a70e69f153362f61508410cd5db41566284df07a6514b773debd16e15f0e0"
         },
         {
           "path": "src/data/storyQuestReaderCopy.js",
@@ -20857,7 +20954,7 @@
         },
         {
           "path": "src/data/studentDetailedReportBuilder.js",
-          "sha256": "77c084ae078252062f074aefa2f669214cad3ded7e5bff3fcc7757d376c8c050"
+          "sha256": "16fa09b96f6584f6c05f8accbcf5e6806f81542aec751977073fd475b04e0236"
         },
         {
           "path": "src/data/studentFocusSessionCore.js",
@@ -20869,7 +20966,7 @@
         },
         {
           "path": "src/data/studentReportingWorkspaceModel.js",
-          "sha256": "56facfdb3d35734479768ec5ed907fb47470caf0ee3af0c234ac7ec8d9a7fc25"
+          "sha256": "a7558585076b870fc3b7eccfe9e7d495f76c1508432f2b85cb98dcb040af51c9"
         },
         {
           "path": "src/data/symbolPasswordIcons.js",
@@ -21421,7 +21518,7 @@
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignController.js",
-          "sha256": "d4a36820deaf46c3b965655f4b768e2e400fcd34358f7ad09566cfa724b257bd"
+          "sha256": "c53b342190953bca5872542cab8dd3fc165537977d423c58a9690bd2413ded1c"
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignFeedback.js",
@@ -21472,8 +21569,12 @@
           "sha256": "dfc03b11cf9dd16bd816be9574e032b5214c689b834ae23ecce8a48ac1b613d4"
         },
         {
+          "path": "src/features/soundSeekers/rounded/campaignTrailView.js",
+          "sha256": "80547d7cb904db5a726ca27e3b46681cc5adf8c8af85080ad872dab5ba7ccaed"
+        },
+        {
           "path": "src/features/soundSeekers/rounded/campaignWorld.js",
-          "sha256": "02f2e8ae0f02c861a389e67b3508a4089ff54b972a64f94a2364c0cdff40add2"
+          "sha256": "bb5430c411f7c5667e4d17195668df8e37fa100298b9954475c78e2cd48a1ce2"
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignWorldLayouts.js",
@@ -21481,15 +21582,19 @@
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignWorldSurface.js",
-          "sha256": "856bfdd1576ea82de639ddda9fc80a53f49baca503f126812343d52770f9325f"
+          "sha256": "931c7f43714a7bba08bc48699ba79949924ec987b477b358c5efb7da9a93f46d"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/campaignWorldTrails.js",
+          "sha256": "1281c82487f0ba0a6003bc8e32ebb1689b4512e94f19c5b664e53358b654486f"
         },
         {
           "path": "src/features/soundSeekers/rounded/rounded-campaign.css",
-          "sha256": "1d8462863651cc5447e1cb0616a26a62a423a84a0a9844729a9cc91e76f7a66b"
+          "sha256": "6b7f339cd79cac30db3dfeb007d17abb1b81456f7bbda8b8db8d74f99e010d8e"
         },
         {
           "path": "src/features/soundSeekers/rounded/RoundedCampaign.jsx",
-          "sha256": "6de4896a1d95b7d329690ab192a6ffe973d987cac9b62b200aaa2e489d608d2c"
+          "sha256": "7d2bdde838aa05e35dcfe414f6b7d0e0fa33ab0dffe5b190168e934d03341084"
         },
         {
           "path": "src/features/soundSeekers/runtime/inputBridge.js",
@@ -21536,12 +21641,16 @@
           "sha256": "983c1243a80019fd7d9fb7a8944a3bb2fbaf98c8c152cb3cc7df6e5bf07d6166"
         },
         {
+          "path": "src/features/soundSeekers/soundSeekersEntry.js",
+          "sha256": "bc373038f224e3c6b92cd563551f8bdff9f8539fc293e04fb0a2fbfb5d274342"
+        },
+        {
           "path": "src/features/soundSeekers/SoundSeekersGame.jsx",
           "sha256": "84346b7047b4f4b55810cf6bf6c962f5d88d3a8e27aaa3c487b04b40b4cddbe1"
         },
         {
           "path": "src/features/soundSeekers/SoundSeekersRoute.jsx",
-          "sha256": "872618961a2423b55981c3fd85550968acd43980c1950d6ae3a2b5f665abde05"
+          "sha256": "f7e28a1b177afc7a728a8fdcf5df312c345648b283a661f38d0e90803a19cc26"
         },
         {
           "path": "src/features/soundSeekers/ui/ActionLayer.jsx",
@@ -21857,7 +21966,7 @@
         },
         {
           "path": "src/features/soundSeekers/WoodlandChapter.jsx",
-          "sha256": "fe7e55abdca079dfe0cb33466e9f413f79a9964e5bce24e345b8ec83466eadc5"
+          "sha256": "6f994ad8bd93fcc30047b5ff5d7199ce1829e2c180c399909e96765a003caeb9"
         },
         {
           "path": "src/features/soundSeekers/woodlandProgress.js",
@@ -21913,7 +22022,7 @@
         },
         {
           "path": "src/hooks/useStudentFocusSession.js",
-          "sha256": "2a80df2e574574ac4a90260064b4e0a14a7b1aa6fbd4b03af47269ee83afadd8"
+          "sha256": "e3c156cbb1ed11e57d13886a072f5872abf0f2dcd4d0efc738309e40a6890963"
         },
         {
           "path": "src/hooks/useStudentFocusSessionHost.js",
@@ -21933,7 +22042,7 @@
         },
         {
           "path": "src/main.jsx",
-          "sha256": "4cf7ccdfd225580e7f91ff10ff35be495d38b1145d3c9813c60c5035395e1b41"
+          "sha256": "22fa83d3586a9977b818dc9357ff3f3f7115db5708fb2c43730c98f2c9e3a18c"
         },
         {
           "path": "src/masterySystem.js",
@@ -21941,7 +22050,7 @@
         },
         {
           "path": "src/parent-area-preview.jsx",
-          "sha256": "88d1dfe1dbf1973daa8458a5cdb7140bddd1d5276f9acdc889e154d0181b8969"
+          "sha256": "d70a4f1054911b5e74456a796f12b71d4c011d8de1ac23245cdde109b87085a3"
         },
         {
           "path": "src/policy/adventureContinuation.js",
@@ -21965,7 +22074,7 @@
         },
         {
           "path": "src/policy/childLibraryPolicy.js",
-          "sha256": "8e3669ef7db880184a3b83a4b64106bf198526ba042d25d86f4d2e1575aee319"
+          "sha256": "e8b8eccc1796d508ad4ada9fa064563ec46ff538b957b99e7d39820a72d5baf3"
         },
         {
           "path": "src/policy/childMediaCapturePolicy.js",
@@ -21977,7 +22086,7 @@
         },
         {
           "path": "src/policy/childTrailPolicy.js",
-          "sha256": "3b180d143fd060cb15d61b225403a3be8f56e76f9ac219ba940d87a6e333a9ad"
+          "sha256": "bd3a546615f4119704ae6bf7e0fa3963b21cbcaf3aa37e5fc14fd5952c28355b"
         },
         {
           "path": "src/policy/cyclePracticePolicy.js",
@@ -22041,19 +22150,19 @@
         },
         {
           "path": "src/policy/literacyExperiencePolicy.js",
-          "sha256": "0ff5768bd5bf61ef1cde31c53c696609f4e14bd44e6f0fb0c3a875fd180db1c6"
+          "sha256": "4e2fb51fb643d791c782fff22a9b571190bff6b9d2c1f37db81e52b6399153fd"
         },
         {
           "path": "src/policy/literacyItemEligibility.js",
-          "sha256": "c1d72ab6d69ae2c0715d1a5a7aeebf41cd5716d05206661750c75e2212be51d6"
+          "sha256": "fbce12cb75be7b1b5b197d3c7e928f5eb02384a540349dcabe23214a3b0b08fb"
         },
         {
           "path": "src/policy/literacyMockAdaptivePolicy.js",
-          "sha256": "b6ca17d8fe5e443cb8bc96c46dd229b50d66a820406e9493b7024ff894a945dd"
+          "sha256": "f09b0653c7e6194dda5edc8aa91051dc88a1e66f4900e6a727d52e6ead41047f"
         },
         {
           "path": "src/policy/literacyMockBeginnerVocabulary.js",
-          "sha256": "dcd52b412dbcef6217f7dfc82f9599f2f222fa7abbfe69799bdefbd9976b9459"
+          "sha256": "c25ed0a22404efe4d3088225c5d54c47384eb92616924b411250db38eb693632"
         },
         {
           "path": "src/policy/literacyMockBlueprint.js",
@@ -22061,11 +22170,15 @@
         },
         {
           "path": "src/policy/literacyMockBoundaryPolicy.js",
-          "sha256": "9226bdf84718f6c6f32da2e9cf33df43f6ee135cf35fe5a21c7aeaf02d4ae134"
+          "sha256": "13c1271926c91b860c87cb6c557ba4496dce865d25be4f11879e16f3e75b183f"
         },
         {
           "path": "src/policy/literacyMockBoundaryV9.js",
           "sha256": "89300c7c15a394ffe0b5507f2a9b65ba7c5fc8777f81d499260ac92569c11a90"
+        },
+        {
+          "path": "src/policy/literacyMockContinuousRouting.js",
+          "sha256": "f681423dd997290db1af59b2cf9e79ea71c30df193f1a92888883fc0ab1b570f"
         },
         {
           "path": "src/policy/literacyMockDemandV10.js",
@@ -22097,11 +22210,15 @@
         },
         {
           "path": "src/policy/literacyMockProgressionV11.js",
-          "sha256": "240be97d54c95365747f05a857088cabbef65a830a523c9fc6badc27b89aa6a9"
+          "sha256": "4384ec8d23ce9e8a02d71ad6bf2d3eb847fc0874bdda1c9c45a8a969a7c084ab"
         },
         {
           "path": "src/policy/literacyMockQuestionLimit.js",
-          "sha256": "5a8a8e92be1358f6dcf4a8b25dcd722db67decb908f1846fe3de89f8d4e710dc"
+          "sha256": "b1c7cf0baf50f988cae7b0d4ae01a5ec4fa619ca82c2aada0bc0a20b0cf22cde"
+        },
+        {
+          "path": "src/policy/literacyMockReviewedDemand.js",
+          "sha256": "3e09baa480bde1264029efb3b57659410457e95bd51658e1156425d4bcb5b28f"
         },
         {
           "path": "src/policy/literacyMockRhymeDemandReview.js",
@@ -22113,7 +22230,7 @@
         },
         {
           "path": "src/policy/literacyMockVersions.js",
-          "sha256": "2d1d66b583dd9ff772a7e9d6161272097e17b6f5a5d35fe91c657b8c076ab9f0"
+          "sha256": "90509c5a84c59ef39c42859d3713c416608f40f5aa4811732be79f270c787dc4"
         },
         {
           "path": "src/policy/literacyPracticePolicy.js",
@@ -22129,7 +22246,7 @@
         },
         {
           "path": "src/policy/mllLanguagePolicy.js",
-          "sha256": "f4d64390bb42ef400a170f1d5397c2ede50cd986b235151d1aaa20eafd4842bf"
+          "sha256": "a44bb9567df003d5f7a428a456d889e0e9cb2abf9fab0e1fff582ee74a594567"
         },
         {
           "path": "src/policy/outcomeIndependence.js",
@@ -22161,7 +22278,7 @@
         },
         {
           "path": "src/policy/skillStatusPolicy.js",
-          "sha256": "2689980ae7514088c9b69153aada6eafd1b95cb205293c9c2e74b76454dca9ab"
+          "sha256": "18415a04e40aed817dcd61e75b683849642374c05e24b390d51841b348e1308b"
         },
         {
           "path": "src/policy/studentDeviceMatrix.js",
@@ -22225,7 +22342,7 @@
         },
         {
           "path": "src/rounded-campaign-preview.jsx",
-          "sha256": "c9a1180404d0418678d5ce203fc2c86fccaf8053983ced6182c8245d05fe7dd7"
+          "sha256": "522cf68fa6f75b887d8dc9646d1023ddf3aae1b5db02d357f7501e0496583081"
         },
         {
           "path": "src/skillDomains.js",
@@ -22261,7 +22378,7 @@
         },
         {
           "path": "src/styles/adventure-woodland.css",
-          "sha256": "e2139f6c30007403b2fc5346ea5b56a09ebfa410120e518e0891c91d6a1ad2b0"
+          "sha256": "095e4a5cfaff317fc998bd248e04fd3554e977d343073bcb3f6a1f794b629752"
         },
         {
           "path": "src/styles/arcade-dark.css",
@@ -22281,7 +22398,7 @@
         },
         {
           "path": "src/styles/books-gallery.css",
-          "sha256": "59dcb97810638d4bd800f883e0a6a16ac62743d3f2e470991811df620745e81c"
+          "sha256": "775c03eba9ddd3cd5180ad183ede17f17f47d43428ede01476eb6896ffd1bb06"
         },
         {
           "path": "src/styles/buddy-reader.css",
@@ -22289,7 +22406,7 @@
         },
         {
           "path": "src/styles/child-browse.css",
-          "sha256": "ea76817916562df6f7973a89c67762ede65e17eac099c28ebaebebb38cb314aa"
+          "sha256": "308a1f67df25f9a780e051af5906a11b1c4282d9c857826f182199e0e205e878"
         },
         {
           "path": "src/styles/child-hub-shell.css",
@@ -22329,7 +22446,7 @@
         },
         {
           "path": "src/styles/hop-and-stop.css",
-          "sha256": "97059d7f5cca6aae355e2a217accab3a9cc5295cc5dab43b1fe833abc7ebc23c"
+          "sha256": "8a65db658fe92ea9e0a4ceafa9da0d06713325b9ef3fe4b687e549575145b347"
         },
         {
           "path": "src/styles/kids-glass.css",
@@ -22337,11 +22454,11 @@
         },
         {
           "path": "src/styles/kids-home.css",
-          "sha256": "16c9f17394dd85cdbb2b2d7254cfb2fb28132c789d78245bdbaf952a2f08b41d"
+          "sha256": "32d781d7585b012fb3a02c2493c3771b02d52976b33cb62cf8aa84aab6573d67"
         },
         {
           "path": "src/styles/kids-library.css",
-          "sha256": "7362a8ad96640eb1ba05a8a9c06cfc0508df1293c917ab70a2bc11445dabf2c2"
+          "sha256": "f20a075527552ece8e027085c685107c86597f864dcbf0a716e965662bcdc780"
         },
         {
           "path": "src/styles/kids-trail.css",
@@ -22373,7 +22490,7 @@
         },
         {
           "path": "src/styles/literacy-mock.css",
-          "sha256": "d79335b781c84a41e31c7636dccb579923f67045e1e099b98a475f911133ac0c"
+          "sha256": "f6f6cc1311884501163915e9e0e0f23691d434389869550a958b6433ddb2a6a7"
         },
         {
           "path": "src/styles/literacy-practice.css",
@@ -22409,7 +22526,7 @@
         },
         {
           "path": "src/styles/parent-auth.css",
-          "sha256": "e5f269a6e42947d54e454aa3f028f1564214175ef937b787c5f1402535e82ddd"
+          "sha256": "5f24fad1dd7200decc6874fd1b2d5dbc2e2c19f28db225296e2d9977d85e3624"
         },
         {
           "path": "src/styles/phonics.css",
@@ -22461,7 +22578,7 @@
         },
         {
           "path": "src/styles/skills-practice.css",
-          "sha256": "8f438279cec9488f20a74acac6a3c10d07a5c5d0289c122e66ea4d216f7222ef"
+          "sha256": "08c2f2d8c0200dc2570c499e789a7b0e34924e9d397e65beff2eb7085fb60dd7"
         },
         {
           "path": "src/styles/student-reports.css",
@@ -22493,7 +22610,7 @@
         },
         {
           "path": "src/styles/teacher-whole-class-practice.css",
-          "sha256": "a51e75c5f3f446b96de33e81211e15b9e109c0da085d346ef1c2d1e9f8c630db"
+          "sha256": "facc426935dd595e9f81ab05a75b5c6da659e4e46fe456da12b83164cca1b222"
         },
         {
           "path": "src/styles/teacher-workflow-focus.css",
@@ -22521,11 +22638,11 @@
         },
         {
           "path": "src/teacher-a11y-preview.jsx",
-          "sha256": "01824257942637bb259cc8b875b287a0cd24733797100d0652363a684496b598"
+          "sha256": "75e22ced9ecb95f6f0506737803fca67f458263d2b20d1d11214c6a0c9fc0563"
         },
         {
           "path": "src/teacher-session-simplicity-preview.jsx",
-          "sha256": "56d19db1f1c03ee5330f0f6931b219a29428dcc1fa516ac9b7ace4896fec29a2"
+          "sha256": "152d01d7f6eeab8401b0c293416a8f2fee6c7fd62f16e3eda96c9a1c0d337391"
         },
         {
           "path": "src/utils/actionFeedback.js",
@@ -22805,7 +22922,7 @@
         },
         {
           "path": "src/utils/elBenchmarkAssessmentScoring.js",
-          "sha256": "4727a947952449bf3c404745d72ab0796fd1fe38ec09eefcc63236b39e0d4a0e"
+          "sha256": "f9116527e52c73d57be4610665543ab7ea0d6130fdd491e5e24aa146e5454a97"
         },
         {
           "path": "src/utils/elLetterKnowledgeSummary.js",
@@ -22841,7 +22958,7 @@
         },
         {
           "path": "src/utils/exportElAssessmentExcel.js",
-          "sha256": "fceacbfbbdfcddd51cf6dde28086f55df1adb4a506c1939437e3e9648509b88b"
+          "sha256": "e61c357604ffbd4400e4d7b14234b15ef7f402c0389c611c9b1473310349aad7"
         },
         {
           "path": "src/utils/exportElAssessmentSimple.js",
@@ -22849,7 +22966,7 @@
         },
         {
           "path": "src/utils/exportGuidedReadingCompletionExcel.js",
-          "sha256": "0bffd20a0ca4ff65e6bf0d45790e35da9f95bd94d8ce1f6cd128b752a26c226b"
+          "sha256": "f5b29dac17c6ab3f8ba45f6b5a14b8afbe8c803a1f8e6c89c74f8469dfbefd1d"
         },
         {
           "path": "src/utils/exportMllReportExcel.js",
@@ -22857,7 +22974,7 @@
         },
         {
           "path": "src/utils/exportProgressCheck.js",
-          "sha256": "be896dd154d3b2736b6b45acbbd8ddbdd4ccee7c85c45f471daf5b43ed3ac7f3"
+          "sha256": "b4dd7eca1e7b16b5276e1bb768eacb6e87019f7bfbb8cc6f15dc85066ba44855"
         },
         {
           "path": "src/utils/exportProvenance.js",
@@ -22881,7 +22998,7 @@
         },
         {
           "path": "src/utils/exportStudentReportWorkbook.js",
-          "sha256": "f9759ad5b14ee2164db709f25d188e8ed7d7d75f9ade7984fb6b2c857356abe1"
+          "sha256": "c0cc96042bb751770eb5c3e4a79762a7cd52f4918cf0e53b1217cecfa50cb52b"
         },
         {
           "path": "src/utils/exportStudentWorkspaceCsv.js",
@@ -22921,7 +23038,7 @@
         },
         {
           "path": "src/utils/guidedReading/bookmark.js",
-          "sha256": "5358705f6b95b271302bcc2f3e868a19b50ea05ab5f6dc10a08d634d91fdc1b0"
+          "sha256": "17e145a8743c9fc2cf76657f3318c3bd5d69297256ea2998e383a53d0bfc3020"
         },
         {
           "path": "src/utils/guidedReading/bookPdf.js",
@@ -22941,7 +23058,7 @@
         },
         {
           "path": "src/utils/guidedReading/completionPolicy.js",
-          "sha256": "ba03c5dff95de105d6e6d43659d709196cca243abde7943e2258db7f4402c9f2"
+          "sha256": "a53025cfbfc0f6053cc43ca79da91dfaf4cf9ebf60464ab1f564efd4943c6042"
         },
         {
           "path": "src/utils/guidedReading/coverRenditions.js",
@@ -22964,6 +23081,10 @@
           "sha256": "903a859b0da9307f8af16457abd9cebd71e1f527347275924dfae0f4641b015d"
         },
         {
+          "path": "src/utils/guidedReading/followAlong.js",
+          "sha256": "81eed1572d1dde8337bad70497d6cfd0467da8078df481e61b630006b726b274"
+        },
+        {
           "path": "src/utils/guidedReading/mediaVersion.js",
           "sha256": "e415318d3a41dee3e7756bab9790fe945349591c5d7fc27fd53153d0528a2db3"
         },
@@ -22973,7 +23094,7 @@
         },
         {
           "path": "src/utils/guidedReading/phonicsPageAnalyzer.js",
-          "sha256": "bb9749413484c0c37ab501c6b15e51721191e4a9663d285375b9df14e658c5ee"
+          "sha256": "ba92108c9da9f5f3e194312bef718bbaf84987f025a67594a38b664c441f651d"
         },
         {
           "path": "src/utils/guidedReading/readAloudPacing.js",
@@ -22989,7 +23110,7 @@
         },
         {
           "path": "src/utils/guidedReading/recommendBooksForStudent.js",
-          "sha256": "1c0fdfccee16a6ce4f340b3ddb69a0c7b449b52c58c23f4afe79b74441c881dc"
+          "sha256": "782823e9444e8976464b07efe5964159cea40470cfb0c2b9a40d60b7aa856805"
         },
         {
           "path": "src/utils/guidedReading/runtimeBooks.js",
@@ -22997,7 +23118,7 @@
         },
         {
           "path": "src/utils/guidedReading/textMetrics.js",
-          "sha256": "0d06be96003060e9e8f48be31ac10827a8fb5230dc7fc712d502bf3d8cbf9a87"
+          "sha256": "697892872d53d6e55f964e3196d011c862b33eded7e95542dbe3f1e43e3880f6"
         },
         {
           "path": "src/utils/hollowEconomy.js",
@@ -23041,7 +23162,7 @@
         },
         {
           "path": "src/utils/lazyWithRetry.js",
-          "sha256": "91b49bc111b8c64855a22a7bf3561642883a71aa82fdb8547bf5cb0c2f357453"
+          "sha256": "c6807f0352a0f517c9b8c7e496dada0559e026193715b3ab9e0266f394235d45"
         },
         {
           "path": "src/utils/learnGamesAudio.js",
@@ -23089,7 +23210,7 @@
         },
         {
           "path": "src/utils/literacyMockBoundaryPlanner.js",
-          "sha256": "6d9d31d432fa47c85753179850a42b13a72b9f912a8f6696ec9c393494fa3146"
+          "sha256": "80d3f760085004d63372ce2088150b8764b7d8424c50aea923685b9991ca7ab6"
         },
         {
           "path": "src/utils/literacyMockCollectionNotice.js",
@@ -23100,20 +23221,24 @@
           "sha256": "21e0c110d0163b8f49e2b6b1823c3e906bc18f81bbb0edb936f74ab690d00a0a"
         },
         {
+          "path": "src/utils/literacyMockFocusCache.js",
+          "sha256": "d3b4a010e0a712cf71f74eb5cb8631729f561218d40487595a4cd254ca4cb3d5"
+        },
+        {
           "path": "src/utils/literacyMockNarration.js",
-          "sha256": "4a84d45974d1eb782f2cdf471b8de08f995bb25221c6061f719e3e1df41269e9"
+          "sha256": "b8d36a90e9c1913f1e15be121a2cd89a0012cedd48ec22c75412d71ea49a392d"
         },
         {
           "path": "src/utils/literacyMockOfflineMedia.js",
-          "sha256": "eb4f532ca9b7b59c34e4a26ef6366cc7b3199c7acf38f4a0b77360e0f05dc269"
+          "sha256": "793385eae871988650cd188c0a896280af23fd6da47ac752e61412f19a7b61d1"
         },
         {
           "path": "src/utils/literacyMockOutbox.js",
-          "sha256": "2d8480a737924d3afcbe0bba7c125f075a5722458cdd2e7b4c5137dabe562bc9"
+          "sha256": "6e8b3422bd16e1393a62ab4d531dd1d30ff33757ccd41d3100fe6db89457c8c2"
         },
         {
           "path": "src/utils/literacyMockPlanner.js",
-          "sha256": "ebf373d314e754dde0df655681238c99932c7583dd78aeaf2b903dc4c4563503"
+          "sha256": "7972c367ad3e95c7757a324d257b0b06ceea917df658d4fabd46785455a82bdb"
         },
         {
           "path": "src/utils/literacyMockReadiness.js",
@@ -23121,11 +23246,11 @@
         },
         {
           "path": "src/utils/literacyMockReport.js",
-          "sha256": "e8bfb45908a635f9117c6338c102565a85bd34ea17f6d361525d7157adffc939"
+          "sha256": "80ba62d80876d05d7949863472596beddb1a1ab43433a927422d8a72bcfa761c"
         },
         {
           "path": "src/utils/literacyMockResponse.js",
-          "sha256": "70b53a4d7d7ebbd82de5abaee3bee4066e2f7c526653be2b23d4a4eb1016e0e9"
+          "sha256": "7706a6a89c7e93f840e8e145c31b270b946514f288ba39ae14f2e8f9fb61e186"
         },
         {
           "path": "src/utils/literacyMockRetakePool.js",
@@ -23137,7 +23262,7 @@
         },
         {
           "path": "src/utils/literacyMockWorkingSummary.js",
-          "sha256": "8c045148fe7199e9952d4cb8b86a03ae594b76c0900799549443479736030edd"
+          "sha256": "6160ca8a6f5d426a0b67daeb8184a2cfb18e8008c6182b60b9e82f521696ae55"
         },
         {
           "path": "src/utils/literacyPracticeAssignment.js",
@@ -23185,7 +23310,7 @@
         },
         {
           "path": "src/utils/mockAudioPreparation.js",
-          "sha256": "de703186cd0017546f151ddacc9a8027a021e2c70a87d5e88c89205e4b696dee"
+          "sha256": "a5ab332f859d3cce6d8b4698a7f9cedd874c3e982763245aa02be0d252ad4bb2"
         },
         {
           "path": "src/utils/mockExecutableCache.js",
@@ -23245,11 +23370,11 @@
         },
         {
           "path": "src/utils/present/presentationBuilder.js",
-          "sha256": "298d1d7996371d044e70fb9765951a84edf61600596a485f96dbfbaf68ecf214"
+          "sha256": "2bcc4f7dd453e0c95d0b6b89435ac800c68b65a77d55b25013139df765f6f257"
         },
         {
           "path": "src/utils/present/presentationClassGames.js",
-          "sha256": "221e57a77482cc47c7db321d63556923b2eaaa03406b54876a314b1e9a012ab0"
+          "sha256": "48ce3b24dd8ac798f13c3bfd2d5ca23e3696df335a453b38845d8f54f1b077fc"
         },
         {
           "path": "src/utils/present/presentationCycleShorts.js",
@@ -23257,7 +23382,7 @@
         },
         {
           "path": "src/utils/present/presentationLanguage.js",
-          "sha256": "71f0282880efc3281e6a059ff040feb52c9a74a32bc7b515fd4deebe67f06c3c"
+          "sha256": "d9c9d990c93cc6a840418123f83919548b95ae603f77d9db9ba35f390f6e37aa"
         },
         {
           "path": "src/utils/present/presentationPhonology.js",
@@ -23265,15 +23390,19 @@
         },
         {
           "path": "src/utils/present/presentationPowerPoint.js",
-          "sha256": "f51d7f52c21b5544c9bf4f04b8012a26df938b71decbfc2a9b41da1730db27a7"
+          "sha256": "8ff0ae93d461a98027099e90de53b3ec6c2a2d253ea1f1302f30c91e8a6db594"
         },
         {
           "path": "src/utils/present/presentationPowerPointPlan.js",
-          "sha256": "1f0d87658f2a8f1ff342d48c1359d1aa8b844f0181f0de2d1579ec11d2e290cc"
+          "sha256": "185834979a8b1a56c058d1c642049494f555208d2ee077b59e86e986965709e0"
         },
         {
           "path": "src/utils/present/presentationSentenceRounds.js",
           "sha256": "4189fa5b2c5cb6db65127fb59a8281f33ee4734238c3b2cea43db4b859758518"
+        },
+        {
+          "path": "src/utils/present/presentationViewport.js",
+          "sha256": "5fd0302d1edacb03816c39539a3bd97fc82734b892bf01ca036bd970b85b9e04"
         },
         {
           "path": "src/utils/present/presentWorkspace.js",
@@ -23297,11 +23426,15 @@
         },
         {
           "path": "src/utils/progressMerge.js",
-          "sha256": "737b947686768b08e74fbe6f063f70f68dd297b4cfa22f7f7bf0192606b330cf"
+          "sha256": "f7e5087d6664702d451ffa819383983778f559a9784ba02118e797fc1ad62131"
         },
         {
           "path": "src/utils/progressQueue.js",
-          "sha256": "45231414d33b080e287510b74a7cf7c0c432f16762f04b4cee3e75d651e446b7"
+          "sha256": "a2fca744bd7cb0d82207f263b4509e6ae5d5a04800b2665033a5ba6da6ce5a9e"
+        },
+        {
+          "path": "src/utils/progressReloadGuard.js",
+          "sha256": "bc6ae86f15f41501e04ca20c00826ebdfe6062fa95f438e89fb6f0c1e6ed4944"
         },
         {
           "path": "src/utils/progressStorageCodec.js",
@@ -23309,7 +23442,7 @@
         },
         {
           "path": "src/utils/progressSync.js",
-          "sha256": "ac37700fa55711e3ef008f1224ac4da87930c505fe63c83ebd9010cd5509edfe"
+          "sha256": "75059cdb45958b0376dea58191fc04439bab400ff1d2108b3b039c3ca9af5845"
         },
         {
           "path": "src/utils/progressTestRouter.js",
@@ -23564,6 +23697,10 @@
           "sha256": "5632af270ee9eed76837fd5b0246a0d1dadafed36d40f63644d62164acc259ec"
         },
         {
+          "path": "src/utils/shortVowelTeachingSequence.js",
+          "sha256": "77de713f0c88b64ba8403537b3b5c6edb3dcce43084517a64789d3b3344d2917"
+        },
+        {
           "path": "src/utils/skillsPracticeModel.js",
           "sha256": "0e9405c93276173211736ce361beff1f24908d992a3e40fbd2759857f1face3c"
         },
@@ -23641,11 +23778,11 @@
         },
         {
           "path": "src/utils/storyQuestProgress.js",
-          "sha256": "a7a7399a264aafe493de404940d9182c78e09290c313ca4ac5be591210edf1ec"
+          "sha256": "217e587ce5867c3cbd056f3e891a32fb93a71eeff42fee8813a335c1421e1a73"
         },
         {
           "path": "src/utils/storyQuestRoutes.js",
-          "sha256": "de8e12dbde366df15d280d6a06d7cb27abca71d2448fa9b015cf601eb1a06150"
+          "sha256": "1363f24c9ca4420a255b0755a6ef2584ab19b95748702e3fa443958d4f141efe"
         },
         {
           "path": "src/utils/studentProfile.js",
@@ -23721,7 +23858,7 @@
         },
         {
           "path": "src/utils/towerTumbleMotor.js",
-          "sha256": "9a8f49ebbb923176d3cae94fd96d2ab09b4a4a6b1db325389669ad7b98066900"
+          "sha256": "073cd7bc0cb4f1e41c3a2c08dc73999a6824794409f5da38d6626574360c162f"
         },
         {
           "path": "src/utils/towerTumbleRules.js",
@@ -23749,7 +23886,7 @@
         },
         {
           "path": "src/utils/treasureTrail.js",
-          "sha256": "5569a93cfcae80abb0e4d76fc8d12a2c129fe93c659bcf5c5684b9812f60d559"
+          "sha256": "f0a3c8ced23bdd0752d2f104f7091525f0bb29c36efd572d89ef8bd0d5e654c0"
         },
         {
           "path": "src/utils/usageObservation.js",
@@ -23832,7 +23969,7 @@
       },
       {
         "path": "tools/appVisualReviewInventory.mjs",
-        "sha256": "a99228bcd1a5d60dd8f5eabbcb238e5d6e0dacdc921d3073f60605bfc34ee85c"
+        "sha256": "08a4d87089e4121a507927cda0264b6206671d2274f1e0625e80a1987fb2aa4e"
       },
       {
         "path": "tools/checkAppVisualReview.mjs",
@@ -23840,7 +23977,7 @@
       },
       {
         "path": "tools/auditFiniteImageBindings.mjs",
-        "sha256": "436b63e65fff6bc9f9a4be4016a0cde7c492b47a2e6243b57d917c675336865b"
+        "sha256": "efbfaaa98a339d53ca11411911694f55e946d19f31ecdf01bb827c4cd7c8ebb5"
       },
       {
         "path": "tools/lib/inactiveImageRetirement.mjs",
@@ -23852,17 +23989,17 @@
       },
       {
         "path": "tools/manifests/app-visual-historical-review-sources.json",
-        "sha256": "0ac54ef37dab5bf18a295180e0f3ba6ae4a81d5b50bef1ced84fb253d239fe57"
+        "sha256": "9f7421106aea16542c7556d0a052dea6cee97c46c04d221e3b97d579f8ddf62c"
       }
     ],
     "policies": [
       {
         "path": "src/policy/literacyItemEligibility.js",
-        "sha256": "c1d72ab6d69ae2c0715d1a5a7aeebf41cd5716d05206661750c75e2212be51d6"
+        "sha256": "fbce12cb75be7b1b5b197d3c7e928f5eb02384a540349dcabe23214a3b0b08fb"
       },
       {
         "path": "src/policy/literacyMockVersions.js",
-        "sha256": "2d1d66b583dd9ff772a7e9d6161272097e17b6f5a5d35fe91c657b8c076ab9f0"
+        "sha256": "90509c5a84c59ef39c42859d3713c416608f40f5aa4811732be79f270c787dc4"
       },
       {
         "path": "src/data/assessmentImageStyleBlocklist.js",

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "snapshots": {
     "guidedReading": {
-      "sha256": "4a74b2c9616035a023360043d5bfd4f2f5190e1c4525bfcce96e14ae5005add5",
+      "sha256": "4e4526ffc72a870155b21fc1c730201ffc9f4baafad7d5e666b5d923c4001822",
       "sheetNames": [
         "Report summary",
         "Summary",
@@ -12,11 +12,11 @@
         "About this report",
         "How figures are worked out"
       ],
-      "rows": 39,
-      "cells": 186
+      "rows": 40,
+      "cells": 194
     },
     "studentEl": {
-      "sha256": "d23a08aad8b88fa05be222b2c2ae99e70479b20f87940c1a486aa650a4f51e1a",
+      "sha256": "56f39f78c74e7266b4baf14c748a45e6a59dca5bcb01fd14d4abad958535f457",
       "sheetNames": [
         "Student Summary",
         "Letter Names & Sounds",
@@ -30,10 +30,10 @@
         "How figures are worked out"
       ],
       "rows": 110,
-      "cells": 1493
+      "cells": 1499
     },
     "classEl": {
-      "sha256": "26cf9b70532664ebafa5d158f87e612cf95d91d23983e3ae82dc46c5ecba4505",
+      "sha256": "1935e684fe19bf0e029a28ee8e4b570c2cbcb65e618c90db48aa9cca7c8b6a96",
       "sheetNames": [
         "Class Summary",
         "Letter Sound Class Matrix",
@@ -47,7 +47,7 @@
         "How figures are worked out"
       ],
       "rows": 116,
-      "cells": 1399
+      "cells": 1409
     }
   }
 }

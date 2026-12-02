@@ -1,4 +1,10 @@
 import { expect } from "@playwright/test";
+import { withRepairedGuidedReadingImageVersion } from "../../../src/utils/guidedReading/mediaVersion.js";
+
+export async function expectGuidedReadingPageImage(image, canonicalPath) {
+  const expectedPath = withRepairedGuidedReadingImageVersion(canonicalPath).split(/[?#]/u, 1)[0];
+  await expect.poll(async () => (await image.getAttribute("src"))?.split(/[?#]/u, 1)[0]).toBe(expectedPath);
+}
 
 // Opening word help can reduce the reading area after the initial page fit.
 // Check the actual printed words, including both ends of a scrolled text box.

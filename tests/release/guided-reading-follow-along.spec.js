@@ -1,0 +1,170 @@
+import { expect, test } from "@playwright/test";
+import { GUIDED_READING_SENTENCE_TIMINGS } from "../../src/data/guidedReadingSentenceTimings.js";
+import { GUIDED_READING_SMALL_STEPS_BOOKS } from "../../src/data/guidedReadingSmallStepsBooks.js";
+import { getGuidedReadingWordProductionAudioPath } from "../../src/utils/guidedReading/readAloudPolicy.js";
+
+const matBookId = "small-steps-01";
+const activeSentence = ".guided-sentence--narrating";
+
+async function openReader(page, bookId, mode = "student") {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function playGuidedReadingAudio() {
+      window.__guidedReadingPlayingAudio = this;
+      return play.call(this);
+    };
+  });
+  await page.goto(`/preview/guided-reading-preview.html?book=${bookId}&mode=${mode}`);
+  return page.getByRole("region", { name: /full-screen reader/ });
+}
+
+async function chooseFollowAlong(reader) {
+  const more = reader.getByLabel("More reader controls");
+  await more.click();
+  const toggle = reader.getByRole("button", { name: "Follow along", exact: true });
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect(toggle).toBeInViewport({ ratio: 1 });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await more.click();
+}
+
+async function moveAudioToSentence(page, timing, sentenceIndex) {
+  const [start, end] = timing.intervals[sentenceIndex];
+  await page.evaluate(seconds => {
+    window.__guidedReadingPlayingAudio.currentTime = seconds;
+  }, (start + end) / 2);
+}
+
+test("page narration follows the chosen sentence and keeps its pause, replay and stop controls", async ({ page }, testInfo) => {
+  const reader = await openReader(page, "small-steps-02");
+  const progress = reader.getByRole("status", { name: "Reading progress" });
+  const next = reader.getByRole("button", { name: "Next page", exact: true });
+  for (const number of [2, 3, 4]) {
+    await next.click();
+    await expect(progress).toHaveText(new RegExp(`Page ${number} of`));
+  }
+
+  const hearPage = reader.getByRole("button", { name: "Hear this page", exact: true });
+  const stopPage = reader.getByRole("button", { name: "Stop page audio", exact: true });
+  const pause = reader.getByRole("button", { name: "Pause", exact: true });
+  const resume = reader.getByRole("button", { name: "Resume", exact: true });
+  const text = reader.locator('.guided-page-layout[data-page-number="4"]').getByLabel("Page text", { exact: true });
+  const timing = GUIDED_READING_SENTENCE_TIMINGS["small-steps-02"][4];
+
+  await hearPage.click();
+  await pause.click();
+  await moveAudioToSentence(page, timing, 0);
+  await expect(reader.locator(activeSentence)).toHaveCount(0);
+  await expect(reader.locator(".guided-page-listening")).toBeVisible();
+
+  await chooseFollowAlong(reader);
+  await expect(text.locator(".guided-sentence").nth(0)).toHaveClass(/guided-sentence--narrating/);
+  await moveAudioToSentence(page, timing, 1);
+  await expect(text.locator(".guided-sentence").nth(1)).toHaveClass(/guided-sentence--narrating/);
+  await expect(reader.locator(activeSentence)).toHaveCount(1);
+  await expect(resume).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("follow-along-paused.png") });
+
+  await stopPage.click();
+  await expect(reader.locator(activeSentence)).toHaveCount(0);
+  await hearPage.click();
+  await pause.click();
+  await moveAudioToSentence(page, timing, 0);
+  await expect(text.locator(".guided-sentence").nth(0)).toHaveClass(/guided-sentence--narrating/);
+  await resume.click();
+  await expect(pause).toBeVisible();
+  await expect(text.locator(".guided-sentence").nth(1)).toHaveClass(/guided-sentence--narrating/);
+  await page.evaluate(() => window.dispatchEvent(new Event("lp-stop-child-audio")));
+  await expect(hearPage).toBeVisible();
+  await expect(reader.locator(activeSentence)).toHaveCount(0);
+});
+
+test("whole-book narration switches exactly to the next page's cues and yields to word help", async ({ page }) => {
+  const reader = await openReader(page, matBookId);
+  const progress = reader.getByRole("status", { name: "Reading progress" });
+  const firstPage = reader.locator('.guided-page-layout[data-page-number="1"]');
+  const secondPage = reader.locator('.guided-page-layout[data-page-number="2"]');
+  const timings = GUIDED_READING_SENTENCE_TIMINGS[matBookId];
+  await chooseFollowAlong(reader);
+
+  await reader.getByLabel("More reader controls").click();
+  await reader.getByRole("button", { name: "Hear the whole book", exact: true }).click();
+  await expect(firstPage.locator(activeSentence)).toBeVisible();
+  await page.evaluate(() => {
+    const audio = window.__guidedReadingPlayingAudio;
+    audio.currentTime = audio.duration;
+  });
+  await expect(progress).toHaveText(/Page 2 of/);
+  await expect(secondPage.locator(activeSentence)).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.__guidedReadingPlayingAudio.currentSrc))
+    .toContain(timings[2].audioPath);
+
+  await secondPage.locator(".guided-word").first().click();
+  await expect(reader.getByRole("button", { name: "Hear this page", exact: true })).toBeVisible();
+  await expect(reader.locator(activeSentence)).toHaveCount(0);
+  await expect(progress).toHaveText(/Page 2 of/);
+});
+
+test("starting Follow along interrupts pending word audio without hiding real playback errors", async ({ page }) => {
+  const matPage = GUIDED_READING_SMALL_STEPS_BOOKS.find(book => book.id === matBookId).pages[0];
+  const wordAudioPath = text => getGuidedReadingWordProductionAudioPath({ text }, { bookId: matBookId, page: matPage });
+  let releaseWordAudio;
+  const heldWordAudio = new Promise(resolve => { releaseWordAudio = resolve; });
+  await page.route(`**${wordAudioPath("cat")}`, async route => {
+    await heldWordAudio;
+    await route.abort();
+  });
+  await page.route(`**${wordAudioPath("am")}`, route => route.abort());
+
+  try {
+    const reader = await openReader(page, matBookId);
+    await chooseFollowAlong(reader);
+    const cat = reader.locator(".guided-word").filter({ hasText: /^cat$/u });
+    const notice = reader.locator(".guided-audio-notice");
+    await cat.click();
+    await expect(cat).toHaveAccessibleName("Loading support for cat");
+
+    await reader.getByRole("button", { name: "Hear this page", exact: true }).click();
+    await expect(reader.getByRole("button", { name: "Stop page audio", exact: true })).toBeVisible();
+    releaseWordAudio();
+    await expect(cat).toHaveAccessibleName("Get reading help for cat");
+    await expect(notice).toHaveCount(0);
+
+    await reader.getByRole("button", { name: "Get reading help for am", exact: true }).click();
+    await expect(notice).toHaveText("Word audio is not ready for this word yet.");
+  } finally {
+    releaseWordAudio();
+  }
+});
+
+test("the individual reader follows the second sentence in A Den for the Cat", async ({ page }) => {
+  const reader = await openReader(page, "next-steps-10", "teacher");
+  const viewOptions = reader.getByText("View and notes", { exact: true });
+  await viewOptions.click();
+  await reader.getByRole("button", { name: "Follow along", exact: true }).click();
+  await viewOptions.click();
+  await reader.getByRole("button", { name: "Read page", exact: true }).click();
+  const text = reader.getByLabel("Page text", { exact: true });
+  await expect(text.locator(".guided-sentence").nth(1)).toHaveClass(/guided-sentence--narrating/);
+});
+
+test("untimed books and unavailable narration leave ordinary reading tools intact", async ({ page }) => {
+  const untimedReader = await openReader(page, "small-steps-03");
+  await untimedReader.getByLabel("More reader controls").click();
+  await expect(untimedReader.getByRole("button", { name: "Line focus", exact: true })).toBeVisible();
+  await expect(untimedReader.getByRole("button", { name: "Follow along", exact: true })).toHaveCount(0);
+
+  const timing = GUIDED_READING_SENTENCE_TIMINGS["next-steps-10"][1];
+  await page.route(`**${timing.audioPath}`, route => route.abort());
+  const individualReader = await openReader(page, "next-steps-10", "teacher");
+  await individualReader.getByText("View and notes", { exact: true }).click();
+  const toggle = individualReader.getByRole("button", { name: "Follow along", exact: true });
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await individualReader.getByRole("button", { name: "Read page", exact: true }).click();
+  await expect(individualReader.locator(".guided-audio-notice")).toContainText("Read-aloud audio could not");
+  await expect(individualReader.locator(activeSentence)).toHaveCount(0);
+});

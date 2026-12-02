@@ -1,11 +1,17 @@
 import { test, expect } from "@playwright/test";
-import { HOP_AND_STOP_PAGES, HOP_AND_STOP_ACTIONS, HOP_AND_STOP_ROUNDS, HOP_AND_STOP_REQUIRED_MEDIA } from "../../src/data/hopAndStop.js";
+import { HOP_AND_STOP_PAGES, HOP_AND_STOP_ACTIONS, HOP_AND_STOP_MEDIA, HOP_AND_STOP_ROUNDS } from "../../src/data/hopAndStop.js";
+
+async function openGameIntro(page) {
+  await page.getByRole("button", { name: "Play the action game", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Practise a hop", exact: true })).toBeVisible();
+}
+
+function startGame(page) {
+  return page.getByRole("button", { name: "Start game", exact: true }).click();
+}
 
 test("the complete Books entry opens the actual song and leaving stops playback", async ({ page }, testInfo) => {
-  // Exercise publication eligibility without creating a production receipt.
-  await page.route("**/action-songs/hop-and-stop/release.json", route => route.fulfill({
-    json: { schemaVersion: 1, id: "hop-and-stop", status: "complete", verifiedMedia: HOP_AND_STOP_REQUIRED_MEDIA }
-  }));
+  test.slow(); // Allow the full Books fixture to load on a cold preview server.
   await page.goto("/preview/child-surfaces.html?surface=reading-library");
   const openReading = async () => {
     await page.getByRole("button", { name: "Find a book", exact: true }).click();
@@ -17,6 +23,10 @@ test("the complete Books entry opens the actual song and leaving stops playback"
   await page.screenshot({ path: `.artifacts/hop-and-stop/books-${testInfo.project.name}.png` });
   await open.click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await openGameIntro(page);
+  await startGame(page);
+  await expect(page.getByText("Round 1 of 8", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Choose an activity", exact: true }).click();
   await page.getByRole("button", { name: "Watch the song", exact: true }).click();
   const movie = page.getByLabel("Hop and Stop animated song", { exact: true });
   await expect.poll(() => movie.evaluate(video => video.readyState)).toBeGreaterThanOrEqual(2);
@@ -32,7 +42,56 @@ test("the complete Books entry opens the actual song and leaving stops playback"
   await expect(open).toBeVisible();
 });
 
+test("the teaching cue plays on demand, replays and stops before picture choices", async ({ page }) => {
+  const clipRequests = [];
+  page.on("request", request => {
+    if (new URL(request.url()).pathname === HOP_AND_STOP_MEDIA.hopClip) clipRequests.push(request);
+  });
+  await page.goto("/preview/hop-and-stop.html");
+  await openGameIntro(page);
+  const video = page.locator(".hop-stop-practice video");
+  const choices = page.getByRole("group", { name: "Choose the matching action picture" });
+  await expect(choices).toHaveCount(0);
+  expect(clipRequests).toHaveLength(0);
+  await page.getByRole("button", { name: "Watch Bouncy hop", exact: true }).click();
+  await expect.poll(() => video.evaluate(clip => clip.currentTime)).toBeGreaterThan(0);
+  await expect.poll(() => video.evaluate(clip => clip.ended)).toBe(true);
+  expect(await video.evaluate(clip => clip.duration)).toBeCloseTo(2.25);
+  await page.getByRole("button", { name: "Watch again", exact: true }).click();
+  await expect.poll(() => video.evaluate(clip => !clip.paused && clip.currentTime < clip.duration)).toBe(true);
+  await page.evaluate(() => { window.__hopClip = document.querySelector(".hop-stop-practice video"); });
+  await startGame(page);
+  await expect(choices).toHaveCount(1);
+  await expect(video).toHaveCount(0);
+  expect(await page.evaluate(() => window.__hopClip.paused)).toBe(true);
+});
+
+test("reduced motion uses a loaded still and keeps the game reachable", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/preview/hop-and-stop.html");
+  await openGameIntro(page);
+  const poster = page.getByRole("img", { name: "Bouncy springs up from the grass while Speedy watches.", exact: true });
+  await expect(poster).toHaveAttribute("src", HOP_AND_STOP_MEDIA.hopPoster);
+  await expect.poll(() => poster.evaluate(still => still.naturalWidth)).toBe(480);
+  await expect(page.locator(".hop-stop-practice video")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Watch Bouncy hop", exact: true })).toHaveCount(0);
+  await startGame(page);
+  await expect(page.getByText("Round 1 of 8", { exact: true })).toBeVisible();
+});
+
+test("a failed clip uses the teaching still and keeps the game reachable", async ({ page }) => {
+  await page.route(`**${HOP_AND_STOP_MEDIA.hopClip}`, route => route.abort());
+  await page.goto("/preview/hop-and-stop.html");
+  await openGameIntro(page);
+  await page.getByRole("button", { name: "Watch Bouncy hop", exact: true }).click();
+  await expect(page.getByText("The clip is unavailable. You can still start the game.", { exact: true })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Bouncy springs up from the grass while Speedy watches.", exact: true })).toBeVisible();
+  await startGame(page);
+  await expect(page.getByText("Round 1 of 8", { exact: true })).toBeVisible();
+});
+
 test("a missing publication receipt keeps the unfinished unit out of Books", async ({ page }) => {
+  test.slow();
   await page.route("**/action-songs/hop-and-stop/release.json", route => route.fulfill({ status: 404, body: "Not released" }));
   await page.goto("/preview/child-surfaces.html?surface=reading-library");
   await expect(page.getByRole("heading", { name: "Books", exact: true })).toBeVisible();
@@ -77,13 +136,15 @@ test("reader shows the exact pages and completes into an unscored game", async (
     await page.getByRole("button", { name: index === 7 ? "Finish story" : "Next page", exact: true }).click();
   }
   await expect(page.getByRole("heading", { name: "You read the story together!" })).toBeVisible();
-  await page.getByRole("button", { name: "Play the action game", exact: true }).click();
+  await openGameIntro(page);
+  await startGame(page);
   await expect(page.getByText("Round 1 of 8", { exact: true })).toBeVisible();
 });
 
 test("sound-off support allows all eight untimed picture rounds, including a useful retry", async ({ page }) => {
   await page.goto("/preview/hop-and-stop.html");
-  await page.getByRole("button", { name: "Play the action game", exact: true }).click();
+  await openGameIntro(page);
+  await startGame(page);
   await expect(page.getByRole("button", { name: HOP_AND_STOP_ACTIONS.hop.alt, exact: true })).toBeDisabled();
   await page.getByRole("button", { name: "Sound on", exact: true }).click();
   await expect(page.getByText("Sound is off. Read the word or ask a grown-up to say it.", { exact: true })).toBeVisible();
@@ -102,7 +163,8 @@ test("sound-off support allows all eight untimed picture rounds, including a use
 test("a real cue failure exposes supported text instead of pretending the word was heard", async ({ page }) => {
   await page.route("**/action-songs/hop-and-stop/audio/hop.mp3", route => route.abort());
   await page.goto("/preview/hop-and-stop.html");
-  await page.getByRole("button", { name: "Play the action game", exact: true }).click();
+  await openGameIntro(page);
+  await startGame(page);
   await page.getByRole("button", { name: "Hear the word", exact: true }).click();
   await expect(page.getByText("A recording or picture is unavailable. Use the word and a grown-up’s help.", { exact: true })).toBeVisible();
   await expect(page.locator(".hop-stop-target")).toHaveText("hop");
@@ -111,7 +173,8 @@ test("a real cue failure exposes supported text instead of pretending the word w
 
 test("pausing holds feedback and never submits another answer", async ({ page }) => {
   await page.goto("/preview/hop-and-stop.html");
-  await page.getByRole("button", { name: "Play the action game", exact: true }).click();
+  await openGameIntro(page);
+  await startGame(page);
   await page.getByRole("button", { name: "Show the word", exact: true }).click();
   await page.getByRole("button", { name: HOP_AND_STOP_ACTIONS.hop.alt, exact: true }).click();
   await page.getByRole("button", { name: "Pause game", exact: true }).click();

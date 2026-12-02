@@ -2,6 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { HISTORICAL_REVIEW_SOURCES, heldAdministrativeBindingRole } from '../../tools/lib/appVisualHistoricalReviewSources.mjs';
 import { checkHeldSourceEligibility } from '../../tools/lib/appVisualHeldSources.mjs';
+import { LITERACY_MOCK_PROGRESSION_VERSIONS, LITERACY_MOCK_VERSIONS } from '../../src/policy/literacyMockVersions.js';
+
+test('historical artwork review requires every accepted MAP bank and supported mixed branch', () => {
+  const mixedVersions = ['literacy-mock-v10', ...LITERACY_MOCK_PROGRESSION_VERSIONS];
+  const standard = LITERACY_MOCK_VERSIONS.map(version => `accepted-historical-map:${version}:mixed=false`);
+  const mixed = mixedVersions.map(version => `accepted-historical-map:${version}:mixed=true`);
+  const recorded = HISTORICAL_REVIEW_SOURCES.expectedQuestionDomainKinds.filter(kind => kind.startsWith('accepted-historical-map:'));
+  assert.deepEqual(recorded, [...standard, ...mixed].sort());
+});
 
 function fixture(kind = 'historical-assessment-review-source') {
   const definition = HISTORICAL_REVIEW_SOURCES.assets.find(row => row.kind === kind);

@@ -102,13 +102,23 @@ coverage.push({surface:'Formal Assessment',banks,questions,controlledV3,method:'
 const runtime=await imp('src/data/literacyMockRuntimeBank.js'),versions=await imp('src/policy/literacyMockVersions.js'),elig=await imp('src/policy/literacyItemEligibility.js');
 const historicalBranches=[],historicalPaths=new Set();
 function runtimeImageSlots(item){const out=[];if(item.image)out.push(item.image);if(item.format!=='select_text')for(const c of item.choices||[])if(c.image)out.push(c.image);if(item.format==='match')for(const t of item.matchTargets||[])if(t.image)out.push(t.image);return out;}
-for(const version of versions.LITERACY_MOCK_VERSIONS)for(const mixed of [false,...(['literacy-mock-v10','literacy-mock-v11','literacy-mock-v12',versions.LITERACY_MOCK_BALANCED_VERSION].includes(version)?[true]:[])]){
- const items=await runtime.loadLiteracyMockRuntimeBank({contentVersion:version,mixed}),admitted=items.filter(elig.isLiteracyItemEligible),selected=new Set();
- selectionDomain('accepted-historical-map:'+version+':mixed='+mixed,admitted);
- for(const item of admitted)for(const src of runtimeImageSlots(item)){const p=src.split(/[?#]/)[0];selected.add(p);historicalPaths.add(p);pathProof(p,'Accepted MAP historical/current actual runtime slots',version+':'+mixed+':'+item.id,'positive-current-output');}
- historicalBranches.push({version,mixed,total:items.length,eligible:admitted.length,withdrawn:items.length-admitted.length,uniqueImages:selected.size,matchedPending:[...selected].filter(p=>pending.has(p))});
+for (const version of versions.LITERACY_MOCK_VERSIONS) {
+ const supportsMixed = version === 'literacy-mock-v10' || versions.isLiteracyMockProgressionVersion(version);
+ for (const mixed of supportsMixed ? [false, true] : [false]) {
+  const items = await runtime.loadLiteracyMockRuntimeBank({contentVersion:version,mixed});
+  const admitted = items.filter(elig.isLiteracyItemEligible);
+  const selected = new Set();
+  selectionDomain('accepted-historical-map:'+version+':mixed='+mixed,admitted);
+  for (const item of admitted) for (const src of runtimeImageSlots(item)) {
+   const publicPath = src.split(/[?#]/)[0];
+   selected.add(publicPath);
+   historicalPaths.add(publicPath);
+   pathProof(publicPath,'Accepted MAP historical/current actual runtime slots',version+':'+mixed+':'+item.id,'positive-current-output');
+  }
+  historicalBranches.push({version,mixed,total:items.length,eligible:admitted.length,withdrawn:items.length-admitted.length,uniqueImages:selected.size,matchedPending:[...selected].filter(p=>pending.has(p))});
+ }
 }
-coverage.push({surface:'MAP all accepted V1–V12 historical/current resume',method:'Every accepted loadRuntime branch, mixed variants V10–12, item eligibility, actual JSX image slots; no population inference.',branches:historicalBranches.length,uniqueImages:historicalPaths.size});
+coverage.push({surface:'MAP all accepted historical/current resume',method:'Every accepted runtime bank, its supported mixed variant, item eligibility and actual JSX image slots.',branches:historicalBranches.length,uniqueImages:historicalPaths.size});
 const practice=await imp('src/data/literacyPracticeBank.js'),reference=await imp('src/data/literacyReferenceBank.js');
 for(const [kind,items]of [
  ['current-practice-including-reference',(await practice.loadLiteracyPracticeBank()).map(practice.presentLiteracyPracticeQuestion)],
