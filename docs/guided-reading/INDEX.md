@@ -156,10 +156,15 @@ check:guided-reading-writing-evidence` enforces the 100-example floor, source an
 quotation limits, A/B/C coverage, and fiction/nonfiction coverage.
 
 Every readable word and page narration must resolve through the current production
-audio paths. Continuous reading follows page order and page timing. Recordings
-without reviewed sentence offsets use a steady cue on the page text while
-narration plays, pauses or buffers. Line focus remains available in the reader.
-Current automated coverage tests enforce these contracts.
+audio paths. Continuous reading follows page order and page timing. **Follow
+along** is an optional control for pages with [sentence timings](../../src/data/guidedReadingSentenceTimings.js)
+for their current text and recording. It starts off each time a book opens.
+When enabled, the sentence cue follows the recording's clock during page or
+whole-book narration, holds at the paused position, and clears when narration
+ends or stops. This visual cue preserves keyboard focus.
+When a page has no matching intervals, the read-aloud uses the steady page-text
+cue while narration plays, pauses or buffers. Use **Line focus** to mark a sentence
+manually.
 
 Child publication follows continuous pass-by-exception review and is controlled by
 the app-admin role. A missing row or `approved` row is accepted. A `quarantined`

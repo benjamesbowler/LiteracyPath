@@ -6535,6 +6535,15 @@ body:has(.kg-viewport) .student-home-float { display: none; }
   box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.12);
 }
 
+.guided-page-text.follow-along-active .guided-sentence {
+  transition: none;
+}
+
+.guided-sentence.guided-sentence--narrating {
+  background: #fff4b8;
+  box-shadow: inset 0 -0.12em 0 #9a681c;
+}
+
 .guided-page-text.line-focus-enabled .guided-sentence.line-focused {
   background: #fff4b8;
   box-shadow: 0 0 0 4px #fff4b8, 0 0 0 6px rgba(146, 64, 14, 0.3);

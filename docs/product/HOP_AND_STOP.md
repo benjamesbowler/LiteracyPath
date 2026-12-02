@@ -78,9 +78,10 @@ reading and admin review. Both entry points fail closed until
 }
 ```
 
-The producer writes that receipt after verifying all 27 required media files:
-video, song, printable reader, eight reader pictures, eight page recordings,
-four action pictures and four exact word recordings. Partial/malformed receipts
+The web receipt covers 29 media files. The original 27 are the video, song,
+printable reader, eight reader pictures, eight page recordings, four action
+pictures and four exact word recordings. The web practice screen adds a short
+silent demonstration and its static image. Partial or malformed receipts
 do not expose a half-finished unit. This is a bounded media-integrity receipt,
 not a personal approval queue or a new assessment result.
 
@@ -89,3 +90,29 @@ leaving the unit, hiding the page and unmounting stop its owned media. A word
 recording is described as heard only after actual completion; a failed cue
 opens text/teacher support. The game has no answer deadline, lives, scores,
 mastery statements, learner identifier, storage or network progress writes.
+
+## Bouncy’s hop demonstration
+
+The web unit offers an optional practice screen before the child starts the
+picture rounds. Bouncy springs up and lands on both feet. The clip starts only
+on an explicit tap, can be stopped or replayed, and stops on navigation or when
+the page is hidden. When reduced motion is enabled or the clip fails, the screen
+uses a still of Bouncy mid-hop. Start game is available throughout. The picture
+rounds preserve the same still choices and recorded word support. The existing
+reader-and-game preview with `song=unavailable` takes the child straight into
+the rounds, matching the previously packaged reader and game.
+
+The clip is derived from the published `hop-and-stop.mp4` in this repository.
+Its SHA-256 `63e7cfc853086b034a35e706598f2d0204748de179515375718d0ece587defba`
+matches the studio’s final movie and delivery manifest. The export keeps
+source frames 503–556 inclusive (zero-based), removes the bottom 120 pixels
+containing the song lyric strip and scales to 480 × 240. Source frame 523
+becomes the static WebP. Bouncy’s two spring legs and hooves stay in view from
+takeoff through landing and recovery. The edit uses the original 24 fps with
+no interpolation or new character imagery.
+
+The 54-frame H.264 MP4 is 129,066 bytes and the still is 25,378 bytes. An
+equivalent single-play animated WebP encoded with Sharp 0.35.5 at quality 80
+was 564,452 bytes. The MP4 allows explicit start, stop and replay and travels
+only when the learner asks for motion. The web receipt records the exact bytes
+of both selected assets.

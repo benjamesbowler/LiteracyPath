@@ -4,6 +4,7 @@ import {
   hopAndStopActionImage, hopAndStopWordAudio, nextHopAndStopRound
 } from "../../data/hopAndStop.js";
 import { createHopAndStopMediaPlayer } from "../../utils/hopAndStopMedia.js";
+import { useReducedMotion } from "../../hooks/useReducedMotion.js";
 import "../../styles/hop-and-stop.css";
 
 function Picture({ src, alt, className = "", onUnavailable }) {
@@ -74,6 +75,54 @@ function Reader({ audio, playAudio, stopAudio, chooseMode }) {
     <AudioNotice status={audio.src === page.audio ? audio.status : ""} />
     <a className="hop-stop-link" href={HOP_AND_STOP_MEDIA.pdf} download>Print the reader</a>
     <p className="hop-stop-support-label">Read Together</p>
+  </section>;
+}
+
+function PracticeIntro({ bindVideo, startGame }) {
+  const reducedMotion = useReducedMotion();
+  const videoRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [played, setPlayed] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const attachVideo = useCallback(video => {
+    bindVideo(video);
+    videoRef.current = video;
+    if (video?.paused) setPlaying(false);
+  }, [bindVideo]);
+
+  async function togglePlayback() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!video.paused) {
+      video.pause();
+      return;
+    }
+    video.currentTime = 0;
+    try {
+      await video.play();
+    } catch (error) {
+      if (error.name !== "AbortError") setFailed(true);
+    }
+  }
+
+  return <section className="hop-stop-overview hop-stop-practice" aria-label="Practise before the game">
+    {reducedMotion || failed
+      ? <Picture src={HOP_AND_STOP_MEDIA.hopPoster} alt="Bouncy springs up from the grass while Speedy watches." />
+      : <video ref={attachVideo} src={HOP_AND_STOP_MEDIA.hopClip} poster={HOP_AND_STOP_MEDIA.hopPoster}
+        width="480" height="240" muted playsInline preload="none" aria-hidden="true"
+        onPlay={() => { setPlaying(true); setPlayed(true); }} onPause={() => setPlaying(false)}
+        onEnded={() => setPlaying(false)} onError={() => setFailed(true)} />}
+    <div>
+      <h2>Practise a hop</h2>
+      <p data-child-instruction="">Bouncy springs up and lands on both feet.</p>
+      {failed && <p className="hop-stop-support-note" role="status">The clip is unavailable. You can still start the game.</p>}
+      <div className="hop-stop-practice-actions">
+        {!reducedMotion && !failed && <button type="button" className="hop-stop-button hop-stop-button-secondary" onClick={togglePlayback}>
+          {playing ? "Stop clip" : played ? "Watch again" : "Watch Bouncy hop"}
+        </button>}
+        <button type="button" className="hop-stop-button" data-child-primary="" onClick={startGame}>Start game</button>
+      </div>
+    </div>
   </section>;
 }
 
@@ -179,6 +228,7 @@ export function HopAndStopUnit({ onExit, songAvailable = true }) {
     return () => { document.removeEventListener("visibilitychange", hidden); window.removeEventListener("pagehide", leave); window.removeEventListener("pageshow", restore); stopMedia(); };
   }, [stopMedia]);
   function chooseMode(next) { stopMedia(); setAudio({ src: "", status: "idle" }); setMode(next); }
+  function chooseActivity(next) { chooseMode(next === "play" && songAvailable ? "practise" : next); }
 
   return <div className="hop-stop-unit" data-child-surface="hop-and-stop" data-learning-lane="language_and_meaning">
     <header className="hop-stop-header"><div><p className="hop-stop-eyebrow">Meadow Pals</p><h1 ref={titleRef} tabIndex={-1} data-child-title="">Hop and Stop</h1></div>
@@ -193,12 +243,13 @@ export function HopAndStopUnit({ onExit, songAvailable = true }) {
         <div className="hop-stop-activity-choices" role="group" aria-label={songAvailable ? "Song, story and game" : "Story and game"} data-child-choices="">
           {songAvailable && <button type="button" className="hop-stop-button" data-child-primary="" onClick={() => chooseMode("watch")}>Watch the song</button>}
           <button type="button" className={`hop-stop-button${songAvailable ? " hop-stop-button-secondary" : ""}`} {...(!songAvailable ? { "data-child-primary": "" } : {})} onClick={() => chooseMode("read")}>Read Together</button>
-          <button type="button" className="hop-stop-button hop-stop-button-secondary" onClick={() => chooseMode("play")}>Play the action game</button>
+          <button type="button" className="hop-stop-button hop-stop-button-secondary" onClick={() => chooseActivity("play")}>Play the action game</button>
         </div>
       </div>
     </section>}
     {mode === "watch" && songAvailable && <Watch videoRef={bindVideo} audio={audio} playAudio={playAudio} stopAudio={stopAudio} />}
-    {mode === "read" && <Reader audio={audio} playAudio={playAudio} stopAudio={stopAudio} chooseMode={chooseMode} />}
+    {mode === "read" && <Reader audio={audio} playAudio={playAudio} stopAudio={stopAudio} chooseMode={chooseActivity} />}
+    {mode === "practise" && <PracticeIntro bindVideo={bindVideo} startGame={() => chooseMode("play")} />}
     {mode === "play" && <ActionGame audio={audio} playAudio={playAudio} stopAudio={stopAudio} visible={visible} chooseMode={chooseMode} songAvailable={songAvailable} />}
   </div>;
 }

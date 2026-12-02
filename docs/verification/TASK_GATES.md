@@ -28,6 +28,15 @@ migrations, seed databases or deploy.
 | `supabase-local` | RPC, auth, RLS, migration or data-boundary changes | Source boundary and policy contracts without a hosted write. Add actual changed-SQL behavior in an isolated database; hosted verification needs the authorized target. |
 | `regression` | Application code or shared build/runtime infrastructure changes | Unit suite, lint, build and repository hygiene. A passing build does not establish live, media or device behavior. |
 
+For Guided Reading and teacher session changes, install WebKit with
+`npx playwright install webkit` and run `npm run check:ipad-workflows`. It
+checks the guest Books-to-reader flow, Follow Along playback controls and
+teacher session setup with synthetic classroom data in portrait and landscape
+iPad emulation. Failed runs retain traces under `.artifacts/ipad-workflows/`.
+Use a physical iPad for Safari device verification. To reproduce a failure
+interactively, the [official Playwright CLI skill](https://github.com/microsoft/playwright-cli/tree/main/skills/playwright-cli)
+can open the local app, inspect the rendered controls and record a trace.
+
 Animation requires the direct export, anatomy, continuity, contact, sound and
 target-tool checks in the [animation skill](../../.agents/skills/animation-production/SKILL.md)
 and current production bible. There is no synthetic "animation passed" alias.

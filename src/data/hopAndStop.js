@@ -63,6 +63,8 @@ export const HOP_AND_STOP_MEDIA = Object.freeze({
   video: `${HOP_AND_STOP_ROOT}/hop-and-stop.mp4`,
   song: `${HOP_AND_STOP_ROOT}/hop-and-stop.mp3`,
   pdf: `${HOP_AND_STOP_ROOT}/hop-and-stop-reader.pdf`,
+  hopClip: `${HOP_AND_STOP_ROOT}/actions/bouncy-hop.mp4`,
+  hopPoster: `${HOP_AND_STOP_ROOT}/actions/bouncy-hop-poster.webp`,
   release: `${HOP_AND_STOP_ROOT}/release.json`
 });
 
@@ -78,6 +80,8 @@ export const HOP_AND_STOP_REQUIRED_MEDIA = Object.freeze([
   HOP_AND_STOP_MEDIA.video,
   HOP_AND_STOP_MEDIA.song,
   HOP_AND_STOP_MEDIA.pdf,
+  HOP_AND_STOP_MEDIA.hopClip,
+  HOP_AND_STOP_MEDIA.hopPoster,
   ...HOP_AND_STOP_PAGES.flatMap(page => [page.image, page.audio]),
   ...Object.keys(HOP_AND_STOP_ACTIONS).flatMap(word => [hopAndStopActionImage(word), hopAndStopWordAudio(word)])
 ]);

@@ -6,7 +6,7 @@ import { getGuidedReadingPageAudioPath, getGuidedReadingWordProductionAudioPath 
 import { declaredNextStepsLessons } from '../../src/data/nextStepsPhonicsLessons.js';
 import { guidedReadingBookModeLabel } from '../../src/policy/guidedReadingCatalogPolicy.js';
 import { getBookTextAnalysis, appReadingLevelLabel } from '../../src/utils/guidedReading/bookTextAnalysis.js';
-import { expectPrintedWordsVisible } from './helpers/guidedReadingGeometry.js';
+import { expectGuidedReadingPageImage, expectPrintedWordsVisible } from './helpers/guidedReadingGeometry.js';
 import { readBookShelf } from './helpers/bookShelf.js';
 
 const all = [...next, ...bright];
@@ -94,7 +94,7 @@ for (const viewport of [{width:1470,height:830},{width:1024,height:768},{width:7
         // Progress updates before the old page's normal-motion exit finishes.
         // Wait for the actual current manuscript and image, not only its label.
         await expect.poll(async()=>words(await reader.locator('.guided-page-text').innerText())).toEqual(words(book.pages[expectedPageIndex].text));
-        await expect.poll(()=>image.getAttribute('src')).toContain(book.pages[expectedPageIndex].image);
+        await expectGuidedReadingPageImage(image, book.pages[expectedPageIndex].image);
         await expect(reader.locator('.guided-page-text')).toHaveClass(/is-ready/);
         await expect.poll(async()=> (await image.boundingBox()).height).toBeGreaterThanOrEqual(72);
         await expectPrintedWordsVisible(reader);
@@ -125,10 +125,10 @@ for (const viewport of [{width:1470,height:830},{width:1024,height:768},{width:7
       await expect(reader.getByRole('status',{name:'Reading progress'})).toHaveText(/Page 2 of/);
       expectedPageIndex=1;
       await checkVisiblePage();
-      // Loading changes a word's accessible label. Keep the same exact word
-      // instead of letting a broad last() locator select its neighbour.
-      const helpLabel=await reader.getByRole('button',{name:/^Get reading help for /}).last().getAttribute('aria-label');
-      const word=reader.getByRole('button',{name:helpLabel,exact:true}).last();
+      // A repeated word changes its accessible name while loading. Keep the
+      // last printed occurrence throughout the help sequence.
+      const word=reader.locator('.guided-page-text .guided-word').last();
+      await expect(word).toHaveAccessibleName(`Get reading help for ${words(book.pages[expectedPageIndex].text).at(-1)}`);
       for(let stage=1;stage<=3;stage++) {
         await word.click();
         await expect(reader.locator('.guided-decoding-support')).toContainText(`Reading help ${stage} of 3`);
@@ -197,7 +197,7 @@ for (const size of sizes) for (const book of books) {
       await expect(text).toHaveClass(/is-ready/);
       await expect.poll(async()=>words(await text.innerText())).toEqual(words(readingPage.text));
       const image = reader.locator('.guided-page-image');
-      await expect.poll(()=>image.getAttribute('src')).toContain(readingPage.image);
+      await expectGuidedReadingPageImage(image, readingPage.image);
       await expect.poll(()=>image.evaluate(node=>node.complete && node.naturalWidth===1536 && node.naturalHeight===1024)).toBe(true);
       await expect(image).toHaveAttribute('alt',readingPage.imageAlt);
       const layout = await reader.evaluate(element=>{

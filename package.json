@@ -250,6 +250,7 @@
     "check:comprehension-pictures": "node tools/generateComprehensionPictures.mjs --check && node tools/checkComprehensionPictures.mjs",
     "check:guided-reading-decodable-scope": "node tools/checkGuidedReadingDecodableScope.mjs",
     "check:guided-reading-reader": "playwright test --config playwright.guided-reading.config.js",
+    "check:ipad-workflows": "playwright test --config playwright.ipad-workflows.config.js",
     "postbuild": "node tools/applySharedMedia.mjs",
     "shared-media:plan": "node tools/publishSharedMedia.mjs --plan",
     "shared-media:publish": "node tools/publishSharedMedia.mjs --publish"
@@ -297,7 +298,7 @@
     "@electric-sql/pglite": "^0.5.4",
     "@eslint/js": "^10.0.1",
     "@jridgewell/trace-mapping": "^0.3.31",
-    "@playwright/test": "^1.60.0",
+    "@playwright/test": "1.65.2",
     "@types/canvas-confetti": "^1.9.0",
     "@types/howler": "^2.2.13",
     "@types/react": "^19.2.14",

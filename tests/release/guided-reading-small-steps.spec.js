@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { readBookShelf } from "./helpers/bookShelf.js";
 import { getRuntimeGuidedReadingBooks } from "../../src/utils/guidedReading/runtimeBooks.js";
 import { getGuidedReadingPageAudioPath, getGuidedReadingWordProductionAudioPath } from "../../src/utils/guidedReading/readAloudPolicy.js";
-import { expectPrintedWordsVisible } from "./helpers/guidedReadingGeometry.js";
+import { expectGuidedReadingPageImage, expectPrintedWordsVisible } from "./helpers/guidedReadingGeometry.js";
 
 const books = getRuntimeGuidedReadingBooks().filter(book => book.id.startsWith("small-steps-"));
 const words = text => String(text).match(/[A-Za-z]+(?:['’][A-Za-z]+)*/g) || [];
@@ -34,7 +34,7 @@ for (const viewport of [{ width: 768, height: 1024 }, { width: 320, height: 568 
         const text = reader.locator(".guided-page-text");
         await expect(text).toHaveClass(/is-ready/);
         await expect.poll(async () => words(await text.innerText())).toEqual(words(readingPage.text));
-        await expect.poll(() => reader.locator(".guided-page-image").getAttribute("src")).toContain(readingPage.image);
+        await expectGuidedReadingPageImage(reader.locator(".guided-page-image"), readingPage.image);
         await expect.poll(() => reader.locator(".guided-page-image").evaluate(image => image.complete && image.naturalWidth === 1536)).toBe(true);
         const geometry = await reader.evaluate(element => {
           const text = element.querySelector(".guided-page-text");

@@ -6,7 +6,7 @@ export const appVisualAssetReview = {
   "reviewedBy": "codex-direct-visual-audit",
   "status": "complete",
   "scope": {
-    "imageCount": 12784,
+    "imageCount": 12785,
     "sources": [
       "runtime-media-registry",
       "source-literals",
@@ -14,9 +14,15 @@ export const appVisualAssetReview = {
     ],
     "method": "Every displayable inventory path inspected in indexed full-aspect sheets; all book pages and covers compared in ordered sequences; flagged images opened natively. All repaired bytes checked against final visual receipts, all shared card derivatives independently re-reviewed. Retained held sources have separately verified current non-display purposes; no pixel approval.",
     "heldSourceCount": 458,
-    "directlyReviewedImageCount": 12326
+    "directlyReviewedImageCount": 12327
   },
   "assets": [
+    {
+      "path": "/action-songs/hop-and-stop/actions/bouncy-hop-poster.webp",
+      "sha256": "1a30de71fde981e53602e4d98c2af762704cfb2619b4140ae1b90711ee449a35",
+      "status": "approved",
+      "reviewedAt": "2026-12-02"
+    },
     {
       "path": "/action-songs/hop-and-stop/actions/down.webp",
       "sha256": "6594343f769cdf5cc929c12484f24be211b6df1eb215dd4303bfe0280bcaccfa",

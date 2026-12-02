@@ -1,15 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  HOP_AND_STOP_ACTIONS, HOP_AND_STOP_PAGES, HOP_AND_STOP_ROUNDS,
+  HOP_AND_STOP_ACTIONS, HOP_AND_STOP_MEDIA, HOP_AND_STOP_PAGES, HOP_AND_STOP_ROUNDS,
   HOP_AND_STOP_REQUIRED_MEDIA, canOpenHopAndStop, isHopAndStopPublished, nextHopAndStopRound, hopAndStopActionImage
 } from "../../src/data/hopAndStop.js";
 
 test("the whole-app visual inventory includes every dynamically named reader and action picture", async () => {
   const {collectAppVisualReviewInventory} = await import("../../tools/appVisualReviewInventory.mjs");
   const inventory = collectAppVisualReviewInventory(new URL("../../", import.meta.url).pathname);
-  const pictures = [...HOP_AND_STOP_PAGES.map(page => page.image), ...Object.keys(HOP_AND_STOP_ACTIONS).map(hopAndStopActionImage)];
-  assert.equal(pictures.length, 12);
+  const pictures = [...HOP_AND_STOP_PAGES.map(page => page.image), ...Object.keys(HOP_AND_STOP_ACTIONS).map(hopAndStopActionImage), HOP_AND_STOP_MEDIA.hopPoster];
+  assert.equal(pictures.length, 13);
   for (const picture of pictures) {
     assert.ok(inventory.find(row => row.path === picture)?.sources.includes("runtime-hop-and-stop"), picture);
   }
@@ -62,7 +62,7 @@ test("all eight settled actions finish a local activity without scores or eviden
 
 test("Books fails closed for partial media and every restricted child context", () => {
   const complete = { schemaVersion: 1, id: "hop-and-stop", status: "complete", verifiedMedia: [...HOP_AND_STOP_REQUIRED_MEDIA] };
-  assert.equal(HOP_AND_STOP_REQUIRED_MEDIA.length, 27);
+  assert.equal(HOP_AND_STOP_REQUIRED_MEDIA.length, 29);
   assert.equal(isHopAndStopPublished(complete), true);
   for (const receipt of [null, {}, { ...complete, status: "in-production" }, { ...complete, id: "other" }, { ...complete, schemaVersion: 2 }, { ...complete, verifiedMedia: complete.verifiedMedia.slice(1) }]) {
     assert.equal(isHopAndStopPublished(receipt), false);
