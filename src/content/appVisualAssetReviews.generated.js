@@ -6,7 +6,7 @@ export const appVisualAssetReview = {
   "reviewedBy": "codex-direct-visual-audit",
   "status": "complete",
   "scope": {
-    "imageCount": 12785,
+    "imageCount": 12793,
     "sources": [
       "runtime-media-registry",
       "source-literals",
@@ -14,7 +14,7 @@ export const appVisualAssetReview = {
     ],
     "method": "Every displayable inventory path inspected in indexed full-aspect sheets; all book pages and covers compared in ordered sequences; flagged images opened natively. All repaired bytes checked against final visual receipts, all shared card derivatives independently re-reviewed. Retained held sources have separately verified current non-display purposes; no pixel approval.",
     "heldSourceCount": 458,
-    "directlyReviewedImageCount": 12327
+    "directlyReviewedImageCount": 12335
   },
   "assets": [
     {
@@ -11003,6 +11003,54 @@ export const appVisualAssetReview = {
       "path": "/guided-reading/nonfiction/level-c/book-10/page-009.webp",
       "sha256": "6871ad7d917b0b0e2aabc60cde17a4fe1161cadff5cfab85fe68ebc2be17d79e",
       "status": "approved"
+    },
+    {
+      "path": "/guided-reading/page-renditions/2f5575a171c42f0c1bb59983.avif",
+      "sha256": "2f5575a171c42f0c1bb599834a4c504116e0a6cf76a7ac735da6b996bf705677",
+      "status": "approved",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "path": "/guided-reading/page-renditions/33499ec13564ca07f1c434a0.avif",
+      "sha256": "33499ec13564ca07f1c434a0b981a9c3d7bf30392345ed27cc29067d071c7093",
+      "status": "approved",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "path": "/guided-reading/page-renditions/41cb8f16d4543d673058c1b2.avif",
+      "sha256": "41cb8f16d4543d673058c1b21837b4a14677ae5749a0cc54e5a09498fe3cc5ae",
+      "status": "approved",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "path": "/guided-reading/page-renditions/482dbbb9333a0328ad241655.avif",
+      "sha256": "482dbbb9333a0328ad2416553ab8083736d189fd8ced7494f5ed27dc4e948134",
+      "status": "approved",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "path": "/guided-reading/page-renditions/5f30c66a44b79534b2637412.avif",
+      "sha256": "5f30c66a44b79534b26374124a88baaa03f40e1cbe05810b028e10ea350657b4",
+      "status": "approved",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "path": "/guided-reading/page-renditions/9a19cf3edb4c30412aa98539.avif",
+      "sha256": "9a19cf3edb4c30412aa985396db97c220a535cd21272669e872325057de0c307",
+      "status": "approved",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "path": "/guided-reading/page-renditions/da4f655795c783ef64229595.avif",
+      "sha256": "da4f655795c783ef64229595021cfef715128ef7ed55c2d4d0f40766c60b98a8",
+      "status": "approved",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "path": "/guided-reading/page-renditions/e5ac395b1c89d10fe7b24a5e.avif",
+      "sha256": "e5ac395b1c89d10fe7b24a5efab6e72131f574b7b8e73f7b2233161a8bf105d4",
+      "status": "approved",
+      "reviewedAt": "2026-12-03"
     },
     {
       "path": "/guided-reading/pages/gr-a-26-page-1.webp",

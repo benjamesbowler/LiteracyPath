@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SHARE_IMAGE_PATH } from "../src/policy/pageMetadata.js";
+import { verifiedGuidedReadingPageRenditions } from "./lib/verifiedGuidedReadingPageRenditions.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -34,7 +35,8 @@ const ALLOWED_NON_WEBP_FILES = new Set(
     : []),
   // The canonical Open Graph PNG has its own published format contract.
   // Keep this exception confined to brand art; assessment images stay WebP.
-  ...(SHARE_IMAGE_PATH.startsWith("/images/brand/") && SHARE_IMAGE_PATH.endsWith(".png") ? [`public${SHARE_IMAGE_PATH}`] : [])]
+  ...(SHARE_IMAGE_PATH.startsWith("/images/brand/") && SHARE_IMAGE_PATH.endsWith(".png") ? [`public${SHARE_IMAGE_PATH}`] : []),
+  ...await verifiedGuidedReadingPageRenditions(rootDir)]
 );
 
 const IMAGE_LIMIT_BYTES = 200 * 1024;
@@ -176,7 +178,7 @@ function printViolationGroup(title, items, limit = 30) {
 
 printViolationGroup(`Images over ${formatBytes(IMAGE_LIMIT_BYTES)} (public/images/assessment - hard gate)`, oversizedImages);
 printViolationGroup(`Audio over ${formatBytes(AUDIO_LIMIT_BYTES)}`, oversizedAudio);
-printViolationGroup("Non-webp images (not on the known-orphaned allowlist)", nonWebpImages);
+printViolationGroup("Images outside the approved formats", nonWebpImages);
 if (oversizedImagesBacklog.length > 0) {
   console.log(`\nInformational only, not blocking (${oversizedImagesBacklog.length}): pre-existing images over ${formatBytes(IMAGE_LIMIT_BYTES)} outside public/images/assessment. These predate this check's wider scope and need a real compression/art-direction pass, not a blind resize - tracked as a backlog, not a release blocker.`);
   oversizedImagesBacklog

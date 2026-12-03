@@ -5916,6 +5916,10 @@ body:has(.kg-viewport) .student-home-float { display: none; }
   box-shadow: 0 0 0 4px rgba(79, 99, 215, 0.12), 0 10px 24px rgba(48, 37, 18, 0.08);
 }
 
+.guided-page-picture {
+  display: contents;
+}
+
 .guided-page-image {
   width: 100%;
   height: 100%;

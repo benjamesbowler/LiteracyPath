@@ -22,6 +22,7 @@ test('held-source Pack8 disposition preserves explicit book and page holds',()=>
 for(const [label,change]of [
   ['another published original book slot',x=>x.runtimePaths.add(x.rawBooks[0].coverImage)],
   ['published image',x=>x.runtimePaths.add(packPath)],
+  ['published reader rendition',x=>x.inventoryItem.sources.push('runtime-guided-reading-delivery')],
   ['active book',x=>x.rawBooks[0].active=true],
   ['approved book',x=>x.rawBooks[0].qaStatus='approved'],
   ['cleared regeneration flag',x=>x.rawBooks[0].needsRegeneration=false],

@@ -11,6 +11,7 @@ import { hashGitBlobs } from "./lib/gitBlobHashes.mjs";
 import { verifyCurrentCanonicalImageReference, CANONICAL_REFERENCE_PATH } from "./lib/canonicalImageReferences.mjs";
 import { verifyReviewedAppImageRetirements } from "./lib/reviewedAppImageRetirements.mjs";
 import { verifyReviewedWordAudioRetirements } from "./lib/reviewedWordAudioRetirements.mjs";
+import { verifiedGuidedReadingPageRenditions } from "./lib/verifiedGuidedReadingPageRenditions.mjs";
 export { isVerifiedInactiveImageRetirement } from "./lib/inactiveImageRetirement.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -264,13 +265,13 @@ function ensureReportDirectory() {
   fs.mkdirSync(path.dirname(reportPath), { recursive: true });
 }
 
-function renderReport({ changedEntries, deletedEntries, tempSourceEntries, nonWebpEntries, mediaEntries, warnings, failures, canonicalReferences = new Set() }) {
+function renderReport({ changedEntries, deletedEntries, tempSourceEntries, nonWebpEntries, mediaEntries, warnings, failures, canonicalReferences, pageRenditions }) {
   const summaryRows = [
     ["Changed paths in live media roots", changedEntries.length],
     ["Changed media files", mediaEntries.length],
     ["Deleted paths", deletedEntries.length],
     ["Temp/source paths", tempSourceEntries.length],
-    ["Non-webp image paths changed", nonWebpEntries.length],
+    ["Image paths outside approved formats", nonWebpEntries.length],
     ["Warnings", warnings.length],
     ["Failures", failures.length]
   ];
@@ -282,7 +283,7 @@ function renderReport({ changedEntries, deletedEntries, tempSourceEntries, nonWe
     [
       entry.status === "D" ? "deleted" : "",
       canonicalReferences.has(entry.path) ? "verified canonical identity reference" : isTempOrSourcePath(entry.path) ? "temp/source" : "",
-      isNonWebpImagePath(entry.path) ? "non-webp image" : ""
+      pageRenditions.has(entry.path) ? "verified AVIF page copy" : isNonWebpImagePath(entry.path) ? "non-webp image" : ""
     ].filter(Boolean).join(", ") || "review"
   ]);
 
@@ -796,7 +797,8 @@ async function main() {
   const mediaEntries = changedEntries.filter(entry => isMediaFile(entry.path));
   const deletedEntries = changedEntries.filter(entry => entry.status === "D" && !replacements.has(entry.path) && !supersededCovers.has(entry.path) && !retirements.paths.has(entry.path) && !narration.paths.has(entry.path) && !wordAudio.paths.has(entry.path) && !inactiveImages.paths.has(entry.path) && !reviewedImages.paths.has(entry.path));
   const tempSourceEntries = changedEntries.filter(entry => entry.status !== "D" && isTempOrSourcePath(entry.path) && !canonicalReferences.has(entry.path));
-  const nonWebpEntries = changedEntries.filter(entry => entry.status !== "D" && isNonWebpImagePath(entry.path));
+  const pageRenditions = await verifiedGuidedReadingPageRenditions(repoRoot);
+  const nonWebpEntries = changedEntries.filter(entry => entry.status !== "D" && isNonWebpImagePath(entry.path) && !pageRenditions.has(entry.path));
 
   const warnings = [`Comparison baseline: ${baseline}${baseline !== "HEAD" ? " (pending merge: incoming tree; all worktree differences remain checked)" : ""}.`];
   const failures = [...retirements.failures, ...narration.failures, ...wordAudio.failures, ...inactiveImages.failures, ...reviewedImages.failures];
@@ -858,7 +860,7 @@ async function main() {
       risk: [
         entry.status === "D" ? "deleted" : "",
         canonicalReferences.has(entry.path) ? "verified canonical identity reference" : isTempOrSourcePath(entry.path) ? "temp/source" : "",
-        isNonWebpImagePath(entry.path) ? "non-webp image" : ""
+        pageRenditions.has(entry.path) ? "verified AVIF page copy" : isNonWebpImagePath(entry.path) ? "non-webp image" : ""
       ].filter(Boolean).join(", ") || "review"
     })));
   }
@@ -881,6 +883,7 @@ async function main() {
     nonWebpEntries,
     mediaEntries,
     canonicalReferences,
+    pageRenditions,
     warnings,
     failures
   }));

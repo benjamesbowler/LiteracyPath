@@ -64,7 +64,7 @@ export function checkHeldSourceEligibility({asset,inventoryItem,rawBooks,runtime
   const fail=reason=>({valid:false,reason});
   if(!asset||!inventoryItem||asset.path!==inventoryItem.path)return fail('not a current source inventory member');
   if(dynamicRuntimePaths.has(asset.path))return fail('current finite dynamic artwork loader can select this image');
-  if(inventoryItem.sources.some(s=>['runtime-guided-reading','runtime-story-quests','runtime-present-document','source-image-file'].includes(s)))return fail('active runtime/imported image');
+  if(inventoryItem.sources.some(s=>['runtime-guided-reading','runtime-guided-reading-delivery','runtime-story-quests','runtime-present-document','source-image-file'].includes(s)))return fail('active runtime/imported image');
   let allowed,role;
   if(asset.kind==='guided-reading-unpublished-source'){
     if(!PACK8_HELD_BOOK_IDS.includes(asset.bookId))return fail('outside exact Pack8 book set');

@@ -33,6 +33,7 @@ import { readingRecommendationReason, readingRecommendationSummary } from "../..
 // screen shelves exactly the list this reader opens. See runtimeBooks.js.
 import { getRuntimeGuidedReadingBooks } from "../../utils/guidedReading/runtimeBooks.js";
 import { withRepairedGuidedReadingImageVersion } from "../../utils/guidedReading/mediaVersion.js";
+import { guidedReadingPageAvif, markGuidedReadingPageAvifFailed } from "../../utils/guidedReading/pageRenditions.js";
 import { isGuidedReadingAssetDeleted, isGuidedReadingBookDeleted } from "../../data/deletedMediaManifest.js";
 import { bookCoverSources } from "../../policy/childLibraryPolicy.js";
 import {
@@ -55,7 +56,7 @@ import {
   createDecodingSupportEvent,
   getNextDecodingSupportStep
 } from "../../utils/guidedReading/decodingSupport.js";
-import { preloadMediaSet } from "../../utils/preloadMedia.js";
+import { preloadAudioMetadata, preloadImage } from "../../utils/preloadMedia.js";
 import { applyLearnerAudioIntensity } from "../../accessibility/learnerAccessibility.js";
 import { getGuidedReadingMeasure } from "../../policy/guidedReadingMeasure.js";
 import { guidedReadingBookModeLabel } from "../../policy/guidedReadingCatalogPolicy.js";
@@ -124,6 +125,7 @@ function withGuidedReadingMediaVersion(src = "") {
 
 function GuidedReadingImage({
   src,
+  avifSrc = "",
   alt,
   className = "",
   decoding = "async",
@@ -133,6 +135,15 @@ function GuidedReadingImage({
   onError
 }) {
   const [missing, setMissing] = useState(false);
+  const [failedAvif, setFailedAvif] = useState("");
+  const preferred = avifSrc && avifSrc !== failedAvif;
+  const fallbackSrc = withGuidedReadingMediaVersion(src);
+  const imageRef = useRef(null);
+  useLayoutEffect(() => {
+    // WebKit starts a standalone img request if React sets src before placing
+    // the node in its picture. Attach the fallback once both nodes are in DOM.
+    if (preferred && imageRef.current) imageRef.current.src = fallbackSrc;
+  }, [preferred, fallbackSrc]);
 
   useEffect(() => {
     setMissing(false);
@@ -146,18 +157,28 @@ function GuidedReadingImage({
     );
   }
 
-  return (
+  const image = (
     <img
+      ref={imageRef}
       alt={alt}
       className={className}
       decoding={decoding}
       fetchPriority={fetchPriority}
       loading={loading}
-      onError={onError || (() => setMissing(true))}
+      onError={event => {
+        if (preferred && event.currentTarget.currentSrc !== event.currentTarget.src) {
+          markGuidedReadingPageAvifFailed(src);
+          setFailedAvif(avifSrc);
+        } else if (onError) onError(event);
+        else setMissing(true);
+      }}
       onLoad={onLoad}
-      src={withGuidedReadingMediaVersion(src)}
+      src={preferred ? undefined : fallbackSrc}
     />
   );
+  return preferred
+    ? <picture className="guided-page-picture"><source type="image/avif" srcSet={avifSrc} />{image}</picture>
+    : image;
 }
 
 const DEBUG_AUTOFIT = false;
@@ -786,17 +807,21 @@ export function GuidedReadingPage({
     const nextPage = selectedBook.pages?.[pageIndex + 1] || null;
     const previousPage = selectedBook.pages?.[pageIndex - 1] || null;
 
-    void preloadMediaSet({
-      images: [
-        withGuidedReadingMediaVersion(page.image),
-        withGuidedReadingMediaVersion(nextPage?.image),
-        withGuidedReadingMediaVersion(previousPage?.image)
-      ],
-      audio: [
-        currentPageAudioPath,
-        nextPage ? getGuidedReadingPageAudioPath(nextPage) : ""
-      ]
-    });
+    // The visible image already loads the current page.
+    for (const candidate of [nextPage, previousPage]) {
+      if (candidate?.image) {
+        const fallbackSrc = withGuidedReadingMediaVersion(candidate.image);
+        void preloadImage(fallbackSrc, {
+          avifSrc: guidedReadingPageAvif(candidate.image),
+          onAvifError: () => {
+            markGuidedReadingPageAvifFailed(candidate.image);
+            void preloadImage(fallbackSrc);
+          }
+        });
+      }
+    }
+    void preloadAudioMetadata(currentPageAudioPath);
+    if (nextPage) void preloadAudioMetadata(getGuidedReadingPageAudioPath(nextPage));
   }, [currentPageAudioPath, page, pageIndex, readerOpen, selectedBook]);
 
   useEffect(() => {
@@ -2903,6 +2928,8 @@ export function GuidedReadingPage({
               >
                 <div className="guided-page-image-card">
                   <GuidedReadingImage
+                    key={page.image}
+                    avifSrc={guidedReadingPageAvif(page.image)}
                     alt={page.imageAlt || page.pageDescription || `${selectedBook.title}, page ${pageIndex + 1} illustration`}
                     className="guided-page-image"
                     fetchPriority="high"

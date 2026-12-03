@@ -3,12 +3,18 @@ const audioMetadataPreloadCache = new Map();
 // Keep a short decoded picture window, not every activity from a long session.
 const MAX_WARMED_IMAGES = 48;
 
+function releasePreloadedImage(image) {
+  // Detached pictures are collectible as soon as their cache entry is gone.
+  // Mutating their img source here can retry a failed AVIF in WebKit.
+  if (!image.parentNode) image.src = "";
+}
+
 function trimImages() {
   for (const [src, entry] of imagePreloadCache) {
     if (imagePreloadCache.size <= MAX_WARMED_IMAGES) break;
     if (!entry.settled) continue;
     imagePreloadCache.delete(src);
-    entry.image.src = "";
+    releasePreloadedImage(entry.image);
   }
 }
 
@@ -19,16 +25,17 @@ export function normalizeMediaUrl(src = "") {
   return normalized;
 }
 
-export function preloadImage(src, { timeoutMs = 8000, priority = "auto" } = {}) {
+export function preloadImage(src, { timeoutMs = 8000, priority = "auto", avifSrc = "", onAvifError } = {}) {
   const normalized = normalizeMediaUrl(src);
   if (!normalized || typeof Image === "undefined") {
     return Promise.resolve(false);
   }
 
-  if (imagePreloadCache.has(normalized)) {
-    const entry = imagePreloadCache.get(normalized);
-    imagePreloadCache.delete(normalized);
-    imagePreloadCache.set(normalized, entry);
+  const cacheKey = avifSrc || normalized;
+  if (imagePreloadCache.has(cacheKey)) {
+    const entry = imagePreloadCache.get(cacheKey);
+    imagePreloadCache.delete(cacheKey);
+    imagePreloadCache.set(cacheKey, entry);
     if (priority === "high") entry.image.fetchPriority = "high";
     return entry.promise;
   }
@@ -36,8 +43,16 @@ export function preloadImage(src, { timeoutMs = 8000, priority = "auto" } = {}) 
   const image = new Image();
   image.decoding = "async";
   image.fetchPriority = priority;
+  if (avifSrc) {
+    // Let the same native picture selection as the reader choose one URL.
+    const picture = document.createElement("picture");
+    const source = document.createElement("source");
+    source.type = "image/avif";
+    source.srcset = avifSrc;
+    picture.append(source, image);
+  }
   const entry = { image, settled: false, promise: null };
-  imagePreloadCache.set(normalized, entry);
+  imagePreloadCache.set(cacheKey, entry);
   entry.promise = new Promise(resolve => {
     let timer;
     const finish = ok => {
@@ -47,8 +62,8 @@ export function preloadImage(src, { timeoutMs = 8000, priority = "auto" } = {}) 
       image.onload = null;
       image.onerror = null;
       if (!ok) {
-        if (imagePreloadCache.get(normalized) === entry) imagePreloadCache.delete(normalized);
-        image.src = "";
+        if (imagePreloadCache.get(cacheKey) === entry) imagePreloadCache.delete(cacheKey);
+        releasePreloadedImage(image);
       }
       resolve(ok);
       trimImages();
@@ -60,7 +75,11 @@ export function preloadImage(src, { timeoutMs = 8000, priority = "auto" } = {}) 
         Promise.resolve().then(() => image.decode()).then(() => finish(true), () => finish(true));
       } else finish(true);
     };
-    image.onerror = () => finish(false);
+    image.onerror = () => {
+      const failedAvif = avifSrc && image.currentSrc !== image.src;
+      finish(false);
+      if (failedAvif) onAvifError?.();
+    };
     timer = setTimeout(() => finish(false), timeoutMs);
     try { image.src = normalized; } catch { finish(false); }
   });
