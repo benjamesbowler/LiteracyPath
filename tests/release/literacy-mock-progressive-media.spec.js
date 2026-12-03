@@ -95,6 +95,6 @@ test('an autoplay-blocked Safari prompt stays below the answer area and recovers
   await expect(page.locator('.literacy-mock-access').getByRole('status')).toBeVisible();
   const prompt = await instruction.boundingBox(), choices = await page.getByRole('group', { name: 'Answer choices', exact: true }).boundingBox();
   expect(prompt.y).toBeGreaterThanOrEqual(choices.y + choices.height - 1);
-  await page.getByRole('button', { name: 'Listen to the question', exact: true }).click();
+  await page.getByRole('button', { name: /^Listen to the (?:passage and )?question$/ }).click();
   await expect(instruction).toHaveCount(0);
 });

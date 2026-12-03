@@ -16,6 +16,8 @@ export function LiteracyMockQuestion({ item, seed, index, total, studentName, st
   const choices = useMemo(() => mockChoices(item, seed), [item, seed]);
   const letterReference = literacyMockLetterReference(item);
   const showPassage = Boolean(!letterReference && item.passage && item.displayPassageDuringResponse && item.format !== 'select_text');
+  const listeningPassage = !showPassage && item.modality === 'listening'
+    && item.requiredAudioCues.some(cue => cue.role === 'passage');
   const [playLayoutInstruction] = useState(includeLayoutInstruction);
   const readingInstructionPath = literacyMockReadingInstructionPath(item);
   const audioCues = useMemo(() => literacyMockNarrationCues(item, choices, { includeLayoutInstruction: playLayoutInstruction }), [item, choices, playLayoutInstruction]);
@@ -174,8 +176,8 @@ export function LiteracyMockQuestion({ item, seed, index, total, studentName, st
         {item.textFeature ? <AssessmentTextFeature feature={item.textFeature}/> : <LiteracyMockPassage key={item.id} text={item.passage} instruction={item.constructClaim === 'match_competing_contextual_meanings' ? 'Read both uses, then match their meanings.' : undefined}/>}
       </section>}
       <div className="literacy-mock-stem">
-        <button type="button" className="literacy-mock-speaker" aria-label="Listen to the question" disabled={disabled} onClick={() => audio.play()}><SpeakerHigh weight="fill" aria-hidden="true"/></button>
-        <div><span className="literacy-mock-region-label">Question</span><p data-child-instruction>{item.prompt}</p></div>
+        <button type="button" className="literacy-mock-speaker" aria-label={listeningPassage ? "Listen to the passage and question" : "Listen to the question"} disabled={disabled} onClick={() => audio.play()}><SpeakerHigh weight="fill" aria-hidden="true"/></button>
+        <div><span className="literacy-mock-region-label">{listeningPassage ? "Listen to the passage" : "Question"}</span><p data-child-instruction>{item.prompt}</p></div>
       </div>
       {item.image && !demonstration && <div className="literacy-mock-stimulus">{picture(item.image, item.imageAlt, 'stimulus')}</div>}
       <div className={`literacy-mock-responses format-${item.format}`} role="group" aria-label="Answer choices" data-child-choices>
@@ -215,7 +217,7 @@ export function LiteracyMockQuestion({ item, seed, index, total, studentName, st
       </span>}
       <div className="literacy-mock-access" aria-live="polite">
         {audio.blocked && <p role="status">Tap the speaker to listen.</p>}
-        {mediaFailed ? <><p>A picture or recording did not load. This question will not count.</p>{item.requiredAudioPaths.some(path=>audio.delivery[path]==='failed') && <button type="button" disabled={disabled || audio.speaking} onClick={()=>audio.play()}>Try sound again</button>}<button type="button" disabled={disabled || blockPendingHelp && helpRequest?.status === 'pending'} onClick={() => submit('media_failed')}>Go to another question</button></> : !ready && !audio.blocked ? <p>{audio.speaking ? 'Listen…' : 'Listen to the whole question before Next.'}</p> : null}
+        {mediaFailed ? <><p>A picture or recording did not load. This question will not count.</p>{item.requiredAudioPaths.some(path=>audio.delivery[path]==='failed') && <button type="button" disabled={disabled || audio.speaking} onClick={()=>audio.play()}>Try sound again</button>}<button type="button" disabled={disabled || blockPendingHelp && helpRequest?.status === 'pending'} onClick={() => submit('media_failed')}>Go to another question</button></> : !ready && !audio.blocked ? <p>{audio.speaking ? 'Listen…' : listeningPassage ? 'Listen to the passage and question before Next.' : 'Listen to the whole question before Next.'}</p> : null}
         {helpRequest?.status === 'pending' && <p>{helpRequest.localOnly ? 'Ask your teacher for help.' : 'Your teacher has been asked to help.'} <button type="button" disabled={disabled || helpPending} onClick={() => onHelpRequest?.('help_cancelled')}>Cancel request</button></p>}
         {helpRequest?.assistanceType === 'access' && <p>Your teacher helped with the controls.</p>}
         {helpRequest?.assistanceType === 'answer' && <p>Your teacher helped with this answer.</p>}

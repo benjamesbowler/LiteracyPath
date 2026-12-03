@@ -134,8 +134,9 @@ immediately. Missing review metadata is not a publication queue.
 ## Product plans
 
 - [MAP preparation sources and historical evidence](product/MAP_PREPARATION.md) — retired standalone practice/rehearsal entry; preserves authored content provenance and historical exposure/reporting contracts. New MAP work uses the full teacher-launched Mock MAP below.
-- [Teacher-controlled Adaptive Literacy Test](product/LITERACY_MOCK_SESSIONS.md) — Teach and pupil devices share the V14 catalogue, interactions, narration and scoring. New 15/25/40-question sittings carry challenge across literacy areas after every independent answer.
-- [Actual task-demand ladder](product/LITERACY_MOCK_DEMAND_LADDER.md) — V11 operations, repeated-success thresholds, corrected material and admission rules in all eight areas; explicit boundaries and uncertainty describe the observed tasks without calibrated-score claims.
+- [Teacher-controlled Adaptive Literacy Test](product/LITERACY_MOCK_SESSIONS.md) — current 15/25/40-question K–2 Mock MAP, versioned catalogue, audio and locally paced adaptation for projected and pupil tests.
+- [Actual task-demand ladder](product/LITERACY_MOCK_DEMAND_LADDER.md) — authored demand and evidence-based pacing across all eight literacy areas.
+- [MAP Growth fidelity review](product/LITERACY_MOCK_MAP_GROWTH_RESEARCH.md) — primary NWEA sources, public question types, V15 bank audit and the rationale for V16.
 - [Literacy mock illustration provenance](../source-art/assessment/literacy-mock/provenance.json) — exact original prompt, preserved source identity, WebP delivery hash and 23-object cell mapping.
 - [Adaptive progress checks](product/PROGRESS_CHECKS.md) — implemented separate literacy tracks, correctness-adaptive ordinal routing, scoped saved evidence and descriptive reports. The [design proposal](design/ADAPTIVE_PROGRESS_TEST_PLAN.md) retains future calibration and pilot work.
 - [Learning response system](design/LEARNING_RESPONSE_SYSTEM_PLAN.md) — implemented immutable first response, worked example and fresh transfer task; the integration matrix records each mechanic's evidence boundary.

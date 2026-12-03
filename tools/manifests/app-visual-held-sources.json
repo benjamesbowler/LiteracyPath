@@ -14525,8 +14525,8 @@
       }
     ],
     "graph": {
-      "count": 1611,
-      "sha256": "434658e9265ff779e0f69bd58f407220e2730fcfd0409accd8943413eeab3134",
+      "count": 1616,
+      "sha256": "a123f963d56e98343e17930116aac91c54f47e6c00e13658862d493e62262543",
       "modules": [
         "demos/sound-seekers/assets/audio/brook-complete.mp3",
         "demos/sound-seekers/assets/audio/brook.mp3",
@@ -15405,6 +15405,7 @@
         "src/data/generated/literacyMockRuntimeV13.generated.js",
         "src/data/generated/literacyMockRuntimeV14.generated.js",
         "src/data/generated/literacyMockRuntimeV15.generated.js",
+        "src/data/generated/literacyMockRuntimeV16.generated.js",
         "src/data/generated/literacyMockV1.generated.js",
         "src/data/generated/literacyMockV2.generated.js",
         "src/data/generated/literacyMockV3.generated.js",
@@ -15513,6 +15514,7 @@
         "src/data/literacyMockReadingCapacityNavigation.js",
         "src/data/literacyMockReadingCapacityTextPurpose.js",
         "src/data/literacyMockReadingCapacityVoices.js",
+        "src/data/literacyMockReadingV16.js",
         "src/data/literacyMockRetakeComprehension.js",
         "src/data/literacyMockRetakeFoundations.js",
         "src/data/literacyMockRetakeVocabulary.js",
@@ -15536,12 +15538,14 @@
         "src/data/literacyMockV14.js",
         "src/data/literacyMockV14Items.js",
         "src/data/literacyMockV15.js",
+        "src/data/literacyMockV16.js",
         "src/data/literacyMockV4.js",
         "src/data/literacyMockV5.js",
         "src/data/literacyMockV6.js",
         "src/data/literacyMockV7.js",
         "src/data/literacyMockV8.js",
         "src/data/literacyMockV9.js",
+        "src/data/literacyMockVocabularyV16.js",
         "src/data/literacyMockWordLaddersV4.js",
         "src/data/literacyMockWritingCapacity.js",
         "src/data/literacyMockWritingCapacityV11.js",
@@ -15774,6 +15778,7 @@
         "src/policy/literacyMockDemandV7.js",
         "src/policy/literacyMockDemandV8.js",
         "src/policy/literacyMockDemandV9.js",
+        "src/policy/literacyMockPacedRouting.js",
         "src/policy/literacyMockProgressionV11.js",
         "src/policy/literacyMockQuestionLimit.js",
         "src/policy/literacyMockReviewedDemand.js",
@@ -16141,8 +16146,8 @@
         "src/utils/workshopObjects.js"
       ],
       "edges": {
-        "count": 3876,
-        "sha256": "f60317947195712ca08221023e08451ae562d01d37361f24973d7ab00a9717bb"
+        "count": 3886,
+        "sha256": "6f96ac5c3cf15109be9022fd14d91d789abe3a0f9c8b363067109627e94262af"
       },
       "issues": [],
       "dynamic": []
@@ -16391,16 +16396,16 @@
     },
     "finite": {
       "allBindings": {
-        "count": 116769,
-        "sha256": "2bcba9fad6da5757673af39787f23b88fdcd318bf42cebe86261f5ce9bde4e5f"
+        "count": 124093,
+        "sha256": "535f470089d82315814251b61d50d9432835d1b917df249019ce2764aebe5cbc"
       },
       "positiveBindings": {
-        "count": 97856,
-        "sha256": "3577f97f61690c94b03f7069a2346f054e0f143b1287f09191046b89bde75c7e"
+        "count": 105180,
+        "sha256": "df5b8887dfaae4df7d3be37789c8995278d3a5597b62da05353c9edd25d9cde6"
       },
       "coverage": {
         "count": 65,
-        "sha256": "8c72d88b09c2854daae8a5dd84183cd66b3c1817d96ccc7d778133327cdae2b1",
+        "sha256": "2ac1451ceee8ec6347fa9ebe6420bf7f482cbb18a362b3ac6654cee4f17b8a96",
         "surfaces": [
           "Admin Media QA historical and current review thumbnails",
           "Adventure exact picture pools/foils/compounds; LETTER_EXAMPLES sound-only and HFW matching text-only",
@@ -16470,8 +16475,8 @@
         ]
       },
       "historicalBranches": {
-        "count": 21,
-        "sha256": "ba9c8aa474d1ae1fd3d1365eda9161a4cc08654282e40ba336fe754ee6368b56",
+        "count": 23,
+        "sha256": "bb8b3cb0161a6866271cb0987ab42060236b973b2a483eda95d170e8d298e79b",
         "branches": [
           {
             "version": "literacy-mock-v1",
@@ -16578,6 +16583,22 @@
             "uniqueImages": 431
           },
           {
+            "version": "literacy-mock-v16",
+            "mixed": false,
+            "total": 12645,
+            "eligible": 12199,
+            "withdrawn": 446,
+            "uniqueImages": 727
+          },
+          {
+            "version": "literacy-mock-v16",
+            "mixed": true,
+            "total": 2802,
+            "eligible": 2802,
+            "withdrawn": 0,
+            "uniqueImages": 431
+          },
+          {
             "version": "literacy-mock-v2",
             "mixed": false,
             "total": 3976,
@@ -16652,7 +16673,7 @@
     },
     "historicalAdministrativeSources": {
       "cohort": "tools/manifests/app-visual-historical-review-sources.json",
-      "cohortSha256": "9f7421106aea16542c7556d0a052dea6cee97c46c04d221e3b97d579f8ddf62c",
+      "cohortSha256": "bfd847bee0998902ef64f2017fd95511d52546e1ad42d8b2259d59d91f975c07",
       "sourcePins": [
         {
           "path": "src/components/admin/MediaQaReviewPage.jsx",
@@ -16724,8 +16745,8 @@
         }
       ],
       "questionDomains": {
-        "count": 84,
-        "sha256": "af913a5bb260835712078cb68d27f75b0526fa7f195cc309fc11162bc7d0e52c"
+        "count": 86,
+        "sha256": "12a5960541a209e52d65df09f3627f19ffe7adbedd7e4d3367bad112e9fdc69a"
       },
       "mergedQaRows": 14557,
       "errors": [],
@@ -16735,8 +16756,8 @@
       }
     },
     "runtimeSources": {
-      "count": 1806,
-      "sha256": "de26cf381c5336f40acdc475ba8c5ffa5e6a650585360ad424486420a25e3df0",
+      "count": 1811,
+      "sha256": "51696a6f3a281f360e2c3d100dc7f109830837cec43505b9d0d7f4b17b856305",
       "files": [
         {
           "path": "demos/sound-seekers/chapter.config.mjs",
@@ -18720,7 +18741,7 @@
         },
         {
           "path": "src/components/progress/LiteracyMockPage.jsx",
-          "sha256": "975c9253f28a018bb14372a39ebd024752922f33eacf46ee95068e394e2d5621"
+          "sha256": "f34585c452008d6d616f5ec378ebff76bfe3129e450de514c688321f47089429"
         },
         {
           "path": "src/components/progress/LiteracyMockPassage.jsx",
@@ -18728,7 +18749,7 @@
         },
         {
           "path": "src/components/progress/LiteracyMockQuestion.jsx",
-          "sha256": "9fb3a8fca73eb81617b455008d367b7a581d362be98383061abe400f71029802"
+          "sha256": "6f662fe3c7a7ced55d29793dd1f48f6067d944c12316bfa4d95b03deae11348c"
         },
         {
           "path": "src/components/progress/LiteracyMockReport.jsx",
@@ -18760,7 +18781,7 @@
         },
         {
           "path": "src/components/progress/TeacherLiteracyMockPanel.jsx",
-          "sha256": "0daa126f1364cc14857d71d9fd261b721db72bd5b7748626bd936c2ee2a9085f"
+          "sha256": "1ca2fbdbe25aec234111de82319226080df3ba4cb816af06ef1bc258318fd6a3"
         },
         {
           "path": "src/components/ProgressSafeReload.jsx",
@@ -19132,7 +19153,7 @@
         },
         {
           "path": "src/components/teacher/TeacherWholeClassPractice.jsx",
-          "sha256": "aa8c6a8590c55b0da8cabead107b8fa75f70746828a81d1a526e8d805878f790"
+          "sha256": "52065148113f49b5edd1d60abd47df970190fadc0283c6ebaa7af24129754b04"
         },
         {
           "path": "src/components/teacher/TeacherWorkflowHelp.jsx",
@@ -19720,7 +19741,7 @@
         },
         {
           "path": "src/data/boundaries/classes.js",
-          "sha256": "74714ee1ca0ac6b2bd2056dc0d7f5b956b2d233305ad428020533641b283ecf3"
+          "sha256": "8466dafa7706f0428987edc6619f64e742d02dc17b10ac5330f3a4083516349e"
         },
         {
           "path": "src/data/boundaries/client.js",
@@ -19736,7 +19757,7 @@
         },
         {
           "path": "src/data/boundaries/facade.js",
-          "sha256": "286d925a47202fe7b1fdd55d2780741cd133ed97c1eb069c32e0c84357c194c1"
+          "sha256": "9beffdeef1154505744807a299e1104a9c743d0cae6e37255c328b8f32a7e86e"
         },
         {
           "path": "src/data/boundaries/guardians.js",
@@ -19960,7 +19981,7 @@
         },
         {
           "path": "src/data/generated/audioFilePaths.generated.js",
-          "sha256": "75f9dd05e850629130c41b262ef005cec75a1ad6c476ff0fce75d30fca883509"
+          "sha256": "244c2a7043baf0a06b2849d2fd98b9121601b1e36670f2e608b859208d2af722"
         },
         {
           "path": "src/data/generated/audioGuidedReadingPaths.generated.js",
@@ -19972,7 +19993,7 @@
         },
         {
           "path": "src/data/generated/audioQuestPaths.generated.js",
-          "sha256": "1fcf7c852300fd1a8b914eb8d6a1dabbbed33f154ad17225576ae9f32db4a2d1"
+          "sha256": "abfdcede0d09ec4c35ef83ece84f422daa2945fefb0c84c9285c9ab2b92c4bf1"
         },
         {
           "path": "src/data/generated/cyclePracticeInstructionAudio.generated.js",
@@ -20081,6 +20102,10 @@
         {
           "path": "src/data/generated/literacyMockRuntimeV15.generated.js",
           "sha256": "f8052ad04269554816f97521b1a6b8caa66f86825916b70c0d935192a630def6"
+        },
+        {
+          "path": "src/data/generated/literacyMockRuntimeV16.generated.js",
+          "sha256": "03b2804174527e2821fa1d1a5528a838c08c6ae5e6ccf6515353b3349e6d10ea"
         },
         {
           "path": "src/data/generated/literacyMockV1.generated.js",
@@ -20372,7 +20397,7 @@
         },
         {
           "path": "src/data/literacyMockBank.js",
-          "sha256": "94dc8ea1e689861e646217e4021440015b48ac39160e184256f7a6e98327c2fe"
+          "sha256": "060cd63234ea37540e9eafe40e761cdf206e4c58b488e0c0c2c580023dfc2cb1"
         },
         {
           "path": "src/data/literacyMockBeginnerReadingV12.js",
@@ -20551,6 +20576,10 @@
           "sha256": "5b0f39ac46b14dc4e8e07b735cc4e7e08199fb379d6728ba3ee5d0e176cd779d"
         },
         {
+          "path": "src/data/literacyMockReadingV16.js",
+          "sha256": "e2bbe20adb5a01fc873c327ce82aa85c0c73021e5962ddb3f4320e219c9ed763"
+        },
+        {
           "path": "src/data/literacyMockRetakeComprehension.js",
           "sha256": "35c11056272b1cf0f3ce20b2b357107ac43d4cbe4f195aa177c3993231bcbf05"
         },
@@ -20576,15 +20605,15 @@
         },
         {
           "path": "src/data/literacyMockRuntimeBank.js",
-          "sha256": "154794f140d10744f31c9073f23ffab5a6d5eab7cdfb326412d215c9d5becc08"
+          "sha256": "b70f2a2235d8231a341a2c87335a8e298b3c466d789f763236216340976bf8a6"
         },
         {
           "path": "src/data/literacyMockRuntimeContract.js",
-          "sha256": "25f436dd3fd690c1e5098116fac6b5e5bfb2b4677da05a3682585adee3523fb9"
+          "sha256": "174583ed935c87d9bdfbddd44b06149a176bb307aad96d9302b47e0e3d1771ad"
         },
         {
           "path": "src/data/literacyMockSessionCore.js",
-          "sha256": "29290d08d29cb533eb2e08bda19eebaf32114f77eaf3eb6c5dc22f353461cec5"
+          "sha256": "ff0de4889689e7915bccc86440d5fa9fa6b3285b05a2c3eddccecdf8393f1359"
         },
         {
           "path": "src/data/literacyMockSkillsSourceHistory.js",
@@ -20643,6 +20672,10 @@
           "sha256": "69016e5053159988e1ae9d2589cad558595af2577731c30c47ab3996136c3779"
         },
         {
+          "path": "src/data/literacyMockV16.js",
+          "sha256": "b26b438a75f5f5cf99a2e8bbfa00161b5b06b1b0653c91d701e27466d83823d3"
+        },
+        {
           "path": "src/data/literacyMockV4.js",
           "sha256": "8dbc01d7fc05ad8d626947b8d4eac73a46fb8a052eb6bd68d20af1570245f062"
         },
@@ -20665,6 +20698,10 @@
         {
           "path": "src/data/literacyMockV9.js",
           "sha256": "de930a2661e5a7b2784b23f3ce698123f2199db3af75e5843395b43062327cec"
+        },
+        {
+          "path": "src/data/literacyMockVocabularyV16.js",
+          "sha256": "1b298976d633656f2c646da7b5fd103b2de84e0182a124a65560989ab36749ca"
         },
         {
           "path": "src/data/literacyMockWordLaddersV4.js",
@@ -22164,11 +22201,11 @@
         },
         {
           "path": "src/policy/literacyMockAdaptivePolicy.js",
-          "sha256": "f09b0653c7e6194dda5edc8aa91051dc88a1e66f4900e6a727d52e6ead41047f"
+          "sha256": "e38e582e4d16b3918781ccb170a68d11b0a38bf91d6656bafcb67b5387ffb46b"
         },
         {
           "path": "src/policy/literacyMockBeginnerVocabulary.js",
-          "sha256": "c25ed0a22404efe4d3088225c5d54c47384eb92616924b411250db38eb693632"
+          "sha256": "68d87b282a592deebe53bb7ad5722fe12543e72a48a6847d301148972183ec09"
         },
         {
           "path": "src/policy/literacyMockBlueprint.js",
@@ -22176,7 +22213,7 @@
         },
         {
           "path": "src/policy/literacyMockBoundaryPolicy.js",
-          "sha256": "13c1271926c91b860c87cb6c557ba4496dce865d25be4f11879e16f3e75b183f"
+          "sha256": "d155c89c3fd521cd76ef55bd5123347a6ccb6cc1a75e232ddd0f1449c8118002"
         },
         {
           "path": "src/policy/literacyMockBoundaryV9.js",
@@ -22215,6 +22252,10 @@
           "sha256": "2174ea39b175082f650893e40f962d7517625be64bf095c6b1fd4243be8e63f0"
         },
         {
+          "path": "src/policy/literacyMockPacedRouting.js",
+          "sha256": "e81d5e0c31e163199d1b2c9499563915290a896e1c6af6a7a462adfc7c622756"
+        },
+        {
           "path": "src/policy/literacyMockProgressionV11.js",
           "sha256": "4384ec8d23ce9e8a02d71ad6bf2d3eb847fc0874bdda1c9c45a8a969a7c084ab"
         },
@@ -22236,7 +22277,7 @@
         },
         {
           "path": "src/policy/literacyMockVersions.js",
-          "sha256": "90509c5a84c59ef39c42859d3713c416608f40f5aa4811732be79f270c787dc4"
+          "sha256": "1e9a2da6802331be77c3b568eb5606b69d8830b6b526fc445e99b0bf5dc818e4"
         },
         {
           "path": "src/policy/literacyPracticePolicy.js",
@@ -22496,7 +22537,7 @@
         },
         {
           "path": "src/styles/literacy-mock.css",
-          "sha256": "f6f6cc1311884501163915e9e0e0f23691d434389869550a958b6433ddb2a6a7"
+          "sha256": "c6a62b80de0959a23be6d3a94238b02e5f51b33478dafd2d6f2ca074d255ed4e"
         },
         {
           "path": "src/styles/literacy-practice.css",
@@ -23220,7 +23261,7 @@
         },
         {
           "path": "src/utils/literacyMockBoundaryPlanner.js",
-          "sha256": "80d3f760085004d63372ce2088150b8764b7d8424c50aea923685b9991ca7ab6"
+          "sha256": "ecb071380a64cbb4be0536aa1f864d71f5cb3b3706df5c2b25f3016f3c99e065"
         },
         {
           "path": "src/utils/literacyMockCollectionNotice.js",
@@ -23240,11 +23281,11 @@
         },
         {
           "path": "src/utils/literacyMockOfflineMedia.js",
-          "sha256": "793385eae871988650cd188c0a896280af23fd6da47ac752e61412f19a7b61d1"
+          "sha256": "39180ab49da6b3b9a4d2e7fff5324a38cceda3d718809eb772cf2d9c0e2fe477"
         },
         {
           "path": "src/utils/literacyMockOutbox.js",
-          "sha256": "6e8b3422bd16e1393a62ab4d531dd1d30ff33757ccd41d3100fe6db89457c8c2"
+          "sha256": "090de092c6b7fac4665be9729fe3c0d6b8d46adf0178c5cf89848f704c43024d"
         },
         {
           "path": "src/utils/literacyMockPlanner.js",
@@ -23256,7 +23297,7 @@
         },
         {
           "path": "src/utils/literacyMockReport.js",
-          "sha256": "80ba62d80876d05d7949863472596beddb1a1ab43433a927422d8a72bcfa761c"
+          "sha256": "6a235e87204f99ca6389dca06c744bb258f07e581df27e35333ebad6f90642cc"
         },
         {
           "path": "src/utils/literacyMockResponse.js",
@@ -23272,7 +23313,7 @@
         },
         {
           "path": "src/utils/literacyMockWorkingSummary.js",
-          "sha256": "6160ca8a6f5d426a0b67daeb8184a2cfb18e8008c6182b60b9e82f521696ae55"
+          "sha256": "72cabe69ac54fa0ecde7f2e436e1be8b96e5bcc7c37081c936410ade96634e26"
         },
         {
           "path": "src/utils/literacyPracticeAssignment.js",
@@ -23999,7 +24040,7 @@
       },
       {
         "path": "tools/manifests/app-visual-historical-review-sources.json",
-        "sha256": "9f7421106aea16542c7556d0a052dea6cee97c46c04d221e3b97d579f8ddf62c"
+        "sha256": "bfd847bee0998902ef64f2017fd95511d52546e1ad42d8b2259d59d91f975c07"
       }
     ],
     "policies": [
@@ -24009,7 +24050,7 @@
       },
       {
         "path": "src/policy/literacyMockVersions.js",
-        "sha256": "90509c5a84c59ef39c42859d3713c416608f40f5aa4811732be79f270c787dc4"
+        "sha256": "1e9a2da6802331be77c3b568eb5606b69d8830b6b526fc445e99b0bf5dc818e4"
       },
       {
         "path": "src/data/assessmentImageStyleBlocklist.js",
