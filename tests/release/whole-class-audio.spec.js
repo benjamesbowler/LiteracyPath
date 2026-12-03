@@ -2,7 +2,8 @@ import { test, expect } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import fs from 'node:fs';
-import { LITERACY_MOCK_RUNTIME_V14 as bank } from '../../src/data/generated/literacyMockRuntimeV14.generated.js';
+import { LITERACY_MOCK_RUNTIME_V16 as bank } from '../../src/data/generated/literacyMockRuntimeV16.generated.js';
+import { LITERACY_MOCK_CONTINUOUS_ROUTING, LITERACY_MOCK_PACED_VERSION } from '../../src/policy/literacyMockVersions.js';
 import { createWholeClassMockSession } from '../../src/components/teacher/wholeClassPracticeModel.js';
 import { literacyMockNarrationCues } from '../../src/utils/literacyMockNarration.js';
 import { mockChoices } from '../../src/utils/literacyMockPlanner.js';
@@ -12,8 +13,8 @@ import { literacyMockBoundarySchedule } from '../../src/policy/literacyMockBound
 function opening(area = 'sound_awareness') {
   for (let number = 0; number < 100; number++) {
     const sessionId = `audio-class-${number}`;
-    if (literacyMockBoundarySchedule([], {contentVersion: 'literacy-mock-v14', sessionId})[0] !== area) continue;
-    const session = createWholeClassMockSession(bank, {sessionId, itemCount: 25});
+    if (literacyMockBoundarySchedule([], {contentVersion: LITERACY_MOCK_PACED_VERSION, sessionId})[0] !== area) continue;
+    const session = createWholeClassMockSession(bank, {sessionId, itemCount: 25, routingPolicy: LITERACY_MOCK_CONTINUOUS_ROUTING});
     return {sessionId, seed: session.seed, item: session.rounds[0]};
   }
   throw new Error(`No opening for ${area}`);
@@ -54,7 +55,7 @@ for(const area of ['sound_awareness','phonics','print','vocabulary','listening',
   await auditNativeAudio(page);
   const fixture = await openPractice(page, area);
   const {item} = fixture;
-  await expect(page.getByRole('button',{name:'Listen to the question',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:/^Listen to the (?:passage and )?question$/})).toBeVisible();
   await expect(page.locator('.whole-class-teacher-script')).toHaveCount(0);
   await expect(page.locator('[data-child-instruction]')).toHaveText(item.prompt);
   await page.locator('.literacy-mock-choice').first().click();
@@ -86,8 +87,8 @@ test('the listening passage and blending phonemes remain audible',async({page})=
   await auditNativeAudio(page);
   for (const role of ['passage', 'phoneme']) {
     const item = bank.find(row => row.mediaReady && row.requiredAudioCues.some(cue => cue.role === role));
-    await page.goto(`/tests/fixtures/literacy-mock.html?mode=format&version=literacy-mock-v14&item=${encodeURIComponent(item.id)}`);
-    await page.getByRole('button', {name:'Listen to the question',exact:true}).click();
+    await page.goto(`/tests/fixtures/literacy-mock.html?mode=format&version=literacy-mock-v16&item=${encodeURIComponent(item.id)}`);
+    await page.getByRole('button', {name:/^Listen to the (?:passage and )?question$/}).click();
     await expectCompleteNarration(page, {item, seed:'browser-format'});
   }
 });

@@ -5,7 +5,8 @@ import { LITERACY_MOCK_AREA_MAX, LITERACY_MOCK_AREA_ORDER } from '../policy/lite
 import { literacyMockBoundaryState, literacyMockBoundarySchedule, literacyMockBoundaryLimits,
   literacyMockBoundaryPlaceholderBand, literacyMockFirstPossibleOrdinal } from '../policy/literacyMockBoundaryPolicy.js';
 import { LITERACY_MOCK_V11_PRINT_LETTER_LIMIT } from '../policy/literacyMockProgressionV11.js';
-import { LITERACY_MOCK_REVIEWED_VERSION, usesPairedLiteracyMockRouting, LITERACY_MOCK_BALANCED_VERSION, LITERACY_MOCK_CONTINUOUS_ROUTING, isLiteracyMockBoundaryVersion, isLiteracyMockProgressionVersion } from '../policy/literacyMockVersions.js';
+import { LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_REVIEWED_VERSION, usesPairedLiteracyMockRouting, LITERACY_MOCK_BALANCED_VERSION, LITERACY_MOCK_CONTINUOUS_ROUTING, isLiteracyMockBoundaryVersion, isLiteracyMockProgressionVersion } from '../policy/literacyMockVersions.js';
+import { pacedLiteracyMockNextBand } from '../policy/literacyMockPacedRouting.js';
 import { reviewedLiteracyMockNextBand } from '../policy/literacyMockReviewedDemand.js';
 import { continuousLiteracyMockBand, LITERACY_MOCK_CONTINUOUS_EXCLUDED_IDS } from '../policy/literacyMockContinuousRouting.js';
 import { literacyMockTaskKey, sameLiteracyMockTask } from './literacyMockConditions.js';
@@ -270,9 +271,9 @@ export function adaptLiteracyMockBoundaryPlan(bank, plan, responses = [], failur
     if (index < prefix.length) continue;
     let demand = firstByArea.get(domain) === index ? states[domain].nextBand : literacyMockBoundaryPlaceholderBand(version, domain, ordinal);
     if (continuous && index === responses.length) {
-      demand = version === LITERACY_MOCK_REVIEWED_VERSION
-        ? reviewedLiteracyMockNextBand(responses, byId, domain)
-        : continuousLiteracyMockBand(lastAnswer, byId.get(lastAnswer?.questionId), domain);
+      if (version === LITERACY_MOCK_PACED_VERSION) demand = pacedLiteracyMockNextBand(responses, byId, domain);
+      else if (version === LITERACY_MOCK_REVIEWED_VERSION) demand = reviewedLiteracyMockNextBand(responses, byId, domain);
+      else demand = continuousLiteracyMockBand(lastAnswer, byId.get(lastAnswer?.questionId), domain);
     }
     const original = byId.get(plan.itemIds[index]);
     const pool = shuffleLiteracyMock(candidates.filter(item => item.domainId === domain && band(item) === demand), `${plan.seed}:${index}:${responses.length}:${demand}`);

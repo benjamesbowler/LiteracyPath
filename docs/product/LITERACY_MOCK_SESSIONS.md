@@ -13,9 +13,33 @@ The [Reporting Bible](../reporting/REPORTING_BIBLE.md),
 surface. [The former literacy practice guide](MAP_PREPARATION.md) retains the
 source and evidence contracts for historical learning and rehearsal records.
 
+## Evidence-paced mixed assessments — V16
+
+New mixed tests can use V16 after the complete publication and teacher
+preparation RPC are available. The projected test and pupil devices select the
+same available version. A site awaiting the V16 migrations can still prepare
+V15. Previously prepared sessions and retries use their original catalogue
+and RPC.
+
+V16 uses the history of independent answers to adjust demand gradually across
+the eight literacy areas. Task difficulty is editorial. The route balances
+coverage and stays close to the learner's recent challenge when changing
+areas. [Current route and pacing rules](LITERACY_MOCK_DEMAND_LADDER.md)
+
+K–2 listening questions identify the recorded passage at the speaker and keep
+it replayable. Reading tasks keep their required printed evidence visible.
+The V16 catalogue revises context-clue vocabulary and passage comprehension
+tasks using original source material. [NWEA sources and fidelity review](LITERACY_MOCK_MAP_GROWTH_RESEARCH.md)
+
+The forward migrations are `20261203090000_literacy_mock_paced_v16.sql` and
+`20261203090100_literacy_mock_catalogue_v16.sql`, in that order. Hosted
+activation requires approval. Generate and check the schema, catalogue and
+browser pack with the matching V16 generators and
+`tools/generateLiteracyMockRuntime.mjs`.
+
 ## Reviewed mixed assessments — V15
 
-New whole-class and pupil tests use the same V15 questions, response controls, scoring and routing. The reviewed catalogue tightens distractors and removes shortcuts from the visible and spoken material. The selector compares the actual tasks across skills and samples print before its navigation tasks would be too easy. Earlier assignments retain their original question snapshots, routing and reports. [Cross-skill demand and ceiling behavior](LITERACY_MOCK_DEMAND_LADDER.md)
+V15 whole-class and pupil tests use the same questions, response controls, scoring and routing. The reviewed catalogue tightens distractors and removes shortcuts from the visible and spoken material. The selector compares the actual tasks across skills and samples print before its navigation tasks would be too easy. Earlier assignments retain their original question snapshots, routing and reports. [Cross-skill demand and ceiling behavior](LITERACY_MOCK_DEMAND_LADDER.md)
 
 The versioned readiness check and teacher preparation RPC require the V15 publication. The forward migrations are `20261124143000_literacy_mock_reviewed_v15.sql` and `20261124143100_literacy_mock_catalogue_v15.sql`.
 

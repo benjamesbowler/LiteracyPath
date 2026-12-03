@@ -167,7 +167,7 @@ test('the repaired win–lose question plays natively after the real processing 
  await expect(page.locator('.literacy-mock-choice')).toHaveCount(4,{timeout:60000});
  await expect(page.locator('[data-child-instruction]')).toHaveText('Which words mean the opposite?');
  await expect(page.getByRole('group',{name:'Answer choices',exact:true})).not.toContainText(/triumph|succeed/i);
- await page.getByRole('button',{name:'Listen to the question',exact:true}).click();
+ await page.getByRole('button',{name:/^Listen to the (?:passage and )?question$/}).click();
  const order=await choose(page,item,true),next=page.getByRole('button',{name:'Next question',exact:true});
  await expect(next).toBeEnabled({timeout:60000});
  const gap=await assertProcessingGap(page,item,order);

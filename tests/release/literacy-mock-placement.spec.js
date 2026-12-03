@@ -7,7 +7,7 @@ const root = '/tests/fixtures/literacy-mock.html';
 async function openItem(page, id) {
   await page.goto(`${root}?case=${encodeURIComponent(test.info().testId)}&mode=format&version=literacy-mock-v12&item=${encodeURIComponent(id)}`);
   await expect(page.getByRole('region', { name:'Question 1', exact:true })).toBeVisible({ timeout:60000 });
-  await page.getByRole('button', { name:'Listen to the question', exact:true }).click();
+  await page.getByRole('button', { name:/^Listen to the (?:passage and )?question$/, exact:true }).click();
   return bank.find(item => item.id === id);
 }
 
@@ -162,7 +162,7 @@ test('dictation offers every alphabet letter and accepts a spelling without a le
   await page.getByRole('button',{name:'Reset',exact:true}).click();
   await expect(input).toHaveValue('');
   await input.fill('f');
-  await page.getByRole('button',{name:'Listen to the question',exact:true}).click();
+  await page.getByRole('button',{name:/^Listen to the (?:passage and )?question$/}).click();
   const next = page.getByRole('button', { name:'Next question',exact:true });
   await expect(next).toBeEnabled({timeout:60000});
   await page.screenshot({path:info.outputPath('alphabet-spelling.png')});
@@ -174,7 +174,7 @@ test('select-all accepts an independent subset without revealing the answer coun
   await page.setViewportSize({width:390,height:844});
   await page.goto(`${root}?case=${encodeURIComponent(test.info().testId)}&mode=format&version=literacy-mock-v14&item=mock.v14.read.pond-rail`);
   await expect(page.getByText('Select all that apply',{exact:true})).toBeVisible({timeout:60000});
-  await page.getByRole('button',{name:'Listen to the question',exact:true}).click();
+  await page.getByRole('button',{name:/^Listen to the (?:passage and )?question$/}).click();
   const options = page.locator('.literacy-mock-choice');
   for (let i=0;i<4;i++) await options.nth(i).click();
   await expect(page.locator('.literacy-mock-selection-count')).toHaveText('4 selected.');
@@ -191,7 +191,7 @@ for (const width of [390,1024]) {
     await page.setViewportSize({width,height:width===390 ? 844 : 768});
     const id = 'mock.v4.context.bank.l2.v11';
     await page.goto(`${root}?case=context-matching-${width}&mode=format&version=literacy-mock-v15&item=${id}`);
-    await page.getByRole('button',{name:'Listen to the question'}).click();
+    await page.getByRole('button',{name:/^Listen to the (?:passage and )?question$/}).click();
     const bank = page.getByRole('group',{name:'Tiles to place'});
     const meaning = label => bank.getByRole('button',{name:label,exact:true});
     const next = page.getByRole('button',{name:'Next question',exact:true});

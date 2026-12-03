@@ -2,9 +2,10 @@ import { LITERACY_MOCK_AREA_ORDER,LITERACY_MOCK_AREA_MAX } from './literacyMockA
 import { literacyMockBoundaryStateV9, literacyMockBoundaryScheduleV9,
   LITERACY_MOCK_V9_AREA_BUDGETS, LITERACY_MOCK_V9_MAX_ITEMS, LITERACY_MOCK_V9_AREA_VERSION } from './literacyMockBoundaryV9.js';
 import { literacyMockProgressionV11, LITERACY_MOCK_V11_AREA_BUDGETS,
-  LITERACY_MOCK_V14_MAX_ITEMS, LITERACY_MOCK_V14_AREA_BUDGETS, LITERACY_MOCK_V11_MAX_ITEMS, LITERACY_MOCK_V11_AREA_VERSION, literacyMockSuccessesToAdvanceV11 } from './literacyMockProgressionV11.js';
+  LITERACY_MOCK_V14_MAX_ITEMS, LITERACY_MOCK_V14_AREA_BUDGETS, LITERACY_MOCK_V11_MAX_ITEMS, LITERACY_MOCK_V11_AREA_VERSION, LITERACY_MOCK_V11_PRINT_LETTER_LIMIT, literacyMockSuccessesToAdvanceV11 } from './literacyMockProgressionV11.js';
+import { pacedLiteracyMockNextBand } from './literacyMockPacedRouting.js';
 import { reviewedLiteracyMockFuture } from './literacyMockReviewedDemand.js';
-import { LITERACY_MOCK_REVIEWED_VERSION, isLiteracyMockProgressionVersion, usesPairedLiteracyMockRouting, LITERACY_MOCK_BALANCED_VERSION } from './literacyMockVersions.js';
+import { LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_REVIEWED_VERSION, isLiteracyMockProgressionVersion, usesPairedLiteracyMockRouting, LITERACY_MOCK_BALANCED_VERSION } from './literacyMockVersions.js';
 
 export function literacyMockBoundaryLimits(version) {
   if (usesPairedLiteracyMockRouting(version)) return { budgets: LITERACY_MOCK_V14_AREA_BUDGETS, maximum: LITERACY_MOCK_V14_MAX_ITEMS, areaVersion: LITERACY_MOCK_V11_AREA_VERSION };
@@ -21,8 +22,19 @@ export function literacyMockBoundaryVersion(rows = [], { bank, contentVersion } 
 }
 export function literacyMockBoundaryState(rows = [], options = {}) {
   const version = literacyMockBoundaryVersion(rows, options);
-  return isLiteracyMockProgressionVersion(version)
-    ? literacyMockProgressionV11(rows, { ...options, immediateRouting: usesPairedLiteracyMockRouting(version) }) : literacyMockBoundaryStateV9(rows, options);
+  if (!isLiteracyMockProgressionVersion(version)) return literacyMockBoundaryStateV9(rows, options);
+  const states = literacyMockProgressionV11(rows, { ...options, immediateRouting: usesPairedLiteracyMockRouting(version) });
+  if (version === LITERACY_MOCK_PACED_VERSION) {
+    const print = states.print;
+    if (print.lowerLetterTargets.length >= LITERACY_MOCK_V11_PRINT_LETTER_LIMIT
+      && (print.stopReason === null || print.stopReason === 'letter_limit')) {
+      const byId = options.bank instanceof Map ? options.bank : new Map((options.bank || []).map(item => [item.id, item]));
+      const nextBand = pacedLiteracyMockNextBand(rows, byId, 'print');
+      const stopReason = nextBand <= 1 ? 'letter_limit' : print.answered >= LITERACY_MOCK_V14_AREA_BUDGETS.print ? 'budget_limit' : null;
+      Object.assign(print, { nextBand, stopReason, complete: stopReason !== null });
+    }
+  }
+  return states;
 }
 export function literacyMockBoundarySchedule(rows = [], options = {}) {
   const version = literacyMockBoundaryVersion(rows, options);

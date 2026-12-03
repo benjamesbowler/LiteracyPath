@@ -1,6 +1,37 @@
 # Adaptive Literacy Test: actual task demand
 
-## Reviewed questions and cross-skill demand — V15
+## Pace across the sitting — V16
+
+The test starts at Starter and uses the eight-area schedule below, with paired
+questions and a rotating opening area. The question limit is 15, 25, or 40.
+Each area has its own reporting and stopping evidence.
+
+The router starts its challenge estimate at the opening item's anchor and
+updates it using the sitting's independent answers in order. A correct answer
+raises the estimate and an incorrect one lowers it. Each update is typically
+three eighths of an anchor point and ranges from one to five eighths. A success
+above the current estimate or an error below it carries more weight. A single
+answer can leave the next question at the same demand. Help, familiarity, and
+skips leave the estimate in place. A failed media file uses exact-task repair
+and spends no answer slot.
+
+The next scheduled area selects the anchor closest to the estimate, within two
+anchor points of the last question shown. Ties favor less movement, then the
+lower anchor. The router retains the estimate across different areas even when
+their ladders have gaps. The browser and database replay the same history,
+including later support classifications, while keeping a question already on
+screen. The estimate is internal. Reports show the actual tasks and independent
+responses in each area. After five distinct letter-name or case tasks, Print
+can continue with a navigation task when the pooled estimate reaches that demand.
+
+The 2024–2025 NWEA technical report describes updating a student's ability
+estimate across a test and using it alongside content requirements to select
+items. The Literacy Guide estimate and pace settings are local design choices
+on the authored scale below. A classroom response study would be needed to
+calibrate item difficulty and assess how the pacing performs across learners.
+[NWEA technical report, chapter 6](https://www.nwea.org/uploads/MAP-Growth-Technical-Report-2025.pdf#page=51)
+
+## Reviewed questions and cross-skill anchors — V15 onward
 
 The selector compares what the child must do after seeing or hearing the available clues. The shared editorial anchors below locate the tasks in each area's own sequence, from the entry task on the left to its ceiling on the right. They preserve distinctions that a fraction of a ladder misses. For example, tracking one letter in a printed word requires less independent work than spelling a whole dictated CVC word. Correct spelling can therefore lead to navigating a sentence boundary. An error on that same spelling can lead to finding a letter.
 
@@ -15,7 +46,7 @@ The selector compares what the child must do after seeing or hearing the availab
 | Reading | 0, 1, 2, 4, 5, 6, 8 |
 | Writing | 0, 1, 3, 4, 6, 8 |
 
-After an independent correct or incorrect answer, use the nearest strictly higher or lower anchor available in the destination area. A supported, familiar or unscored answer holds the challenge of the first such question in that run. Each new area selects its closest task to that same anchor until independent evidence resumes. At an endpoint the next task can remain at that demand. Following a run of successes, the scheduler samples print before the child outgrows its strongest navigation task. When the next scheduled print question would lower the challenge, it draws from the other unfinished areas. After the available challenging areas are finished, a sitting may end before its selected maximum. Each report still describes only the areas and tasks actually answered.
+V15 moves to the nearest strictly higher or lower anchor after each independent correct or incorrect answer. A supported, familiar or unscored answer holds the challenge of the first such question in that run. Each new area selects its closest task to that same anchor until independent evidence resumes. At an endpoint the next task can remain at that demand. Following a run of successes, the scheduler samples print before the child outgrows its strongest navigation task. When the next scheduled print question would lower the challenge, it draws from the other unfinished areas. After the available challenging areas are finished, a sitting may end before its selected maximum. Each report still describes only the areas and tasks actually answered.
 
 The shared anchors are an editorial comparison of the stated literacy operations. Actual response difficulty varies with the learner. Establishing item difficulty on a common measurement scale would require learner response data and calibration.
 

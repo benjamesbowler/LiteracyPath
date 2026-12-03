@@ -167,7 +167,7 @@ for (const questionId of ['lp3.sequencing.l1.A.last_event.v4', 'mock.depth.liste
       expect(current.requiredAudioCues.some(cue => cue.role === 'passage' && cue.text === current.passage)).toBe(true);
       await expect(page.getByText(current.passage, { exact: true })).toHaveCount(0);
     }
-    await page.getByRole('button', { name: 'Listen to the question', exact: true }).click();
+    await page.getByRole('button', { name: /^Listen to the (?:passage and )?question$/ }).click();
     await chooseAnswer(page, current);
     await expect.poll(() => page.evaluate(paths => paths.every(path => window.__nativeMockAudioEnded.includes(path)), current.requiredAudioPaths), { timeout: 90000 }).toBe(true);
     expect(current.requiredAudioPaths.every(path => served.has(path))).toBe(true);
@@ -177,6 +177,44 @@ for (const questionId of ['lp3.sequencing.l1.A.last_event.v4', 'mock.depth.liste
     expect(current.requiredAudioPaths.every(path => response.audioDelivery[path] === 'completed')).toBe(true);
   });
 }
+
+test('an audio-only evidence question labels its passage and replays it', async ({ page }, info) => {
+  await simulatedAudio(page);
+  const id = 'mock.v8.comprehension.listening.main_idea.evening-route.b4.v11';
+  await open(page, `&mode=format&version=literacy-mock-v16&item=${id}`);
+  const current = await item(page);
+  const path = current.requiredAudioCues.find(cue => cue.role === 'passage').path;
+  await expect(page.getByText('Listen to the passage', { exact: true })).toBeVisible();
+  await expect(page.getByText(current.passage, { exact: true })).toHaveCount(0);
+  const replay = page.getByRole('button', { name: 'Listen to the passage and question', exact: true });
+  await replay.click();
+  await expect.poll(() => page.evaluate(audioPath => window.__mockAudio.played.includes(audioPath), path)).toBe(true);
+  await page.screenshot({ path: info.outputPath('listening-main-idea.png') });
+  await chooseAnswer(page, current);
+  await next(page, 25000);
+  expect((await server(page)).lastSubmission.audioDelivery[path]).toBe('completed');
+});
+
+test('the spring vocabulary item shows its revised context and plays its exact recording', async ({ page }, info) => {
+  test.setTimeout(120000);
+  await open(page, '&mode=format&version=literacy-mock-v16&item=mock.v4.context.spring.l1.v11');
+  const current = await item(page);
+  await expect(page.getByRole('region', { name: 'Passage', exact: true })).toContainText('she let go');
+  const choices = page.getByRole('group', { name: 'Answer choices' });
+  await expect(choices.getByText('a part that pushes back when pressed')).toBeVisible();
+  const viewport = page.viewportSize();
+  if (viewport.width >= 701 && viewport.height >= 560) {
+    for (const option of await choices.locator('.literacy-mock-choice').all()) {
+      await expect(option).toBeInViewport({ ratio: 1 });
+    }
+  }
+  await page.getByRole('button', { name: 'Listen to the question', exact: true }).click();
+  await page.screenshot({ path: info.outputPath('spring-vocabulary.png') });
+  await chooseAnswer(page, current);
+  await next(page, 60000);
+  const path = current.requiredAudioCues.find(cue => cue.role === 'passage').path;
+  expect((await server(page)).lastSubmission.audioDelivery[path]).toBe('completed');
+});
 
 test('teacher start, sound check, pause and resume preserve the current selection', async ({ page }) => {
   await simulatedAudio(page);
@@ -1363,6 +1401,7 @@ test('an older pending V14 preparation resumes through its original service afte
 });
 
 for (const scenario of [
+  { name: 'V16', query: '&version=literacy-mock-v16', rpc: 'teacher_prepare_literacy_mock_session_v16', copy: 'The test starts at Starter and adjusts gradually' },
   { name: 'V15', query: '&version=literacy-mock-v15', rpc: 'teacher_prepare_literacy_mock_session_v15', copy: 'The test starts at Starter and adjusts across areas' },
   { name: 'an unavailable catalogue', query: '&version=literacy-mock-v14&availability=missing', rpc: null, copy: 'The adaptive question catalogue is unavailable.' },
   { name: 'a transport failure', query: '&availability=network', rpc: null, copy: 'Test availability could not be checked.' }
@@ -1378,15 +1417,17 @@ for (const scenario of [
 });
 
 
-test('continuous timed pupil chooses the same adaptive items after losing its cached reserve and reloading', async ({page}) => {
+for (const version of ['v14', 'v16']) test(`${version} timed pupil chooses the same adaptive items after losing its cached reserve and reloading`, async ({page}) => {
   test.setTimeout(120000);
-  const {LITERACY_MOCK_RUNTIME_V14:bank}=await import('../../src/data/generated/literacyMockRuntimeV14.generated.js');
+  const { loadLiteracyMockRuntimeBank } = await import('../../src/data/literacyMockRuntimeBank.js');
+  const contentVersion = `literacy-mock-${version}`;
+  const bank = await loadLiteracyMockRuntimeBank({ contentVersion, mixed: true });
   const {createWholeClassMockSession,submitWholeClassMockAnswer}=await import('../../src/components/teacher/wholeClassPracticeModel.js');
   const {fillMockQuestion}=await import('./support/mockAnswer.js');
   const options={sessionId:'mock-session',studentId:'student-a',itemCount:15,routingPolicy:'continuous-v1'};
   let teacher=createWholeClassMockSession(bank,options);
   await simulatedAudio(page);
-  await open(page,'&version=literacy-mock-v14&policy=continuous-v1&timed=1&count=15');
+  await open(page, `&version=${contentVersion}&policy=continuous-v1&timed=1&count=15`);
   for (const [index,correct] of [true,true,false,true].entries()) {
     if (index === 2) {
       await page.evaluate(() => localStorage.removeItem('lp-mock-pool:student-a:mock-session'));
