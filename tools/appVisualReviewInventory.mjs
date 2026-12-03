@@ -5,13 +5,14 @@ import { mediaQaReviewItems } from "../src/data/generated/mediaQaReviewItems.gen
 import { storyQuests } from "../src/data/storyQuests.js";
 import { getRuntimeGuidedReadingBooks } from "../src/utils/guidedReading/runtimeBooks.js";
 import { withRepairedGuidedReadingImageVersion } from "../src/utils/guidedReading/mediaVersion.js";
+import { guidedReadingPageAvif } from "../src/utils/guidedReading/pageRenditions.js";
 import {buildCyclePresentation,presentationCycleOptions,PRESENTATION_DAYS} from '../src/utils/present/presentationBuilder.js';
 import {GAME_LIST} from '../src/data/learnGamesData.js';
 import {LEARN_GAMES} from '../src/components/learn/games/games/index.js';
 import {BUILD_PARTS} from '../src/utils/burrowBuildersRules.js';
 import {HOP_AND_STOP_PAGES,HOP_AND_STOP_ACTIONS,HOP_AND_STOP_MEDIA,hopAndStopActionImage} from '../src/data/hopAndStop.js';
 
-export const IMAGE_PATTERN = /\.(?:png|jpe?g|webp|gif|svg)$/i;
+export const IMAGE_PATTERN = /\.(?:png|jpe?g|webp|avif|gif|svg)$/i;
 const SOURCE_PATTERN = /\.(?:js|jsx|mjs|css|json|html)$/i;
 
 function walk(directory) {
@@ -53,7 +54,7 @@ function collectRegistryRows(root) {
 function addSourceLiterals(root, byPath) {
   const publicRoot = path.join(root, "public");
   const sourceFiles = walk(path.join(root, "src")).filter(file => SOURCE_PATTERN.test(file));
-  const literalPattern = /["'`]((?:\/)[^"'`\n\r]*?\.(?:png|jpe?g|webp|gif|svg)(?:[?#][^"'`\n\r]*)?)["'`]/gi;
+  const literalPattern = /["'`]((?:\/)[^"'`\n\r]*?\.(?:png|jpe?g|webp|avif|gif|svg)(?:[?#][^"'`\n\r]*)?)["'`]/gi;
   for (const sourceFile of sourceFiles) {
     const source = fs.readFileSync(sourceFile, "utf8");
     for (const match of source.matchAll(literalPattern)) {
@@ -151,6 +152,8 @@ export function collectAppVisualReviewInventory(
       .filter(({ canonical, delivery }) => delivery !== canonical)
       .map(({ delivery }) => delivery);
     addRuntimeObjectImages(root, byPath, guidedDeliveries, "runtime-guided-reading-delivery");
+    const pageRenditions = guidedBooks.flatMap(book => book.pages.map(page => guidedReadingPageAvif(page.image)));
+    addRuntimeObjectImages(root, byPath, pageRenditions, "runtime-guided-reading-delivery");
     addRuntimeObjectImages(root, byPath, storyQuests, "runtime-story-quests");
     addRuntimeObjectImages(root, byPath, [HOP_AND_STOP_PAGES.map(page=>page.image),Object.keys(HOP_AND_STOP_ACTIONS).map(hopAndStopActionImage),HOP_AND_STOP_MEDIA.hopPoster], "runtime-hop-and-stop");
     addRuntimeObjectImages(root, byPath, collectPresentRuntimeImageBindings().map(row=>row.path), "runtime-present-document");

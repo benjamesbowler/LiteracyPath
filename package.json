@@ -42,7 +42,7 @@
     "record:app-visual-review": "node tools/recordAppVisualReview.mjs",
     "check:app-visual-review": "node tools/checkAppVisualReview.mjs",
     "check:initial-sound-progression": "node tools/checkInitialSoundProgression.js",
-    "check:media-quality": "node --test tests/unit/assessmentMediaEvidence.test.js tests/unit/assessmentMediaPicker.test.js",
+    "check:media-quality": "node --test tests/unit/assessmentMediaEvidence.test.js tests/unit/assessmentMediaPicker.test.js tests/unit/guidedReadingPageRenditions.test.js",
     "check:media-review-release": "node tools/checkMediaQaRelease.mjs",
     "check:media-review-beta": "node tools/checkMediaQaRelease.mjs --beta",
     "record:story-media-release-approval": "node tools/recordStoryMediaReleaseApproval.mjs",

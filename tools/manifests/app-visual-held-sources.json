@@ -14525,8 +14525,8 @@
       }
     ],
     "graph": {
-      "count": 1609,
-      "sha256": "22c37ea853f719e2818048eca6e56014347c6a43b6e4489cc58cc9c02b81c70a",
+      "count": 1611,
+      "sha256": "434658e9265ff779e0f69bd58f407220e2730fcfd0409accd8943413eeab3134",
       "modules": [
         "demos/sound-seekers/assets/audio/brook-complete.mp3",
         "demos/sound-seekers/assets/audio/brook.mp3",
@@ -15388,6 +15388,7 @@
         "src/data/generated/guidedReadingLedaGaps.generated.js",
         "src/data/generated/guidedReadingNarrationClearance.generated.js",
         "src/data/generated/guidedReadingNarrationProvenance.generated.js",
+        "src/data/generated/guidedReadingPageRenditions.generated.js",
         "src/data/generated/guidedReadingTextAnalysis.generated.js",
         "src/data/generated/hfwQuestionImageReview.generated.js",
         "src/data/generated/imageQaReviewBlocklist.generated.js",
@@ -15963,6 +15964,7 @@
         "src/utils/guidedReading/editions.js",
         "src/utils/guidedReading/followAlong.js",
         "src/utils/guidedReading/mediaVersion.js",
+        "src/utils/guidedReading/pageRenditions.js",
         "src/utils/guidedReading/phonicsPageAnalyzer.js",
         "src/utils/guidedReading/readAloudPacing.js",
         "src/utils/guidedReading/readAloudPolicy.js",
@@ -16139,8 +16141,8 @@
         "src/utils/workshopObjects.js"
       ],
       "edges": {
-        "count": 3872,
-        "sha256": "21fe29da4e88bd2ba29cbe312636d791f9f2a58a3533c3d7cef139d4e2ae7c29"
+        "count": 3876,
+        "sha256": "f60317947195712ca08221023e08451ae562d01d37361f24973d7ab00a9717bb"
       },
       "issues": [],
       "dynamic": []
@@ -16733,8 +16735,8 @@
       }
     },
     "runtimeSources": {
-      "count": 1804,
-      "sha256": "bb4f1a85f8462ae4eafb4b86931cc87f2934def0114e2693bec4a363acfe69cf",
+      "count": 1806,
+      "sha256": "de26cf381c5336f40acdc475ba8c5ffa5e6a650585360ad424486420a25e3df0",
       "files": [
         {
           "path": "demos/sound-seekers/chapter.config.mjs",
@@ -16978,7 +16980,7 @@
         },
         {
           "path": "src/App.css",
-          "sha256": "8636e9f1d122e67fb34e628e149d65400f099f17516282fa9e4f43cb5d5067a4"
+          "sha256": "79dbf2ac1b12288f85a61fc410c5d71c600653a7c36635eacfe60f7de3bde243"
         },
         {
           "path": "src/App.jsx",
@@ -17458,7 +17460,7 @@
         },
         {
           "path": "src/components/guided-reading/GuidedReadingPage.jsx",
-          "sha256": "c703d6d1f9d499132084edf8a84d364b71a2638990a5bdf5c3cda570ad7db433"
+          "sha256": "e337ccfb90e4e0bdb99ccea36e51c5d217710fd3460ebbb1a748089b97084868"
         },
         {
           "path": "src/components/guided-reading/guidedReadingTransport.css",
@@ -19214,7 +19216,7 @@
         },
         {
           "path": "src/content/appVisualAssetReviews.generated.js",
-          "sha256": "a5cd6df91bfa60d595248f0f71f27d74e7e9ccb86deea167bbc4d95dac0f595d"
+          "sha256": "60ad549b875567103062471ef8f5a64c8c32d2167ee4eefb3353eedbc1013520"
         },
         {
           "path": "src/content/assessments/curriculumReleaseBoard.generated.js",
@@ -20003,6 +20005,10 @@
         {
           "path": "src/data/generated/guidedReadingNarrationProvenance.generated.js",
           "sha256": "589908fd50ba59305301ac11765b75f04fa24bfb32b1fa89c6d61231e4c59cf2"
+        },
+        {
+          "path": "src/data/generated/guidedReadingPageRenditions.generated.js",
+          "sha256": "423fb3338f5e910e2ba0e682f5e566b1c5059440cdb9afcd3bf57bbf651f7a81"
         },
         {
           "path": "src/data/generated/guidedReadingTextAnalysis.generated.js",
@@ -23093,6 +23099,10 @@
           "sha256": "cb15db533e8dadcef8d146acbfa340197c6a4eac9a66b53ddb99ad0977390c3e"
         },
         {
+          "path": "src/utils/guidedReading/pageRenditions.js",
+          "sha256": "2073f700d270ec257cca60f8b9a50965fa937781c94db1c1e6cfd90f4427a4cd"
+        },
+        {
           "path": "src/utils/guidedReading/phonicsPageAnalyzer.js",
           "sha256": "ba92108c9da9f5f3e194312bef718bbaf84987f025a67594a38b664c441f651d"
         },
@@ -23354,7 +23364,7 @@
         },
         {
           "path": "src/utils/preloadMedia.js",
-          "sha256": "0ebef03168ce60404b7cb194a9f4b4eac33c86fe9843a63c425fa8acda49a842"
+          "sha256": "cba3fce8ee2e43dff4745989eaba0792658b37e79d3100c88db0fd4160ad7567"
         },
         {
           "path": "src/utils/preloadQuestionMedia.js",
@@ -23961,7 +23971,7 @@
       },
       {
         "path": "tools/lib/appVisualHeldSources.mjs",
-        "sha256": "07958558a24f3f850c0fbdf06dbd3cad4d7f69f6c71a636c6aed9fbd63778bed"
+        "sha256": "186d030b5291b9e10b440759c983c8b5c21d529472981b7a2c9cdd7065372559"
       },
       {
         "path": "tools/lib/appVisualSourceGraph.mjs",
@@ -23969,7 +23979,7 @@
       },
       {
         "path": "tools/appVisualReviewInventory.mjs",
-        "sha256": "08a4d87089e4121a507927cda0264b6206671d2274f1e0625e80a1987fb2aa4e"
+        "sha256": "8bd22c8166ac8446ff351de0975f617b464d32351b50ca534fca0b4242076748"
       },
       {
         "path": "tools/checkAppVisualReview.mjs",

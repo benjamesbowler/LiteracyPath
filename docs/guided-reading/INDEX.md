@@ -42,6 +42,11 @@ delivery selection, repaired-source revisions cannot use a stale copy, and failu
 retain the same book's canonical/page/title fallback. Reader illustrations remain
 full resolution. The delivery manifest does not redefine book or artwork authority.
 
+The eight pages of *Mud on a Rug* also offer full-resolution AVIF images.
+Supported readers preload and display the same AVIF files; the original
+WebP remains the fallback. Rebuild these content-addressed copies with
+`node tools/buildGuidedReadingPageRenditions.mjs` after changing the approved art.
+
 Each shelf card also names its reading mode: **Decodable**,
 **Predictable / Levelled**, or **Supported Read-Together**. The letter level is
 not a claim that one book is all three.
