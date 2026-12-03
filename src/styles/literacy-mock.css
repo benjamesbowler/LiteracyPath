@@ -126,6 +126,13 @@
   .literacy-mock-selection-count,
   .literacy-mock-mechanic { flex-shrink:0; margin:0 0 8px; }
   .literacy-mock .literacy-mock-responses > .literacy-mock-choice-bank { flex:1 0 auto; min-height:0; width:100%; gap:12px; grid-auto-rows:minmax(min-content,1fr); }
+  .literacy-mock .has-passage :is(.format-choice,.format-multi_select) > .literacy-mock-choice-bank:not(:has(.has-picture)) {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .literacy-mock .has-passage :is(.format-choice,.format-multi_select) .literacy-mock-choice:not(.has-picture) {
+    align-items: flex-start;
+    text-align: start;
+  }
   .literacy-mock-option { display:grid; grid-template-columns:minmax(0,1fr); min-height:0; gap:8px; align-items:stretch; }
   .literacy-mock .literacy-mock-option:has(> .literacy-mock-choice-audio) { grid-template-columns:minmax(0,1fr) 48px; }
   .literacy-mock .literacy-mock-choice-audio { align-self:center; }

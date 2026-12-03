@@ -32,7 +32,7 @@ async function answerCurrent(page, expectedCount) {
   if (item.skillId === 'letter_knowledge' && /^[A-Za-z]$/.test(item.passage || '')) {
     await page.getByRole('button', { name: /^Space 1 for/ }).click();
   }
-  if (!await next(page).isEnabled()) await page.getByRole('button', { name: 'Listen to the question' }).click();
+  if (!await next(page).isEnabled()) await page.getByRole('button', { name: /^Listen to the (?:passage and )?question$/ }).click();
   await expect(next(page)).toBeEnabled({ timeout: 20000 });
   await next(page).click();
   await expect.poll(async () => (await device(page)).run.responses.length).toBe(expectedCount);

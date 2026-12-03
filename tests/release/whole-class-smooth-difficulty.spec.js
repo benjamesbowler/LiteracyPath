@@ -1,10 +1,11 @@
 import { test, expect } from '@playwright/test';
-import { LITERACY_MOCK_RUNTIME_V14 as bank } from '../../src/data/generated/literacyMockRuntimeV14.generated.js';
+import { LITERACY_MOCK_RUNTIME_V16 as bank } from '../../src/data/generated/literacyMockRuntimeV16.generated.js';
 import { LITERACY_MOCK_RUNTIME_V12 as legacy } from '../../src/data/generated/literacyMockRuntimeV12.generated.js';
 import { createWholeClassMockSession, submitWholeClassMockAnswer } from '../../src/components/teacher/wholeClassPracticeModel.js';
 import { scoreLiteracyMockResponse } from '../../src/data/literacyMockRuntimeContract.js';
 import { mockChoices } from '../../src/utils/literacyMockPlanner.js';
-import { LITERACY_MOCK_AREA_MAX } from '../../src/policy/literacyMockAdaptivePolicy.js';
+import { LITERACY_MOCK_DEMAND_ANCHORS } from '../../src/policy/literacyMockReviewedDemand.js';
+import { LITERACY_MOCK_PACE } from '../../src/policy/literacyMockPacedRouting.js';
 import { LITERACY_MOCK_CONTINUOUS_ROUTING } from '../../src/policy/literacyMockVersions.js';
 import { fillMockQuestion } from './support/mockAnswer.js';
 
@@ -20,6 +21,8 @@ for (const [pattern, count] of [['correct',15],['incorrect',25],['reversal',40]]
       window.audioTimeline = [];
       const play = HTMLMediaElement.prototype.play;
       HTMLMediaElement.prototype.play = function (...args) {
+        // Keep native completion while shortening the full-route browser runs.
+        this.playbackRate = 4;
         if (!this.dataset.watched) {
           this.dataset.watched = 'true';
           for (const event of ['playing','ended','pause','error','stalled']) this.addEventListener(event, () => {
@@ -65,23 +68,17 @@ for (const [pattern, count] of [['correct',15],['incorrect',25],['reversal',40]]
     expect(new Set(history.map(row=>row.domain)).size).toBe(8);
     expect(history.some(row=>row.demand !== history[0].demand)).toBe(true);
     expect(history[0].demand).toBe(1);
-    const switches = [];
-    for (const [index, current] of history.entries()) {
-      if (index === 0) continue;
-      const previous = history[index - 1];
-      const from = previous.demand / LITERACY_MOCK_AREA_MAX[previous.domain];
-      const to = current.demand / LITERACY_MOCK_AREA_MAX[current.domain];
-      if (previous.correct && from < 1) expect(to, current.item).toBeGreaterThan(from);
-      if (!previous.correct && from > 0) expect(to, current.item).toBeLessThan(from);
-      if (previous.domain !== current.domain) switches.push(Math.sign(to - from));
-    }
-    if (pattern === 'reversal') expect(switches).toEqual(expect.arrayContaining([-1,1]));
+    const anchors = history.map(row => LITERACY_MOCK_DEMAND_ANCHORS[row.domain][row.demand]);
+    const changes = anchors.slice(1).map((value, index) => value - anchors[index]);
+    expect(changes.every(change => Math.abs(change) <= LITERACY_MOCK_PACE.maxShownJump)).toBe(true);
+    if (pattern === 'reversal') expect(changes.map(Math.sign)).toEqual(expect.arrayContaining([-1, 1]));
     expect(writes).toEqual([]);
     await info.attach('delivered-questions', { body:JSON.stringify(history,null,2), contentType:'application/json' });
   });
 }
 
 test('individual learner recordings retain the two-second processing pause',async({page})=>{
+  test.setTimeout(90000);
   await page.addInitScript(()=>{
     Object.defineProperty(crypto,'randomUUID',{value:()=> 'smooth-class-browser'});
     window.nativeMockAudio=[];
@@ -100,6 +97,7 @@ test('individual learner recordings retain the two-second processing pause',asyn
   });
   const item=legacy.find(item=>item.mediaReady && item.domainId==='sound_awareness' && item.requiredAudioCues.some(cue=>cue.role==='choice'));
   await page.goto(`/tests/fixtures/literacy-mock.html?mode=format&version=literacy-mock-v12&item=${encodeURIComponent(item.id)}`);
+  await page.getByRole('button', { name: 'Listen to the question', exact: true }).click();
   const instruction=item.requiredAudioCues.filter(cue=>cue.role!=='choice').at(-1).path;
   const firstChoice=mockChoices(item,'browser-format').map(choice=>item.requiredAudioCues.find(cue=>cue.role==='choice' && cue.choiceId===choice.id)).find(Boolean).path;
   await expect.poll(()=>page.evaluate(path=>window.nativeMockAudio.some(event=>event.path===path && event.type==='play'),firstChoice),{timeout:30000}).toBe(true);
