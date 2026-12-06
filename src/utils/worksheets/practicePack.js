@@ -60,19 +60,19 @@ const PP_STYLES = `
   @font-face { font-family: "Practice Andika"; src: url(data:font/woff2;base64,${WORKSHEET_PRINT_FONT}) format("woff2"); }
   @page { size: A4 portrait; margin: 14mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Practice Andika", sans-serif; color: #14110c; }
+  body { margin: 0; font-family: "Practice Andika", sans-serif; color: #18263e; }
   .page { max-width: 182mm; page-break-after: always; overflow-wrap: anywhere; }
   .page:last-child { page-break-after: auto; }
-  .pp-eyebrow { font-size: 13px; color: #2e4b3e; font-weight: 700; }
-  h1 { margin: 2px 0 4px; font-size: 26px; color: #2e4b3e; }
-  .pp-meta { color: #64748b; font-size: 13px; margin-bottom: 14px; border-bottom: 2px solid #2e4b3e; padding-bottom: 8px; }
-  h2 { font-size: 19px; color: #2e4b3e; margin: 18px 0 6px; }
+  .pp-eyebrow { font-size: 13px; font-weight: 700; }
+  h1 { margin: 2px 0 4px; font-size: 26px; }
+  .pp-meta { color: #64748b; font-size: 13px; margin-bottom: 14px; border-bottom: 2px solid #18263e; padding-bottom: 8px; }
+  h2 { font-size: 19px; margin: 18px 0 6px; }
   p { font-size: 16px; line-height: 1.5; margin: 6px 0; }
-  .pp-label { font-weight: 700; color: #2e4b3e; }
+  .pp-label { font-weight: 700; }
   ol { font-size: 16px; line-height: 1.5; padding-left: 22px; margin: 6px 0; }
   ol li { margin-bottom: 5px; }
   .pp-ticket { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 8px 0; }
-  .pp-ticket th { border: 1.5px solid #94a3b8; padding: 6px; font-size: 16px; background: #f4f7f4; }
+  .pp-ticket th { border: 1.5px solid #94a3b8; padding: 6px; font-size: 16px; background: #f1f5f9; }
   .pp-ticket td { border: 1.5px solid #94a3b8; height: 24mm; }
   .pp-footer { margin-top: 9px; text-align: center; color: #475569; font-size: 12px; }
   .pp-student-title { font-size: 22px; line-height: 1.25; margin: 0 0 6px; }
@@ -80,13 +80,13 @@ const PP_STYLES = `
   .pp-name { font-size: 19px; }
   .pp-name::after { content: ""; display: inline-block; width: 72mm; margin-left: 2mm; border-bottom: 1px solid #64748b; }
   .pp-sounds { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  .pp-sounds thead th, .pp-hearts h2 { font-size: 19px; line-height: 1.25; color: #2e4b3e; text-align: left; }
-  .pp-sounds thead th { border-bottom: 2px solid #2e4b3e; padding: 0 0 4px; }
+  .pp-sounds thead th, .pp-hearts h2 { font-size: 19px; line-height: 1.25; text-align: left; }
+  .pp-sounds thead th { border-bottom: 2px solid #18263e; padding: 0 0 4px; }
   .pp-sounds thead th:first-child { width: 10%; }
   .pp-sounds thead th:nth-child(2) { width: 40%; }
   .pp-sounds tbody tr, .pp-hearts { break-inside: avoid; page-break-inside: avoid; }
   .pp-sounds tbody th, .pp-sounds td { border-bottom: 1px solid #94a3b8; padding: 6px 0; }
-  .pp-sounds tbody th { font-size: 27px; text-align: left; color: #2e4b3e; }
+  .pp-sounds tbody th { font-size: 27px; text-align: left; }
   .pp-grid { display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); column-gap: 9px; padding-right: 10px; }
   .pp-word { font-size: 30px; line-height: 1.2; white-space: nowrap; }
   .pp-box { border: 1px solid #64748b; border-radius: 5px; height: 25mm; position: relative; }
