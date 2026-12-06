@@ -33,6 +33,7 @@ import "../styles/books-gallery.css";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { bookCoverDeliverySources } from "../utils/guidedReading/coverRenditions.js";
+import { normalizeReadingApostrophes } from "../utils/guidedReading/textMetrics.js";
 import { BookOpenText } from "@phosphor-icons/react";
 
 import { APP_READING_LEVELS, getBookTextAnalysis, appReadingLevelLabel } from "../utils/guidedReading/bookTextAnalysis.js";
@@ -302,10 +303,10 @@ export function StudentBooksPage({
   // A removed/quarantined band must not leave an invisible selected filter.
   if (appReadingLevel !== "all" && !availableAppLevels.includes(appReadingLevel)) setAppReadingLevel("all");
   const shownLibrary = useMemo(() => {
-    const query = search.trim().toLocaleLowerCase();
+    const query = normalizeReadingApostrophes(search.trim().toLocaleLowerCase());
     let pool = library.filter(book => (appReadingLevel === "all" || bookAnalyses.get(book.id)?.appReadingLevel === appReadingLevel)
       && (collectionId === "all" || bookCollectionId(book) === collectionId)
-      && (!query || String(book.title).toLocaleLowerCase().includes(query))
+      && (!query || normalizeReadingApostrophes(String(book.title).toLocaleLowerCase()).includes(query))
       && (bookType === "all" || String(book.type || "fiction").toLowerCase().replace(/[- ]/g, "") === bookType));
     if (knowledgeJourneyId) pool = knowledgeJourneyBooks(knowledgeJourneyId, pool);
     return pool;

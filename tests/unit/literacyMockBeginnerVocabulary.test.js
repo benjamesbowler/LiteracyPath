@@ -67,7 +67,7 @@ test('review uses exact lower-band context and does not regrade a harder task or
   const q = item('mock.v8.sounds.initial.vulture.v11');
   for (const replacement of [
     { adaptiveAreaBand: 2 }, { adaptiveAreaBand: '0' }, { adaptiveAreaBand: undefined },
-    { contentVersion: undefined }, { contentVersion: 'literacy-mock-v1' },
+    { contentVersion: undefined }, { contentVersion: 'literacy-mock-v1' }, { contentVersion: 'literacy-mock-v17' },
     { adaptiveAreaVersion: undefined }, { adaptiveAreaVersion: 'areas-future' }, { tutorialOnly: true },
   ]) assert.equal(issue({ ...q, ...replacement }), null);
   assert.equal(issue({ ...q, id: 'a-new-id', sourceItemId: 'a-new-source' })?.code, 'beginner_vocabulary');
@@ -77,9 +77,11 @@ test('review uses exact lower-band context and does not regrade a harder task or
         `V${version} keeps its historical admission and saved evidence`);
     }
   }
-  assert.deepEqual(policy.contentVersions, ['literacy-mock-v12', 'literacy-mock-v13', 'literacy-mock-v14', 'literacy-mock-v15']);
-  assert.equal(issue({ ...q, contentVersion: 'literacy-mock-v15' })?.code, 'beginner_vocabulary');
-  assert.equal(issue({ ...q, contentVersion: 'literacy-mock-v14' })?.code, 'beginner_vocabulary');
+  const reviewedVersions = ['literacy-mock-v12', 'literacy-mock-v13', 'literacy-mock-v14', 'literacy-mock-v15', 'literacy-mock-v16'];
+  assert.deepEqual(policy.contentVersions, reviewedVersions);
+  for (const contentVersion of reviewedVersions) {
+    assert.equal(issue({ ...q, contentVersion })?.code, 'beginner_vocabulary', contentVersion);
+  }
   assert.deepEqual(policy.areaVersions, ['areas-v6']);
 });
 

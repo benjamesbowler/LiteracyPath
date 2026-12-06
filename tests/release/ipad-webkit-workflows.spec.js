@@ -1,7 +1,61 @@
 import { expect, test } from "@playwright/test";
+import { getRuntimeGuidedReadingBooks } from "../../src/utils/guidedReading/runtimeBooks.js";
+import { tokenizeReadingText } from "../../src/utils/guidedReading/textMetrics.js";
 
 test.skip(({ browserName, hasTouch }) => browserName !== "webkit" || !hasTouch,
   "Run npm run check:ipad-workflows for WebKit touch emulation.");
+
+test("teacher word search finds every exact contraction with either apostrophe", async ({ page }) => {
+  const books = getRuntimeGuidedReadingBooks();
+  const expected = term => books.flatMap(book => {
+    const count = book.pages.flatMap(p => tokenizeReadingText(p.text || p.pageText))
+      .filter(word => word.toLowerCase().replace(/’/g, "'") === term).length;
+    return count ? [`${book.title} × ${count}`] : [];
+  }).sort();
+  const contractions = expected("let's");
+  const plain = expected("lets");
+  expect(contractions.length).toBeGreaterThan(0);
+  expect(plain).not.toEqual(contractions);
+
+  await page.goto("/preview/guided-reading-preview.html?mode=class&library");
+  const search = page.getByRole("searchbox", { name: "Search books for a word", exact: true });
+  const results = () => page.locator(".guided-word-search-results .guided-book-card").evaluateAll(cards =>
+    cards.map(card => {
+      const title = card.querySelector(".guided-book-title").textContent;
+      const count = card.querySelector(".guided-word-search-count").textContent.match(/× (\d+)$/)?.[1];
+      return `${title} × ${count}`;
+    }).sort());
+
+  await search.tap();
+  await search.pressSequentially("let's");
+  await expect.poll(results).toEqual(contractions);
+  await search.fill("");
+  await page.keyboard.insertText("let’s");
+  await expect(search).toHaveValue("let’s");
+  await expect.poll(results).toEqual(contractions);
+  await search.fill("LET’S, let's");
+  await expect.poll(results).toEqual(contractions);
+  await search.fill("can’t");
+  await expect.poll(results).toEqual(expected("can't"));
+  await search.fill("lets");
+  await expect.poll(results).toEqual(plain);
+});
+
+test("child title search accepts either apostrophe and keeps the printed title", async ({ page }) => {
+  await page.goto("/preview/child-surfaces.html?surface=reading-library");
+  for (const [query, title] of [
+    ["bouncy won’t", "Bouncy Won't Stop"],
+    ["sam's sock", "Sam’s Sock Puppet"]
+  ]) {
+    await page.getByRole("button", { name: "Find a book", exact: true }).tap();
+    await page.getByRole("button", { name: "Find by title", exact: true }).tap();
+    await page.getByRole("searchbox", { name: "Book title", exact: true }).fill(query);
+    const show = page.getByRole("button", { name: "See 1 book", exact: true });
+    await expect(show).toBeVisible();
+    await show.tap();
+    await expect(page.locator(".kg-book-card .kg-book-title")).toHaveText(title);
+  }
+});
 
 test("guest Books reader controls support touch, keyboard and return to the shelf", async ({ page }, info) => {
   const errors = [];

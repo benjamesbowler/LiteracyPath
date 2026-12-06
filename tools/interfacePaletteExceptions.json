@@ -1705,26 +1705,6 @@
     "reason": "Separate printable achievement certificate HTML"
   },
   {
-    "file": "src/utils/worksheets/practicePack.js",
-    "fingerprint": "89495f7619d791dbc5cb82dcc30646d8f199f2a66018561957327e15cdaf44a7",
-    "reason": "Separate printable practice pack HTML"
-  },
-  {
-    "file": "src/utils/worksheets/practicePack.js",
-    "fingerprint": "cea0fb895a9d1a3ce0e778f632e79abc1d5ec4e8adffa597b8e89c0fd9d6ac86",
-    "reason": "Separate printable practice pack HTML"
-  },
-  {
-    "file": "src/utils/worksheets/practicePack.js",
-    "fingerprint": "d6c8a6f741db50d357f0eb0ad2e0c241c0371dc3df20ff0ecf4b75c914f1f9cd",
-    "reason": "Separate printable practice pack HTML"
-  },
-  {
-    "file": "src/utils/worksheets/practicePack.js",
-    "fingerprint": "e681883c5421912ac2c9242abed90ea61cad3baa14d19d285ced02766a26f37f",
-    "reason": "Separate printable practice pack HTML"
-  },
-  {
     "file": "src/utils/worksheets/worksheetBuilder.js",
     "fingerprint": "070d844e1be66d55dfff1d39c1cb2c51b34bcfc9e1366653ebdba5696487f77b",
     "reason": "Printable worksheet design and taught green colour swatch"
