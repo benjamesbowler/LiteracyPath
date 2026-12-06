@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { chromium } from "playwright";
+import { checkPracticePackPrintLayout } from "./checkPracticePackPrintLayout.mjs";
 import {
   availableWorksheetTypes,
   buildWorksheetDocument,
@@ -33,6 +34,9 @@ try {
   browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 696, height: 1123 } });
   await page.emulateMedia({ media: "print" });
+  const practicePackCount = await checkPracticePackPrintLayout(page);
+  documentsChecked += practicePackCount;
+  logicalPagesChecked += practicePackCount * 2;
   await page.route("http://worksheet.local/**", async route => {
     const pathname = new URL(route.request().url()).pathname;
     const assetPath = path.join(process.cwd(), "public", pathname.slice(1));

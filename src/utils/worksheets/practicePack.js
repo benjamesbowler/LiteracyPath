@@ -26,6 +26,7 @@ import { heartWordsThrough, QUEST_STOPS } from "../../data/questSequence.js";
 // so worksheets stay printable from node too).
 import { graphemeLabel } from "../questLabels.js";
 import { openHtmlDocument } from "../openHtmlDocument.js";
+import { WORKSHEET_PRINT_FONT } from "./worksheetPrintFont.js";
 export const packTargetLabel = graphemeLabel;
 
 function esc(value) {
@@ -50,40 +51,51 @@ export function packStopOptions() {
   return QUEST_STOPS.map(stop => ({ index: stop.index, name: stop.name }));
 }
 
-// A grid a small finger can track: 3 columns, big type.
+// Preserve reading order without printing empty cells at the end of a grid.
 function wordGrid(words) {
-  const rows = [];
-  for (let i = 0; i < words.length; i += 3) {
-    const row = words.slice(i, i + 3);
-    while (row.length < 3) row.push("");
-    rows.push(row);
-  }
-  return `<div class="pp-grid">${rows.map(row =>
-    row.map(word => `<span class="pp-word">${esc(word)}</span>`).join("")).join("")}</div>`;
+  return `<div class="pp-grid">${words.map(word => `<span class="pp-word">${esc(word)}</span>`).join("")}</div>`;
 }
 
 const PP_STYLES = `
+  @font-face { font-family: "Practice Andika"; src: url(data:font/woff2;base64,${WORKSHEET_PRINT_FONT}) format("woff2"); }
   @page { size: A4 portrait; margin: 14mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: 'Andika', 'Comic Sans MS', 'Quicksand', sans-serif; color: #14110c; }
-  .page { padding: 0 0 8mm; page-break-after: always; }
+  body { margin: 0; font-family: "Practice Andika", sans-serif; color: #14110c; }
+  .page { max-width: 182mm; page-break-after: always; overflow-wrap: anywhere; }
   .page:last-child { page-break-after: auto; }
-  .pp-eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #2e4b3e; font-weight: 700; }
+  .pp-eyebrow { font-size: 13px; color: #2e4b3e; font-weight: 700; }
   h1 { margin: 2px 0 4px; font-size: 26px; color: #2e4b3e; }
   .pp-meta { color: #64748b; font-size: 13px; margin-bottom: 14px; border-bottom: 2px solid #2e4b3e; padding-bottom: 8px; }
-  h2 { font-size: 17px; color: #b8650f; margin: 18px 0 6px; }
-  p { font-size: 14px; line-height: 1.55; margin: 6px 0; }
+  h2 { font-size: 19px; color: #2e4b3e; margin: 18px 0 6px; }
+  p { font-size: 16px; line-height: 1.5; margin: 6px 0; }
   .pp-label { font-weight: 700; color: #2e4b3e; }
-  ol { font-size: 14px; line-height: 1.6; padding-left: 22px; margin: 6px 0; }
+  ol { font-size: 16px; line-height: 1.5; padding-left: 22px; margin: 6px 0; }
   ol li { margin-bottom: 5px; }
-  .pp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 8px 0; }
-  .pp-word { font-size: 30px; text-align: center; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 4px; min-height: 34px; }
-  .pp-ticket { width: 100%; border-collapse: collapse; margin: 8px 0; }
-  .pp-ticket th { border: 1.5px solid #94a3b8; padding: 6px; font-size: 14px; background: #f4f7f4; }
-  .pp-ticket td { border: 1.5px solid #94a3b8; height: 56px; }
-  .pp-write { border-bottom: 2px solid #cbd5e1; height: 30px; margin: 8px 0 4px; }
-  .pp-box { border: 2px dashed #cbd5e1; border-radius: 10px; height: 64px; margin: 4px 0 10px; }
-  .pp-footer { margin-top: 10px; text-align: center; color: #98a2b3; font-size: 11px; }
+  .pp-ticket { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 8px 0; }
+  .pp-ticket th { border: 1.5px solid #94a3b8; padding: 6px; font-size: 16px; background: #f4f7f4; }
+  .pp-ticket td { border: 1.5px solid #94a3b8; height: 24mm; }
+  .pp-footer { margin-top: 9px; text-align: center; color: #475569; font-size: 12px; }
+  .pp-student-title { font-size: 22px; line-height: 1.25; margin: 0 0 6px; }
+  .pp-student-head { display: flex; align-items: baseline; justify-content: space-between; }
+  .pp-name { font-size: 19px; }
+  .pp-name::after { content: ""; display: inline-block; width: 72mm; margin-left: 2mm; border-bottom: 1px solid #64748b; }
+  .pp-sounds { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .pp-sounds thead th, .pp-hearts h2 { font-size: 19px; line-height: 1.25; color: #2e4b3e; text-align: left; }
+  .pp-sounds thead th { border-bottom: 2px solid #2e4b3e; padding: 0 0 4px; }
+  .pp-sounds thead th:first-child { width: 10%; }
+  .pp-sounds thead th:nth-child(2) { width: 40%; }
+  .pp-sounds tbody tr, .pp-hearts { break-inside: avoid; page-break-inside: avoid; }
+  .pp-sounds tbody th, .pp-sounds td { border-bottom: 1px solid #94a3b8; padding: 6px 0; }
+  .pp-sounds tbody th { font-size: 27px; text-align: left; color: #2e4b3e; }
+  .pp-grid { display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); column-gap: 9px; padding-right: 10px; }
+  .pp-word { font-size: 30px; line-height: 1.2; white-space: nowrap; }
+  .pp-box { border: 1px solid #64748b; border-radius: 5px; height: 25mm; position: relative; }
+  .pp-box::after { content: ""; position: absolute; bottom: 5mm; left: 2mm; right: 2mm; border-bottom: 1px solid #64748b; }
+  .pp-hearts h2 { margin: 9px 0 3px; }
+  .pp-hearts .pp-grid { display: flex; justify-content: space-between; padding: 0; }
+  @media screen {
+    .page { margin: 16px auto 32px; }
+  }
 `;
 
 // Build the printable two-page pack. Returns { title, html, sections, skipped }
@@ -125,40 +137,41 @@ export function buildPracticePackDocument({ name, targets = [], stopIndex, date 
     <h1>${esc(childName)} — five-minute sound practice</h1>
     <div class="pp-meta">Week of ${esc(today)} · sounds: ${esc(soundList)}</div>
     <h2>Why these sounds</h2>
-    <p><span class="pp-label">Focus sounds:</span> ${esc(soundList)} — chosen from ${esc(childName)}'s own Sound Seekers evidence (weakest first).</p>
-    <p>Each grid below appears on ${esc(childName)}'s page in large type. Every word is fully decodable with the sounds taught so far — there is nothing to guess, only to sound out.</p>
+    <p>Each row on the practice sheet focuses on a sound from the earlier Sound Seekers trail. Practise reading the words in the row, then choose one to write.</p>
     <h2>The five-minute routine (daily)</h2>
     <ol>
       <li>Say the sound together. Child repeats it twice.</li>
       <li>Child points to each word in the grid and reads it aloud, left to right. Sound it out, then say it smoothly.</li>
-      <li>A stumble is fine: say &quot;sound it out, one letter at a time&quot;, and let them finish the word themselves.</li>
+      <li>If the child pauses, point to the letters for each sound. Help them blend the sounds.</li>
       <li>Pick one word. Child spells it aloud while writing it in the practice box.</li>
+      ${hearts.length ? "<li>Read the tricky words together. Point out the letters for the sounds the child knows and show the part to remember.</li>" : ""}
       <li>Stop at five minutes even mid-grid. Short and daily beats long and rare.</li>
     </ol>
     <h2>End of the week</h2>
     <p><span class="pp-label">Quick check:</span> Read: ${esc(readCheck.join(", "))}. Spell (say the word, child writes): ${esc(spellCheck.join(", "))}.</p>
     <table class="pp-ticket"><thead><tr><th>Got it</th><th>Almost there</th><th>Needs re-teaching</th></tr></thead>
       <tbody><tr><td></td><td></td><td></td></tr></tbody></table>
-    <p>Sort each word into a bucket. Anything in &quot;Needs re-teaching&quot; will keep coming back inside Sound Seekers automatically — nothing is lost by being honest here.</p>
+    <p>Write each checked word in the matching column. Practise the words in &quot;Needs re-teaching&quot; together next time.</p>
     <div class="pp-footer">Literacy Guide · Sound Seekers practice pack · teacher page</div>
   </section>`;
 
   const studentPage = `<section class="page">
-    <div class="pp-eyebrow">Sound Seekers</div>
-    <h1>${esc(childName)}'s sound trail</h1>
-    <div class="pp-meta">Name: ____________</div>
-    ${sections.map(section => `
-      <h2>The sound ${esc(section.label)}</h2>
-      ${wordGrid(section.words)}
-      <p class="pp-label">Write one</p>
-      <div class="pp-write"></div>
-      <div class="pp-box"></div>`).join("")}
-    ${hearts.length ? `<h2>Tricky words (you just know them)</h2>${wordGrid(hearts)}` : ""}
+    <div class="pp-student-head"><span class="pp-eyebrow">Sound Seekers · Week of ${esc(today)}</span><span class="pp-name">Name:</span></div>
+    <h1 class="pp-student-title">${esc(childName)}'s sound trail</h1>
+    <table class="pp-sounds">
+      <thead><tr><th scope="col">Sound</th><th scope="col">Read the words.</th><th scope="col">Write one word.</th></tr></thead>
+      <tbody>${sections.map(section => `<tr>
+        <th scope="row" aria-label="The sound ${esc(section.label)}">${esc(section.label)}</th>
+        <td>${wordGrid(section.words)}</td>
+        <td><div class="pp-box"></div></td>
+      </tr>`).join("")}</tbody>
+    </table>
+    ${hearts.length ? `<div class="pp-hearts"><h2>Tricky words · Read together.</h2>${wordGrid(hearts)}</div>` : ""}
     <div class="pp-footer">Literacy Guide · Sound Seekers practice pack · student page</div>
   </section>`;
 
   const title = `${childName} — sound practice pack`;
-  const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title>
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=720"><title>${esc(title)}</title>
     <style>${PP_STYLES}</style></head>
     <body>${teacherPage}${studentPage}</body></html>`;
   return { title, html, sections, skipped };

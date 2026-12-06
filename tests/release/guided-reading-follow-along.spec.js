@@ -134,9 +134,78 @@ test("starting Follow along interrupts pending word audio without hiding real pl
 
     await reader.getByRole("button", { name: "Get reading help for am", exact: true }).click();
     await expect(notice).toHaveText("Word audio is not ready for this word yet.");
+    await reader.getByRole("button", { name: "Hear this page", exact: true }).click();
+    await expect(reader.getByRole("button", { name: "Pause", exact: true })).toBeEnabled();
+    await expect(notice).toHaveText("Word audio is not ready for this word yet.");
   } finally {
     releaseWordAudio();
   }
+});
+
+for (const scope of ["page", "book"]) {
+  test(`retrying ${scope} narration clears its warning only when playback starts on the same page`, async ({ page }) => {
+    const path = GUIDED_READING_SENTENCE_TIMINGS[matBookId][1].audioPath;
+    let unavailable = true;
+    let restoreAudio;
+    const restoration = new Promise(resolve => { restoreAudio = resolve; });
+    await page.route(`**${path}`, async route => {
+      if (unavailable) return route.abort();
+      await restoration;
+      await route.continue();
+    });
+
+    const reader = await openReader(page, matBookId);
+    const hearPage = reader.getByRole("button", { name: "Hear this page", exact: true });
+    const notice = reader.locator(".guided-audio-notice");
+    const play = async () => {
+      if (scope === "page") return hearPage.click();
+      await reader.getByLabel("More reader controls").click();
+      await reader.getByRole("button", { name: "Hear the whole book", exact: true }).click();
+    };
+
+    try {
+      // A retry that also fails must leave an actionable error on page one.
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        await play();
+        await expect(hearPage).toBeEnabled();
+        await expect(notice).toContainText("Read-aloud audio could not");
+      }
+      const failedAudio = await page.evaluateHandle(() => window.__guidedReadingPlayingAudio);
+      unavailable = false;
+      await play();
+      // A delayed event from the failed element cannot dismiss the warning.
+      await failedAudio.evaluate(audio => audio.dispatchEvent(new Event("playing")));
+      await expect(notice).toBeVisible();
+      restoreAudio();
+
+      await expect(reader.getByRole("button", { name: "Pause", exact: true })).toBeEnabled();
+      await expect(notice).toHaveCount(0);
+      await expect(reader.getByRole("status", { name: "Reading progress" })).toHaveText(/Page 1 of/);
+    } finally {
+      restoreAudio();
+    }
+  });
+}
+
+test("a failed resume keeps its warning until narration resumes", async ({ page }) => {
+  const reader = await openReader(page, "next-steps-10");
+  const pause = reader.getByRole("button", { name: "Pause", exact: true });
+  const resume = reader.getByRole("button", { name: "Resume", exact: true });
+  const notice = reader.locator(".guided-audio-notice");
+  await reader.getByRole("button", { name: "Hear this page", exact: true }).click();
+  await pause.click();
+  await page.evaluate(() => {
+    const audio = window.__guidedReadingPlayingAudio;
+    audio.play = () => {
+      delete audio.play;
+      return Promise.reject(new DOMException("Resume interrupted", "AbortError"));
+    };
+  });
+  await resume.click();
+  await expect(notice).toHaveText("Read-aloud could not resume.");
+  await resume.click();
+  await expect(pause).toBeEnabled();
+  await expect(notice).toHaveCount(0);
 });
 
 test("the individual reader follows the second sentence in A Den for the Cat", async ({ page }) => {

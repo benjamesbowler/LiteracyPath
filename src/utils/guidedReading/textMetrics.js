@@ -35,6 +35,10 @@ export function tokenizeReadingText(text = "") {
   return String(text).match(/\p{L}+(?:['’]\p{L}+)*(?:-\p{L}+(?:['’]\p{L}+)*)*|\d+(?:[.,]\d+)*/gu) || [];
 }
 
+export function normalizeReadingApostrophes(text) {
+  return text.replace(/’/g, "'");
+}
+
 export function getSentenceUnits(text = "") {
   // Protect familiar honorifics and decimal points before splitting. A final
   // unpunctuated fragment and a punctuated sound effect each count as one unit.
@@ -53,7 +57,7 @@ export function computeBookTextMetrics(book = {}) {
   const pages = getAnalysisPages(book);
   const wordsByPage = pages.map(page => tokenizeReadingText(page.text));
   const words = wordsByPage.flat();
-  const normalizedWords = words.map(word => word.toLowerCase().replace(/’/g, "'"));
+  const normalizedWords = words.map(word => normalizeReadingApostrophes(word.toLowerCase()));
   const uniqueWords = [...new Set(normalizedWords)].sort();
   const sentences = pages.flatMap(page => getSentenceUnits(page.text));
   const sentenceLengths = sentences.map(sentence => tokenizeReadingText(sentence).length);

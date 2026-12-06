@@ -9,6 +9,7 @@ import { useHopAndStopPublished } from "../action-songs/useHopAndStopPublished.j
 /* eslint-disable no-unused-vars, react-hooks/set-state-in-effect -- LEGACY-LINT: pre-strict-rules file; new code must not add violations. */
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { APP_READING_LEVELS, getBookTextAnalysis, appReadingLevelLabel } from "../../utils/guidedReading/bookTextAnalysis.js";
+import { normalizeReadingApostrophes } from "../../utils/guidedReading/textMetrics.js";
 import BookLevelGuide from "./BookLevelGuide.jsx";
 import BookPdfDownload from "./BookPdfDownload.jsx";
 import { ImmersiveReader } from "./ImmersiveReader.jsx";
@@ -384,7 +385,7 @@ function countBookWordMatches(book = {}, terms = []) {
   (book.pages || []).forEach(page => {
     tokenizeReadingText(page.text || page.pageText || "").forEach(token => {
       if (token.type !== "word") return;
-      const word = token.token.toLowerCase();
+      const word = normalizeReadingApostrophes(token.token.toLowerCase());
       if (Object.prototype.hasOwnProperty.call(byTerm, word)) byTerm[word] += 1;
     });
   });
@@ -615,7 +616,8 @@ export function GuidedReadingPage({
   const [focusedSentenceIndex, setFocusedSentenceIndex] = useState(0);
   const [highlightedWordIndex, setHighlightedWordIndex] = useState(null);
   const [highlightedSentenceIndex, setHighlightedSentenceIndex] = useState(null);
-  const [audioNotice, setAudioNotice] = useState("");
+  const [audioFeedback, setAudioFeedback] = useState(null);
+  const audioNotice = audioFeedback?.message;
   const [isPageAudioPlaying, setIsPageAudioPlaying] = useState(false);
   const [isWholeBookReading, setIsWholeBookReading] = useState(false);
   const [isReadAloudLoading, setIsReadAloudLoading] = useState(false);
@@ -909,7 +911,7 @@ export function GuidedReadingPage({
     ? getGuidedReadingLevelBooks(selectedLibraryType, selectedLibraryLevel, runtimeGuidedReadingBooks, bookAnalyses)
     : [];
   const bookSearchTerms = useMemo(() => Array.from(new Set(
-    String(bookSearchQuery || "")
+    normalizeReadingApostrophes(String(bookSearchQuery || ""))
       .toLowerCase()
       .split(/[,\s]+/)
       .map(term => term.trim())
@@ -1423,6 +1425,21 @@ export function GuidedReadingPage({
     return syncSentence;
   }
 
+  function setAudioNotice(message) {
+    setAudioFeedback(message ? { message } : null);
+  }
+
+  function setNarrationError(message) {
+    setAudioFeedback({ message, narrationError: true });
+  }
+
+  function markNarrationPlaying() {
+    // A successful retry resolves narration failures. Word help and timing
+    // notices can still apply while the page is being read aloud.
+    setAudioFeedback(current => current?.narrationError ? null : current);
+    setIsPageAudioPlaying(true);
+  }
+
   function stopPageAudio() {
     wholeBookAbortRef.current?.abort();
     wholeBookAbortRef.current = null;
@@ -1480,7 +1497,7 @@ export function GuidedReadingPage({
     }
 
     if (!currentPageAudioPath) {
-      setAudioNotice("Read-aloud audio is not available for this page yet.");
+      setNarrationError("Read-aloud audio is not available for this page yet.");
       return;
     }
 
@@ -1495,7 +1512,7 @@ export function GuidedReadingPage({
       const syncSentence = trackPageNarrationCues(audio, page, currentPageAudioPath, ownsPlayback);
       audio.onplaying = () => {
         if (!ownsPlayback()) return;
-        setIsPageAudioPlaying(true);
+        markNarrationPlaying();
         syncSentence?.();
       };
       audio.onended = () => {
@@ -1513,7 +1530,7 @@ export function GuidedReadingPage({
       audio.onerror = () => {
         if (pageAudioRef.current !== audio) return;
         stopPageAudio();
-        setAudioNotice("Read-aloud audio could not be loaded for this page.");
+        setNarrationError("Read-aloud audio could not be loaded for this page.");
       };
       await audio.play();
       if (pageAudioRef.current !== audio) return;
@@ -1523,7 +1540,7 @@ export function GuidedReadingPage({
       if (pageAudioRef.current !== audio) return;
       console.warn("Guided Reading page audio unavailable.", error);
       stopPageAudio();
-      setAudioNotice("Read-aloud audio could not be played for this page.");
+      setNarrationError("Read-aloud audio could not be played for this page.");
     }
   }
 
@@ -1534,7 +1551,7 @@ export function GuidedReadingPage({
       audio.play().then(() => {
         if (pageAudioRef.current === audio) setIsReadAloudPaused(false);
       }).catch(() => {
-        if (pageAudioRef.current === audio) setAudioNotice("Read-aloud could not resume.");
+        if (pageAudioRef.current === audio) setNarrationError("Read-aloud could not resume.");
       });
     } else {
       audio.pause();
@@ -1591,7 +1608,7 @@ export function GuidedReadingPage({
       wholeBookAbortRef.current = null;
       setIsWholeBookReading(false);
       setIsReadAloudLoading(false);
-      setAudioNotice("Read-aloud audio is not available for the whole book yet.");
+      setNarrationError("Read-aloud audio is not available for the whole book yet.");
       return;
     }
 
@@ -1628,7 +1645,7 @@ export function GuidedReadingPage({
       const syncSentence = trackPageNarrationCues(audio, readingPage, audioPath, ownsPlayback);
       audio.onplaying = () => {
         if (!ownsPlayback()) return;
-        setIsPageAudioPlaying(true);
+        markNarrationPlaying();
         syncSentence?.();
       };
       audio.onended = async () => {
@@ -1661,7 +1678,7 @@ export function GuidedReadingPage({
       audio.onerror = () => {
         if (!ownsPlayback()) return;
         stopPageAudio();
-        setAudioNotice("Read-aloud audio could not be loaded for this book.");
+        setNarrationError("Read-aloud audio could not be loaded for this book.");
       };
       await (firstPlayPromise || audio.play());
       if (controller.signal.aborted || wholeBookAbortRef.current !== controller) {
@@ -1674,7 +1691,7 @@ export function GuidedReadingPage({
       if (controller.signal.aborted || wholeBookAbortRef.current !== controller) return;
       console.warn("Guided Reading whole-book audio unavailable.", error);
       stopPageAudio();
-      setAudioNotice("Read-aloud audio could not be played for this book.");
+      setNarrationError("Read-aloud audio could not be played for this book.");
     }
   }
 
@@ -1697,7 +1714,7 @@ export function GuidedReadingPage({
       const firstAudioPath = getGuidedReadingPageAudioPath(selectedBook.pages[pageIndex] || {});
       if (!firstAudioPath) {
         wholeBookAbortRef.current = null;
-        setAudioNotice("Read-aloud audio is not available for the whole book yet.");
+        setNarrationError("Read-aloud audio is not available for the whole book yet.");
         return;
       }
       const sequenceAudio = new Audio(firstAudioPath);
@@ -1749,7 +1766,7 @@ export function GuidedReadingPage({
             : "Syncing pages with runtime fallback timings until page-level timing data is added.");
         showReadAloudPage(fullBookStartIndex);
         audio.onplaying = () => {
-          if (ownsPlayback()) setIsPageAudioPlaying(true);
+          if (ownsPlayback()) markNarrationPlaying();
         };
         audio.onloadedmetadata = () => {
           if (!ownsPlayback()) return;
@@ -1776,7 +1793,7 @@ export function GuidedReadingPage({
         audio.onerror = () => {
           if (!ownsPlayback()) return;
           stopPageAudio();
-          setAudioNotice("Whole-book audio could not be loaded.");
+          setNarrationError("Whole-book audio could not be loaded.");
         };
         await audio.play();
         if (controller.signal.aborted || wholeBookAbortRef.current !== controller) {
@@ -1789,14 +1806,14 @@ export function GuidedReadingPage({
         if (controller.signal.aborted || wholeBookAbortRef.current !== controller) return;
         console.warn("Guided Reading full-book audio unavailable.", error);
         stopPageAudio();
-        setAudioNotice("Whole-book audio could not be played.");
+        setNarrationError("Whole-book audio could not be played.");
       }
       return;
     }
 
     if (!allPagesHaveAudio) {
       wholeBookAbortRef.current = null;
-      setAudioNotice("Read-aloud audio is not available for this whole book yet.");
+      setNarrationError("Read-aloud audio is not available for this whole book yet.");
       return;
     }
   }
