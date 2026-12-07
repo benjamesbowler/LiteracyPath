@@ -6,11 +6,13 @@ import {
   availableWorksheetTypes,
   getWorksheetCycle,
   buildWorksheetDocument,
+  worksheetAnswerRecords,
   embedWorksheetImages,
   WORKSHEET_PAGE_STAGES,
   WORKSHEET_TYPES,
   WORKSHEET_CATEGORIES
 } from "../../src/utils/worksheets/worksheetBuilder.js";
+import { suggestWorksheetActivity } from "../../src/utils/worksheets/worksheetSuggestion.js";
 
 const cycle10 = getWorksheetCycle("cycle-10");
 const cycle26 = getWorksheetCycle("cycle-26");
@@ -325,6 +327,29 @@ test("fluency worksheets drill that cycle's own pattern", () => {
   for (const [n, html] of [[25, c25], [26, c26], [27, c27]]) {
     assert.ok(html.includes('data-task-kind="word-fluency"'), `cycle ${n} has taught-word reading practice`);
     assert.doesNotMatch(html, /poem|poetry/i);
+  }
+});
+
+test("Cycles 16–20 print and suggest work on their long vowel spellings", () => {
+  for (const [number, vowel, expectedWords] of [
+    [16, "A", ["cake", "rain", "day"]],
+    [17, "I", ["kite", "night", "fly"]],
+    [18, "O", ["home", "boat", "snow"]],
+    [19, "U", ["cube", "blue", "moon"]],
+    [20, "E", ["these", "bee", "leaf"]]
+  ]) {
+    const cycleId = `cycle-${number}`;
+    const cycle = getWorksheetCycle(cycleId);
+    const recipe = { cycleId, type: "patternFluency", pages: 6 };
+    const { html } = buildWorksheetDocument(recipe);
+    assert.equal(worksheetCycleLabel(cycle), `Cycle ${number} · Long ${vowel} sound`);
+    assert.equal(suggestWorksheetActivity({ cycle }).type, recipe.type);
+    const printed = html.replace(/<[^>]*>/g, " ");
+    for (const word of expectedWords) assert.match(printed, new RegExp(`\\b${word}\\b`, "i"));
+    for (const page of worksheetAnswerRecords(recipe)) {
+      assert.equal(page.tasks.length, 2);
+      assert.ok(page.tasks.every(task => task.answers.length > 0), `${cycleId} page ${page.page}`);
+    }
   }
 });
 

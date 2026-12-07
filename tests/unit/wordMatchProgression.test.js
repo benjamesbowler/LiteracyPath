@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { elSkillsBlockCycles } from '../../src/data/elSkillsBlockCycles.js';
+import { longVowelCycle } from '../../src/data/longVowelCycles.js';
 import { CYCLE_WORD_BUILD_INVENTORY } from '../../src/data/cycleWordBuildInventory.js';
 import { FRY_WORD_FREQUENCY } from '../../src/data/fryWordFrequency.js';
 import { memoryBoards } from '../../src/utils/recognitionPractice.js';
 import { gameRandom } from '../../src/utils/gameReplay.js';
 import { buildStationRounds } from '../../src/components/elQuest/elQuestEngine.js';
+import { isAdventureHighFrequencyWordRound } from '../../src/components/elQuest/adventureRoundModel.js';
 import { mergeElQuestProgress, emptyElQuestProgress } from '../../src/utils/adventureMapProgress.js';
 import { WORD_MATCH_WORDS, WORD_MATCH_VERSION, WORD_MATCH_BOARD_COUNT, WORD_MATCH_EXTENSION_START,
   wordMatchBoardWords, nextWordMatchBoard, replayWordMatchBoard, adventureWordMatchOptions } from '../../src/utils/wordMatchProgression.js';
@@ -60,13 +62,20 @@ test('all Adventure Map cycles retain ordered word practice and eight matching c
   for (const cycle of cycles) {
     const station = cycle.cycleNumber < 25 ? 'quick' : 'spell';
     const rounds = buildStationRounds(cycle, station, { seed: 'cycle-word-order' });
-    const recognition = rounds.filter(round => round.mechanicId === 'sightWordChoice' && !round.decodableWord);
+    const recognition = rounds.filter(isAdventureHighFrequencyWordRound);
     const half = recognition.length / 2;
     const ranks = recognition.slice(0, half).map(round => WORD_MATCH_WORDS.findIndex(item => item.word === round.targetWord));
-    assert.ok(ranks.every((rank, index) => !index || rank > ranks[index - 1]));
+    assert.ok(ranks.every((rank, index) => rank >= 0 && (!index || rank > ranks[index - 1])));
     assert.deepEqual(recognition.slice(half).map(round => round.targetWord), recognition.slice(0, half).map(round => round.targetWord));
     const decodable = rounds.filter(round => round.decodableWord);
-    assert.ok(decodable.length <= 6, 'CVC transfer remains a short strand beside ordered HFW practice');
+    const vowelWords = rounds.filter(round => round.targetKind === 'long_vowel_word');
+    assert.ok(vowelWords.length + decodable.length <= 6, 'phonics transfer has a shared budget beside ordered HFW practice');
+    assert.equal(rounds.filter(round => round.mechanicId === 'sightWordChoice').length, recognition.length + decodable.length + vowelWords.length);
+    assert.equal(Boolean(vowelWords.length), Boolean(longVowelCycle(cycle.cycleNumber)));
+    for (const round of vowelWords) {
+      assert.equal(round.evidenceScope, 'long_vowel_word_recognition_practice');
+      assert.ok(!round.decodableWord);
+    }
     assert.equal(new Set(decodable.map(round => round.targetWord)).size, decodable.length);
     for (const round of decodable) assert.ok(CYCLE_WORD_BUILD_INVENTORY.some(item => item.word === round.targetWord));
     for (const round of rounds.filter(round => round.mechanicId === 'wordMemory')) {

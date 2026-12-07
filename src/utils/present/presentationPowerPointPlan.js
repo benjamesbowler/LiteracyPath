@@ -31,9 +31,25 @@ export function buildPresentationPowerPointPlan(deck, document) {
     if (source.reviewItems?.length) {
       source.reviewItems.forEach((card, index) => {
         let reviewPrompt = prompt;
-        if (card.anchorWord) reviewPrompt = `Say the sound. Name ${card.anchorWord}. Give another spoken example.`;
+        if (card.anchorWord && !section.classList.contains('p-week-roundup')) reviewPrompt = `Say the sound. Name ${card.anchorWord}. Give another spoken example.`;
         else if (section.classList.contains('p-hfw-review')) reviewPrompt = 'Read together. Use the word in a fresh spoken phrase.';
         push(source, `review${index}`, { main: true, ...base, text: card.text, images: card.imagePath ? [{ src: card.imagePath, label: card.anchorWord }] : [], audio: unique([{ src: card.audio, label: 'Hear sound or word' }, { src: card.anchorAudio, label: `Hear ${card.anchorWord}` }, ...(card.variants || []).map(item => ({ src: item.src, label: item.label }))]), prompt: reviewPrompt });
+      });
+    } else if (section.classList.contains('p-long-vowel-focus')) {
+      [...section.querySelectorAll('[data-vowel-spelling]')].forEach((row, index) => {
+        const spelling = row.getAttribute('data-vowel-spelling');
+        const soundExample = clean(row.querySelector('.p-vowel-spelling span'));
+        const words = [...row.querySelectorAll('.p-vowel-word')];
+        const wordAudio = words.map(word => ({ src: word.getAttribute('data-play'), label: `Hear ${clean(word)}` }));
+        const sound = audio.find(cue => cue.label === 'Hear the vowel sound');
+        push(source, `vowel${index}`, {
+          ...base,
+          main: true,
+          title: `${source.target} · ${spelling}`,
+          text: words.map(clean).join('     '),
+          audio: unique([...wordAudio, ...(sound ? [sound] : [])]),
+          prompt: [soundExample, prompt].filter(Boolean).join('. ')
+        });
       });
     } else if (source.construct === 'supported-sentence-picture-comparison') {
       source.rounds.forEach((round, index) => choices(source, `round${index}`, { ...base, title: `${source.title} · ${index + 1} of ${source.rounds.length}`, images: [{ src: round.imagePath, label: round.sceneAlt }], text: round.sentence, audio: round.audioPath ? [{ src: round.audioPath, label: 'Hear sentence' }] : [], answerAudio: [{ src: round.correctAudioPath, label: 'Hear true sentence' }] }, [{ text: 'True', correct: round.matches }, { text: 'False', correct: !round.matches }], `${round.matches ? 'True.' : 'False.'}\n${round.correctSentence}`));

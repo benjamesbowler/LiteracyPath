@@ -4,6 +4,7 @@ export const CYCLE_PRACTICE_INSTRUCTIONS = Object.freeze({
   endingSound: "Listen. Tap the picture that ends with this sound.",
   endingPart: "Listen. Tap the picture with this ending.",
   letterSound: "Listen. Tap the letters that make this sound.",
+  longVowelSpelling: "Listen for the vowel. Tap the spelling in the word.",
   letterCase: "Tap the matching letter.",
   listenWord: "Listen. Tap the word.",
   listenPicture: "Listen. Tap the picture.",

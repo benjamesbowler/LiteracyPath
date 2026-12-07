@@ -10,7 +10,7 @@ export function buildPresentCycleShorts({cycle,world,day,slide,esc,audioButton,s
  const audio=resolveComprehensionPassageAudio(p).path;
  const picture=cycleShortPicture(p);
  const art=picture?`<img class="p-short-picture" src="${esc(assetUrl(picture.src))}" alt="${esc(picture.alt)}"/>`:'';
- const readTogether='Read unfamiliar words together. Bold words revisit familiar sight words and this week’s sounds.';
+ const readTogether='Read unfamiliar words together. Bold words revisit sounds and sight words we’ve practised.';
  const common={passageId:p.id,sourcePassageId:p.sourcePassageId,cycleNumber:p.cycleNumber,world:'Sunny Meadow Farm',codeStatus:'adult-supported',construct:'supported-reading-comprehension',requiredAudio:audio?[{src:audio,type:'audio',role:'cycle-short',transcript:`${p.title}\n\n${p.text}`,required:true}]:[]};
  const story=slide(world,`<p class="p-kicker">Cycle Shorts · Sunny Meadow Farm</p><h2 class="p-short-title">${esc(p.title)}</h2>${art}<p class="p-short-story">${marked}</p>${audioButton(audio,'Hear story')}<p class="p-short-note">${esc(readTogether)}</p>`,{cls:'p-cycle-short',section:'Reading',teacher:`Read the complete story, then ask what happened first, next and last. ${readTogether} This is supported, unscored participation.`,meta:{...common,target:p.title,storyText:p.text,learningWords:[...targets],responseTurns:2}});
  return [story,...p.questions.map((q,i)=>{

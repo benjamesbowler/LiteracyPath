@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildStationRounds, sharesSound, stationsForCycle, taughtGraphemesThrough, onsetGrapheme, adventureWordsRhyme, ADVENTURE_WORD_BUILD_INVENTORY } from "../../src/components/elQuest/elQuestEngine.js";
-import { ADVENTURE_MECHANIC_IDS } from "../../src/components/elQuest/adventureRoundModel.js";
+import { ADVENTURE_MECHANIC_IDS, isAdventureHighFrequencyWordRound } from "../../src/components/elQuest/adventureRoundModel.js";
 import { elSkillsBlockCycles } from "../../src/data/elSkillsBlockCycles.js";
 import { requiresCycleAudio } from "../../src/policy/cyclePracticePolicy.js";
 
@@ -29,7 +29,7 @@ test("all 27 cycles expose the ten active child games without retired gate conte
 });
 
 test("letter matches and grids only use taught code, with real distractors", () => {
-  for (const { cycle, round } of generated.filter(item => ["letterPair", "letterGrid", "soundChoice"].includes(item.round.mechanicId))) {
+  for (const { cycle, round } of generated.filter(({ round }) => ["letterPair", "letterGrid", "soundChoice"].includes(round.mechanicId) && round.variant !== "longVowelSpelling")) {
     const taught = taughtGraphemesThrough(cycle.cycleNumber);
     const choices = round.cells?.map(cell => cell.letter) || round.choices;
     for (const choice of choices) assert.ok(taught.includes(choice.toLowerCase()), `${cycle.id}: untaught ${choice}`);
@@ -50,7 +50,7 @@ test("letter matches and grids only use taught code, with real distractors", () 
 });
 
 test("sound choices never mark an equivalent sound as wrong", () => {
-  for (const { round } of generated.filter(item => item.round.mechanicId === "soundChoice")) {
+  for (const { round } of generated.filter(({ round }) => round.mechanicId === "soundChoice" && round.variant !== "longVowelSpelling")) {
     assert.ok(round.audio && requiresCycleAudio(round));
     for (const choice of round.choices) assert.equal(round.acceptedAnswers.includes(choice), sharesSound(choice, round.targetGrapheme));
   }
@@ -106,7 +106,7 @@ test("word memory has eight opaque cards and four pairs of taught sight words", 
 });
 
 test("spoken sight-word recognition uses the taught strand, real audio and one unprompted printed answer", () => {
-  for (const { cycle, round } of generated.filter(item => item.round.mechanicId === "sightWordChoice" && !item.round.decodableWord)) {
+  for (const { cycle, round } of generated.filter(({ round }) => isAdventureHighFrequencyWordRound(round))) {
     const taught = new Set(cycles.filter(item => item.cycleNumber <= cycle.cycleNumber).flatMap(item => item.highFrequencyWords));
     assert.ok(taught.has(round.targetWord));
     assert.equal(round.construct, "auditory_word_recognition");
@@ -123,7 +123,7 @@ test("spoken sight-word recognition uses the taught strand, real audio and one u
   }
   for (const cycle of cycles) {
     const rounds = buildStationRounds(cycle, cycle.cycleNumber < 25 ? "quick" : "spell", { seed: `word-coverage:${cycle.id}` });
-    const recognition = rounds.filter(round => round.mechanicId === "sightWordChoice" && !round.decodableWord);
+    const recognition = rounds.filter(isAdventureHighFrequencyWordRound);
     const taught = new Set(cycles.filter(item => item.cycleNumber <= cycle.cycleNumber).flatMap(item => item.highFrequencyWords));
     const targets = new Set(recognition.map(round => round.targetWord));
     for (const word of cycle.highFrequencyWords) assert.ok(targets.has(word), `${cycle.id} missing current word ${word}`);

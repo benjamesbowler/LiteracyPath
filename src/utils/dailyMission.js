@@ -7,6 +7,7 @@ import { queueProgressSave, logStudentActivity } from "./progressSync.js";
 import { decodeProgressStorage } from "./progressStorageCodec.js";
 import { recordDailyChest } from "./hollowState.js";
 import { elSkillsBlockCycles } from "../data/elSkillsBlockCycles.js";
+import { longVowelCycle } from "../data/longVowelCycles.js";
 import { GUIDED_READING_BOOK_INDEX } from "../data/generated/guidedReadingBookIndex.generated.js";
 import { GAME_LIST } from "../data/learnGamesData.js";
 import { STUDENT_HOME_COPY } from "../copy/studentNavigationCopy.js";
@@ -251,12 +252,13 @@ function todaysGame(scope, cycle) {
   const unstarred = dailyGames.filter(game => (games.games?.[game.id]?.stars || 0) < 3);
   const pool = unstarred.length ? unstarred : dailyGames;
   const game = pool[hashString(todayKey() + scope + "game") % pool.length];
-  const letters = (cycle?.focusLetters || []).map(item => item.grapheme).join(" and ");
+  const letters = longVowelCycle(cycle?.cycleNumber) ? "" : (cycle?.focusLetters || []).map(item => item.grapheme).join(" and ");
   return { game, why: letters ? `Practise your ${letters} sounds while you play.` : "A fresh game for today." };
 }
 
 export function buildDailyMission(scope, quarantinedBookIds) {
   const cycle = currentQuestCycle(scope) || {};
+  const longVowel = longVowelCycle(cycle.cycleNumber);
   const book = nextBook(scope, quarantinedBookIds);
   const gamePick = todaysGame(scope, cycle) || {};
   const game = gamePick.game || {};
@@ -264,7 +266,7 @@ export function buildDailyMission(scope, quarantinedBookIds) {
   return {
     quest: {
       title: "Your next stop",
-      detail: (cycle.focusLetters || []).map(item => item.grapheme).join(" ") || "Review",
+      detail: longVowel?.topic || (cycle.focusLetters || []).map(item => item.grapheme).join(" ") || "Review",
       why: cycle.childFriendlyGoal || "Follow your path on the map."
     },
     book: {

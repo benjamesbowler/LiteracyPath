@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { longVowelCycle } from '../../src/data/longVowelCycles.js';
 import { makePictureCrossword } from '../../src/utils/worksheets/pictureCrossword.js';
 import { WORKSHEET_CHARACTER_ART } from '../../src/utils/worksheets/worksheetCharacterArt.js';
 import { availableWorksheetTypes, buildWorksheetDocument, buildWorksheetPreviewDocument, buildWorksheetAnswerKeyDocument, worksheetAnswerRecords, getWorksheetCycle, worksheetCycleOptions } from '../../src/utils/worksheets/worksheetBuilder.js';
@@ -11,6 +12,8 @@ test('every pictured crossword has connected, matching numbered clue answers', (
   let checked = 0;
   for (const cycle of cycles) {
     if (!availableWorksheetTypes(cycle).includes('crossword')) continue;
+    const vowelLesson = longVowelCycle(cycle.cycleNumber);
+    const taughtVowelWords = new Set(vowelLesson?.spellings.flatMap(pattern => pattern.words));
     const { html } = buildWorksheetDocument({ cycleId: cycle.id, type: 'crossword', pages: 6 });
     const pages = [...html.matchAll(/<section class="page"[\s\S]*?<\/section>/g)].map(m => m[0]);
     for (const page of pages) {
@@ -20,7 +23,8 @@ test('every pictured crossword has connected, matching numbered clue answers', (
       const uses = new Map();
       for (const [, word, direction, row, col, number] of clues) {
         assert.ok(Number(number) >= 1);
-        assert.doesNotMatch(word, /oa|ee|oo|ai|ay/, 'an untaught vowel team cannot enter a beginner crossword');
+        if (vowelLesson) assert.ok(taughtVowelWords.has(word), `${cycle.id}: ${word} is a taught long-vowel example`);
+        else assert.doesNotMatch(word, /oa|ee|oo|ai|ay/, 'an untaught vowel team cannot enter a beginner crossword');
         for (let i = 0; i < word.length; i += 1) {
           const key = `${Number(row) + (direction === 'down' ? i : 0)},${Number(col) + (direction === 'across' ? i : 0)}`;
           assert.equal(cells.get(key), word[i], `${cycle.id}: ${word} clue agrees with the solved grid`);

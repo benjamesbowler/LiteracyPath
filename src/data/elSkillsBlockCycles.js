@@ -1,5 +1,6 @@
 /* eslint-disable no-unused-vars -- LEGACY-LINT: pre-strict-rules file; new code must not add violations. */
 import { makeChildFacingTextSafe } from "../utils/childFacingText.js";
+import { longVowelCycle } from "./longVowelCycles.js";
 
 export const EL_LEARN_SECTION_IDS = [
   "overview",
@@ -1186,6 +1187,69 @@ function buildSections(seed, focusLetters) {
   };
 }
 
+function applyLongVowelTeaching(cycle, lesson) {
+  const { topic, soundLabel, spellings } = lesson;
+  const cards = spellings.map(({ spelling, words, day, soundExample }) => {
+    const example = soundExample || `as in ${words[0]}`;
+    return {
+      grapheme: spelling,
+      spelling,
+      day,
+      sound: soundLabel,
+      examples: words,
+      articulation: `Say ${words[0]} slowly and listen for the vowel.`,
+      childExplanation: `${spelling} can spell ${soundLabel}, ${example}.`,
+      teacherScript: `Read ${words[0]} together. Point out ${spelling}, then find that spelling in the other examples.`,
+      formation: [spelling.includes("_")
+        ? "Write the two vowel letters with the consonant between them."
+        : `Underline ${spelling} in the example words, then write a word from the group.`]
+    };
+  });
+  const goal = `I can read words with ${soundLabel} and spot the different spellings.`;
+  const days = ["Monday", "Tuesday"].map(day => ({
+    day,
+    focus: topic,
+    lessonType: "spelling-pattern",
+    description: `Read and compare ${cards.filter(card => card.day === day).map(card => card.spelling).join(", ")}.`
+  }));
+  return {
+    ...cycle,
+    title: `Cycle ${cycle.cycleNumber}: ${topic}`,
+    childFriendlyGoal: goal,
+    guidedReadingRecommendations: makeGuidedReadingRecommendations(cycle, cards),
+    dailyFlow: [...days, ...cycle.dailyFlow.filter(item => item.lessonType !== "letter-sound")],
+    sections: {
+      ...cycle.sections,
+      overview: { goals: [goal, ...cycle.sections.overview.goals.slice(1)] },
+      letterLearning: { cards },
+      decoding: {
+        ...cycle.sections.decoding,
+        note: `Blend and read the examples. Find the letters that spell ${soundLabel} in each word.`,
+        chains: cards.map(card => ({ start: card.spelling, steps: card.examples }))
+      },
+      writing: {
+        ...cycle.sections.writing,
+        formationPractice: cards.flatMap(card => card.formation),
+        dictation: cards.map(card => card.examples[0])
+      },
+      games: [
+        {
+          id: "letter-sort",
+          title: "Spelling sort",
+          prompt: `Sort words by how they spell ${soundLabel}.`,
+          baskets: cards.map(card => card.spelling),
+          cards: cards.map(card => card.examples[0]),
+          answer: cards.map(card => `${card.spelling} in ${card.examples[0]}`).join(", ")
+        },
+        ...cycle.sections.games.filter(game => ["rhyme-pop", "beat-builder", "hfw-flash"].includes(game.id))
+      ],
+      videoResources: makeVideoResources({ ...cycle, title: topic }, [])
+    },
+    searchText: [`cycle ${cycle.cycleNumber}`, topic, ...cards.flatMap(card => [card.spelling, ...card.examples]),
+      ...cycle.highFrequencyWords, ...cycle.phonemicAwareness].join(" ").toLowerCase()
+  };
+}
+
 function buildCycle(seed) {
   const focusLetters = (seed.focusLetters || []).map(normalizeLetter);
   const reviewLetters = (seed.reviewLetters || []).map(normalizeLetter);
@@ -1215,7 +1279,10 @@ function buildCycle(seed) {
       ...(seed.phonemicAwareness || [])
     ].filter(Boolean).join(" ").toLowerCase()
   };
-  const safeCycle = makeChildFacingTextSafe(applyPriorityCycleContent(cycle));
+  // Existing review games and saved check evidence still use focusLetters.
+  // The long-vowel section supplies the teaching sequence and examples.
+  const lesson = longVowelCycle(cycle.cycleNumber);
+  const safeCycle = makeChildFacingTextSafe(lesson ? applyLongVowelTeaching(cycle, lesson) : applyPriorityCycleContent(cycle));
   // Child-safe variant labels and media identifiers survive the prose sanitizer.
   // Exact sound notation belongs to the private Present media manifest.
   for (const card of safeCycle.focusLetters) if (card.spelling === "th") {

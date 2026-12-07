@@ -25,6 +25,9 @@ export function cyclePracticeCorrection(round = {}, outcome = {}, mode = 'practi
   if (round.mechanicId === 'letterMatch' && round.variant === 'letterCase') {
     text = `${selected?.label || outcome.selected} is a different letter. Match ${round.model}.`;
     sequence = [getCyclePracticeInstructionAudio(CYCLE_PRACTICE_INSTRUCTIONS.letterCase), round.audio];
+  } else if (round.variant === 'longVowelSpelling') {
+    text = `Listen to ${word}. Which letters spell that vowel sound?`;
+    sequence = [getCyclePracticeInstructionAudio(CYCLE_PRACTICE_INSTRUCTIONS.longVowelSpelling), targetAudio, wordAudio];
   } else if ((round.mechanicId === 'letterMatch' && round.variant === 'wordListen') || round.variant === 'wordMeaning') {
     text = `${wordName(selected?.label || outcome.selected)} is a different word. Find ${word}.`;
     sequence = [selected?.audio, phrase('differentWord'), phrase('targetWord'), wordAudio];

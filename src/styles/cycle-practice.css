@@ -297,6 +297,10 @@
   font: 800 clamp(48px, 6vw, 76px)/1 var(--lp-font-letter, var(--lp-font-reading));
   background: #fffdf3;
 }
+.cycle-choice-play--letterMatch .cycle-vowel-model {min-width:0;gap:10px;}
+.cycle-vowel-word {font:750 clamp(28px,5vw,60px)/1.25 var(--lp-font-reading);overflow-wrap:anywhere;}
+.cycle-vowel-choices .cycle-choice-wrap {min-width:0;}
+.cycle-practice-page .cycle-vowel-choices .cycle-answer {font-size:clamp(23px,4vw,58px);padding-inline:6px;}
 
 /* Completed objects have their own shelf. Neither an image nor a speaker
    overlaps the permanent letter/beat label or its touch target. */

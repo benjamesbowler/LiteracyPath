@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { buildCyclePresentation, PRESENTATION_DAYS, PRESENTATION_FORMATS, presentationDayPlan, presentationReviewContent, presentationDailyReviewContent, shufflePresentationMemoryCards } from '../../src/utils/present/presentationBuilder.js';
 import { elSkillsBlockCycles } from '../../src/data/elSkillsBlockCycles.js';
+import { longVowelCycle } from '../../src/data/longVowelCycles.js';
 
 const days = PRESENTATION_DAYS.map(item => item.value);
 test('Present has one daily lesson for each of 27 cycles and five weekdays', () => {
@@ -27,7 +28,11 @@ test('Monday introduces the first letter, Tuesday remaining letters, Wednesday a
     assert.deepEqual([...plans[2].newWords,...plans[3].newWords],cycle.highFrequencyWords);
     assert.deepEqual(plans[2].newGraphemes,[]);assert.deepEqual(plans[3].newGraphemes,[]);
     assert.deepEqual(plans[4].newWords,[]);assert.deepEqual(plans[4].newGraphemes,[]);
-    if(cycle.focusLetters?.length)assert.ok(plans[0].newGraphemes.length<=1);
+    const vowel = longVowelCycle(cycle.cycleNumber);
+    if (vowel) {
+      assert.deepEqual(plans[0].newGraphemes, vowel.spellings.filter(card => card.day === 'Monday').map(card => card.spelling));
+      assert.deepEqual(plans[1].newGraphemes, vowel.spellings.filter(card => card.day === 'Tuesday').map(card => card.spelling));
+    } else if(cycle.focusLetters?.length)assert.ok(plans[0].newGraphemes.length<=1);
     for(const day of ['monday','tuesday']) {
       const deck=buildCyclePresentation(cycle.id,{day});
       assert.ok(deck.manifest.slides.every(item=>item.construct!=='high-frequency-word'));

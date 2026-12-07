@@ -37,6 +37,7 @@ export const CYCLE_PRACTICE_INSTRUCTION_AUDIO = Object.freeze({
   "let's play": "/audio/production/en-US/instruction/let-s-play-69b71c191a.mp3",
   "let's try a few by yourself": "/audio/production/en-US/instruction/let-s-try-a-few-by-yourself-718350b83a.mp3",
   "let's try saving again": "/audio/production/en-US/instruction/let-s-try-saving-again-4b210071ef.mp3",
+  "listen for the vowel. tap the spelling in the word": "/audio/production/en-US/instruction/listen-for-the-vowel-tap-the-spelling-in-the-word-2dbcad54cd.mp3",
   "listen to its ending sound": "/audio/production/en-US/instruction/listen-to-its-ending-sound-b3d3cafa1a.mp3",
   "listen to its first sound": "/audio/production/en-US/instruction/listen-to-its-first-sound-3c8a3eac2e.mp3",
   "listen to the endings of these words": "/audio/production/en-US/instruction/listen-to-the-endings-of-these-words-21960f3783.mp3",
@@ -196,7 +197,7 @@ export const CYCLE_PRACTICE_WORD_AUDIO = Object.freeze({
   "see": "/audio/production/en-US/isolated_word/see-dd862dfad0.mp3",
   "she": "/audio/production/en-US/isolated_word/she-d06bcf4247.mp3",
   "snow": "/audio/production/en-US/isolated_word/snow-83e455d9e3.mp3",
-  "snowman": "/audio/production/en-US/isolated_word/snowman-2aef5a29f8.mp3",
+  "snowman": "/audio/production/en-US/isolated_word/snowman-13e54ad398.mp3",
   "so": "/audio/production/en-US/isolated_word/so-1042d01175.mp3",
   "sun": "/audio/production/en-US/supplemental/sun-986667ed8b.mp3",
   "sunflower": "/audio/production/en-US/isolated_word/sunflower-eb710ea97d.mp3",
@@ -637,7 +638,7 @@ export const CYCLE_PRACTICE_AUDIO_METADATA = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda",
     "provider": "Google Cloud Text-to-Speech",
     "aiGenerated": true,
-    "reused": false,
+    "reused": true,
     "sha256": "9305100409137163dd7cf423c02fce97bbbbfb258f31259f867708d0006356ed",
     "durationSeconds": 1.675329,
     "humanListening": "unknown"
@@ -1141,7 +1142,7 @@ export const CYCLE_PRACTICE_AUDIO_METADATA = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda",
     "provider": "Google Cloud Text-to-Speech",
     "aiGenerated": true,
-    "reused": false,
+    "reused": true,
     "sha256": "f2ff6eaebaa336b2299a17440dd8518e9058fd3e497834c919309bc9b3e69590",
     "durationSeconds": 1.327347,
     "humanListening": "unknown"
@@ -1216,6 +1217,18 @@ export const CYCLE_PRACTICE_AUDIO_METADATA = Object.freeze({
     "reused": true,
     "sha256": "31c232684cef88e6ddd9bb3a1c848d80a46557703f456819323053432385ec70",
     "durationSeconds": 0.372333,
+    "humanListening": "unknown"
+  },
+  "listen for the vowel. tap the spelling in the word": {
+    "text": "Listen for the vowel. Tap the spelling in the word.",
+    "role": "instruction",
+    "audio": "/audio/production/en-US/instruction/listen-for-the-vowel-tap-the-spelling-in-the-word-2dbcad54cd.mp3",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "reused": false,
+    "sha256": "50b7145ff936436d6abfddca051791583379de5c41d4e4837f88312dc287cf91",
+    "durationSeconds": 4.053333,
     "humanListening": "unknown"
   },
   "listen to its ending sound": {
@@ -2169,12 +2182,12 @@ export const CYCLE_PRACTICE_AUDIO_METADATA = Object.freeze({
   "snowman": {
     "text": "snowman",
     "role": "isolated_word",
-    "audio": "/audio/production/en-US/isolated_word/snowman-2aef5a29f8.mp3",
+    "audio": "/audio/production/en-US/isolated_word/snowman-13e54ad398.mp3",
     "voice": "en-US-Chirp3-HD-Leda",
     "provider": "Google Cloud Text-to-Speech",
     "aiGenerated": true,
-    "reused": false,
-    "sha256": "41bb822727293295332a94dae52046b18634488e8476829cb25029ae65a488e9",
+    "reused": true,
+    "sha256": "52be9bb079f9e9acde0df5f0ef69195ef8c371429427bb9db0ca980b50bd4fd3",
     "durationSeconds": 0.979342,
     "humanListening": "unknown"
   },

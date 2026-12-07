@@ -47,6 +47,7 @@ export function PictureSearchMechanic({ round, disabled, supportLevel, onCommit,
   const current = useRef(state);
   const pictureNamesUsed = useRef(false);
   const scene = round.mechanicId === "pictureSearch";
+  const vowelHunt = round.variant === "longVowelHunt";
   function find(object) {
     if (disabled) return;
     const result = collectTarget(current.current, round, String(object.id ?? object.word), supportLevel);
@@ -57,7 +58,7 @@ export function PictureSearchMechanic({ round, disabled, supportLevel, onCommit,
     else { triggerTactileFeedback(); playStarChime(); }
   }
   return <section className={`am-simple ${scene ? "am-picture-search" : "am-picture-sounds"}`} data-mechanic-stage={scene ? "picture-search" : "scene-hunt"} data-hunt-state={state.complete ? "complete" : "searching"} data-reduced-motion={Boolean(reducedMotion)} aria-label={scene ? "Find pictures in the scene" : "Find the matching pictures"}>
-    <div className="am-picture-target"><span>{round.variant === 'wordMeaning' ? 'Listen and find' : round.soundPosition === 'ending' ? "Ends with" : "Starts with"}</span>{round.targetGrapheme && <strong>{round.targetGrapheme}</strong>}<FindCount found={state.found.length} total={round.objects.filter(object => object.matches).length} /></div>
+    <div className="am-picture-target"><span>{vowelHunt ? round.topic : round.variant === 'wordMeaning' ? 'Listen and find' : round.soundPosition === 'ending' ? "Ends with" : "Starts with"}</span>{round.targetGrapheme && !vowelHunt && <strong>{round.targetGrapheme}</strong>}<FindCount found={state.found.length} total={round.objects.filter(object => object.matches).length} /></div>
     <div className={scene ? "am-picture-search__scene" : "am-picture-sounds__choices"} role="group" aria-label="Picture words">
       {round.objects.map(object => {
         const id = String(object.id ?? object.word);

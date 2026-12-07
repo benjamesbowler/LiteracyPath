@@ -36,6 +36,28 @@ shared learner placement, assessment scoring or other lesson surfaces. The
 and the saved October research audit remain curriculum/research provenance;
 this file is the current product implementation contract.
 
+Cycles 16–20 teach the long A, I, O, U and E sounds in the existing cycle
+order. `longVowelCycles.js` owns their teaching examples and spelling patterns,
+including split vowel spellings, vowel teams and open-syllable examples.
+Present groups the new spellings on Monday and Tuesday, then uses those patterns
+for reading and word building throughout the week. Each example highlights its
+vowel spelling, including both letters of a split spelling. Existing exact
+recordings model the words. In the long U lesson, examples such as *cube* and
+*moon* distinguish its two common pronunciations. The downloadable PowerPoint
+includes the spellings, example words and their audio. Earlier short-vowel
+sounds and letter formation remain available for cumulative review.
+
+The weekday opening recap samples the already taught spellings. Friday's
+dedicated review includes every spelling from that week. The five Cycle Shorts
+for Cycles 16–20 highlight examples of the new vowel sound in their complete
+read-together stories after the corresponding spelling is taught.
+
+The [University of Florida Literacy Institute scope and sequence](https://ufli.education.ufl.edu/wp-content/uploads/2022/01/UFLI-Scope-and-Sequence-5-21-1.pdf)
+and the [DSF sound–spelling chart](https://www.dvusd.org/cms/lib/AZ01901092/Centricity/Domain/3795/Sound_Spelling_Chart.pdf)
+inform the choice of vowel teams and alternate spellings. The examples are
+LiteracyPath's own teaching material. Less frequent spellings are taught in
+specific words, alongside the common spellings students will see most often.
+
 ## Recap and pace
 
 Each day opens with bounded sound and sight-word retrieval: already-introduced
@@ -288,7 +310,7 @@ listening and observed classroom duration.
 
 ## Cycle Shorts ending
 
-Every daily lesson now ends with its [weekly Meadow Farm short and three comprehension questions](guided-reading/CYCLE_SHORTS.md). The story and exact question evidence share one source with Guided Reading Cycle Shorts. This intentional reread supplements the varied daily picture sentences; bold sight-word emphasis respects daily introductions. Each reading slide shows the passage’s matching story illustration. The same picture and complete passage remain visible while discussing each question, including the 22 new story-specific comics and five reused comprehension scenes. Teachers read unfamiliar words and choices aloud and reveal answers deliberately. Participation remains unscored.
+Every daily lesson now ends with its [weekly Meadow Farm short and three comprehension questions](guided-reading/CYCLE_SHORTS.md). The story and exact question evidence share one source with Guided Reading Cycle Shorts. This intentional reread supplements the varied daily picture sentences; bold sight-word emphasis respects daily introductions. Each reading slide shows the passage’s matching story illustration. The same picture and complete passage remain visible while discussing each question, including the 19 story-specific comics and eight reused comprehension scenes. Teachers read unfamiliar words and choices aloud and reveal answers deliberately. Participation remains unscored.
 
 ## Offline PowerPoint alternative
 

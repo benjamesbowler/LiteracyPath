@@ -9,6 +9,7 @@
 // only ever tests against material taught by that point in the curriculum,
 // so no two cycles print the same worksheet.
 import { elSkillsBlockCycles, LETTER_EXAMPLES } from "../../data/elSkillsBlockCycles.js";
+import { longVowelCycle } from "../../data/longVowelCycles.js";
 import { cycleOptionLabel } from "../cycleTitles.js";
 import { getChildWordAsset } from "../../data/childAssets.js";
 import { makePictureCrossword } from "./pictureCrossword.js";
@@ -26,7 +27,7 @@ export const WORKSHEET_TYPES = [
   { id: "letterFormation", label: "Letter formation", category: "practice", format: "Write", blurb: "Trace and write the cycle's focus letters, then hunt for them." },
   { id: "wordBuilding", label: "Word building", category: "practice", format: "Write", blurb: "Read, complete and build words made from the cycle's sounds." },
   { id: "sightWords", label: "Sight words", category: "practice", format: "Write", blurb: "Trace, find and use the cycle's high-frequency words in real sentences." },
-  { id: "patternFluency", label: "Pattern and fluency", category: "practice", format: "Read", blurb: "Sort this cycle's spelling patterns, chain words and practise word reading (cycles 25-27)." },
+  { id: "patternFluency", label: "Pattern and fluency", category: "practice", format: "Read", blurb: "Sort and read words that use this cycle's spelling patterns." },
   { id: "wordSearch", label: "Word search", category: "puzzles", format: "Puzzle", blurb: "Find cycle words in a print-friendly grid, then read and write them." },
   { id: "letterColouring", label: "Colour the letters", category: "colouring", format: "Colour", blurb: "Colour, trace and spot the cycle's focus letters or graphemes." },
   { id: "sightWordColouring", label: "Colour the sight words", category: "colouring", format: "Colour", blurb: "Use colour, dots and stripes to notice and remember high-frequency words." },
@@ -61,7 +62,7 @@ export function availableWorksheetTypes(cycle) {
   // can be met.
   if (hasRealLetters && cycle.cycleNumber !== 24 && pictureWordPool(cycle).length >= 2) ids.push("wordBuilding");
   if ((cycle.highFrequencyWords || []).length > 0) ids.push("sightWords");
-  if (isFluencyCycle(cycle)) ids.push("patternFluency");
+  if (isFluencyCycle(cycle) || longVowelCycle(cycle.cycleNumber)) ids.push("patternFluency");
   if (pictureWordPool(cycle).length >= 3) ids.push("pictureMatching");
   if (Array.from({ length: 6 }, (_, page) => makePictureCrossword(pictureWordPool(cycle, page)).placements.length >= 2).every(Boolean)) ids.push("crossword");
   if (wordSearchPool(cycle).length >= 4) ids.push("wordSearch");
@@ -172,6 +173,8 @@ function taughtLettersThrough(cycleNumber) {
 
 // Words made only of taught letters, preferring words that USE a focus letter.
 function cycleWords(cycle) {
+  const longVowel = longVowelCycle(cycle.cycleNumber);
+  if (longVowel) return longVowel.spellings.flatMap(pattern => pattern.words);
   const cards = focusCards(cycle);
   const taught = new Set(taughtLettersThrough(cycle.cycleNumber || 1));
   const usesTaught = word => word.split("").every(ch => taught.has(ch));
@@ -615,7 +618,13 @@ function letterFormationPage(cycle, page) {
   }
 }
 
+const LONG_VOWEL_PICTURE_HOLDOUTS = new Set(["buy", "chief", "cry", "day", "few", "foe", "food", "grow", "no", "piece", "play", "weight"]);
+
 function pictureWordPool(cycle, page = 0) {
+  if (longVowelCycle(cycle.cycleNumber)) {
+    const words = cycleWords(cycle).filter(word => word.length <= 7 && !LONG_VOWEL_PICTURE_HOLDOUTS.has(word) && wordImage(word));
+    return rotate(words, page * 2);
+  }
   const taught = taughtLettersThrough(cycle.cycleNumber || 1);
   const decodable = [...new Set([
     ...cycleWords(cycle),
@@ -685,8 +694,31 @@ function pictureWordChoiceBlock(words, page) {
     </div>`;
 }
 
+function missingVowelSpellingBlock(words, lesson, page) {
+  const prompts = words.slice(0, 4).map(word => {
+    const { spelling } = lesson.spellings.find(pattern => pattern.words.includes(word));
+    const split = spelling.includes("_");
+    const start = split ? word.lastIndexOf(spelling[0], word.length - 2) : word.indexOf(spelling);
+    const blank = '<span class="ws-blank"></span>';
+    const filled = split
+      ? esc(word.slice(0, start)) + blank + esc(word.slice(start + 1, -1)) + blank
+      : esc(word.slice(0, start)) + `<span class="ws-blank" style="width:${Math.max(30, spelling.length * 18)}px"></span>`
+        + esc(word.slice(start + spelling.length));
+    return `<div class="ws-fill" data-answer="${esc(`${word} · ${spelling}`)}"><img class="ws-cue" src="${esc(wordImage(word))}" alt="${esc(word)}"/>${filled}</div>`;
+  });
+  return `<div class="ws-block" data-task-kind="missing-letter" data-task-id="missing-vowel-spelling-${page}">
+    <div class="ws-block-title small ws-instruction">Write the letters that spell ${esc(lesson.soundLabel)}. Fill both lines when the letters are split.</div>
+    <div class="ws-fill-grid">${prompts.join("")}</div>
+  </div>`;
+}
+
 function wordBuildingPage(cycle, page) {
   const words = pictureWordPool(cycle, page);
+  const lesson = longVowelCycle(cycle.cycleNumber);
+  if (lesson && page % 6 < 3) {
+    const support = page % 6 === 2 ? pictureWordChoiceBlock(words, page) : copyWordsBlock(words, page);
+    return `${missingVowelSpellingBlock(words, lesson, page)}${support}`;
+  }
   switch (page % 6) {
     case 0:
       return `${exampleBlock(`<img class="ws-example-cue" src="${esc(wordImage(words[0]))}" alt="${words[0]}"/> <b>${words[0]}</b> starts with <b>${words[0][0]}</b>.`)}${missingLetterBlock(words, "first", page)}${copyWordsBlock(words, page)}`;
@@ -814,14 +846,14 @@ function patternCompareBlock(patterns, page) {
   return `<div class="ws-block" data-task-kind="pattern-compare" data-task-id="pattern-compare-${page}">
       <div class="ws-block-title small ws-instruction">Put each word in the right spelling group.</div>
       <div class="ws-wordstrip">${words.map(word => `<span class="ws-chip">${esc(word)}</span>`).join("")}</div>
-      <div class="ws-sort">${patterns.map(pattern => `<div class="ws-col"><div class="ws-col-head">${esc(pattern.label)}</div>${'<div class="ws-rule"></div>'.repeat(4)}</div>`).join("")}</div>
+      <div class="ws-sort">${patterns.map(pattern => `<div class="ws-col"${pattern.answer ? ` data-answer="${esc(pattern.answer)}"` : ""}><div class="ws-col-head">${esc(pattern.label)}</div>${'<div class="ws-rule"></div>'.repeat(4)}</div>`).join("")}</div>
     </div>`;
 }
 
 function patternDetectiveBlock(patterns, page) {
   return `<div class="ws-block" data-task-kind="pattern-detective" data-task-id="pattern-detective-${page}">
       <div class="ws-block-title small ws-instruction">Underline the spelling part in each word.</div>
-      ${patterns.map(pattern => `<div class="ws-pattern-row" data-answer="${esc(pattern.yes.join("|"))}"><b>${esc(pattern.label)}</b><span>${pattern.yes.map(word => esc(word)).join(" &nbsp; ")}</span></div>`).join("")}
+      ${patterns.map(pattern => `<div class="ws-pattern-row" data-answer="${esc(pattern.answer || pattern.yes.join("|"))}"><b>${esc(pattern.label)}</b><span>${pattern.yes.map(word => esc(word)).join(" &nbsp; ")}</span></div>`).join("")}
     </div>`;
 }
 
@@ -834,7 +866,37 @@ function wordFluencyBlock(patterns, page) {
     </div>`;
 }
 
+function longVowelSpellingLabel(spelling) {
+  if (spelling.includes("_")) return `${spelling[0]} and final e (${spelling})`;
+  return spelling.length === 1 ? `${spelling} on its own` : spelling;
+}
+
+function longVowelPatternPage(lesson, page) {
+  const patterns = lesson.spellings.map(({ spelling, words }) => {
+    return { label: longVowelSpellingLabel(spelling), yes: words, answer: `${spelling}: ${words.join(", ")}` };
+  });
+  const pair = start => rotate(patterns, start).slice(0, 2);
+  const firstWords = patterns.slice(0, 3).map(pattern => pattern.yes[0]);
+
+  switch (page) {
+    case 0:
+      return `${exampleBlock(esc(`Read ${firstWords[0]}, ${firstWords[1]}, and ${firstWords[2]}. Listen for ${lesson.soundLabel}.`))}${patternDetectiveBlock(patterns.slice(0, 3), page)}${wordFluencyBlock(patterns.slice(0, 3), page)}`;
+    case 1:
+      return `${patternCompareBlock(pair(3), page)}${wordFluencyBlock(pair(3), page)}`;
+    case 2:
+      return `${patternDetectiveBlock(pair(5), page)}${patternCompareBlock(pair(7), page)}`;
+    case 3:
+      return `${patternCompareBlock(pair(9), page)}${copyWordsBlock(pair(9).flatMap(pattern => pattern.yes), page, "Copy each word. Underline the letters that spell the vowel sound.")}`;
+    case 4:
+      return `${patternDetectiveBlock(pair(11), page)}${patternCompareBlock(patterns.slice(-2), page)}`;
+    default:
+      return `${wordFluencyBlock(patterns, page)}${copyWordsBlock(patterns.slice(-3).map(pattern => pattern.yes.at(-1)), page, "Read each word, cover it and write it. Uncover it to check.")}`;
+  }
+}
+
 function patternFluencyPage(cycle, page) {
+  const longVowel = longVowelCycle(cycle.cycleNumber);
+  if (longVowel) return longVowelPatternPage(longVowel, page);
   const patterns = CYCLE_PATTERNS[cycle.cycleNumber] || CYCLE_PATTERNS[27];
   const chains = CYCLE_CHAINS[cycle.cycleNumber] || CYCLE_CHAINS[27];
   const firstWords = rotate([...patterns[0].yes.slice(0, 4), ...patterns[0].no], page);
@@ -1025,6 +1087,12 @@ const SORT_FINISHES = [
 ];
 
 function cutSortSpec(cycle, page) {
+  const longVowel = longVowelCycle(cycle.cycleNumber);
+  if (longVowel) {
+    const pair = rotate(longVowel.spellings, page * 2).slice(0, 2);
+    const pieces = pair.flatMap(({ spelling, words }) => words.map(text => ({ text, group: spelling })));
+    return { labels: pair.map(({ spelling }) => longVowelSpellingLabel(spelling)), pieces: rotate(pieces, page * 3) };
+  }
   const patterns = CYCLE_PATTERNS[cycle.cycleNumber] || [];
   if (patterns.length) {
     const pattern = patterns[page % patterns.length];
@@ -1511,18 +1579,20 @@ export function buildWorksheetDocument({ cycleId, type, pages = 1 }) {
   if (!availableWorksheetTypes(cycle).includes(baseType)) {
     throw new Error(`${typeMeta.label} is not available for Cycle ${cycle.cycleNumber}`);
   }
+  const isLetterReview = longVowelCycle(cycle.cycleNumber) && ["letterFormation", "letterColouring"].includes(baseType);
+  const displayLabel = isLetterReview ? `${typeMeta.label} · Earlier letter review` : typeMeta.label;
   const count = Math.max(1, Math.min(6, Math.floor(Number(pages) || 1)));
   const pagesHtml = Array.from({ length: count }, (_unused, i) => {
     const stage = stageFor(i);
     return `
     <section class="page" data-worksheet-page="${i + 1}" data-worksheet-stage="${esc(stage.id)}" aria-labelledby="worksheet-title-${i + 1}">
-      ${pageHeader(cycle, typeMeta.label)}
+      ${pageHeader(cycle, displayLabel)}
       <div class="ws-stage"><strong id="worksheet-title-${i + 1}">${esc(stage.label)}</strong><span>${esc(stage.purpose)}</span></div>
       ${builder(cycle, i, { characterIndex })}
       <div class="ws-footer">Literacy Guide - Cycle ${esc(cycle.cycleNumber)} - ${esc(typeMeta.label)} - Page ${i + 1} of ${count}</div>
     </section>`;
   }).join("");
-  const title = `Cycle ${cycle.cycleNumber} - ${typeMeta.label}${baseType === "characterColouring" ? ` - ${WORKSHEET_CHARACTER_ART[characterIndex].name}` : ""}`;
+  const title = `Cycle ${cycle.cycleNumber} - ${displayLabel}${baseType === "characterColouring" ? ` - ${WORKSHEET_CHARACTER_ART[characterIndex].name}` : ""}`;
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title>
     <style>${WS_STYLES}</style></head>
     <body>${pagesHtml}</body></html>`;

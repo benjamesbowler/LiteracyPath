@@ -70,21 +70,6 @@ export const CYCLE_SHORT_PICTURES = {
     "sourceText": "Muddy and Brave the chick look for a shell. The shell is in a narrow crack by the pond. Muddy cannot reach it. Brave lifts it with a thin stick. “Good work, Brave!” says Muddy.",
     "alt": "First: Muddy and Brave look at a shell visibly stuck in a narrow crack beside the pond. Next: Muddy cannot reach into the crack; Brave slides a thin stick under the shell. Last: Brave lifts the shell out with the thin stick while Muddy watches."
   },
-  "cycle-short-16": {
-    "src": "/images/comprehension/cycle-shorts/cycle-short-16.webp",
-    "sourceText": "Muddy has a ball. Muddy and Splashy watch it roll to the wall. The ball is stuck in a gap. “Try this,” says Splashy. Muddy pushes a stick into the gap. Out pops the ball onto the mat!",
-    "alt": "First: Muddy and Splashy watch a ball roll towards a low stone wall; a mat is nearby. Next: The ball is lodged in a gap at the bottom of the wall; Muddy pushes a stick into the gap. Last: The ball has popped out onto the mat; Muddy holds the stick while Splashy watches."
-  },
-  "cycle-short-17": {
-    "src": "/images/comprehension/cycle-shorts/cycle-short-17.webp",
-    "sourceText": "Muddy has six figs in a little tin. Tiny would like a fig. The lid will not lift. Muddy and Tiny each pull one side. The lid pops off. Now they can each have a fig.",
-    "alt": "First: Six distinct figs are visible inside an open tin beside Muddy and Tiny; the loose lid rests nearby. Next: The same tin is now closed; Muddy and Tiny each pull an opposite side of its stuck lid. Last: The lid has popped off and lies beside the open tin; Muddy and Tiny each hold one fig, with four figs remaining inside."
-  },
-  "cycle-short-18": {
-    "src": "/images/comprehension/cycle-shorts/cycle-short-18.webp",
-    "sourceText": "Muddy and Splashy have pots for seeds. Muddy has one pot. Splashy brings two more pots from the barn. One pot has a crack. Muddy puts that pot by a log for bugs. Now seeds and bugs have a home.",
-    "alt": "First: Muddy stands with one plant pot and seeds as Splashy brings two more pots from the barn. Next: One of the three pots has a clear crack; Muddy picks up that cracked pot. Last: The cracked pot rests beside a log for bugs; the two intact pots hold seeds in soil beside Muddy and Splashy."
-  },
   "cycle-short-21": {
     "src": "/images/comprehension/cycle-shorts/cycle-short-21.webp",
     "sourceText": "What can Muddy use to mix eggs? Who has the whisk? Clucky has it in a pot. When she lifts it, the handle slips. Muddy catches the whisk. Now Clucky can mix the eggs in the pot.",

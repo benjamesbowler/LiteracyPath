@@ -2,6 +2,7 @@
 // stays inside the taught cycle; pictured and spoken oral-language games may
 // use richer vocabulary without claiming independent decoding evidence.
 import { LETTER_EXAMPLES } from "../../data/elSkillsBlockCycles.js";
+import { longVowelCycle } from "../../data/longVowelCycles.js";
 import { CYCLE_WORD_BUILD_INVENTORY as ADVENTURE_WORD_BUILD_INVENTORY } from "../../data/cycleWordBuildInventory.js";
 import { getChildWordAsset } from "../../data/childAssets.js";
 import { findAssessmentMediaCandidates } from "../../data/assessmentMediaRegistry.js";
@@ -13,6 +14,8 @@ import { getPreferredPhonemeAudioPath } from "../../data/phonemeAudioBank.js";
 import { getLedaProductionAudioPath, getLedaWordAudioPath } from "../../data/ledaProductionAudio.js";
 import { WORD_MATCH_PAIRS, wordMatchBoardWords } from '../../utils/wordMatchProgression.js';
 import { normalizeAdventureStationId } from '../../utils/adventureStationIds.js';
+import { ADVENTURE_MAP_INSTRUCTIONS } from "./adventureRoundAudio.js";
+import { isAdventureHighFrequencyWordRound } from "./adventureRoundModel.js";
 
 export { normalizeAdventureStationId };
 
@@ -156,6 +159,93 @@ function round(cycle, mechanicId, key, data) {
   return { mechanicId, roundKey: `${cycle.id}:${mechanicId}:${key}`, recoverable: true, ...data };
 }
 
+function readVowelExamples(lesson) {
+  return lesson.spellings.flatMap(({ spelling, words }) => words.flatMap(word => {
+    const audio = wordAudioPath(word);
+    return audio ? [{ spelling, word, audio }] : [];
+  }));
+}
+
+function spellingOccursInWord(spelling, word) {
+  return spelling.includes("_")
+    ? new RegExp(`${spelling[0]}[b-df-hj-np-tv-z]+${spelling.at(-1)}$`).test(word)
+    : word.includes(spelling);
+}
+
+function buildVowelSpellingRounds(cycle, lesson) {
+  const spellings = lesson.spellings.map(pattern => pattern.spelling);
+  const examples = readVowelExamples(lesson);
+  const instruction = ADVENTURE_MAP_INSTRUCTIONS.vowelSpelling;
+  return spellings.flatMap(spelling => shuffleItems(examples.filter(example => example.spelling === spelling)).slice(0, 2)
+    .map(({ word, audio }) => {
+      // A printed word anchors the choice: several spellings may make the
+      // same sound, but only one displayed candidate spells it in this word.
+      const foils = shuffleItems(spellings.filter(other => other !== spelling && !spellingOccursInWord(other, word))).slice(0, 2);
+      return round(cycle, "soundChoice", `vowel:${spelling}:${word}`, {
+        type: "sound", variant: "longVowelSpelling", construct: "vowel_spelling_in_a_word",
+        prompt: instruction, instruction, targetGrapheme: spelling, targetWord: word,
+        targetKind: "long_vowel_spelling", responseFormat: "spoken_and_printed_word_to_vowel_spelling",
+        acceptedAnswers: [spelling], choices: shuffleItems([spelling, ...foils]), answer: spelling,
+        audio, audioRequired: true, choiceStyle: "letter"
+      });
+    }));
+}
+
+function buildVowelWordRounds(cycle, lesson) {
+  const examples = readVowelExamples(lesson);
+  const shortWords = eligibleCvcWords(cycle).map(item => item.word);
+  const instruction = ADVENTURE_MAP_INSTRUCTIONS.sightWordChoice;
+  return shuffleItems(lesson.spellings).slice(0, 5).flatMap(({ spelling }) => shuffleItems(examples.filter(example => example.spelling === spelling)).slice(0, 1)
+    .flatMap(({ word, audio }) => {
+      const otherVowelWord = shuffleItems(examples.filter(example => example.spelling !== spelling && example.word !== word))[0]?.word;
+      const shortWord = shuffleItems(shortWords)
+        .sort((left, right) => wordContrast(left, word).rank - wordContrast(right, word).rank)[0];
+      if (!otherVowelWord || !shortWord) return [];
+      return [round(cycle, "sightWordChoice", `vowel:${word}`, {
+        type: "word", variant: "longVowelWord", construct: "long_vowel_word_recognition",
+        prompt: instruction, instruction, word, targetWord: word, targetGrapheme: spelling,
+        targetKind: "long_vowel_word", responseFormat: "heard_word_to_print",
+        choices: shuffleItems([word, otherVowelWord, shortWord]), answer: word, acceptedAnswers: [word],
+        audio, audioRequired: true, choiceStyle: "word",
+        evidenceScope: "long_vowel_word_recognition_practice"
+      })];
+    }));
+}
+
+// Keep the pictures in familiar, nameable vocabulary and contrast the
+// vowel wherever it occurs in the word.
+const VOWEL_HUNT_WORDS = {
+  A: ["cake", "gate", "plane", "train", "snail", "tray", "table"],
+  I: ["kite", "bike", "slide", "light", "night", "pie", "tie", "tiger", "spider"],
+  O: ["rope", "bone", "boat", "coat", "goat", "snow", "yellow"],
+  U: ["cube", "flute", "unicorn", "moon", "spoon", "fruit", "soup", "shoe"],
+  E: ["bee", "tree", "sheep", "leaf", "beach", "baby", "puppy", "key"]
+};
+const VOWEL_HUNT_FOILS = ["cat", "hat", "bed", "pen", "pig", "fish", "dog", "box", "cup", "sun", "duck", "mug"];
+
+function buildVowelHuntRounds(cycle, lesson) {
+  const models = lesson.vowel === "U" ? ["u_e", "oo"] : [lesson.spellings[0].audioKey];
+  const [audio, additionalAudio] = models.map(graphemeAudioPath);
+  const instruction = ADVENTURE_MAP_INSTRUCTIONS[`longVowelPictures${lesson.vowel}`];
+  const examples = new Set(readVowelExamples(lesson).map(example => example.word));
+  const targets = shuffleItems(VOWEL_HUNT_WORDS[lesson.vowel].filter(word => examples.has(word)).map(picturedWord).filter(Boolean));
+  const decoys = VOWEL_HUNT_FOILS.map(picturedWord).filter(Boolean);
+  return targets.flatMap((target, index) => {
+    if (index % 2 !== 0 || !targets[index + 1]) return [];
+    const pair = [target, targets[index + 1]];
+    const objects = shuffleItems([...pair, ...shuffleItems(decoys).slice(0, 2)])
+      .map(item => ({ ...item, matches: pair.includes(item) }));
+    const words = pair.map(item => item.word);
+    return [round(cycle, "sceneHunt", `vowel:${[...words].sort().join("-")}`, {
+      type: "hunt", variant: "longVowelHunt", construct: "long_vowel_sound_recognition",
+      prompt: instruction, instruction, topic: lesson.topic, soundLabel: lesson.soundLabel,
+      targetGrapheme: `long-${lesson.vowel}`, targetKind: "long_vowel_sound", responseFormat: "heard_vowel_to_picture",
+      objects, choices: objects.map(item => item.word), answer: words,
+      audio, additionalAudio, audioRequired: true, choiceStyle: "picture"
+    })];
+  });
+}
+
 function buildLetterRounds(cycle) {
   const taught = taughtGraphemesThrough(cycle.cycleNumber).filter(value => value.length === 1);
   const targets = letterFocus(cycle);
@@ -297,7 +387,7 @@ function buildSightWordRounds(cycle, targets) {
       word, targetWord: word, answer: word, acceptedAnswers: [word],
       choices: shuffleItems([word, ...decoys]), audio: wordAudioPath(word), audioRequired: true,
       speechFallback: "", choiceStyle: "word", semanticKey: `sightWordChoice:${word}`,
-      evidenceScope: "auditory_word_recognition_practice"
+      targetKind: "high_frequency_word", evidenceScope: "auditory_word_recognition_practice"
     });
   }));
 }
@@ -326,8 +416,10 @@ function buildWordRounds(cycle, options = {}) {
     });
   }
   const targets = practiceSightWords(cycle);
+  const vowelLesson = longVowelCycle(cycle.cycleNumber);
+  const vowelRounds = vowelLesson ? buildVowelWordRounds(cycle, vowelLesson) : [];
   const eligible = eligibleCvcWords(cycle);
-  const cvcRounds = shuffleItems(eligible).slice(0, 6).flatMap(item => {
+  const cvcRounds = shuffleItems(eligible).slice(0, 6 - vowelRounds.length).flatMap(item => {
     const alternatives = shuffleItems(eligible.filter(other => other.word !== item.word))
       .sort((a, b) => wordContrast(a.word, item.word).rank - wordContrast(b.word, item.word).rank).slice(0, 2);
     if (!alternatives.length) return [];
@@ -341,9 +433,9 @@ function buildWordRounds(cycle, options = {}) {
       contrasts: Object.fromEntries(alternatives.map(other => [other.word, wordContrast(other.word, item.word).kind])),
     })];
   });
-  // Retain the authored HFW introduction/revisit order. CVC transfer and
-  // picture-free matching vary the outing without shuffling that sequence.
-  const transfer = spaceMixedRounds([...cvcRounds, ...buildMemoryRounds(cycle, targets)]);
+  // Weave in phonics transfer and matching without shuffling the two ordered
+  // passes of high-frequency words.
+  const transfer = spaceMixedRounds([...vowelRounds, ...cvcRounds, ...buildMemoryRounds(cycle, targets)]);
   const recognition = buildSightWordRounds(cycle, targets).flatMap((item, index) =>
     index % 2 === 1 && transfer.length ? [item, transfer.shift()] : [item]);
   return [...recognition, ...transfer];
@@ -521,6 +613,17 @@ const FLUENCY_STATIONS = [
 ];
 export const STATIONS = STANDARD_STATIONS;
 export function isFluencyCycle(cycle) { return (cycle?.cycleNumber || 0) >= 25; }
+function vowelStations(cycle, lesson) {
+  const [letters, sounds, hunt, quick, ...review] = STANDARD_STATIONS;
+  return [
+    { ...sounds, title: "Vowel Spellings", subtitle: "Find the vowel spelling in each word",
+      build: () => [...buildVowelSpellingRounds(cycle, lesson), ...buildSoundRounds(cycle, 1)] },
+    { ...hunt, title: "Long Vowel Pictures", subtitle: "Hear the vowel in each picture word",
+      build: () => buildVowelHuntRounds(cycle, lesson) },
+    quick,
+    letters, ...review
+  ];
+}
 const CYCLE_QUEST_MECHANICS = new Set([
   "letterPair", "soundChoice", "sceneHunt", "sightWordChoice", "missingLetter", "letterGrid", "pictureSearch"
 ]);
@@ -532,7 +635,8 @@ export function stationsForCycle(cycle) {
     // Its one-time probe has its own seed, so opening the map cannot consume
     // a player's round randomness or rebuild every game on each render.
     const definitions = withShuffleSeed(`availability:${cycle.id}:${cycle.cycleNumber}`, () => {
-      const templates = isFluencyCycle(cycle) ? FLUENCY_STATIONS : STANDARD_STATIONS;
+      const lesson = longVowelCycle(cycle.cycleNumber);
+      const templates = lesson ? vowelStations(cycle, lesson) : isFluencyCycle(cycle) ? FLUENCY_STATIONS : STANDARD_STATIONS;
       return templates.filter(definition => definition.build(cycle).length > 0);
     });
     const mechanicIds = unique(definitions.flatMap(station => station.mechanicIds)).filter(id => CYCLE_QUEST_MECHANICS.has(id));
@@ -554,13 +658,16 @@ function createCycleQuestBlueprint(cycle, limit = 10) {
   // compound and hidden-card games remain short optional station choices.
   // Visual case matching/search is useful practice, but cannot establish
   // hearing and mapping a sound. Count only a spoken phonics decision here.
-  const targetsOf = item => ["soundChoice", "sceneHunt", "pictureSearch"].includes(item.mechanicId)
+  const lesson = longVowelCycle(cycle.cycleNumber);
+  const vowelSpellings = new Set(lesson?.spellings.map(pattern => pattern.spelling));
+  const questionTargets = item => ["soundChoice", "sceneHunt", "pictureSearch"].includes(item.mechanicId)
     ? [item.targetGrapheme].filter(Boolean)
     : item.mechanicId === "missingLetter" ? [item.missingGrapheme].filter(Boolean) : [];
-  const wordOf = item => item.mechanicId === "sightWordChoice" && !item.decodableWord ? item.targetWord : "";
+  const targetsOf = item => questionTargets(item).filter(target => !vowelSpellings.has(target) || item.variant === "longVowelSpelling");
+  const wordOf = item => isAdventureHighFrequencyWordRound(item) ? item.targetWord : "";
   const availableTargets = new Set(candidates.flatMap(targetsOf));
   const assigned = cycle.focusLetters?.length ? cycle.focusLetters : cycle.reviewLetters || [];
-  const focus = unique(assigned.flatMap(cycleCardGraphemes)).filter(value => availableTargets.has(value));
+  const focus = unique(lesson ? [...vowelSpellings] : assigned.flatMap(cycleCardGraphemes)).filter(value => availableTargets.has(value));
   const review = taughtGraphemesThrough(cycle.cycleNumber).filter(value => !focus.includes(value) && availableTargets.has(value));
   const wanted = cycle.cycleNumber <= 4
     ? taughtGraphemesThrough(cycle.cycleNumber).filter(value => availableTargets.has(value))
@@ -631,7 +738,8 @@ function spaceMixedRounds(rounds) {
 function spaceStationRounds(rounds, cycle) {
   const focus = focusSpellings(cycle);
   const ownWords = (cycle.highFrequencyWords || []).map(sightWordForm);
-  const isFocus = item => (item.targetLetters || [item.targetGrapheme]).some(target => focus.includes(target)) || ownWords.includes(item.targetWord);
+  const isFocus = item => item.variant === "longVowelSpelling" || item.variant === "longVowelHunt"
+    || (item.targetLetters || [item.targetGrapheme]).some(target => focus.includes(target)) || ownWords.includes(item.targetWord);
   const targetOf = item => item?.targetWord || item?.targetGrapheme || item?.targetLetters?.join("-");
   const remaining = capPracticeRepetitions(shuffleItems(rounds));
   const focusQueue = remaining.filter(isFocus);

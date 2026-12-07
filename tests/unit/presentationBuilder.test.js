@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import { elSkillsBlockCycles } from '../../src/data/elSkillsBlockCycles.js';
+import { longVowelCycle } from '../../src/data/longVowelCycles.js';
 import { getApprovedPhonemeAudioPath } from '../../src/data/approvedPhonemeAudio.js';
 import { worldForCycle } from '../../src/utils/palWorlds.js';
 import { bookCharacterAsset } from '../../src/components/quest/bookCharacterAvatar.js';
@@ -16,7 +17,7 @@ import {
 const cycles=elSkillsBlockCycles.filter(c=>c.cycleNumber);
 const days=PRESENTATION_DAYS.map(d=>d.value);
 const letterSlideFor=(html,letter)=>new RegExp(`class="p-letter"[^>]*>${letter}</span>`).test(html);
-const focusSpellings=cycle=>(cycle.focusLetters||[]).flatMap(card=>String(card.spelling||'').toLowerCase().split(/[\s/,+]+/).filter(part=>/^[a-z]{1,3}$/.test(part)));
+const focusSpellings=cycle=>longVowelCycle(cycle.cycleNumber)?.spellings.map(card=>card.spelling) || (cycle.focusLetters||[]).flatMap(card=>String(card.spelling||'').toLowerCase().split(/[\s/,+]+/).filter(part=>/^[a-z]{1,3}$/.test(part)));
 
 test('cycle catalogue retains 27 teaching cycles and separate assessment routines',()=>{
   const options=presentationCycleOptions();assert.equal(options.filter(o=>o.cycleNumber).length,27);
@@ -53,7 +54,7 @@ test('the default opens Monday and all 135 choices are complete daily documents'
 });
 
 test('every new grapheme is introduced once across Monday and Tuesday, including grouped patterns',()=>{
-  for(const cycle of cycles){
+  for(const cycle of cycles.filter(cycle => !longVowelCycle(cycle.cycleNumber))){
     const monday=buildCyclePresentation(cycle.id,{day:'monday'}),tuesday=buildCyclePresentation(cycle.id,{day:'tuesday'});
     const sounds=deck=>deck.manifest.slides.filter(s=>s.construct==='grapheme-phoneme').map(s=>s.target);
     const expected=focusSpellings(cycle);assert.deepEqual([...sounds(monday),...sounds(tuesday)],expected,cycle.id);
@@ -66,6 +67,43 @@ test('every new grapheme is introduced once across Monday and Tuesday, including
   }
   const patterns=buildCyclePresentation('cycle-23',{day:'tuesday'}).html;
   for(const value of ['ang','ing','ong','ung'])assert.ok(letterSlideFor(patterns,value));
+});
+
+test('long-vowel lessons model all spellings, then practise reading and building words with available patterns', () => {
+  for (const cycleNumber of [16, 17, 18, 19, 20]) {
+    const curriculum = longVowelCycle(cycleNumber);
+    const summary = presentationCycleSummary(`cycle-${cycleNumber}`);
+    assert.ok(summary.includes(curriculum.topic));
+    const taught = new Set();
+    for (const day of days) {
+      const deck = buildCyclePresentation(`cycle-${cycleNumber}`, { day });
+      const weeklyWords = curriculum.spellings.filter(card => (
+        taught.has(card.spelling) || card.day.toLowerCase() === day
+      )).flatMap(card => card.words);
+      const expected = curriculum.spellings.filter(card => card.day.toLowerCase() === day);
+      const teaching = deck.manifest.slides.filter(slide => slide.construct === 'long-vowel-spelling');
+      assert.equal(teaching.length, Math.ceil(expected.length / 5), `${cycleNumber} ${day}`);
+      for (const card of expected) {
+        assert.ok(deck.html.includes(`data-vowel-spelling="${card.spelling}"`));
+        taught.add(card.spelling);
+      }
+      assert.ok(deck.manifest.slides.every(slide => slide.construct !== 'grapheme-phoneme'));
+      const practice = deck.manifest.slides.filter(slide => ['decoding', 'encoding'].includes(slide.construct));
+      assert.ok(practice.length > 1);
+      for (const slide of practice) {
+        assert.ok(weeklyWords.includes(slide.target), `${cycleNumber} ${day} ${slide.target}`);
+        assert.ok(slide.audioRoles.some(role => role.src));
+        if (slide.construct === 'encoding') assert.equal(slide.materials.graphemes.join(''), slide.target);
+      }
+    }
+  }
+
+  const monday = buildCyclePresentation('cycle-16', { day: 'monday' });
+  assert.match(monday.html, /c<mark>a<\/mark>k<mark>e<\/mark>/);
+  assert.match(monday.html, /<mark>ai<\/mark>/);
+  const mondayU = buildCyclePresentation('cycle-19', { day: 'monday' });
+  assert.match(mondayU.html, /as in cube or flute/);
+  assert.doesNotMatch(mondayU.html.match(/class="slide p-long-vowel-focus"[\s\S]*?<\/section>/)[0], /Hear the vowel sound/);
 });
 
 test('wide uppercase/lowercase sound glyphs fit their circle',()=>{
@@ -186,7 +224,7 @@ test('Friday is a weekly round-up with more games and no new targets',()=>{
 });
 
 test('late cycles retain their taught pattern words without the retired word-chain activity',()=>{
-  for(const [number,word] of [[15,'ship'],[16,'ball'],[21,'when'],[22,'sink'],[23,'bang'],[24,'will']]){
+  for(const [number,word] of [[15,'ship'],[16,'cake'],[21,'when'],[22,'sink'],[23,'bang'],[24,'will']]){
     const weekly=days.map(day=>buildCyclePresentation(`cycle-${number}`,{day}).html).join('\n');assert.ok(weekly.includes(`data-pattern-word="${word}"`));
   }
   for(const number of [25,26,27]){

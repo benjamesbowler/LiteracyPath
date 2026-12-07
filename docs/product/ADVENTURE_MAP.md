@@ -117,6 +117,12 @@ there are no drag, timing, steering or typing requirements.
   recognition opportunities per word interleaved with two short matching boards.
   Later cycles retain current targets and rotating earlier words. Cycles 25–27
   include sound teams and endings in Sound and Letter Match as well as letter grids.
+  Cycles 16–20 follow the shared A, I, O, U and E long-vowel lessons. Vowel
+  Spellings asks which letters spell the sound in a recorded and printed word.
+  Long Vowel Pictures asks learners to hear the vowel anywhere in the picture
+  word. Word Match uses recorded long-vowel words alongside earlier reading
+  practice. The mixed Cycle Quest visits every spelling in the current lesson
+  alongside its sight words and cumulative review.
   First-attempt evidence and support remain separate from eventual completion.
 - Scores and stars remain practice evidence. This surface does not set EL
   placement, formal Secure judgements or oral-reading fluency.

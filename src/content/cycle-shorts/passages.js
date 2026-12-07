@@ -1,10 +1,20 @@
 import { COMPREHENSION_PASSAGES } from '../comprehension/passages.js';
 import { getElSkillsBlockCycle } from '../../data/elSkillsBlockCycles.js';
+import { longVowelCycle } from '../../data/longVowelCycles.js';
 
 // One manuscript per week. Existing passages and their exact questions are reused
 // without rewriting their text, pictures or recordings. All are read-together
 // resources, never calibrated independent-reading books or assessment evidence.
-const reused = {14:'muddy-pot-lid',19:'muddy-tub-boats',20:'muddy-ten-eggs',23:'muddy-ring',25:'muddy-mat'};
+const reused = {
+  14: 'muddy-pot-lid',
+  16: 'muddy-gate',
+  17: 'muddy-bench-picnic',
+  18: 'muddy-cone-stack',
+  19: 'muddy-cardboard-tube',
+  20: 'muddy-ten-eggs',
+  23: 'muddy-ring',
+  25: 'muddy-mat'
+};
 // cycle, title, focus examples, ordered sentences, three authored questions.
 // Question format: prompt, answer, three alternatives, exact sentence indices.
 const drafts = [
@@ -78,21 +88,6 @@ const drafts = [
   ['What are Muddy and Brave looking for?','A shell',['A hat','A ring','A cup'],[0]],
   ['Where is the shell?','In a crack',['In a box','On a mat','Under a hat'],[1]],
   ['How does Brave lift the shell?','With a thin stick',['With a net','With a cup','With a peg'],[3]]]],
- [16,'The Ball by the Wall',['mat','ball','wall'],[
-  'Muddy has a ball.','Muddy and Splashy watch it roll to the wall.','The ball is stuck in a gap.','“Try this,” says Splashy.','Muddy pushes a stick into the gap.','Out pops the ball onto the mat!'],[
-  ['What rolls to the wall?','A ball',['A tin','A log','A shell'],[0,1]],
-  ['Why can Muddy not pick it up?','It is stuck in a gap',['It is too hot','It is in the pond','It is too heavy'],[2]],
-  ['What does Muddy use?','A stick',['A cup','A hat','A net'],[4]]]],
- [17,'The Little Tin',['six','tin'],[
-  'Muddy has six figs in a little tin.','Tiny would like a fig.','The lid will not lift.','Muddy and Tiny each pull one side.','The lid pops off.','Now they can each have a fig.'],[
-  ['How many figs are in the tin?','Six',['Two','Four','Ten'],[0]],
-  ['What will not lift?','The lid',['The tin','The mat','The box'],[2]],
-  ['How do they open the tin?','Each pulls one side',['They tip it over','They cut a hole','They get another tin'],[3,4]]]],
- [18,'More Pots',['pot','log'],[
-  'Muddy and Splashy have pots for seeds.','Muddy has one pot.','Splashy brings two more pots from the barn.','One pot has a crack.','Muddy puts that pot by a log for bugs.','Now seeds and bugs have a home.'],[
-  ['What are the pots for at first?','Seeds',['Jam','Shells','Milk'],[0]],
-  ['What is wrong with one pot?','It has a crack',['It is wet','It has no bottom','It is full of mud'],[3]],
-  ['Who gets the cracked pot as a home?','Bugs',['Hens','Ducks','Cats'],[4,5]]]],
  [21,'Who Has the Whisk?',['whisk','when'],[
   'What can Muddy use to mix eggs?','Who has the whisk?','Clucky has it in a pot.','When she lifts it, the handle slips.','Muddy catches the whisk.','Now Clucky can mix the eggs in the pot.'],[
   ['What do they want to mix?','Eggs',['Jam','Sand','Hay'],[0]],
@@ -120,6 +115,16 @@ const drafts = [
   ['How much does each friend eat?','Half the apple',['A whole apple','Two apples','No apple'],[5]]]]
 ];
 
+// Mark only sound examples present in the exact reused story. Each spelling
+// is eligible for highlighting once the class has met that pattern.
+const vowelWeekHighlights = {
+  16: { gate: 'a_e', space: 'a_e', day: 'ay', way: 'ay' },
+  17: { dry: 'y', right: 'igh' },
+  18: { cone: 'o_e', close: 'o_e', over: 'o' },
+  19: { use: 'u_e', tube: 'u_e' },
+  20: { each: 'ea', need: 'ee', empty: 'y' }
+};
+
 const words = text => text.toLowerCase().match(/\b[a-z]+(?:['’][a-z]+)*\b/g) || [];
 function curriculum(cycleNumber) { return getElSkillsBlockCycle(`cycle-${cycleNumber}`); }
 export function cycleShortLearningWords(passage, day = 'friday') {
@@ -130,19 +135,28 @@ export function cycleShortLearningWords(passage, day = 'friday') {
  const split = Math.ceil(week.highFrequencyWords.length/2);
  const current = index>=3?week.highFrequencyWords:index===2?week.highFrequencyWords.slice(0,split):[];
  // Sound examples are adult-supported whole words, not a decodability claim.
- const focus = passage.targetWords.filter(word=>index>=1 || !week.focusLetters?.length || week.focusLetters[0].spelling && word.includes(week.focusLetters[0].spelling));
+ const lesson = longVowelCycle(passage.cycleNumber);
+ const focus = passage.targetWords.filter(word => {
+  if (lesson) {
+   const spelling = vowelWeekHighlights[passage.cycleNumber][word];
+   return lesson.spellings.some(pattern => pattern.spelling === spelling && (pattern.day === 'Monday' || index >= 1));
+  }
+  return index >= 1 || !week.focusLetters?.length || word.includes(week.focusLetters[0].spelling);
+ });
  const eligible = new Set([...prior,...current,...focus].map(w=>w.toLowerCase()));
  return [...new Set(words(passage.text).filter(w=>eligible.has(w)))];
 }
 function finish(p,cycleNumber,sourcePassageId='') {
  const week = curriculum(cycleNumber);
  const cumulativeSightWords = Array.from({length:cycleNumber},(_,i)=>curriculum(i+1).highFrequencyWords).flat();
- return Object.freeze({...p,id:`cycle-short-${cycleNumber}`,cycleNumber,sourcePassageId,
+ const vowelHighlights = vowelWeekHighlights[cycleNumber];
+ const lesson = longVowelCycle(cycleNumber);
+ return Object.freeze({...p,targetWords:vowelHighlights ? Object.keys(vowelHighlights) : p.targetWords,id:`cycle-short-${cycleNumber}`,cycleNumber,sourcePassageId,
   collection:'Cycle Shorts',world:'Sunny Meadow Farm',readingMode:'Supported Read-Together',
   weeklySightWords:week.highFrequencyWords, cumulativeSightWords,
-  focus:`Cycle ${cycleNumber} · ${week.focusLetters?.map(c=>c.label||c.spelling).join(' / ')||'Familiar sounds'}`,
+  focus:`Cycle ${cycleNumber} · ${lesson ? `${lesson.topic} and sight words` : week.focusLetters?.map(c=>c.label||c.spelling).join(' / ') || 'Familiar sounds'}`,
   supportWords:[...new Set(words(p.text).filter(w=>!cumulativeSightWords.map(v=>v.toLowerCase()).includes(w)))],
-  prerequisites:['Read character names and unfamiliar words together','Practise this cycle’s sounds and sight words'],
+  prerequisites:['Read character names and unfamiliar words together','Review the marked sounds and sight words'],
   wordHelp:p.wordHelp||[],wordCount:words(p.text).length,
   questions:p.questions.map((q,i)=>({...q,id:`cycle-short-${cycleNumber}-q${i+1}`}))});
 }

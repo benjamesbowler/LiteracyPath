@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { elSkillsBlockCycles } from "../../src/data/elSkillsBlockCycles.js";
-import { cyclePickerTitle, cyclePracticeDisplayTitle } from "../../src/utils/cycleTitles.js";
+import { cycleOptionLabel, cyclePickerTitle, cyclePracticeDisplayTitle } from "../../src/utils/cycleTitles.js";
 
 test("every selectable cycle has a content title", () => {
   const titles = elSkillsBlockCycles
@@ -26,11 +26,11 @@ test("every selectable cycle has a content title", () => {
     "Cycle 13: K, J, and Z",
     "Cycle 14: Review letters B to Z",
     "Cycle 15: sh, ch, th",
-    "Cycle 16: a and all",
-    "Cycle 17: i",
-    "Cycle 18: o",
-    "Cycle 19: u",
-    "Cycle 20: e",
+    "Cycle 16: Long A sound",
+    "Cycle 17: Long I sound",
+    "Cycle 18: Long O sound",
+    "Cycle 19: Long U sound",
+    "Cycle 20: Long E sound",
     "Cycle 21: wh",
     "Cycle 22: nk",
     "Cycle 23: ng and Rime Families",
@@ -43,11 +43,33 @@ test("every selectable cycle has a content title", () => {
 
 test("Cycle Practice uses game wording while formal teaching titles remain unchanged", () => {
   for (const cycle of elSkillsBlockCycles.filter(item => Number.isInteger(item.cycleNumber))) {
-    assert.equal(cyclePracticeDisplayTitle(cycle), cycle.cycleNumber === 27
-      ? "Cycle 27: Word and sound review" : cyclePickerTitle(cycle));
+    assert.equal(cyclePracticeDisplayTitle(cycle), cyclePickerTitle(cycle));
   }
   const finalCycle = elSkillsBlockCycles.find(cycle => cycle.cycleNumber === 27);
   assert.equal(cyclePickerTitle(finalCycle), "Cycle 27: Word and sound review");
   assert.equal(cyclePracticeDisplayTitle({ cycleNumber: "27" }, finalCycle.title), "Cycle 27: Word and sound review");
   assert.equal(cyclePracticeDisplayTitle({ cycleNumber: 4 }, "saved title"), "saved title");
+});
+
+test("long-vowel cycle titles and teaching cards describe sounds across multiple spellings", () => {
+  const expected = [
+    ["A", ["a_e", "ai", "ay", "a", "eigh", "ey", "ei", "ea", "aigh", "au"]],
+    ["I", ["i_e", "igh", "y", "ie", "i", "uy", "ye", "eigh", "ai"]],
+    ["O", ["o_e", "oa", "ow", "oe", "o", "ou", "ough", "ew", "eau"]],
+    ["U", ["u_e", "u", "ue", "ew", "oo", "ui", "ou", "ough", "oe", "o", "o_e", "eu", "iew"]],
+    ["E", ["e_e", "ee", "ea", "e", "y", "ey", "ie", "ei", "eo", "i"]]
+  ];
+  expected.forEach(([vowel, spellings], index) => {
+    const number = 16 + index;
+    const cycle = elSkillsBlockCycles.find(item => item.cycleNumber === number);
+    const cards = cycle.sections.letterLearning.cards;
+    assert.equal(cycleOptionLabel(cycle), `Cycle ${number} · Long ${vowel} sound`);
+    assert.equal(cyclePracticeDisplayTitle({ cycleNumber: String(number) }, "historical title"), cycle.title);
+    assert.deepEqual(cards.map(card => card.spelling), spellings);
+    assert.deepEqual(cycle.dailyFlow.slice(0, 2).map(item => item.lessonType), ["spelling-pattern", "spelling-pattern"]);
+    for (const { spelling, examples } of cards) {
+      const pattern = new RegExp(spelling.replace("_", "[^aeiou]"));
+      assert.ok(examples.length && examples.every(word => pattern.test(word)), `${spelling}: ${examples.join(", ")}`);
+    }
+  });
 });

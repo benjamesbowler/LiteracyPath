@@ -5,7 +5,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { elSkillsBlockCycles } from "../../src/data/elSkillsBlockCycles.js";
 import { buildCyclePlan } from "../../src/components/cycle-practice/cyclePracticeState.js";
-import { CYCLE_ACTIVITY_REVISION, cycleQuestionRecord, summarizeCycleRecords } from "../../src/policy/cyclePracticePolicy.js";
+import { cycleActivityRevision, cycleQuestionRecord, summarizeCycleRecords } from "../../src/policy/cyclePracticePolicy.js";
 const root = resolve(import.meta.dirname, "../..");
 const db = await PGlite.create({ extensions: { pgcrypto } });
 let failure = null;
@@ -45,7 +45,7 @@ try {
       const targets = round.objects?.length ? round.objects.map(object => ({ ...round, ...object,
         id: `${round.id}:object:${object.word}`, targetWord: object.word, itemKey: object.word })) : [round];
       return targets.map(target => cycleQuestionRecord(target, { correct: true, selected: target.answer ?? null,
-        evidence: { activityRevision: CYCLE_ACTIVITY_REVISION, practicePass: 0 } }, { mode: "assessment", audioDelivery: "delivered" }));
+        evidence: { activityRevision: cycleActivityRevision(cycle.cycleNumber), practicePass: 0 } }, { mode: "assessment", audioDelivery: "delivered" }));
     });
     const attempt = { attemptId: `client-cycle-${cycle.cycleNumber}`, assessmentType: "cycle_practice_check", cycleId: cycle.id, cycleNumber: cycle.cycleNumber,
       contentVersion: "cycle-practice-v2", assessmentVersion: "cycle-practice-v2", policyVersion: "cycle-practice-policy-v2",

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cycleReviewGraphemes, displayGraphemePair } from "../../utils/cyclePracticeVariation.js";
 import { cyclePracticeDisplayTitle } from "../../utils/cycleTitles.js";
 import { elSkillsBlockCycles } from "../../data/elSkillsBlockCycles.js";
+import { longVowelCycle } from "../../data/longVowelCycles.js";
 import { adventureWordMatchOptions, completedWordMatchCycles } from '../../utils/wordMatchProgression.js';
 import { playCueAudio, playCueSequence, retainCueAudioSources, stopCueAudio } from "../../utils/audio/cuePlayer.js";
 import { collectQuestionMedia, preloadQuestionMediaBatch } from "../../utils/preloadQuestionMedia.js";
@@ -138,7 +139,7 @@ function targetReplayLabelFor(round) {
     case "letterGrid":
       return "Hear the letter name";
     case "soundChoice":
-      return "Hear the sound";
+      return round.variant === "longVowelSpelling" ? "Hear the word" : "Hear the sound";
     case "sceneHunt":
     case "pictureSearch":
       return "Hear the target sound";
@@ -1205,7 +1206,7 @@ function ElSkillsQuestSession({
                           <span className="sbq-stop-tip">
                             <span className="sbq-stop-name">{landmarks[index] || "Mystery Spot"}</span>
                             <span className="sbq-stop-skill">
-                              {(cycle.focusLetters || []).map(item => item.grapheme).join(" ") || "Review"}
+                              {longVowelCycle(cycle.cycleNumber)?.topic || (cycle.focusLetters || []).map(item => item.grapheme).join(" ") || "Review"}
                             </span>
                             {isRecommended && (
                               <>
@@ -1305,7 +1306,8 @@ function ElSkillsQuestSession({
                 onClick={() => printCertificate({
                   studentName,
                   achievement: `Completed Cycle ${activeCycle.cycleNumber} with three stars`,
-                  detail: activeCycle.childFriendlyGoal || ""
+                  detail: !longVowelCycle(activeCycle.cycleNumber) || rounds.some(item => item.variant === "longVowelSpelling")
+                    ? activeCycle.childFriendlyGoal || "" : ""
                 })}
               >
                 Print certificate
@@ -1348,7 +1350,7 @@ function ElSkillsQuestSession({
           <header className="sbq-top sbq-cycle-head">
             <div className="sbq-cycle-heading">
               <p className="sbq-kicker">Cycle {activeCycle.cycleNumber}</p>
-              <h1 id="sbq-cycle-title">{cyclePracticeDisplayTitle(activeCycle, (activeCycle.focusLetters || []).map(item => item.grapheme).join(" and ") || "Review time").replace(/^Cycle \d+: /, "")}</h1>
+              <h1 id="sbq-cycle-title">{longVowelCycle(activeCycle.cycleNumber)?.topic || cyclePracticeDisplayTitle(activeCycle, (activeCycle.focusLetters || []).map(item => item.grapheme).join(" and ") || "Review time").replace(/^Cycle \d+: /, "")}</h1>
               <p className="sbq-sub">{activeCycle.childFriendlyGoal}</p>
               {cycleReviewGraphemes(activeCycle).length > 0 && <p className="sbq-sub" data-cycle-review="">
                 {cycleReviewGraphemes(activeCycle).length <= 6
