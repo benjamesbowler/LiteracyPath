@@ -25,8 +25,11 @@ never silently truncated. The audience summary can disclose the student names.
 
 Live controls put help, missing content and disconnected devices before
 finished students. Ending access and receiving results are separate states.
-Completion offers saved results and a return to teaching, without claiming that
-all offline work has reached the server. Mock history is cursor-paginated across
+Completion opens an exact session-results view and offers a return to
+teaching. The view refreshes the same owned session after a read failure or to
+check for late Cycle Practice receipts, without repeating End. It distinguishes
+confirmed completion, received results and unfinished work. The exact session
+address survives a page reload. Mock history is cursor-paginated across
 all retained records, scoped to the owning class and historical student
 membership. History shows stored state; opening the original report reconciles
 its current status through the mock protocol. A token-free return descriptor is

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readTeacherFocusWithTimeout, teacherFocusSnapshot } from '../../src/hooks/useStudentFocusSessionHost.js';
+import { readTeacherFocusReceipt, readTeacherFocusWithTimeout, teacherFocusSnapshot } from '../../src/hooks/useStudentFocusSessionHost.js';
 import { createTeacherLaunchContext, resolveLaunchAudience } from '../../src/utils/teacherLaunchContext.js';
 import { sessionActivityLabel, sessionActivityDescription, teacherSessionModel, prioritySessionMembers } from '../../src/utils/teacherSessionModel.js';
 import { buildTeacherActivityHistory } from '../../src/data/teacherActivityHistory.js';
@@ -116,4 +116,22 @@ test('a stalled teacher focus read times out and can be retried without acceptin
   assert.equal(aborted, true);
   const recovered = { call: async () => ({ data: { ok: true, session: { id: 's' } } }) };
   assert.equal((await readTeacherFocusWithTimeout({ client: recovered, sessionId: 's' }, 100)).session.id, 's');
+});
+
+
+test('focus receipts hide unowned, unapproved and incomplete server responses', async () => {
+  const session = { id: 'session', teacher_id: 'teacher', class_id: 'class', status: 'ended' };
+  const context = { sessionId: session.id, teacherId: session.teacher_id, classId: session.class_id };
+  const read = (data, error) => readTeacherFocusReceipt({
+    ...context,
+    client: { call: async (_name, args) => {
+      assert.deepEqual(args, { p_session_id: session.id });
+      return { data, error };
+    } }
+  });
+  assert.deepEqual(await read({ ok: true, session, members: [] }), { session, members: [] });
+  assert.equal(await read({ ok: true, session: { ...session, class_id: 'other' }, members: [] }), null);
+  assert.equal(await read({ ok: true, session }), null);
+  assert.equal(await read(null, { code: '42501' }), null);
+  await assert.rejects(read(null, new Error('offline')), /offline/);
 });

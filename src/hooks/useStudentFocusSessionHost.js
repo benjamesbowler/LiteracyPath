@@ -26,6 +26,26 @@ export function teacherFocusSnapshot(data, teacherId) {
   };
 }
 
+export async function readTeacherFocusReceipt({ client, sessionId, teacherId, classId }) {
+  if (!client || !sessionId || !teacherId || !classId) return null;
+  let data;
+  try {
+    data = await readTeacherFocusWithTimeout({ client, sessionId });
+  } catch (error) {
+    if (["42501", "PGRST301", "PGRST303"].includes(error?.code)
+      || [401, 403].includes(error?.status)) return null;
+    throw error;
+  }
+  if (data?.ok !== true) {
+    if (data?.error === "session_not_found") return null;
+    throw new Error("teacher_focus_results_failed");
+  }
+  const session = data.session;
+  if (session?.id !== sessionId || session.teacher_id !== teacherId || session.class_id !== classId
+    || !["active", "ended", "expired"].includes(session.status) || !Array.isArray(data.members)) return null;
+  return { session, members: data.members };
+}
+
 export function useStudentFocusSessionHost({ client, teacherId = "", enabled = true }) {
   const [session, setSession] = useState(null);
   const [members, setMembers] = useState([]);
@@ -115,12 +135,12 @@ export function useStudentFocusSessionHost({ client, teacherId = "", enabled = t
   }, []);
 
   const end = useCallback(async endAction => {
-    if (!sessionRef.current?.id) return false;
     const endingSession = sessionRef.current;
+    if (!enabled || !endingSession?.id || endingSession.teacher_id !== teacherId) return false;
     const generation = generationRef.current;
     const data = await endStudentFocusSession({
       client,
-      sessionId: sessionRef.current.id,
+      sessionId: endingSession.id,
       endAction
     });
     if (data?.ok !== true || generation !== generationRef.current || sessionRef.current?.id !== endingSession.id) return false;
@@ -130,15 +150,13 @@ export function useStudentFocusSessionHost({ client, teacherId = "", enabled = t
     setSession(null);
     setMembers([]);
     setConnection("idle");
-    const endedGeneration = generationRef.current;
-    setLastCompleted({ session: { ...endingSession, status: "ended" }, members: [], awaitingResults: true });
-    try {
-      const result = await readTeacherFocusWithTimeout({ client, sessionId: endingSession.id });
-      if (endedGeneration === generationRef.current && result?.ok === true && result.session?.id === endingSession.id && result.session.teacher_id === teacherId) setLastCompleted({ session: result.session, members: result.members || [], awaitingResults: false });
-    } catch { /* End was acknowledged; results can be recovered separately. */ }
+    // An end acknowledgement closes access immediately. The exact results
+    // page reads its own receipt and can retry without sending End again.
+    setLastCompleted({ session: { ...endingSession, status: "ended", ended_at: data.ended_at }, members: [] });
+    window.clearTimeout(timerRef.current);
     timerRef.current = window.setTimeout(() => void pollRef.current?.(), 0);
     return true;
-  }, [client, teacherId]);
+  }, [client, enabled, teacherId]);
 
   const sessionBelongsToTeacher = session?.teacher_id === teacherId;
 

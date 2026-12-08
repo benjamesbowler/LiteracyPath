@@ -41,6 +41,7 @@ test("Home shows eight picture destinations and Words has its recorded label", a
     const destination = await card.getAttribute("data-rail-destination");
     await expect(card.locator(".kg-home-door-art img")).toHaveAttribute("src", withRepairedImageVersion(STUDENT_NAVIGATION_ART[destination]));
   }
+  expect(STUDENT_NAVIGATION_ART.skills).not.toBe(STUDENT_NAVIGATION_ART.map);
   for (const tabId of ["sounds", "books", "games", "hollow"]) {
     const art = page.locator(`[data-tab="${tabId}"] .kg-tab-art`);
     await expect(art).toHaveAttribute("src", withRepairedImageVersion(STUDENT_NAVIGATION_ART[tabId === "games" ? "arcade" : tabId]));

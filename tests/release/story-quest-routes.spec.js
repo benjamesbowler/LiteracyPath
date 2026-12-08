@@ -17,6 +17,39 @@ async function choose(reader, label) {
   await reader.getByRole("button", { name: label, exact: true }).click();
 }
 
+test("the real child app returns from Story Quests to its Home or Books doorway", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: /try/i }).click();
+  await page.getByRole("button", { name: "Start playing" }).click();
+
+  const home = page.locator('[data-child-surface="student-home"]');
+  const places = home.getByRole("button", { name: "Choose a place", exact: true });
+  await expect(home).toBeVisible({ timeout: 25_000 });
+  const compact = await places.isVisible();
+  if (compact) await places.click();
+  const storyDoor = home.locator('[data-rail-destination="stories"]');
+  await storyDoor.click();
+
+  const shelf = page.locator('[data-child-surface="story-quests"]');
+  await expect(shelf.getByRole("heading", { name: "Story Quests" })).toBeFocused();
+  const story = shelf.locator(".kg-quest-open").first();
+  await story.click();
+  await expect(page.locator("main")).toHaveCount(1);
+  await page.getByRole("button", { name: "Back to Story Quests" }).click();
+  await expect(story).toBeFocused();
+  await shelf.getByRole("button", { name: "Back to Home", exact: true }).click();
+  await expect(compact ? places : storyDoor).toBeFocused();
+
+  await page.getByRole("button", { name: "Books", exact: true }).click();
+  const books = page.locator('[data-child-surface="reading-library"]');
+  const find = books.getByRole("button", { name: "Find a book", exact: true });
+  await find.click();
+  await page.getByRole("button", { name: "More reading", exact: true }).click();
+  await page.getByRole("button", { name: "Choose what happens in a story", exact: true }).click();
+  await shelf.getByRole("button", { name: "Back to Books", exact: true }).click();
+  await expect(find).toBeFocused();
+});
+
 function routesFor(quest) {
   const pages = new Map(quest.pages.map(page => [page.id, page]));
   const routes = [];
@@ -81,11 +114,11 @@ test("leaving an unfinished story resumes the actual route and stops narration",
     };
     window.Audio.prototype = BrowserAudio.prototype;
   });
-  await page.goto("/preview/child-surfaces.html?surface=story-quests");
+  await page.goto("/preview/child-surfaces.html?surface=story-quests", { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: "Dino", exact: true }).click();
   const reader = await openStory(page, "Shy’s Snail Trail");
-  await reader.getByRole("button", { name: "Lay a twig", exact: true }).click();
-  await reader.getByRole("button", { name: "Lay flat bark", exact: true }).click();
+  await choose(reader, "Lay a twig");
+  await choose(reader, "Lay flat bark");
   const savedScene = await reader.getAttribute("data-page-id");
   await reader.getByRole("button", { name: "Hear the story", exact: true }).click();
   await expect(reader.getByRole("button", { name: "Stop audio", exact: true })).toBeVisible();
@@ -93,6 +126,7 @@ test("leaving an unfinished story resumes the actual route and stops narration",
   await expect.poll(() => page.evaluate(() => window.__storyAudio.every(audio => audio.paused))).toBe(true);
   const card = page.locator(".kg-quest-open").filter({ hasText: "Shy’s Snail Trail" });
   await expect(card).toContainText("Continue");
+  await expect(card).toBeFocused();
   await card.click();
   await expect(reader).toHaveAttribute("data-page-id", savedScene);
   await expect(reader.locator(".story-quest-position")).toHaveText("Scene 3");

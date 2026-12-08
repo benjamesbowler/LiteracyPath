@@ -345,9 +345,9 @@ test("Books and Story Quests are one place: the Books tab stays lit on both", ()
   assert.equal(selectActiveStudentTab("stories"), "books");
   assert.match(booksPageSource, /active="books"/);
   assert.match(questsPageSource, /active="stories"/);
-  assert.match(questsPageSource, /aria-label="Back to Books"/);
+  assert.match(questsPageSource, /aria-label=\{backLabel\}/);
   assert.match(booksPageSource, /onOpenStoryQuests/);
-  assert.match(appSource, /onBackToBooks=\{\(\)\s*=>\s*\{[\s\S]*?setAppView\(APP_VIEWS\.GUIDED_READING\)/);
+  assert.match(appSource, /onBack=\{returnFromChildStoryQuests\}/);
 });
 
 test("both screens keep the capabilities the shelf pages they replace had", () => {

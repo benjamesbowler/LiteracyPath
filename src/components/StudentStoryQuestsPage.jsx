@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import { useStoryQuestAudio } from "../utils/useStoryQuestAudio.js";
 import { storyQuestInvitation } from "../data/storyQuestReaderCopy.js";
@@ -57,13 +57,17 @@ export function StudentStoryQuestsPage({
   onNavigate,
   onHome,
   onGrownUps,
-  onBackToBooks,
+  onBack,
+  backLabel = "Back to Books",
   // The real player, handed in by the router so this screen never decides how
   // the story surface is shelled. `onExit` brings the child back HERE.
   renderQuest
 }) {
   const [playingId, setPlayingId] = useState("");
   const narration = useStoryQuestAudio();
+  const shelfRef = useRef(null);
+  const titleRef = useRef(null);
+  const lastPlayed = useRef("");
   // Held in state and re-read when the child comes back from a story, so the
   // badges show the progress the player just saved rather than the state this
   // screen started in. Re-read in the event handler, never in an effect.
@@ -87,17 +91,26 @@ export function StudentStoryQuestsPage({
   const [shelfPage, setShelfPage] = useState(0);
   const compactShelf = useSyncExternalStore(subscribeToShelfViewport, isCompactShelf, () => false);
 
-  const cards = useMemo(() => buildQuestGrid({
+  const cardsForProgress = useCallback(progress => buildQuestGrid({
     quests,
-    progress: read.progress,
+    progress,
     world,
     readingLevel,
     slots: quests.length
-  }), [quests, read.progress, readingLevel, world]);
+  }), [quests, readingLevel, world]);
+  const cards = useMemo(() => cardsForProgress(read.progress), [cardsForProgress, read.progress]);
   const cardsPerPage = compactShelf ? 1 : QUEST_GRID_SLOTS;
   const shelfPageCount = Math.ceil(cards.length / cardsPerPage);
   const visiblePage = Math.max(0, Math.min(shelfPage, shelfPageCount - 1));
   const visibleCards = cards.slice(visiblePage * cardsPerPage, (visiblePage + 1) * cardsPerPage);
+
+  useEffect(() => {
+    if (playingId) return;
+    const card = [...(shelfRef.current?.querySelectorAll("[data-story-quest-open]") || [])]
+      .find(button => button.dataset.storyQuestOpen === lastPlayed.current);
+    (card || titleRef.current)?.focus({ preventScroll: true });
+    lastPlayed.current = "";
+  }, [playingId]);
 
   function changeShelfPage(nextPage) {
     narration.stop();
@@ -108,8 +121,11 @@ export function StudentStoryQuestsPage({
     return renderQuest({
       questId: playingId,
       onExit: () => {
+        const nextRead = readStoryQuestProgress(progressScopeKey);
+        const cardIndex = cardsForProgress(nextRead.progress).findIndex(card => card.id === playingId);
+        if (cardIndex >= 0) setShelfPage(Math.floor(cardIndex / cardsPerPage));
+        setRead(nextRead);
         setPlayingId("");
-        setRead(readStoryQuestProgress(progressScopeKey));
       }
     });
   }
@@ -124,6 +140,7 @@ export function StudentStoryQuestsPage({
       onGrownUps={onGrownUps}
     >
       <div
+        ref={shelfRef}
         className="kg-screen kg-quests"
         data-child-surface="story-quests"
         data-read-state={read.status === "unreadable" ? "unreadable" : "ready"}
@@ -134,12 +151,17 @@ export function StudentStoryQuestsPage({
           <button
             type="button"
             className="kg-glass kg-glass--strong kg-back"
-            onClick={onBackToBooks}
-            aria-label="Back to Books"
+            onClick={() => {
+              narration.stop();
+              if (onBack) onBack();
+              else onNavigate?.("books");
+            }}
+            aria-label={backLabel}
+            title={backLabel}
           >
             <ShelfArrow />
           </button>
-          <h1 className="kg-title" data-child-title="">Story Quests</h1>
+          <h1 className="kg-title" data-child-title="" ref={titleRef} tabIndex={-1}>Story Quests</h1>
           {readUnavailable ? (
             <button type="button" className="kg-quest-listen" onClick={() => {
               narration.stop();
@@ -198,7 +220,11 @@ export function StudentStoryQuestsPage({
                     >
                       <button {...(index === 0
                         ? { "data-child-primary": "", "data-child-emphasis": "primary" }
-                        : { "data-child-emphasis": "choice" })} className="kg-quest-open" type="button" onClick={() => { narration.stop(); setPlayingId(card.id); }} aria-label={`${card.state === "carry-on" ? "Continue" : "Open"} ${card.fullTitle}`}>
+                        : { "data-child-emphasis": "choice" })} className="kg-quest-open" type="button" data-story-quest-open={card.id} onClick={() => {
+                        lastPlayed.current = card.id;
+                        narration.stop();
+                        setPlayingId(card.id);
+                      }} aria-label={`${card.state === "carry-on" ? "Continue" : "Open"} ${card.fullTitle}`}>
                       <span className="kg-quest-art">
                         <img
                           src={card.art}

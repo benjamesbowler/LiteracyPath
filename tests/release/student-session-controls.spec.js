@@ -339,3 +339,72 @@ test("Cycle practice teacher results show independent denominator and unscored r
   })).toBe(true);
   await page.screenshot({ path: ".artifacts/cycle-practice-teacher-next-media.png" });
 });
+
+test("ending a session opens its own receipt and safely recovers late results", async ({ page }) => {
+  const sessionId = "focus-preview";
+  let ended = false;
+  let endCalls = 0;
+  let exactReads = 0;
+  let mode = "unavailable";
+  await page.route("**/fixture/focus-session/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").at(-1);
+    const args = route.request().postDataJSON();
+    if (name === "teacher_end_student_focus_session") {
+      expect(args.p_session_id).toBe(sessionId);
+      endCalls += 1;
+      ended = true;
+      return route.fulfill({ json: { ok: true, status: "ended" } });
+    }
+    if (args.p_session_id) {
+      expect(args.p_session_id).toBe(sessionId);
+      exactReads += 1;
+      if (mode === "unavailable") return route.abort();
+    }
+    const session = ended && !args.p_session_id ? null : {
+      id: sessionId,
+      class_id: mode === "foreign" ? "other-class" : "class-preview",
+      teacher_id: "teacher-preview",
+      status: ended ? "ended" : "active",
+      target: "cycle_practice"
+    };
+    const members = session ? [
+      { student_id: "student-a", status: "active", resolved_config: { cycle_id: "cycle-1" },
+        cycle_practice_result: mode === "received" ? {
+          status: "completed", attemptId: "late-attempt", receivedAfterSessionEnd: true,
+          totalQuestions: 2, scoredQuestions: 2, correctCount: 1, accuracy: 50, supportedCount: 0, mediaFailedCount: 0
+        } : null },
+      { student_id: "student-b", status: "needs_attention", resolved_config: { cycle_id: "cycle-1" },
+        cycle_practice_result: mode === "received" ? {
+          status: "incomplete", attemptId: "partial-attempt",
+          totalQuestions: 2, scoredQuestions: 1, correctCount: 1, accuracy: 100, supportedCount: 1, mediaFailedCount: 0
+        } : null },
+      { student_id: "student-c", status: "completed", resolved_config: { cycle_id: "cycle-1" } }
+    ] : [];
+    return route.fulfill({ json: { ok: true, session, members } });
+  });
+
+  await page.goto("/preview/student-session-controls.html?focusReceipt=1");
+  await page.getByRole("button", { name: "End session", exact: true }).click();
+  await page.getByRole("button", { name: "View session results", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Student session results" })).toBeFocused();
+  await expect(page.getByRole("status")).toContainText("Could not load results for this session.");
+  mode = "waiting";
+  await page.getByRole("button", { name: "Retry session results" }).click();
+  await expect(page.getByText("Completion confirmed · result not received")).toBeVisible();
+  await expect(page.getByText("Unfinished · no completion received")).toHaveCount(2);
+
+  mode = "received";
+  await page.getByRole("button", { name: "Refresh session results" }).click();
+  await expect(page.getByText(/2 practice results received/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Export practice results" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Result received", { exact: true })).toBeVisible();
+  await expect(page.getByText("Partial result received", { exact: true })).toBeVisible();
+  expect(endCalls).toBe(1);
+  expect(exactReads).toBeGreaterThanOrEqual(4);
+
+  mode = "foreign";
+  await page.getByRole("button", { name: "Refresh session results" }).click();
+  await expect(page.getByRole("status")).toContainText("unavailable for the selected class");
+  await expect(page.getByText("Amina", { exact: true })).toHaveCount(0);
+});
