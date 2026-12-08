@@ -287,6 +287,7 @@ export function StudentHomePage({
   onOpenSkillsPractice,
   onOpenSoundSeekers,
   onOpenStoryQuests,
+  onStoryQuestReturn,
   onOpenGuidedReading,
   // The approval allowlist. The mission deep-links by id, so it must use the
   // same fail-closed publication set as the library shelf.
@@ -609,10 +610,16 @@ export function StudentHomePage({
   const [homePane, setHomePane] = useState("today");
   const homePaneHeading = useRef(null);
   const choosePlace = useRef(null);
+  const storyDoor = useRef(null);
   const showPlaces = compactHome && homePane === "places";
   const { visibleItems: visibleDoors, pageIndex, pageCount, setPageIndex } = useChildPages(
     doors, compactHome ? shortHome ? 3 : 4 : Math.max(1, doors.length), reducedChoiceMode
   );
+  useEffect(() => {
+    if (!onStoryQuestReturn) return;
+    (compactHome ? choosePlace : storyDoor).current?.focus({ preventScroll: true });
+    onStoryQuestReturn();
+  }, [compactHome, onStoryQuestReturn]);
 
   function openHomePane(pane) {
     setHomePane(pane);
@@ -862,7 +869,7 @@ export function StudentHomePage({
           <div className="kg-home-doors" data-child-choices="" data-choice-mode={reducedChoiceMode ? "reduced" : "full"}
             data-home-destination-count={doors.length}>
             {visibleDoors.map(door => <div className="kg-home-door-wrap" key={door.id}>
-              <button type="button" className="kg-home-door" onClick={door.go}
+              <button ref={door.id === "stories" ? storyDoor : undefined} type="button" className="kg-home-door" onClick={door.go}
                 data-rail-destination={door.id} data-home-priority="choice"
                 data-child-emphasis="choice" data-learning-state={door.cardState?.label || "New"}
                 data-progress-marker={door.cardState?.progressText || undefined}>

@@ -113,6 +113,7 @@ const ReadingSessionRecoveryDialog = lazyWithRetry(() =>
 );
 const TeacherReadingSessionStrip = lazyWithRetry(() => import("./teacher/sessions/TeacherReadingSessionStrip.jsx").then(module => ({ default: module.TeacherReadingSessionStrip })));
 const TeacherFocusCompletion = lazyWithRetry(() => import("./teacher/sessions/TeacherReadingSessionStrip.jsx").then(module => ({ default: module.TeacherFocusCompletion })));
+const TeacherFocusResultsPage = lazyWithRetry(() => import("./teacher/sessions/TeacherFocusResultsPage.jsx").then(module => ({ default: module.TeacherFocusResultsPage })));
 const TeacherWorkflowHelp = lazyWithRetry(() => import("./teacher/TeacherWorkflowHelp.jsx").then(module => ({ default: module.TeacherWorkflowHelp })));
 const TeacherBookStudentPicker = lazyWithRetry(() => import("./teacher/TeacherBookStudentPicker.jsx").then(module => ({ default: module.TeacherBookStudentPicker })));
 const ReadingSessionSetup = lazyWithRetry(() =>
@@ -260,6 +261,7 @@ export function AppSurface({ surface }) {
   }
   const [studentGuideRequested, setStudentGuideRequested] = useState(false);
   const [studentLearnIsland, setStudentLearnIsland] = useState("letters");
+  const [storyQuestNavigation, setStoryQuestNavigation] = useState(null);
   const [previousStudentLearnView, setPreviousStudentLearnView] = useState(appView);
   if (previousStudentLearnView !== appView) {
     setPreviousStudentLearnView(appView);
@@ -421,6 +423,12 @@ export function AppSurface({ surface }) {
     loadBooks: loadReadingFollowerBooks,
     enabled: isSupabaseConfigured && sessionMode === "student" && quarantinedReadingBookIds !== null
   });
+  const [focusResultsSessionId, setFocusResultsSessionId] = useState(() => readTeacherFunnelParams().get("focusSession") || "");
+  useEffect(() => {
+    const syncFocusResultsRoute = () => setFocusResultsSessionId(readTeacherFunnelParams().get("focusSession") || "");
+    window.addEventListener("hashchange", syncFocusResultsRoute);
+    return () => window.removeEventListener("hashchange", syncFocusResultsRoute);
+  }, []);
   const studentFocusHost = useStudentFocusSessionHost({
     client: isSupabaseConfigured ? supabase : null,
     teacherId,
@@ -1170,7 +1178,11 @@ export function AppSurface({ surface }) {
   }
   async function openSessionDestination(session, nextView, routeContext = {}) {
     const opened = await navigateToTeacherSession({ session, teacherId, classId: selectedClassId,
-      nextView, routeContext, selectClass: selectTeacherClass, clearLearner: clearSelectedLearner,
+      nextView, routeContext, selectClass: selectTeacherClass,
+      clearLearner: () => {
+        clearSelectedLearner();
+        setTeacherGroupId("all");
+      },
       navigate: goToTeacherIntent });
     if (!opened) setMessage("The session's class could not be loaded. Try opening it again.");
     return opened;
@@ -1178,6 +1190,12 @@ export function AppSurface({ surface }) {
   function returnToSessionOrigin(session) {
     const origin = readTeacherSessionReturn({ teacherId, session });
     return openSessionDestination(session, origin.returnView, { bookId: origin.bookId });
+  }
+  function openFocusSessionResults(session) {
+    if (session?.mock) {
+      return openSessionDestination(session, APP_VIEWS.ASSESSMENTS, { mockSession: session.id, mockPhase: "results" });
+    }
+    return openSessionDestination(session, APP_VIEWS.REPORTS, { focusSession: session?.id });
   }
   const focusReturn = readTeacherSessionReturn({ teacherId, session: studentFocusHost.session });
   const focusCompletedReturn = readTeacherSessionReturn({ teacherId, session: studentFocusHost.lastCompleted?.session });
@@ -1209,8 +1227,9 @@ export function AppSurface({ surface }) {
     });
     const [path, query = ""] = nextHash.split("?");
     const extra = new URLSearchParams(query);
-    for (const key of ["bookId", "task", "readingSession", "mockSession", "mockPhase", "mock", "mockAudience", "mockStudents"]) if (routeContext[key]) extra.set(key === "bookId" ? "book" : key, routeContext[key]);
+    for (const key of ["bookId", "task", "readingSession", "focusSession", "mockSession", "mockPhase", "mock", "mockAudience", "mockStudents"]) if (routeContext[key]) extra.set(key === "bookId" ? "book" : key, routeContext[key]);
     pushRouteHash(`${path}${extra.size ? `?${extra.toString()}` : ""}`);
+    setFocusResultsSessionId(routeContext.focusSession || "");
     setAppView(nextView);
   };
   const readingRoute = teacherReadingRouteContext({ session: activeReadingSession, teacherId,
@@ -1328,6 +1347,24 @@ export function AppSurface({ surface }) {
     if (!STUDENT_TAB_BAR.some(tab => tab.id === tabId)) return;
     studentTabActions[tabId]?.();
   };
+  const sameStoryQuestScope = storyQuestNavigation?.scope === childProgressScopeKey;
+  const storyQuestFromHome = sameStoryQuestScope && storyQuestNavigation.origin === APP_VIEWS.STUDENT_HOME;
+  const onStoryQuestReturn = sameStoryQuestScope && storyQuestNavigation.returning
+    ? () => setStoryQuestNavigation(null)
+    : undefined;
+  function openChildStoryQuests() {
+    setStoryQuestNavigation({ origin: appView, scope: childProgressScopeKey });
+    setStudentArcadeOpen(false);
+    setAppView(APP_VIEWS.LEARN);
+  }
+  function returnFromChildStoryQuests() {
+    setStoryQuestNavigation({
+      origin: storyQuestFromHome ? APP_VIEWS.STUDENT_HOME : APP_VIEWS.GUIDED_READING,
+      scope: childProgressScopeKey,
+      returning: true
+    });
+    studentTabActions[storyQuestFromHome ? "home" : "books"]();
+  }
   const openStudentGuide = () => {
     setStudentGuideRequested(true);
     setStudentArcadeOpen(false);
@@ -1477,7 +1514,7 @@ export function AppSurface({ surface }) {
           onOpenMock={() => openSessionDestination(studentFocusHost.session, APP_VIEWS.ASSESSMENTS, { mockSession: studentFocusHost.session?.id, mockPhase: "live" })}
           session={studentFocusHost.session}
           students={studentList}
-          onOpenResults={() => openSessionDestination(studentFocusHost.session, APP_VIEWS.REPORTS)}
+          onOpenResults={() => openFocusSessionResults(studentFocusHost.session)}
           onReturn={() => returnToSessionOrigin(studentFocusHost.session)}
           returnLabel={focusReturn.returnLabel}
         />
@@ -1488,9 +1525,11 @@ export function AppSurface({ surface }) {
           onOpen={() => openSessionDestination(activeReadingSession, APP_VIEWS.TEACHER_GUIDED_READING, { bookId: guidedReadingContentId(activeReadingSession?.book_id), readingSession: activeReadingSession?.id })}
           onOpenResults={session => openSessionDestination(session, APP_VIEWS.REPORTS)}
           onReturn={session => returnToSessionOrigin(session)} returnLabel={readingReturn.returnLabel} />}
-        <TeacherFocusCompletion completed={studentFocusHost.lastCompleted} onDismiss={studentFocusHost.dismissCompleted}
-          onOpenResults={session => openSessionDestination(session, APP_VIEWS.REPORTS)}
-          onReturn={session => returnToSessionOrigin(session)} returnLabel={focusCompletedReturn.returnLabel} />
+        {!(appView === APP_VIEWS.REPORTS && focusResultsSessionId) && (
+          <TeacherFocusCompletion completed={studentFocusHost.lastCompleted} onDismiss={studentFocusHost.dismissCompleted}
+            onOpenResults={openFocusSessionResults}
+            onReturn={session => returnToSessionOrigin(session)} returnLabel={focusCompletedReturn.returnLabel} />
+        )}
       </Suspense>}
       <div className={appShellClassName}>
       {!isSupabaseConfigured && !isStudentMode && (
@@ -1583,10 +1622,8 @@ export function AppSurface({ surface }) {
               setStudentArcadeOpen(false);
               setAppView(APP_VIEWS.PHONICS_QUEST);
             }}
-            onOpenStoryQuests={() => {
-              setStudentArcadeOpen(false);
-              setAppView(APP_VIEWS.LEARN);
-            }}
+            onOpenStoryQuests={openChildStoryQuests}
+            onStoryQuestReturn={storyQuestFromHome ? onStoryQuestReturn : undefined}
             onOpenGuidedReading={bookId => {
               setStudentArcadeOpen(false);
               setGuidedInitialBookId(typeof bookId === "string" ? bookId : "");
@@ -2137,10 +2174,8 @@ export function AppSurface({ surface }) {
               ) : null}
               onLockedBookAvailabilityChange={reportExactStudentFocusContent}
               onOpenComprehension={() => setAppView(APP_VIEWS.COMPREHENSION)}
-              onOpenStoryQuests={() => {
-                setStudentArcadeOpen(false);
-                setAppView(APP_VIEWS.LEARN);
-              }}
+              onOpenStoryQuests={openChildStoryQuests}
+              onStoryQuestReturn={storyQuestFromHome ? undefined : onStoryQuestReturn}
               publicationStatus={guidedReadingPublicationStatus}
               renderReader={({ bookId, books, initialPageIndex, initialReadAgain, onExit }) => withStudentRail("books", (
                 <GuidedReadingPage
@@ -2226,11 +2261,8 @@ export function AppSurface({ surface }) {
               onNavigate={goToStudentTab}
               onHome={goStudentHome}
               onGrownUps={goStudentHome}
-              onBackToBooks={() => {
-                setStudentArcadeOpen(false);
-                setGuidedInitialBookId("");
-                setAppView(APP_VIEWS.GUIDED_READING);
-              }}
+              onBack={returnFromChildStoryQuests}
+              backLabel={storyQuestFromHome ? "Back to Home" : "Back to Books"}
               renderQuest={({ questId, onExit }) => withStudentRail("stories", (
                 <div className="learn-fullscreen-frame student-surface-frame student-surface-story">
                   {renderLearnFullscreenButton()}
@@ -2272,7 +2304,27 @@ export function AppSurface({ surface }) {
         </PageBoundary>
       )}
 
-      {sessionMode !== "student" && appView === APP_VIEWS.REPORTS && (
+      {sessionMode !== "student" && appView === APP_VIEWS.REPORTS && focusResultsSessionId && (
+        <PageBoundary resetKey={`teacher-focus-results:${teacherId}:${selectedClassId}:${focusResultsSessionId}`}>
+          {funnelFeedback}
+          <Suspense fallback={<LazyPageFallback label="Loading session results…" />}>
+            <TeacherFocusResultsPage
+              key={`${teacherId}:${selectedClassId}:${focusResultsSessionId}`}
+              client={isSupabaseConfigured && isTeacherAccountApproved() ? supabase : null}
+              sessionId={focusResultsSessionId}
+              teacherId={teacherId}
+              classId={selectedClassId}
+              className={getSelectedClassName(classList, selectedClassId)}
+              students={studentList}
+              onBack={() => goToTeacherIntent(APP_VIEWS.REPORTS, { learnerId: "" })}
+              onReturn={returnToSessionOrigin}
+              onOpenMock={openFocusSessionResults}
+            />
+          </Suspense>
+        </PageBoundary>
+      )}
+
+      {sessionMode !== "student" && appView === APP_VIEWS.REPORTS && !focusResultsSessionId && (
         <PageBoundary resetKey="teacher-reports">
           {funnelFeedback}
           <Suspense fallback={<LazyPageFallback label="Loading reports..." />}>

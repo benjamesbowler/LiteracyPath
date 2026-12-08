@@ -195,6 +195,7 @@ export function StudentBooksPage({
   onGrownUps,
   headerActions = null,
   onOpenStoryQuests,
+  onStoryQuestReturn,
   onOpenComprehension,
   // The real reader, handed in by the router so this screen never decides how
   // the guided-reading page is shelled. `onExit` brings the child back HERE,
@@ -243,6 +244,12 @@ export function StudentBooksPage({
     returnToBook.current = null;
     (catalogueRef.current?.querySelector(selector) || filterTriggerRef.current)?.focus({ preventScroll: true });
   }, [openBookId]);
+
+  useEffect(() => {
+    if (!onStoryQuestReturn || !filterTriggerRef.current) return;
+    filterTriggerRef.current.focus({ preventScroll: true });
+    onStoryQuestReturn();
+  }, [onStoryQuestReturn]);
 
   // The reader, song and Cycle Shorts replace this shelf inside the Books route.
   useEffect(() => stopStudentPrompt, [openBookId, cycleShortsOpen, hopAndStopOpen]);

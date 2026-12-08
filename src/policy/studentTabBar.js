@@ -10,7 +10,7 @@ export const STUDENT_NAVIGATION_ART = Object.freeze({
   phonics: "/images/navigation/ui/letters-icon.webp",
   words: "/images/navigation/ui/words-icon.webp",
   sounds: "/images/navigation/ui/sounds-icon.webp",
-  skills: "/images/navigation/ui/map-icon.webp",
+  skills: "/images/navigation/ui/skills-icon.webp",
   hollow: "/images/navigation/ui/hollow-icon.webp"
 });
 

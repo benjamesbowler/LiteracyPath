@@ -3,9 +3,9 @@ import { longVowelCycle } from "../data/longVowelCycles.js";
 import { cycleSpellingExtension } from "../data/cycleSpellingExtensions.js";
 
 export const CYCLE_ACTIVITY_REVISION = "cycle-play-familiar-words-2026-10-28";
+export const CYCLE_SPELLING_TRANSFER_REVISION = "cycle-play-spelling-transfer-2026-12";
 export function cycleActivityRevision(cycleNumber) {
-  if (cycleSpellingExtension(cycleNumber)) return "cycle-play-spelling-extensions-2026-12";
-  return longVowelCycle(cycleNumber) ? "cycle-play-long-vowel-spellings-2026-12" : CYCLE_ACTIVITY_REVISION;
+  return longVowelCycle(cycleNumber) || cycleSpellingExtension(cycleNumber) ? CYCLE_SPELLING_TRANSFER_REVISION : CYCLE_ACTIVITY_REVISION;
 }
 export const CYCLE_PRACTICE_VERSION = "cycle-practice-v2";
 export const CYCLE_PRACTICE_POLICY_VERSION = "cycle-practice-policy-v2";

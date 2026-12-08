@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { restoreCyclePracticeSession } from "../../src/components/cycle-practice/cyclePracticeRecovery.js";
+import { nextCyclePracticeTurn, preservesSpellingPracticePass, restoreCyclePracticeSession } from "../../src/components/cycle-practice/cyclePracticeRecovery.js";
 import { CYCLE_ACTIVITY_REVISION, cycleActivityRevision } from "../../src/policy/cyclePracticePolicy.js";
 
 function freshSession() {
@@ -107,5 +107,29 @@ test("later spelling weeks restart only their affected unfinished plans, preserv
     assert.equal(restored.previousContentSession, saved);
     const pendingAttempt = Object.freeze({ attemptId: 'previous-pending-save' });
     assert.equal(restoreCyclePracticeSession({ ...saved, pendingAttempt }, freshSession(), activityRevision).pendingAttempt, pendingAttempt);
+  }
+});
+
+test("spelling transfer upgrades preserve earlier checks and defer changes to a new practice pass", () => {
+  const earlierRevisions = [
+    [19, "cycle-play-long-vowel-spellings-2026-12"],
+    [22, "cycle-play-spelling-extensions-2026-12"]
+  ];
+  for (const [cycle, activityRevision] of earlierRevisions) {
+    const revision = cycleActivityRevision(cycle);
+    const assessmentRecords = [{ questionId: "recorded-spelling-check" }];
+    const saved = { ...freshSession(), activityRevision, mode: "assessment", assessmentIndex: 1, assessmentRecords };
+    assert.notEqual(revision, activityRevision);
+    assert.deepEqual(restoreCyclePracticeSession(saved, freshSession(), revision), { ...saved, activityRevision: revision });
+    const practice = { ...saved, mode: "practice", practiceIndex: 6, pass: 2, clock: { activePracticeSeconds: 640 },
+      practiceRecords: [{ questionId: "recorded-pattern" }] };
+    const restored = restoreCyclePracticeSession(practice, freshSession(), revision);
+    assert.equal(restored, practice);
+    assert.equal(preservesSpellingPracticePass(restored.activityRevision, revision), true);
+    const next = { ...restored, ...nextCyclePracticeTurn(restored, 8, revision) };
+    assert.deepEqual(next, { ...practice, practiceIndex: 7 });
+    const newPass = { ...next, ...nextCyclePracticeTurn(next, 8, revision) };
+    assert.deepEqual(newPass, { ...practice, practiceIndex: 0, pass: 3, activityRevision: revision });
+    assert.equal(preservesSpellingPracticePass(newPass.activityRevision, revision), false);
   }
 });

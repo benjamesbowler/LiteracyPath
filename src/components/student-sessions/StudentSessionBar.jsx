@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { cycleLearningResponseRows, cycleResultSummary, cycleDurationSummary, exportCycleSessionResultsCsv, cyclePracticeEvidenceProfile, studentSessionOperationalState, memberCyclePracticeTitle, sessionCyclePracticeTitle } from "../../utils/cyclePracticeReporting.js";
+import { studentSessionOperationalState, memberCyclePracticeTitle, sessionCyclePracticeTitle } from "../../utils/cyclePracticeReporting.js";
 import { TeacherSessionFrame } from "../teacher/sessions/TeacherSessionFrame.jsx";
 import { sessionActivityLabel, teacherSessionModel, prioritySessionMembers } from "../../utils/teacherSessionModel.js";
-import { LearningEvidenceProfile } from "../reports/LearningEvidenceProfile.jsx";
+import { StudentCycleResultDetails, StudentCycleResultsExport } from "./StudentCycleResultDetails.jsx";
 
 import { STUDENT_ADVENTURE_MAP_MODES } from "../../policy/studentFocusAssignments.js";
 import { STUDENT_FOCUS_END_ACTIONS } from "../../policy/studentFocusExit.js";
@@ -42,15 +42,6 @@ export function StudentSessionBar({ session, members = [], students = [], connec
     ? "Whole class"
     : "Selected students";
 
-  function exportCycleResults() {
-    const url = URL.createObjectURL(new Blob([exportCycleSessionResultsCsv(members, students)], { type: "text/csv;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "cycle-practice-results.csv";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 0);
-  }
-
   async function end(endAction) {
     if (endingAction) return;
     setEndingAction(endAction);
@@ -86,26 +77,7 @@ export function StudentSessionBar({ session, members = [], students = [], connec
               {session.target === STUDENT_FOCUS_TARGETS.CYCLE_PRACTICE && <span>{memberCyclePracticeTitle(member)}</span>}
               <strong>{studentSessionOperationalState(member)}</strong>
               {member.cycle_practice_result && (
-                <div className="student-session-cycle-evidence">
-                  <p>{cycleResultSummary(member.cycle_practice_result)}</p>
-                  <p>{cycleDurationSummary(member.cycle_practice_result)}</p>
-                  <details><summary>View practice and assessment results</summary>
-                  <p>Areas practised (client-reported): {member.cycle_practice_result.practiceManifest?.length
-                    ? member.cycle_practice_result.practiceManifest.map(area => `${area.construct.replace(/_/g, " ")} (${area.responses} responses)`).join(", ")
-                    : "Not recorded"}</p>
-                  <p>Areas assessed: {member.cycle_practice_result.checkedConstructs?.length
-                    ? member.cycle_practice_result.checkedConstructs.map(area => area.replace(/_/g, " ")).join(", ")
-                    : "Not recorded"}</p>
-                  {cycleLearningResponseRows(member.cycle_practice_result).length > 0 && <details>
-                    <summary>First answers, teaching and fresh practice</summary>
-                    <p>Saved client practice details. Teaching and immediate transfer do not change the check score.</p>
-                    {cycleLearningResponseRows(member.cycle_practice_result).map(row => <p key={row.id}>{row.label}: {row.selected || "No answer"} · Model: {row.expected} · {row.role === "guided" ? "With help" : row.responseStatus !== "answered" ? row.responseStatus : row.observedCorrect === true ? "Matched" : row.observedCorrect === false ? "Not yet" : "Unscored"}</p>)}
-                  </details>}
-                  <small>Practice results · not a formal assessment</small>
-                  <LearningEvidenceProfile profile={cyclePracticeEvidenceProfile(member.cycle_practice_result)} title="Practice coverage and next steps" />
-                  {member.cycle_practice_result.receivedAfterSessionEnd && <p>Recovered after the session ended.</p>}
-                  </details>
-                </div>
+                <StudentCycleResultDetails result={member.cycle_practice_result} />
               )}
             </li>
           ))}
@@ -114,9 +86,7 @@ export function StudentSessionBar({ session, members = [], students = [], connec
       </TeacherSessionFrame>}
       <div className="student-session-bar-actions">
         {session.mock && onOpenMock && <button className="lp-button lp-button-secondary" type="button" onClick={onOpenMock}>Adaptive Literacy Test controls &amp; results</button>}
-        {session.target === STUDENT_FOCUS_TARGETS.CYCLE_PRACTICE && members.some(member => member.cycle_practice_result) && (
-          <button className="lp-button lp-button-secondary" type="button" onClick={exportCycleResults}>Export practice results</button>
-        )}
+        {session.target === STUDENT_FOCUS_TARGETS.CYCLE_PRACTICE && <StudentCycleResultsExport members={members} students={students} />}
         {!session.mock && model.canEnd && <><button
           className="lp-button lp-button-secondary"
           disabled={Boolean(endingAction)}

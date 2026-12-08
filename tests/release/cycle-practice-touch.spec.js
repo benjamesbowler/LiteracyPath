@@ -11,21 +11,22 @@ const cycles = elSkillsBlockCycles.filter(cycle => cycle.cycleNumber);
 const families = ['pictureSound', 'letterMatch', 'rhymeMatch', 'wordBuild', 'soundSort', 'letterTrace'];
 test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
 
-async function start(page, cycle, match, { duration = 8, mode = 'practice', expectMediaFailure = false } = {}) {
-  const rounds = buildCyclePlan(cycle, mode === 'assessment' ? `${seed}:assessment` : seed, 0, mode === 'assessment').rounds;
+async function start(page, cycle, match, { duration = 8, mode = 'practice', expectMediaFailure = false, blockTargetAudio = false, priorSpellingRevision = "" } = {}) {
+  const rounds = buildCyclePlan(cycle, mode === 'assessment' ? `${seed}:assessment` : seed, 0, mode === 'assessment', { includeSpellingTransfer: !priorSpellingRevision }).rounds;
   const index = rounds.findIndex(match);
   expect(index).toBeGreaterThanOrEqual(0);
   const key = cycleStorageKey(scope, 'preview', cycle.id);
-  await page.addInitScript(({ key, index, duration, mode, revision, version }) => {
+  await page.addInitScript(({ key, index, duration, mode, revision, version, blockedClip, practiceSeconds }) => {
     localStorage.setItem(key, JSON.stringify({ version, activityRevision: revision, mode, practiceIndex: index, assessmentIndex: index,
       pass: 0, assessmentRecords: [], practiceRecords: [], attempts: 0, earnedCount: 0, paused: false,
       pendingAttempt: null, result: null, attemptId: 'cycle-touch-audit', startedAt: '2026-09-09T01:00:00Z',
-      clock: { activePracticeSeconds: 0, sessionElapsedSeconds: 0, checkSeconds: 0 } }));
+      clock: { activePracticeSeconds: practiceSeconds, sessionElapsedSeconds: practiceSeconds, checkSeconds: 0 } }));
     window.__touchAudio = { duration, played: [], loads: [], created: 0, active: new Set() };
     window.Audio = class extends EventTarget {
       constructor() { super(); this.id = ++window.__touchAudio.created; this.src = ''; this.currentTime = 0; this.volume = 1; this.readyState = 4; this.paused = true; }
       load() { window.__touchAudio.loads.push({ id: this.id, src: this.src }); this.dispatchEvent(new Event('canplay')); }
       play() {
+        if (blockedClip && this.src.endsWith(blockedClip)) return Promise.reject(new Error("Recorded word unavailable"));
         this.paused = false;
         window.__touchAudio.active.add(this.id);
         window.__touchAudio.played.push(this.src);
@@ -34,7 +35,8 @@ async function start(page, cycle, match, { duration = 8, mode = 'practice', expe
       }
       pause() { clearTimeout(this.timer); this.paused = true; window.__touchAudio.active.delete(this.id); }
     };
-  }, { key, index, duration, mode, revision: cycleActivityRevision(cycle.cycleNumber), version: CYCLE_PRACTICE_VERSION });
+  }, { key, index, duration, mode, revision: priorSpellingRevision || cycleActivityRevision(cycle.cycleNumber), version: CYCLE_PRACTICE_VERSION,
+    blockedClip: blockTargetAudio ? rounds[index].audio : "", practiceSeconds: priorSpellingRevision ? 640 : 0 });
   page.on('pageerror', error => { throw error; });
   await page.goto(`/preview/child-surfaces.html?surface=cycle-practice&cycle=${cycle.id}&motion=reduced`, { waitUntil: 'domcontentloaded' });
   if (!expectMediaFailure) await expect(page.locator(".cycle-play-overlay")).toHaveCount(0);
@@ -45,6 +47,49 @@ async function ready(page) {
   await expect(page.locator('.cycle-listen-button')).toHaveAttribute('data-audio-state', 'ready');
   await expect(page.locator('.cycle-activity-space')).not.toHaveAttribute('inert');
 }
+
+test('spelling transfer hides the full word until a child completes its missing spelling', async ({ page }) => {
+  await page.setViewportSize({ width: 812, height: 375 });
+  const { round, records } = await start(page, cycles[21], item => item.variant === 'spellingTransfer' && item.targetWord === 'skirt');
+  await ready(page);
+  const model = page.locator('.cycle-vowel-word');
+  await expect(model).toHaveText('skt');
+  await expect(model).toHaveAttribute('aria-label', 'sk missing letters t');
+  await expect(page.getByRole('button', { name: 'Hear the word', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Hear skirt/i })).toHaveCount(0);
+  await expect.poll(() => page.evaluate(clip => window.__touchAudio.played.some(path => path.endsWith(clip)), round.audio)).toBe(true);
+  await page.getByRole('button', { name: 'ir', exact: true }).tap();
+  await expect(model).toHaveText('skirt');
+  await expect.poll(async () => (await records())[0]?.responseStatus).toBe('supported');
+  expect((await records())[0].evidence.supportUsed).toContain('partial_word_model');
+});
+
+test('spelling transfer offers a readable model only when the word audio fails', async ({ page }) => {
+  const { records } = await start(page, cycles[22], item => item.variant === 'spellingTransfer' && item.targetWord === 'playing', { blockTargetAudio: true });
+  await expect(page.locator('.cycle-listen-button')).toHaveAttribute('data-audio-state', 'unavailable');
+  await expect(page.locator('.cycle-vowel-word')).toHaveText('play');
+  await page.getByRole('button', { name: 'Read the word', exact: true }).tap();
+  await expect(page.locator('.cycle-vowel-word')).toHaveText('playing');
+  await page.getByRole('button', { name: 'ing', exact: true }).tap();
+  await expect.poll(async () => (await records())[0]?.responseStatus).toBe('media_failed');
+  expect((await records())[0].evidence.supportUsed).toContain('word_model');
+});
+
+test('spelling transfer starts on the next pass after a saved spelling session finishes its original deck', async ({ page }) => {
+  const revision = 'cycle-play-spelling-extensions-2026-12';
+  const { key, round, index } = await start(page, cycles[21], (_round, offset, rounds) => offset === rounds.length - 1, { priorSpellingRevision: revision });
+  const saved = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
+  await ready(page);
+  expect((await saved()).activityRevision).toBe(revision);
+  expect((await saved()).practiceIndex).toBe(index);
+  await answer(page, round);
+  await expect.poll(async () => (await saved()).pass).toBe(1);
+  const next = await saved();
+  expect(next.activityRevision).toBe(cycleActivityRevision(22));
+  expect(next.practiceIndex).toBe(0);
+  expect(next.clock.activePracticeSeconds).toBeGreaterThanOrEqual(640);
+  expect(next.practiceRecords.some(record => record.evidence.activityRevision === revision)).toBe(true);
+});
 
 async function answer(page, round, drifting = false) {
   const activate = locator => drifting ? drift(page, locator) : locator.tap();

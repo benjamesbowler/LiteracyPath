@@ -22,8 +22,8 @@ export function TeacherFocusCompletion({ completed, onOpenResults, onDismiss, on
   return <aside className="student-session-bar" aria-label="Student session results">
     <TeacherSessionFrame phase="results" protocol="focus" compact>
       <strong>Student access has ended</strong>
-      <p>{completed.awaitingResults ? "The end was confirmed. Open results to check which answers have reached the server." : `${completed.members.filter(member => member.status === "completed").length} students have confirmed completion. Unfinished work stays separate from received results.`}</p>
-      {onOpenResults && <button type="button" className="lp-button lp-button-primary" onClick={() => onOpenResults(completed.session)}>View saved results</button>}
+      <p>Open this session to check which results reached the server.</p>
+      {onOpenResults && <button type="button" className="lp-button lp-button-primary" onClick={() => onOpenResults(completed.session)}>View session results</button>}
       <button type="button" className="lp-button" onClick={async () => { if (await onReturn?.(completed.session) === false) return; onDismiss?.(); }}>{onReturn ? returnLabel : "Continue teaching"}</button>
     </TeacherSessionFrame>
   </aside>;

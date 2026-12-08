@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { parse } from '@babel/parser';
 import { reportPriorityForStudent, readingLaunchContext, teacherReadingRouteContext, navigateToTeacherSession } from '../../src/utils/teacherWorkflowContext.js';
 import { rememberTeacherSessionReturn, readTeacherSessionReturn } from '../../src/utils/teacherSessionReturn.js';
-import { teacherIntentHash } from '../../src/appState/appViewHelpers.js';
+import { isSameTeacherRoute, teacherIntentHash } from '../../src/appState/appViewHelpers.js';
 import { APP_VIEWS } from '../../src/appState/appViews.js';
 
 // Exercise the exact AppSurface handlers/prop expressions with a synthetic
@@ -89,17 +89,41 @@ test('actual session-result handler waits for class restore then clears a hidden
   const go = handler('goToTeacherIntent', {
     readTeacherFunnelParams: () => new URLSearchParams('class=class-b&learner=hidden-student&group=needs-support'),
     selectedClassId: 'class-b', studentId: 'hidden-student', teacherGroupId: 'needs-support',
-    teacherIntentHash, setMessage() {}, pushRouteHash: value => { hash = value; events.push('navigate'); }, setAppView() {}
+    teacherIntentHash, setMessage() {}, pushRouteHash: value => { hash = value; events.push('navigate'); }, setAppView() {}, setFocusResultsSessionId() {}
   });
   const open = handler('openSessionDestination', { navigateToTeacherSession, teacherId: 'teacher', selectedClassId: 'class-b',
     selectTeacherClass: async classId => { events.push(`select:${classId}`); return selecting; },
-    clearSelectedLearner: () => events.push('clear'), goToTeacherIntent: go, setMessage: message => events.push(message) });
+    clearSelectedLearner: () => events.push('clear'), setTeacherGroupId() {}, goToTeacherIntent: go, setMessage: message => events.push(message) });
   const pending = open(session, APP_VIEWS.REPORTS);
   assert.deepEqual(events, ['select:class-a']);
   release(true); await pending;
   assert.deepEqual(events, ['select:class-a', 'clear', 'navigate']);
   const params = new URLSearchParams(hash.split('?')[1]);
   assert.equal(params.get('class'), 'class-a'); assert.equal(params.has('learner'), false); assert.equal(params.get('group'), 'all');
+});
+
+test('exact focus results stay in the URL when opening from a named group in the same class', async () => {
+  let classGroup = 'needs-support';
+  let sessionId;
+  let hash;
+  const go = handler('goToTeacherIntent', {
+    readTeacherFunnelParams: () => new URLSearchParams('class=class-a&learner=hidden-student&group=needs-support'),
+    selectedClassId: 'class-a', studentId: 'hidden-student', teacherGroupId: classGroup,
+    teacherIntentHash, setMessage() {}, pushRouteHash: value => { hash = value; },
+    setAppView() {}, setFocusResultsSessionId: value => { sessionId = value; }
+  });
+  const open = handler('openSessionDestination', {
+    navigateToTeacherSession, teacherId: 'teacher', selectedClassId: 'class-a',
+    selectTeacherClass: () => assert.fail('Already in the correct class'),
+    clearSelectedLearner() {}, setTeacherGroupId: value => { classGroup = value; },
+    goToTeacherIntent: go, setMessage: message => assert.fail(message)
+  });
+  const viewResults = handler('openFocusSessionResults', { openSessionDestination: open, APP_VIEWS });
+  assert.equal(await viewResults({ ...session, id: 'focus-a' }), true);
+  assert.equal(sessionId, 'focus-a');
+  const mirrored = teacherIntentHash({ appView: APP_VIEWS.REPORTS, classId: 'class-a', groupId: classGroup });
+  assert.equal(isSameTeacherRoute(hash, mirrored), true);
+  assert.equal(new URLSearchParams(hash.split('?')[1]).get('focusSession'), 'focus-a');
 });
 
 test('failed or foreign session navigation cannot clear context or emit a results route', async () => {

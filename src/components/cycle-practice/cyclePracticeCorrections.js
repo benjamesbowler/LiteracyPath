@@ -31,6 +31,9 @@ export function cyclePracticeCorrection(round = {}, outcome = {}, mode = 'practi
   } else if (round.variant === 'supplementalSpelling') {
     text = `Listen to ${word}. Find the letters for ${round.soundLabel}.`;
     sequence = [getCyclePracticeInstructionAudio(CYCLE_PRACTICE_INSTRUCTIONS.spellingInWord), targetAudio, wordAudio];
+  } else if (round.variant === 'spellingTransfer') {
+    text = 'Listen again, then finish the word.';
+    sequence = [getCyclePracticeInstructionAudio(CYCLE_PRACTICE_INSTRUCTIONS.wordBuild), wordAudio];
   } else if ((round.mechanicId === 'letterMatch' && round.variant === 'wordListen') || round.variant === 'wordMeaning') {
     text = `${wordName(selected?.label || outcome.selected)} is a different word. Find ${word}.`;
     sequence = [selected?.audio, phrase('differentWord'), phrase('targetWord'), wordAudio];

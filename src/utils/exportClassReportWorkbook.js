@@ -62,6 +62,7 @@ const SHEET_ORDER = [
 ];
 
 function percentOrNull(value) {
+  if (value === null || value === undefined || value === "") return null;
   const number = Number(value);
   return Number.isFinite(number) ? number : null;
 }
@@ -237,8 +238,8 @@ export async function createClassReportWorkbook({
     .filter(student => canonicalStatusId(student.status?.id || student.status) === "needs_support")
     .map(student => ({
       student: student.studentName,
-      accuracy: percentOrNull(student.accuracy),
-      answers: student.totalQuestions ?? student.savedAnswers ?? 0,
+      accuracy: percentOrNull(student.currentEvidence ? student.currentEvidence.accuracy : student.accuracy),
+      answers: student.currentEvidence?.scored ?? student.totalQuestions ?? student.savedAnswers ?? 0,
       focus: (student.supportSkills || []).join(", ") || "No specific skill isolated yet",
       lastSeen: student.latestDate || ""
     }));
@@ -295,7 +296,7 @@ export async function createClassReportWorkbook({
     studentsSheet,
     2,
     "Students",
-    "Alphabetical. Accuracy and learning status are separate columns because a high percentage alone does not prove learning is secure.",
+    "Scored answers and assessments cover the selected period. Accuracy and status use the current assessment sample.",
     { span: 10 }
   );
   const studentRows = (model.studentRows || [])
@@ -303,15 +304,16 @@ export async function createClassReportWorkbook({
     .sort((a, b) => String(a.studentName).localeCompare(String(b.studentName)))
     .map(student => {
       const scored = Number(student.totalQuestions ?? student.savedAnswers ?? 0);
-      const sufficiency = evaluateEvidenceSufficiency(scored);
+      const current = student.currentEvidence ?? { scored, accuracy: student.accuracy };
+      const sufficiency = evaluateEvidenceSufficiency(current.scored);
       return {
         student: student.studentName,
         status: canonicalStatusId(student.status?.id || student.status),
-        accuracy: sufficiency.ready ? percentOrNull(student.accuracy) : null,
+        accuracy: sufficiency.ready ? percentOrNull(current.accuracy) : null,
         scored,
         attempts: Number(student.attempts || 0),
         evidence: sufficiency.label,
-        evidenceNote: sufficiency.reason,
+        evidenceNote: student.status?.description || sufficiency.reason,
         focus: (student.supportSkills || []).join(", "),
         level: student.currentLevel || "",
         lastSeen: student.latestDate || ""
@@ -349,15 +351,15 @@ export async function createClassReportWorkbook({
   );
   const skillRows = (model.heatmap || []).map(skill => {
     const scored = Number(skill.totalScoredResponses ?? skill.scoredResponses ?? 0);
-    const sufficiency = evaluateEvidenceSufficiency(scored);
+    const sufficiency = evaluateEvidenceSufficiency(skill.scoredResponses ?? scored);
     return {
       skill: skill.displaySkillName || skill.skillName || "",
       area: skill.skillArea?.label || skill.skillArea || "",
       students: Number(skill.attemptedLearnerCount ?? 0),
       scored,
-      accuracy: sufficiency.ready ? percentOrNull(skill.classAccuracy) : null,
+      accuracy: percentOrNull(skill.classAccuracy),
       status: canonicalStatusId(skill.classStatusId),
-      evidence: sufficiency.label,
+      evidence: skill.comparability?.comparable === false ? reportStatusLabel("not_enough_evidence") : sufficiency.label,
       secure: Number(skill.masteredCount || 0),
       developing: Number(skill.developingCount || 0),
       needsSupport: Number(skill.needsSupportCount || 0),
@@ -411,11 +413,12 @@ export async function createClassReportWorkbook({
     cells: (model.heatmap || []).map(skill => {
       const cell = (skill.cells || []).find(entry => entry.studentId === studentId);
       if (!cell) return { status: "not_checked", note: "No saved answers for this skill." };
-      const scored = Number(cell.scoredResponses ?? 0);
-      const sufficiency = evaluateEvidenceSufficiency(scored);
+      const current = cell.currentEvidence ?? { scored: cell.scoredResponses, accuracy: cell.accuracy };
+      const sufficiency = evaluateEvidenceSufficiency(current.scored);
+      const reason = cell.status?.description || sufficiency.reason;
       return {
-        status: sufficiency.ready ? canonicalStatusId(cell.statusId) : "not_enough_evidence",
-        note: `${sufficiency.reason}${cell.accuracy != null && sufficiency.ready ? ` ${Math.round(cell.accuracy)}% correct.` : ""}`
+        status: canonicalStatusId(cell.statusId),
+        note: `${reason}${current.accuracy != null && sufficiency.ready ? ` ${Math.round(current.accuracy)}% correct.` : ""}`
       };
     })
   }));
@@ -484,7 +487,8 @@ export async function createClassReportWorkbook({
   const dataRows = (model.heatmap || []).flatMap(skill =>
     (skill.cells || []).map(cell => {
       const scored = Number(cell.scoredResponses ?? 0);
-      const sufficiency = evaluateEvidenceSufficiency(scored);
+      const periodSufficiency = evaluateEvidenceSufficiency(scored);
+      const currentSufficiency = evaluateEvidenceSufficiency(cell.currentEvidence?.scored ?? scored);
       return {
         class_name: className,
         period: periodLabel,
@@ -496,12 +500,13 @@ export async function createClassReportWorkbook({
         attempts: Number(cell.attempts || 0),
         items_scored: scored,
         items_correct: Number(cell.correctResponses || 0),
-        accuracy_percent: sufficiency.ready ? percentOrNull(cell.accuracy) : "",
-        status_id: sufficiency.ready ? canonicalStatusId(cell.statusId) : "not_enough_evidence",
-        status_label: sufficiency.ready ? reportStatusLabel(cell.statusId) : reportStatusLabel("not_enough_evidence"),
-        evidence_sufficiency: sufficiency.id,
+        accuracy_percent: periodSufficiency.ready ? percentOrNull(cell.accuracy) : "",
+        status_id: canonicalStatusId(cell.statusId),
+        status_label: reportStatusLabel(cell.statusId),
+        evidence_sufficiency: currentSufficiency.id,
         policy_ready: cell.policyReady ? "yes" : "no",
-        policy_version: cell.policyVersion || ""
+        policy_version: cell.policyVersion || "",
+        current_items_scored: cell.currentEvidence?.scored ?? scored
       };
     })
   );
@@ -523,7 +528,8 @@ export async function createClassReportWorkbook({
       { key: "status_label", header: "status_label", width: 20 },
       { key: "evidence_sufficiency", header: "evidence_sufficiency", width: 20 },
       { key: "policy_ready", header: "policy_ready", width: 12 },
-      { key: "policy_version", header: "policy_version", width: 20 }
+      { key: "policy_version", header: "policy_version", width: 20 },
+      { key: "current_items_scored", header: "current_items_scored", type: "number", width: 20 }
     ],
     dataRows,
     { taken }

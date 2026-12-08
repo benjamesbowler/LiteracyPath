@@ -161,9 +161,10 @@ export function LearnAreaPage({
     setStoryPage(0);
   }
 
+  const QuestContainer = onExitLibrary ? "section" : "main";
   if (activeQuest) {
     return (
-      <main className="learn-area-page story-quest-learn-page story-quest-active-page" aria-label="Story Quests">
+      <QuestContainer className="learn-area-page story-quest-learn-page story-quest-active-page" aria-label="Story Quests">
         <StoryQuestPlayer
           key={activeQuest.id}
           initialPageId={activeQuestInitialPageId}
@@ -175,12 +176,12 @@ export function LearnAreaPage({
           unsaved={unsaved}
           quest={activeQuest}
         />
-      </main>
+      </QuestContainer>
     );
   }
 
   return (
-    <main
+    <QuestContainer
       className="learn-area-page story-quest-learn-page page-stack"
       aria-label="Story Quests"
       data-child-surface="story-quests"
@@ -338,6 +339,6 @@ export function LearnAreaPage({
         </div>
         </div>
       </section>
-    </main>
+    </QuestContainer>
   );
 }
