@@ -136,7 +136,7 @@ export const PRESENT_VIEWPORT_CSS = `
     .slide .p-sort-item span, .slide .p-sort-bins [data-sort-placed] { font-size:16px; }
     .slide [data-sort-bin] { min-height:48px; padding:6px; font-size:18px; border-radius:12px; border-width:2px; }
     .slide .p-sort-bins strong { font-size:clamp(26px,5vw,54px); }
-    .slide .p-short-picture { height:clamp(100px,20vw,225px); }
+    .slide .p-short-picture { height:min(clamp(100px,28vw,300px),45vh); }
     .slide .p-short-title { font-size:clamp(24px,4vw,38px); }
     .slide .p-short-question-layout { gap:12px; }
     .slide .p-short-story, .slide .p-short-reread, .slide .p-short-prompt { font-size:clamp(18px,2.8vw,30px); }
