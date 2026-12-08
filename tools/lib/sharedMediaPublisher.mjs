@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { createReadStream, constants } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { COHORTS, MEDIA_ROOTS, MAX_ASSET_BYTES, MAX_COHORT_FILES, MANIFEST_PATH,
+import { cohortsForVersion, rootsForVersion, MAX_ASSET_BYTES, MAX_COHORT_FILES, MANIFEST_PATH,
   HASH_PATTERN, STATIC_HEADERS, mediaCohort, validateRelease } from '../../infra/shared-media/protocol.mjs';
 
 export const sha256 = value => createHash('sha256').update(value).digest('hex');
@@ -14,7 +14,7 @@ export async function hashFile(file) {
   return hash.digest('hex');
 }
 
-async function scanSharedMedia({ distRoot, publicRoot }) {
+async function scanSharedMedia({ distRoot, publicRoot, schemaVersion = 2 }) {
   const dist = await fs.realpath(distRoot);
   const source = await fs.realpath(publicRoot);
   if (dist === source || dist.startsWith(source + path.sep) || source.startsWith(dist + path.sep)) {
@@ -29,7 +29,7 @@ async function scanSharedMedia({ distRoot, publicRoot }) {
       if (entry.isDirectory()) await visit(file);
       else if (entry.isFile()) {
         const pathname = '/' + path.relative(dist, file).split(path.sep).join('/');
-        const cohort = mediaCohort(pathname);
+        const cohort = mediaCohort(pathname, schemaVersion);
         const stat = await fs.stat(file);
         if (stat.size > MAX_ASSET_BYTES) { retained.push({ pathname, size: stat.size, reason: 'Above Free static asset size limit' }); continue; }
         const hash = await hashFile(file);
@@ -38,7 +38,7 @@ async function scanSharedMedia({ distRoot, publicRoot }) {
       }
     }
   }
-  for (const root of MEDIA_ROOTS) {
+  for (const root of rootsForVersion(schemaVersion)) {
     const directory = path.join(dist, root);
     const stat = await fs.lstat(directory).catch(error => error.code === 'ENOENT' ? null : Promise.reject(error));
     if (!stat) continue;
@@ -46,11 +46,11 @@ async function scanSharedMedia({ distRoot, publicRoot }) {
     await visit(directory);
   }
   files.sort((a, b) => a.pathname < b.pathname ? -1 : 1);
-  return { distRoot: dist, files, retained, bytes: files.reduce((n, file) => n + file.size, 0) };
+  return { schemaVersion, distRoot: dist, files, retained, bytes: files.reduce((n, file) => n + file.size, 0) };
 }
 
-function publicationCohorts(files) {
-  return Object.fromEntries(COHORTS.map(cohort => {
+function publicationCohorts(files, schemaVersion = 2) {
+  return Object.fromEntries(cohortsForVersion(schemaVersion).map(cohort => {
     const members = files.filter(file => file.cohort === cohort);
     if (members.length > MAX_COHORT_FILES) throw new Error(`${cohort} exceeds the Free static file budget; no uploads or upgrade performed`);
     if (members.some(file => file.size > MAX_ASSET_BYTES)) throw new Error('Media exceeds the Free static asset size limit');
@@ -63,7 +63,7 @@ function publicationCohorts(files) {
 
 export async function planSharedMedia(options) {
   const inventory = await scanSharedMedia(options);
-  return { ...inventory, cohorts: publicationCohorts(inventory.files) };
+  return { ...inventory, cohorts: publicationCohorts(inventory.files, inventory.schemaVersion) };
 }
 
 // A deployment may contain more local files than a Free publication can host.
@@ -76,8 +76,8 @@ export async function planSharedMediaPruning(options) {
 function assertPublicationPlan(plan) {
   // Recheck the actual file inventory at every publication boundary. Neither
   // a pruning inventory nor an attached stale catalog may bypass Free limits.
-  const current = publicationCohorts(plan.files);
-  if (COHORTS.some(cohort => plan.cohorts?.[cohort]?.body !== current[cohort].body
+  const current = publicationCohorts(plan.files, plan.schemaVersion);
+  if (cohortsForVersion(plan.schemaVersion).some(cohort => plan.cohorts?.[cohort]?.body !== current[cohort].body
     || plan.cohorts[cohort].manifestSha256 !== current[cohort].manifestSha256)) {
     throw new Error('A current publication plan is required for shared media staging or verification');
   }
@@ -91,7 +91,7 @@ export async function stageSharedMedia(plan, directory) {
   if (staging === plan.distRoot || staging.startsWith(plan.distRoot + path.sep)
     || plan.distRoot.startsWith(staging + path.sep)) throw new Error('Staging must be separate from deployment output');
   await fs.mkdir(staging, { recursive: false });
-  for (const cohort of COHORTS) {
+  for (const cohort of cohortsForVersion(plan.schemaVersion)) {
     const root = path.join(staging, cohort, 'assets');
     for (const file of cohorts[cohort].files) {
       if (signature(await fs.stat(file.file)) !== file.signature) throw new Error('Media changed before staging');
@@ -109,7 +109,7 @@ export async function stageSharedMedia(plan, directory) {
 export async function fetchCatalogs(release, fetchImpl = fetch) {
   if (!validateRelease(release)) return null;
   const catalogs = {};
-  for (const cohort of COHORTS) {
+  for (const cohort of cohortsForVersion(release.schemaVersion)) {
     const receipt = release.cohorts[cohort];
     const response = await fetchImpl(receipt.origin + MANIFEST_PATH, { redirect: 'error', signal: AbortSignal.timeout(45_000) });
     if (!response.ok) throw new Error(`Pinned ${cohort} media catalog unavailable; deployment copies retained`);
@@ -119,7 +119,7 @@ export async function fetchCatalogs(release, fetchImpl = fetch) {
     if (catalog.schemaVersion !== 2 || catalog.cohort !== cohort || !catalog.files
       || Object.keys(catalog.files).length !== receipt.files) throw new Error('Invalid pinned media catalog');
     for (const [pathname, entry] of Object.entries(catalog.files)) {
-      if (mediaCohort(pathname) !== cohort || !HASH_PATTERN.test(entry.sha256)
+      if (mediaCohort(pathname, release.schemaVersion) !== cohort || !HASH_PATTERN.test(entry.sha256)
         || !Number.isSafeInteger(entry.size) || entry.size < 0 || entry.size > MAX_ASSET_BYTES) throw new Error('Invalid pinned media entry');
     }
     catalogs[cohort] = catalog.files;
