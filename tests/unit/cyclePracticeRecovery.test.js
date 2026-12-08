@@ -112,8 +112,8 @@ test("later spelling weeks restart only their affected unfinished plans, preserv
 
 test("spelling transfer upgrades preserve earlier checks and defer changes to a new practice pass", () => {
   const earlierRevisions = [
-    [19, "cycle-play-long-vowel-spellings-2026-12"],
-    [22, "cycle-play-spelling-extensions-2026-12"]
+    [22, "cycle-play-spelling-extensions-2026-12"],
+    [23, "cycle-play-spelling-extensions-2026-12"]
   ];
   for (const [cycle, activityRevision] of earlierRevisions) {
     const revision = cycleActivityRevision(cycle);
@@ -148,7 +148,7 @@ test("updated long-A vocabulary keeps earlier evidence separate from the new see
   for (const activityRevision of ["cycle-play-long-vowel-spellings-2026-12", "cycle-play-spelling-transfer-2026-12"]) {
     for (const mode of ["practice", "assessment"]) {
       const earlier = { ...freshSession(), mode, practiceIndex: 42, assessmentIndex: 2, activityRevision };
-      const revised = restoreCyclePracticeSession(earlier, freshSession(), revision);
+      const revised = restoreCyclePracticeSession(earlier, freshSession(), revision, 16);
       assert.equal(revised.previousContentSession, earlier);
       assert.equal(revised.practiceIndex, 0);
       assert.equal(revised.assessmentIndex, 0);
@@ -158,7 +158,18 @@ test("updated long-A vocabulary keeps earlier evidence separate from the new see
   }
 });
 
-test("adding -all preserves Cycle 16 checks already in progress and scopes the new plan", () => {
+test("the selected spellings preserve compatible unversioned Cycle 19 and 24 checks", () => {
+  for (const number of [19, 24]) {
+    const revision = cycleActivityRevision(number);
+    const oldCheck = { ...freshSession(), mode: "assessment", assessmentIndex: 2,
+      activityRevision: "cycle-play-spelling-transfer-2026-12" };
+    const resumed = restoreCyclePracticeSession(oldCheck, freshSession(), revision, number);
+    assert.deepEqual(resumed, { ...oldCheck, activityRevision: revision });
+    assert.equal(cycleCheckRevision(resumed, number), 1);
+  }
+});
+
+test("revising long A preserves Cycle 16 checks already in progress and scopes the new plan", () => {
   const revision = cycleActivityRevision(16);
   const previous = { ...freshSession(), activityRevision: "cycle-play-long-a-examples-2026-12-08" };
   const records = [{ questionId: "previous-check-item", selected: "a_e" }];
@@ -171,13 +182,15 @@ test("adding -all preserves Cycle 16 checks already in progress and scopes the n
   const replacement = restoreCyclePracticeSession(earlierPractice, freshSession(), revision);
   assert.equal(replacement.previousContentSession, earlierPractice);
   assert.equal(replacement.practiceIndex, 0);
+  assert.equal(replacement.pass, earlierPractice.pass + 1);
   assert.equal(replacement.practiceRecords, records);
   assert.equal(replacement.clock, clock);
   assert.equal(replacement.earnedCount, 7);
   assert.equal(replacement.paused, true);
-  assert.equal(cycleCheckRevision(replacement, 16), 3);
+  assert.equal(cycleCheckRevision(replacement, 16), 4);
   assert.equal(cycleCheckRevision({ ...replacement, mode: "assessment", checkRevision: 3 }, 16), 3);
-  assert.equal(cycleCheckRevision(replacement, 17), 2);
+  assert.equal(cycleCheckRevision(replacement, 17), 4);
+  assert.equal(cycleCheckRevision(replacement, 22), 2);
   const pendingAttempt = { attemptId: "frozen-before-all" };
   assert.equal(restoreCyclePracticeSession({ ...earlierCheck, pendingAttempt }, freshSession(), revision).pendingAttempt, pendingAttempt);
 });

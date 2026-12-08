@@ -32,10 +32,10 @@ test("every selectable cycle has a content title", () => {
     "Cycle 18: Long O sound",
     "Cycle 19: Long U sound",
     "Cycle 20: Long E sound",
-    "Cycle 21: wh and the ar and or spellings",
+    "Cycle 21: wh with or, ou and ow",
     "Cycle 22: nk plus er, ir and ur",
     "Cycle 23: ng families and the -ing ending",
-    "Cycle 24: fizzle letters, aw and air",
+    "Cycle 24: fizzle letters with aw, air, oi and oy",
     "Cycle 25: Review and wrap-up",
     "Cycle 26: Pattern Power and the -tion ending",
     "Cycle 27: Word and sound review"
@@ -54,11 +54,11 @@ test("Cycle Practice uses game wording while formal teaching titles remain uncha
 
 test("long-vowel cycle titles and teaching cards describe sounds across multiple spellings", () => {
   const expected = [
-    ["A", ["a_e", "ai", "ay", "a", "eigh", "ey", "ei", "ea", "aigh", "au"]],
-    ["I", ["i_e", "igh", "y", "ie", "i", "uy", "ye", "eigh", "ai"]],
-    ["O", ["o_e", "oa", "ow", "oe", "o", "ou", "ough", "ew", "eau"]],
-    ["U", ["u_e", "u", "ue", "ew", "oo", "ui", "ou", "ough", "oe", "o", "o_e", "eu", "iew"]],
-    ["E", ["e_e", "ee", "ea", "e", "y", "ey", "ie", "ei", "eo", "i"]]
+    ["A", ["a_e", "ai", "ay"]],
+    ["I", ["igh", "ie"]],
+    ["O", ["oa", "ow"]],
+    ["U", ["oo", "ui", "ue"]],
+    ["E", ["ee", "ea", "ey"]]
   ];
   expected.forEach(([vowel, spellings], index) => {
     const number = 16 + index;
@@ -83,13 +83,11 @@ test("Cycle 16 teaches the -all word family as a separate Tuesday target", () =>
   assert.equal(card.day, "Tuesday");
   assert.deepEqual(card.examples, ["ball", "fall", "wall", "call"]);
   assert.ok(cycle.dailyFlow.some(day => day.day === "Tuesday" && day.focus === "the -all word family"));
-  assert.equal(elSkillsBlockCycles.filter(item => item.cycleNumber >= 16 && item.cycleNumber <= 20)
-    .reduce((sum, item) => sum + longVowelCycle(item.cycleNumber).spellings.length, 0), 51);
 });
 
 test("later cycles teach the extension words alongside their core focus", () => {
   const expected = {
-    21: ["ar", "or"], 22: ["er", "ir", "ur"], 23: ["ing"], 24: ["aw", "au", "air", "are"], 26: ["tion"]
+    21: ["or", "ou", "ow"], 22: ["er", "ir", "ur"], 23: ["ing"], 24: ["aw", "air", "oi", "oy"], 26: ["tion"]
   };
   for (const [number, spellings] of Object.entries(expected)) {
     const cycle = elSkillsBlockCycles.find(item => item.cycleNumber === Number(number));

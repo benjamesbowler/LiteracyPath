@@ -1,13 +1,18 @@
 import { isIndependentOutcome } from "./outcomeIndependence.js";
 import { longVowelCycle } from "../data/longVowelCycles.js";
-import { cycleSpellingExtension } from "../data/cycleSpellingExtensions.js";
+import { cycleSpellingExtension, hasRevisedCycleSpellingExtension } from "../data/cycleSpellingExtensions.js";
 
 export const CYCLE_ACTIVITY_REVISION = "cycle-play-familiar-words-2026-10-28";
 export const CYCLE_CHECK_REVISION = 2;
-const CYCLE_16_ALL_CHECK_REVISION = 3;
+export const CYCLE_16_ALL_CHECK_REVISION = 3;
+export const CYCLE_SPELLING_SCOPE_CHECK_REVISION = 4;
+
+function usesRevisedSpellingScope(cycleNumber) {
+  return Boolean(longVowelCycle(cycleNumber) || hasRevisedCycleSpellingExtension(cycleNumber));
+}
 
 export function defaultCycleCheckRevision(cycleNumber) {
-  return Number(cycleNumber) === 16 ? CYCLE_16_ALL_CHECK_REVISION : CYCLE_CHECK_REVISION;
+  return usesRevisedSpellingScope(cycleNumber) ? CYCLE_SPELLING_SCOPE_CHECK_REVISION : CYCLE_CHECK_REVISION;
 }
 
 export function cycleCheckRevision(state, cycleNumber) {
@@ -18,9 +23,10 @@ export function cycleCheckRevision(state, cycleNumber) {
 export const CYCLE_SPELLING_TRANSFER_REVISION = "cycle-play-spelling-transfer-2026-12";
 export const PREVIOUS_CYCLE_16_ACTIVITY_REVISION = "cycle-play-long-a-examples-2026-12-08";
 export const CYCLE_16_ALL_ACTIVITY_REVISION = "cycle-play-long-a-and-all-2026-12";
+export const CYCLE_SPELLING_SCOPE_ACTIVITY_REVISION = "cycle-play-selected-spellings-2026-12";
 export function cycleActivityRevision(cycleNumber) {
-  if (Number(cycleNumber) === 16) return CYCLE_16_ALL_ACTIVITY_REVISION;
-  return longVowelCycle(cycleNumber) || cycleSpellingExtension(cycleNumber) ? CYCLE_SPELLING_TRANSFER_REVISION : CYCLE_ACTIVITY_REVISION;
+  if (usesRevisedSpellingScope(cycleNumber)) return CYCLE_SPELLING_SCOPE_ACTIVITY_REVISION;
+  return cycleSpellingExtension(cycleNumber) ? CYCLE_SPELLING_TRANSFER_REVISION : CYCLE_ACTIVITY_REVISION;
 }
 export const CYCLE_PRACTICE_VERSION = "cycle-practice-v2";
 export const CYCLE_PRACTICE_POLICY_VERSION = "cycle-practice-policy-v2";

@@ -14,10 +14,11 @@ spellings using the examples in `longVowelCycles.js`. The original whole-class
 activities are available as earlier review. Assigned practice teaches each
 spelling in a real word alongside cumulative review. Cycle Check samples each
 taught spelling using the declared `long_vowel_spelling_identification`
-construct. Cycle 16 uses `cycle-play-long-a-examples-2026-12-08` for its revised
-ei examples. A pupil with an unfinished earlier Cycle 16 deck starts the new
-deck with their earlier evidence retained. Completed results and attempts
-waiting to save keep their original records.
+construct. Cycle 16 teaches `-all` separately from Long A. Learners whose
+assigned spelling list has changed start the revised practice deck with
+earlier evidence and elapsed time retained. An already-started Cycle Check
+keeps its original questions. Completed results and attempts waiting to save
+keep their original records.
 
 Cycles 21–24 and 26 also model the contextual spellings in
 `cycleSpellingExtensions.js`. Learners hear the sound or ending and its
@@ -31,11 +32,9 @@ modeled pattern recognition. Children hear a different recorded word and tap
 the missing spelling in its partly written form. The complete word appears
 after a correct response, or as an optional reading model if the audio fails.
 These turns are supported spelling practice, are excluded from Cycle Check and
-do not replace any coverage tags for the original teaching. Outside Cycle 16, the affected
-practice decks use `cycle-play-spelling-transfer-2026-12`. In those cycles, a learner who
-already started one of the two earlier spelling revisions keeps their place,
-recorded work and elapsed time. The next practice pass uses the new deck. An already
-started check keeps its recorded items and place.
+do not replace coverage of the taught spellings. Cycles 22, 23 and 26 use
+`cycle-play-spelling-transfer-2026-12`. Pupils with an earlier compatible
+practice pass finish it before starting a pass with transfer turns.
 
 ## Learning through play
 
@@ -144,9 +143,9 @@ There is no child-facing Start Check or answer-confirmation button.
 Cycle Check covers the taught sounds, high-frequency words and practiced
 phonological constructs. It records one independent response per item or sorting object, then gives feedback and
 moves on. Guided writing and visible-model HFW copying are not check items.
-The short check fits within 24 questions. In Cycle 19 it covers all 13 long-U
-spellings and three high-frequency words, with earlier letter-case matching
-retained in practice. A review check omits a redundant question only when the remaining
+The short check fits within 24 questions. Cycle 19 checks `oo`, `ui`,
+`ue` and the three assigned high-frequency words. Earlier letter-case
+matching remains in practice. A review check omits a redundant question only when the remaining
 questions still cover its assigned target and response construct.
 The app records the check revision when a child enters the check, so a learner
 resuming an older check finishes its original seeded questions.

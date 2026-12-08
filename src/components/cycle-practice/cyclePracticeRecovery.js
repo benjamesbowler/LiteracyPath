@@ -1,5 +1,5 @@
 import { learningResponseRecoveryIssue } from "../../utils/learningResponseState.js";
-import { CYCLE_16_ALL_ACTIVITY_REVISION, CYCLE_ACTIVITY_REVISION, CYCLE_SPELLING_TRANSFER_REVISION, PREVIOUS_CYCLE_16_ACTIVITY_REVISION } from "../../policy/cyclePracticePolicy.js";
+import { CYCLE_16_ALL_ACTIVITY_REVISION, CYCLE_ACTIVITY_REVISION, CYCLE_SPELLING_SCOPE_ACTIVITY_REVISION, CYCLE_SPELLING_TRANSFER_REVISION, PREVIOUS_CYCLE_16_ACTIVITY_REVISION } from "../../policy/cyclePracticePolicy.js";
 
 const PREVIOUS_SPELLING_REVISIONS = new Set(["cycle-play-long-vowel-spellings-2026-12", "cycle-play-spelling-extensions-2026-12"]);
 
@@ -13,18 +13,24 @@ export function nextCyclePracticeTurn(state, roundCount, currentRevision) {
 }
 
 /** Old frozen saves remain retryable; unfinished old decks never mix with the replacement. */
-export function restoreCyclePracticeSession(saved, fresh, activityRevision = CYCLE_ACTIVITY_REVISION) {
+export function restoreCyclePracticeSession(saved, fresh, activityRevision = CYCLE_ACTIVITY_REVISION, cycleNumber) {
   if (saved?.responseEpisode && learningResponseRecoveryIssue(saved.responseEpisode)) return { ...saved, responseRecoveryIssue: "unsupported_version" };
   if (!saved) return { ...fresh, activityRevision };
   if (saved.activityRevision === activityRevision) return saved;
   if (saved.pendingAttempt || saved.result) return { ...saved, activityRevision };
-  if (activityRevision === CYCLE_16_ALL_ACTIVITY_REVISION && saved.activityRevision === PREVIOUS_CYCLE_16_ACTIVITY_REVISION) {
-    // A pinned Check retains its exact questions. Practice opens the revised
-    // queue so the new ending is reachable, with earlier work and time intact.
+  const revisedSpellingDeck = activityRevision === CYCLE_SPELLING_SCOPE_ACTIVITY_REVISION;
+  const compatibleUnversionedCheck = Number(cycleNumber) === 16
+    ? [CYCLE_16_ALL_ACTIVITY_REVISION, PREVIOUS_CYCLE_16_ACTIVITY_REVISION].includes(saved.activityRevision)
+    : saved.activityRevision === CYCLE_SPELLING_TRANSFER_REVISION || PREVIOUS_SPELLING_REVISIONS.has(saved.activityRevision);
+  const savedCheckCanResume = saved.checkRevision != null || compatibleUnversionedCheck;
+  if (revisedSpellingDeck && (saved.mode !== "assessment" || savedCheckCanResume)) {
+    // A pinned Check retains its exact questions. Practice starts the revised
+    // sequence with earlier work and time intact.
     if (saved.mode === "assessment") return { ...saved, activityRevision };
     return { ...fresh, activityRevision, previousContentSession: saved,
       attemptId: saved.attemptId, startedAt: saved.startedAt || fresh.startedAt, clock: saved.clock,
-      practiceRecords: saved.practiceRecords, learningResponses: saved.learningResponses,
+      pass: (saved.pass ?? 0) + 1,
+      practiceRecords: saved.practiceRecords ?? fresh.practiceRecords, learningResponses: saved.learningResponses,
       earnedCount: saved.earnedCount ?? fresh.earnedCount, paused: saved.paused ?? fresh.paused };
   }
   if (preservesSpellingPracticePass(saved.activityRevision, activityRevision)) {

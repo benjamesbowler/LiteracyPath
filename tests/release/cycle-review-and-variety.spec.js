@@ -116,8 +116,23 @@ for (const viewport of [{ width: 1024, height: 650 }, { width: 768, height: 650 
   });
 }
 
-test("Adventure Map practises a long vowel in a real written word", async ({ page }) => {
+test("Adventure Map practises -all and a long A spelling in real written words", async ({ page }) => {
+  await fastRecordedAudio(page);
   await page.goto("/preview/child-surfaces.html?surface=adventure-map&quest=cycle-16&station=sounds&motion=reduced");
+  const station = page.locator('[data-quest-view="round"]');
+  const cycle16 = elSkillsBlockCycles.find(item => item.cycleNumber === 16);
+  const seed = await station.getAttribute('data-run-seed');
+  const rounds = buildStationRounds(cycle16, 'sounds', { seed });
+  const firstVowelIndex = rounds.findIndex(round => round.variant === 'longVowelSpelling');
+  expect(firstVowelIndex).toBeGreaterThan(0);
+  for (const [index, round] of rounds.slice(0, firstVowelIndex).entries()) {
+    const isEnding = round.variant === 'cycleExtensionSpelling';
+    const prompt = station.getByRole('region', { name: isEnding ? 'Choose the word ending' : 'Choose the matching sound' });
+    if (isEnding) await expect(prompt.locator('.am-simple-target-letters')).toHaveText(round.targetWord);
+    const answer = isEnding ? `-${round.answer}` : round.answer;
+    await prompt.getByRole('button', { name: answer, exact: true }).click();
+    await expect(station.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(index + 1));
+  }
   const stage = page.getByRole("region", { name: "Choose the vowel spelling" });
   const model = stage.locator(".am-simple-target-letters");
   await expect(model).toBeVisible();

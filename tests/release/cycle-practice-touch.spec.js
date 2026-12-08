@@ -560,7 +560,7 @@ for (const [number, mode, word] of [[16, 'practice', 'cake'], [19, 'assessment',
   test(`Cycle ${number} ${mode} records a long-vowel spelling response`, async ({ page }) => {
     const cycle = cycles[number - 1];
     const { round, records } = await start(page, cycle, current => current.variant === 'longVowelSpelling'
-      && (mode === 'assessment' ? current.targetGrapheme === 'u_e' : current.targetWord === word), { mode });
+      && (mode === 'assessment' ? current.targetGrapheme === 'ue' : current.targetWord === word), { mode });
     await ready(page);
     await expect(page.locator('.cycle-vowel-word')).toHaveText(round.targetWord);
     await expect(page.getByText('Listen for the vowel. Tap the spelling in the word.', { exact: true })).toBeVisible();

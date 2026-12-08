@@ -6,10 +6,10 @@ import { imageQaReviewBlockedPaths } from '../../data/generated/imageQaReviewBlo
 import { getCyclePracticeWordAudio } from './cyclePracticeAudio.js';
 import { getPreferredPhonemeAudioPath } from '../../data/phonemeAudioBank.js';
 import { getApprovedPhonemeAudioPath } from '../../data/approvedPhonemeAudio.js';
-import { longVowelCycle, longVowelSpellingAppearsInWord } from '../../data/longVowelCycles.js';
-import { cycleSpellingExtension } from '../../data/cycleSpellingExtensions.js';
+import { longVowelCycle, longVowelSpellingAppearsInWord, previousLongVowelCycle } from '../../data/longVowelCycles.js';
+import { cycleSpellingExtension, previousCycleSpellingExtension } from '../../data/cycleSpellingExtensions.js';
 import { supplementalSpellingFoils, supplementalSpellingLabel } from './cycleSpellingActivity.js';
-import { CYCLE_PRACTICE_MINIMUM_SECONDS, defaultCycleCheckRevision } from '../../policy/cyclePracticePolicy.js';
+import { CYCLE_SPELLING_SCOPE_CHECK_REVISION, CYCLE_16_ALL_CHECK_REVISION, CYCLE_PRACTICE_MINIMUM_SECONDS, defaultCycleCheckRevision } from '../../policy/cyclePracticePolicy.js';
 import { CYCLE_SOUND_WORDS, cycleSoundsEquivalent, cycleSoundPosition, cycleSoundMatches, isCyclePictureWordEligible } from '../../data/cycleSoundWords.js';
 export { CYCLE_SOUND_WORDS, cycleSoundsEquivalent, cycleSoundPosition, cycleSoundMatches } from '../../data/cycleSoundWords.js';
 import { cycleCardGraphemes, taughtCycleGraphemes, taughtCycleHighFrequencyWords, selectPracticePass, wordContrast, CYCLE_FINAL_SOUND_WORDS } from '../../utils/cyclePracticeVariation.js';
@@ -211,7 +211,7 @@ function supplementalSpellingRounds(cycle, extension, seed) {
     const audio = cycleWordAudio(word);
     const soundAudio = getApprovedPhonemeAudioPath(pattern.audioKey) || getPreferredPhonemeAudioPath(pattern.audioKey);
     if (!audio || !soundAudio) return [];
-    const foils = supplementalSpellingFoils(extension.spellings, pattern.spelling, word);
+    const foils = supplementalSpellingFoils(extension.spellings, pattern.spelling, word, extension);
     const choices = [pattern.spelling, ...shuffled(foils, `${seed}:extra-spelling:${word}`).slice(0, 2)]
       .map(value => ({ id: value, label: supplementalSpellingLabel(value, pattern.spelling), value }));
     return roundBase(cycle, 'letterMatch', word, {
@@ -226,15 +226,15 @@ function supplementalSpellingRounds(cycle, extension, seed) {
 // These examples apply the week's spellings to new words. The response
 // supplies just the missing pattern in a partly written word.
 const SPELLING_TRANSFER_EXAMPLES = {
-  16: [['mail', 'ai', 'a', 'ay'], ['clay', 'ay', 'ai', 'a']],
-  17: [['sight', 'igh', 'i', 'y'], ['shy', 'y', 'i', 'ie']],
-  18: [['road', 'oa', 'o', 'ow'], ['show', 'ow', 'o', 'oa']],
-  19: [['cool', 'oo', 'ou', 'u'], ['true', 'ue', 'oo', 'ew']],
-  20: [['seed', 'ee', 'ea', 'e'], ['peach', 'ea', 'ee', 'e']],
-  21: [['star', 'ar', 'or', 'a'], ['porch', 'or', 'ar', 'o']],
+  16: [['mail', 'ai', 'ay'], ['clay', 'ay', 'ai']],
+  17: [['sight', 'igh', 'ie'], ['tried', 'ie', 'igh']],
+  18: [['road', 'oa', 'ow'], ['show', 'ow', 'oa']],
+  19: [['cool', 'oo', 'ui', 'ue'], ['true', 'ue', 'oo', 'ui']],
+  20: [['seed', 'ee', 'ea', 'ey'], ['peach', 'ea', 'ee', 'ey']],
+  21: [['shout', 'ou', 'ow', 'or'], ['town', 'ow', 'ou', 'or']],
   22: [['skirt', 'ir', 'er', 'ur'], ['burn', 'ur', 'er', 'ir']],
   23: [['playing', 'ing', 's'], ['walking', 'ing', 's']],
-  24: [['claw', 'aw', 'au', 'air'], ['square', 'are', 'air', 'au']],
+  24: [['point', 'oi', 'oy', 'aw'], ['enjoy', 'oy', 'oi', 'air']],
   26: [['option', 'tion', 't', 'ing'], ['potion', 'tion', 't', 'ing']],
 };
 
@@ -252,13 +252,21 @@ function spellingTransferRounds(cycle) {
   });
 }
 
+function longVowelLessonForPlan(cycleNumber, check, checkRevision) {
+  return check && checkRevision < CYCLE_SPELLING_SCOPE_CHECK_REVISION
+    ? previousLongVowelCycle(cycleNumber)
+    : longVowelCycle(cycleNumber);
+}
+
 function spellingExtensionForPlan(cycle, check, checkRevision) {
-  if (cycle.cycleNumber === 16 && check && checkRevision < defaultCycleCheckRevision(16)) return undefined;
-  return cycleSpellingExtension(cycle.cycleNumber);
+  if (cycle.cycleNumber === 16 && check && checkRevision < CYCLE_16_ALL_CHECK_REVISION) return undefined;
+  return check && checkRevision < CYCLE_SPELLING_SCOPE_CHECK_REVISION
+    ? previousCycleSpellingExtension(cycle.cycleNumber)
+    : cycleSpellingExtension(cycle.cycleNumber);
 }
 
 export function buildCyclePracticePools(cycle, seed, check = false, checkRevision = defaultCycleCheckRevision(cycle.cycleNumber)) {
-  const lesson = longVowelCycle(cycle.cycleNumber);
+  const lesson = longVowelLessonForPlan(cycle.cycleNumber, check, checkRevision);
   const extension = spellingExtensionForPlan(cycle, check, checkRevision);
   const taught = cycleTaughtGraphemes(cycle), focus = lesson ? [] : cycleFocusGraphemes(cycle), coverage = cyclePictureCoverage();
   // Assessment keeps its assigned-target sampling contract. Practice reviews
@@ -472,7 +480,7 @@ export function cyclePracticeSemanticKey(round) {
 
 export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, { includeSpellingTransfer = true, checkRevision = defaultCycleCheckRevision(cycle?.cycleNumber) } = {}) {
   if (!cycle?.cycleNumber) return { rounds: [], unavailable: ['Cycle content'] };
-  const lesson = longVowelCycle(cycle.cycleNumber);
+  const lesson = longVowelLessonForPlan(cycle.cycleNumber, check, checkRevision);
   const extension = spellingExtensionForPlan(cycle, check, checkRevision);
   const stableSeed = `${seed}:${cycle.id}`;
   const pools = buildCyclePracticePools(cycle, check ? `${stableSeed}:pass:${pass}` : `${stableSeed}:inventory`, check, checkRevision);

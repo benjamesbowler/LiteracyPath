@@ -36,11 +36,11 @@ words come from `elSkillsBlockCycles.js`. Bold/marked words show sound examples
 and familiar sight words; sound examples can still need adult decoding help.
 Present emphasis respects its Monday/Tuesday sound and Wednesday/Thursday
 sight-word introduction schedule. Guided Reading uses the full week's words.
-Cycles 16–20 feature their long-vowel sound in the read-together passage.
-Examples include *gate* and *day*, *dry* and *right*, *cone* and *over*,
-*use* and *tube*, and *each*, *need* and *empty*. Present marks a sound word
-after the class has met that spelling. The story and questions stay together
-with their original recordings and art.
+Cycles 16, 17 and 20 mark examples from the week's assigned spellings:
+*gate*, *day* and *all*; *right*; and *each* and *need*. Present marks a
+sound example after the class has met that spelling. The reused stories in
+Cycles 18 and 19 use familiar sight-word marks and supported comprehension.
+All five stories retain their original questions, recordings and art.
 Support words and character names remain explicit. Neither emphasis nor a
 cycle number promises complete independent decodability.
 

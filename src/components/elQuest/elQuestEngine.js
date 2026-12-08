@@ -224,17 +224,16 @@ function buildVowelWordRounds(cycle, lesson) {
 // Keep the pictures in familiar, nameable vocabulary and contrast the
 // vowel wherever it occurs in the word.
 const VOWEL_HUNT_WORDS = {
-  A: ["cake", "gate", "plane", "train", "snail", "tray", "table"],
-  I: ["kite", "bike", "slide", "light", "night", "pie", "tie", "tiger", "spider"],
-  O: ["rope", "bone", "boat", "coat", "goat", "snow", "yellow"],
-  U: ["cube", "flute", "unicorn", "moon", "spoon", "fruit", "soup", "shoe"],
-  E: ["bee", "tree", "sheep", "leaf", "beach", "baby", "puppy", "key"]
+  A: ["cake", "gate", "plane", "train", "snail", "tray"],
+  I: ["light", "night", "bright", "pie", "tie"],
+  O: ["boat", "coat", "goat", "snow", "yellow"],
+  U: ["moon", "spoon", "food", "fruit", "blue", "glue"],
+  E: ["bee", "tree", "sheep", "leaf", "beach", "key", "monkey"]
 };
 const VOWEL_HUNT_FOILS = ["cat", "hat", "bed", "pen", "pig", "fish", "dog", "box", "cup", "sun", "duck", "mug"];
 
 function buildVowelHuntRounds(cycle, lesson) {
-  const models = lesson.vowel === "U" ? ["u_e", "oo"] : [lesson.spellings[0].audioKey];
-  const [audio, additionalAudio] = models.map(graphemeAudioPath);
+  const audio = graphemeAudioPath(lesson.spellings[0].audioKey);
   const instruction = ADVENTURE_MAP_INSTRUCTIONS[`longVowelPictures${lesson.vowel}`];
   const examples = new Set(readSpellingExamples(lesson).map(example => example.word));
   const targets = shuffleItems(VOWEL_HUNT_WORDS[lesson.vowel].filter(word => examples.has(word)).map(picturedWord).filter(Boolean));
@@ -250,7 +249,7 @@ function buildVowelHuntRounds(cycle, lesson) {
       prompt: instruction, instruction, topic: lesson.topic, soundLabel: lesson.soundLabel,
       targetGrapheme: `long-${lesson.vowel}`, targetKind: "long_vowel_sound", responseFormat: "heard_vowel_to_picture",
       objects, choices: objects.map(item => item.word), answer: words,
-      audio, additionalAudio, audioRequired: true, choiceStyle: "picture"
+      audio, audioRequired: true, choiceStyle: "picture"
     })];
   });
 }

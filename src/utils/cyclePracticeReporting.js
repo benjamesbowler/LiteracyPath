@@ -3,7 +3,7 @@ import { learningResponseEpisodes } from "./learningResponseState.js";
 import { learningModelLabel } from "./learningResponseAdapters.js";
 import { buildLearningEvidenceProfile } from "./learningEvidenceInsights.js";
 import { cyclePracticeDisplayTitle } from "./cycleTitles.js";
-import { cycleSpellingExtension } from "../data/cycleSpellingExtensions.js";
+import { cycleSpellingExtension, hasRevisedCycleSpellingExtension, previousCycleSpellingExtension } from "../data/cycleSpellingExtensions.js";
 import { longVowelCycle } from "../data/longVowelCycles.js";
 
 export function memberCyclePracticeTitle(member) {
@@ -13,8 +13,9 @@ export function memberCyclePracticeTitle(member) {
   const title = cyclePracticeDisplayTitle({ cycleNumber }, config.cycle_title || `Cycle ${cycleNumber}`);
   const result = member.cycle_practice_result;
   const lesson = longVowelCycle(cycleNumber);
+  const extension = cycleSpellingExtension(cycleNumber);
   const spellingConstruct = lesson ? "long_vowel_spelling_identification"
-    : cycleSpellingExtension(cycleNumber) ? "spelling_pattern_identification" : null;
+    : extension ? "spelling_pattern_identification" : null;
   if (!result || !spellingConstruct) return title;
   const hasSpellingCheck = result.checkedConstructs?.includes(spellingConstruct)
     || result.questionRecords?.some(row => row.construct === spellingConstruct);
@@ -22,6 +23,14 @@ export function memberCyclePracticeTitle(member) {
     const coversAllEnding = result.questionRecords?.some(row => row.construct === "spelling_pattern_identification" && row.targetSound === "all");
     const recordedTitle = coversAllEnding ? title : `Cycle ${cycleNumber}: ${lesson.topic}`;
     return hasSpellingCheck ? recordedTitle : `${recordedTitle} · Earlier review`;
+  }
+  if (hasRevisedCycleSpellingExtension(cycleNumber)) {
+    const previous = previousCycleSpellingExtension(cycleNumber);
+    const currentTargets = new Set(extension.spellings.map(card => card.spelling));
+    const earlierTargets = new Set(previous.spellings.map(card => card.spelling).filter(spelling => !currentTargets.has(spelling)));
+    if (result.questionRecords?.some(row => row.construct === spellingConstruct && earlierTargets.has(row.targetSound))) {
+      return `Cycle ${cycleNumber}: ${previous.cycleTitle}`;
+    }
   }
   return hasSpellingCheck ? title : `${title} · Earlier review`;
 }
