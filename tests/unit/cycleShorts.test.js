@@ -26,9 +26,21 @@ test('all 27 farm weeks have short connected texts and three evidenced four-choi
  assert.equal(cycleShortFor(0),null);assert.equal(cycleShortFor(28),null);
 });
 
-test('five existing comprehension passages retain every source word, choice and evidence sentence',()=>{
- const reused=CYCLE_SHORTS.filter(p=>p.sourcePassageId);assert.equal(reused.length,5);
- for(const p of reused){const source=COMPREHENSION_PASSAGES.find(s=>s.id===p.sourcePassageId);assert.equal(p.text,source.text);assert.equal(p.title,source.title);assert.deepEqual(p.questions.map(q=>({prompt:q.prompt,answer:q.answer,options:q.options,evidence:q.evidence})),source.questions.map(q=>({prompt:q.prompt,answer:q.answer,options:q.options,evidence:q.evidence})));}
+test('eight existing comprehension passages retain every source word, question, picture and recording', () => {
+ const reused = CYCLE_SHORTS.filter(passage => passage.sourcePassageId);
+ assert.equal(reused.length, 8);
+ const questions = passage => passage.questions.map(({ prompt, answer, options, evidence }) => ({ prompt, answer, options, evidence }));
+ for (const passage of reused) {
+  const source = COMPREHENSION_PASSAGES.find(item => item.id === passage.sourcePassageId);
+  assert.equal(passage.text, source.text);
+  assert.equal(passage.title, source.title);
+  assert.deepEqual(questions(passage), questions(source));
+  assert.match(cycleShortPicture(passage).src, new RegExp(passage.sourcePassageId));
+  assert.deepEqual(resolveComprehensionPassageAudio(passage), resolveComprehensionPassageAudio(source));
+  for (const [index, question] of passage.questions.entries()) {
+   assert.deepEqual(resolveComprehensionQuestionAudio(question), resolveComprehensionQuestionAudio(source.questions[index]));
+  }
+ }
 });
 
 test('word emphasis respects daily sight-word introductions and includes each week’s focus examples',()=>{
@@ -37,6 +49,29 @@ test('word emphasis respects daily sight-word introductions and includes each we
  assert.ok(!cycleShortLearningWords(CYCLE_SHORTS[0],'wednesday').includes('i'));
  assert.ok(cycleShortLearningWords(CYCLE_SHORTS[0],'thursday').includes('i'));
  for(const p of CYCLE_SHORTS)for(const target of p.targetWords)assert.ok(cycleShortLearningWords(p).includes(target.toLowerCase()));
+});
+
+test('long-vowel weeks use exact read-together stories and only mark patterns already taught', () => {
+ const examples = [
+  [16, 'muddy-gate', 'Long A sound', ['gate', 'space', 'day', 'way']],
+  [17, 'muddy-bench-picnic', 'Long I sound', ['dry', 'right']],
+  [18, 'muddy-cone-stack', 'Long O sound', ['cone', 'close', 'over']],
+  [19, 'muddy-cardboard-tube', 'Long U sound', ['use', 'tube']],
+  [20, 'muddy-ten-eggs', 'Long E sound', ['each', 'need', 'empty']]
+ ];
+ for (const [number, source, topic, words] of examples) {
+  const passage = cycleShortFor(number);
+  assert.equal(passage.sourcePassageId, source);
+  assert.ok(passage.focus.includes(topic));
+  assert.deepEqual(passage.targetWords, words);
+  const monday = cycleShortLearningWords(passage, 'monday');
+  assert.ok(words.some(word => monday.includes(word)), `Cycle ${number} has a taught long-vowel example on Monday`);
+  for (const word of words) assert.ok(cycleShortLearningWords(passage, 'friday').includes(word));
+ }
+ assert.ok(!cycleShortLearningWords(cycleShortFor(18), 'monday').includes('over'));
+ assert.ok(cycleShortLearningWords(cycleShortFor(18), 'tuesday').includes('over'));
+ assert.ok(!cycleShortLearningWords(cycleShortFor(20), 'monday').includes('empty'));
+ assert.ok(cycleShortLearningWords(cycleShortFor(20), 'tuesday').includes('empty'));
 });
 
 test('all 135 daily decks end with the matching complete story and its three unscored questions',()=>{

@@ -5,6 +5,7 @@ import ActivityButton from "../ActivityButton.jsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { elSkillsBlockCycles } from "../../data/elSkillsBlockCycles.js";
+import { longVowelCycle } from "../../data/longVowelCycles.js";
 import { saveStudentFocusCyclePracticeAttempt } from "../../data/studentFocusSessionCore.js";
 import { resolveCyclePracticeAudio, getCyclePracticeFeedbackAudio, getCyclePracticeWordAudio } from "./cyclePracticeAudio.js";
 import { CycleActivityRenderer, CycleIcon } from "./CycleActivityRenderer.jsx";
@@ -17,7 +18,7 @@ import { companionPortraitPath } from '../../data/companionArtwork.js';
 
 import "../../styles/cycle-practice.css";
 
-import { CYCLE_ACTIVITY_REVISION, CYCLE_PRACTICE_MINIMUM_SECONDS, CYCLE_PRACTICE_VERSION, CYCLE_PRACTICE_POLICY_VERSION, cycleQuestionRecord, summarizeCycleRecords, requiresCycleAudio } from "../../policy/cyclePracticePolicy.js";
+import { cycleActivityRevision, CYCLE_PRACTICE_MINIMUM_SECONDS, CYCLE_PRACTICE_VERSION, CYCLE_PRACTICE_POLICY_VERSION, cycleQuestionRecord, summarizeCycleRecords, requiresCycleAudio } from "../../policy/cyclePracticePolicy.js";
 import { LearningTeachingCard } from "../learning/LearningTeachingCard.jsx";
 import { createLearningResponseEpisode, commitLearningResponse, advanceLearningResponseReceipt, recordLearningGuidedAction, recordLearningGuidedStep, startLearningWithModel, selectFreshLearningTransfer, learningStimulusSignature, learningGuidedModelIsPlaced, learningResponseCompletionEvent } from "../../utils/learningResponseState.js";
 import { learningExpectedAnswer, objectLearningQuestion, usesLearningResponseEpisode } from "../../utils/learningResponseAdapters.js";
@@ -59,6 +60,8 @@ function CyclePracticeSession({
 }) {
   const cycleId = focusSession?.resolved_config?.cycle_id || assignedCycleId;
   const cycle = useMemo(() => cycleFromId(cycleId), [cycleId]);
+  const lesson = longVowelCycle(cycle?.cycleNumber);
+  const activityRevision = cycleActivityRevision(cycle?.cycleNumber);
   const sessionSeed = `${progressScopeKey}:${focusSession?.id || "preview"}`;
   const storageKey = cycleStorageKey(progressScopeKey, focusSession?.id, cycleId);
   const [state, setState] = useState(() => {
@@ -66,7 +69,7 @@ function CyclePracticeSession({
     mode: "practice", practiceIndex: 0, pass: 0, assessmentIndex: 0, practiceSeed: `${sessionSeed}:${createAttemptId()}`,
     assessmentRecords: [], practiceRecords: [], attempts: 0, pendingAttempt: null,
     result: null, paused: false, earnedCount: 0, startedAt: new Date().toISOString()
-    });
+    }, activityRevision);
     initial.attemptId ||= initial.pendingAttempt?.attemptId || createAttemptId();
     initial.storageUnavailable = initial.responseRecoveryIssue ? false : !writeCycleState(storageKey, initial);
     return initial;
@@ -399,7 +402,7 @@ function CyclePracticeSession({
       ...((current.learningResponses || []).some(event => event.learningEpisode?.guidedActions?.some(action => learningStimulusSignature(action.question) === learningStimulusSignature(responseRound))
         || (event.learningEpisode?.guidedActions?.length && event.learningEpisode?.responses?.some(response => response.presentationRole === "transfer" && learningStimulusSignature(response.question) === learningStimulusSignature(responseRound))))
         ? { independent: false, supportUsed: [...(outcome.evidence?.supportUsed || []), "recent_transfer_teaching"] } : {}),
-      practicePass: current.pass, activityRevision: CYCLE_ACTIVITY_REVISION,
+      practicePass: current.pass, activityRevision,
       activityCompleted: Boolean(outcome.correct && !outcome.partial)
     } }, { mode, attempts: episode?.role === "transfer" ? 1 : current.attempts, audioDelivery: audioDelivery.current });
     Object.assign(record, { collectionVersion: 2, responseTimeMs: usageResponseTime(progressScopeKey, teachingOwner),
@@ -488,7 +491,7 @@ function CyclePracticeSession({
     if (completed.completion?.supported && completed.guidedActions.length) {
       const question = completed.firstQuestion;
       const supportedRecord = cycleQuestionRecord(question, { correct: true, partial: completed.originalPartial, selected: completed.firstExpected, evidence: {
-        independent: false, supportUsed: ["worked_model_and_transfer"], practicePass: current.pass, activityRevision: CYCLE_ACTIVITY_REVISION,
+        independent: false, supportUsed: ["worked_model_and_transfer"], practicePass: current.pass, activityRevision,
         objectCorrect: Boolean(completed.originalObject), activityCompleted: !completed.originalPartial
       } }, { mode: "practice", attempts: 1, audioDelivery: "delivered" });
       records = [...records, { ...supportedRecord, presentationRole: "guided", answerEventId: completed.completion.rewardId }];
@@ -708,7 +711,7 @@ function CyclePracticeSession({
       <header className="cycle-practice-topbar">
         <div className="cycle-practice-topbar__identity">
           <span className="cycle-brand-mark" aria-hidden="true"><CycleIcon name="star" /></span>
-          <div><h1 data-child-title="">Cycle Practice</h1><span>Cycle {cycle.cycleNumber} · {studentName}</span></div>
+          <div><h1 data-child-title="">Cycle Practice</h1><span>Cycle {cycle.cycleNumber}{lesson ? ` · ${lesson.topic}` : ""} · {studentName}</span></div>
         </div>
         <div className="cycle-practice-topbar__round" data-child-progress="" aria-label={mode === "assessment" ? `Cycle Check, turn ${currentRoundNumber} of ${totalRounds}` : `${starsInSet} of 6 practice turns done in this trail`}>
           <div className="cycle-star-trail" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <CycleIcon key={i} name="star" className={i < starsInSet ? "is-earned" : ""} />)}</div>

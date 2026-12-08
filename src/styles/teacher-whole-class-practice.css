@@ -23,6 +23,12 @@
 .whole-class-instruction p {flex:1;min-width:200px;font:700 clamp(26px,2.2vw,38px)/1.4 'Andika',sans-serif;}
 .whole-class-cycle.cycle-practice-page {height:auto;min-height:480px;overflow:visible;background:white;padding:14px;}
 .whole-class-cycle .cycle-activity-space {min-height:420px;padding:20px;}
+.whole-class-vowel {display:grid;justify-items:center;gap:clamp(12px,3vh,24px);padding:clamp(12px,3vh,28px);}
+.whole-class-vowel .whole-class-instruction {width:100%;padding-block:0;}
+.whole-class-vowel-word {margin:0;font:750 clamp(44px,8vw,100px)/1.12 'Andika',sans-serif;}
+.whole-class-vowel-choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,24px);width:min(100%,760px);}
+.whole-class-vowel-choices .cycle-answer {padding:6px;border-radius:16px;font:750 clamp(25px,5vw,56px)/1.3 'Andika',sans-serif;}
+.whole-class-vowel .whole-class-answer {margin:0;padding-block:10px;}
 .whole-class-feedback,.whole-class-answer {padding:20px;border:3px solid #3454c8;border-radius:14px;font:700 clamp(24px,2.2vw,34px)/1.45 'Andika',sans-serif;}
 .whole-class-feedback.is-correct {border-color:#16703d;background:#e7f4e9;color:#126130;}
 .whole-class-feedback.is-incorrect {border-color:#b92e3e;background:#fff0f0;color:#a72032;}

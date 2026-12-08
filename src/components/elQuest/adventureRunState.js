@@ -30,9 +30,11 @@ export function correctionModelForOutcome(round = {}) {
     case "letterPair":
       return model(`Find ${round.partnerForm}.`, [round.modelForm, "→", round.partnerForm]);
     case "soundChoice":
+      if (round.variant === "longVowelSpelling") return model(`${target} spells the vowel sound in ${round.targetWord}.`, [round.targetWord, target]);
       return model(`Choose ${round.acceptedAnswers.join(" or ")}.`, round.acceptedAnswers);
     case "sceneHunt":
     case "pictureSearch":
+      if (round.variant === "longVowelHunt") return model(`Say each word. Listen for ${round.soundLabel}.`, matchingWords(round));
       return round.variant === 'wordMeaning' ? model(`Find the ${round.targetWord}.`, matchingWords(round))
         : round.endingUnit === 'chunk' ? model(`Find pictures with the ${target} ending.`, matchingWords(round))
         : model(`These pictures ${round.soundPosition === 'ending' ? 'end' : 'start'} with /${target}/.`, matchingWords(round));
@@ -62,10 +64,14 @@ export function feedbackForOutcome(round = {}, outcome = {}, attempt = 1) {
       return correct ? `${round.modelForm} and ${round.partnerForm} are the same letter.`
         : `${selected} is a different letter. Find the ${round.partnerForm === round.partnerForm.toUpperCase() ? "big" : "small"} ${furtherHelp ? round.partnerForm : target}.`;
     case "soundChoice":
+      if (round.variant === "longVowelSpelling") return correct ? `${target} spells the vowel sound in ${round.targetWord}.`
+        : `Listen to ${round.targetWord} again. ${furtherHelp ? `Find ${target}.` : "Look at the letters in the word."}`;
       return correct ? `${selected} matches the ${round.soundPosition === "end" ? "ending" : "sound"} you heard.`
         : `${selected} has a different sound. ${furtherHelp ? `Choose ${target}.` : "Listen again."}`;
     case "sceneHunt":
     case "pictureSearch": {
+      if (round.variant === "longVowelHunt") return correct ? `You found words with ${round.soundLabel}.`
+        : `Say ${selected} again. ${furtherHelp ? `Try ${matchingWords(round)[0]}.` : `Listen for ${round.soundLabel}.`}`;
       if (round.variant === 'wordMeaning') return correct ? `You found the ${round.targetWord}.`
         : `${selected} is a different picture. ${furtherHelp ? `Find the ${round.targetWord}.` : 'Listen again.'}`;
       if (round.endingUnit === 'chunk') return correct ? `You found the ${target} ending.`

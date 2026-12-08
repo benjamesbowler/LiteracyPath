@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { elSkillsBlockCycles } from '../../src/data/elSkillsBlockCycles.js';
 import { buildCyclePlan, cycleStorageKey } from '../../src/components/cycle-practice/cyclePracticeState.js';
-import { CYCLE_ACTIVITY_REVISION, CYCLE_PRACTICE_VERSION } from '../../src/policy/cyclePracticePolicy.js';
+import { cycleActivityRevision, CYCLE_ACTIVITY_REVISION, CYCLE_PRACTICE_VERSION } from '../../src/policy/cyclePracticePolicy.js';
 import { mkdir } from 'node:fs/promises';
 import { createCycleTraceModel } from '../../src/components/cycle-practice/cycleTraceRules.js';
 
@@ -34,7 +34,7 @@ async function start(page, cycle, match, { duration = 8, mode = 'practice', expe
       }
       pause() { clearTimeout(this.timer); this.paused = true; window.__touchAudio.active.delete(this.id); }
     };
-  }, { key, index, duration, mode, revision: CYCLE_ACTIVITY_REVISION, version: CYCLE_PRACTICE_VERSION });
+  }, { key, index, duration, mode, revision: cycleActivityRevision(cycle.cycleNumber), version: CYCLE_PRACTICE_VERSION });
   page.on('pageerror', error => { throw error; });
   await page.goto(`/preview/child-surfaces.html?surface=cycle-practice&cycle=${cycle.id}&motion=reduced`, { waitUntil: 'domcontentloaded' });
   if (!expectMediaFailure) await expect(page.locator(".cycle-play-overlay")).toHaveCount(0);
@@ -484,6 +484,26 @@ test('a Cycle Check answer is accepted while its instruction is still playing', 
   await expect.poll(async () => (await records()).length).toBe(1);
   expect((await records())[0].audioDelivery).not.toBe('delivered');
 });
+
+for (const [number, mode, word] of [[16, 'practice', 'cake'], [19, 'assessment', 'cube']]) {
+  test(`Cycle ${number} ${mode} records a long-vowel spelling response`, async ({ page }) => {
+    const cycle = cycles[number - 1];
+    const { round, records } = await start(page, cycle, current => current.variant === 'longVowelSpelling'
+      && (mode === 'assessment' ? current.targetGrapheme === 'u_e' : current.targetWord === word), { mode });
+    await ready(page);
+    await expect(page.locator('.cycle-vowel-word')).toHaveText(round.targetWord);
+    await expect(page.getByText('Listen for the vowel. Tap the spelling in the word.', { exact: true })).toBeVisible();
+    const visibleChoices = page.getByRole('group', { name: 'Choose a vowel spelling' });
+    await expect(visibleChoices.getByRole('button')).toHaveCount(3);
+    const clips = await page.evaluate(() => window.__touchAudio.played);
+    expect(clips.some(src => src.endsWith(round.soundAudio))).toBe(true);
+    expect(clips.some(src => src.endsWith(round.audio))).toBe(true);
+    await visibleChoices.getByRole('button', { name: round.answer, exact: true }).tap();
+    await expect.poll(async () => (await records())[0]?.targetSound).toBe(round.answer);
+    expect((await records())[0]).toMatchObject({ audioDelivery: 'delivered', mode,
+      construct: 'long_vowel_spelling_identification', responseStatus: 'correct' });
+  });
+}
 
 for (const cycle of cycles) {
   const family = families[(cycle.cycleNumber - 1) % families.length];

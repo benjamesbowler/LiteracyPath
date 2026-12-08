@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { elSkillsBlockCycles } from '../../src/data/elSkillsBlockCycles.js';
+import { longVowelCycle, longVowelSpellingAppearsInWord } from '../../src/data/longVowelCycles.js';
 import {
   buildCyclePracticePlan, buildCyclePracticePools, cyclePictureCoverage, cycleWordAudio,
   cycleFocusGraphemes, cycleTaughtGraphemes, cycleSoundMatches, cycleSoundsEquivalent,
@@ -42,7 +43,7 @@ test('every numbered cycle has six meaningful actions, all focus sounds, and its
 
 test('every authored question and picture choice uses real local media and a recorded exact instruction', () => {
   for (const cycle of cycles) for (const rows of Object.values(buildCyclePracticePools(cycle, 'media'))) for (const round of rows) {
-    assert.ok(exists(round.image), `${round.id}: missing image ${round.image}`);
+    if (round.variant !== 'longVowelSpelling') assert.ok(exists(round.image), `${round.id}: missing image ${round.image}`);
     assert.ok(exists(round.audio), `${round.id}: missing word recording ${round.audio}`);
     assert.equal(round.audioRequired, true);
     const resolved = resolveCyclePracticeAudio(round);
@@ -139,9 +140,41 @@ test('complete semantic decks are deterministic, rotate after exhaustion, and ch
     for (let i = 1; i < Math.min(36, first.rounds.length); i++) assert.notEqual(first.rounds[i].mechanicId, first.rounds[i - 1].mechanicId);
     const check = buildCyclePracticePlan(cycle, 'resume', 0, true);
     assert.ok(check.rounds.every(round => round.checkEligible && round.mechanicId !== 'letterTrace' && round.variant !== 'highFrequency'));
-    for (const focus of cycleFocusGraphemes(cycle)) assert.ok(check.rounds.some(round => round.targetGrapheme === focus));
+    if (!longVowelCycle(cycle.cycleNumber)) {
+      for (const focus of cycleFocusGraphemes(cycle)) assert.ok(check.rounds.some(round => round.targetGrapheme === focus));
+    }
     assert.equal(new Set(check.rounds.map(round => round.id)).size, check.rounds.length);
     for (const word of cycle.highFrequencyWords) assert.ok(check.rounds.some(round => round.variant === 'wordListen' && round.targetWord === word.toLowerCase()), `${cycle.id}: assess heard print form ${word}`);
+  }
+});
+
+test('Cycles 16–20 introduce and assess every recorded long vowel spelling in words', () => {
+  for (const cycle of cycles.slice(15, 20)) {
+    const lesson = longVowelCycle(cycle.cycleNumber);
+    const patterns = new Map(lesson.spellings.map(pattern => [pattern.spelling, pattern.words]));
+    const expected = [...patterns.keys()].sort();
+    const prompt = round => round.variant === 'longVowelSpelling';
+    for (const seed of ['opening', 'fresh words']) {
+      const practice = buildCyclePracticePlan(cycle, seed);
+      assert.equal(practice.rounds[0].variant, 'longVowelSpelling');
+      const early = practice.rounds.slice(0, 36).filter(prompt);
+      assert.deepEqual([...new Set(early.map(round => round.answer))].sort(), expected);
+      assert.deepEqual(practice.blueprint.requiredCoverageTags.filter(tag => tag.startsWith('focus:')).sort(),
+        expected.map(pattern => `focus:long-vowel:${pattern}`));
+      const check = buildCyclePracticePlan(cycle, seed, 0, true).rounds.filter(prompt);
+      assert.deepEqual([...new Set(check.map(round => round.answer))].sort(), expected);
+      for (const round of [...early, ...check]) {
+        assert.ok(patterns.get(round.answer).includes(round.model));
+        assert.equal(round.variant, 'longVowelSpelling');
+        assert.equal(round.checkEligible, true);
+        assert.equal(round.audioRequired, true);
+        assert.equal(round.audio, cycleWordAudio(round.model));
+        assert.ok(exists(round.soundAudio), `${cycle.id}: missing exact sound model for ${round.model}`);
+        assert.equal(round.choices.filter(choice => choice.value === round.answer).length, 1);
+        assert.equal(round.choices.length, 3);
+        assert.ok(round.choices.every(choice => choice.value === round.answer || !longVowelSpellingAppearsInWord(choice.value, round.model)));
+      }
+    }
   }
 });
 
@@ -337,7 +370,7 @@ test('early cycles mix every taught sound into the opening activities with varie
   }
 });
 
-test('all 27 Cycle Check decks retain a stable contract after direct-activity and picture corrections', () => {
+test('Cycle Checks outside the long vowel weeks keep their existing decks', () => {
   // A new shared Mock MAP recording must not silently change the vocabulary
   // underlying this existing Cycle revision's saved seeded plans.
   assert.ok(exists(cycleWordAudio('skunk')), 'shared skunk recording remains available');
@@ -347,9 +380,10 @@ test('all 27 Cycle Check decks retain a stable contract after direct-activity an
   // media validity are checked above; pin this corrected check selection.
   // Final-phoneme exceptions and /kw/, /ks/ overlaps remove false-negative
   // distractors. The assigned target scope and independent check stay fixed.
-  const hashes = cycles.map(cycle => createHash('sha256').update(JSON.stringify(buildCyclePracticePlan(cycle, 'check-contract', 0, true).rounds)).digest('hex'));
+  const hashes = cycles.filter(cycle => !longVowelCycle(cycle.cycleNumber))
+    .map(cycle => createHash('sha256').update(JSON.stringify(buildCyclePracticePlan(cycle, 'check-contract', 0, true).rounds)).digest('hex'));
   // The beginner vocabulary revision removes niche targets and distractors.
   // Recovery tests keep pending saves and completed results unchanged.
   // Earlier image repairs remain selected through the same media resolver.
-  assert.equal(createHash('sha256').update(hashes.join('|')).digest('hex'), '7ea3e3a767b96be1c01030701c8e4c3f51abe437785d9c1279be982075e9b3e1');
+  assert.equal(createHash('sha256').update(hashes.join('|')).digest('hex'), '6e5befaa8e2a7eaeb7fd881debdd639dacc7117c5d3fbe2416784b5bdb63cc80');
 });

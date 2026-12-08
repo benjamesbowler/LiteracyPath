@@ -8,6 +8,8 @@ import {
   stationsForCycle
 } from "../../src/components/elQuest/elQuestEngine.js";
 import { elSkillsBlockCycles } from "../../src/data/elSkillsBlockCycles.js";
+import { longVowelCycle } from "../../src/data/longVowelCycles.js";
+import { resolveAdventureRoundAudio } from "../../src/components/elQuest/adventureRoundAudio.js";
 import { taughtCycleGraphemes, taughtCycleHighFrequencyWords } from "../../src/utils/cyclePracticeVariation.js";
 
 const cycles = elSkillsBlockCycles.filter(cycle => cycle.cycleNumber);
@@ -57,6 +59,45 @@ test("the public check builder returns the balanced blueprint rounds", () => {
   for (const cycle of cycles) {
     const seed = `public-check:${cycle.id}`;
     assert.deepEqual(buildStationRounds(cycle, "check", { seed }), buildCycleQuestBlueprint(cycle, 10, { seed }).rounds);
+  }
+});
+
+test("Cycles 16–20 practise their spellings in actual words and recognise vowels in picture words", () => {
+  for (const cycle of cycles.filter(item => longVowelCycle(item.cycleNumber))) {
+    const lesson = longVowelCycle(cycle.cycleNumber);
+    const examples = new Map(lesson.spellings.map(({ spelling, words }) => [spelling, words]));
+    const expected = new Set(examples.keys());
+    const options = { seed: `long-vowels:${cycle.id}` };
+    assert.deepEqual(stationsForCycle(cycle).slice(0, 3).map(station => station.id), ["sounds", "hunt", "quick"]);
+    const newRounds = buildStationRounds(cycle, "sounds", options).filter(round => round.variant === "longVowelSpelling");
+    assert.deepEqual(new Set(newRounds.map(round => round.targetGrapheme)), expected, cycle.id);
+    const mixed = buildCycleQuestBlueprint(cycle, 10, options).rounds;
+    assert.deepEqual(new Set(mixed.filter(round => round.variant === "longVowelSpelling").map(round => round.targetGrapheme)), expected, cycle.id);
+    assert.ok(mixed.some(round => round.variant === "longVowelWord"), cycle.id);
+    assert.ok(mixed.some(round => round.variant === "longVowelHunt"), cycle.id);
+    for (const round of newRounds) {
+      assert.ok(examples.get(round.answer).includes(round.targetWord));
+      assert.deepEqual(round.acceptedAnswers, [round.answer]);
+      assert.ok(round.choices.length >= 2);
+      for (const choice of round.choices.filter(choice => choice !== round.answer)) {
+        assert.ok(expected.has(choice));
+        if (!choice.includes("_")) assert.ok(!round.targetWord.includes(choice), `${round.targetWord} has overlapping foil ${choice}`);
+      }
+      assert.deepEqual(resolveAdventureRoundAudio(round).targetAudio, [round.audio]);
+    }
+    const pictureTargets = new Set([...examples.values()].flat());
+    for (const round of buildStationRounds(cycle, "hunt", options)) {
+      assert.equal(round.variant, "longVowelHunt");
+      assert.ok(round.objects.every(item => item.matches === pictureTargets.has(item.word)));
+      assert.equal(round.objects.filter(item => item.matches).length, 2);
+      assert.equal(resolveAdventureRoundAudio(round).targetAudio.length, lesson.vowel === "U" ? 2 : 1);
+    }
+    for (const round of buildStationRounds(cycle, "quick", options).filter(round => round.variant === "longVowelWord")) {
+      assert.ok(examples.get(round.targetGrapheme).includes(round.targetWord));
+      assert.ok(round.choices.includes(round.targetWord));
+      assert.equal(new Set(round.choices).size, 3);
+      assert.deepEqual(resolveAdventureRoundAudio(round).targetAudio, [round.audio]);
+    }
   }
 });
 

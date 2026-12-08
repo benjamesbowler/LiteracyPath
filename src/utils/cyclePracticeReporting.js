@@ -3,12 +3,17 @@ import { learningResponseEpisodes } from "./learningResponseState.js";
 import { learningModelLabel } from "./learningResponseAdapters.js";
 import { buildLearningEvidenceProfile } from "./learningEvidenceInsights.js";
 import { cyclePracticeDisplayTitle } from "./cycleTitles.js";
+import { longVowelCycle } from "../data/longVowelCycles.js";
 
 export function memberCyclePracticeTitle(member) {
   const config = member?.resolved_config || {};
-  return config.cycle_id || config.cycle_number
-    ? cyclePracticeDisplayTitle({ cycleNumber: config.cycle_number || Number(config.cycle_id?.replace("cycle-", "")) }, config.cycle_title || `Cycle ${config.cycle_number || Number(config.cycle_id?.replace("cycle-", ""))}`)
-    : "Cycle not recorded";
+  if (!config.cycle_id && !config.cycle_number) return "Cycle not recorded";
+  const cycleNumber = config.cycle_number || Number(config.cycle_id?.replace("cycle-", ""));
+  const title = cyclePracticeDisplayTitle({ cycleNumber }, config.cycle_title || `Cycle ${cycleNumber}`);
+  const result = member.cycle_practice_result;
+  const hasVowelCheck = result?.checkedConstructs?.includes("long_vowel_spelling_identification")
+    || result?.questionRecords?.some(row => row.construct === "long_vowel_spelling_identification");
+  return result && longVowelCycle(cycleNumber) && !hasVowelCheck ? `${title} · Earlier review` : title;
 }
 
 export function sessionCyclePracticeTitle(members = []) {

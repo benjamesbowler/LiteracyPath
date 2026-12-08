@@ -1,12 +1,6 @@
-// One source of truth for how a teaching cycle is named on screen — the Present
-// picker, the teacher context bar and the deck's own rail and cover.
-//
-// The curriculum data titles only a handful of cycles ("Cycle 1: Meet A and M",
-// "Cycle 8: B and W"); every other row carries a bare "Cycle 2", which told a
-// teacher nothing about what the cycle covers. The topic is DERIVED here from
-// the cycle's own focus graphemes — the curriculum data is never edited to
-// carry a label.
+import { longVowelCycle } from "../data/longVowelCycles.js";
 
+// Explicit curriculum titles take precedence over topics derived from cards.
 const ASSESSMENT_WEEK_TITLES = Object.freeze({
   "boy-assessment": "Beginning of year assessment",
   "moy-assessment": "Middle of year assessment",
@@ -109,12 +103,12 @@ export function cyclePickerTitle(cycle = {}) {
   return `Cycle ${cycle.cycleNumber}: ${cycleTopic(cycle)}`;
 }
 
-// Practice contains word and sound games, even when the formal teaching cycle
-// has a different classroom presentation title.
+// Use the current teaching topic even if a saved assignment has an older title.
 export function cyclePracticeDisplayTitle(cycle = {}, fallbackTitle = cyclePickerTitle(cycle)) {
-  return Number(cycle?.cycleNumber) === 27
-    ? "Cycle 27: Word and sound review"
-    : fallbackTitle;
+  const number = Number(cycle?.cycleNumber);
+  const lesson = longVowelCycle(number);
+  if (lesson) return `Cycle ${number}: ${lesson.topic}`;
+  return number === 27 ? "Cycle 27: Word and sound review" : fallbackTitle;
 }
 
 // The label every cycle picker shows: "Cycle 2 · Tt and Ss", never a bare

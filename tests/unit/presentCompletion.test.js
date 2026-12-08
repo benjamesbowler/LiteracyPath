@@ -53,7 +53,8 @@ test('each presentation opens with a rotating taught recap and meaningful record
   assert.equal(recap.index,0,'The cumulative recap opens the presentation');
   assert.equal(deck.slideIndex.filter(item=>item.cls==='p-letter-review').length,1);
   for(const card of recap.reviewItems){
-   if(card.target.length===1||card.target==='qu')assert.ok(card.imagePath&&card.anchorAudio,`${n} ${day}: ${card.target}`);
+   if (!card.longVowel && (card.target.length === 1 || card.target === 'qu')) assert.ok(card.imagePath && card.anchorAudio, `${n} ${day}: ${card.target}`);
+   if (card.longVowel) assert.ok(card.anchorWord && card.anchorAudio, `${n} ${day}: ${card.target} long ${card.longVowel}`);
    if(card.imagePath){assert.ok(recap.media.some(item=>item.src===card.imagePath&&item.required&&item.meaning===card.anchorWord));assert.ok(fs.existsSync(publicFile(card.imagePath)));}
    if(card.anchorAudio)assert.ok(recap.audioRoles.some(item=>item.src===card.anchorAudio&&item.transcript===card.anchorWord));
   }
@@ -67,7 +68,9 @@ test('each presentation opens with a rotating taught recap and meaningful record
 test('th review offers its voiced and unvoiced recordings, with truthful child-reading support',()=>{
  const early=buildCyclePresentation('cycle-1',{day:'monday'}).manifest.slides.find(item=>item.construct==='supported-shared-reading');
  assert.equal(early.readingPurpose,'supported-shared-reading');
- const late=buildCyclePresentation('cycle-19',{day:'thursday'});
+ const laterWeek=days.map(day=>buildCyclePresentation('cycle-16',{day}));
+ const late=laterWeek.find(deck=>deck.html.includes('data-sound-variant="th-unvoiced"'));
+ assert.ok(late, "Last week’s taught th appears in cumulative recall");
  assert.equal(late.manifest.slides.find(item=>item.construct==='supported-shared-reading').readingPurpose,'supported-shared-reading');
  for(const value of ['th-voiced','th-unvoiced'])assert.match(late.html,new RegExp(`data-sound-variant="${value}"`));
  assert.ok(late.manifest.slides.every(item=>item.media.filter(media=>media.required).every(media=>media.src)));

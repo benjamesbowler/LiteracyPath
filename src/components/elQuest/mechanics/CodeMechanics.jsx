@@ -92,6 +92,7 @@ export function SoundChoiceMechanic({
   reducedMotion
 }) {
   const [soundState, setSoundState] = useRoundState(round, createSoundChoiceState);
+  const vowelSpelling = round.variant === "longVowelSpelling";
 
   function handleSelect(choice) {
     if (disabled || soundState.committed) return;
@@ -101,8 +102,8 @@ export function SoundChoiceMechanic({
     onCommit?.({
       ...result.outcome,
       feedback: result.outcome.correct
-        ? `${choice} matches the sound.`
-        : `${choice} is not the sound. Listen again and choose another tile.`
+        ? vowelSpelling ? `${choice} spells the vowel sound in ${round.targetWord}.` : `${choice} matches the sound.`
+        : vowelSpelling ? `Look for the letters that spell the vowel in ${round.targetWord}.` : `${choice} is not the sound. Listen again and choose another tile.`
     });
   }
 
@@ -111,9 +112,9 @@ export function SoundChoiceMechanic({
       className="am-code-stage am-sound-choice"
       data-mechanic-stage="sound-choice"
       data-reduced-motion={reducedMotion ? "true" : "false"}
-      aria-label="Choose the matching sound"
+      aria-label={vowelSpelling ? "Choose the vowel spelling" : "Choose the matching sound"}
     >
-
+      {vowelSpelling && <div className="am-simple-target-letters"><span>{round.targetWord}</span></div>}
       <div className="am-sound-choice__tiles" role="group" aria-label="Spelling choices">
         {round.choices.map(choice => (
           <ActivityButton

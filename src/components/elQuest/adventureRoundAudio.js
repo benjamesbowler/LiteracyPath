@@ -14,9 +14,15 @@ export const ADVENTURE_MAP_INSTRUCTIONS = Object.freeze({
   soundChoice: "Listen. Choose the letter for this sound.",
   soundChoiceTeam: "Listen. Choose the letter team for this sound.",
   soundChoiceEnding: "Choose the ending letters.",
+  vowelSpelling: "Which letters spell the vowel sound in the word you hear?",
   sceneHunt: "Find the picture that starts with this sound.",
   sceneHuntEnding: "Listen. Tap the picture that ends with this sound.",
   sceneHuntEndingChunk: "Listen. Tap the picture with this ending.",
+  longVowelPicturesA: "Choose all the pictures with a long A sound.",
+  longVowelPicturesE: "Choose all the pictures with a long E sound.",
+  longVowelPicturesI: "Choose all the pictures with a long I sound.",
+  longVowelPicturesO: "Choose all the pictures with a long O sound.",
+  longVowelPicturesU: "Choose all the pictures with a long U sound.",
   pictureMeaning: "Listen. Tap the picture.",
   wordMemory: "Turn over two cards. Find the matching words.",
   sightWordChoice: "Listen. Tap the word.",
@@ -71,7 +77,8 @@ export function resolveAdventureRoundAudio(round = {}) {
       );
     case "soundChoice":
       return result(
-        round.soundPosition === "end"
+        round.variant === "longVowelSpelling" ? ADVENTURE_MAP_INSTRUCTIONS.vowelSpelling
+          : round.soundPosition === "end"
           ? ADVENTURE_MAP_INSTRUCTIONS.soundChoiceEnding
           : String(round.targetGrapheme || round.answer || "").length > 1
           ? ADVENTURE_MAP_INSTRUCTIONS.soundChoiceTeam
@@ -79,6 +86,7 @@ export function resolveAdventureRoundAudio(round = {}) {
         [round.audio]
       );
     case "sceneHunt":
+      if (round.variant === "longVowelHunt") return result(round.instruction, [round.audio, round.additionalAudio]);
       return result(round.variant === 'wordMeaning' ? ADVENTURE_MAP_INSTRUCTIONS.pictureMeaning
         : round.endingUnit === 'chunk' ? ADVENTURE_MAP_INSTRUCTIONS.sceneHuntEndingChunk
         : round.soundPosition === 'ending' ? ADVENTURE_MAP_INSTRUCTIONS.sceneHuntEnding

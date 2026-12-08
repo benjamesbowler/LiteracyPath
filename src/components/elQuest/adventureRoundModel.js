@@ -11,6 +11,10 @@ export const ADVENTURE_MECHANIC_IDS = Object.freeze([
   "pictureSearch"
 ]);
 
+export function isAdventureHighFrequencyWordRound(round) {
+  return round.mechanicId === "sightWordChoice" && round.targetKind === "high_frequency_word";
+}
+
 const MULTI_LETTER_GRAPHEMES = Object.freeze([
   "sh", "ch", "th", "wh", "ck", "ng", "ff", "ss", "zz", "ll"
 ]);

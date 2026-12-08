@@ -9,6 +9,16 @@ longer uses the Adventure Map's memory, gate, poem or confirmation mechanics.
 All cycle pickers, presentations and live session labels call Cycle 27
 "Word and sound review". Its stored cycle assignment remains cycle-27.
 
+The Cycles whole-class activity for Cycles 16–20 opens on the week's long-vowel
+spellings using the examples in `longVowelCycles.js`. The original whole-class
+activities are available as earlier review. Assigned practice teaches each
+spelling in a real word alongside cumulative review. Cycle Check samples each
+taught spelling using the declared `long_vowel_spelling_identification`
+construct. The scoped activity revision is `cycle-play-long-vowel-spellings-2026-12`.
+Older unfinished decks for those five cycles restart against the current
+activities with their earlier evidence retained. Completed and pending-save
+attempts keep their original records.
+
 ## Learning through play
 
 All 27 numbered cycles use the taught sounds, patterns and words from

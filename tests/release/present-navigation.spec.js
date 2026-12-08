@@ -71,3 +71,34 @@ test("phone layout keeps native lesson controls large and avoids horizontal clip
     expect(fit.undersized, String(title)).toEqual([]);
   }
 });
+
+test("Present compares Cycle 16 spellings and fits Cycle 20 spelling practice on a phone", async ({ page }) => {
+  for (const { cycle, day, vowel, spellings, example } of [
+    { cycle: "cycle-16", day: "monday", vowel: "A", spellings: ["a_e", "ai", "ay", "a"], example: "cake" },
+    { cycle: "cycle-20", day: "tuesday", vowel: "E", spellings: ["y", "ey", "ie", "ei", "eo"], example: "key" }
+  ]) {
+    const projector = await openLesson(page, cycle, day);
+    if (vowel === "E") await projector.setViewportSize({ width: 390, height: 844 });
+    await projector.evaluate(() => { document.documentElement.requestFullscreen = undefined; });
+    const start = projector.getByRole("dialog", { name: new RegExp(`Long ${vowel} sound`) });
+    await expect(start).toBeVisible();
+    await start.getByRole("button", { name: "Start presentation" }).click();
+    await projector.getByRole("button", { name: "Choose a slide" }).click();
+    await projector.getByRole("dialog", { name: "Choose a slide" })
+      .getByRole("button", { name: new RegExp(`Long ${vowel} sound · Spelling patterns$`) }).click();
+    const slide = projector.locator(".p-long-vowel-focus.active");
+    await expect(slide).toBeVisible();
+    expect(await slide.locator("[data-vowel-spelling]").evaluateAll(rows => rows.map(row => row.dataset.vowelSpelling))).toEqual(spellings);
+    const exampleCue = slide.getByRole("button", { name: `Hear ${example}` });
+    await expect(exampleCue).toBeVisible();
+    if (vowel === "A") await expect(exampleCue.locator("mark")).toHaveText(["a", "e"]);
+    const recording = await exampleCue.getAttribute("data-play");
+    expect((await page.request.get(recording)).headers()["content-type"]).toMatch(/audio/);
+    await exampleCue.click();
+    if (vowel === "E") {
+      expect(await slide.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
+      expect((await exampleCue.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    }
+    await projector.close();
+  }
+});

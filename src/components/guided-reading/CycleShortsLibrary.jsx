@@ -28,7 +28,7 @@ export default function CycleShortsLibrary({teacher=false,scope='cycle-shorts',c
   {(!selected||teacher)&&<nav aria-label="Cycle Shorts navigation"><button className="rc-back" onClick={selected?returnToShorts:onBack}>← {selected?'All Cycle Shorts':'Back to Guided Reading'}</button></nav>}
   {!selected?<>
    {teacher?<TeacherPageHeader title="Cycle Shorts" eyebrow="Guided Reading · Sunny Meadow Farm" description="One short read-together story and three questions for each cycle."/>:<header className="rc-heading"><h1 ref={heading} tabIndex={-1} data-child-title="">Cycle Shorts</h1><p data-child-instruction="">Read a farm story together. Talk about what happened.</p></header>}
-   {teacher&&<p className="rc-note">Bold words practise familiar sight words and the week’s sounds. Read names and other words together. These stories are supported reading.</p>}
+   {teacher&&<p className="rc-note">Bold words review familiar sounds and sight words. Read names and other words together. These stories are supported reading.</p>}
    <p className="rc-count" role="status" data-child-progress="">{CYCLE_SHORTS.length} cycle stories</p>
    <div ref={catalogue} className="rc-catalogue" role="group" aria-label="Choose a Cycle Short" data-child-choices="">
     {(teacher?passages:visibleItems).map((p,i)=>{

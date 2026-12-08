@@ -18,13 +18,14 @@ mastery is assigned. These are supported reading resources rather than new
 A–H catalogue books or synchronized class sessions.
 
 `src/content/cycle-shorts/passages.js` owns the 27-week selection and new text.
-Five existing passage/question sets are reused unchanged: `muddy-pot-lid`
-(cycle 14), `muddy-tub-boats` (19), `muddy-ten-eggs` (20), `muddy-ring` (23) and
-`muddy-mat` (25). Their existing story scenes are reused only with the same
-complete text. Twenty-two new passages fill curriculum gaps; each has its own clean cartoon
-three-panel comic showing the story’s events. Present shows the same picture
-on the reading slide and all three question slides. Guided Reading uses the
-same source-text-checked picture resolver, replacing the old character-only
+Eight existing passage and question sets are reused verbatim. The selections
+are `muddy-pot-lid` (14), `muddy-gate` (16), `muddy-bench-picnic` (17),
+`muddy-cone-stack` (18), `muddy-cardboard-tube` (19), `muddy-ten-eggs` (20),
+`muddy-ring` (23) and `muddy-mat` (25). They use their exact existing Leda
+recordings and illustrations. The other 19 passages have original classroom
+comics showing their story events. Present shows the same picture on the
+reading slide and all three question slides. Guided Reading uses the same
+source-text-checked picture resolver, replacing the old character-only
 portrait. Pictures provide supported ESL comprehension, not independent decoding
 evidence. A failed image offers retry while the complete text remains available. All remain
 in Sunny Meadow Farm; no Dino or Moonwood cast is introduced.
@@ -35,6 +36,11 @@ words come from `elSkillsBlockCycles.js`. Bold/marked words show sound examples
 and familiar sight words; sound examples can still need adult decoding help.
 Present emphasis respects its Monday/Tuesday sound and Wednesday/Thursday
 sight-word introduction schedule. Guided Reading uses the full week's words.
+Cycles 16–20 feature their long-vowel sound in the read-together passage.
+Examples include *gate* and *day*, *dry* and *right*, *cone* and *over*,
+*use* and *tube*, and *each*, *need* and *empty*. Present marks a sound word
+after the class has met that spelling. The story and questions stay together
+with their original recordings and art.
 Support words and character names remain explicit. Neither emphasis nor a
 cycle number promises complete independent decodability.
 
@@ -67,10 +73,12 @@ Visual-baseline runners and the shared CI browser job are pinned to Ubuntu 24.04
 prompts. `docs/content/cycle-short-images/provenance.json` records source and
 accepted asset hashes, character reference, tool and actual visual inspection.
 `tools/generateCycleShortPictures.mjs <sources.json>` encodes accepted built-in
-image outputs and derives lean runtime metadata; `--check` decodes all 22 new
+image outputs and derives lean runtime metadata; `--check` decodes the 19 active authored
 comics and rejects stale text, prompts, references or bytes. Existing reused
 passages keep their comprehension picture provenance. New story pictures are
-stored under `/images/comprehension/cycle-shorts/`.
+stored under `/images/comprehension/cycle-shorts/`. The earlier Cycle 16–18
+comics stay at their released paths for cached lessons and retain their
+generation provenance.
 
 Cycles 6, 7 and 24 retain their illustrated sequences after the November 11
 wording revisions. The provenance file keeps the original generation text and

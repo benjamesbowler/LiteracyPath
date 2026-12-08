@@ -1,4 +1,5 @@
 import { availableWorksheetTypes, WORKSHEET_TYPES } from "./worksheetBuilder.js";
+import { longVowelCycle } from "../../data/longVowelCycles.js";
 
 // A suggestion chooses an existing recipe; it never changes its taught-content
 // pool or treats a printed practice sheet as assessment evidence.
@@ -6,6 +7,7 @@ export function suggestWorksheetActivity({ cycle, focusId = "" } = {}) {
   if (!cycle) return null;
   const available = new Set(availableWorksheetTypes(cycle));
   const focus = String(focusId).toLowerCase().replace(/[_-]/g, " ");
+  const longVowel = longVowelCycle(cycle.cycleNumber);
   const letters = (cycle.focusLetters?.length ? cycle.focusLetters : cycle.reviewLetters || [])
     .map(item => item.grapheme).filter(Boolean).join(", ");
   const words = (cycle.highFrequencyWords || []).join(", ");
@@ -13,7 +15,7 @@ export function suggestWorksheetActivity({ cycle, focusId = "" } = {}) {
     ...(/sight|high frequency|heart word/.test(focus) ? ["sightWords"] : []),
     ...(/handwriting|letter formation|letter name/.test(focus) ? ["letterFormation"] : []),
     ...(/sentence|composition/.test(focus) ? ["sentenceBuilder"] : []),
-    ...(/fluency|pattern/.test(focus) ? ["patternFluency"] : []),
+    ...(/fluency|pattern/.test(focus) || longVowel ? ["patternFluency"] : []),
     ...(/blend|spell|segment|decod|word/.test(focus) ? ["wordBuilding"] : []),
     ...(cycle.cycleNumber >= 25 ? ["patternFluency"] : []),
     ...(!cycle.focusLetters?.length && words ? ["sightWords"] : []),
@@ -23,9 +25,11 @@ export function suggestWorksheetActivity({ cycle, focusId = "" } = {}) {
   if (!type) return null;
   const reason = {
     wordBuilding: `Build and spell words with pictures and spellings taught through Cycle ${cycle.cycleNumber}.`,
-    letterFormation: `Practise this cycle’s ${cycle.focusLetters?.length ? "focus" : "review"} letters and spellings: ${letters}.`,
+    letterFormation: `Practise ${cycle.focusLetters?.length && !longVowel ? "this cycle’s focus" : "familiar"} letters and spellings: ${letters}.`,
     sightWords: `Read and write this cycle’s high-frequency words: ${words}.`,
-    patternFluency: `Read and write the sound patterns practised in Cycle ${cycle.cycleNumber}.`,
+    patternFluency: longVowel
+      ? `Read and write different spellings for ${longVowel.soundLabel}.`
+      : `Read and write the sound patterns practised in Cycle ${cycle.cycleNumber}.`,
     sentenceBuilder: `Build sentences from Cycle ${cycle.cycleNumber} content, with a model before independent writing.`
   }[type];
   return { type, label: WORKSHEET_TYPES.find(item => item.id === type).label, reason, cycleId: cycle.id };

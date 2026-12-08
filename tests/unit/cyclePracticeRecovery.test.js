@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { restoreCyclePracticeSession } from "../../src/components/cycle-practice/cyclePracticeRecovery.js";
-import { CYCLE_ACTIVITY_REVISION } from "../../src/policy/cyclePracticePolicy.js";
+import { CYCLE_ACTIVITY_REVISION, cycleActivityRevision } from "../../src/policy/cyclePracticePolicy.js";
 
 function freshSession() {
   return { mode: "practice", practiceIndex: 0, assessmentIndex: 0, pass: 0,
@@ -76,4 +76,20 @@ test("current-revision recovery preserves progress and its retained earlier sour
     previousContentSession: { attemptId: "retained-old-session" },
     practiceRecords: [{ questionId: "current-item", selected: "m" }], clock: { activePracticeSeconds: 612 } });
   assert.equal(restoreCyclePracticeSession(saved, freshSession()), saved);
+});
+
+test("the long-vowel revision restarts only affected unfinished decks and keeps frozen saves", () => {
+  const saved = { ...freshSession(), activityRevision: CYCLE_ACTIVITY_REVISION, practiceIndex: 8 };
+  assert.equal(restoreCyclePracticeSession(saved, freshSession(), cycleActivityRevision(15)), saved);
+  for (const cycleNumber of [16, 17, 18, 19, 20]) {
+    const activityRevision = cycleActivityRevision(cycleNumber);
+    const revised = restoreCyclePracticeSession(saved, freshSession(), activityRevision);
+    assert.notEqual(activityRevision, CYCLE_ACTIVITY_REVISION);
+    assert.equal(revised.practiceIndex, 0);
+    assert.equal(revised.previousContentSession, saved);
+    const pendingAttempt = Object.freeze({ attemptId: "earlier-pending-save" });
+    const frozen = restoreCyclePracticeSession({ ...saved, pendingAttempt }, freshSession(), activityRevision);
+    assert.equal(frozen.pendingAttempt, pendingAttempt);
+  }
+  assert.equal(restoreCyclePracticeSession(saved, freshSession(), cycleActivityRevision(21)), saved);
 });

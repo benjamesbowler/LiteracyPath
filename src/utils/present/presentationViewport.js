@@ -77,6 +77,13 @@ export const PRESENT_VIEWPORT_CSS = `
     .slide .p-word { min-width:0; padding:6px; gap:4px; border-radius:12px; border-width:2px; }
     .slide .p-word img { width:100%; height:clamp(46px,11vw,110px); }
     .slide .p-word span { font-size:clamp(18px,3vw,32px); overflow-wrap:anywhere; }
+    .slide .p-vowel-rows { gap:8px; }
+    .slide .p-vowel-row { grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:8px; padding:8px 12px; border-radius:12px; }
+    .slide .p-vowel-spelling { flex-wrap:wrap; gap:4px 8px; }
+    .slide .p-vowel-spelling strong { font-size:clamp(26px,5vw,46px); }
+    .slide .p-vowel-spelling span { font-size:16px; }
+    .slide .p-vowel-words { gap:6px; }
+    .slide .p-vowel-word { max-width:100%; padding:6px 8px; font-size:clamp(20px,4vw,32px); overflow-wrap:anywhere; }
     .slide .p-pal-corner { display:none; }
     .slide .p-review-focus, .slide.p-sight-slide .p-sight { font-size:clamp(52px,12vw,130px); margin:4px 0; }
     .slide .p-recap-stimulus { min-height:0; gap:8px; max-width:660px; margin:8px auto; }
@@ -142,6 +149,7 @@ export const PRESENT_VIEWPORT_CSS = `
   @media (max-width:600px) {
     .slide .p-two-col, .slide .p-picture-game, .slide .p-picture-sentence, .slide .p-language-layout, .slide .p-class-game,
     .slide .p-short-question-layout { grid-template-columns:minmax(0,1fr); gap:10px; }
+    .slide .p-vowel-row { grid-template-columns:minmax(0,1fr); }
     .slide .p-col-left { flex-direction:row; align-items:center; }
     .slide .p-disc { width:120px; flex:none; }
     .slide .p-game-picture, .slide .p-language-picture, .slide .p-class-picture,

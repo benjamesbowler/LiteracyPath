@@ -119,6 +119,53 @@ test('Teach opens class Cycles practice, keeps mistakes for discussion and never
   expect(await page.evaluate(()=>[...Object.keys(localStorage),...Object.keys(sessionStorage)].filter(key=>/lp-(?:cycle-practice|mock-selection|mock-outbox|mock-pending)/.test(key)))).toEqual([]);
 });
 
+test('class Cycles 16–20 default to practising different spellings for the same long vowel', async ({ page }) => {
+  await page.goto('/preview/teacher-a11y.html?surface=resources');
+  const writes = [];
+  page.on('request', request => {
+    if (request.method() === 'POST' && /rpc|rest\/v1/.test(request.url())) writes.push(request.url());
+  });
+  await page.getByRole('button', { name: 'Open Cycles practice', exact: true }).click();
+  const cycle = page.getByRole('combobox', { name: 'Cycle', exact: true });
+  const activity = page.getByRole('combobox', { name: 'Activity', exact: true });
+  const choices = page.getByRole('group', { name: 'Vowel spellings' });
+  for (const [number, vowel, word, spelling] of [
+    [16, 'A', 'cake', 'a_e'], [17, 'I', 'kite', 'i_e'], [18, 'O', 'home', 'o_e'],
+    [19, 'U', 'cube', 'u_e'], [20, 'E', 'these', 'e_e'],
+  ]) {
+    await cycle.selectOption(`cycle-${number}`);
+    await expect(cycle.locator('option:checked')).toContainText(`Long ${vowel} sound`);
+    await expect(activity.locator('option:checked')).toHaveText('Long vowel spellings');
+    await page.getByRole('button', { name: 'Start class practice', exact: true }).click();
+    await expect(page.getByRole('heading', { name: `Long ${vowel} sound`, exact: true })).toBeVisible();
+    await expect(page.locator('.whole-class-vowel-word')).toHaveText(word);
+    await expect(choices.getByRole('button')).toHaveCount(3);
+    await expect(choices.getByRole('button', { name: spelling, exact: true })).toBeEnabled();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    if (number === 16) {
+      await choices.getByRole('button', { name: 'ai', exact: true }).click();
+      await expect(page.locator('.whole-class-feedback.is-incorrect')).toBeVisible();
+      await page.getByRole('button', { name: 'Try again', exact: true }).click();
+      await choices.getByRole('button', { name: 'a_e', exact: true }).click();
+      await expect(page.locator('.whole-class-feedback.is-correct')).toBeVisible();
+      await page.getByRole('button', { name: 'Show answer', exact: true }).click();
+      await expect(page.locator('.whole-class-answer')).toHaveText('The target spelling in cake is a_e.');
+      for (const [nextWord, nextSpelling] of [['rain', 'ai'], ['day', 'ay'], ['apron', 'a'], ['eight', 'eigh']]) {
+        await page.getByRole('button', { name: 'Next question', exact: true }).click();
+        await expect(page.locator('.whole-class-vowel-word')).toHaveText(nextWord);
+        await choices.getByRole('button', { name: nextSpelling, exact: true }).click();
+        await expect(page.locator('.whole-class-feedback.is-correct')).toBeVisible();
+      }
+    }
+    await page.getByRole('button', { name: 'Change practice', exact: true }).click();
+  }
+  await activity.selectOption('letterMatch');
+  await expect(activity.locator('option:checked')).toHaveText('Letter Friends (review)');
+  await page.getByRole('button', { name: 'Start class practice', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Review question 1 of 12', exact: true })).toBeVisible();
+  expect(writes).toEqual([]);
+});
+
 for(const width of [1920,1024])test(`MAP Mock class practice uses the pupil assessment controls without learner writes at ${width}px`,async({page})=>{
   await page.setViewportSize({width,height:1080});
   await page.addInitScript(() => Object.defineProperty(crypto,'randomUUID',{value:()=> 'teacher-whole-class-audit'}));

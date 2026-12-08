@@ -1,3 +1,4 @@
+import { longVowelCycle } from "../../src/data/longVowelCycles.js";
 import { expect, test } from '@playwright/test';
 import { elSkillsBlockCycles } from '../../src/data/elSkillsBlockCycles.js';
 import { buildStationRounds } from '../../src/components/elQuest/elQuestEngine.js';
@@ -114,3 +115,17 @@ for (const viewport of [{ width: 1024, height: 650 }, { width: 768, height: 650 
     await page.screenshot({ path: `.artifacts/game-replay/letter-choices-${viewport.width}x${viewport.height}.png` });
   });
 }
+
+test("Adventure Map practises a long vowel in a real written word", async ({ page }) => {
+  await page.goto("/preview/child-surfaces.html?surface=adventure-map&quest=cycle-16&station=sounds&motion=reduced");
+  const stage = page.getByRole("region", { name: "Choose the vowel spelling" });
+  const model = stage.locator(".am-simple-target-letters");
+  await expect(model).toBeVisible();
+  const word = await model.textContent();
+  const answer = longVowelCycle(16).spellings.find(pattern => pattern.words.includes(word))?.spelling;
+  expect(answer).toBeTruthy();
+  const correct = stage.getByRole("button", { name: answer, exact: true });
+  await expect(correct).toBeVisible();
+  await correct.click();
+  await expect(page.getByText(`${answer} spells the vowel sound in ${word}.`, { exact: true }).first()).toBeVisible();
+});
