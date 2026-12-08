@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildStationRounds, sharesSound, stationsForCycle, taughtGraphemesThrough, onsetGrapheme, adventureWordsRhyme, ADVENTURE_WORD_BUILD_INVENTORY } from "../../src/components/elQuest/elQuestEngine.js";
-import { ADVENTURE_MECHANIC_IDS, isAdventureHighFrequencyWordRound } from "../../src/components/elQuest/adventureRoundModel.js";
+import { ADVENTURE_MECHANIC_IDS, isAdventureContextSpellingRound, isAdventureHighFrequencyWordRound } from "../../src/components/elQuest/adventureRoundModel.js";
 import { elSkillsBlockCycles } from "../../src/data/elSkillsBlockCycles.js";
 import { requiresCycleAudio } from "../../src/policy/cyclePracticePolicy.js";
 
@@ -29,7 +29,7 @@ test("all 27 cycles expose the ten active child games without retired gate conte
 });
 
 test("letter matches and grids only use taught code, with real distractors", () => {
-  for (const { cycle, round } of generated.filter(({ round }) => ["letterPair", "letterGrid", "soundChoice"].includes(round.mechanicId) && round.variant !== "longVowelSpelling")) {
+  for (const { cycle, round } of generated.filter(({ round }) => ["letterPair", "letterGrid", "soundChoice"].includes(round.mechanicId) && !isAdventureContextSpellingRound(round))) {
     const taught = taughtGraphemesThrough(cycle.cycleNumber);
     const choices = round.cells?.map(cell => cell.letter) || round.choices;
     for (const choice of choices) assert.ok(taught.includes(choice.toLowerCase()), `${cycle.id}: untaught ${choice}`);
@@ -50,7 +50,7 @@ test("letter matches and grids only use taught code, with real distractors", () 
 });
 
 test("sound choices never mark an equivalent sound as wrong", () => {
-  for (const { round } of generated.filter(({ round }) => round.mechanicId === "soundChoice" && round.variant !== "longVowelSpelling")) {
+  for (const { round } of generated.filter(({ round }) => round.mechanicId === "soundChoice" && !isAdventureContextSpellingRound(round))) {
     assert.ok(round.audio && requiresCycleAudio(round));
     for (const choice of round.choices) assert.equal(round.acceptedAnswers.includes(choice), sharesSound(choice, round.targetGrapheme));
   }

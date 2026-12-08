@@ -1,4 +1,5 @@
 import test from "node:test";
+import { cycleSpellingExtension } from "../../src/data/cycleSpellingExtensions.js";
 import assert from "node:assert/strict";
 import {
   worksheetCycleOptions,
@@ -449,4 +450,22 @@ test("the mini-book uses a printable eight-panel fold layout", () => {
   assert.equal(upsideDownPanels.length, 4, "the top row is inverted for folding");
   assert.match(html, /Open it\. Adult cuts the centre line/);
   assert.match(html, /class="ws-mini-centre-cut"/);
+});
+
+test("later sound-spelling packs teach their extra patterns and preserve existing recipes", () => {
+  for (const number of [21, 22, 23, 24, 26]) {
+    const cycleId = `cycle-${number}`;
+    const extension = cycleSpellingExtension(number);
+    const cycle = getWorksheetCycle(cycleId);
+    assert.ok(availableWorksheetTypes(cycle).includes("soundSpelling"));
+    const recipe = { cycleId, type: "soundSpelling", pages: 6 };
+    const { html, pageCount } = buildWorksheetDocument(recipe);
+    assert.equal(pageCount, 6);
+    for (const card of extension.spellings) {
+      assert.ok(html.includes(card.words[0]), `${cycleId}: ${card.spelling} must appear as a taught spelling`);
+    }
+    assert.equal(worksheetAnswerRecords(recipe).length, 6);
+  }
+  assert.ok(availableWorksheetTypes(getWorksheetCycle("cycle-26")).includes("patternFluency"));
+  assert.ok(!availableWorksheetTypes(getWorksheetCycle("cycle-25")).includes("soundSpelling"));
 });

@@ -9,7 +9,9 @@ import {
 } from "../../src/components/elQuest/elQuestEngine.js";
 import { elSkillsBlockCycles } from "../../src/data/elSkillsBlockCycles.js";
 import { longVowelCycle } from "../../src/data/longVowelCycles.js";
-import { resolveAdventureRoundAudio } from "../../src/components/elQuest/adventureRoundAudio.js";
+import { cycleSpellingExtension } from "../../src/data/cycleSpellingExtensions.js";
+import { ADVENTURE_MAP_INSTRUCTIONS, resolveAdventureRoundAudio } from "../../src/components/elQuest/adventureRoundAudio.js";
+import { correctionModelForOutcome } from "../../src/components/elQuest/adventureRunState.js";
 import { taughtCycleGraphemes, taughtCycleHighFrequencyWords } from "../../src/utils/cyclePracticeVariation.js";
 
 const cycles = elSkillsBlockCycles.filter(cycle => cycle.cycleNumber);
@@ -30,7 +32,8 @@ test("Cycle Quest covers core constructs, assigned code and required sight words
     );
     assert.ok(blueprint.rounds.length > 0, `cycle ${cycle.cycleNumber}`);
     assert.ok(blueprint.rounds.length >= Math.max(10, available.size), `cycle ${cycle.cycleNumber}: retain each construct`);
-    assert.ok(blueprint.rounds.length <= Math.max(10, available.size + blueprint.requiredGraphemes.length + blueprint.requiredHighFrequencyWords.length), 'extra rounds must serve code and word coverage');
+    const coverageLength = blueprint.requiredGraphemes.length + blueprint.requiredHighFrequencyWords.length + (blueprint.requiredExtensionSpellings?.length || 0);
+    assert.ok(blueprint.rounds.length <= Math.max(10, available.size + coverageLength), 'extra rounds must serve code and word coverage');
     const targets = soundedTargets(blueprint.rounds);
     for (const target of blueprint.requiredGraphemes) assert.ok(targets.has(target), `${cycle.id}: retain focus and review ${target}`);
     const words = new Set(blueprint.rounds.filter(round => round.mechanicId === "sightWordChoice").map(round => round.targetWord));
@@ -116,6 +119,50 @@ test("every Cycle 1-4 mix revisits all taught sight words and phonics with inter
       if (cycle.cycleNumber >= 2) {
         const ends = blueprint.rounds.filter(round => round.mechanicId === "missingLetter").map(round => round.missingPosition);
         assert.ok(ends.includes("start") && ends.includes("end"));
+      }
+    }
+  }
+});
+
+test("later-cycle spelling decisions stay in their original stations and supplement core Cycle Quest targets", () => {
+  for (const cycleNumber of [21, 22, 23, 24, 26]) {
+    const cycle = cycles.find(item => item.cycleNumber === cycleNumber);
+    const lesson = cycleSpellingExtension(cycleNumber);
+    const examples = new Map(lesson.spellings.map(({ spelling, words }) => [spelling, words]));
+    const expected = new Set(examples.keys());
+    const stationId = cycleNumber === 26 ? "pattern" : "sounds";
+    const stations = stationsForCycle(cycle);
+    assert.deepEqual(stations.map(station => station.id), cycleNumber === 26
+      ? ["pattern", "chain", "speed", "compound", "spell", "hunt", "search", "check"]
+      : ["letters", "sounds", "hunt", "quick", "build", "play", "compound", "trace", "search", "check"]);
+    assert.ok(stations.find(station => station.id === stationId).subtitle.includes(lesson.topic));
+    for (let pass = 0; pass < 5; pass += 1) {
+      const options = { seed: `extension:${cycleNumber}:${pass}` };
+      const all = buildStationRounds(cycle, stationId, options);
+      assert.equal(all[0].variant, "cycleExtensionSpelling");
+      assert.ok(all.some(round => round.variant !== "cycleExtensionSpelling"));
+      const contextual = all.filter(round => round.variant === "cycleExtensionSpelling");
+      assert.deepEqual(new Set(contextual.map(round => round.answer)), expected, cycle.id);
+      const blueprint = buildCycleQuestBlueprint(cycle, 10, options);
+      assert.deepEqual(new Set(blueprint.requiredExtensionSpellings), expected);
+      const mixed = blueprint.rounds.filter(round => round.variant === "cycleExtensionSpelling");
+      assert.deepEqual(new Set(mixed.map(round => round.answer)), expected, cycle.id);
+      const coreTargets = soundedTargets(blueprint.rounds.filter(round => round.variant !== "cycleExtensionSpelling"));
+      assert.ok(blueprint.requiredGraphemes.every(target => coreTargets.has(target)), `${cycle.id} preserves core coverage`);
+      for (const round of contextual) {
+        assert.ok(examples.get(round.answer).includes(round.targetWord));
+        assert.deepEqual(round.acceptedAnswers, [round.answer]);
+        assert.ok(round.choices.length >= 2 && round.choices.includes(round.answer));
+        assert.ok(round.choices.every(choice => choice === round.answer || !round.targetWord.includes(choice)));
+        const resolved = resolveAdventureRoundAudio(round);
+        assert.deepEqual(resolved.targetAudio, [round.audio]);
+        const suffix = cycleNumber === 23 || cycleNumber === 26;
+        assert.equal(resolved.instructionText, suffix ? ADVENTURE_MAP_INSTRUCTIONS.suffixSpelling : ADVENTURE_MAP_INSTRUCTIONS.vowelSpelling);
+        assert.ok(resolved.instructionAudio);
+        if (suffix) {
+          assert.ok(round.targetWord.endsWith(round.answer));
+          assert.match(correctionModelForOutcome(round).instruction, /ends with -/);
+        }
       }
     }
   }

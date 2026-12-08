@@ -3,6 +3,7 @@
 // use richer vocabulary without claiming independent decoding evidence.
 import { LETTER_EXAMPLES } from "../../data/elSkillsBlockCycles.js";
 import { longVowelCycle } from "../../data/longVowelCycles.js";
+import { cycleSpellingExtension } from "../../data/cycleSpellingExtensions.js";
 import { CYCLE_WORD_BUILD_INVENTORY as ADVENTURE_WORD_BUILD_INVENTORY } from "../../data/cycleWordBuildInventory.js";
 import { getChildWordAsset } from "../../data/childAssets.js";
 import { findAssessmentMediaCandidates } from "../../data/assessmentMediaRegistry.js";
@@ -15,7 +16,7 @@ import { getLedaProductionAudioPath, getLedaWordAudioPath } from "../../data/led
 import { WORD_MATCH_PAIRS, wordMatchBoardWords } from '../../utils/wordMatchProgression.js';
 import { normalizeAdventureStationId } from '../../utils/adventureStationIds.js';
 import { ADVENTURE_MAP_INSTRUCTIONS } from "./adventureRoundAudio.js";
-import { isAdventureHighFrequencyWordRound } from "./adventureRoundModel.js";
+import { isAdventureContextSpellingRound, isAdventureHighFrequencyWordRound } from "./adventureRoundModel.js";
 
 export { normalizeAdventureStationId };
 
@@ -159,10 +160,10 @@ function round(cycle, mechanicId, key, data) {
   return { mechanicId, roundKey: `${cycle.id}:${mechanicId}:${key}`, recoverable: true, ...data };
 }
 
-function readVowelExamples(lesson) {
+function readSpellingExamples(lesson) {
   return lesson.spellings.flatMap(({ spelling, words }) => words.flatMap(word => {
     const audio = wordAudioPath(word);
-    return audio ? [{ spelling, word, audio }] : [];
+    return audio ? [{ spelling: spelling.replace(/^-/, ""), word, audio }] : [];
   }));
 }
 
@@ -172,19 +173,25 @@ function spellingOccursInWord(spelling, word) {
     : word.includes(spelling);
 }
 
-function buildVowelSpellingRounds(cycle, lesson) {
-  const spellings = lesson.spellings.map(pattern => pattern.spelling);
-  const examples = readVowelExamples(lesson);
-  const instruction = ADVENTURE_MAP_INSTRUCTIONS.vowelSpelling;
+function buildContextSpellingRounds(cycle, lesson, extension = false) {
+  const spellings = lesson.spellings.map(pattern => pattern.spelling.replace(/^-/, ""));
+  const examples = readSpellingExamples(lesson);
+  const review = extension ? taughtGraphemesThrough(cycle.cycleNumber).filter(spelling => spelling.length > 1 && !spellings.includes(spelling)) : [];
+  const variant = extension ? "cycleExtensionSpelling" : "longVowelSpelling";
   return spellings.flatMap(spelling => shuffleItems(examples.filter(example => example.spelling === spelling)).slice(0, 2)
     .map(({ word, audio }) => {
+      const suffix = extension && (spelling === "ing" || spelling === "tion");
+      const instruction = suffix ? ADVENTURE_MAP_INSTRUCTIONS.suffixSpelling : ADVENTURE_MAP_INSTRUCTIONS.vowelSpelling;
       // A printed word anchors the choice: several spellings may make the
       // same sound, but only one displayed candidate spells it in this word.
-      const foils = shuffleItems(spellings.filter(other => other !== spelling && !spellingOccursInWord(other, word))).slice(0, 2);
-      return round(cycle, "soundChoice", `vowel:${spelling}:${word}`, {
-        type: "sound", variant: "longVowelSpelling", construct: "vowel_spelling_in_a_word",
+      const isFoil = other => other !== spelling && !spellingOccursInWord(other, word);
+      const sameLessonFoils = spellings.filter(isFoil);
+      const foils = shuffleItems(sameLessonFoils.length ? sameLessonFoils : review.filter(isFoil)).slice(0, 2);
+      return round(cycle, "soundChoice", `${extension ? "extension" : "vowel"}:${spelling}:${word}`, {
+        type: "sound", variant, construct: suffix ? "word_ending_spelling_in_a_word" : "vowel_spelling_in_a_word",
         prompt: instruction, instruction, targetGrapheme: spelling, targetWord: word,
-        targetKind: "long_vowel_spelling", responseFormat: "spoken_and_printed_word_to_vowel_spelling",
+        targetKind: suffix ? "suffix_spelling" : extension ? "vowel_spelling" : "long_vowel_spelling",
+        responseFormat: suffix ? "spoken_and_printed_word_to_ending_spelling" : "spoken_and_printed_word_to_vowel_spelling",
         acceptedAnswers: [spelling], choices: shuffleItems([spelling, ...foils]), answer: spelling,
         audio, audioRequired: true, choiceStyle: "letter"
       });
@@ -192,7 +199,7 @@ function buildVowelSpellingRounds(cycle, lesson) {
 }
 
 function buildVowelWordRounds(cycle, lesson) {
-  const examples = readVowelExamples(lesson);
+  const examples = readSpellingExamples(lesson);
   const shortWords = eligibleCvcWords(cycle).map(item => item.word);
   const instruction = ADVENTURE_MAP_INSTRUCTIONS.sightWordChoice;
   return shuffleItems(lesson.spellings).slice(0, 5).flatMap(({ spelling }) => shuffleItems(examples.filter(example => example.spelling === spelling)).slice(0, 1)
@@ -227,7 +234,7 @@ function buildVowelHuntRounds(cycle, lesson) {
   const models = lesson.vowel === "U" ? ["u_e", "oo"] : [lesson.spellings[0].audioKey];
   const [audio, additionalAudio] = models.map(graphemeAudioPath);
   const instruction = ADVENTURE_MAP_INSTRUCTIONS[`longVowelPictures${lesson.vowel}`];
-  const examples = new Set(readVowelExamples(lesson).map(example => example.word));
+  const examples = new Set(readSpellingExamples(lesson).map(example => example.word));
   const targets = shuffleItems(VOWEL_HUNT_WORDS[lesson.vowel].filter(word => examples.has(word)).map(picturedWord).filter(Boolean));
   const decoys = VOWEL_HUNT_FOILS.map(picturedWord).filter(Boolean);
   return targets.flatMap((target, index) => {
@@ -617,7 +624,7 @@ function vowelStations(cycle, lesson) {
   const [letters, sounds, hunt, quick, ...review] = STANDARD_STATIONS;
   return [
     { ...sounds, title: "Vowel Spellings", subtitle: "Find the vowel spelling in each word",
-      build: () => [...buildVowelSpellingRounds(cycle, lesson), ...buildSoundRounds(cycle, 1)] },
+      build: () => [...buildContextSpellingRounds(cycle, lesson), ...buildSoundRounds(cycle, 1)] },
     { ...hunt, title: "Long Vowel Pictures", subtitle: "Hear the vowel in each picture word",
       build: () => buildVowelHuntRounds(cycle, lesson) },
     quick,
@@ -636,8 +643,13 @@ export function stationsForCycle(cycle) {
     // a player's round randomness or rebuild every game on each render.
     const definitions = withShuffleSeed(`availability:${cycle.id}:${cycle.cycleNumber}`, () => {
       const lesson = longVowelCycle(cycle.cycleNumber);
-      const templates = lesson ? vowelStations(cycle, lesson) : isFluencyCycle(cycle) ? FLUENCY_STATIONS : STANDARD_STATIONS;
-      return templates.filter(definition => definition.build(cycle).length > 0);
+      const extension = cycleSpellingExtension(cycle.cycleNumber);
+      const fluency = isFluencyCycle(cycle);
+      const templates = lesson ? vowelStations(cycle, lesson) : fluency ? FLUENCY_STATIONS : STANDARD_STATIONS;
+      return templates.map(station => extension && station.id === (fluency ? "pattern" : "sounds") ? {
+        ...station, subtitle: `Find ${extension.topic} in words and review earlier sounds`,
+        build: row => [...buildContextSpellingRounds(row, extension, true), ...station.build(row)]
+      } : station).filter(definition => definition.build(cycle).length > 0);
     });
     const mechanicIds = unique(definitions.flatMap(station => station.mechanicIds)).filter(id => CYCLE_QUEST_MECHANICS.has(id));
     if (mechanicIds.length) definitions.push({ id: "check", title: "Cycle Quest", subtitle: "Play a mix of your games", icon: "check", mechanicIds, build: null });
@@ -659,11 +671,14 @@ function createCycleQuestBlueprint(cycle, limit = 10) {
   // Visual case matching/search is useful practice, but cannot establish
   // hearing and mapping a sound. Count only a spoken phonics decision here.
   const lesson = longVowelCycle(cycle.cycleNumber);
+  const extensionRows = candidates.filter(item => item.variant === "cycleExtensionSpelling");
+  const extensionTargets = unique(extensionRows.map(item => item.targetGrapheme));
   const vowelSpellings = new Set(lesson?.spellings.map(pattern => pattern.spelling));
   const questionTargets = item => ["soundChoice", "sceneHunt", "pictureSearch"].includes(item.mechanicId)
     ? [item.targetGrapheme].filter(Boolean)
     : item.mechanicId === "missingLetter" ? [item.missingGrapheme].filter(Boolean) : [];
-  const targetsOf = item => questionTargets(item).filter(target => !vowelSpellings.has(target) || item.variant === "longVowelSpelling");
+  const targetsOf = item => item.variant === "cycleExtensionSpelling" ? []
+    : questionTargets(item).filter(target => !vowelSpellings.has(target) || item.variant === "longVowelSpelling");
   const wordOf = item => isAdventureHighFrequencyWordRound(item) ? item.targetWord : "";
   const availableTargets = new Set(candidates.flatMap(targetsOf));
   const assigned = cycle.focusLetters?.length ? cycle.focusLetters : cycle.reviewLetters || [];
@@ -700,6 +715,11 @@ function createCycleQuestBlueprint(cycle, limit = 10) {
     const extra = shuffleItems(candidates).find(item => wordOf(item) === word && !firstPass.includes(item));
     if (extra) { firstPass.push(extra); recordCoverage(extra); }
   }
+  for (const spelling of extensionTargets) {
+    if (!firstPass.some(item => item.variant === "cycleExtensionSpelling" && item.targetGrapheme === spelling)) {
+      firstPass.push(shuffleItems(extensionRows.filter(item => item.targetGrapheme === spelling))[0]);
+    }
+  }
   const selected = new Set(firstPass);
   const keys = new Set(firstPass.map(item => item.roundKey));
   const remaining = shuffleItems(candidates.filter(candidate => !selected.has(candidate) && !keys.has(candidate.roundKey)));
@@ -713,7 +733,10 @@ function createCycleQuestBlueprint(cycle, limit = 10) {
   }
   const rounds = spaceMixedRounds(capPracticeRepetitions(selectedRounds));
   if (!rounds.length) throw new Error(`Adventure Map Cycle Quest has no truthful rounds for cycle ${cycle?.cycleNumber || "unknown"}.`);
-  return { rounds, manifest: rounds.map(item => item.construct), requiredGraphemes: wanted, requiredHighFrequencyWords: wantedWords };
+  return {
+    rounds, manifest: rounds.map(item => item.construct), requiredGraphemes: wanted, requiredHighFrequencyWords: wantedWords,
+    ...(extensionTargets.length ? { requiredExtensionSpellings: extensionTargets } : {})
+  };
 }
 export function buildCycleQuestBlueprint(cycle, limit = 10, options = {}) {
   return withShuffleSeed(options.seed, () => createCycleQuestBlueprint(cycle, limit));
@@ -738,13 +761,14 @@ function spaceMixedRounds(rounds) {
 function spaceStationRounds(rounds, cycle) {
   const focus = focusSpellings(cycle);
   const ownWords = (cycle.highFrequencyWords || []).map(sightWordForm);
-  const isFocus = item => item.variant === "longVowelSpelling" || item.variant === "longVowelHunt"
+  const isFocus = item => isAdventureContextSpellingRound(item) || item.variant === "longVowelHunt"
     || (item.targetLetters || [item.targetGrapheme]).some(target => focus.includes(target)) || ownWords.includes(item.targetWord);
   const targetOf = item => item?.targetWord || item?.targetGrapheme || item?.targetLetters?.join("-");
   const remaining = capPracticeRepetitions(shuffleItems(rounds));
   const focusQueue = remaining.filter(isFocus);
   const reviewQueue = remaining.filter(item => !isFocus(item));
-  const ordered = [];
+  const extensionIndex = focusQueue.findIndex(item => item.variant === "cycleExtensionSpelling");
+  const ordered = extensionIndex < 0 ? [] : focusQueue.splice(extensionIndex, 1);
   while (focusQueue.length || reviewQueue.length) {
     const previous = ordered.at(-1);
     const preferred = ordered.length % 2 === 0 ? focusQueue : reviewQueue;

@@ -122,3 +122,14 @@ test("long-vowel cycle reports distinguish historical short-vowel evidence", asy
   assert.equal(memberCyclePracticeTitle({ ...member, cycle_practice_result: { checkedConstructs: ["long_vowel_spelling_identification"] } }),
     "Cycle 16: Long A sound");
 });
+
+
+test("later-cycle reports distinguish checks that predate the spelling extensions", async () => {
+  const { memberCyclePracticeTitle } = await import("../../src/utils/cyclePracticeReporting.js");
+  const member = { resolved_config: { cycle_id: "cycle-26", cycle_title: "Cycle 26: Pattern Power" } };
+  const title = "Cycle 26: Pattern Power and the -tion ending";
+  assert.equal(memberCyclePracticeTitle(member), title);
+  assert.equal(memberCyclePracticeTitle({ ...member, cycle_practice_result: { checkedConstructs: ["letter_match"] } }),
+    `${title} · Earlier review`);
+  assert.equal(memberCyclePracticeTitle({ ...member, cycle_practice_result: { questionRecords: [{ construct: "spelling_pattern_identification" }] } }), title);
+});

@@ -123,6 +123,11 @@ there are no drag, timing, steering or typing requirements.
   word. Word Match uses recorded long-vowel words alongside earlier reading
   practice. The mixed Cycle Quest visits every spelling in the current lesson
   alongside its sight words and cumulative review.
+  Sound Match also uses recorded and printed words for the supplemental
+  spellings in Cycles 21–24. Children identify vowel spellings in Cycles
+  21, 22 and 24 and the ending in Cycle 23. Sound and Letter Match in Cycle
+  26 applies the same ending activity to -tion. These rounds join Cycle Quest
+  alongside the existing sound, spelling and sight-word targets.
   First-attempt evidence and support remain separate from eventual completion.
 - Scores and stars remain practice evidence. This surface does not set EL
   placement, formal Secure judgements or oral-reading fluency.

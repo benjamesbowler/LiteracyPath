@@ -166,6 +166,29 @@ test('class Cycles 16–20 default to practising different spellings for the sam
   expect(writes).toEqual([]);
 });
 
+test('later class Cycles offer the additional spellings alongside the original activities', async ({ page }) => {
+  await page.goto('/preview/teacher-a11y.html?surface=resources');
+  await page.getByRole('button', { name: 'Open Cycles practice', exact: true }).click();
+  const cycle = page.getByRole('combobox', { name: 'Cycle', exact: true });
+  const activity = page.getByRole('combobox', { name: 'Activity', exact: true });
+  for (const [number, word, spelling] of [[21,'car','ar'], [22,'her','er'], [23,'singing','-ing'], [24,'saw','aw'], [26,'action','-tion']]) {
+    await cycle.selectOption(`cycle-${number}`);
+    await expect(activity.locator('option:checked')).toHaveText('Mixed activities');
+    await expect(activity.locator('option').filter({ hasText: /^Sound Safari$/ })).toHaveCount(1);
+    await activity.selectOption({ label: 'Additional spellings' });
+    await page.getByRole('button', { name: 'Start class practice', exact: true }).click();
+    await expect(page.locator('.whole-class-vowel-word')).toHaveText(word);
+    const choices = page.getByRole('group', { name: 'Spellings', exact: true });
+    await expect(choices.getByRole('button')).toHaveCount(3);
+    await choices.getByRole('button', { name: spelling, exact: true }).click();
+    await expect(page.locator('.whole-class-feedback.is-correct')).toBeVisible();
+    await page.getByRole('button', { name: 'Show answer', exact: true }).click();
+    await expect(page.locator('.whole-class-answer')).toContainText(spelling);
+    if (number === 23) await expect(page.locator('.whole-class-answer')).toHaveText('sing + -ing makes singing.');
+    await page.getByRole('button', { name: 'Change practice', exact: true }).click();
+  }
+});
+
 for(const width of [1920,1024])test(`MAP Mock class practice uses the pupil assessment controls without learner writes at ${width}px`,async({page})=>{
   await page.setViewportSize({width,height:1080});
   await page.addInitScript(() => Object.defineProperty(crypto,'randomUUID',{value:()=> 'teacher-whole-class-audit'}));

@@ -28,7 +28,7 @@ test('every daily PowerPoint plan preserves all activities and has valid native 
       for (const source of deck.manifest.slides.filter(item => item.rounds)) for (let i = 0; i < source.rounds.length; i++) if (!plan.slides.some(item => item.id.startsWith(`${source.index}:`) && (item.id.includes(`round${i}`) || item.id.includes(`build${i}`) || item.id.includes(`missing${i}`)))) errors.push(`${cycle.id}/${day.value}: missing round ${i}`);
       const falseSentences = deck.manifest.slides.flatMap(item => item.rounds || []).filter(item => item.matches === false);
       for (const round of falseSentences) for (const slide of plan.slides.filter(item => item.text === round.sentence)) if (slide.audio.length) errors.push('False sentence plays true audio');
-      for (const source of deck.manifest.slides.filter(item => item.construct === 'long-vowel-spelling')) {
+      for (const source of deck.manifest.slides.filter(item => ['long-vowel-spelling', 'spelling-extension'].includes(item.construct))) {
         const rows = [...sections[source.index].querySelectorAll('[data-vowel-spelling]')];
         const exported = plan.slides.filter(slide => slide.sourceIndex === source.index && slide.main);
         if (rows.length !== exported.length) errors.push(`${cycle.id}/${day.value}: missing exported vowel spelling`);
@@ -36,8 +36,10 @@ test('every daily PowerPoint plan preserves all activities and has valid native 
           const words = [...row.querySelectorAll('.p-vowel-word')];
           const slide = exported[index];
           if (slide?.text !== words.map(word => word.textContent.trim()).join('     ')) errors.push(`${cycle.id}/${day.value}: missing vowel example print`);
-          for (const cue of words.filter(word => word.hasAttribute('data-play'))) {
-            if (!slide?.audio.some(audio => audio.src === cue.getAttribute('data-play'))) errors.push(`${cycle.id}/${day.value}: missing vowel example audio`);
+          const displayedSpelling = row.querySelector('.p-vowel-spelling strong')?.textContent.trim();
+          if (!slide?.title.endsWith(` · ${displayedSpelling}`)) errors.push(`${cycle.id}/${day.value}: missing displayed spelling`);
+          for (const cue of row.querySelectorAll('[data-play]')) {
+            if (!slide?.audio.some(audio => audio.src === cue.getAttribute('data-play'))) errors.push(`${cycle.id}/${day.value}: missing spelling example audio`);
           }
         });
       }

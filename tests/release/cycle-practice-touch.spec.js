@@ -505,6 +505,20 @@ for (const [number, mode, word] of [[16, 'practice', 'cake'], [19, 'assessment',
   });
 }
 
+test('Cycle 23 finishes a spelling turn on an action word ending in -ing', async ({ page }) => {
+  const cycle = cycles[22];
+  const { round, records } = await start(page, cycle, current => current.variant === 'supplementalSpelling'
+    && current.targetWord === 'jumping');
+  await ready(page);
+  await expect(page.locator('.cycle-vowel-word')).toHaveText('jumping');
+  await expect(page.getByText('Action word: jump', { exact: true })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Choose a spelling' }).getByRole('button', { name: '-ing', exact: true })).toBeEnabled();
+  expect(round.answer).toBe('ing');
+  await answer(page, round);
+  await expect.poll(async () => (await records())[0]?.construct).toBe('spelling_pattern_identification');
+  expect((await records())[0]).toMatchObject({ targetSound: 'ing', audioDelivery: 'delivered', responseStatus: 'correct' });
+});
+
 for (const cycle of cycles) {
   const family = families[(cycle.cycleNumber - 1) % families.length];
   test(`${cycle.id} accepts released touch in ${family} and saves exactly its learning actions`, async ({ page, browserName }) => {

@@ -31,12 +31,12 @@ test("every selectable cycle has a content title", () => {
     "Cycle 18: Long O sound",
     "Cycle 19: Long U sound",
     "Cycle 20: Long E sound",
-    "Cycle 21: wh",
-    "Cycle 22: nk",
-    "Cycle 23: ng and Rime Families",
-    "Cycle 24: fizzle letters",
+    "Cycle 21: wh and the ar and or spellings",
+    "Cycle 22: nk plus er, ir and ur",
+    "Cycle 23: ng families and the -ing ending",
+    "Cycle 24: fizzle letters, aw and air",
     "Cycle 25: Review and wrap-up",
-    "Cycle 26: Pattern Power",
+    "Cycle 26: Pattern Power and the -tion ending",
     "Cycle 27: Word and sound review"
   ]);
 });
@@ -72,4 +72,17 @@ test("long-vowel cycle titles and teaching cards describe sounds across multiple
       assert.ok(examples.length && examples.every(word => pattern.test(word)), `${spelling}: ${examples.join(", ")}`);
     }
   });
+});
+
+test("later cycles teach the extension words alongside their core focus", () => {
+  const expected = {
+    21: ["ar", "or"], 22: ["er", "ir", "ur"], 23: ["ing"], 24: ["aw", "au", "air", "are"], 26: ["tion"]
+  };
+  for (const [number, spellings] of Object.entries(expected)) {
+    const cycle = elSkillsBlockCycles.find(item => item.cycleNumber === Number(number));
+    assert.deepEqual(cycle.sections.letterLearning.cards.slice(-spellings.length).map(card => card.spelling), spellings);
+    assert.ok(cycle.sections.letterLearning.cards.length > spellings.length);
+    assert.ok(cycle.dailyFlow.some(day => day.day === "Tuesday" && day.lessonType === "spelling-pattern"));
+    assert.equal(cyclePracticeDisplayTitle({ cycleNumber: number }, null), cycle.title);
+  }
 });

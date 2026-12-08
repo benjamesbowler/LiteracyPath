@@ -1,4 +1,5 @@
 import { isIndependentOutcome } from "../../policy/outcomeIndependence.js";
+import { isAdventureContextSpellingRound } from "./adventureRoundModel.js";
 
 // First attempts remain immutable during supported retry. These helpers name
 // the direct learning action; retired gate/assembly instructions cannot return
@@ -24,13 +25,18 @@ function model(instruction, units) {
   const cleaned = values(units).flat().map(text).filter(Boolean);
   return instruction && cleaned.length ? { label: "Try this", instruction, units: cleaned } : null;
 }
+function contextSpellingExplanation(round) {
+  const spelling = round.targetGrapheme;
+  const word = round.targetWord;
+  return round.targetKind === "suffix_spelling" ? `${word} ends with -${spelling}.` : `${spelling} spells the vowel sound in ${word}.`;
+}
 export function correctionModelForOutcome(round = {}) {
   const target = text(round.targetGrapheme);
   switch (round.mechanicId) {
     case "letterPair":
       return model(`Find ${round.partnerForm}.`, [round.modelForm, "→", round.partnerForm]);
     case "soundChoice":
-      if (round.variant === "longVowelSpelling") return model(`${target} spells the vowel sound in ${round.targetWord}.`, [round.targetWord, target]);
+      if (isAdventureContextSpellingRound(round)) return model(contextSpellingExplanation(round), [round.targetWord, target]);
       return model(`Choose ${round.acceptedAnswers.join(" or ")}.`, round.acceptedAnswers);
     case "sceneHunt":
     case "pictureSearch":
@@ -64,7 +70,7 @@ export function feedbackForOutcome(round = {}, outcome = {}, attempt = 1) {
       return correct ? `${round.modelForm} and ${round.partnerForm} are the same letter.`
         : `${selected} is a different letter. Find the ${round.partnerForm === round.partnerForm.toUpperCase() ? "big" : "small"} ${furtherHelp ? round.partnerForm : target}.`;
     case "soundChoice":
-      if (round.variant === "longVowelSpelling") return correct ? `${target} spells the vowel sound in ${round.targetWord}.`
+      if (isAdventureContextSpellingRound(round)) return correct ? contextSpellingExplanation(round)
         : `Listen to ${round.targetWord} again. ${furtherHelp ? `Find ${target}.` : "Look at the letters in the word."}`;
       return correct ? `${selected} matches the ${round.soundPosition === "end" ? "ending" : "sound"} you heard.`
         : `${selected} has a different sound. ${furtherHelp ? `Choose ${target}.` : "Listen again."}`;

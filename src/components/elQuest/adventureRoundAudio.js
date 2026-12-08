@@ -6,6 +6,7 @@ import {
   getLedaWordAudioPath,
   normalizeLedaAudioText
 } from "../../data/ledaProductionAudio.js";
+import { isAdventureContextSpellingRound } from "./adventureRoundModel.js";
 
 export const ADVENTURE_MAP_INSTRUCTIONS = Object.freeze({
   mapEntry: "Tap the card with the arrow to start.",
@@ -15,6 +16,7 @@ export const ADVENTURE_MAP_INSTRUCTIONS = Object.freeze({
   soundChoiceTeam: "Listen. Choose the letter team for this sound.",
   soundChoiceEnding: "Choose the ending letters.",
   vowelSpelling: "Which letters spell the vowel sound in the word you hear?",
+  suffixSpelling: "Listen. Tap the letters that make this ending.",
   sceneHunt: "Find the picture that starts with this sound.",
   sceneHuntEnding: "Listen. Tap the picture that ends with this sound.",
   sceneHuntEndingChunk: "Listen. Tap the picture with this ending.",
@@ -77,7 +79,8 @@ export function resolveAdventureRoundAudio(round = {}) {
       );
     case "soundChoice":
       return result(
-        round.variant === "longVowelSpelling" ? ADVENTURE_MAP_INSTRUCTIONS.vowelSpelling
+        isAdventureContextSpellingRound(round)
+          ? round.targetKind === "suffix_spelling" ? ADVENTURE_MAP_INSTRUCTIONS.suffixSpelling : ADVENTURE_MAP_INSTRUCTIONS.vowelSpelling
           : round.soundPosition === "end"
           ? ADVENTURE_MAP_INSTRUCTIONS.soundChoiceEnding
           : String(round.targetGrapheme || round.answer || "").length > 1

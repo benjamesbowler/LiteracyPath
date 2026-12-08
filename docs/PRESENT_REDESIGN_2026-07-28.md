@@ -58,6 +58,15 @@ inform the choice of vowel teams and alternate spellings. The examples are
 LiteracyPath's own teaching material. Less frequent spellings are taught in
 specific words, alongside the common spellings students will see most often.
 
+Additional spelling patterns are taught alongside the original focus in later
+cycles. Tuesday models ar and or in Cycle 21, er, ir and ur in Cycle 22, the
+-ing ending in Cycle 23, aw/au and air/are in Cycle 24, and the -tion ending in
+Cycle 26. These examples come from `cycleSpellingExtensions.js`. The later
+model, reading practice and Friday review use the same examples and audio.
+For -ing, name the base action first, then show how adding the ending makes a
+word such as *jumping*. Teach -tion as the sound chunk at the end of
+*station*, *action* and *motion*.
+
 ## Recap and pace
 
 Each day opens with bounded sound and sight-word retrieval: already-introduced

@@ -19,6 +19,13 @@ Older unfinished decks for those five cycles restart against the current
 activities with their earlier evidence retained. Completed and pending-save
 attempts keep their original records.
 
+Cycles 21–24 and 26 also model the contextual spellings in
+`cycleSpellingExtensions.js`. Learners hear the sound or ending and its
+example word before selecting the spelling in that word. The taught core
+activities and earlier review remain in the deck and check. Whole-class Cycles
+offers the additional spellings as a separate option, and the worksheet studio
+can generate an A4 pack for each of these five extensions.
+
 ## Learning through play
 
 All 27 numbered cycles use the taught sounds, patterns and words from
