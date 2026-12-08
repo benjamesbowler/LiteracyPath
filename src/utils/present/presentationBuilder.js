@@ -537,7 +537,7 @@ function spellingFocusSlide(cards, world, continued) {
       <div class="p-vowel-words">${examples}${soundAudio ? audioButton(soundAudio, `Hear ${displayGrapheme(card)}`) : ""}</div>
     </div>`;
   }).join("");
-  const vowelAudio = longVowel && longVowel.vowel !== "U" ? focusAudio(cards[0]) : "";
+  const vowelAudio = longVowel ? focusAudio(cards[0]) : "";
   const guidance = extension
     ? "Read across each row. Say the whole word, then point to and say the highlighted part. Compare and read the examples together."
     : `Read across each row. Say each example, stretch its vowel sound and point to the highlighted spelling. When two highlighted letters surround a consonant, point to both vowel letters together. Model ${longVowel.soundLabel} in the printed examples.`;
@@ -560,10 +560,13 @@ function spellingFocusSlide(cards, world, continued) {
         support: "Say one example and invite a quiet echo.",
         stretch: extension ? "Read another example and identify the matching spelling." : "Read another example and point to the spelling of its vowel sound."
       },
-      requiredAudio: cards.flatMap(card => [
-        ...card.words.filter(word => wordAudio(word)).map(word => ({ src: wordAudio(word), type: "audio", role: "example-word", transcript: word, required: true })),
-        ...(extension && focusAudio(card) ? [{ src: focusAudio(card), type: "audio", role: "phoneme", transcript: card.soundLabel, required: true }] : [])
-      ])
+      requiredAudio: [
+        ...(vowelAudio ? [{ src: vowelAudio, type: "audio", role: "phoneme", transcript: longVowel.soundLabel, required: true }] : []),
+        ...cards.flatMap(card => [
+          ...card.words.filter(word => wordAudio(word)).map(word => ({ src: wordAudio(word), type: "audio", role: "example-word", transcript: word, required: true })),
+          ...(extension && focusAudio(card) ? [{ src: focusAudio(card), type: "audio", role: "phoneme", transcript: card.soundLabel, required: true }] : [])
+        ])
+      ]
     }
   });
 }

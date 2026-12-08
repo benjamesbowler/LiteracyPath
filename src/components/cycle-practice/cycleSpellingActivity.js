@@ -10,8 +10,9 @@ export function supplementalSpellingLabel(spelling, answer = spelling) {
   return isEnding(answer) ? `-${spelling}` : spelling;
 }
 
-export function supplementalSpellingFoils(spellings, answer, word) {
-  const foils = answer === 'all' ? WORD_FAMILY_FOILS : isEnding(answer) ? ENDING_FOILS : SOUND_FOILS;
+export function supplementalSpellingFoils(spellings, answer, word, { onlyTaughtChoices = false } = {}) {
+  const review = answer === 'all' ? WORD_FAMILY_FOILS : isEnding(answer) ? ENDING_FOILS : SOUND_FOILS;
+  const foils = onlyTaughtChoices ? [] : review;
   return [...new Set([...spellings.map(pattern => pattern.spelling), ...foils])]
     .filter(spelling => spelling !== answer && !longVowelSpellingAppearsInWord(spelling, word));
 }

@@ -1,7 +1,6 @@
-// Week-by-week teaching focus. The cycle order follows the existing programme.
-// Words make the intended sound explicit for spellings that can represent more
-// than one sound. An audio key is supplied only for a matching recorded model.
-const lessons = {
+// Preserve the original examples and ordering for Cycle Checks that pupils
+// have already started. Current teaching uses the sequence below.
+const previousLessons = {
   16: {
     vowel: "A",
     monday: [
@@ -91,7 +90,7 @@ const lessons = {
   }
 };
 
-const cycleTopics = Object.fromEntries(Object.entries(lessons).map(([number, lesson]) => [
+const previousCycleTopics = Object.fromEntries(Object.entries(previousLessons).map(([number, lesson]) => [
   number,
   {
     vowel: lesson.vowel,
@@ -103,8 +102,31 @@ const cycleTopics = Object.fromEntries(Object.entries(lessons).map(([number, les
   }
 ]));
 
+const cycleTopics = Object.fromEntries([
+  [16, ["a_e", "ai"], ["ay"]],
+  [17, ["igh"], ["ie"]],
+  [18, ["oa"], ["ow"]],
+  [19, ["oo"], ["ui", "ue"]],
+  [20, ["ee", "ea"], ["ey"]]
+].map(([number, monday, tuesday]) => {
+  const previous = previousCycleTopics[number];
+  const cards = new Map(previous.spellings.map(card => [card.spelling, card]));
+  const soundLabel = number === 19 ? "the vowel sound in moon" : previous.soundLabel;
+  if (number === 19) {
+    cards.set("ue", { spelling: "ue", words: ["blue", "glue"], audioKey: "ue", soundExample: "as in blue" });
+  }
+  const spellings = [["Monday", monday], ["Tuesday", tuesday]].flatMap(([day, sequence]) =>
+    sequence.map(spelling => ({ ...cards.get(spelling), day }))
+  );
+  return [number, { ...previous, soundLabel, spellings }];
+}));
+
 export function longVowelCycle(cycleNumber) {
   return Object.hasOwn(cycleTopics, cycleNumber) ? cycleTopics[cycleNumber] : undefined;
+}
+
+export function previousLongVowelCycle(cycleNumber) {
+  return Object.hasOwn(previousCycleTopics, cycleNumber) ? previousCycleTopics[cycleNumber] : undefined;
 }
 
 export function longVowelSpellingAppearsInWord(spelling, word) {

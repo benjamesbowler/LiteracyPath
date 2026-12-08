@@ -137,3 +137,13 @@ test("later-cycle reports distinguish checks that predate the spelling extension
     `${title} · Earlier review`);
   assert.equal(memberCyclePracticeTitle({ ...member, cycle_practice_result: { questionRecords: [{ construct: "spelling_pattern_identification" }] } }), title);
 });
+
+test("reports name the spelling targets of a completed earlier extension check", async () => {
+  const { memberCyclePracticeTitle } = await import("../../src/utils/cyclePracticeReporting.js");
+  const member = (cycleNumber, targetSound) => ({ resolved_config: { cycle_number: cycleNumber },
+    cycle_practice_result: { questionRecords: [{ construct: "spelling_pattern_identification", targetSound }] } });
+  assert.equal(memberCyclePracticeTitle(member(21, "ar")), "Cycle 21: wh and the ar and or spellings");
+  assert.equal(memberCyclePracticeTitle(member(21, "ou")), "Cycle 21: wh with or, ou and ow");
+  assert.equal(memberCyclePracticeTitle(member(24, "au")), "Cycle 24: fizzle letters, aw and air");
+  assert.equal(memberCyclePracticeTitle(member(24, "oy")), "Cycle 24: fizzle letters with aw, air, oi and oy");
+});

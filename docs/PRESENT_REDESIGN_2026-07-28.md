@@ -25,7 +25,7 @@ game in every cycle; it supersedes the earlier occasional-pairs schedule.
 | Thursday | Remaining cycle sight words | Hidden sight words, fresh Sentence Detective, spelling and starting-sound sorting |
 | Friday | None | Current-week recap, Sentence Detective, Sentence Mix-Up, What's Missing?, hidden sight words, rhyming, three spelling and three picture-match rounds, sound sorting, six picture sentences and four language choices |
 
-Cycle 16 teaches the `-all` word family alongside its assigned Long A spellings. Its Tuesday lesson compares examples such as *ball* and *wall*, and its Friday recap includes both patterns.
+Cycle 16 teaches Long A spelled `a_e` and `ai` on Monday, then `ay` on Tuesday. Tuesday also teaches the separate `-all` word family using words such as *ball* and *wall*. Friday reviews all four spellings.
 
 Review and fluency cycles introduce no new letters. They trace familiar letters
 and retain the applicable taught reading/spelling patterns. Formal Cycle Checks
@@ -38,33 +38,35 @@ shared learner placement, assessment scoring or other lesson surfaces. The
 and the saved October research audit remain curriculum/research provenance;
 this file is the current product implementation contract.
 
-Cycles 16–20 teach the long A, I, O, U and E sounds in the existing cycle
-order. `longVowelCycles.js` owns their teaching examples and spelling patterns,
-including split vowel spellings, vowel teams and open-syllable examples.
-Present groups the new spellings on Monday and Tuesday, then uses those patterns
-for reading and word building throughout the week. Each example highlights its
-vowel spelling, including both letters of a split spelling. Existing exact
-recordings model the words. In the long U lesson, examples such as *cube* and
-*moon* distinguish its two common pronunciations. The downloadable PowerPoint
-includes the spellings, example words and their audio. Earlier short-vowel
-sounds and letter formation remain available for cumulative review.
+Cycles 16–20 teach the selected common vowel spellings from
+`longVowelCycles.js`.
 
-The weekday opening recap samples the already taught spellings. Friday's
-dedicated review includes every spelling from that week. The five Cycle Shorts
-for Cycles 16–20 highlight examples of the new vowel sound in their complete
-read-together stories after the corresponding spelling is taught.
+| Cycle | Sound | Spellings |
+| --- | --- | --- |
+| 16 | Long A | `a_e`, `ai`, `ay` |
+| 17 | Long I | `igh`, `ie` |
+| 18 | Long O | `oa`, `ow` |
+| 19 | Long U as in *moon* | `oo`, `ui`, `ue` |
+| 20 | Long E | `ee`, `ea`, `ey` |
+
+Present introduces these spellings on Monday and Tuesday and uses them in
+reading, word building and Friday review. Each model highlights its spelling
+and uses the exact recorded word. The PowerPoint export embeds the same
+material. Cycle Shorts mark the selected sounds when they occur in the story.
+The existing Cycle 18 and 19 stories practise sight words and comprehension.
 
 The [University of Florida Literacy Institute scope and sequence](https://ufli.education.ufl.edu/wp-content/uploads/2022/01/UFLI-Scope-and-Sequence-5-21-1.pdf)
 and the [DSF sound–spelling chart](https://www.dvusd.org/cms/lib/AZ01901092/Centricity/Domain/3795/Sound_Spelling_Chart.pdf)
 inform the choice of vowel teams and alternate spellings. The examples are
-LiteracyPath's own teaching material. Less frequent spellings are taught in
-specific words, alongside the common spellings students will see most often.
+LiteracyPath's own teaching material.
 
 Additional spelling patterns are taught alongside the original focus in later
-cycles. Tuesday models ar and or in Cycle 21, er, ir and ur in Cycle 22, the
--ing ending in Cycle 23, aw/au and air/are in Cycle 24, and the -tion ending in
-Cycle 26. These examples come from `cycleSpellingExtensions.js`. The later
-model, reading practice and Friday review use the same examples and audio.
+cycles. Tuesday models `or`, `ou` and `ow` in Cycle 21, `er`, `ir` and
+`ur` in Cycle 22, `-ing` in Cycle 23, `aw`, `air`, `oi` and `oy`
+in Cycle 24, and `-tion` in Cycle 26. Cycle 21 pairs the vowel in *out*
+and *cow*, after the long O spelling in *snow* from Cycle 18. Cycle 24 pairs
+the vowel in *oil* and *toy*. The examples in `cycleSpellingExtensions.js`
+supply the model, reading practice and Friday review.
 For -ing, name the base action first, then show how adding the ending makes a
 word such as *jumping*. Teach -tion as the sound chunk at the end of
 *station*, *action* and *motion*.

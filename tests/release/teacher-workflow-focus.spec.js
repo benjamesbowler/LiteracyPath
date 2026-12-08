@@ -129,9 +129,10 @@ test('class Cycles 16–20 default to practising different spellings for the sam
   const cycle = page.getByRole('combobox', { name: 'Cycle', exact: true });
   const activity = page.getByRole('combobox', { name: 'Activity', exact: true });
   const choices = page.getByRole('group', { name: 'Vowel spellings' });
-  for (const [number, vowel, word, spelling] of [
-    [16, 'A', 'cake', 'a_e'], [17, 'I', 'kite', 'i_e'], [18, 'O', 'home', 'o_e'],
-    [19, 'U', 'cube', 'u_e'], [20, 'E', 'these', 'e_e'],
+  for (const [number, vowel, word, spellings] of [
+    [16, 'A', 'cake', ['a_e', 'ai', 'ay']], [17, 'I', 'light', ['igh', 'ie']],
+    [18, 'O', 'boat', ['oa', 'ow']], [19, 'U', 'moon', ['oo', 'ui', 'ue']],
+    [20, 'E', 'bee', ['ee', 'ea', 'ey']],
   ]) {
     await cycle.selectOption(`cycle-${number}`);
     await expect(cycle.locator('option:checked')).toContainText(`Long ${vowel} sound`);
@@ -139,8 +140,11 @@ test('class Cycles 16–20 default to practising different spellings for the sam
     await page.getByRole('button', { name: 'Start class practice', exact: true }).click();
     await expect(page.getByRole('heading', { name: `Long ${vowel} sound`, exact: true })).toBeVisible();
     await expect(page.locator('.whole-class-vowel-word')).toHaveText(word);
-    await expect(choices.getByRole('button')).toHaveCount(3);
-    await expect(choices.getByRole('button', { name: spelling, exact: true })).toBeEnabled();
+    await expect(choices.getByRole('button')).toHaveCount(spellings.length);
+    for (const spelling of spellings) {
+      await expect(choices.getByRole('button', { name: spelling, exact: true })).toBeEnabled();
+    }
+    if (number === 19) await expect(page.getByText('Which letters spell the vowel sound in moon?', { exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     if (number === 16) {
       await choices.getByRole('button', { name: 'ai', exact: true }).click();
@@ -150,15 +154,13 @@ test('class Cycles 16–20 default to practising different spellings for the sam
       await expect(page.locator('.whole-class-feedback.is-correct')).toBeVisible();
       await page.getByRole('button', { name: 'Show answer', exact: true }).click();
       await expect(page.locator('.whole-class-answer')).toHaveText('The target spelling in cake is a_e.');
-      for (const [nextWord, nextSpelling] of [['rain', 'ai'], ['day', 'ay'], ['apron', 'a'], ['eight', 'eigh']]) {
+      for (const [nextWord, nextSpelling] of [['rain', 'ai'], ['day', 'ay']]) {
         await page.getByRole('button', { name: 'Next question', exact: true }).click();
         await expect(page.locator('.whole-class-vowel-word')).toHaveText(nextWord);
         await choices.getByRole('button', { name: nextSpelling, exact: true }).click();
         await expect(page.locator('.whole-class-feedback.is-correct')).toBeVisible();
       }
-      for (let remaining = 0; remaining < 6; remaining += 1) {
-        await page.getByRole('button', { name: 'Next question', exact: true }).click();
-      }
+      await page.getByRole('button', { name: 'Next question', exact: true }).click();
       await expect(page.getByRole('heading', { name: 'the -all word family', exact: true })).toBeVisible();
       await expect(page.locator('.whole-class-vowel-word')).toHaveText('ball');
       await page.getByRole('group', { name: 'Spellings', exact: true }).getByRole('button', { name: '-all', exact: true }).click();
@@ -178,20 +180,31 @@ test('later class Cycles offer the additional spellings alongside the original a
   await page.getByRole('button', { name: 'Open Cycles practice', exact: true }).click();
   const cycle = page.getByRole('combobox', { name: 'Cycle', exact: true });
   const activity = page.getByRole('combobox', { name: 'Activity', exact: true });
-  for (const [number, word, spelling] of [[21,'car','ar'], [22,'her','er'], [23,'singing','-ing'], [24,'saw','aw'], [26,'action','-tion']]) {
+  for (const [number, examples] of [
+    [21, [['fork', 'or'], ['out', 'ou'], ['cow', 'ow']]], [22, [['her', 'er']]],
+    [23, [['singing', '-ing']]], [24, [['saw', 'aw'], ['chair', 'air'], ['oil', 'oi'], ['toy', 'oy']]],
+    [26, [['action', '-tion']]]
+  ]) {
     await cycle.selectOption(`cycle-${number}`);
     await expect(activity.locator('option:checked')).toHaveText('Mixed activities');
     await expect(activity.locator('option').filter({ hasText: /^Sound Safari$/ })).toHaveCount(1);
     await activity.selectOption({ label: 'Additional spellings' });
     await page.getByRole('button', { name: 'Start class practice', exact: true }).click();
-    await expect(page.locator('.whole-class-vowel-word')).toHaveText(word);
-    const choices = page.getByRole('group', { name: 'Spellings', exact: true });
-    await expect(choices.getByRole('button')).toHaveCount(3);
-    await choices.getByRole('button', { name: spelling, exact: true }).click();
-    await expect(page.locator('.whole-class-feedback.is-correct')).toBeVisible();
-    await page.getByRole('button', { name: 'Show answer', exact: true }).click();
-    await expect(page.locator('.whole-class-answer')).toContainText(spelling);
-    if (number === 23) await expect(page.locator('.whole-class-answer')).toHaveText('sing + -ing makes singing.');
+    for (const [index, [word, spelling]] of examples.entries()) {
+      if (index) await page.getByRole('button', { name: 'Next question', exact: true }).click();
+      await expect(page.locator('.whole-class-vowel-word')).toHaveText(word);
+      const choices = page.getByRole('group', { name: 'Spellings', exact: true });
+      await expect(choices.getByRole('button')).toHaveCount(3);
+      if (examples.length > 1) {
+        const taught = examples.map(([, spelling]) => spelling);
+        expect((await choices.getByRole('button').allTextContents()).every(option => taught.includes(option))).toBe(true);
+      }
+      await choices.getByRole('button', { name: spelling, exact: true }).click();
+      await expect(page.locator('.whole-class-feedback.is-correct')).toBeVisible();
+      await page.getByRole('button', { name: 'Show answer', exact: true }).click();
+      await expect(page.locator('.whole-class-answer')).toContainText(spelling);
+      if (number === 23) await expect(page.locator('.whole-class-answer')).toHaveText('sing + -ing makes singing.');
+    }
     await page.getByRole('button', { name: 'Change practice', exact: true }).click();
   }
 });

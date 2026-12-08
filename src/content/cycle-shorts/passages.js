@@ -118,11 +118,11 @@ const drafts = [
 // Mark only sound examples present in the exact reused story. Each spelling
 // is eligible for highlighting once the class has met that pattern.
 const vowelWeekHighlights = {
-  16: { gate: 'a_e', space: 'a_e', day: 'ay', way: 'ay' },
-  17: { dry: 'y', right: 'igh' },
-  18: { cone: 'o_e', close: 'o_e', over: 'o' },
-  19: { use: 'u_e', tube: 'u_e' },
-  20: { each: 'ea', need: 'ee', empty: 'y' }
+  16: { gate: 'a_e', space: 'a_e', day: 'ay', all: 'all', way: 'ay' },
+  17: { right: 'igh' },
+  18: {},
+  19: {},
+  20: { each: 'ea', need: 'ee' }
 };
 
 const words = text => text.toLowerCase().match(/\b[a-z]+(?:['’][a-z]+)*\b/g) || [];
@@ -135,11 +135,11 @@ export function cycleShortLearningWords(passage, day = 'friday') {
  const split = Math.ceil(week.highFrequencyWords.length/2);
  const current = index>=3?week.highFrequencyWords:index===2?week.highFrequencyWords.slice(0,split):[];
  // Sound examples are adult-supported whole words, not a decodability claim.
- const lesson = longVowelCycle(passage.cycleNumber);
+ const vowelHighlights = vowelWeekHighlights[passage.cycleNumber];
  const focus = passage.targetWords.filter(word => {
-  if (lesson) {
-   const spelling = vowelWeekHighlights[passage.cycleNumber][word];
-   return lesson.spellings.some(pattern => pattern.spelling === spelling && (pattern.day === 'Monday' || index >= 1));
+  if (vowelHighlights) {
+   const spelling = vowelHighlights[word];
+   return week.sections.letterLearning.cards.some(card => card.spelling === spelling && (card.day === 'Monday' || index >= 1));
   }
   return index >= 1 || !week.focusLetters?.length || word.includes(week.focusLetters[0].spelling);
  });
@@ -151,12 +151,20 @@ function finish(p,cycleNumber,sourcePassageId='') {
  const cumulativeSightWords = Array.from({length:cycleNumber},(_,i)=>curriculum(i+1).highFrequencyWords).flat();
  const vowelHighlights = vowelWeekHighlights[cycleNumber];
  const lesson = longVowelCycle(cycleNumber);
- return Object.freeze({...p,targetWords:vowelHighlights ? Object.keys(vowelHighlights) : p.targetWords,id:`cycle-short-${cycleNumber}`,cycleNumber,sourcePassageId,
+ const targetWords = vowelHighlights
+  ? Object.keys(vowelHighlights).filter(word => week.sections.letterLearning.cards.some(card => card.spelling === vowelHighlights[word]))
+  : p.targetWords;
+ let focus = week.focusLetters?.map(card => card.label || card.spelling).join(' / ') || 'Familiar sounds';
+ if (lesson) {
+  const soundTopic = cycleNumber === 16 ? 'Long A sound, the -all word family' : lesson.topic;
+  focus = targetWords.length ? `${soundTopic} and sight words` : 'Sight-word review';
+ }
+ return Object.freeze({...p,targetWords,id:`cycle-short-${cycleNumber}`,cycleNumber,sourcePassageId,
   collection:'Cycle Shorts',world:'Sunny Meadow Farm',readingMode:'Supported Read-Together',
   weeklySightWords:week.highFrequencyWords, cumulativeSightWords,
-  focus:`Cycle ${cycleNumber} · ${lesson ? `${lesson.topic} and sight words` : week.focusLetters?.map(c=>c.label||c.spelling).join(' / ') || 'Familiar sounds'}`,
+  focus:`Cycle ${cycleNumber} · ${focus}`,
   supportWords:[...new Set(words(p.text).filter(w=>!cumulativeSightWords.map(v=>v.toLowerCase()).includes(w)))],
-  prerequisites:['Read character names and unfamiliar words together','Review the marked sounds and sight words'],
+  prerequisites:['Read character names and unfamiliar words together',targetWords.length ? 'Review the marked sounds and sight words' : 'Review the marked sight words'],
   wordHelp:p.wordHelp||[],wordCount:words(p.text).length,
   questions:p.questions.map((q,i)=>({...q,id:`cycle-short-${cycleNumber}-q${i+1}`}))});
 }

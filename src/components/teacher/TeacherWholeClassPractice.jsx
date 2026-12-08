@@ -27,7 +27,7 @@ const newSeed = () => `class-practice:${globalThis.crypto?.randomUUID?.() || `${
 const LONG_VOWEL_SPELLINGS = 'long-vowel-spellings';
 const SUPPLEMENTAL_SPELLINGS = 'supplemental-spellings';
 
-function spellingRounds({ spellings, topic, vowel }) {
+function spellingRounds({ spellings, topic, vowel, soundLabel, onlyTaughtChoices }) {
   const passes = Math.max(...spellings.map(pattern => pattern.words.length));
   // Show one example of every spelling before introducing a second example.
   return Array.from({ length: passes }, (_, pass) => spellings.flatMap((pattern, index) => {
@@ -36,10 +36,10 @@ function spellingRounds({ spellings, topic, vowel }) {
     const after = index + 1;
     const choices = (vowel ? [...spellings.slice(after), ...spellings.slice(0, index)].map(item => item.spelling)
       .filter(spelling => !longVowelSpellingAppearsInWord(spelling, word))
-      : supplementalSpellingFoils(spellings, pattern.spelling, word)).slice(0, 2);
+      : supplementalSpellingFoils(spellings, pattern.spelling, word, { onlyTaughtChoices })).slice(0, 2);
     choices.splice((index + pass) % 3, 0, pattern.spelling);
     return [{ mechanicId: vowel ? LONG_VOWEL_SPELLINGS : SUPPLEMENTAL_SPELLINGS, topic, vowel, word,
-      soundLabel: pattern.soundLabel, actionBase: pattern.baseWords?.[word], answer: pattern.spelling, choices }];
+      soundLabel: pattern.soundLabel || soundLabel, actionBase: pattern.baseWords?.[word], answer: pattern.spelling, choices }];
   })).flat();
 }
 
@@ -63,9 +63,7 @@ function SpellingClassQuestion({ round, onFeedback, showAnswer, onHideAnswer }) 
   return <div className="whole-class-vowel">
     <div className="whole-class-instruction">
       <h3>{round.topic}</h3>
-      <p data-child-instruction>{round.soundLabel ? `Which letters spell ${round.soundLabel}?` : round.vowel === 'U'
-        ? 'Which letters spell the vowel sound you hear in cube or moon?'
-        : `Which letters spell the long ${round.vowel} sound?`}</p>
+      <p data-child-instruction>Which letters spell {round.soundLabel}?</p>
       {audio ? <button type="button" className="lp-button" onClick={() => {
         setSoundFailed(false);
         playCueAudio(audio, { onUnavailable: () => setSoundFailed(true) });

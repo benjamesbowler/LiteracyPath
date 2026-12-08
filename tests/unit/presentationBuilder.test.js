@@ -105,8 +105,9 @@ test('long-vowel lessons model all spellings, then practise reading and building
   assert.match(monday.html, /c<mark>a<\/mark>k<mark>e<\/mark>/);
   assert.match(monday.html, /<mark>ai<\/mark>/);
   const mondayU = buildCyclePresentation('cycle-19', { day: 'monday' });
-  assert.match(mondayU.html, /as in cube or flute/);
-  assert.doesNotMatch(mondayU.html.match(/class="slide p-long-vowel-focus"[\s\S]*?<\/section>/)[0], /Hear the vowel sound/);
+  const moonModel = mondayU.html.match(/class="slide p-long-vowel-focus"[\s\S]*?<\/section>/)[0];
+  assert.match(moonModel, /as in moon/);
+  assert.match(moonModel, /reviewed\/long-oo\.mp3/);
 });
 
 test('extra spelling patterns are taught alongside the core and practised through Friday', () => {

@@ -714,8 +714,11 @@ function missingVowelSpellingBlock(words, lesson, page) {
         + esc(word.slice(start + spelling.length));
     return `<div class="ws-fill" data-answer="${esc(`${word} · ${spelling}`)}"><img class="ws-cue" src="${esc(wordImage(word))}" alt="${esc(word)}"/>${filled}</div>`;
   });
+  const splitHelp = lesson.spellings.some(({ spelling }) => spelling.includes("_"))
+    ? " Fill both lines when the letters are split."
+    : "";
   return `<div class="ws-block" data-task-kind="missing-letter" data-task-id="missing-vowel-spelling-${page}">
-    <div class="ws-block-title small ws-instruction">Write the letters that spell ${esc(lesson.soundLabel)}. Fill both lines when the letters are split.</div>
+    <div class="ws-block-title small ws-instruction">Write the letters that spell ${esc(lesson.soundLabel)}.${splitHelp}</div>
     <div class="ws-fill-grid">${prompts.join("")}</div>
   </div>`;
 }
@@ -724,8 +727,10 @@ function wordBuildingPage(cycle, page) {
   const words = pictureWordPool(cycle, page);
   const lesson = longVowelCycle(cycle.cycleNumber);
   if (lesson && page % 6 < 3) {
-    const support = page % 6 === 2 ? pictureWordChoiceBlock(words, page) : copyWordsBlock(words, page);
-    return `${missingVowelSpellingBlock(words, lesson, page)}${support}`;
+    const vowelPractice = missingVowelSpellingBlock(words, lesson, page);
+    if (page % 6 === 0) return `${vowelPractice}${copyWordsBlock(words, page)}`;
+    if (page % 6 === 1) return `${vowelPractice}${pictureBuildBlock(words, page, false)}`;
+    return `${vowelPractice}${pictureWordChoiceBlock(words, page)}`;
   }
   switch (page % 6) {
     case 0:
@@ -879,16 +884,34 @@ function longVowelSpellingLabel(spelling) {
   return spelling.length === 1 ? `${spelling} on its own` : spelling;
 }
 
+const LONG_VOWEL_SENTENCES = {
+  A: [["We ate a slice of ___.", "cake", "rain"], ["The ___ fell from the clouds.", "rain", "gate"]],
+  I: [["It gets dark at ___.", "night", "pie"], ["We ate a slice of ___.", "pie", "light"]],
+  O: [["The ___ sailed away.", "boat", "snow"], ["White ___ fell from the sky.", "snow", "goat"]],
+  U: [["The ___ shines at night.", "moon", "glue"], ["Pour the ___ into a cup.", "juice", "spoon"]],
+  E: [["A ___ makes honey.", "bee", "key"], ["Use the ___ to lock the door.", "key", "leaf"]]
+};
+
+function spellingSentenceChoices(items, kind, id) {
+  const sentences = items.map(([sentence, answer, foil], index) => {
+    const choices = rotate([answer, foil], index).map(word => `<span class="ws-chip">${esc(word)}</span>`).join("");
+    return `<div class="ws-copy" data-answer="${esc(answer)}"><p class="ws-sentence">${esc(sentence)}</p><div class="ws-wordstrip">${choices}</div></div>`;
+  }).join("");
+  const direction = items.length === 1 ? "Choose a word for the sentence." : "Choose a word for each sentence.";
+  return `<div class="ws-block" data-task-kind="${kind}" data-task-id="${id}">
+    <div class="ws-block-title small ws-instruction">${direction}</div>${sentences}</div>`;
+}
+
 function longVowelPatternPage(lesson, page) {
   const patterns = lesson.spellings.map(({ spelling, words }) => {
     return { label: longVowelSpellingLabel(spelling), yes: words, answer: `${spelling}: ${words.join(", ")}` };
   });
   const pair = start => rotate(patterns, start).slice(0, 2);
-  const firstWords = patterns.slice(0, 3).map(pattern => pattern.yes[0]);
-
   switch (page) {
-    case 0:
-      return `${exampleBlock(esc(`Read ${firstWords[0]}, ${firstWords[1]}, and ${firstWords[2]}. Listen for ${lesson.soundLabel}.`))}${patternDetectiveBlock(patterns.slice(0, 3), page)}${wordFluencyBlock(patterns.slice(0, 3), page)}`;
+    case 0: {
+      const words = new Intl.ListFormat("en").format(patterns.map(pattern => pattern.yes[0]));
+      return `${exampleBlock(esc(`Read ${words}. Listen for ${lesson.soundLabel}.`))}${patternDetectiveBlock(patterns, page)}${wordFluencyBlock(patterns, page)}`;
+    }
     case 1:
       return `${patternCompareBlock(pair(3), page)}${wordFluencyBlock(pair(3), page)}`;
     case 2:
@@ -896,7 +919,7 @@ function longVowelPatternPage(lesson, page) {
     case 3:
       return `${patternCompareBlock(pair(9), page)}${copyWordsBlock(pair(9).flatMap(pattern => pattern.yes), page, "Copy each word. Underline the letters that spell the vowel sound.")}`;
     case 4:
-      return `${patternDetectiveBlock(pair(11), page)}${patternCompareBlock(patterns.slice(-2), page)}`;
+      return `${spellingSentenceChoices(LONG_VOWEL_SENTENCES[lesson.vowel], "pattern-sentence", `vowel-sentence-${page}`)}${wordFluencyBlock(patterns, page)}`;
     default:
       return `${wordFluencyBlock(patterns, page)}${copyWordsBlock(patterns.slice(-3).map(pattern => pattern.yes.at(-1)), page, "Read each word, cover it and write it. Uncover it to check.")}`;
   }
@@ -904,10 +927,10 @@ function longVowelPatternPage(lesson, page) {
 
 const EXTENSION_SENTENCES = {
   16: [["Kick the ___ into the net.", "ball", "wall"], ["The picture hangs on the ___.", "wall", "call"]],
-  21: [["Use a ___ to eat.", "fork", "park"], ["Dad parks the ___.", "car", "corn"]],
+  21: [["Use a ___ to eat.", "fork", "cow"], ["The family lives in a ___.", "house", "corn"]],
   22: [["A ___ has wings.", "bird", "fern"]],
   23: [["Zoe is ___ the tune.", "singing", "looking"], ["The frog is ___ over the log.", "jumping", "singing"]],
-  24: [["The cat licks its ___.", "paw", "chair"], ["The ___ wrote the book.", "author", "hair"]],
+  24: [["The cat licks its ___.", "paw", "chair"], ["My teddy bear is a ___.", "toy", "oil"]],
   26: [["We caught a train at the ___.", "station", "motion"], ["A wheel that spins is in ___.", "motion", "station"]]
 };
 
@@ -945,15 +968,10 @@ function extensionSpellingPage(cycle, page) {
     }
     case 4: {
       const items = EXTENSION_SENTENCES[cycle.cycleNumber];
-      const sentences = items.map(([sentence, answer, foil], index) => {
-        const choices = rotate([answer, foil], index).map(word => `<span class="ws-chip">${esc(word)}</span>`).join("");
-        return `<div class="ws-copy" data-answer="${esc(answer)}"><p class="ws-sentence">${esc(sentence)}</p><div class="ws-wordstrip">${choices}</div></div>`;
-      }).join("");
       const useNurseInContext = cycle.cycleNumber === 22
         ? textBlock("pattern-detective", "Underline the letters that spell the vowel sound in nurse.", '<p class="ws-sentence" data-answer="ur in nurse">The nurse checked my temperature.</p>')
         : "";
-      const direction = items.length === 1 ? "Choose a word for the sentence." : "Choose a word for each sentence.";
-      return `${textBlock("sight-word-cloze", direction, sentences)}${useNurseInContext}${copyWordsBlock(rowWords, page, "Copy a word. Circle its spelling pattern.")}`;
+      return `${spellingSentenceChoices(items, "sight-word-cloze", `sight-word-cloze-extension-${page}`)}${useNurseInContext}${copyWordsBlock(rowWords, page, "Copy a word. Circle its spelling pattern.")}`;
     }
     default:
       return `${textBlock("word-fluency", "Read these words aloud.", `<div class="ws-wordstrip">${rowWords.map(word => `<span class="ws-chip">${esc(word)}</span>`).join("")}</div>`)}${textBlock("spelling-review", "Cover the words. Write them. Uncover to check.", `<div data-answer="${esc(rowWords.join("|"))}">${traceLines(rowWords.length)}</div>`)}`;
