@@ -38,7 +38,7 @@ test("forced student switching keeps class context but clears the learner token 
   assert.doesNotMatch(implementation, /CLASS_CONTEXT_STORAGE_KEY/);
 });
 
-test("the teacher host forwards the selected end destination", () => {
-  assert.match(host, /const end = useCallback\(async endAction =>/);
-  assert.match(host, /endStudentFocusSession\(\{[\s\S]*sessionId: sessionRef\.current\.id,[\s\S]*endAction/);
+test("the teacher host sends the end destination for the session selected before the request", () => {
+  const end = host.slice(host.indexOf("const end = useCallback(async endAction =>"));
+  assert.match(end, /const (\w+) = sessionRef\.current;[\s\S]*?endStudentFocusSession\(\{\s*client,\s*sessionId: \1\.id,\s*endAction\s*\}\)/);
 });

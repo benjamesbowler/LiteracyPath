@@ -437,6 +437,28 @@ test('early cycles mix every taught sound into the opening activities with varie
   }
 });
 
+test('shortened checks preserve assigned spellings, words and the original in-progress decks', () => {
+  for (const [number, seed, previousHash] of [
+    [19, 'check-contract', 'a7338c15c43f9f9fe34bc94789bba2c27c86801947f485cb19d556ae048aef2e'],
+    [26, 'bounds-80', 'b5455e0c4e031676ca10fbf04890e8445f21f3021f108b468665b509ea8e437a'],
+  ]) {
+    const cycle = cycles.find(row => row.cycleNumber === number);
+    const previous = buildCyclePracticePlan(cycle, seed, 0, true, { checkRevision: 1 }).rounds;
+    assert.equal(createHash('sha256').update(JSON.stringify(previous)).digest('hex'), previousHash);
+    assert.equal(previous.length, 25);
+    const current = buildCyclePracticePlan(cycle, seed, 0, true).rounds;
+    assert.equal(current.length, 24);
+    const covered = round => round.coverageTags.filter(tag => tag.startsWith('focus:') || tag.startsWith('hfw:'));
+    assert.deepEqual(new Set(current.flatMap(covered)), new Set(previous.flatMap(covered)));
+    const expected = new Set(previous.map(round => round.construct));
+    if (number === 19) {
+      expected.delete('visual_letter_identity');
+      assert.ok(buildCyclePracticePlan(cycle, seed).rounds.some(row => row.variant === 'letterCase'));
+    }
+    assert.deepEqual(new Set(current.map(round => round.construct)), expected);
+  }
+});
+
 test('Cycle Checks outside the new later-cycle spelling weeks keep their existing decks', () => {
   // A new shared Mock MAP recording must not silently change the vocabulary
   // underlying this existing Cycle revision's saved seeded plans.
@@ -452,5 +474,6 @@ test('Cycle Checks outside the new later-cycle spelling weeks keep their existin
   // The beginner vocabulary revision removes niche targets and distractors.
   // Recovery tests keep pending saves and completed results unchanged.
   // Earlier image repairs remain selected through the same media resolver.
-  assert.equal(createHash('sha256').update(hashes.join('|')).digest('hex'), 'dd845bf217cb0c9e8d68afa554bda7dec98a8e228815c7a339a7b27f0c113846');
+  // Includes the corrected Cycle 16 ei vocabulary and the bounded Cycle 19 check.
+  assert.equal(createHash('sha256').update(hashes.join('|')).digest('hex'), '5e3bbb0e605fec54680e0d7b59fadbffb8c0e56e44617b5b7702192fa79cf275');
 });

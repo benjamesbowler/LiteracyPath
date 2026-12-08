@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { nextCyclePracticeTurn, preservesSpellingPracticePass, restoreCyclePracticeSession } from "../../src/components/cycle-practice/cyclePracticeRecovery.js";
-import { CYCLE_ACTIVITY_REVISION, cycleActivityRevision } from "../../src/policy/cyclePracticePolicy.js";
+import { CYCLE_ACTIVITY_REVISION, CYCLE_CHECK_REVISION, cycleActivityRevision, cycleCheckRevision } from "../../src/policy/cyclePracticePolicy.js";
 
 function freshSession() {
   return { mode: "practice", practiceIndex: 0, assessmentIndex: 0, pass: 0,
@@ -131,5 +131,29 @@ test("spelling transfer upgrades preserve earlier checks and defer changes to a 
     const newPass = { ...next, ...nextCyclePracticeTurn(next, 8, revision) };
     assert.deepEqual(newPass, { ...practice, practiceIndex: 0, pass: 3, activityRevision: revision });
     assert.equal(preservesSpellingPracticePass(newPass.activityRevision, revision), false);
+  }
+});
+
+test("a check keeps its starting revision when resumed and existing practice enters the shorter check", () => {
+  const practice = { ...freshSession(), activityRevision: cycleActivityRevision(19), practiceIndex: 42 };
+  assert.equal(restoreCyclePracticeSession(practice, freshSession(), cycleActivityRevision(19)), practice);
+  assert.equal(cycleCheckRevision(practice), CYCLE_CHECK_REVISION);
+  assert.equal(cycleCheckRevision({ ...practice, mode: "assessment" }), 1);
+  assert.equal(cycleCheckRevision({ ...practice, mode: "assessment", checkRevision: CYCLE_CHECK_REVISION }), CYCLE_CHECK_REVISION);
+});
+
+test("updated long-A vocabulary keeps earlier evidence separate from the new seed and preserves frozen saves", () => {
+  const revision = cycleActivityRevision(16);
+  const pendingAttempt = Object.freeze({ attemptId: "long-a-pending" });
+  for (const activityRevision of ["cycle-play-long-vowel-spellings-2026-12", "cycle-play-spelling-transfer-2026-12"]) {
+    for (const mode of ["practice", "assessment"]) {
+      const earlier = { ...freshSession(), mode, practiceIndex: 42, assessmentIndex: 2, activityRevision };
+      const revised = restoreCyclePracticeSession(earlier, freshSession(), revision);
+      assert.equal(revised.previousContentSession, earlier);
+      assert.equal(revised.practiceIndex, 0);
+      assert.equal(revised.assessmentIndex, 0);
+      assert.equal(preservesSpellingPracticePass(activityRevision, revision), false);
+      assert.equal(restoreCyclePracticeSession({ ...earlier, pendingAttempt }, freshSession(), revision).pendingAttempt, pendingAttempt);
+    }
   }
 });

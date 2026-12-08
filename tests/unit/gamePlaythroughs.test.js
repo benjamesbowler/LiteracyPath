@@ -9,6 +9,7 @@ import {
   flipMemoryCard
 } from "../../src/components/elQuest/mechanics/simpleMechanicState.js";
 import { elSkillsBlockCycles } from "../../src/data/elSkillsBlockCycles.js";
+import { longVowelCycle } from "../../src/data/longVowelCycles.js";
 import { cycleSoundMatches } from "../../src/data/cycleSoundWords.js";
 import { CVC_WORDS, RHYMING_PAIRS, SIGHT_WORDS, WORD_FAMILIES, SENTENCE_FIX, SENTENCES } from "../../src/data/learnGamesData.js";
 
@@ -170,20 +171,23 @@ test("Sound Match never marks an equivalent spelling wrong", () => {
 
 test("sound-picture games label every picture by their declared rule", () => {
   for (const cycle of cycles) {
+    const taughtVowelWords = new Set(longVowelCycle(cycle.cycleNumber)?.spellings.flatMap(pattern => pattern.words));
     for (const station of stationsForCycle(cycle)) {
       if (!station.build) continue;
       for (let pass = 0; pass < 8; pass += 1) {
         for (const round of station.build(cycle)) {
           if (!["sceneHunt", "pictureSearch"].includes(round.mechanicId)) continue;
-          const expected = round.objects.filter(object => round.variant === "wordMeaning"
-            ? object.word === round.targetWord
-            : round.soundPosition === "ending" || round.variant === "soundSort"
-              ? cycleSoundMatches(object.word, round.targetGrapheme, 'ending')
-              : sharesSound(onsetGrapheme(object.word), round.targetGrapheme));
-          assert.ok(expected.length >= 1, `${cycle.id}: ${round.construct} has no correct object`);
+          const matchesPrompt = word => {
+            if (round.variant === "wordMeaning") return word === round.targetWord;
+            if (round.variant === "longVowelHunt") return taughtVowelWords.has(word);
+            if (round.soundPosition === "ending" || round.variant === "soundSort") {
+              return cycleSoundMatches(word, round.targetGrapheme, "ending");
+            }
+            return sharesSound(onsetGrapheme(word), round.targetGrapheme);
+          };
+          assert.ok(round.objects.some(object => matchesPrompt(object.word)), `${cycle.id}: ${round.construct} has no correct object`);
           for (const object of round.objects) {
-            const shouldMatch = expected.some(item => item.word === object.word);
-            assert.equal(object.matches, shouldMatch, `${cycle.id}: ${object.word} is mislabeled`);
+            assert.equal(object.matches, matchesPrompt(object.word), `${cycle.id}: ${object.word} is mislabeled`);
           }
         }
       }

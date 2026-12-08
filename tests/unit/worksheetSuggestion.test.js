@@ -24,7 +24,12 @@ test("focus hints select eligible recipes without forcing untaught activities", 
   assert.equal(suggestWorksheetActivity({ cycle, focusId: "high_frequency_words" }).type, "sightWords");
   assert.equal(suggestWorksheetActivity({ cycle, focusId: "handwriting" }).type, "letterFormation");
   assert.equal(suggestWorksheetActivity({ cycle, focusId: "blending" }).type, "wordBuilding");
-  assert.equal(suggestWorksheetActivity({ cycle: getWorksheetCycle("cycle-26") }).type, "patternFluency");
+  const cycle26 = getWorksheetCycle("cycle-26");
+  const ending = suggestWorksheetActivity({ cycle: cycle26 });
+  assert.equal(ending.type, "soundSpelling");
+  assert.match(ending.reason, /-tion/);
+  assert.equal(suggestWorksheetActivity({ cycle: cycle26, focusId: "fluency" }).type, "patternFluency");
+  assert.equal(suggestWorksheetActivity({ cycle: getWorksheetCycle("cycle-25") }).type, "patternFluency");
   assert.equal(suggestWorksheetActivity(), null);
 });
 

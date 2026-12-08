@@ -323,8 +323,23 @@ function isInitialSoundDecoy(word, target) {
   // Keep the /qu/ picture family separate without teaching a false negative.
   return !sharesSound(onset, target) && !(onset === "qu" && sharesSound(target, "k"));
 }
-function buildHuntRounds(cycle) {
-  const initial = huntTargets(cycle).flatMap(target => shuffleItems(initialPicturePool(target)).slice(0, 2).map((answer, index) => {
+function reviewHunts(cycle, compact, buildForTarget, groupFor = () => "word") {
+  const targets = practiceTargets(cycle);
+  if (!compact) return targets.flatMap(buildForTarget);
+  const selected = new Map();
+  for (const target of shuffleItems(targets)) {
+    const group = groupFor(target);
+    if (selected.has(group)) continue;
+    const [review] = buildForTarget(target);
+    if (review) selected.set(group, review);
+  }
+  return [...selected.values()];
+}
+function buildHuntRounds(cycle, vowelReview = false) {
+  // Picture Search covers the sounds with two or more eligible pictures.
+  // Keep single-picture sounds in the long-vowel station's short review.
+  const targets = huntTargets(cycle).filter(target => !vowelReview || initialPicturePool(target).length === 1);
+  const initial = targets.flatMap(target => shuffleItems(initialPicturePool(target)).slice(0, 2).map((answer, index) => {
     const decoys = shuffleItems(pictureDecoyPool(cycle).filter(item => isInitialSoundDecoy(item.word, target))).slice(0, 2);
     const objects = shuffleItems([answer, ...decoys]).map(item => ({ ...item, matches: item.word === answer.word }));
     return round(cycle, "sceneHunt", `${target}:${index}:${answer.word}`, {
@@ -335,7 +350,7 @@ function buildHuntRounds(cycle) {
     });
   }));
   const picturedPool = unique(Object.values(CYCLE_SOUND_WORDS).flat()).map(picturedWord).filter(Boolean);
-  const endings = practiceTargets(cycle).flatMap(target => {
+  const endings = reviewHunts(cycle, vowelReview, target => {
     const words = cycleSoundPosition(target) === 'ending' ? CYCLE_SOUND_WORDS[target] : CYCLE_FINAL_SOUND_WORDS[target];
     if (!words || !graphemeAudioPath(target)) return [];
     return shuffleItems(words.map(picturedWord).filter(Boolean)).slice(0, 2).map(answer => {
@@ -351,8 +366,8 @@ function buildHuntRounds(cycle) {
         targetKind: endingUnit === 'chunk' ? 'ending_chunk' : 'phoneme', responseFormat: endingUnit === 'chunk' ? 'heard_ending_chunk_to_picture' : 'heard_final_sound_to_picture',
       });
     });
-  });
-  const meanings = practiceTargets(cycle).flatMap(target => {
+  }, target => ENDING_CHUNKS.has(target));
+  const meanings = reviewHunts(cycle, vowelReview, target => {
     const bank = (CYCLE_SOUND_WORDS[target] || []).map(picturedWord).filter(Boolean);
     return shuffleItems(bank).slice(0, 2).map(answer => {
       const sameSound = shuffleItems(bank.filter(item => item.word !== answer.word));
@@ -626,7 +641,7 @@ function vowelStations(cycle, lesson) {
     { ...sounds, title: "Vowel Spellings", subtitle: "Find the vowel spelling in each word",
       build: () => [...buildContextSpellingRounds(cycle, lesson), ...buildSoundRounds(cycle, 1)] },
     { ...hunt, title: "Long Vowel Pictures", subtitle: "Hear the vowel in each picture word",
-      build: () => buildVowelHuntRounds(cycle, lesson) },
+      build: () => [...buildVowelHuntRounds(cycle, lesson), ...buildHuntRounds(cycle, true)] },
     quick,
     letters, ...review
   ];
@@ -767,8 +782,8 @@ function spaceStationRounds(rounds, cycle) {
   const remaining = capPracticeRepetitions(shuffleItems(rounds));
   const focusQueue = remaining.filter(isFocus);
   const reviewQueue = remaining.filter(item => !isFocus(item));
-  const extensionIndex = focusQueue.findIndex(item => item.variant === "cycleExtensionSpelling");
-  const ordered = extensionIndex < 0 ? [] : focusQueue.splice(extensionIndex, 1);
+  const lessonIndex = focusQueue.findIndex(item => item.variant === "cycleExtensionSpelling" || item.variant === "longVowelHunt");
+  const ordered = lessonIndex < 0 ? [] : focusQueue.splice(lessonIndex, 1);
   while (focusQueue.length || reviewQueue.length) {
     const previous = ordered.at(-1);
     const preferred = ordered.length % 2 === 0 ? focusQueue : reviewQueue;

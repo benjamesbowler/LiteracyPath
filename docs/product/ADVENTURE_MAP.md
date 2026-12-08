@@ -120,7 +120,10 @@ there are no drag, timing, steering or typing requirements.
   Cycles 16–20 follow the shared A, I, O, U and E long-vowel lessons. Vowel
   Spellings asks which letters spell the sound in a recorded and printed word.
   Long Vowel Pictures asks learners to hear the vowel anywhere in the picture
-  word. Word Match uses recorded long-vowel words alongside earlier reading
+  word. The station opens with the current vowel and mixes in a spoken word,
+  a final phoneme, an ending chunk and beginning sounds with only one eligible picture
+  (such as short u in umbrella). Picture Search reviews the other beginning
+  sounds. Word Match uses recorded long-vowel words alongside earlier reading
   practice. The mixed Cycle Quest visits every spelling in the current lesson
   alongside its sight words and cumulative review.
   Sound Match also uses recorded and printed words for the supplemental
@@ -135,8 +138,9 @@ there are no drag, timing, steering or typing requirements.
 Exact teacher cycle assignments are retained. Ordinary map progression, saved stars,
 learner identity and the classroom lock remain in the existing progress and
 session systems. A first visit starts with the current progress schema so its
-first earned star and completed station survive saving and reload. The latest
-completed Cycle Quest retains the exact item, target, response, format and
+first earned star and completed station survive saving and reload. An unfinished station resumes its saved boards in their original order.
+Reopening a completed station keeps its earlier responses and records the new
+run separately. The latest completed Cycle Quest retains the exact item, target, response, format and
 support in its existing progress document. An initial error is retained after
 a correct retry; legacy progress without item evidence is not reconstructed
 from today's question bank. No progress reset or new service is introduced.

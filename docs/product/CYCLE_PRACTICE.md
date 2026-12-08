@@ -14,9 +14,10 @@ spellings using the examples in `longVowelCycles.js`. The original whole-class
 activities are available as earlier review. Assigned practice teaches each
 spelling in a real word alongside cumulative review. Cycle Check samples each
 taught spelling using the declared `long_vowel_spelling_identification`
-construct. The previous long-vowel deck was
-`cycle-play-long-vowel-spellings-2026-12`. Completed and pending-save attempts
-keep their original records.
+construct. Cycle 16 uses `cycle-play-long-a-examples-2026-12-08` for its revised
+ei examples. A pupil with an unfinished earlier Cycle 16 deck starts the new
+deck with their earlier evidence retained. Completed results and attempts
+waiting to save keep their original records.
 
 Cycles 21–24 and 26 also model the contextual spellings in
 `cycleSpellingExtensions.js`. Learners hear the sound or ending and its
@@ -30,10 +31,10 @@ modeled pattern recognition. Children hear a different recorded word and tap
 the missing spelling in its partly written form. The complete word appears
 after a correct response, or as an optional reading model if the audio fails.
 These turns are supported spelling practice, are excluded from Cycle Check and
-do not replace any coverage tags for the original teaching. The affected
-practice decks use `cycle-play-spelling-transfer-2026-12`. A learner who already
-started one of the two earlier spelling revisions keeps their place, recorded
-work and elapsed time. The next practice pass uses the new deck. An already
+do not replace any coverage tags for the original teaching. Outside Cycle 16, the affected
+practice decks use `cycle-play-spelling-transfer-2026-12`. In those cycles, a learner who
+already started one of the two earlier spelling revisions keeps their place,
+recorded work and elapsed time. The next practice pass uses the new deck. An already
 started check keeps its recorded items and place.
 
 ## Learning through play
@@ -84,12 +85,14 @@ visible caption come from `cyclePracticeAudioScripts.js` and its generated
 Leda manifest. No device speech synthesis or live generation service is used.
 Children can respond while narration plays, or continue if it cannot play. Replay remains available without a launch card or a listen-first gate. Actual audio delivery is retained: an early response never fabricates delivered-audio evidence or an independent listening score. Loaded pictures remain necessary for picture-based responses; a picture that fails or stalls for 15 seconds offers Reload pictures without adding an attempt or erasing accepted word parts.
 
-Responses validate automatically. Practice errors remain on the same item,
-name the selected picture when appropriate, replay the learning cue, and give
-another attempt. Repeated errors reveal a teaching hint; subsequent attempts
-remain marked supported. Correct responses receive spoken and visual feedback
-before automatic advancement. Duplicate taps cannot create extra records.
-Accepted word-building letters survive a wrong next letter, pause and replay.
+Responses validate automatically. In picture, spelling and word-building
+practice, a first error is saved with the pupil’s answer. The pupil works
+through an example and tries a fresh question on the same skill when one is
+available. The record identifies this work as supported. In word building,
+the first response includes the letters the pupil placed before the error.
+Pausing and resuming preserves letters already placed on an open word.
+Correct responses receive spoken and visual feedback before the next turn.
+Repeated taps create a single response.
 Completed sorting pictures sit on a separate shelf below each sound basket,
 clear of its permanent letter and speaker. In Cycle Check, an incorrect first
 classification stays in the record while the shelf shows the corrected match.
@@ -141,6 +144,12 @@ There is no child-facing Start Check or answer-confirmation button.
 Cycle Check covers the taught sounds, high-frequency words and practiced
 phonological constructs. It records one independent response per item or sorting object, then gives feedback and
 moves on. Guided writing and visible-model HFW copying are not check items.
+The short check fits within 24 questions. In Cycle 19 it covers all 13 long-U
+spellings and three high-frequency words, with earlier letter-case matching
+retained in practice. A review check omits a redundant question only when the remaining
+questions still cover its assigned target and response construct.
+The app records the check revision when a child enters the check, so a learner
+resuming an older check finishes its original seeded questions.
 The last response is frozen before saving; retrying a failed save resends that
 same attempt. A saved result is announced only after the corresponding save
 succeeds. Children see a brief completion celebration; teachers retain the

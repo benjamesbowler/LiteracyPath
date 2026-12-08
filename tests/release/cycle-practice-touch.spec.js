@@ -1,8 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { elSkillsBlockCycles } from '../../src/data/elSkillsBlockCycles.js';
 import { buildCyclePlan, cycleStorageKey } from '../../src/components/cycle-practice/cyclePracticeState.js';
-import { cycleActivityRevision, CYCLE_ACTIVITY_REVISION, CYCLE_PRACTICE_VERSION } from '../../src/policy/cyclePracticePolicy.js';
+import { cycleActivityRevision, CYCLE_ACTIVITY_REVISION, CYCLE_CHECK_REVISION, CYCLE_PRACTICE_VERSION } from '../../src/policy/cyclePracticePolicy.js';
 import { mkdir } from 'node:fs/promises';
+import { getCyclePracticeFeedbackAudio } from '../../src/components/cycle-practice/cyclePracticeAudio.js';
+import { LEARNING_PACE } from '../../src/utils/learningPace.js';
 import { createCycleTraceModel } from '../../src/components/cycle-practice/cycleTraceRules.js';
 
 const scope = 'child-surface-preview';
@@ -16,8 +18,8 @@ async function start(page, cycle, match, { duration = 8, mode = 'practice', expe
   const index = rounds.findIndex(match);
   expect(index).toBeGreaterThanOrEqual(0);
   const key = cycleStorageKey(scope, 'preview', cycle.id);
-  await page.addInitScript(({ key, index, duration, mode, revision, version, blockedClip, practiceSeconds }) => {
-    localStorage.setItem(key, JSON.stringify({ version, activityRevision: revision, mode, practiceIndex: index, assessmentIndex: index,
+  await page.addInitScript(({ key, index, duration, mode, revision, checkRevision, version, blockedClip, practiceSeconds }) => {
+    localStorage.setItem(key, JSON.stringify({ version, activityRevision: revision, checkRevision, mode, practiceIndex: index, assessmentIndex: index,
       pass: 0, assessmentRecords: [], practiceRecords: [], attempts: 0, earnedCount: 0, paused: false,
       pendingAttempt: null, result: null, attemptId: 'cycle-touch-audit', startedAt: '2026-09-09T01:00:00Z',
       clock: { activePracticeSeconds: practiceSeconds, sessionElapsedSeconds: practiceSeconds, checkSeconds: 0 } }));
@@ -36,6 +38,7 @@ async function start(page, cycle, match, { duration = 8, mode = 'practice', expe
       pause() { clearTimeout(this.timer); this.paused = true; window.__touchAudio.active.delete(this.id); }
     };
   }, { key, index, duration, mode, revision: priorSpellingRevision || cycleActivityRevision(cycle.cycleNumber), version: CYCLE_PRACTICE_VERSION,
+    checkRevision: mode === 'assessment' ? CYCLE_CHECK_REVISION : undefined,
     blockedClip: blockTargetAudio ? rounds[index].audio : "", practiceSeconds: priorSpellingRevision ? 640 : 0 });
   page.on('pageerror', error => { throw error; });
   await page.goto(`/preview/child-surfaces.html?surface=cycle-practice&cycle=${cycle.id}&motion=reduced`, { waitUntil: 'domcontentloaded' });
@@ -169,7 +172,7 @@ test('pausing a held touch cancels it through resume and requires a fresh releas
   await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }] });
   await page.getByRole('button', { name: 'Pause practice', exact: true }).evaluate(button => button.click());
   await expect(page.locator('.cycle-play-overlay')).toBeVisible();
-  await page.locator('.cycle-play-overlay').getByRole('button', { name: 'Resume practice', exact: true }).evaluate(button => button.click());
+  await page.locator('.cycle-play-overlay').getByRole('button', { name: 'Keep playing', exact: true }).evaluate(button => button.click());
   await ready(page);
   await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await expect(page.locator('.cycle-word-car').first()).toHaveAttribute('aria-label', 'Letter 1: empty');
@@ -177,24 +180,35 @@ test('pausing a held touch cancels it through resume and requires a fresh releas
   await expect(page.locator('.cycle-word-car').first()).toHaveAttribute('aria-label', 'Letter 1: a');
 });
 
-test('word construction retains accepted letters after a wrong next letter and pause', async ({ page }) => {
-  const fixture = await start(page, cycles[2], round => round.mechanicId === 'wordBuild' && !round.variant);
-  const { round, records } = fixture;
+test('word construction retains the first letter on pause and records the original error through guided practice', async ({ page }) => {
+  const { round, records, key, index } = await start(page, cycles[2], round => round.mechanicId === 'wordBuild' && !round.variant);
+  const state = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
   await ready(page);
   await page.getByRole('button', { name: `Add ${round.answer[0]}`, exact: true }).tap();
-  const wrong = round.choices.find(choice => choice.value !== round.answer[1]);
-  await page.getByRole('button', { name: `Add ${wrong.value}`, exact: true }).tap();
-  await expect.poll(async () => (await records()).length).toBe(1);
+  await page.getByRole('button', { name: 'Pause practice', exact: true }).tap();
+  await page.locator('.cycle-play-overlay').getByRole('button', { name: 'Keep playing', exact: true }).tap();
   await ready(page);
   await expect(page.locator('.cycle-word-car').first()).toHaveAttribute('aria-label', `Letter 1: ${round.answer[0]}`);
-  await page.getByRole('button', { name: 'Pause practice', exact: true }).tap();
-  await page.locator('.cycle-play-overlay').getByRole('button', { name: 'Resume practice', exact: true }).tap();
-  await ready(page);
-  for (const letter of round.answer.slice(1)) await page.getByRole('button', { name: `Add ${letter}`, exact: true }).tap();
-  await expect.poll(async () => (await records()).length).toBe(2);
-  expect((await records())[0].responseStatus).toBe('incorrect');
-  expect((await records())[1].responseStatus).toBe('supported');
-  expect((await records())[1].selected).toEqual(round.answer);
+  const wrong = round.choices.find(choice => choice.value !== round.answer[1]);
+  await page.getByRole('button', { name: `Add ${wrong.value}`, exact: true }).tap();
+  const model = page.locator('[data-learning-phase="teaching"]');
+  await expect(model).toBeVisible();
+  const initial = await records();
+  expect(initial).toHaveLength(1);
+  expect(initial[0]).toMatchObject({ responseStatus: 'incorrect', selected: [round.answer[0], wrong.value] });
+  const parts = model.locator('[data-guided-model][aria-pressed="false"]');
+  const steps = await parts.count();
+  expect(steps).toBeGreaterThan(0);
+  for (let step = 0; step < steps; step++) await parts.first().tap();
+  const episode = (await state()).responseEpisode;
+  if (episode?.transfer) {
+    await expect.poll(async () => (await state()).responseEpisode?.role).toBe('transfer');
+    await answer(page, (await state()).responseEpisode.question);
+  }
+  await expect.poll(async () => (await state()).practiceIndex).toBe(index + 1);
+  const final = await records();
+  expect(final[0]).toEqual(initial[0]);
+  expect(final.at(-1)).toMatchObject({ responseStatus: 'supported', selected: round.answer, activityCompleted: true });
 });
 
 test('accepted sorting pictures occupy a separate gallery without covering labels or speakers', async ({ page }) => {
@@ -217,8 +231,9 @@ test('accepted sorting pictures occupy a separate gallery without covering label
 });
 
 test('a missing picture reload does not manufacture an incorrect or supported response', async ({ page }) => {
-  const target = buildCyclePlan(cycles[0], seed).rounds[0];
-  const pattern = `**${target.image}`;
+  const target = buildCyclePlan(cycles[0], seed).rounds.find(round => round.mechanicId === 'pictureSound');
+  const picture = target.choices.find(choice => choice.value === target.answer);
+  const pattern = url => url.pathname === picture.image;
   await page.route(pattern, route => route.abort());
   const { round, key, records } = await start(page, cycles[0], round => round.id === target.id, { expectMediaFailure: true });
   await expect(page.getByRole('button', { name: 'Reload pictures', exact: true })).toBeVisible();
@@ -234,13 +249,15 @@ test('a missing picture reload does not manufacture an incorrect or supported re
 
 test('a stalled picture offers reload without scoring or support', async ({ page }) => {
   await page.clock.install();
-  const target = buildCyclePlan(cycles[0], seed).rounds[0];
-  const pattern = `**${target.image}`;
+  const target = buildCyclePlan(cycles[0], seed).rounds.find(round => round.mechanicId === 'pictureSound');
+  const picture = target.choices.find(choice => choice.value === target.answer);
+  const pattern = url => url.pathname === picture.image;
   let release, finish;
   const pending = new Promise(resolve => { release = resolve; });
   const delivered = new Promise(resolve => { finish = resolve; });
   await page.route(pattern, async route => { await pending; await route.continue(); finish(); });
   const { round, key, records } = await start(page, cycles[0], round => round.id === target.id);
+  await expect(page.locator('.cycle-activity-space').getByRole('img', { name: picture.label, exact: true })).toBeAttached();
   await page.clock.fastForward(16000);
   await expect(page.getByRole('button', { name: 'Reload pictures', exact: true })).toBeVisible();
   expect(await records()).toHaveLength(0);
@@ -278,12 +295,18 @@ test('stalled teaching audio never blocks the playfield or fabricates delivery',
   expect((await records())[0].audioDelivery).not.toBe('delivered');
 });
 
-test('feedback that never finishes releases the next activity promptly with honest audio evidence', async ({ page }) => {
+test('stalled feedback preserves the answer and releases the next activity at the audio deadline', async ({ page }) => {
+  await page.clock.install();
   const { round, records } = await start(page, cycles[0], round => round.mechanicId === 'pictureSound', { duration: 60000 });
   await answer(page, round);
   await expect.poll(async () => (await records()).length).toBe(1);
-  await expect(page.locator('.cycle-activity-space')).not.toHaveAttribute('inert', { timeout: 1200 });
+  const feedbackClip = getCyclePracticeFeedbackAudio('correct');
+  await expect.poll(() => page.evaluate(clip => window.__touchAudio.played.some(src => src.endsWith(clip)), feedbackClip)).toBe(true);
+  await expect(page.locator('.cycle-activity-space')).toHaveAttribute('inert', '');
+  await page.clock.fastForward(20_000);
+  await expect(page.locator('.cycle-activity-space')).not.toHaveAttribute('inert', { timeout: LEARNING_PACE.settle + 1000 });
   await expect(page.locator('.cycle-playground')).toHaveAttribute('data-feedback', 'ready');
+  expect(await records()).toHaveLength(1);
   expect((await records())[0].audioDelivery).not.toBe('delivered');
 });
 
@@ -314,9 +337,12 @@ test('thirty rapid replay taps keep one voice, reuse loaded audio and leave answ
   const before = await page.evaluate(() => ({ created: window.__touchAudio.created, played: window.__touchAudio.played.length }));
   for (let tap = 0; tap < 30; tap += 1) await replay.tap();
   expect(await page.evaluate(() => ({ created: window.__touchAudio.created, played: window.__touchAudio.played.length, active: window.__touchAudio.active.size }))).toEqual({ ...before, played: before.played + 30, active: 1 });
+  // The replayed instruction is still speaking when the child answers.
+  // Let the following feedback recording finish normally.
+  await page.evaluate(() => { window.__touchAudio.duration = 8; });
   await answer(page, round);
   await expect.poll(async () => (await records()).length).toBe(1);
-  await expect(page.locator('.cycle-activity-space')).not.toHaveAttribute('inert', { timeout: 1200 });
+  await expect(page.locator('.cycle-activity-space')).not.toHaveAttribute('inert', { timeout: LEARNING_PACE.word + LEARNING_PACE.settle + 1000 });
 });
 
 test('a retry reuses warmed recordings instead of recreating the entire audio window', async ({ page }) => {

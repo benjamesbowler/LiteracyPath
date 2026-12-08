@@ -13,7 +13,7 @@ const lessons = {
     tuesday: [
       ["eigh", ["eight", "weigh", "weight"], "a_e"],
       ["ey", ["they", "grey", "obey"], "a_e"],
-      ["ei", ["vein", "veil", "reindeer"], "a_e"],
+      ["ei", ["vein", "veil"], "a_e"],
       ["ea", ["steak", "break", "great"], "a_e"],
       ["aigh", ["straight", "straighten"], "a_e"],
       ["au", ["gauge"], "a_e"]

@@ -3,8 +3,16 @@ import { longVowelCycle } from "../data/longVowelCycles.js";
 import { cycleSpellingExtension } from "../data/cycleSpellingExtensions.js";
 
 export const CYCLE_ACTIVITY_REVISION = "cycle-play-familiar-words-2026-10-28";
+export const CYCLE_CHECK_REVISION = 2;
+
+export function cycleCheckRevision(state) {
+  // Checks already in progress before revisions were recorded keep their original questions.
+  return state.mode === "assessment" ? state.checkRevision ?? 1 : CYCLE_CHECK_REVISION;
+}
+
 export const CYCLE_SPELLING_TRANSFER_REVISION = "cycle-play-spelling-transfer-2026-12";
 export function cycleActivityRevision(cycleNumber) {
+  if (Number(cycleNumber) === 16) return "cycle-play-long-a-examples-2026-12-08";
   return longVowelCycle(cycleNumber) || cycleSpellingExtension(cycleNumber) ? CYCLE_SPELLING_TRANSFER_REVISION : CYCLE_ACTIVITY_REVISION;
 }
 export const CYCLE_PRACTICE_VERSION = "cycle-practice-v2";

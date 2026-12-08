@@ -75,7 +75,7 @@ test('new Cycle Practice visits get fresh decks and reload keeps the saved quest
   await expect(page.locator('.cycle-playground')).toHaveAttribute('data-mechanic-stage', rounds[1].mechanicId);
   expect((await saved()).practiceSeed).toBe(initial.practiceSeed);
   expect((await saved()).practiceIndex).toBe(1);
-  await page.locator('.cycle-play-overlay').getByRole('button', { name: 'Resume practice', exact: true }).click();
+  await page.locator('.cycle-play-overlay').getByRole('button', { name: 'Keep playing', exact: true }).click();
   await expect(page.locator('.cycle-listen-button')).toHaveAttribute('data-audio-state', 'ready');
   await page.screenshot({ path: '.artifacts/game-replay/cycle-practice-saved-review.png' });
   const freshContext = await browser.newContext({ viewport: { width: 1024, height: 768 } });

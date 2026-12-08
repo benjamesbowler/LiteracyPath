@@ -89,8 +89,17 @@ test("Cycles 16–20 practise their spellings in actual words and recognise vowe
       assert.deepEqual(resolveAdventureRoundAudio(round).targetAudio, [round.audio]);
     }
     const pictureTargets = new Set([...examples.values()].flat());
-    for (const round of buildStationRounds(cycle, "hunt", options)) {
-      assert.equal(round.variant, "longVowelHunt");
+    const hunt = buildStationRounds(cycle, "hunt", options);
+    assert.equal(hunt[0].variant, "longVowelHunt");
+    assert.equal(hunt.filter(round => round.variant === "wordMeaning").length, 1);
+    const endings = hunt.filter(round => round.variant === "finalSound");
+    assert.deepEqual(endings.map(round => round.endingUnit).sort(), ["chunk", "phoneme"]);
+    const onsets = hunt.filter(round => round.construct === "initial_phoneme_discrimination");
+    assert.ok(onsets.some(round => round.targetGrapheme === "u" && round.answer === "umbrella"), cycle.id);
+    const vowelRounds = hunt.filter(round => round.variant === "longVowelHunt");
+    assert.ok(vowelRounds.length > 0);
+    assert.equal(hunt.length, vowelRounds.length + onsets.length + endings.length + 1);
+    for (const round of vowelRounds) {
       assert.ok(round.objects.every(item => item.matches === pictureTargets.has(item.word)));
       assert.equal(round.objects.filter(item => item.matches).length, 2);
       assert.equal(resolveAdventureRoundAudio(round).targetAudio.length, lesson.vowel === "U" ? 2 : 1);

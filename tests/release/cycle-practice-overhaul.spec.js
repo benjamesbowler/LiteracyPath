@@ -291,7 +291,7 @@ test("refreshing a partly sorted check resumes the next object without scoring t
   const firstResponse = (await saved(page)).assessmentRecords[0];
   expect(firstResponse.responseStatus).toBe("incorrect");
   await page.reload();
-  await page.locator(".cycle-play-overlay").getByRole("button", { name: "Resume practice", exact: true }).click();
+  await page.locator(".cycle-play-overlay").getByRole("button", { name: "Keep playing", exact: true }).click();
   await ready(page);
   await expect(page.getByRole("button", { name: `Pick up ${round.objects[1].word}`, exact: true })).toBeVisible();
   for (const object of round.objects.slice(1)) {
@@ -329,7 +329,7 @@ for (const interruption of ["pause", "hide"]) {
       Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
       document.dispatchEvent(new Event("visibilitychange"));
     });
-    await page.locator(".cycle-play-overlay").getByRole("button", { name: "Resume practice", exact: true }).click();
+    await page.locator(".cycle-play-overlay").getByRole("button", { name: "Keep playing", exact: true }).click();
     await expect(page.getByRole("heading", { name: "All done!" })).toBeVisible();
     const result = (await saved(page)).result;
     expect(result.attemptId).toBe(pending.attemptId);
