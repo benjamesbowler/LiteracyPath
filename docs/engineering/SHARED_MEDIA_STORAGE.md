@@ -75,3 +75,18 @@ routing precedence, source/staging boundaries, exact-byte verification and
 failure-safety checks. Remove task-created staging clones and full builds after
 compact proof is retained. Keep native song/animation work and protected shelves
 untouched. Vercel's historical storage metric will not clear immediately.
+
+## Deployment input and output inventory
+
+`.vercelignore` excludes authoring canvases, editor/task notes and temporary
+speech-generator files. Production still receives source-art JSON receipts and
+the exact World Discovery reference images needed for the prebuild lineage
+checks. Keep those exceptions current when a production gate gains a new input;
+never disable the gate to make a filtered build pass. Originals remain in Git.
+
+Postbuild writes `.artifacts/shared-media/deployment-inventory.json` with final
+served bytes, directory totals, largest files and omitted atomic audio scratch.
+This receipt stays outside `dist`. Upload-input savings are separate from served
+output and from Vercel's reported Deployment Storage; do not report them as billed
+quota savings. New or changed media stays local until separately published and
+fully verified under the process above.
