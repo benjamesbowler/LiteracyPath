@@ -83,8 +83,9 @@ test("an older picture hunt finishes its saved deck and a direct replay preserve
     schemaVersion: 1, policyVersion: "learning-response-v1", cycleId: cycle.id, stationId: "hunt",
     runSeed: seed, rounds, runState: createAdventureRun(rounds.length), roundIndex: 0, episode: null
   } };
-  await page.goto("/robots.txt");
-  await page.evaluate(({ key, progress }) => localStorage.setItem(key, JSON.stringify(progress)), { key: ADVENTURE_STORAGE_KEY, progress });
+  await page.addInitScript(({ key, progress }) => {
+    if (localStorage.getItem(key) === null) localStorage.setItem(key, JSON.stringify(progress));
+  }, { key: ADVENTURE_STORAGE_KEY, progress });
   const url = "/preview/child-surfaces.html?surface=adventure-map&quest=cycle-16&station=hunt&preserveAdventure=1";
   await page.goto(url, { waitUntil: "domcontentloaded" });
   const counter = page.locator(".adventure-round-frame__counter");
