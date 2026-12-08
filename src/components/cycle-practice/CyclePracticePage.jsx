@@ -18,7 +18,7 @@ import { companionPortraitPath } from '../../data/companionArtwork.js';
 
 import "../../styles/cycle-practice.css";
 
-import { cycleActivityRevision, CYCLE_PRACTICE_MINIMUM_SECONDS, CYCLE_PRACTICE_VERSION, CYCLE_PRACTICE_POLICY_VERSION, cycleQuestionRecord, summarizeCycleRecords, requiresCycleAudio } from "../../policy/cyclePracticePolicy.js";
+import { cycleActivityRevision, cycleCheckRevision, CYCLE_CHECK_REVISION, CYCLE_PRACTICE_MINIMUM_SECONDS, CYCLE_PRACTICE_VERSION, CYCLE_PRACTICE_POLICY_VERSION, cycleQuestionRecord, summarizeCycleRecords, requiresCycleAudio } from "../../policy/cyclePracticePolicy.js";
 import { LearningTeachingCard } from "../learning/LearningTeachingCard.jsx";
 import { createLearningResponseEpisode, commitLearningResponse, advanceLearningResponseReceipt, recordLearningGuidedAction, recordLearningGuidedStep, startLearningWithModel, selectFreshLearningTransfer, learningStimulusSignature, learningGuidedModelIsPlaced, learningResponseCompletionEvent } from "../../utils/learningResponseState.js";
 import { learningExpectedAnswer, objectLearningQuestion, usesLearningResponseEpisode } from "../../utils/learningResponseAdapters.js";
@@ -74,6 +74,7 @@ function CyclePracticeSession({
     initial.storageUnavailable = initial.responseRecoveryIssue ? false : !writeCycleState(storageKey, initial);
     return initial;
   });
+  const checkRevision = cycleCheckRevision(state);
   const seed = state.practiceSeed || sessionSeed;
   const stateRef = useRef(state);
   const [clock] = useState(() => { const value = createCycleClock(); value.restore(state.clock); return value; });
@@ -110,7 +111,7 @@ function CyclePracticeSession({
   const audioWindowRelease = useRef(null);
   const { mode, practiceIndex, assessmentIndex, attempts, result, paused } = state;
   const practice = useMemo(() => buildCyclePlan(cycle, seed, state.pass), [cycle, seed, state.pass]);
-  const check = useMemo(() => buildCyclePlan(cycle, `${sessionSeed}:assessment`, 0, true), [cycle, sessionSeed]);
+  const check = useMemo(() => buildCyclePlan(cycle, `${sessionSeed}:assessment`, 0, true, checkRevision), [cycle, sessionSeed, checkRevision]);
   const practicePlan = practice.rounds;
   const assessmentPlan = check.rounds;
   const locked = Boolean(focusSession?.id);
@@ -552,7 +553,7 @@ function CyclePracticeSession({
     clockRef.current.tick(performance.now(), "assessment", document.visibilityState !== "hidden", false);
     clockRef.current.resetInput();
     resetFeedback(); setMessage("");
-    update({ mode: "assessment", assessmentIndex: 0, assessmentRecords: [], attempts: 0, frozenPracticeSeconds: clockRef.current.values.activePracticeSeconds });
+    update({ mode: "assessment", checkRevision: CYCLE_CHECK_REVISION, assessmentIndex: 0, assessmentRecords: [], attempts: 0, frozenPracticeSeconds: clockRef.current.values.activePracticeSeconds });
   }
   function freezeAttempt(records) {
     clockRef.current.tick(performance.now(), "finished", document.visibilityState !== "hidden", paused);

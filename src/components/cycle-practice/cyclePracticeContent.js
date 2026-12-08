@@ -9,7 +9,7 @@ import { getApprovedPhonemeAudioPath } from '../../data/approvedPhonemeAudio.js'
 import { longVowelCycle, longVowelSpellingAppearsInWord } from '../../data/longVowelCycles.js';
 import { cycleSpellingExtension } from '../../data/cycleSpellingExtensions.js';
 import { supplementalSpellingFoils, supplementalSpellingLabel } from './cycleSpellingActivity.js';
-import { CYCLE_PRACTICE_MINIMUM_SECONDS } from '../../policy/cyclePracticePolicy.js';
+import { CYCLE_PRACTICE_MINIMUM_SECONDS, CYCLE_CHECK_REVISION } from '../../policy/cyclePracticePolicy.js';
 import { CYCLE_SOUND_WORDS, cycleSoundsEquivalent, cycleSoundPosition, cycleSoundMatches, isCyclePictureWordEligible } from '../../data/cycleSoundWords.js';
 export { CYCLE_SOUND_WORDS, cycleSoundsEquivalent, cycleSoundPosition, cycleSoundMatches } from '../../data/cycleSoundWords.js';
 import { cycleCardGraphemes, taughtCycleGraphemes, taughtCycleHighFrequencyWords, selectPracticePass, wordContrast, CYCLE_FINAL_SOUND_WORDS } from '../../utils/cyclePracticeVariation.js';
@@ -222,7 +222,7 @@ function supplementalSpellingRounds(cycle, extension, seed) {
     });
   }));
 }
-export function buildCyclePracticePools(cycle, seed, check = false) {
+export function buildCyclePracticePools(cycle, seed, check = false, checkRevision = CYCLE_CHECK_REVISION) {
   const lesson = longVowelCycle(cycle.cycleNumber);
   const extension = cycleSpellingExtension(cycle.cycleNumber);
   const taught = cycleTaughtGraphemes(cycle), focus = lesson ? [] : cycleFocusGraphemes(cycle), coverage = cyclePictureCoverage();
@@ -307,7 +307,9 @@ export function buildCyclePracticePools(cycle, seed, check = false) {
       const model = upperModel ? grapheme.toUpperCase() : grapheme;
       const answer = upperModel ? grapheme : grapheme.toUpperCase();
       const alternatives = (check ? taught : shuffled(taught, `${seed}:case-decoys:${grapheme}`)).filter(g => g.length === 1 && g !== grapheme).slice(0, 2);
-      pools.letterMatch.push(roundBase(cycle, 'letterMatch', word, { variant: 'letterCase', instructionKey: 'letterCase', targetGrapheme: grapheme, model, answer, construct: 'visual_letter_identity', choices: [grapheme, ...alternatives].map(g => { const value = upperModel ? g : g.toUpperCase(); return { id: value, label: value, value }; }) }));
+      // The long-U check samples 13 spellings. Earlier letter case stays in practice.
+      pools.letterMatch.push(roundBase(cycle, 'letterMatch', word, { variant: 'letterCase', instructionKey: 'letterCase', targetGrapheme: grapheme, model, answer,
+        checkEligible: cycle.cycleNumber !== 19 || checkRevision === 1, construct: 'visual_letter_identity', choices: [grapheme, ...alternatives].map(g => { const value = upperModel ? g : g.toUpperCase(); return { id: value, label: value, value }; }) }));
     }
     const word = check ? words[0] : examples[2 % examples.length];
     pools.letterTrace.push(roundBase(cycle, 'letterTrace', word, { targetGrapheme: grapheme.toUpperCase(), focusGrapheme: grapheme, instructionKey: 'letterTrace', grapheme: grapheme.toUpperCase(), model: grapheme.toUpperCase(), answer: grapheme.toUpperCase(), checkEligible: false }));
@@ -432,12 +434,12 @@ export function cyclePracticeSemanticKey(round) {
   return [round.mechanicId, round.variant || '', round.targetWord, round.targetGrapheme || '', Array.isArray(round.answer) ? round.answer.join('|') : round.answer].join(':');
 }
 
-export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false) {
+export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, checkRevision = CYCLE_CHECK_REVISION) {
   if (!cycle?.cycleNumber) return { rounds: [], unavailable: ['Cycle content'] };
   const lesson = longVowelCycle(cycle.cycleNumber);
   const extension = cycleSpellingExtension(cycle.cycleNumber);
   const stableSeed = `${seed}:${cycle.id}`;
-  const pools = buildCyclePracticePools(cycle, check ? `${stableSeed}:pass:${pass}` : `${stableSeed}:inventory`, check);
+  const pools = buildCyclePracticePools(cycle, check ? `${stableSeed}:pass:${pass}` : `${stableSeed}:inventory`, check, checkRevision);
   if (!check) {
     // A new picture is useful context, but it does not buy unlimited repeats
     // of the same sound and action. Select fresh examples from the full bank.
@@ -581,6 +583,19 @@ export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false) {
         const candidate = rounds.find(round => round.variant === 'wordListen' && round.targetWord === word.toLowerCase());
         if (candidate) first.push(candidate);
       }
+    }
+    // A review cycle can select the same focus for several constructs, then add
+    // extra questions for its other sounds. Drop a duplicate only when both its
+    // construct and assigned target still have their own independent evidence.
+    while (checkRevision >= 2 && first.length > 24) {
+      const redundant = first.findIndex(round => {
+        if (round.variant === 'wordListen' || round.isLongVowel || round.variant === 'supplementalSpelling') return false;
+        const others = first.filter(other => other !== round);
+        return others.some(other => other.construct === round.construct)
+          && (!focus.includes(round.targetGrapheme) || others.some(other => matches(other, round.targetGrapheme)));
+      });
+      if (redundant < 0) break;
+      first.splice(redundant, 1);
     }
     const selectedIds = new Set(first.map(r => r.id));
     rounds = [...first, ...rounds.filter(r => !selectedIds.has(r.id))].slice(0, Math.max(10, first.length));

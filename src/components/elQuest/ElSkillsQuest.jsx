@@ -261,17 +261,23 @@ function ElSkillsQuestSession({
   const initialStation = initialCycle
     ? stationsForCycle(initialCycle).find(station => station.id === resolvedInitialStationId && (station.id !== "check" || !adventureStationContinuation(stationsForCycle(initialCycle), progress.cycles?.[initialCycle.id]).checkLocked))
     : null;
-  const initialRunSeed = initialCycle && initialStation
-    ? `adventure:${initialCycle.id}:${initialStation.id}:initial-v3`
-    : "";
+  const [runSeed, setRunSeed] = useState(() => {
+    if (savedLearning?.runSeed) return savedLearning.runSeed;
+    if (!initialCycle || !initialStation) return "";
+    const firstSeed = `adventure:${initialCycle.id}:${initialStation.id}:initial-v3`;
+    // The seed also identifies each saved response. Replaying a direct link
+    // must allocate new evidence slots even when the station's deck changes.
+    const hasPriorRun = progress.cycles?.[initialCycle.id]?.stations?.[initialStation.id]
+      || progress.learningResponses?.some(event => event.sessionId?.startsWith(`${firstSeed}:slot:`));
+    return hasPriorRun ? createRunSeed(initialCycle.id, initialStation.id) : firstSeed;
+  });
   const [activeCycleId, setActiveCycleId] = useState(savedLearning?.cycleId || initialCycleId || null);
   const [stationId, setStationId] = useState(initialStation?.id || null);
   const [rounds, setRounds] = useState(() => (
     initialCycle && initialStation
-      ? savedLearning?.rounds || buildStationRounds(initialCycle, initialStation.id, { seed: initialRunSeed, ...(!cycleLock.locked ? adventureWordMatchOptions(progress) : {}) })
+      ? savedLearning?.rounds || buildStationRounds(initialCycle, initialStation.id, { seed: runSeed, ...(!cycleLock.locked ? adventureWordMatchOptions(progress) : {}) })
       : []
   ));
-  const [runSeed, setRunSeed] = useState(savedLearning?.runSeed || initialRunSeed);
   const [roundIndex, setRoundIndex] = useState(savedLearning?.roundIndex || 0);
   const [runState, setRunState] = useState(() => savedLearning?.runState || createAdventureRun(rounds.length));
   const [responseEpisode, setResponseEpisode] = useState(savedLearning?.episode || null);

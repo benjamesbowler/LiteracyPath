@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { restoreCyclePracticeSession } from "../../src/components/cycle-practice/cyclePracticeRecovery.js";
-import { CYCLE_ACTIVITY_REVISION, cycleActivityRevision } from "../../src/policy/cyclePracticePolicy.js";
+import { CYCLE_ACTIVITY_REVISION, CYCLE_CHECK_REVISION, cycleActivityRevision, cycleCheckRevision } from "../../src/policy/cyclePracticePolicy.js";
 
 function freshSession() {
   return { mode: "practice", practiceIndex: 0, assessmentIndex: 0, pass: 0,
@@ -108,4 +108,18 @@ test("later spelling weeks restart only their affected unfinished plans, preserv
     const pendingAttempt = Object.freeze({ attemptId: 'previous-pending-save' });
     assert.equal(restoreCyclePracticeSession({ ...saved, pendingAttempt }, freshSession(), activityRevision).pendingAttempt, pendingAttempt);
   }
+});
+
+test("a check keeps its starting revision when resumed and existing practice enters the shorter check", () => {
+  const practice = { ...freshSession(), activityRevision: cycleActivityRevision(19), practiceIndex: 42 };
+  assert.equal(restoreCyclePracticeSession(practice, freshSession(), cycleActivityRevision(19)), practice);
+  assert.equal(cycleCheckRevision(practice), CYCLE_CHECK_REVISION);
+  assert.equal(cycleCheckRevision({ ...practice, mode: "assessment" }), 1);
+  assert.equal(cycleCheckRevision({ ...practice, mode: "assessment", checkRevision: CYCLE_CHECK_REVISION }), CYCLE_CHECK_REVISION);
+  const earlier = { ...practice, activityRevision: "cycle-play-long-vowel-spellings-2026-12" };
+  const revised = restoreCyclePracticeSession(earlier, freshSession(), cycleActivityRevision(16));
+  assert.equal(revised.previousContentSession, earlier);
+  assert.equal(revised.practiceIndex, 0);
+  const pendingAttempt = Object.freeze({ attemptId: "long-a-pending" });
+  assert.equal(restoreCyclePracticeSession({ ...earlier, pendingAttempt }, freshSession(), cycleActivityRevision(16)).pendingAttempt, pendingAttempt);
 });

@@ -1,4 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { elSkillsBlockCycles } from "../../src/data/elSkillsBlockCycles.js";
+import { buildStationRounds } from "../../src/components/elQuest/elQuestEngine.js";
+import { createAdventureRun } from "../../src/components/elQuest/adventureRunState.js";
+import { emptyElQuestProgress } from "../../src/utils/adventureMapProgress.js";
 
 const INITIAL_SEED = {
   letterPress: "adventure:cycle-1:letters:initial-v3"
@@ -66,6 +70,58 @@ const ADVENTURE_STORAGE_KEY = "lp-el-quest:child-surface-preview";
 async function readLearningCheckpoint(page) {
   return page.evaluate(key => JSON.parse(window.localStorage.getItem(key)).learningCheckpoint, ADVENTURE_STORAGE_KEY);
 }
+
+test("an older picture hunt finishes its saved deck and a direct replay preserves its evidence", async ({ page }) => {
+  test.setTimeout(120000);
+  await installAudioRecorder(page);
+  const cycle = elSkillsBlockCycles.find(item => item.cycleNumber === 16);
+  const seed = "adventure:cycle-16:hunt:initial-v3";
+  // The older station contained only long-vowel pairs, in its own saved order.
+  const rounds = buildStationRounds(cycle, "hunt", { seed }).filter(item => item.variant === "longVowelHunt").reverse();
+  expect(rounds).toHaveLength(3);
+  const progress = { ...emptyElQuestProgress(), learningCheckpoint: {
+    schemaVersion: 1, policyVersion: "learning-response-v1", cycleId: cycle.id, stationId: "hunt",
+    runSeed: seed, rounds, runState: createAdventureRun(rounds.length), roundIndex: 0, episode: null
+  } };
+  await page.goto("/robots.txt");
+  await page.evaluate(({ key, progress }) => localStorage.setItem(key, JSON.stringify(progress)), { key: ADVENTURE_STORAGE_KEY, progress });
+  const url = "/preview/child-surfaces.html?surface=adventure-map&quest=cycle-16&station=hunt&preserveAdventure=1";
+  await page.goto(url, { waitUntil: "domcontentloaded" });
+  const counter = page.locator(".adventure-round-frame__counter");
+  const answer = async round => {
+    for (const object of round.objects.filter(item => item.matches)) {
+      await page.getByRole("button", { name: `Choose ${object.word}`, exact: true }).click();
+    }
+  };
+  for (const [index, round] of rounds.entries()) {
+    await expect(counter).toContainText(`${index + 1} / 3`);
+    if (index === 1) {
+      const checkpoint = await readLearningCheckpoint(page);
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await expect(counter).toContainText("2 / 3");
+      expect(await readLearningCheckpoint(page)).toEqual(checkpoint);
+    }
+    await answer(round);
+  }
+  await expect(page.locator('[data-quest-view="celebration"]')).toBeVisible();
+  const readProgress = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), ADVENTURE_STORAGE_KEY);
+  const finished = await readProgress();
+  expect(finished.cycles[cycle.id].stations.hunt).toBe(true);
+  expect(new Set(finished.learningResponses.map(item => item.sessionId)).size).toBe(3);
+  await page.goto(url, { waitUntil: "domcontentloaded" });
+  const view = page.locator('[data-quest-view="round"]');
+  await expect(view).toBeVisible();
+  const replaySeed = await view.getAttribute("data-run-seed");
+  expect(replaySeed).not.toBe(seed);
+  const replay = buildStationRounds(cycle, "hunt", { seed: replaySeed });
+  expect(replay.length).toBeGreaterThan(rounds.length);
+  await expect(counter).toContainText(`1 / ${replay.length}`);
+  await answer(replay[0]);
+  await expect(counter).toContainText(`2 / ${replay.length}`);
+  const latest = await readProgress();
+  expect(latest.learningResponses.slice(0, finished.learningResponses.length)).toEqual(finished.learningResponses);
+  expect(latest.learningResponses.length).toBeGreaterThan(finished.learningResponses.length);
+});
 
 test("a first letter miss keeps its exact evidence through teaching reload and a fresh transfer", async ({ page }, testInfo) => {
   test.setTimeout(60000);

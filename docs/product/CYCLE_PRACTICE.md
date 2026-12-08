@@ -14,7 +14,8 @@ spellings using the examples in `longVowelCycles.js`. The original whole-class
 activities are available as earlier review. Assigned practice teaches each
 spelling in a real word alongside cumulative review. Cycle Check samples each
 taught spelling using the declared `long_vowel_spelling_identification`
-construct. The scoped activity revision is `cycle-play-long-vowel-spellings-2026-12`.
+construct. Cycle 16 uses `cycle-play-long-a-examples-2026-12-08` for the revised
+ei examples. Cycles 17–20 use `cycle-play-long-vowel-spellings-2026-12`.
 Older unfinished decks for those five cycles restart against the current
 activities with their earlier evidence retained. Completed and pending-save
 attempts keep their original records.
@@ -131,6 +132,12 @@ There is no child-facing Start Check or answer-confirmation button.
 Cycle Check covers the taught sounds, high-frequency words and practiced
 phonological constructs. It records one independent response per item or sorting object, then gives feedback and
 moves on. Guided writing and visible-model HFW copying are not check items.
+The short check fits within 24 questions. In Cycle 19 it covers all 13 long-U
+spellings and three high-frequency words, with earlier letter-case matching
+retained in practice. A review check omits a redundant question only when the remaining
+questions still cover its assigned target and response construct.
+The app records the check revision when a child enters the check, so a learner
+resuming an older check finishes its original seeded questions.
 The last response is frozen before saving; retrying a failed save resends that
 same attempt. A saved result is announced only after the corresponding save
 succeeds. Children see a brief completion celebration; teachers retain the
