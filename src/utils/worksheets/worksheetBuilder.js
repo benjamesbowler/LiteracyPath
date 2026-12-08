@@ -899,7 +899,7 @@ function longVowelPatternPage(lesson, page) {
 
 const EXTENSION_SENTENCES = {
   21: [["Use a ___ to eat.", "fork", "park"], ["Dad parks the ___.", "car", "corn"]],
-  22: [["A ___ has wings.", "bird", "fern"], ["A ___ helps people who are ill.", "nurse", "girl"]],
+  22: [["A ___ has wings.", "bird", "fern"]],
   23: [["Zoe is ___ the tune.", "singing", "looking"], ["The frog is ___ over the log.", "jumping", "singing"]],
   24: [["The cat licks its ___.", "paw", "chair"], ["The ___ wrote the book.", "author", "hair"]],
   26: [["We caught a train at the ___.", "station", "motion"], ["A wheel that spins is in ___.", "motion", "station"]]
@@ -938,11 +938,16 @@ function extensionSpellingPage(cycle, page) {
       return `${exampleBlock(esc(`Read ${model.yes[0]}. Find ${model.label} in the word.`))}${textBlock("word-build", "Write the missing spelling.", `<div class="ws-wordstrip">${examples.map(example => `<span class="ws-chip">${esc(example.label)}</span>`).join("")}</div><div class="ws-fill-grid">${pieces}</div>`)}${copyWordsBlock(rowWords.slice(0, 1), page, "Read and copy the completed word.")}`;
     }
     case 4: {
-      const sentences = EXTENSION_SENTENCES[cycle.cycleNumber].map(([sentence, answer, foil], index) => {
+      const items = EXTENSION_SENTENCES[cycle.cycleNumber];
+      const sentences = items.map(([sentence, answer, foil], index) => {
         const choices = rotate([answer, foil], index).map(word => `<span class="ws-chip">${esc(word)}</span>`).join("");
         return `<div class="ws-copy" data-answer="${esc(answer)}"><p class="ws-sentence">${esc(sentence)}</p><div class="ws-wordstrip">${choices}</div></div>`;
       }).join("");
-      return `${textBlock("sight-word-cloze", "Choose a word for each sentence.", sentences)}${copyWordsBlock(rowWords, page, "Copy a word. Circle its spelling pattern.")}`;
+      const useNurseInContext = cycle.cycleNumber === 22
+        ? textBlock("pattern-detective", "Underline the letters that spell the vowel sound in nurse.", '<p class="ws-sentence" data-answer="ur in nurse">The nurse checked my temperature.</p>')
+        : "";
+      const direction = items.length === 1 ? "Choose a word for the sentence." : "Choose a word for each sentence.";
+      return `${textBlock("sight-word-cloze", direction, sentences)}${useNurseInContext}${copyWordsBlock(rowWords, page, "Copy a word. Circle its spelling pattern.")}`;
     }
     default:
       return `${textBlock("word-fluency", "Read these words aloud.", `<div class="ws-wordstrip">${rowWords.map(word => `<span class="ws-chip">${esc(word)}</span>`).join("")}</div>`)}${textBlock("spelling-review", "Cover the words. Write them. Uncover to check.", `<div data-answer="${esc(rowWords.join("|"))}">${traceLines(rowWords.length)}</div>`)}`;

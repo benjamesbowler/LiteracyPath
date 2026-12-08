@@ -469,3 +469,13 @@ test("later sound-spelling packs teach their extra patterns and preserve existin
   assert.ok(availableWorksheetTypes(getWorksheetCycle("cycle-26")).includes("patternFluency"));
   assert.ok(!availableWorksheetTypes(getWorksheetCycle("cycle-25")).includes("soundSpelling"));
 });
+
+test("Cycle 22 uses an unambiguous ur task in its print page and teacher key", () => {
+  const recipe = { cycleId: "cycle-22", type: "soundSpelling", pages: 6 };
+  const { html } = buildWorksheetDocument(recipe);
+  assert.doesNotMatch(html, /helps people who are ill/);
+  assert.match(html, /Underline the letters that spell the vowel sound in nurse\./);
+  assert.match(html, /The nurse checked my temperature\./);
+  const { tasks } = worksheetAnswerRecords(recipe)[4];
+  assert.deepEqual(tasks.find(task => task.kind === "pattern-detective").answers, ["ur in nurse"]);
+});
