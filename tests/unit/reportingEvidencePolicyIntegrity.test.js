@@ -17,6 +17,11 @@ import {
   normalizeItemMasteryRows
 } from "../../src/data/reportingSystem.js";
 import { enrichQuestionWithExistingMedia } from "../../src/data/questionMediaResolver.js";
+import {
+  buildClassTeachNext,
+  createSimpleClassReportWorkbook
+} from "../../src/utils/exportClassReportSimple.js";
+import { createClassReportWorkbook } from "../../src/utils/exportClassReportWorkbook.js";
 
 const NOW = new Date("2026-07-27T12:00:00.000Z");
 
@@ -610,6 +615,111 @@ test("class report keeps older rows in an explicitly selected historical period"
   assert.equal(report.snapshot.attempts, 1);
   assert.equal(report.studentRows[0].totalQuestions, 10);
   assert.equal(report.studentRows[0].status.id, "not_enough_evidence");
+});
+
+test("class judgments and exact-item groups use recent evidence while retaining older results", async () => {
+  const students = ["one", "two", "three", "four"].map(id => ({
+    id, name: id, class_id: "class-1"
+  }));
+  const base = { students, classId: "class-1", now: NOW };
+  const oldAttempts = students.flatMap(student => ["1", "2", "3"].map(day => checkpointAttempt({
+    attemptId: `${student.id}-old-${day}`,
+    studentId: student.id,
+    correctCount: 0,
+    completedAt: `2025-09-1${day}T10:00:00.000Z`
+  })));
+  const freshAttempts = ["one", "three", "four"].map(studentId => {
+    const attempt = checkpointAttempt({ attemptId: `${studentId}-recent`, studentId, correctCount: 1 });
+    attempt.totalQuestions = 1;
+    attempt.questionRecords = attempt.questionRecords.slice(0, 1);
+    return attempt;
+  });
+  const freshOtherSkill = checkpointAttempt({
+    attemptId: "one-recent-other-skill",
+    studentId: "one",
+    skillName: "Final Sounds",
+    correctCount: 1
+  });
+  freshOtherSkill.totalQuestions = 1;
+  freshOtherSkill.questionRecords = freshOtherSkill.questionRecords.slice(0, 1);
+
+  const report = buildClassReportModel({
+    ...base,
+    assessmentHistory: [...oldAttempts, ...freshAttempts, freshOtherSkill]
+  });
+  const skill = report.heatmap.find(row => row.canonicalSkillName === "Initial Sounds");
+  const freshCell = skill.cells.find(cell => cell.studentId === "one");
+  const staleCell = skill.cells.find(cell => cell.studentId === "two");
+  const student = report.studentRows.find(row => row.studentId === "one");
+
+  assert.equal(student.status.id, "not_enough_evidence");
+  assert.deepEqual(student.supportSkills, []);
+  assert.equal(freshCell.status.id, "not_enough_evidence");
+  assert.equal(freshCell.statusId, freshCell.status.id);
+  assert.equal(staleCell.status.id, "not_enough_evidence");
+  assert.equal(staleCell.statusId, staleCell.status.id);
+  assert.equal(freshCell.currentEvidence.scored, 1);
+  assert.equal(freshCell.currentEvidence.accuracy, 100);
+  assert.equal(freshCell.scoredResponses, 31);
+  assert.equal(skill.totalScoredResponses, 123);
+  assert.equal(report.historicalEvidence.length, 16);
+  assert.equal(report.snapshot.assessedStudents, 4);
+  assert.equal(skill.needsSupportCount, 0);
+  assert.deepEqual(report.focusRows, []);
+  assert.deepEqual(report.weakItems, []);
+
+  const workbook = await createClassReportWorkbook({ model: report, generatedAt: NOW });
+  const data = workbook.getWorksheet("Data");
+  const headers = data.getRow(1).values;
+  const rows = [];
+  data.eachRow((row, number) => { if (number > 1) rows.push(row); });
+  const dataCell = rows.find(row =>
+    row.getCell(headers.indexOf("student_id")).value === "one"
+      && row.getCell(headers.indexOf("skill_name")).value === "Initial Sounds"
+  );
+  assert.equal(dataCell.getCell(headers.indexOf("items_scored")).value, 31);
+  assert.equal(dataCell.getCell(headers.indexOf("current_items_scored")).value, 1);
+  assert.equal(dataCell.getCell(headers.indexOf("status_id")).value, "not_enough_evidence");
+});
+
+test("class spreadsheet requires class coverage and prints the current status of each student", async () => {
+  const students = ["one", "two", "three", "four", "five"].map(id => ({
+    id, name: id, class_id: "class-1"
+  }));
+  const base = { students, classId: "class-1", now: NOW };
+  const attempts = students.slice(0, 4).map((student, index) => checkpointAttempt({
+    attemptId: `${student.id}-initial`,
+    studentId: student.id,
+    correctCount: index === 3 ? 10 : 0
+  }));
+
+  const sparse = buildClassReportModel({ ...base, assessmentHistory: attempts.slice(0, 1) });
+  assert.equal(sparse.heatmap[0].comparability.comparable, false);
+  assert.equal(sparse.heatmap[0].cells.find(cell => cell.studentId === "one").statusId, "needs_support");
+  assert.equal(buildClassTeachNext(sparse).some(row => row.skill === "Initial Sounds"), false);
+
+  const oldIncorrect = checkpointAttempt({
+    attemptId: "four-historical",
+    studentId: "four",
+    correctCount: 0,
+    completedAt: "2025-09-12T10:00:00.000Z"
+  });
+  const eligible = buildClassReportModel({ ...base, assessmentHistory: [...attempts, oldIncorrect] });
+  assert.equal(eligible.heatmap[0].comparability.comparable, true);
+  assert.equal(eligible.heatmap[0].classAccuracy, 25);
+  assert.equal(eligible.heatmap[0].totalScoredResponses, 50);
+  assert.equal(eligible.heatmap[0].scoredResponses, 40);
+  assert.equal(eligible.focusRows[0].skill, "Initial Sounds");
+  assert.deepEqual(buildClassTeachNext(eligible).map(row => [row.skill, row.whoFor]), [
+    ["Initial Sounds", "3 students need this, 1 already secure"]
+  ]);
+
+  const workbook = await createSimpleClassReportWorkbook({ model: eligible, generatedAt: NOW });
+  const matrixNotes = new Map();
+  workbook.getWorksheet("Class grid").eachRow(row => matrixNotes.set(row.getCell(2).value, row.getCell(3).note));
+  assert.equal(matrixNotes.get("one"), "Needs support");
+  assert.equal(matrixNotes.get("four"), "Secure");
+  assert.equal(matrixNotes.get("five"), "Not checked");
 });
 
 test("moving a student does not move class-owned assessment history", () => {

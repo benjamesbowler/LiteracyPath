@@ -214,15 +214,29 @@ function classReportSkillSortValue(skillName = "") {
   return index === -1 ? CLASS_REPORT_SKILL_ORDER.length : index;
 }
 
-function getClassReportStatusId(accuracy = 0, attempts = 0) {
-  if (!attempts) return "not_assessed";
-  if (attempts < LEARNING_EVIDENCE_POLICY.minimumEvidence.learnerScoredResponses) {
-    return "not_enough_evidence";
-  }
-  const status = rawLearningStatus(accuracy);
-  if (status === LEARNING_STATUS_IDS.SECURE) return "mastered";
-  if (status === LEARNING_STATUS_IDS.DEVELOPING) return "developing";
-  return status === LEARNING_STATUS_IDS.NEEDS_SUPPORT ? "needs_support" : "not_assessed";
+function summarizeClassScores(records) {
+  const scored = records.reduce((sum, record) => sum + record.totalQuestions, 0);
+  const correct = records.reduce((sum, record) => sum + record.correctCount, 0);
+  return { scored, correct, accuracy: scored ? clampPercent((correct / scored) * 100) : null };
+}
+
+function currentClassEvidence(verifiedRecords, savedAnswers, recentRecords, now, scope) {
+  const current = verifiedRecords.filter(record => recentRecords.has(record));
+  const evidence = summarizeClassScores(current);
+  const status = !verifiedRecords.length && savedAnswers
+    ? {
+      id: "not_enough_evidence",
+      label: STATUS_LABELS.not_enough_evidence,
+      description: "Saved answers are visible, but their assessment sittings are not recorded.",
+      policyVersion: LEARNING_POLICY_VERSION
+    }
+    : getAccuracyStatus(evidence.accuracy, verifiedRecords.length > 0, evidence.scored, {
+      observedAt: current.at(-1)?.completedAt || "",
+      skillDiversity: new Set(current.map(record => record.skillId || record.skillName).filter(Boolean)).size,
+      scope,
+      now
+    });
+  return { ...evidence, status };
 }
 
 // The class status of ONE skill, for the Reports skills table. It is the same
@@ -1094,14 +1108,14 @@ export function buildClassReportModel({
     answerHistory,
     now
   });
-  // The caller has already applied the teacher's selected report period.
-  // Re-applying the fixed 90-day learning window here made "School year" and
-  // "All time" silently omit older records. Keep every selected-period row;
-  // getAccuracyStatus still uses the newest observation date to prevent old
-  // evidence from becoming a current Secure/Developing judgement.
-  const allRecords = [...canonicalRecords, ...answerObservationRecords]
+  // The caller applies the selected report period. Keep its records for
+  // historical totals and provenance. Current judgments use only recent,
+  // verified sittings inside that period.
+  const records = [...canonicalRecords, ...answerObservationRecords]
     .sort((a, b) => new Date(a.completedAt) - new Date(b.completedAt));
-  const records = allRecords;
+  const recentRecords = new Set(canonicalRecords.filter(record => (
+    isLearningEvidenceRecent(record.completedAt, { now })
+  )));
   const studentsById = new Map(classStudents.map(student => [getClassStudentId(student), student]));
   const className = classId
     ? getClassNameById(classes, classId, "No class selected")
@@ -1135,86 +1149,31 @@ export function buildClassReportModel({
     const studentRecords = records.filter(record => record.studentId === studentId);
     const verifiedRecords = studentRecords.filter(record => !record.answerObservation);
     const answerRecords = studentRecords.filter(record => record.answerObservation);
-    const selectedPeriodTotalQuestions = studentRecords.reduce(
-      (sum, record) => sum + record.totalQuestions,
-      0
+    const selectedPeriod = summarizeClassScores(studentRecords);
+    const historicalRecords = verifiedRecords.length ? verifiedRecords : answerRecords;
+    const history = summarizeClassScores(historicalRecords);
+    const latest = historicalRecords.at(-1);
+    const { status, ...currentEvidence } = currentClassEvidence(
+      verifiedRecords, answerRecords.length, recentRecords, now, LEARNING_CONCLUSION_SCOPES.GENERAL
     );
-    const selectedPeriodCorrectCount = studentRecords.reduce(
-      (sum, record) => sum + record.correctCount,
-      0
-    );
-    const selectedPeriodAccuracy = selectedPeriodTotalQuestions
-      ? clampPercent((selectedPeriodCorrectCount / selectedPeriodTotalQuestions) * 100)
-      : null;
-    // Verified attempts decide a learning status when present. Older per-answer
-    // rows have no assessment-sitting identity, so they can show truthful
-    // counts and accuracy but can never manufacture an independent-attempt
-    // judgement.
-    const decisionRecords = verifiedRecords.length ? verifiedRecords : answerRecords;
-    const total = decisionRecords.reduce((sum, record) => sum + record.totalQuestions, 0);
-    const correct = decisionRecords.reduce((sum, record) => sum + record.correctCount, 0);
-    const accuracy = total ? clampPercent((correct / total) * 100) : null;
-    const latest = decisionRecords.at(-1) || null;
-    const status = !verifiedRecords.length && answerRecords.length
-      ? {
-        id: "not_enough_evidence",
-        label: STATUS_LABELS.not_enough_evidence,
-        description: "Saved answers are visible, but their assessment sittings are not recorded.",
-        policyVersion: LEARNING_POLICY_VERSION
-      }
-      : getAccuracyStatus(accuracy ?? 0, total > 0, total, {
-        observedAt: latest?.completedAt || "",
-        skillDiversity: new Set(
-          decisionRecords
-            .map(record => record.skillId || record.skillName)
-            .filter(Boolean)
-        ).size,
-        scope: LEARNING_CONCLUSION_SCOPES.GENERAL,
-        now
-      });
-    const supportSkills = skillGroups.flatMap(skillGroup => {
-      const skillRecords = studentRecords.filter(record => (
-        !record.answerObservation
-        && skillGroup.rawSkillNames.includes(record.skillName)
-      ));
-      const skillTotal = skillRecords.reduce(
-        (sum, record) => sum + record.totalQuestions,
-        0
-      );
-      const skillCorrect = skillRecords.reduce(
-        (sum, record) => sum + record.correctCount,
-        0
-      );
-      const skillStatus = getAccuracyStatus(
-        skillTotal ? (skillCorrect / skillTotal) * 100 : 0,
-        skillTotal > 0,
-        skillTotal,
-        {
-          observedAt: skillRecords.at(-1)?.completedAt || "",
-          skillDiversity: 1,
-          scope: LEARNING_CONCLUSION_SCOPES.SKILL,
-          now
-        }
-      );
-      return skillStatus.id === "needs_support" ? [skillGroup.label] : [];
-    }).slice(0, 4);
     return {
       studentId,
       studentName: student.name || student.studentName || "Student",
       className: getClassNameById(classes, getClassId(student), student.className || ""),
       attempts: verifiedRecords.length,
       savedAnswers: answerRecords.length,
-      totalQuestions: total,
-      correctCount: correct,
-      accuracy,
-      selectedPeriodTotalQuestions,
-      selectedPeriodCorrectCount,
-      selectedPeriodAccuracy,
+      totalQuestions: history.scored,
+      correctCount: history.correct,
+      accuracy: history.accuracy,
+      selectedPeriodTotalQuestions: selectedPeriod.scored,
+      selectedPeriodCorrectCount: selectedPeriod.correct,
+      selectedPeriodAccuracy: selectedPeriod.accuracy,
+      currentEvidence,
       policyReady: ["on_track", "developing", "needs_support"].includes(status.id),
       status,
       latestDate: latest?.completedAt || "",
       currentLevel: latest?.skillName || "No data yet",
-      supportSkills,
+      supportSkills: [],
       policyVersion: LEARNING_POLICY_VERSION
     };
   }).sort((a, b) => {
@@ -1226,7 +1185,8 @@ export function buildClassReportModel({
       not_started: 4
     };
     return (statusOrder[a.status.id] ?? 4) - (statusOrder[b.status.id] ?? 4) ||
-      (a.accuracy ?? Number.POSITIVE_INFINITY) - (b.accuracy ?? Number.POSITIVE_INFINITY) ||
+      (a.currentEvidence.accuracy ?? Number.POSITIVE_INFINITY)
+        - (b.currentEvidence.accuracy ?? Number.POSITIVE_INFINITY) ||
       a.studentName.localeCompare(b.studentName);
   });
 
@@ -1249,17 +1209,17 @@ export function buildClassReportModel({
   const classComparability = evaluateClassComparability({
     totalLearners: classStudents.length,
     policyReadyLearners: policyReadyStudentRows.length,
-    responseCounts: policyReadyStudentRows.map(row => row.totalQuestions)
+    responseCounts: policyReadyStudentRows.map(row => row.currentEvidence.scored)
   });
   const learnerWeightedAccuracy = policyReadyStudentRows.length
-    ? average(policyReadyStudentRows.map(row => row.accuracy))
+    ? average(policyReadyStudentRows.map(row => row.currentEvidence.accuracy))
     : null;
   const policyReadyResponses = policyReadyStudentRows.reduce(
-    (sum, row) => sum + row.totalQuestions,
+    (sum, row) => sum + row.currentEvidence.scored,
     0
   );
   const policyReadyCorrect = policyReadyStudentRows.reduce(
-    (sum, row) => sum + row.correctCount,
+    (sum, row) => sum + row.currentEvidence.correct,
     0
   );
   const responseWeightedAccuracy = policyReadyResponses
@@ -1274,62 +1234,30 @@ export function buildClassReportModel({
       ));
       const verifiedSkillRecords = skillRecords.filter(record => !record.answerObservation);
       const answerSkillRecords = skillRecords.filter(record => record.answerObservation);
-      const selectedPeriodScoredResponses = skillRecords.reduce(
-        (sum, record) => sum + record.totalQuestions,
-        0
+      const selectedPeriod = summarizeClassScores(skillRecords);
+      const history = summarizeClassScores(verifiedSkillRecords.length ? verifiedSkillRecords : answerSkillRecords);
+      const { status, ...currentEvidence } = currentClassEvidence(
+        verifiedSkillRecords, answerSkillRecords.length, recentRecords, now, LEARNING_CONCLUSION_SCOPES.SKILL
       );
-      const selectedPeriodCorrectResponses = skillRecords.reduce(
-        (sum, record) => sum + record.correctCount,
-        0
-      );
-      const selectedPeriodAccuracy = selectedPeriodScoredResponses
-        ? clampPercent(
-          (selectedPeriodCorrectResponses / selectedPeriodScoredResponses) * 100
-        )
-        : null;
-      const decisionSkillRecords = verifiedSkillRecords.length
-        ? verifiedSkillRecords
-        : answerSkillRecords;
-      const total = decisionSkillRecords.reduce(
-        (sum, record) => sum + record.totalQuestions,
-        0
-      );
-      const correct = decisionSkillRecords.reduce(
-        (sum, record) => sum + record.correctCount,
-        0
-      );
-      const accuracy = total ? clampPercent((correct / total) * 100) : null;
-      const hasUnverifiedAnswersOnly = !verifiedSkillRecords.length
-        && answerSkillRecords.length > 0;
-      const statusId = hasUnverifiedAnswersOnly
-        ? "not_enough_evidence"
-        : getClassReportStatusId(accuracy ?? 0, total);
-      const status = hasUnverifiedAnswersOnly
-        ? {
-          id: "not_enough_evidence",
-          label: STATUS_LABELS.not_enough_evidence,
-          description: "Saved answers are visible, but their assessment sittings are not recorded.",
-          policyVersion: LEARNING_POLICY_VERSION
-        }
-        : getAccuracyStatus(accuracy ?? 0, total > 0, total, {
-          observedAt: decisionSkillRecords.at(-1)?.completedAt || "",
-          skillDiversity: 1,
-          scope: LEARNING_CONCLUSION_SCOPES.SKILL,
-          now
-        });
+      const statusId = status.id === "on_track" ? "mastered"
+        : status.id === "not_started" ? "not_assessed" : status.id;
+      if (statusId === "needs_support" && student.supportSkills.length < 4) {
+        student.supportSkills.push(skillGroup.label);
+      }
       return {
         studentId: student.studentId,
         studentName: student.studentName,
         attempts: verifiedSkillRecords.length,
         savedAnswers: answerSkillRecords.length,
-        scoredResponses: total,
-        correctResponses: correct,
-        accuracy,
-        selectedPeriodScoredResponses,
-        selectedPeriodCorrectResponses,
-        selectedPeriodAccuracy,
+        scoredResponses: history.scored,
+        correctResponses: history.correct,
+        accuracy: history.accuracy,
+        selectedPeriodScoredResponses: selectedPeriod.scored,
+        selectedPeriodCorrectResponses: selectedPeriod.correct,
+        selectedPeriodAccuracy: selectedPeriod.accuracy,
+        currentEvidence,
         statusId,
-        statusLabel: getClassReportStatusLabel(statusId),
+        statusLabel: status.label,
         policyReady: ["on_track", "developing", "needs_support"].includes(status.id),
         status,
         policyVersion: LEARNING_POLICY_VERSION
@@ -1340,14 +1268,14 @@ export function buildClassReportModel({
     const comparability = evaluateClassComparability({
       totalLearners: classStudents.length,
       policyReadyLearners: policyReadyCells.length,
-      responseCounts: policyReadyCells.map(cell => cell.scoredResponses)
+      responseCounts: policyReadyCells.map(cell => cell.currentEvidence.scored)
     });
     const readyResponseCount = policyReadyCells.reduce(
-      (sum, cell) => sum + cell.scoredResponses,
+      (sum, cell) => sum + cell.currentEvidence.scored,
       0
     );
     const readyCorrectCount = policyReadyCells.reduce(
-      (sum, cell) => sum + cell.correctResponses,
+      (sum, cell) => sum + cell.currentEvidence.correct,
       0
     );
     // Every scored answer for this skill, not only the ones inside a
@@ -1359,7 +1287,7 @@ export function buildClassReportModel({
       0
     );
     const classAccuracy = comparability.comparable
-      ? average(policyReadyCells.map(cell => cell.accuracy))
+      ? average(policyReadyCells.map(cell => cell.currentEvidence.accuracy))
       : null;
     const classStatusId = classReportSkillStatusId({
       attemptedLearnerCount: attemptedCells.length,
@@ -1381,7 +1309,7 @@ export function buildClassReportModel({
       classStatusLabel: getClassReportStatusLabel(classStatusId),
       totalScoredResponses,
       learnerWeightedAccuracy: policyReadyCells.length
-        ? average(policyReadyCells.map(cell => cell.accuracy))
+        ? average(policyReadyCells.map(cell => cell.currentEvidence.accuracy))
         : null,
       responseWeightedAccuracy: readyResponseCount
         ? clampPercent((readyCorrectCount / readyResponseCount) * 100)
@@ -1458,14 +1386,14 @@ export function buildClassReportModel({
     .sort((a, b) => b.studentCount - a.studentCount || a.classAccuracy - b.classAccuracy)
     .slice(0, 8);
 
-  const itemRowsByStudent = new Map(classStudents.map(student => [
-    getClassStudentId(student),
-    normalizeItemMasteryRows(
-      {},
-      records.filter(record => record.studentId === getClassStudentId(student)),
-      { now }
-    )
-  ]));
+  const recentAttempts = [...recentRecords];
+  const itemRowsByStudent = new Map(classStudents.map(student => {
+    const studentId = getClassStudentId(student);
+    return [
+      studentId,
+      normalizeItemMasteryRows({}, recentAttempts.filter(record => record.studentId === studentId), { now })
+    ];
+  }));
   const itemKeys = new Set(
     Array.from(itemRowsByStudent.values()).flatMap(rows => (
       rows.map(row => `${row.itemType}::${row.itemKey}`)
@@ -1552,7 +1480,7 @@ export function buildClassReportModel({
     teacherName,
     generatedAt: new Date(now).toISOString(),
     provenanceEvidence: records,
-    historicalEvidence: allRecords,
+    historicalEvidence: records,
     provenance: {
       legacyClassScopeFallbackCount: records.filter(
         record => record.legacyClassScopeFallback
