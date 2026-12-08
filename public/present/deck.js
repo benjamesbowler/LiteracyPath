@@ -70,7 +70,7 @@
   function hideBroken(img) {
     var slide = img.closest('.slide');
     if (!slide) return;
-    if (img.classList.contains('p-pal') || img.classList.contains('p-book-cover')) { img.hidden = true; return; }
+    if (img.matches('.p-pal, .p-book-cover, [data-review-anchor] img')) { img.hidden = true; return; }
     img.dataset.mediaFailed = 'true';
     var panel = slide.querySelector('.p-media-failure');
     if (!panel) {

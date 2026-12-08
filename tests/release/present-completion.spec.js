@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {buildCyclePresentation} from '../../src/utils/present/presentationBuilder.js';
 const artifacts=process.env.LP_PRESENT_ARTIFACT_ROOT||'.artifacts/present-esl-review';
-async function deckPage(page){const deck=buildCyclePresentation('cycle-19',{day:'friday'});await page.route('**/present-completion-test',route=>route.fulfill({contentType:'text/html',body:deck.html}));await page.goto('/present-completion-test');await page.locator('#startBtn').click();return deck;}
+async function deckPage(page,cycle='cycle-19'){const deck=buildCyclePresentation(cycle,{day:'friday'});await page.route('**/present-completion-test',route=>route.fulfill({contentType:'text/html',body:deck.html}));await page.goto('/present-completion-test');await page.locator('#startBtn').click();return deck;}
 async function jump(page,deck,cls){const entry=deck.slideIndex.find(item=>item.cls===cls);await page.locator('#overview-toggle').click();await page.locator(`[data-go-slide="${entry.index}"]`).click();return page.locator('.slide.active');}
 
 test('cumulative recap has one large target at a time and manual traversal through each selected review item',async({page})=>{
@@ -34,6 +34,46 @@ test('opening letter recap updates the large spelling, approved picture and sepa
  }
  expect(await page.evaluate(()=>window.__recapAudio.length)).toBe(2,'No autoplay or automatic advance');
  await expect(active.locator('[data-review-next]')).toBeDisabled();
+});
+
+test('weekly recap stays usable with an absent or failed optional picture', async ({page}) => {
+  await page.addInitScript(() => {
+    window.recapAudioEnded = [];
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      const src = this.src;
+      this.addEventListener('ended', () => window.recapAudioEnded.push(src), {once: true});
+      return play.call(this);
+    };
+  });
+  const deck = await deckPage(page, 'cycle-21');
+  const active = await jump(page, deck, 'p-week-roundup');
+  const [first, spelling, following] = deck.manifest.slides.find(slide => slide.construct === 'weekly-retrieval').reviewItems;
+  const anchor = active.locator('[data-review-anchor]');
+  const image = anchor.locator('img');
+  const next = active.locator('[data-review-next]');
+  await expect(active.locator('.p-review-focus')).toHaveText(first.text);
+  await expect(image).toBeHidden();
+  await expect(active.locator('.p-media-failure')).toHaveCount(0);
+  expect(await image.getAttribute('src')).toBeNull();
+
+  expect(spelling.imagePath).toBeTruthy();
+  const pictureUrl = new URL(spelling.imagePath, page.url()).href;
+  await page.route(pictureUrl, route => route.fulfill({status: 404, body: ''}));
+  const failed = page.waitForResponse(response => response.url() === pictureUrl && response.status() === 404);
+  await next.click();
+  await failed;
+  await expect(image).toBeHidden();
+  await expect(anchor.locator('figcaption')).toHaveText(spelling.anchorWord);
+  await expect(active.locator('.p-review-focus')).toHaveText(spelling.text);
+  await expect(active.locator('.p-media-failure')).toHaveCount(0);
+  for (const [selector, audio] of [['[data-review-hear]', spelling.audio], ['[data-review-anchor-hear]', spelling.anchorAudio]]) {
+    await active.locator(selector).click();
+    await expect.poll(() => page.evaluate(() => window.recapAudioEnded), {timeout: 15000}).toContain(new URL(audio, page.url()).href);
+  }
+  await next.click();
+  await expect(active.locator('.p-review-focus')).toHaveText(following.text);
+  await expect.poll(() => image.evaluate(node => node.complete && node.naturalWidth > 0 && !node.hidden)).toBe(true);
 });
 
 test('daily sentence and detective recordings deliver the selected scene and stop on navigation',async({page})=>{

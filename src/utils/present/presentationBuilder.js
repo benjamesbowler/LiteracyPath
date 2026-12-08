@@ -852,13 +852,19 @@ function letterRecapItem(card, cycleNumber=1, day='monday') {
   return {text,audio:soundAudio || anchorAudio,audioTranscript:soundAudio ? card.spelling : anchorWord,longVowel:card.longVowel?.vowel,target:card.spelling,anchorWord,anchorAudio,imagePath:anchorWord ? anchorImage(anchorWord) : "",variants:card.spelling === "th" ? soundVariants("th") : []};
 }
 
+function recapAnchorMarkup(card) {
+  const imageSource = card.imagePath ? `src="${esc(card.imagePath)}"` : "hidden";
+  const word = esc(card.anchorWord || "");
+  return `<figure class="p-recap-anchor" data-review-anchor><img ${imageSource} alt="${word}"/><figcaption data-review-anchor-word>${word}</figcaption></figure>`;
+}
+
 function cumulativeReviewSlides(cycle, world, day, kind) {
   const review = presentationDailyReviewContent(cycle.id, day);
   const items = kind === "letters" ? review.cards : review.words;
   if (!items.length) return [];
   const cards = items.map(item => kind === "letters" ? letterRecapItem(item,cycle.cycleNumber,day) : {text:item,audio:wordAudio(item),target:item,variants:[]});
   const first = cards[0];
-  const stimulus = kind === "letters" ? `<div class="p-recap-stimulus"><div class="p-review-focus" role="status">${esc(first.text)}</div><figure class="p-recap-anchor" data-review-anchor><img src="${esc(first.imagePath)}" alt="${esc(first.anchorWord)}" ${first.imagePath ? "" : "hidden"}/><figcaption data-review-anchor-word>${esc(first.anchorWord)}</figcaption></figure></div>` : `<div class="p-review-focus" role="status">${esc(first.text)}</div>`;
+  const stimulus = kind === "letters" ? `<div class="p-recap-stimulus"><div class="p-review-focus" role="status">${esc(first.text)}</div>${recapAnchorMarkup(first)}</div>` : `<div class="p-review-focus" role="status">${esc(first.text)}</div>`;
   return [slide(world, `<p class="p-kicker">Quick recap · ${kind === "letters" ? "sounds" : "sight words"}</p><p class="p-teacher-prompt">Say each one together. Use Hear only when needed.</p>
     <div data-review-carousel data-review-items="${esc(JSON.stringify(cards))}">${stimulus}<p class="p-review-count">1 / ${cards.length}</p><div class="p-lesson-actions"><button class="p-audio p-audio-ghost" type="button" data-review-prev disabled>Back</button><button class="p-audio" type="button" data-review-hear>Hear</button>${kind === "letters" ? `<button class="p-audio p-audio-ghost" type="button" data-review-anchor-hear ${first.anchorAudio ? "" : "hidden"}>Hear ${esc(first.anchorWord)}</button>` : ""}<button class="p-audio" type="button" data-review-next>Next ${kind === "letters" ? "spelling" : "word"}</button></div><div data-review-variants></div></div>
     <template data-review-ledger>${cards.map(card => `<span data-review-${kind === "letters" ? "spelling" : "word"}="${esc(card.target)}"></span>${card.variants.map(variant => `<span data-sound-variant="${variant.id}" data-review-audio="${esc(variant.src)}"></span>`).join("")}`).join("")}</template>`,
@@ -1166,7 +1172,7 @@ function assembleDailySlides(cycle, world, plan) {
   const weekItems = [...weeklyCards.map(card=>card.longVowel || card.extension ? letterRecapItem(card,cycle.cycleNumber,day) : ({text:displayGrapheme(card),audio:graphemeAudio(card.spelling),target:card.spelling,variants:card.spelling === "th" ? soundVariants("th") : []})),...cycle.highFrequencyWords.map(word=>({text:word,audio:wordAudio(word),target:word,variants:[]}))];
   const firstWeekly = weekItems[0];
   const weeklyStimulus = `<div class="p-review-focus" role="status">${esc(firstWeekly.text)}</div>`;
-  const weeklyAnchor = hasAnchoredWeeklyReview ? `<div class="p-recap-stimulus">${weeklyStimulus}<figure class="p-recap-anchor" data-review-anchor><img src="${esc(firstWeekly.imagePath || "")}" alt="${esc(firstWeekly.anchorWord || "")}" ${firstWeekly.imagePath ? "" : "hidden"}/><figcaption data-review-anchor-word>${esc(firstWeekly.anchorWord || "")}</figcaption></figure></div>` : weeklyStimulus;
+  const weeklyAnchor = hasAnchoredWeeklyReview ? `<div class="p-recap-stimulus">${weeklyStimulus}${recapAnchorMarkup(firstWeekly)}</div>` : weeklyStimulus;
   const weekly = slide(world, `<p class="p-kicker">Our week · Monday to Thursday</p><p class="p-teacher-prompt">Say the sounds and read the words from this week.</p><div data-review-carousel data-review-items="${esc(JSON.stringify(weekItems))}">${weeklyAnchor}<p class="p-review-count">1 / ${weekItems.length}</p><div class="p-lesson-actions"><button class="p-audio p-audio-ghost" type="button" data-review-prev disabled>Back</button><button class="p-audio" type="button" data-review-hear>Hear</button>${hasAnchoredWeeklyReview ? `<button type="button" class="p-audio p-audio-ghost" data-review-anchor-hear ${firstWeekly.anchorAudio ? "" : "hidden"}>Hear ${esc(firstWeekly.anchorWord || "")}</button>` : ""}<button class="p-audio" type="button" data-review-next>Next card</button></div><div data-review-variants></div></div>`,{cls:"p-week-roundup",section:"Review",teacher:"Recap the letters and words taught Monday to Thursday. No new teaching on Friday.",meta:{target:"Monday–Thursday learning",construct:"weekly-retrieval",newTargets:[],reviewItems:weekItems,requiredAudio:weekItems.map(item=>({src:item.audio,type:"audio",role:"weekly-review",transcript:item.audioTranscript || item.target,required:true}))}});
   const groups = [
     [...cumulativeReviewSlides(cycle,world,day,"letters"),...cumulativeReviewSlides(cycle,world,day,"words")],
