@@ -102,7 +102,7 @@ test("Cycles 16–20 practise their spellings in actual words and recognise vowe
     for (const round of vowelRounds) {
       assert.ok(round.objects.every(item => item.matches === pictureTargets.has(item.word)));
       assert.equal(round.objects.filter(item => item.matches).length, 2);
-      assert.equal(resolveAdventureRoundAudio(round).targetAudio.length, lesson.vowel === "U" ? 2 : 1);
+      assert.deepEqual(resolveAdventureRoundAudio(round).targetAudio, [round.audio]);
     }
     for (const round of buildStationRounds(cycle, "quick", options).filter(round => round.variant === "longVowelWord")) {
       assert.ok(examples.get(round.targetGrapheme).includes(round.targetWord));

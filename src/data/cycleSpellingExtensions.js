@@ -1,6 +1,7 @@
 // Additional teaching alongside the existing later-cycle core. The examples
 // fix the intended sound when a spelling can represent more than one sound.
-const extensionLessons = {
+// Older plans remain available to pupils resuming pinned Cycle Checks.
+const previousLessons = {
   16: {
     topic: "the -all word family",
     cycleTitle: "Long A sound and the -all word family",
@@ -58,26 +59,66 @@ const extensionLessons = {
   }
 };
 
-const lessons = Object.fromEntries(Object.entries(extensionLessons).map(([cycleNumber, { topic, cycleTitle, goal, childGoal, patterns }]) => [
-  cycleNumber,
-  {
-    topic,
-    cycleTitle,
-    goal,
-    ...(childGoal ? { childGoal } : {}),
-    spellings: patterns.map(([spelling, audioKey, soundLabel, words, display, baseWords]) => ({
-      spelling,
-      audioKey,
-      soundLabel,
-      words,
-      day: "Tuesday",
-      display: display || spelling,
-      ...(baseWords ? { baseWords } : {}),
-      soundExample: `as in ${words[0]}`
-    }))
+const revisedLessons = {
+  21: {
+    topic: "or, ou and ow spellings",
+    cycleTitle: "wh with or, ou and ow",
+    onlyTaughtChoices: true,
+    goal: "Read the vowel in fork and compare ou in out with ow in cow.",
+    patterns: [
+      ["or", "or", "the vowel sound in fork", ["fork", "corn", "storm"]],
+      ["ou", "ou", "the vowel sound in out", ["out", "cloud", "house"]],
+      ["ow", "ow_ou", "the vowel sound in cow", ["cow", "down", "owl"]]
+    ]
+  },
+  24: {
+    topic: "aw, air, oi and oy spellings",
+    cycleTitle: "fizzle letters with aw, air, oi and oy",
+    onlyTaughtChoices: true,
+    goal: "Read the sounds in saw and chair, then compare oi in oil with oy in toy.",
+    patterns: [
+      ["aw", "aw", "the vowel sound in saw", ["saw", "paw", "draw"]],
+      ["air", "air", "the vowel sound in chair", ["chair", "hair", "fair"]],
+      ["oi", "oi", "the vowel sound in oil", ["oil", "coin", "soil"]],
+      ["oy", "oy", "the vowel sound in toy", ["toy", "boy", "joy"]]
+    ]
   }
-]));
+};
+
+function buildLessons(lessons) {
+  return Object.fromEntries(Object.entries(lessons).map(([cycleNumber, { topic, cycleTitle, goal, childGoal, onlyTaughtChoices, patterns }]) => [
+    cycleNumber,
+    {
+      topic,
+      cycleTitle,
+      goal,
+      ...(childGoal ? { childGoal } : {}),
+      ...(onlyTaughtChoices ? { onlyTaughtChoices } : {}),
+      spellings: patterns.map(([spelling, audioKey, soundLabel, words, display, baseWords]) => ({
+        spelling,
+        audioKey,
+        soundLabel,
+        words,
+        day: "Tuesday",
+        display: display || spelling,
+        ...(baseWords ? { baseWords } : {}),
+        soundExample: `as in ${words[0]}`
+      }))
+    }
+  ]));
+}
+
+const previousExtensions = buildLessons(previousLessons);
+const extensions = { ...previousExtensions, ...buildLessons(revisedLessons) };
 
 export function cycleSpellingExtension(cycleNumber) {
-  return Object.hasOwn(lessons, cycleNumber) ? lessons[cycleNumber] : undefined;
+  return Object.hasOwn(extensions, cycleNumber) ? extensions[cycleNumber] : undefined;
+}
+
+export function previousCycleSpellingExtension(cycleNumber) {
+  return Object.hasOwn(previousExtensions, cycleNumber) ? previousExtensions[cycleNumber] : undefined;
+}
+
+export function hasRevisedCycleSpellingExtension(cycleNumber) {
+  return Object.hasOwn(revisedLessons, cycleNumber);
 }

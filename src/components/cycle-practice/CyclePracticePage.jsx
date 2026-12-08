@@ -69,7 +69,7 @@ function CyclePracticeSession({
     mode: "practice", practiceIndex: 0, pass: 0, assessmentIndex: 0, practiceSeed: `${sessionSeed}:${createAttemptId()}`,
     assessmentRecords: [], practiceRecords: [], attempts: 0, pendingAttempt: null,
     result: null, paused: false, earnedCount: 0, startedAt: new Date().toISOString()
-    }, activityRevision);
+    }, activityRevision, cycle?.cycleNumber);
     initial.attemptId ||= initial.pendingAttempt?.attemptId || createAttemptId();
     initial.storageUnavailable = initial.responseRecoveryIssue ? false : !writeCycleState(storageKey, initial);
     return initial;

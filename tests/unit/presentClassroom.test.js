@@ -106,7 +106,9 @@ test('blending varies by cycle and every CVC spelling uses available code withou
     pairs.add(targets.join(','));
     for(const html of deck.html.matchAll(/<section class="slide p-word-build"[\s\S]*?<\/section>/g)){
       const target=JSON.parse(/data-build-target="([^"]+)"/.exec(html[0])[1].replaceAll('&quot;','"')).join('');
-      assert.ok(!html[0].includes(`>${target}<`),'The target is hidden during the attempt');
+      const [preview, work] = html[0].split('<div class="p-build-work" data-build-work hidden>');
+      assert.ok(preview.includes(`class="p-spelling-model">${target}</span>`), 'The target is shown before covering');
+      assert.ok(work && !work.includes(`>${target}<`), 'The target is hidden during the attempt');
     }
   }
   assert.ok(pairs.size>=20,`${pairs.size} varied weekly spelling targets`);

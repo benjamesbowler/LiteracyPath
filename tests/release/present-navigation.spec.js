@@ -74,8 +74,8 @@ test("phone layout keeps native lesson controls large and avoids horizontal clip
 
 test("Present compares Cycle 16 spellings and fits Cycle 20 spelling practice on a phone", async ({ page }) => {
   for (const { cycle, day, vowel, spellings, example } of [
-    { cycle: "cycle-16", day: "monday", vowel: "A", spellings: ["a_e", "ai", "ay", "a"], example: "cake" },
-    { cycle: "cycle-20", day: "tuesday", vowel: "E", spellings: ["y", "ey", "ie", "ei", "eo"], example: "key" }
+    { cycle: "cycle-16", day: "monday", vowel: "A", spellings: ["a_e", "ai"], example: "cake" },
+    { cycle: "cycle-20", day: "tuesday", vowel: "E", spellings: ["ey"], example: "key" }
   ]) {
     const projector = await openLesson(page, cycle, day);
     if (vowel === "E") await projector.setViewportSize({ width: 390, height: 844 });

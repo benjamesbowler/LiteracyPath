@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { elSkillsBlockCycles } from '../../src/data/elSkillsBlockCycles.js';
 import { longVowelCycle, longVowelSpellingAppearsInWord } from '../../src/data/longVowelCycles.js';
 import { cycleSpellingExtension } from '../../src/data/cycleSpellingExtensions.js';
+import { getApprovedPhonemeAudioPath } from '../../src/data/approvedPhonemeAudio.js';
 import {
   buildCyclePracticePlan, buildCyclePracticePools, cyclePictureCoverage, cycleWordAudio,
   cycleFocusGraphemes, cycleTaughtGraphemes, cycleSoundMatches, cycleSoundsEquivalent,
@@ -149,11 +150,19 @@ test('complete semantic decks are deterministic, rotate after exhaustion, and ch
   }
 });
 
-test('Cycles 16–20 introduce and assess every recorded long vowel spelling in words', () => {
+test('Cycles 16–20 introduce and assess only the selected long vowel spellings', () => {
+  const expectedByCycle = {
+    16: ['a_e', 'ai', 'ay'],
+    17: ['ie', 'igh'],
+    18: ['oa', 'ow'],
+    19: ['oo', 'ue', 'ui'],
+    20: ['ea', 'ee', 'ey']
+  };
   for (const cycle of cycles.slice(15, 20)) {
     const lesson = longVowelCycle(cycle.cycleNumber);
     const patterns = new Map(lesson.spellings.map(pattern => [pattern.spelling, pattern.words]));
-    const expected = [...patterns.keys()].sort();
+    const expected = expectedByCycle[cycle.cycleNumber];
+    assert.deepEqual([...patterns.keys()].sort(), expected);
     const prompt = round => round.variant === 'longVowelSpelling';
     for (const seed of ['opening', 'fresh words']) {
       const practice = buildCyclePracticePlan(cycle, seed);
@@ -172,17 +181,25 @@ test('Cycles 16–20 introduce and assess every recorded long vowel spelling in 
         assert.equal(round.audio, cycleWordAudio(round.model));
         assert.ok(exists(round.soundAudio), `${cycle.id}: missing exact sound model for ${round.model}`);
         assert.equal(round.choices.filter(choice => choice.value === round.answer).length, 1);
-        assert.equal(round.choices.length, 3);
+        assert.deepEqual(round.choices.map(choice => choice.value).sort(), expected, round.id);
         assert.ok(round.choices.every(choice => choice.value === round.answer || !longVowelSpellingAppearsInWord(choice.value, round.model)));
       }
     }
   }
+  const longU = cycles.find(cycle => cycle.cycleNumber === 19);
+  const examples = buildCyclePracticePools(longU, 'long-u-audio').letterMatch.filter(round => round.isLongVowel);
+  for (const round of examples) {
+    assert.equal(round.soundAudio, getApprovedPhonemeAudioPath('oo'), round.id);
+  }
 });
 
 test('later-cycle spelling turns add the new sounds alongside original practice and assessment', () => {
+  const revisedExtensions = { 21: ['or', 'ou', 'ow'], 24: ['air', 'aw', 'oi', 'oy'] };
   for (const cycle of cycles.filter(item => item.cycleNumber > 16 && cycleSpellingExtension(item.cycleNumber))) {
     const lesson = cycleSpellingExtension(cycle.cycleNumber);
     const spellings = new Map(lesson.spellings.map(pattern => [pattern.spelling, pattern.words]));
+    const expected = revisedExtensions[cycle.cycleNumber];
+    if (expected) assert.deepEqual([...spellings.keys()].sort(), expected, cycle.id);
     const supplemental = round => round.variant === 'supplementalSpelling';
     const assessment = buildCyclePracticePlan(cycle, 'added-patterns', 0, true).rounds;
     const check = assessment.filter(supplemental);
@@ -200,6 +217,7 @@ test('later-cycle spelling turns add the new sounds alongside original practice 
         assert.ok(exists(round.audio) && exists(round.soundAudio), round.id);
         assert.ok(round.checkEligible && round.audioRequired, round.id);
         assert.equal(round.choices.length, 3);
+        if (expected) assert.ok(round.choices.every(choice => expected.includes(choice.value)), round.id);
         assert.equal(round.choices.filter(choice => choice.value === round.answer).length, 1);
         assert.ok(round.choices.every(choice => choice.value === round.answer || !longVowelSpellingAppearsInWord(choice.value, round.model)));
       }
@@ -217,6 +235,8 @@ test('Cycle 16 practises and checks -all alongside every long A spelling without
     const earlier = buildCyclePracticePlan(cycle, seed, 0, true, { checkRevision }).rounds;
     assert.equal(createHash('sha256').update(JSON.stringify(earlier)).digest('hex'), 'eaddbeb855a532463725e40c1a676937fc24d811c7718a9eba5a35b76979b0b1');
   }
+  const previousCheck = buildCyclePracticePlan(cycle, seed, 0, true, { checkRevision: 3 }).rounds;
+  assert.equal(createHash('sha256').update(JSON.stringify(previousCheck)).digest('hex'), 'bc13f3a6a7325cd86941043953db050c133d247632ba7ca041b1253e781eac2a');
   const check = buildCyclePracticePlan(cycle, seed, 0, true).rounds;
   assert.ok(check.length <= 24);
   assert.deepEqual(new Set(check.filter(round => round.isLongVowel).map(round => round.answer)), expected);
@@ -255,7 +275,12 @@ test('later cycle spelling transfer uses fresh masked words with exact audio and
     assert.deepEqual(oldPass.rounds.map(round => round.id), practice.rounds.filter(round => round.variant !== 'spellingTransfer').map(round => round.id));
     const records = practice.rounds.slice(0, 36).map(round => ({ semanticKey: round.semanticKey, activityCompleted: true }));
     assert.equal(cyclePracticeReadiness(cycle, records, 1800).ready, true, cycle.id);
+    const selectedPatterns = cycle.cycleNumber <= 21 || cycle.cycleNumber === 24
+      ? new Set(lesson.spellings.map(pattern => pattern.spelling)) : null;
     for (const round of transfers) {
+      if (selectedPatterns) {
+        assert.ok(round.choices.length >= 2 && round.choices.every(choice => selectedPatterns.has(choice.value)), round.id);
+      }
       assert.ok(!teachingExamples.includes(round.targetWord), round.id);
       assert.equal(round.model, undefined, round.id);
       assert.equal(round.image, '', round.id);
@@ -479,16 +504,29 @@ test('shortened checks preserve assigned spellings, words and the original in-pr
     const previous = buildCyclePracticePlan(cycle, seed, 0, true, { checkRevision: 1 }).rounds;
     assert.equal(createHash('sha256').update(JSON.stringify(previous)).digest('hex'), previousHash);
     assert.equal(previous.length, 25);
-    const current = buildCyclePracticePlan(cycle, seed, 0, true).rounds;
-    assert.equal(current.length, 24);
+    const bounded = buildCyclePracticePlan(cycle, seed, 0, true, { checkRevision: 2 }).rounds;
+    assert.equal(bounded.length, 24);
     const covered = round => round.coverageTags.filter(tag => tag.startsWith('focus:') || tag.startsWith('hfw:'));
-    assert.deepEqual(new Set(current.flatMap(covered)), new Set(previous.flatMap(covered)));
+    assert.deepEqual(new Set(bounded.flatMap(covered)), new Set(previous.flatMap(covered)));
     const expected = new Set(previous.map(round => round.construct));
     if (number === 19) {
       expected.delete('visual_letter_identity');
       assert.ok(buildCyclePracticePlan(cycle, seed).rounds.some(row => row.variant === 'letterCase'));
     }
-    assert.deepEqual(new Set(current.map(round => round.construct)), expected);
+    assert.deepEqual(new Set(bounded.map(round => round.construct)), expected);
+  }
+});
+
+test('older Cycle 21 and 24 checks retain their original spelling questions', () => {
+  for (const [number, hash] of [
+    [21, '96224930c7b2f0928802b0e23b2492633a19aee80dd3f928574005494c05f9ea'],
+    [24, 'aee9d117ed16a7b03a8cd11f21639a9e030dfc079bb2c17e536cc5e55ab7206f']
+  ]) {
+    const cycle = cycles.find(row => row.cycleNumber === number);
+    for (const checkRevision of [1, 2]) {
+      const { rounds } = buildCyclePracticePlan(cycle, 'check-contract', 0, true, { checkRevision });
+      assert.equal(createHash('sha256').update(JSON.stringify(rounds)).digest('hex'), hash);
+    }
   }
 });
 

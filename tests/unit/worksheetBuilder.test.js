@@ -332,12 +332,12 @@ test("fluency worksheets drill that cycle's own pattern", () => {
 });
 
 test("Cycles 16–20 print and suggest work on their long vowel spellings", () => {
-  for (const [number, vowel, expectedWords] of [
-    [16, "A", ["cake", "rain", "day"]],
-    [17, "I", ["kite", "night", "fly"]],
-    [18, "O", ["home", "boat", "snow"]],
-    [19, "U", ["cube", "blue", "moon"]],
-    [20, "E", ["these", "bee", "leaf"]]
+  for (const [number, vowel, expectedWords, retiredWords, sentenceAnswers] of [
+    [16, "A", ["cake", "rain", "day"], ["apron", "eight", "grey", "vein", "gauge"], ["cake", "rain"]],
+    [17, "I", ["light", "pie"], ["kite", "fly", "tiger"], ["night", "pie"]],
+    [18, "O", ["boat", "snow"], ["home", "toe", "soul"], ["boat", "snow"]],
+    [19, "U", ["moon", "fruit", "blue"], ["cube", "rescue", "soup"], ["moon", "juice"]],
+    [20, "E", ["bee", "leaf", "key"], ["these", "happy", "field"], ["bee", "key"]]
   ]) {
     const cycleId = `cycle-${number}`;
     const cycle = getWorksheetCycle(cycleId);
@@ -348,7 +348,11 @@ test("Cycles 16–20 print and suggest work on their long vowel spellings", () =
     assert.equal(suggestWorksheetActivity({ cycle }).type, recipe.type);
     const printed = html.replace(/<[^>]*>/g, " ");
     for (const word of expectedWords) assert.match(printed, new RegExp(`\\b${word}\\b`, "i"));
-    for (const page of worksheetAnswerRecords(recipe)) {
+    for (const word of retiredWords) assert.doesNotMatch(printed, new RegExp(`\\b${word}\\b`, "i"));
+    assert.doesNotMatch(printed, /\bundefined\b/);
+    const answers = worksheetAnswerRecords(recipe);
+    assert.deepEqual(answers[4].tasks.find(task => task.kind === "pattern-sentence").answers, sentenceAnswers);
+    for (const page of answers) {
       assert.equal(page.tasks.length, 2);
       assert.ok(page.tasks.every(task => task.answers.length > 0), `${cycleId} page ${page.page}`);
     }
@@ -467,6 +471,10 @@ test("sound-spelling packs teach their extra patterns and preserve existing reci
     }
     assert.equal(worksheetAnswerRecords(recipe).length, 6);
   }
+  const cycle21 = buildWorksheetDocument({ cycleId: "cycle-21", type: "soundSpelling", pages: 6 }).html;
+  const cycle24 = buildWorksheetDocument({ cycleId: "cycle-24", type: "soundSpelling", pages: 6 }).html;
+  assert.doesNotMatch(visibleWorksheetText(cycle21), /\b(?:car|park)\b/);
+  assert.doesNotMatch(visibleWorksheetText(cycle24), /\b(?:author|pause|care)\b/);
   const cycle16 = getWorksheetCycle("cycle-16");
   assert.ok(availableWorksheetTypes(cycle16).includes("patternFluency"));
   assert.equal(suggestWorksheetActivity({ cycle: cycle16, focusId: "-all" }).type, "soundSpelling");

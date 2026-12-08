@@ -59,25 +59,31 @@ test('word emphasis respects daily sight-word introductions and includes each we
 
 test('long-vowel weeks use exact read-together stories and only mark patterns already taught', () => {
  const examples = [
-  [16, 'muddy-gate', 'Long A sound', ['gate', 'space', 'day', 'way']],
-  [17, 'muddy-bench-picnic', 'Long I sound', ['dry', 'right']],
-  [18, 'muddy-cone-stack', 'Long O sound', ['cone', 'close', 'over']],
-  [19, 'muddy-cardboard-tube', 'Long U sound', ['use', 'tube']],
-  [20, 'muddy-ten-eggs', 'Long E sound', ['each', 'need', 'empty']]
+  [16, 'muddy-gate', 'Long A sound, the -all word family and sight words', ['gate', 'space', 'day', 'all', 'way']],
+  [17, 'muddy-bench-picnic', 'Long I sound and sight words', ['right']],
+  [18, 'muddy-cone-stack', 'Sight-word review', []],
+  [19, 'muddy-cardboard-tube', 'Sight-word review', []],
+  [20, 'muddy-ten-eggs', 'Long E sound and sight words', ['each', 'need']]
  ];
  for (const [number, source, topic, words] of examples) {
   const passage = cycleShortFor(number);
   assert.equal(passage.sourcePassageId, source);
-  assert.ok(passage.focus.includes(topic));
+  assert.equal(passage.focus, `Cycle ${number} · ${topic}`);
   assert.deepEqual(passage.targetWords, words);
-  const monday = cycleShortLearningWords(passage, 'monday');
-  assert.ok(words.some(word => monday.includes(word)), `Cycle ${number} has a taught long-vowel example on Monday`);
-  for (const word of words) assert.ok(cycleShortLearningWords(passage, 'friday').includes(word));
+  const friday = cycleShortLearningWords(passage, 'friday');
+  for (const word of words) assert.ok(friday.includes(word));
+  if (!words.length) {
+   const sightWords = passage.cumulativeSightWords.map(word => word.toLowerCase());
+   assert.ok(friday.length > 0 && friday.every(word => sightWords.includes(word)));
+  }
  }
- assert.ok(!cycleShortLearningWords(cycleShortFor(18), 'monday').includes('over'));
- assert.ok(cycleShortLearningWords(cycleShortFor(18), 'tuesday').includes('over'));
- assert.ok(!cycleShortLearningWords(cycleShortFor(20), 'monday').includes('empty'));
- assert.ok(cycleShortLearningWords(cycleShortFor(20), 'tuesday').includes('empty'));
+ const mondayLongA = cycleShortLearningWords(cycleShortFor(16), 'monday');
+ const tuesdayLongA = cycleShortLearningWords(cycleShortFor(16), 'tuesday');
+ assert.ok(!mondayLongA.includes('day') && !mondayLongA.includes('all'));
+ assert.ok(tuesdayLongA.includes('day') && tuesdayLongA.includes('all'));
+ for (const [number, excluded] of [[17, 'dry'], [18, 'cone'], [19, 'tube'], [20, 'empty']]) {
+  assert.ok(!cycleShortLearningWords(cycleShortFor(number)).includes(excluded));
+ }
 });
 
 test('all 135 daily decks end with the matching complete story and its three unscored questions',()=>{
