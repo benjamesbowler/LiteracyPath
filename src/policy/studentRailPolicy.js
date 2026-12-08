@@ -27,6 +27,7 @@
 // unchanged and still in use — reduced-choice mode is a teacher setting that
 // outlives the layout, and tap-to-hear is how a pre-reader uses either shape.
 
+import { playStudentPromptClips } from "../utils/audio/studentPromptPlayback.js";
 import { STUDENT_NAVIGATION_AUDIO } from "../data/generated/studentNavigationAudio.generated.js";
 import { normalizeLedaAudioText } from "../data/normalizeLedaAudioText.js";
 import { STUDENT_RAIL_HOME, STUDENT_RAIL_DESTINATIONS, STUDENT_TAB_BAR } from "./studentTabBar.js";
@@ -108,40 +109,11 @@ export function selectStudentRailItems(
   return available.filter(item => reducedIds.has(item.id) || item.id === active);
 }
 
-export function speakStudentRailLabel(text = "", browserWindow = globalThis.window) {
-  const labels = (Array.isArray(text) ? text : [text])
-    .map(label => String(label || "").trim())
-    .filter(Boolean);
-  const queue = labels
-    .map(label => STUDENT_NAVIGATION_AUDIO[normalizeLedaAudioText(label)])
-    .filter(Boolean);
-  if (!queue.length || !browserWindow?.Audio) return false;
+export function getStudentRailAudioPath(label) {
+  return STUDENT_NAVIGATION_AUDIO[normalizeLedaAudioText(String(label || "").trim())] || "";
+}
 
-  let index = 0;
-  const playNext = () => {
-    const audioPath = queue[index];
-    index += 1;
-    if (!audioPath) return;
-    try {
-      const audio = new browserWindow.Audio(audioPath);
-      if (index < queue.length) {
-        let advanced = false;
-        const advanceOnce = () => {
-          if (advanced) return;
-          advanced = true;
-          playNext();
-        };
-        audio.addEventListener?.("ended", advanceOnce, { once: true });
-        audio.addEventListener?.("error", advanceOnce, { once: true });
-        const playback = audio.play();
-        playback?.catch?.(advanceOnce);
-      } else {
-        audio.play()?.catch?.(() => {});
-      }
-    } catch {
-      playNext();
-    }
-  };
-  playNext();
-  return true;
+export function speakStudentRailLabel(text = "", browserWindow = globalThis.window) {
+  const labels = Array.isArray(text) ? text : [text];
+  return playStudentPromptClips(labels.map(getStudentRailAudioPath), browserWindow);
 }

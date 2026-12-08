@@ -52,8 +52,11 @@ import { getRuntimeGuidedReadingBooks } from "../utils/guidedReading/runtimeBook
 import { filterPublishedGuidedReadingBooks } from "../policy/guidedReadingApprovalPolicy.js";
 import { filterToEntitlement, sampleBookIds } from "../policy/freeTierContent.js";
 import { GUIDED_READING_BOOK_INDEX } from "../data/generated/guidedReadingBookIndex.generated.js";
-import { speakStudentRailLabel } from "../policy/studentRailPolicy.js";
-import { studentBookPanelAudioText } from "../copy/studentNavigationCopy.js";
+import { getStudentRailAudioPath } from "../policy/studentRailPolicy.js";
+import { STUDENT_HOME_COPY } from "../copy/studentNavigationCopy.js";
+import { STUDENT_BOOK_TITLE_AUDIO } from "../data/generated/studentBookTitleAudio.generated.js";
+import { normalizeLedaAudioText } from "../data/normalizeLedaAudioText.js";
+import { playStudentPromptClips, stopStudentPrompt } from "../utils/audio/studentPromptPlayback.js";
 import {
   KNOWLEDGE_JOURNEYS,
   knowledgeJourneyBooks
@@ -241,7 +244,12 @@ export function StudentBooksPage({
     (catalogueRef.current?.querySelector(selector) || filterTriggerRef.current)?.focus({ preventScroll: true });
   }, [openBookId]);
 
+  // The reader, song and Cycle Shorts replace this shelf inside the Books route.
+  useEffect(() => stopStudentPrompt, [openBookId, cycleShortsOpen, hopAndStopOpen]);
+
   function openBook(bookId, recommendedBook = false, readAgain = false) {
+    // The lazy reader can take longer to mount than the active spoken clip.
+    stopStudentPrompt();
     returnToBook.current = recommendedBook
       ? ".kg-continue [data-child-primary]"
       : `[data-book-id="${CSS.escape(bookId)}"]`;
@@ -249,6 +257,18 @@ export function StudentBooksPage({
     setOpenReadAgain(readAgain);
     setOpenBookId(bookId);
   }
+  function openCycleShorts() {
+    stopStudentPrompt();
+    setShowDiscovery(false);
+    setCycleShortsOpen(true);
+  }
+
+  function openActionSong() {
+    stopStudentPrompt();
+    setShowDiscovery(false);
+    setHopAndStopOpen(true);
+  }
+
   function closeDiscovery() {
     setShowDiscovery(false);
     requestAnimationFrame(() => filterTriggerRef.current?.focus({ preventScroll: true }));
@@ -361,8 +381,14 @@ export function StudentBooksPage({
     setPageIndex(0);
   }
 
-  function hear(text) {
-    const spoken = speakStudentRailLabel(text, window);
+  function hearBook() {
+    const title = STUDENT_BOOK_TITLE_AUDIO[normalizeLedaAudioText(panelBook.title)];
+    const paths = title ? [
+      getStudentRailAudioPath(resuming ? STUDENT_HOME_COPY.continue : STUDENT_HOME_COPY.start),
+      title,
+      !resuming && getStudentRailAudioPath(panelPurpose.reason)
+    ] : [];
+    const spoken = playStudentPromptClips(paths);
     setSpeechStatus(spoken ? "Reading it out." : "Speech is unavailable.");
   }
 
@@ -556,10 +582,7 @@ export function StudentBooksPage({
                   type="button"
                   className="kg-speaker kg-speaker--md kg-glass kg-glass--strong kg-continue-hear"
                   aria-label="Hear this"
-                  onClick={() => hear([
-                    studentBookPanelAudioText(resuming, panelBook.title),
-                    ...(resuming ? [] : [panelPurpose.reason])
-                  ])}
+                  onClick={hearBook}
                 >
                   <SpeakerGlyph />
                 </button>
@@ -578,7 +601,7 @@ export function StudentBooksPage({
           ))}
 
         {!focusLocked && <nav className="kg-book-picture-topics" aria-label="Book pictures">
-          {!exactBookLock && <button type="button" className="kg-book-picture-topic" onClick={()=>setCycleShortsOpen(true)}><span className="kg-book-topic-cover"><img src="/images/worksheets/muddy-colouring.webp" width="40" height="40" style={{objectFit:"contain"}} alt=""/></span><strong>Cycle Shorts</strong></button>}
+          {!exactBookLock && <button type="button" className="kg-book-picture-topic" onClick={openCycleShorts}><span className="kg-book-topic-cover"><img src="/images/worksheets/muddy-colouring.webp" width="40" height="40" style={{objectFit:"contain"}} alt=""/></span><strong>Cycle Shorts</strong></button>}
           {categoryPictures.map(category => <button type="button" key={category.id} className="kg-book-picture-topic" aria-pressed={bookType === category.id && collectionId === "all" && !knowledgeJourneyId}
             onClick={() => changeDiscovery(() => { setBookType(category.id); setCollectionId("all"); setKnowledgeJourneyId(""); setShelfMode("all"); })}>
             <BookCover book={category.book} className="kg-book-topic-cover" eager /><strong>{category.label}</strong>
@@ -617,9 +640,9 @@ export function StudentBooksPage({
             setKnowledgeJourneyId(""); setAppReadingLevel("all"); setSearch("");
           })}
           resultCount={shelf.total}
-          onCycleShorts={!focusLocked && !exactBookLock ? () => { setShowDiscovery(false); setCycleShortsOpen(true); } : null}
+          onCycleShorts={!focusLocked && !exactBookLock ? openCycleShorts : null}
           onStoryQuests={!focusLocked ? onOpenStoryQuests : null}
-          onActionSong={hopAndStopAvailable ? () => { setShowDiscovery(false); setHopAndStopOpen(true); } : null}
+          onActionSong={hopAndStopAvailable ? openActionSong : null}
         />}
 
         <section className="kg-shelves kg-single-shelf" data-child-choices="" aria-labelledby="kg-books-shelf-title">

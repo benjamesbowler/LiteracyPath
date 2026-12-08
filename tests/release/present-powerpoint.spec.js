@@ -116,7 +116,15 @@ test('downloaded PowerPoint contains offline pictures, audio, links, all rounds 
   expect(xmls.some(xml => xml.includes('descr="Weekly round-up"') && xml.includes('descr="he me she"'))).toBe(true);
   const media = Object.keys(zip.files).filter(name => /^ppt\/media\//.test(name) && !zip.files[name].dir);
   expect(media.some(name => name.endsWith('.mp3'))).toBe(true);
-  expect(media.some(name => name.endsWith('.png'))).toBe(true);
+  // The same linked navigation label appears on hundreds of slides. Inspect
+  // its own PNG header to catch a regression to full-size RGBA lettering.
+  const label = xmls[0].match(/<p:pic>[\s\S]*?<\/p:pic>/g).find(picture => picture.includes('descr="Slides"'));
+  const labelId = /r:embed="([^"]+)"/.exec(label)[1];
+  const slideRels = await zip.file('ppt/slides/_rels/slide1.xml.rels').async('string');
+  const target = slideRels.match(/<Relationship\s[^>]+>/g).find(rel => rel.includes(`Id="${labelId}"`));
+  const mediaPath = /Target="\.\.\/([^"]+)"/.exec(target)[1];
+  const labelPng = await zip.file(`ppt/${mediaPath}`).async('uint8array');
+  expect(labelPng[25]).toBe(3); // IHDR color type: indexed PNG.
   const rels = await Promise.all(Object.keys(zip.files).filter(name => /ppt\/slides\/_rels\/.*\.rels$/.test(name)).map(name => zip.file(name).async('string')));
   expect(rels.join('')).not.toMatch(/TargetMode="External"/);
   expect(rels.join('')).toContain('/relationships/slide');

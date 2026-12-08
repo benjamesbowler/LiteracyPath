@@ -11,7 +11,7 @@ test('offline PowerPoint shares repeated media and has unique audio targets with
   source.file('ppt/media/spoken.mp3', 'different audio');
   source.file('ppt/slides/_rels/slide1.xml.rels', '<Relationships><Relationship Id="r1" Target="../media/one.png"/><Relationship Id="r2" Target="../media/two.png"/><Relationship Id="r3" Target="../media/spoken.mp3"/></Relationships>');
   source.file('ppt/slides/slide1.xml', '<p:sld><p:cSld><p:spTree><p:cNvPr id="1"/><p:pic><p:nvPicPr><p:cNvPr id="1"><a:hlinkClick r:id="" action="ppaction://media"/></p:cNvPr><p:nvPr><a:videoFile r:link="r3"/></p:nvPr></p:nvPicPr></p:pic><p:cNvPr id="1"/></p:spTree></p:cSld></p:sld>');
-  const result = await deduplicatePowerPointMedia(new Blob([await source.generateAsync({type:'uint8array'})]));
+  const result = await deduplicatePowerPointMedia(await source.generateAsync({type:'uint8array'}));
   const zip = await JSZip.loadAsync(await result.arrayBuffer());
   const types = await zip.file('[Content_Types].xml').async('string');
   assert.match(types, /slideMaster1\.xml/);

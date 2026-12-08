@@ -1,3 +1,5 @@
+import UPNG from '@pdf-lib/upng';
+import { strFromU8 } from 'fflate';
 import { buildCyclePresentation } from './presentationBuilder.js';
 import { deduplicatePowerPointMedia } from './powerPointPackage.js';
 import { buildPresentationPowerPointPlan } from './presentationPowerPointPlan.js';
@@ -90,7 +92,11 @@ function textPicture(text, width, height, { size = 64, color = INK, bold = false
     if (focus.size) measureOrDrawFocusedLine(line, align === 'center' ? (canvas.width - lineWidth(line)) / 2 : 12, y);
     else ctx.fillText(line, align === 'center' ? canvas.width / 2 : 12, y);
   });
-  return canvas.toDataURL('image/png');
+  // Zero requested colors preserves all RGBA values. The encoder uses a PNG
+  // palette when all the antialiased ink and transparency fit in 256 entries.
+  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  const png = UPNG.encode([pixels.buffer], canvas.width, canvas.height, 0, undefined, { sRGB: 0 });
+  return `data:image/png;base64,${btoa(strFromU8(new Uint8Array(png), true))}`;
 }
 
 export async function createPresentationPowerPoint(cycleId, { day, signal, onProgress = () => {} } = {}) {
@@ -124,17 +130,17 @@ export async function createPresentationPowerPoint(cycleId, { day, signal, onPro
   pptx.layout = 'LAYOUT_WIDE'; pptx.author = 'Little Literacy Guides'; pptx.subject = 'Offline teacher-led daily literacy lesson'; pptx.title = plan.title; pptx.company = 'Little Literacy Guides'; pptx.lang = 'en-US';
   const indexes = new Map(plan.slides.map((slide, index) => [slide.id, index + 1]));
   const textCache = new Map();
-  const putText = (slide, text, x, y, w, h, options = {}) => {
+  const putText = (slide, text, x, y, w, h, options = {}, hyperlink) => {
     if (!text) return;
     const key = JSON.stringify([text, w, h, options]);
     if (!textCache.has(key)) textCache.set(key, textPicture(text, w, h, options));
-    slide.addImage({ data: textCache.get(key), x, y, w, h, altText: String(text), ...(options.hyperlink ? { hyperlink: options.hyperlink } : {}) });
+    slide.addImage({ data: textCache.get(key), x, y, w, h, altText: String(text), ...(hyperlink ? { hyperlink } : {}) });
   };
   const button = (slide, label, target, x, y, w, h, fill = 'FFFFFF', color = BLUE) => {
     const destination = indexes.get(target);
     if (!destination) throw new Error(`The lesson has a broken slide link: ${target}`);
     slide.addShape(pptx.ShapeType.roundRect, { x, y, w, h, radius: 0.1, rectRadius: 0.08, fill: { color: fill }, line: { color, width: 1 }, hyperlink: { slide: destination, tooltip: label } });
-    putText(slide, label, x + 0.04, y + 0.02, w - 0.08, h - 0.04, { size: 36, color, teacher: true, hyperlink: { slide: destination, tooltip: label } });
+    putText(slide, label, x + 0.04, y + 0.02, w - 0.08, h - 0.04, { size: 36, color, teacher: true }, { slide: destination, tooltip: label });
   };
   for (let index = 0; index < plan.slides.length; index++) {
     signal?.throwIfAborted();
@@ -204,7 +210,9 @@ export async function createPresentationPowerPoint(cycleId, { day, signal, onPro
     if (index % 15 === 0) await new Promise(resolve => setTimeout(resolve, 0));
   }
   onProgress('Saving the PowerPoint…');
-  const raw = await pptx.write({ outputType: 'blob', compression: true });
+  // Keep the large intermediate package in memory. WebKit can refuse to
+  // read it back through a Blob before repeated media has been removed.
+  const raw = await pptx.write({ outputType: 'uint8array' });
   const blob = await deduplicatePowerPointMedia(raw);
   signal?.throwIfAborted();
   return { blob, filename: `Literacy-Guide-${cycleId}-${day}.pptx`, slideCount: plan.slides.length, sourceSlideCount: plan.sourceSlideCount };

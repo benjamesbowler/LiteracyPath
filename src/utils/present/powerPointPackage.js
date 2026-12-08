@@ -2,8 +2,8 @@ import JSZip from 'jszip';
 
 // PptxGenJS repeats identical media for linked activity states. Share the same
 // embedded bytes across all slides so a flip-card game stays a small download.
-export async function deduplicatePowerPointMedia(blob) {
-  const zip = await JSZip.loadAsync(await blob.arrayBuffer());
+export async function deduplicatePowerPointMedia(input) {
+  const zip = await JSZip.loadAsync(input instanceof Blob ? await input.arrayBuffer() : input);
   const contentTypes = zip.file('[Content_Types].xml');
   if (contentTypes) {
     // PptxGenJS declares a master for every slide but writes only the shared master.

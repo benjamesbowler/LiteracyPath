@@ -5,8 +5,7 @@ import test from "node:test";
 import {
   STUDENT_HOME_ACTIVITY_TITLES,
   STUDENT_HOME_COPY,
-  homeHeroInstruction,
-  studentBookPanelAudioText
+  homeHeroInstruction
 } from "../../src/copy/studentNavigationCopy.js";
 import { normalizeLedaAudioText } from "../../src/data/normalizeLedaAudioText.js";
 import {
@@ -15,6 +14,8 @@ import {
   normalizeLedaAudioText as fullCatalogueNormalizer
 } from "../../src/data/ledaProductionAudio.js";
 import { STUDENT_NAVIGATION_AUDIO } from "../../src/data/generated/studentNavigationAudio.generated.js";
+import { STUDENT_BOOK_TITLE_AUDIO } from "../../src/data/generated/studentBookTitleAudio.generated.js";
+import { stopStudentPrompt } from "../../src/utils/audio/studentPromptPlayback.js";
 import { GUIDED_READING_BOOK_INDEX } from "../../src/data/generated/guidedReadingBookIndex.generated.js";
 import { getRuntimeGuidedReadingBooks } from "../../src/utils/guidedReading/runtimeBooks.js";
 import { GAME_LIST } from "../../src/data/learnGamesData.js";
@@ -55,8 +56,10 @@ function audioBrowser({ rejectFirst = false, throwFirst = false } = {}) {
         this.listeners = {};
         instances.push(this);
       }
+      pause() { this.paused = true; }
       addEventListener(name, listener) { this.listeners[name] = listener; }
       play() {
+        this.paused = false;
         played.push(this.src);
         return rejectFirst && played.length === 1
           ? Promise.reject(new Error("Playback unavailable"))
@@ -87,9 +90,6 @@ function livePhraseCases() {
   for (const game of GAME_LIST) cases.push(STUDENT_HOME_COPY.gameStop(game.title));
   cases.push(STUDENT_HOME_COPY.bookStop(STUDENT_HOME_COPY.fallbackBookTitle));
   cases.push(STUDENT_HOME_COPY.gameStop(STUDENT_HOME_COPY.fallbackGameTitle));
-  for (const book of getRuntimeGuidedReadingBooks()) {
-    for (const resuming of [false, true]) cases.push(studentBookPanelAudioText(resuming, book.title));
-  }
   return [...new Set(cases)];
 }
 
@@ -102,14 +102,12 @@ test("shared navigation copy retains the displayed Home and Books wording", () =
     STUDENT_HOME_COPY.mapStop(27),
     STUDENT_HOME_COPY.bookStop("Bob's Hat"),
     STUDENT_HOME_COPY.gameStop("Word Builder"),
-    studentBookPanelAudioText(false, "Bob's Hat"),
-    studentBookPanelAudioText(true, "Bob's Hat"),
     STUDENT_HOME_COPY.fallbackBookTitle,
     STUDENT_HOME_COPY.fallbackGameTitle
   ], [
     "Start here", "Carry on where you stopped", "Your teacher picked this",
     "Stop 12 — Windy Bridge", "Stop 27 on the map", "Your book — Bob's Hat",
-    "Your game — Word Builder", "Start here. Bob's Hat.", "You stopped here. Bob's Hat.",
+    "Your game — Word Builder",
     "Pick a book", "Play a game"
   ]);
 });
@@ -151,16 +149,18 @@ test("navigation queues keep order and advance only once after ended/error event
   const browser = audioBrowser();
   assert.equal(speakStudentRailLabel(["", "No recording for this phrase", "Books", "Home"], browser), true);
   assert.deepEqual(browser.played, [originalPath("Books")]);
+  const oldError = browser.instances[0].listeners.error;
   browser.instances[0].listeners.ended();
-  browser.instances[0].listeners.error();
+  oldError();
   assert.deepEqual(browser.played, [originalPath("Books"), originalPath("Home")]);
 });
 
 test("a failed cue still advances without waiting for a new tap", async () => {
   const rejected = audioBrowser({ rejectFirst: true });
   assert.equal(speakStudentRailLabel(["Books", "Home"], rejected), true);
+  const oldError = rejected.instances[0].listeners.error;
   await Promise.resolve();
-  rejected.instances[0].listeners.error();
+  oldError();
   assert.deepEqual(rejected.played, [originalPath("Books"), originalPath("Home")]);
 
   const unavailable = audioBrowser({ throwFirst: true });
@@ -176,4 +176,29 @@ test("both shell audio projections are fresh and every selected recording exists
   for (const [file, expected] of Object.entries(buildShellAudioSources())) {
     assert.equal(fs.readFileSync(file, "utf8"), expected, `${file}: run node tools/generateShellAudioPaths.mjs`);
   }
+});
+
+
+test("every active shelf title has a whole, available recording", () => {
+  for (const book of getRuntimeGuidedReadingBooks()) {
+    const path = STUDENT_BOOK_TITLE_AUDIO[normalizeLedaAudioText(book.title)];
+    assert.ok(path, book.title);
+    assert.ok(fs.statSync(`public${path}`).size > 0, book.title);
+  }
+});
+
+test("repeat taps and route cancellation silence old prompts even on late playback errors", async () => {
+  const browser = audioBrowser({ rejectFirst: true });
+  speakStudentRailLabel(["Books", "Home"], browser);
+  const first = browser.instances[0];
+  speakStudentRailLabel(["Books", "Home"], browser);
+  const second = browser.instances[1];
+  assert.equal(first.paused, true);
+  await Promise.resolve();
+  first.listeners.ended();
+  assert.deepEqual(browser.played, [originalPath("Books"), originalPath("Books")]);
+  stopStudentPrompt();
+  assert.equal(second.paused, true);
+  second.listeners.error();
+  assert.equal(browser.played.length, 2);
 });
