@@ -22058,6 +22058,32 @@ select:focus {
 .teacher-resource-reading-hint { margin: 0; color: var(--lp-color-text-muted); font-size: 13.5px; }
 
 
+.teacher-resource-lesson {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--lp-color-border);
+  border-radius: var(--lp-radius-card);
+  background: var(--lp-color-surface);
+  box-shadow: var(--lp-shadow-card);
+}
+
+.teacher-resource-lesson h3 {
+  margin: 0;
+}
+
+.teacher-resource-lesson p {
+  margin: 5px 0 0;
+  color: var(--lp-color-text-muted);
+}
+
+.teacher-resource-lesson .lp-button {
+  min-height: var(--teacher-ui-target-min, 44px) !important;
+}
+
 /* The Level C shelf. */
 .teacher-resource-shelf {
   overflow: hidden;

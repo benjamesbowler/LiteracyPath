@@ -14,6 +14,7 @@ import { lazyWithRetry } from "../../utils/lazyWithRetry.js";
 
 const INTENT_COPY = TEACHER_COPY.intents;
 const TeacherWholeClassPractice = lazyWithRetry(() => import('./TeacherWholeClassPractice.jsx'));
+const WaterForcesLesson = lazyWithRetry(() => import("./lessons/WaterForcesLesson.jsx"));
 
 // 2026-07-27: this page used to serve two intents. "progress" (the report
 // picker) became step 1 and step 2 of the Reports funnel, and "assess" had been
@@ -147,6 +148,7 @@ export function TeacherIntentPage({
   onReadTogether
 }) {
   const [classPractice, setClassPractice] = useState('');
+  const [waterForcesOpen, setWaterForcesOpen] = useState(false);
   const copy = INTENT_COPY[intent];
   if (!copy) return null;
   // 2026-07-27: a selected class id with an empty class list means the classes have not
@@ -184,6 +186,15 @@ export function TeacherIntentPage({
     onClassPractice: setClassPractice
   });
 
+  if (waterForcesOpen) return (
+    <Suspense fallback={<p role="status">Loading Water and Forces…</p>}>
+      <WaterForcesLesson onExit={() => {
+        setWaterForcesOpen(false);
+        requestAnimationFrame(() => document.getElementById("teach-water-forces")?.focus());
+      }} />
+    </Suspense>
+  );
+
   if (classPractice && classRead.complete && hasClasses && selectedClassId) return <Suspense fallback={<p role="status">Loading class practice…</p>}>
     <TeacherWholeClassPractice key={`${teacherId}:${selectedClassId}:${classPractice}`} kind={classPractice} initialCycleId={cycleId} client={client} onExit={() => {
       const entry = classPractice; setClassPractice('');
@@ -201,6 +212,15 @@ export function TeacherIntentPage({
         title={copy.title}
         description={copy.description(cycle?.label || "")}
       />
+
+      <section className="teacher-resource-lesson" aria-labelledby="teacher-water-forces-title">
+        <div>
+          <h3 id="teacher-water-forces-title">Water and Forces</h3>
+          <p>Three short readings, a float-or-sink test and a draw-and-label sheet for the class.</p>
+        </div>
+        <button id="teach-water-forces" className="lp-button lp-button-secondary"
+          type="button" onClick={() => setWaterForcesOpen(true)}>Open Water and Forces</button>
+      </section>
 
       <>
           {classesPending ? (
