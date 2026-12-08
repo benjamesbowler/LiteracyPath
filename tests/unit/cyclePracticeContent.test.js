@@ -160,7 +160,7 @@ test('Cycles 16–20 introduce and assess every recorded long vowel spelling in 
       assert.equal(practice.rounds[0].variant, 'longVowelSpelling');
       const early = practice.rounds.slice(0, 36).filter(prompt);
       assert.deepEqual([...new Set(early.map(round => round.answer))].sort(), expected);
-      assert.deepEqual(practice.blueprint.requiredCoverageTags.filter(tag => tag.startsWith('focus:')).sort(),
+      assert.deepEqual(practice.blueprint.requiredCoverageTags.filter(tag => tag.startsWith('focus:long-vowel:')).sort(),
         expected.map(pattern => `focus:long-vowel:${pattern}`));
       const check = buildCyclePracticePlan(cycle, seed, 0, true).rounds.filter(prompt);
       assert.deepEqual([...new Set(check.map(round => round.answer))].sort(), expected);
@@ -180,7 +180,7 @@ test('Cycles 16–20 introduce and assess every recorded long vowel spelling in 
 });
 
 test('later-cycle spelling turns add the new sounds alongside original practice and assessment', () => {
-  for (const cycle of cycles.filter(item => cycleSpellingExtension(item.cycleNumber))) {
+  for (const cycle of cycles.filter(item => item.cycleNumber > 16 && cycleSpellingExtension(item.cycleNumber))) {
     const lesson = cycleSpellingExtension(cycle.cycleNumber);
     const spellings = new Map(lesson.spellings.map(pattern => [pattern.spelling, pattern.words]));
     const supplemental = round => round.variant === 'supplementalSpelling';
@@ -203,6 +203,39 @@ test('later-cycle spelling turns add the new sounds alongside original practice 
         assert.equal(round.choices.filter(choice => choice.value === round.answer).length, 1);
         assert.ok(round.choices.every(choice => choice.value === round.answer || !longVowelSpellingAppearsInWord(choice.value, round.model)));
       }
+    }
+  }
+});
+
+test('Cycle 16 practises and checks -all alongside every long A spelling without changing saved checks', () => {
+  const cycle = cycles.find(item => item.cycleNumber === 16);
+  const expected = new Set(longVowelCycle(16).spellings.map(card => card.spelling));
+  const words = cycleSpellingExtension(16).spellings[0].words;
+  const spellingTurn = round => round.variant === 'supplementalSpelling' && round.answer === 'all';
+  const seed = 'cycle-16-saved-check';
+  for (const checkRevision of [1, 2]) {
+    const earlier = buildCyclePracticePlan(cycle, seed, 0, true, { checkRevision }).rounds;
+    assert.equal(createHash('sha256').update(JSON.stringify(earlier)).digest('hex'), 'eaddbeb855a532463725e40c1a676937fc24d811c7718a9eba5a35b76979b0b1');
+  }
+  const check = buildCyclePracticePlan(cycle, seed, 0, true).rounds;
+  assert.ok(check.length <= 24);
+  assert.deepEqual(new Set(check.filter(round => round.isLongVowel).map(round => round.answer)), expected);
+  assert.equal(check.filter(spellingTurn).length, 1);
+  for (const pass of [0, 1, 2]) {
+    const practice = buildCyclePracticePlan(cycle, seed, pass);
+    const opening = practice.rounds.slice(0, 36);
+    const records = opening.map(round => ({ semanticKey: round.semanticKey, activityCompleted: true }));
+    assert.ok(practice.blueprint.requiredCoverageTags.includes('focus:extension:all'));
+    assert.deepEqual(new Set(opening.filter(round => round.isLongVowel).map(round => round.answer)), expected);
+    assert.ok(opening.some(spellingTurn));
+    assert.equal(cyclePracticeReadiness(cycle, records, 1800).ready, true);
+    const withoutEnding = cyclePracticeReadiness(cycle, records.filter((_, index) => !spellingTurn(opening[index])), 1800);
+    assert.ok(withoutEnding.missingCategories.includes('focus:extension:all'));
+    for (const round of [...opening, ...check].filter(spellingTurn)) {
+      assert.ok(words.includes(round.targetWord));
+      assert.deepEqual(resolveCyclePracticeAudio(round).targetAudio, ['/audio/phonemes/all.mp3', cycleWordAudio(round.targetWord)]);
+      assert.equal(round.choices.find(choice => choice.value === 'all').label, '-all');
+      assert.equal(round.choices.length, 3);
     }
   }
 });
@@ -469,8 +502,8 @@ test('Cycle Checks outside the new later-cycle spelling weeks keep their existin
   // media validity are checked above; pin this corrected check selection.
   // Final-phoneme exceptions and /kw/, /ks/ overlaps remove false-negative
   // distractors. The assigned target scope and independent check stay fixed.
-  const hashes = cycles.filter(cycle => !cycleSpellingExtension(cycle.cycleNumber))
-    .map(cycle => createHash('sha256').update(JSON.stringify(buildCyclePracticePlan(cycle, 'check-contract', 0, true).rounds)).digest('hex'));
+  const hashes = cycles.filter(cycle => cycle.cycleNumber === 16 || !cycleSpellingExtension(cycle.cycleNumber))
+    .map(cycle => createHash('sha256').update(JSON.stringify(buildCyclePracticePlan(cycle, 'check-contract', 0, true, { checkRevision: 2 }).rounds)).digest('hex'));
   // The beginner vocabulary revision removes niche targets and distractors.
   // Recovery tests keep pending saves and completed results unchanged.
   // Earlier image repairs remain selected through the same media resolver.

@@ -226,6 +226,11 @@ export default function TeacherWholeClassPractice({ kind, initialCycleId, client
         ? spellingRounds(spellingLesson)
         : buildCyclePracticePlan(cycle, seed).rounds
           .filter(round => selectedActivity === 'all' || round.mechanicId === selectedActivity);
+      if (selectedActivity === LONG_VOWEL_SPELLINGS && extension) {
+        // Teach one example of each long-vowel spelling, then the word family,
+        // before the default question count moves on to repeated spellings.
+        rounds.splice(longVowels.spellings.length, 0, ...spellingRounds(extension));
+      }
       setSession({seed,rounds:count === 'all' ? rounds : rounds.slice(0,Number(count))});
     } else {
       try {
@@ -285,7 +290,7 @@ export default function TeacherWholeClassPractice({ kind, initialCycleId, client
       }}>
         {teacherCycleOptions().map(cycle => <option key={cycle.id} value={cycle.id}>{cycle.label}</option>)}</select></label>
         <label>Activity<select value={selectedActivity} onChange={event => setActivity(event.target.value)}>
-          {longVowels && <option value={LONG_VOWEL_SPELLINGS}>Long vowel spellings</option>}
+          {longVowels && <option value={LONG_VOWEL_SPELLINGS}>{extension?.cycleTitle || 'Long vowel spellings'}</option>}
           {extension && <option value={SUPPLEMENTAL_SPELLINGS}>Additional spellings</option>}
           <option value="all">{longVowels ? 'Mixed review activities' : 'Mixed activities'}</option>
           {WHOLE_CLASS_CYCLE_ACTIVITIES.map(([id,label]) => <option key={id} value={id}>{longVowels ? `${label} (review)` : label}</option>)}</select></label></>

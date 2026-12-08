@@ -70,7 +70,7 @@
   function hideBroken(img) {
     var slide = img.closest('.slide');
     if (!slide) return;
-    if (img.matches('.p-pal, .p-book-cover, [data-review-anchor] img')) { img.hidden = true; return; }
+    if (img.matches('.p-pal, .p-book-cover, .p-spelling-picture, [data-review-anchor] img')) { img.hidden = true; return; }
     img.dataset.mediaFailed = 'true';
     var panel = slide.querySelector('.p-media-failure');
     if (!panel) {
@@ -274,13 +274,26 @@
     var word = slide.querySelector('.p-made, .p-answer [data-play]');
     if (word) { word.classList.add('is-guided'); await playAudio(word.dataset.play); if (run === modelId) word.classList.remove('is-guided'); }
   }
+  function setBuildPreview(build, visible, moveFocus) {
+    var preview = build.querySelector('[data-build-preview]');
+    var workspace = build.querySelector('[data-build-work]');
+    if (!preview || !workspace) return;
+    preview.hidden = !visible;
+    workspace.hidden = visible;
+    if (moveFocus) {
+      var next = visible ? preview.querySelector('[data-build-cover]')
+        : workspace.querySelector('[data-build-part]:not(:disabled), [data-build-check]');
+      next?.focus({preventScroll:true});
+    }
+  }
   function resetBuild(slide){
     var build=slide.querySelector('.p-build');if(!build)return;
     build.dataset.draft='[]';build.dataset.position='0';build.dataset.checked='false';
     build.querySelectorAll('.p-build-slot').forEach(function(slot,i){slot.textContent='';slot.classList.remove('filled');slot.setAttribute('aria-label','Spelling part '+(i+1));});
     build.querySelectorAll('[data-build-part]').forEach(function(tile){tile.disabled=slide.dataset.mediaInterrupted==='true';});
     setOutcome(build.querySelector('.p-build-slots'));
-    setFeedback(build.querySelector('.p-build-feedback'),build.dataset.supported==='true'?'Supported retry: keep the whole draft until Check.':'Listen, then build the whole draft before Check.');
+    setBuildPreview(build, true, false);
+    setFeedback(build.querySelector('.p-build-feedback'),build.dataset.supported==='true'?'Supported retry: keep the whole draft until Check.':'Build the whole word, then choose Check.');
   }
   function paintBuild(build){
     var draft=JSON.parse(build.dataset.draft||'[]');
@@ -565,6 +578,8 @@
     if(target.closest('[data-image-model]')){repairImage(slide,true);return true;}
     if(target.closest('[data-image-skip]')){show(idx+1);return true;}
     let build=target.closest('.p-build');
+    if (target.closest('[data-build-cover]')) { setBuildPreview(build, false, true); return true; }
+    if (target.closest('[data-build-revisit]')) { setBuildPreview(build, true, true); return true; }
     if(target.closest('[data-build-check]')){checkBuild(build);return true;}
     if(target.closest('[data-build-undo]')){undoBuild(build);return true;}
     if(target.closest('[data-build-model]')){modelBuild(build);return true;}

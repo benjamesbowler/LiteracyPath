@@ -128,6 +128,7 @@ test('sentence construction keeps a red incorrect draft, supports repair to gree
 test('spelling and picture labels give red then green while allowing correction and reset',async({page})=>{
  const deck=await openDeck(page,'cycle-8','friday');let active=await jump(page,deck,'p-word-build');
  const parts=JSON.parse(await active.locator('[data-build-target]').getAttribute('data-build-target')),wrongParts=parts.slice(1).concat(parts[0]);expect(wrongParts).not.toEqual(parts);
+ await active.locator('[data-build-cover]').click();
  for(const part of wrongParts)await active.locator('[data-build-part]:not(:disabled)').filter({hasText:new RegExp(`^${part}$`)}).first().click();
  const draft=await active.locator('.p-build-slot').allTextContents();await active.locator('[data-build-check]').click();await outcome(active.locator('.p-build-feedback'),'incorrect');await fit(active);await page.screenshot({animations:'disabled',path:`${artifacts}/spelling-incorrect-red.png`});expect(await active.locator('.p-build-slot').allTextContents()).toEqual(draft);
  for(let index=0;index<parts.length;index++)await active.locator('[data-build-undo]').click();await outcome(active.locator('.p-build-feedback'),'neutral');

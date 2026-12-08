@@ -12,11 +12,17 @@ export function memberCyclePracticeTitle(member) {
   const cycleNumber = config.cycle_number || Number(config.cycle_id?.replace("cycle-", ""));
   const title = cyclePracticeDisplayTitle({ cycleNumber }, config.cycle_title || `Cycle ${cycleNumber}`);
   const result = member.cycle_practice_result;
-  const spellingConstruct = longVowelCycle(cycleNumber) ? "long_vowel_spelling_identification"
+  const lesson = longVowelCycle(cycleNumber);
+  const spellingConstruct = lesson ? "long_vowel_spelling_identification"
     : cycleSpellingExtension(cycleNumber) ? "spelling_pattern_identification" : null;
   if (!result || !spellingConstruct) return title;
   const hasSpellingCheck = result.checkedConstructs?.includes(spellingConstruct)
     || result.questionRecords?.some(row => row.construct === spellingConstruct);
+  if (Number(cycleNumber) === 16) {
+    const coversAllEnding = result.questionRecords?.some(row => row.construct === "spelling_pattern_identification" && row.targetSound === "all");
+    const recordedTitle = coversAllEnding ? title : `Cycle ${cycleNumber}: ${lesson.topic}`;
+    return hasSpellingCheck ? recordedTitle : `${recordedTitle} · Earlier review`;
+  }
   return hasSpellingCheck ? title : `${title} · Earlier review`;
 }
 

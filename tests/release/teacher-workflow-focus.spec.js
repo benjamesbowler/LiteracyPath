@@ -135,7 +135,7 @@ test('class Cycles 16–20 default to practising different spellings for the sam
   ]) {
     await cycle.selectOption(`cycle-${number}`);
     await expect(cycle.locator('option:checked')).toContainText(`Long ${vowel} sound`);
-    await expect(activity.locator('option:checked')).toHaveText('Long vowel spellings');
+    await expect(activity.locator('option:checked')).toHaveText(number === 16 ? 'Long A sound and the -all word family' : 'Long vowel spellings');
     await page.getByRole('button', { name: 'Start class practice', exact: true }).click();
     await expect(page.getByRole('heading', { name: `Long ${vowel} sound`, exact: true })).toBeVisible();
     await expect(page.locator('.whole-class-vowel-word')).toHaveText(word);
@@ -156,6 +156,13 @@ test('class Cycles 16–20 default to practising different spellings for the sam
         await choices.getByRole('button', { name: nextSpelling, exact: true }).click();
         await expect(page.locator('.whole-class-feedback.is-correct')).toBeVisible();
       }
+      for (let remaining = 0; remaining < 6; remaining += 1) {
+        await page.getByRole('button', { name: 'Next question', exact: true }).click();
+      }
+      await expect(page.getByRole('heading', { name: 'the -all word family', exact: true })).toBeVisible();
+      await expect(page.locator('.whole-class-vowel-word')).toHaveText('ball');
+      await page.getByRole('group', { name: 'Spellings', exact: true }).getByRole('button', { name: '-all', exact: true }).click();
+      await expect(page.locator('.whole-class-feedback.is-correct')).toBeVisible();
     }
     await page.getByRole('button', { name: 'Change practice', exact: true }).click();
   }

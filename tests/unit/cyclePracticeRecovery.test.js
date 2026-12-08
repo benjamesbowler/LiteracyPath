@@ -157,3 +157,27 @@ test("updated long-A vocabulary keeps earlier evidence separate from the new see
     }
   }
 });
+
+test("adding -all preserves Cycle 16 checks already in progress and scopes the new plan", () => {
+  const revision = cycleActivityRevision(16);
+  const previous = { ...freshSession(), activityRevision: "cycle-play-long-a-examples-2026-12-08" };
+  const records = [{ questionId: "previous-check-item", selected: "a_e" }];
+  const earlierCheck = { ...previous, mode: "assessment", checkRevision: 2, assessmentIndex: 1, assessmentRecords: records };
+  const restored = restoreCyclePracticeSession(earlierCheck, freshSession(), revision);
+  assert.deepEqual(restored, { ...earlierCheck, activityRevision: revision });
+  assert.equal(cycleCheckRevision(restored, 16), 2);
+  const clock = { activePracticeSeconds: 521, sessionElapsedSeconds: 680 };
+  const earlierPractice = { ...previous, practiceIndex: 7, practiceRecords: records, clock, earnedCount: 7, paused: true };
+  const replacement = restoreCyclePracticeSession(earlierPractice, freshSession(), revision);
+  assert.equal(replacement.previousContentSession, earlierPractice);
+  assert.equal(replacement.practiceIndex, 0);
+  assert.equal(replacement.practiceRecords, records);
+  assert.equal(replacement.clock, clock);
+  assert.equal(replacement.earnedCount, 7);
+  assert.equal(replacement.paused, true);
+  assert.equal(cycleCheckRevision(replacement, 16), 3);
+  assert.equal(cycleCheckRevision({ ...replacement, mode: "assessment", checkRevision: 3 }, 16), 3);
+  assert.equal(cycleCheckRevision(replacement, 17), 2);
+  const pendingAttempt = { attemptId: "frozen-before-all" };
+  assert.equal(restoreCyclePracticeSession({ ...earlierCheck, pendingAttempt }, freshSession(), revision).pendingAttempt, pendingAttempt);
+});

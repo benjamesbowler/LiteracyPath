@@ -133,6 +133,32 @@ test("every Cycle 1-4 mix revisits all taught sight words and phonics with inter
   }
 });
 
+test("Cycle 16 Adventure teaches the -all word family alongside every Long A spelling", () => {
+  const cycle = cycles.find(item => item.cycleNumber === 16);
+  const words = cycleSpellingExtension(16).spellings[0].words;
+  const expected = new Set(longVowelCycle(16).spellings.map(card => card.spelling));
+  assert.match(stationsForCycle(cycle).find(station => station.id === "sounds").subtitle, /Long A spellings.*-all word family/);
+  for (let pass = 0; pass < 4; pass += 1) {
+    const options = { seed: `cycle-16-all:${pass}` };
+    const soundRounds = buildStationRounds(cycle, "sounds", options);
+    const quest = buildCycleQuestBlueprint(cycle, 10, options);
+    assert.deepEqual(quest.requiredExtensionSpellings, ["all"]);
+    for (const rounds of [soundRounds, quest.rounds]) {
+      assert.deepEqual(new Set(rounds.filter(round => round.variant === "longVowelSpelling").map(round => round.answer)), expected);
+      const endings = rounds.filter(round => round.variant === "cycleExtensionSpelling");
+      assert.ok(endings.length);
+      for (const round of endings) {
+        assert.equal(round.answer,"all");
+        assert.ok(words.includes(round.targetWord));
+        assert.equal(round.targetKind, "word_ending_spelling");
+        assert.equal(resolveAdventureRoundAudio(round).instructionText, ADVENTURE_MAP_INSTRUCTIONS.suffixSpelling);
+        assert.deepEqual(resolveAdventureRoundAudio(round).targetAudio, [round.audio]);
+        assert.equal(correctionModelForOutcome(round).instruction, `${round.targetWord} ends with -all.`);
+      }
+    }
+  }
+});
+
 test("later-cycle spelling decisions stay in their original stations and supplement core Cycle Quest targets", () => {
   for (const cycleNumber of [21, 22, 23, 24, 26]) {
     const cycle = cycles.find(item => item.cycleNumber === cycleNumber);

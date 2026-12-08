@@ -7,9 +7,11 @@ import { cycleSpellingExtension } from "../../data/cycleSpellingExtensions.js";
 export function suggestWorksheetActivity({ cycle, focusId = "" } = {}) {
   if (!cycle) return null;
   const available = new Set(availableWorksheetTypes(cycle));
-  const focus = String(focusId).toLowerCase().replace(/[_-]/g, " ");
+  const focus = String(focusId).toLowerCase().replace(/[_-]/g, " ").trim();
   const longVowel = longVowelCycle(cycle.cycleNumber);
   const extension = cycleSpellingExtension(cycle.cycleNumber);
+  const requestedExtension = extension?.spellings.some(({ spelling }) =>
+    focus === spelling || focus === `spelling ${spelling}` || focus === `${spelling} word family`);
   const letters = (cycle.focusLetters?.length ? cycle.focusLetters : cycle.reviewLetters || [])
     .map(item => item.grapheme).filter(Boolean).join(", ");
   const words = (cycle.highFrequencyWords || []).join(", ");
@@ -17,7 +19,7 @@ export function suggestWorksheetActivity({ cycle, focusId = "" } = {}) {
     ...(/sight|high frequency|heart word/.test(focus) ? ["sightWords"] : []),
     ...(/handwriting|letter formation|letter name/.test(focus) ? ["letterFormation"] : []),
     ...(/sentence|composition/.test(focus) ? ["sentenceBuilder"] : []),
-    ...(extension && (!focus || /spell|pattern|phonics|vowel|sound/.test(focus)) ? ["soundSpelling"] : []),
+    ...(extension && (requestedExtension || (!longVowel && (!focus || /spell|pattern|phonics|vowel|sound/.test(focus)))) ? ["soundSpelling"] : []),
     ...(/fluency|pattern/.test(focus) || longVowel ? ["patternFluency"] : []),
     ...(/blend|spell|segment|decod|word/.test(focus) ? ["wordBuilding"] : []),
     ...(cycle.cycleNumber >= 25 ? ["patternFluency"] : []),

@@ -8,6 +8,8 @@ const publicFile = src => `public${new URL(src, 'https://literacyguide.test').pa
 test('each oral activity has three distinct rounds, with genuine last-week and older retrieval',()=>{
  for(const construct of ['syllable-counting','rhyme-recognition']){
   const history=new Map();
+  const practised=new Set();
+  const retrieved=new Set();
   for(let cycle=1;cycle<=27;cycle++){
    const activityDays=construct==='syllable-counting'?['monday','wednesday']:['tuesday','friday'];
    const rounds=activityDays.flatMap(day=>{
@@ -15,7 +17,14 @@ test('each oral activity has three distinct rounds, with genuine last-week and o
     assert.equal(items.length,3,`${cycle} ${day}: three oral rounds`);
     assert.deepEqual(items.map(item=>item.oralRound),[1,2,3]);
     assert.ok(items.every(item=>item.oralRoundCount===3));
-    if(construct==='syllable-counting')assert.ok(new Set(items.map(item=>item.syllableCount)).size>=2,'Each session contrasts different beat counts');
+    if(construct==='syllable-counting'){
+     assert.deepEqual(items.map(item=>item.syllableCount).sort(),[1,2,3],'Each session contrasts one, two and three beats');
+     for(const item of items){
+      const words=item.reviewCycle?retrieved:practised;
+      assert.ok(!words.has(item.target),`Cycle ${cycle}: repeat ${item.reviewCycle?'retrieval':'practice'} for ${item.target}`);
+      words.add(item.target);
+     }
+    }
     return items;
    });
    assert.equal(new Set(rounds.map(item=>item.target)).size,6,`Cycle ${cycle}: six different spoken targets`);
@@ -29,6 +38,10 @@ test('each oral activity has three distinct rounds, with genuine last-week and o
    if(cycle>2)assert.ok(reviews.some(item=>item.reviewCycle<cycle-1),'Older weeks rotate into review');
    assert.equal(new Set(rounds.map(item=>item.oralActivityId)).size,2,'Two activities, each containing three rounds');
    history.set(cycle,rounds);
+  }
+  if(construct==='syllable-counting'){
+   assert.equal(practised.size,110);
+   assert.equal(retrieved.size,52);
   }
  }
 });

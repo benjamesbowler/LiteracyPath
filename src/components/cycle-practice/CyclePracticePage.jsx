@@ -18,7 +18,7 @@ import { companionPortraitPath } from '../../data/companionArtwork.js';
 
 import "../../styles/cycle-practice.css";
 
-import { cycleActivityRevision, cycleCheckRevision, CYCLE_CHECK_REVISION, CYCLE_PRACTICE_MINIMUM_SECONDS, CYCLE_PRACTICE_VERSION, CYCLE_PRACTICE_POLICY_VERSION, cycleQuestionRecord, summarizeCycleRecords, requiresCycleAudio } from "../../policy/cyclePracticePolicy.js";
+import { cycleActivityRevision, cycleCheckRevision, CYCLE_PRACTICE_MINIMUM_SECONDS, CYCLE_PRACTICE_VERSION, CYCLE_PRACTICE_POLICY_VERSION, cycleQuestionRecord, summarizeCycleRecords, requiresCycleAudio } from "../../policy/cyclePracticePolicy.js";
 import { LearningTeachingCard } from "../learning/LearningTeachingCard.jsx";
 import { createLearningResponseEpisode, commitLearningResponse, advanceLearningResponseReceipt, recordLearningGuidedAction, recordLearningGuidedStep, startLearningWithModel, selectFreshLearningTransfer, learningStimulusSignature, learningGuidedModelIsPlaced, learningResponseCompletionEvent } from "../../utils/learningResponseState.js";
 import { learningExpectedAnswer, objectLearningQuestion, usesLearningResponseEpisode } from "../../utils/learningResponseAdapters.js";
@@ -74,7 +74,7 @@ function CyclePracticeSession({
     initial.storageUnavailable = initial.responseRecoveryIssue ? false : !writeCycleState(storageKey, initial);
     return initial;
   });
-  const checkRevision = cycleCheckRevision(state);
+  const checkRevision = cycleCheckRevision(state, cycle?.cycleNumber);
   const seed = state.practiceSeed || sessionSeed;
   const stateRef = useRef(state);
   const [clock] = useState(() => { const value = createCycleClock(); value.restore(state.clock); return value; });
@@ -552,7 +552,7 @@ function CyclePracticeSession({
     clockRef.current.tick(performance.now(), "assessment", document.visibilityState !== "hidden", false);
     clockRef.current.resetInput();
     resetFeedback(); setMessage("");
-    update({ mode: "assessment", checkRevision: CYCLE_CHECK_REVISION, assessmentIndex: 0, assessmentRecords: [], attempts: 0, frozenPracticeSeconds: clockRef.current.values.activePracticeSeconds });
+    update({ mode: "assessment", checkRevision, assessmentIndex: 0, assessmentRecords: [], attempts: 0, frozenPracticeSeconds: clockRef.current.values.activePracticeSeconds });
   }
   function freezeAttempt(records) {
     clockRef.current.tick(performance.now(), "finished", document.visibilityState !== "hidden", paused);
@@ -711,7 +711,7 @@ function CyclePracticeSession({
       <header className="cycle-practice-topbar">
         <div className="cycle-practice-topbar__identity">
           <span className="cycle-brand-mark" aria-hidden="true"><CycleIcon name="star" /></span>
-          <div><h1 data-child-title="">Cycle Practice</h1><span>Cycle {cycle.cycleNumber}{lesson ? ` · ${lesson.topic}` : ""} · {studentName}</span></div>
+          <div><h1 data-child-title="">Cycle Practice</h1><span>Cycle {cycle.cycleNumber}{lesson ? ` · ${cycle.title.replace(/^Cycle \d+: /, "")}` : ""} · {studentName}</span></div>
         </div>
         <div className="cycle-practice-topbar__round" data-child-progress="" aria-label={mode === "assessment" ? `Cycle Check, turn ${currentRoundNumber} of ${totalRounds}` : `${starsInSet} of 6 practice turns done in this trail`}>
           <div className="cycle-star-trail" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <CycleIcon key={i} name="star" className={i < starsInSet ? "is-earned" : ""} />)}</div>

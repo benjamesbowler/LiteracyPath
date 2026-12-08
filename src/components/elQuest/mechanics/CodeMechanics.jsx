@@ -1,6 +1,6 @@
 import ActivityButton from '../../ActivityButton.jsx';
 import { useState } from "react";
-import { isAdventureContextSpellingRound } from "../adventureRoundModel.js";
+import { isAdventureContextSpellingRound, isAdventureEndingSpellingRound } from "../adventureRoundModel.js";
 import { feedbackForOutcome } from "../adventureRunState.js";
 import {
   commitSoundChoice,
@@ -95,7 +95,8 @@ export function SoundChoiceMechanic({
 }) {
   const [soundState, setSoundState] = useRoundState(round, createSoundChoiceState);
   const contextSpelling = isAdventureContextSpellingRound(round);
-  const contextLabel = round.targetKind === "suffix_spelling" ? "Choose the word ending" : "Choose the vowel spelling";
+  const endingSpelling = isAdventureEndingSpellingRound(round);
+  const contextLabel = endingSpelling ? "Choose the word ending" : "Choose the vowel spelling";
 
   function handleSelect(choice) {
     if (disabled || soundState.committed) return;
@@ -129,7 +130,7 @@ export function SoundChoiceMechanic({
             onClick={() => handleSelect(choice)}
           >
             {contextSpelling ? (
-              <span className="am-context-spelling">{round.targetKind === "suffix_spelling" ? `-${choice}` : choice}</span>
+              <span className="am-context-spelling">{endingSpelling ? `-${choice}` : choice}</span>
             ) : choice}
           </ActivityButton>
         ))}

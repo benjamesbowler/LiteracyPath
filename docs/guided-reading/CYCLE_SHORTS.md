@@ -22,11 +22,11 @@ Eight existing passage and question sets are reused verbatim. The selections
 are `muddy-pot-lid` (14), `muddy-gate` (16), `muddy-bench-picnic` (17),
 `muddy-cone-stack` (18), `muddy-cardboard-tube` (19), `muddy-ten-eggs` (20),
 `muddy-ring` (23) and `muddy-mat` (25). They use their exact existing Leda
-recordings and illustrations. The other 19 passages have original classroom
-comics showing their story events. Present shows the same picture on the
-reading slide and all three question slides. Guided Reading uses the same
-source-text-checked picture resolver, replacing the old character-only
-portrait. Pictures provide supported ESL comprehension, not independent decoding
+recordings and color editions of their story illustrations. The other 19
+passages have original classroom comics showing their story events. Present
+shows the same picture on the reading slide and all three question slides.
+Guided Reading uses the same source-text-checked picture resolver, replacing
+the old character-only portrait. Pictures provide supported ESL comprehension, not independent decoding
 evidence. A failed image offers retry while the complete text remains available. All remain
 in Sunny Meadow Farm; no Dino or Moonwood cast is introduced.
 
@@ -73,9 +73,10 @@ Visual-baseline runners and the shared CI browser job are pinned to Ubuntu 24.04
 prompts. `docs/content/cycle-short-images/provenance.json` records source and
 accepted asset hashes, character reference, tool and actual visual inspection.
 `tools/generateCycleShortPictures.mjs <sources.json>` encodes accepted built-in
-image outputs and derives lean runtime metadata; `--check` decodes the 19 active authored
-comics and rejects stale text, prompts, references or bytes. Existing reused
-passages keep their comprehension picture provenance. New story pictures are
+image outputs and derives lean runtime metadata. The `--check` command
+decodes all 27 active story pictures and checks the text, prompts, references,
+and bytes. The reused passages retain their comprehension picture provenance.
+New story pictures are
 stored under `/images/comprehension/cycle-shorts/`. The earlier Cycle 16–18
 comics stay at their released paths for cached lessons and retain their
 generation provenance.
@@ -85,3 +86,9 @@ wording revisions. The provenance file keeps the original generation text and
 prompts, with a separate review of each revised story against its installed
 image. `node tools/generateCycleShortPictures.mjs --sync-reviewed` verifies
 those bindings and writes the current picture lookup from the existing files.
+
+`docs/content/cycle-short-images/reused-passage-color.provenance.json` records
+the eight Cycle Shorts color editions, the exact passages and reference
+illustrations used to create them, and the review of each installed asset.
+The same `--sync-reviewed` and `--check` commands validate the color editions
+and their generated runtime lookup.

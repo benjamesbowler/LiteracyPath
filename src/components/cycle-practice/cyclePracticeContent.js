@@ -9,7 +9,7 @@ import { getApprovedPhonemeAudioPath } from '../../data/approvedPhonemeAudio.js'
 import { longVowelCycle, longVowelSpellingAppearsInWord } from '../../data/longVowelCycles.js';
 import { cycleSpellingExtension } from '../../data/cycleSpellingExtensions.js';
 import { supplementalSpellingFoils, supplementalSpellingLabel } from './cycleSpellingActivity.js';
-import { CYCLE_PRACTICE_MINIMUM_SECONDS, CYCLE_CHECK_REVISION } from '../../policy/cyclePracticePolicy.js';
+import { CYCLE_PRACTICE_MINIMUM_SECONDS, defaultCycleCheckRevision } from '../../policy/cyclePracticePolicy.js';
 import { CYCLE_SOUND_WORDS, cycleSoundsEquivalent, cycleSoundPosition, cycleSoundMatches, isCyclePictureWordEligible } from '../../data/cycleSoundWords.js';
 export { CYCLE_SOUND_WORDS, cycleSoundsEquivalent, cycleSoundPosition, cycleSoundMatches } from '../../data/cycleSoundWords.js';
 import { cycleCardGraphemes, taughtCycleGraphemes, taughtCycleHighFrequencyWords, selectPracticePass, wordContrast, CYCLE_FINAL_SOUND_WORDS } from '../../utils/cyclePracticeVariation.js';
@@ -252,9 +252,14 @@ function spellingTransferRounds(cycle) {
   });
 }
 
-export function buildCyclePracticePools(cycle, seed, check = false, checkRevision = CYCLE_CHECK_REVISION) {
+function spellingExtensionForPlan(cycle, check, checkRevision) {
+  if (cycle.cycleNumber === 16 && check && checkRevision < defaultCycleCheckRevision(16)) return undefined;
+  return cycleSpellingExtension(cycle.cycleNumber);
+}
+
+export function buildCyclePracticePools(cycle, seed, check = false, checkRevision = defaultCycleCheckRevision(cycle.cycleNumber)) {
   const lesson = longVowelCycle(cycle.cycleNumber);
-  const extension = cycleSpellingExtension(cycle.cycleNumber);
+  const extension = spellingExtensionForPlan(cycle, check, checkRevision);
   const taught = cycleTaughtGraphemes(cycle), focus = lesson ? [] : cycleFocusGraphemes(cycle), coverage = cyclePictureCoverage();
   // Assessment keeps its assigned-target sampling contract. Practice reviews
   // every taught mapping, rather than dropping all but the six most recent.
@@ -465,10 +470,10 @@ export function cyclePracticeSemanticKey(round) {
   return [round.mechanicId, round.variant || '', round.targetWord, round.targetGrapheme || '', Array.isArray(round.answer) ? round.answer.join('|') : round.answer].join(':');
 }
 
-export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, { includeSpellingTransfer = true, checkRevision = CYCLE_CHECK_REVISION } = {}) {
+export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, { includeSpellingTransfer = true, checkRevision = defaultCycleCheckRevision(cycle?.cycleNumber) } = {}) {
   if (!cycle?.cycleNumber) return { rounds: [], unavailable: ['Cycle content'] };
   const lesson = longVowelCycle(cycle.cycleNumber);
-  const extension = cycleSpellingExtension(cycle.cycleNumber);
+  const extension = spellingExtensionForPlan(cycle, check, checkRevision);
   const stableSeed = `${seed}:${cycle.id}`;
   const pools = buildCyclePracticePools(cycle, check ? `${stableSeed}:pass:${pass}` : `${stableSeed}:inventory`, check, checkRevision);
   const spellingTransfers = includeSpellingTransfer ? pools.letterMatch.filter(round => round.variant === 'spellingTransfer') : [];
@@ -698,6 +703,7 @@ export function cyclePracticeSessionBlueprint(cycle, suppliedRounds) {
   const rounds = suppliedRounds || buildCyclePracticePlan(cycle, 'session-blueprint').rounds;
   const lesson = longVowelCycle(cycle.cycleNumber);
   const extension = cycleSpellingExtension(cycle.cycleNumber);
+  const extensionSpellings = (extension?.spellings || []).map(pattern => pattern.spelling);
   const seconds = rounds.reduce(([minimum, maximum], round) => {
     const allowance = round.variant === 'syllableSort' ? [15, 25] : PLANNING_SECONDS[round.mechanicId];
     return [minimum + allowance[0], maximum + allowance[1]];
@@ -713,9 +719,8 @@ export function cyclePracticeSessionBlueprint(cycle, suppliedRounds) {
     assessedConstructs: unique(Object.values(buildCyclePracticePools(cycle, 'assessment-blueprint', true)).flat().filter(round => round.checkEligible).map(round => round.construct)),
     curriculumPhonemicAwareness: [...(cycle.phonemicAwareness || [])],
     curriculumCoverageBoundary: 'The source phonemic-awareness notes provide curriculum context. This original programme practises and checks the declared constructs; it does not assess every source lesson subroutine or oral production. Supported copying and letter formation are practice, not independent handwriting or spelling proficiency.',
-    focusGraphemes: lesson ? lesson.spellings.map(pattern => pattern.spelling)
-      : unique([...cycleFocusGraphemes(cycle), ...(extension?.spellings || []).map(pattern => pattern.spelling)]),
-    reviewGraphemes: cyclePracticeGraphemes(cycle).filter(g => lesson || !cycleFocusGraphemes(cycle).includes(g)),
+    focusGraphemes: unique([...(lesson ? lesson.spellings.map(pattern => pattern.spelling) : cycleFocusGraphemes(cycle)), ...extensionSpellings]),
+    reviewGraphemes: cyclePracticeGraphemes(cycle).filter(g => !extensionSpellings.includes(g) && (lesson || !cycleFocusGraphemes(cycle).includes(g))),
     highFrequencyWords: (cycle.highFrequencyWords || []).map(word => word.toLowerCase()),
     requiredCoverageTags: requiredCoverage(cycle, rounds),
     minimumCompletedTasks: MINIMUM_COMPLETED_TASKS,

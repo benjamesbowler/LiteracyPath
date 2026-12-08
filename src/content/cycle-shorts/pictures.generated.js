@@ -94,5 +94,45 @@ export const CYCLE_SHORT_PICTURES = {
     "src": "/images/comprehension/cycle-shorts/cycle-short-27.webp",
     "sourceText": "Muddy has a big apple for his friend Splashy. First he puts it on a flat log. The apple rolls into the grass. Muddy picks it up and washes it. Clucky cuts it in half. Muddy and Splashy each eat half by the pond.",
     "alt": "First: One big apple has rolled off a flat log into the grass beside Muddy and Splashy. The log and Muddy’s forehooves are empty; exactly one apple is visible. Next: Muddy picks up and washes the same apple in a basin of clean water. Last: Clucky stands beside an EMPTY cutting board; Muddy and Splashy each hold exactly one half of the one apple beside the pond. Exactly two apple halves total in the entire final panel, one in each friend’s forelimbs. No extra apple, slices or halves on the cutting board or ground."
+  },
+  "cycle-short-14": {
+    "src": "/images/comprehension/cycle-shorts/cycle-short-14-color.webp",
+    "sourceText": "Steam rose from Muddy's pot of soup. A small lid lay by the sink. Muddy tried it on the pot. Part of the soup still showed around the edge. On the shelf was a bigger lid. That one was a good fit and covered all the soup.",
+    "alt": "First: The small lid does not fit the big pot. Next: Muddy gets a bigger lid from the shelf. Last: The bigger lid fits the pot."
+  },
+  "cycle-short-16": {
+    "src": "/images/comprehension/cycle-shorts/cycle-short-16-color.webp",
+    "sourceText": "Muddy made a garden with a gate beside the house. One day the gate would not close. A stone filled the space under it. Muddy rolled the stone over beside a pot. This time the gate swung all the way shut. It stayed shut when Muddy let go.",
+    "alt": "First: A stone stops the garden gate closing. Next: Muddy puts the stone beside a pot. Last: The clear garden gate stays shut."
+  },
+  "cycle-short-17": {
+    "src": "/images/comprehension/cycle-shorts/cycle-short-17-color.webp",
+    "sourceText": "Rain has left the first park bench wet. Muddy carries lunch past it and checks the bench under a roof. Dry! Muddy opens the lunch box there. At the other bench, a bird lands right where Muddy nearly sat. Muddy eats under the roof and watches the bird.",
+    "alt": "Muddy eats under the roof while a bird sits on the wet bench."
+  },
+  "cycle-short-18": {
+    "src": "/images/comprehension/cycle-shorts/cycle-short-18-color.webp",
+    "sourceText": "Muddy rolled paper into a cone for a toy mountain. It kept falling over on the table. Muddy set little stones around its bottom edge. The cone stood upright. Another cone went close beside it. Now Muddy had two mountains to play with.",
+    "alt": "Two upright paper cones stand close together in a simple toy landscape."
+  },
+  "cycle-short-19": {
+    "src": "/images/comprehension/cycle-shorts/cycle-short-19-color.webp",
+    "sourceText": "Muddy tried to use a cardboard tube to see a toy. No toy! Paper covered the far end of the tube. Muddy began to peel it off. With both ends open, Muddy looked again. There was the toy, right on the shelf.",
+    "alt": "Muddy looks through the open tube at a toy on a shelf."
+  },
+  "cycle-short-20": {
+    "src": "/images/comprehension/cycle-shorts/cycle-short-20-color.webp",
+    "sourceText": "Muddy gets ten eggs from the hen house. Beside the basket stands a box with six spaces. One egg goes into each space. The box is full, but the basket is not empty. Four eggs still need a place. Muddy packs those four and carefully carries both boxes.",
+    "alt": "Muddy carries two egg boxes carefully."
+  },
+  "cycle-short-23": {
+    "src": "/images/comprehension/cycle-shorts/cycle-short-23-color.webp",
+    "sourceText": "The bell has a ring on top. Muddy threads a long string through that ring. The other end is tied round a low branch. Now the bell hangs just above the ground. Muddy pulls it over and lets go. It swings back with a sound.",
+    "alt": "First: Muddy threads string through the bell's ring. Next: The bell hangs from a low branch. Last: The hanging bell swings after Muddy lets go."
+  },
+  "cycle-short-25": {
+    "src": "/images/comprehension/cycle-shorts/cycle-short-25-color.webp",
+    "sourceText": "The mud was warm where Muddy sat. The sun got hot. Across the yard, a mat lay inside a hut. Muddy ran to the hut and felt the mat. It was cool. Muddy curled up on it for a nap.",
+    "alt": "First: Muddy sits in mud in the hot sun. Next: Muddy goes towards the mat in the hut. Last: Muddy naps on the mat inside the hut."
   }
 };

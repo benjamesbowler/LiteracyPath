@@ -953,7 +953,7 @@ export function presentationDayPlan(cycleId, day = "monday", { format = "core" }
   const longVowel = longVowelCycle(cycle.cycleNumber);
   const newCards = (longVowel || cycle.focusLetters?.length ? focusCards(cycle) : []).filter(card => card.day === DAY_LABELS[key]);
   const newExtensionCards = extensionCards(cycle).filter(card => card.day === DAY_LABELS[key]);
-  const title = longVowel && newCards.length ? `${longVowel.topic} spellings`
+  const title = longVowel && newCards.length ? [`${longVowel.topic} spellings`, ...new Set(newExtensionCards.map(card => card.extension.topic))].join(" · ")
     : newExtensionCards.length ? "Read and compare spellings" : titles[key];
   const words = cycle.highFrequencyWords || [];
   const newWords = key === "wednesday" ? words.slice(0, Math.ceil(words.length / 2)) : key === "thursday" ? words.slice(Math.ceil(words.length / 2)) : [];
@@ -961,7 +961,7 @@ export function presentationDayPlan(cycleId, day = "monday", { format = "core" }
   const firstLesson=cycle.cycleNumber===1&&key==='monday';
   return {day:key,format:formatKey,title,minutes:friday?30:20,minimumMinutes:friday?30:15,maximumMinutes:friday?30:20,newGraphemes:friday ? [] : newCards.map(card=>card.spelling),newWords,
     ...(newExtensionCards.length ? { extensionSpellings: newExtensionCards.map(card => card.spelling) } : {}),
-    focus:newCards.length && longVowel ? `${longVowel.topic} · ${newCards.map(displayGrapheme).join(", ")}` : [...newCards, ...newExtensionCards].map(displayGrapheme).join(" · ") || newWords.join(" · "),support:"Model briefly, allow everyone to respond, then retry.",stretch:"Ask for a new example within the taught code.",preparation:"No equipment needed. Children say, point, air-write or trace on a palm. Only the teacher operates the screen.",blocks:[
+    focus:newCards.length && longVowel ? `${longVowel.topic} · ${newCards.map(displayGrapheme).join(", ")}${newExtensionCards.length ? ` · ${newExtensionCards.map(displayGrapheme).join(", ")}` : ""}` : [...newCards, ...newExtensionCards].map(displayGrapheme).join(" · ") || newWords.join(" · "),support:"Model briefly, allow everyone to respond, then retry.",stretch:"Ask for a new example within the taught code.",preparation:"No equipment needed. Children say, point, air-write or trace on a palm. Only the teacher operates the screen.",blocks:[
     {id:"recall",label:"Current week, last week and older recall",minutes:firstLesson?0:friday?4:2,guidance:"Current-week targets first, then last week and a rotating older sample; give a fresh spoken example."},
     {id:"teach",label:friday ? "Monday–Thursday round-up" : "Today's focus and useful vocabulary",minutes:firstLesson?6:friday?3:4,guidance:friday ? "Retrieve this week's letters, words and picture vocabulary; introduce no new code." : "Model each target, invite an echo and a fresh oral example, hide and retrieve. For each case: watch, air-trace, hide, trace on a palm, then compare."},
     {id:"blend",label:friday ? "Read familiar words in fresh rounds" : "Blend and read",minutes:friday?3:2,guidance:"Everyone segments, blends and explains varied words within the taught code; revisit the difficult part."},
@@ -1036,17 +1036,22 @@ function wordBuildSlide(cycle, world, day, offset = 0) {
   const cvc = !longVowel && parts.length === 3 && parts.every(part => part.length === 1) && /^[bcdfghjklmnpqrstvwzy][aeiou][bcdfghjklmnpqrstvwzy]$/.test(word);
   const picture = reading && !familiarWords.includes(word) ? wordImage(word) : "";
   const codeStatus = reading ? (longVowel ? "teacher-modelled-pattern" : "taught-code") : "taught-HFW-guided";
-  const practicePrompt = fluency && reading ? `Listen. Build another -${reading.at(-1)} word.` : "Say it. Tap the parts. Build it!";
   return slide(world, `<p class="p-kicker">Build a word${cvc ? " · CVC spelling" : ""}</p>
-    <h2 class="p-h2">${practicePrompt}</h2>
+    <h2 class="p-h2">Look at the word. Cover it. Build it.</h2>
     <div class="p-spelling-layout">${picture ? `<img class="p-spelling-picture" src="${esc(picture)}" alt="Picture of the word to spell"/>` : ""}<div>
     ${audioButton(wordAudio(word), "Hear the word")}
     <div class="p-build" data-build-target="${esc(JSON.stringify(parts))}" data-attempt-mode="whole-word">
+      <div class="p-build-preview" data-build-preview>
+        <span class="p-spelling-model">${esc(word)}</span>
+        <button type="button" class="p-audio" data-build-cover>Cover and build</button>
+      </div>
+      <div class="p-build-work" data-build-work hidden>
       <div class="p-build-slots" aria-label="Your word">${parts.map((_, i) => `<span class="p-build-slot" aria-label="Spelling part ${i + 1}"></span>`).join("")}</div>
       <div class="p-build-bank" role="group" aria-label="Spelling parts">${bank.map(({ part, index }) => `<button type="button" class="p-tile-btn" data-build-part="${esc(part)}" data-tile-id="${index}">${esc(part)}</button>`).join("")}</div>
-      <p class="p-build-feedback" role="status">Say the word before you build it.</p>
-      <div class="p-lesson-actions"><button type="button" class="p-audio" data-build-check>Check</button><button type="button" class="p-audio p-audio-ghost" data-build-undo>Undo</button></div>
-    </div></div></div>`, { cls: "p-word-build", section: "Writing", attrs: { "data-spelling-kind": cvc ? "cvc" : reading ? "pattern" : "sight-word" }, meta:{target:word,answer:word,construct:"encoding",codeStatus,teacher:{model:`Say ${word}. Segment, map, blend, then hide and write.`,likelyError:"A different middle vowel or omitted spelling part.",correction:"Keep the draft visible. Compare the spoken sounds with the written parts, model the actual difference, then try a fresh word.",support:"Say the word again and model only the difficult spelling part; the retry is supported.",stretch:"Hide the screen model and write another word with the same code."}}, teacher: `Say ${word}. Children say and finger-tap its parts before a volunteer builds it. Read the completed word together. ${longVowel ? "Point to all the letters that spell the long vowel sound in the finished word. For a split spelling, connect the vowel letter and final e across the middle letter." : reading ? "Use the taught code to explain each part. Each box holds a spelling part, not necessarily one sound." : "No CVC word is available within the taught code yet. This is a taught high-frequency word; model its spelling."}` });
+      <p class="p-build-feedback" role="status">Build the whole word, then choose Check.</p>
+      <div class="p-lesson-actions"><button type="button" class="p-audio" data-build-check>Check</button><button type="button" class="p-audio p-audio-ghost" data-build-undo>Undo</button><button type="button" class="p-audio p-audio-ghost" data-build-revisit>See word again</button></div>
+      </div>
+    </div></div></div>`, { cls: "p-word-build", section: "Writing", attrs: { "data-spelling-kind": cvc ? "cvc" : reading ? "pattern" : "sight-word" }, meta:{target:word,answer:word,construct:"encoding",codeStatus,teacher:{model:`Show ${word} and say it together. Notice each spelling part. Cover the printed word and build it from memory.`,likelyError:"A different middle vowel or omitted spelling part.",correction:"Keep the draft visible. Compare the spoken sounds with the written parts, model the actual difference, then try a fresh word.",support:"Say the word again and model only the difficult spelling part; the retry is supported.",stretch:"Hide the screen model and write another word with the same code."}}, teacher: `Show ${word} and say it together. Cover the word. Children finger-tap its parts before a volunteer builds it. Read the completed word together. ${longVowel ? "Point to all the letters that spell the long vowel sound in the finished word. For a split spelling, connect the vowel letter and final e across the middle letter." : reading ? "Use the taught code to explain each part. Each box holds a spelling part, not necessarily one sound." : "No CVC word is available within the taught code yet. This is a taught high-frequency word; model its spelling."}` });
 }
 
 
@@ -1153,7 +1158,8 @@ function assembleDailySlides(cycle, world, plan) {
   const newSoundSlides = longVowel
     ? Array.from({ length: Math.ceil(fresh.length / spellingsPerSlide) }, (_, index) =>
       spellingFocusSlide(fresh.slice(index * spellingsPerSlide, (index + 1) * spellingsPerSlide), world, index > 0))
-    : [...fresh.map(card=>letterSoundSlide(card,cycle,world)), ...(freshExtensions.length ? [spellingFocusSlide(freshExtensions, world)] : [])];
+    : fresh.map(card => letterSoundSlide(card, cycle, world));
+  if (freshExtensions.length) newSoundSlides.push(spellingFocusSlide(freshExtensions, world));
   const activities = buildPresentActivityViews({cycle,world,day,dayIndex:index,slide,esc,wordAudio,wordImage,audioButton,sentenceAudio:presentationSentenceAudio,mediaUrl:assetUrl,shuffle:shufflePresentationChoices,review:presentationReviewContent(cycle.id,day),initialSoundCards:cards});
   const readingSlides=dailyReadingSlides(cycle,world,day);
   const extraRound = html => html && { html, priority: "extra" };
@@ -1178,7 +1184,7 @@ function assembleDailySlides(cycle, world, plan) {
     [...cumulativeReviewSlides(cycle,world,day,"letters"),...cumulativeReviewSlides(cycle,world,day,"words")],
     friday ? [weekly] : [...newSoundSlides,...traceCards.flatMap(card=>[writingSlide(card,world,"upper"),writingSlide(card,world,"lower")]),...plan.newWords.map(word=>sightWordSlide(word,cycle,world)),...(day==='thursday'?[weekly]:[])],
     [...blendSlides.map((html, i) => friday && i > 0 ? extraRound(html) : html), ...fridayBlends.map((html, i) => i > 0 ? extraRound(html) : html), ...(friday && extensionReading ? [extraRound(extensionReading)] : [])],
-    [...buildPresentPhonology({cycle,day,names:presentGameSchedule(cycle.cycleNumber,day),world,slide,esc,wordAudio,wordImage,shuffle:shufflePresentationChoices}),...buildPresentClassGames({cycle,day,world,slide,esc,mediaUrl:assetUrl,sentenceAudio:presentationSentenceAudio,wordAudio,shuffle:shufflePresentationChoices,focusWords:plan.newWords.length?plan.newWords:sightWordsAvailableOn(cycle,day),words:[...new Set([...sightWordsAvailableOn(cycle,day),...presentationReviewContent(cycle.id,day).words])],letters:cards.filter(card=>!card.longVowel).map(card=>({...card,text:displayGrapheme(card),audio:graphemeAudio(card.spelling)}))}),...(presentGameSchedule(cycle.cycleNumber,day).includes("pairs")?[sightMatchSlide(cycle,world,day)]:[]),wordBuildSlide(cycle,world,day),...(["monday","wednesday","friday"].includes(day)?[pictureMatchSlide(cycle,world,day)]:[activities.sort]),...(friday ? [...[1, 2].flatMap(round => [extraRound(wordBuildSlide(cycle, world, day, round)), extraRound(pictureMatchSlide(cycle, world, day, round))]), activities.sort] : [])],
+    [...buildPresentPhonology({cycle,day,names:presentGameSchedule(cycle.cycleNumber,day),world,slide,esc,wordAudio,wordImage,mediaUrl:assetUrl,shuffle:shufflePresentationChoices}),...buildPresentClassGames({cycle,day,world,slide,esc,mediaUrl:assetUrl,sentenceAudio:presentationSentenceAudio,wordAudio,shuffle:shufflePresentationChoices,focusWords:plan.newWords.length?plan.newWords:sightWordsAvailableOn(cycle,day),words:[...new Set([...sightWordsAvailableOn(cycle,day),...presentationReviewContent(cycle.id,day).words])],letters:cards.filter(card=>!card.longVowel).map(card=>({...card,text:displayGrapheme(card),audio:graphemeAudio(card.spelling)}))}),...(presentGameSchedule(cycle.cycleNumber,day).includes("pairs")?[sightMatchSlide(cycle,world,day)]:[]),wordBuildSlide(cycle,world,day),...(["monday","wednesday","friday"].includes(day)?[pictureMatchSlide(cycle,world,day)]:[activities.sort]),...(friday ? [...[1, 2].flatMap(round => [extraRound(wordBuildSlide(cycle, world, day, round)), extraRound(pictureMatchSlide(cycle, world, day, round))]), activities.sort] : [])],
     [sentenceSlide(cycle,world,day),language(todayReading[0],'punctuation',(cycle.cycleNumber+index)%3),sentenceSlide(cycle,world,day,true),language(todayReading[1],'grammar',index),...earlierReadingSlides,slide(world,`<p class="p-kicker">${day === "friday" ? "Weekly round-up" : "Today's round-up"}</p><p class="p-teacher-prompt">${day === "friday" ? "Name your favourite game. Say a sound, read a word, and explain one picture sentence." : "Say today's sounds and words. Show your teacher one thing you remember."}</p><div class="p-roundup-stimulus">${(day === "friday" ? cycle.highFrequencyWords : [...new Set([...(longVowel ? cards.map(displayGrapheme) : traceCards.map(displayGrapheme)),...freshExtensions.map(displayGrapheme),...plan.newWords])]).map(text=>`<span>${esc(text)}</span>`).join("")}</div>`,{cls:"p-daily-roundup",section:"Review",teacher:"Invite a few individual responses before the story; supported practice is not a formal score.",meta:{target:day === "friday" ? "Weekly recap" : "Daily recap",construct:"round-up"}})]
   ];
   groups[groups.length-1].push(...buildPresentCycleShorts({cycle,world,day,slide,esc,audioButton,shuffle:shufflePresentationChoices,assetUrl}));
@@ -1917,6 +1923,8 @@ const DECK_CSS = `
   .p-spelling-layout .p-tile-btn { width: 120px; height: 110px; font-size: 68px; border-radius: 22px; }
   .p-spelling-layout .p-build-slot { min-width: 106px; min-height: 110px; padding: 10px 18px; font-size: 68px; }
   .p-spelling-layout .p-build { gap: 20px; }
+  .p-build-preview, .p-build-work { display:flex; flex-direction:column; align-items:flex-start; gap:20px; }
+  .p-spelling-model { font:700 clamp(48px, 8vw, 112px)/1.15 ${FONT_LETTER}; }
   .p-spelling-layout .p-build-bank, .p-spelling-layout .p-build-slots { gap: 18px; }
   .p-spelling-layout .p-build-feedback { font-size: 32px; }
   .p-vocabulary .p-hint, .p-sentence-track .p-hint, .p-hfw-review .p-hint, .p-letter-review .p-hint { color: var(--n-700); }
