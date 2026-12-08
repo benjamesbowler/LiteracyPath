@@ -1,5 +1,7 @@
 import ActivityButton from '../../ActivityButton.jsx';
 import { useState } from "react";
+import { isAdventureContextSpellingRound } from "../adventureRoundModel.js";
+import { feedbackForOutcome } from "../adventureRunState.js";
 import {
   commitSoundChoice,
   createLetterPressState,
@@ -92,7 +94,8 @@ export function SoundChoiceMechanic({
   reducedMotion
 }) {
   const [soundState, setSoundState] = useRoundState(round, createSoundChoiceState);
-  const vowelSpelling = round.variant === "longVowelSpelling";
+  const contextSpelling = isAdventureContextSpellingRound(round);
+  const contextLabel = round.targetKind === "suffix_spelling" ? "Choose the word ending" : "Choose the vowel spelling";
 
   function handleSelect(choice) {
     if (disabled || soundState.committed) return;
@@ -101,9 +104,8 @@ export function SoundChoiceMechanic({
     setSoundState(result.state);
     onCommit?.({
       ...result.outcome,
-      feedback: result.outcome.correct
-        ? vowelSpelling ? `${choice} spells the vowel sound in ${round.targetWord}.` : `${choice} matches the sound.`
-        : vowelSpelling ? `Look for the letters that spell the vowel in ${round.targetWord}.` : `${choice} is not the sound. Listen again and choose another tile.`
+      feedback: contextSpelling ? feedbackForOutcome(round, result.outcome)
+        : result.outcome.correct ? `${choice} matches the sound.` : `${choice} is not the sound. Listen again and choose another tile.`
     });
   }
 
@@ -112,9 +114,9 @@ export function SoundChoiceMechanic({
       className="am-code-stage am-sound-choice"
       data-mechanic-stage="sound-choice"
       data-reduced-motion={reducedMotion ? "true" : "false"}
-      aria-label={vowelSpelling ? "Choose the vowel spelling" : "Choose the matching sound"}
+      aria-label={contextSpelling ? contextLabel : "Choose the matching sound"}
     >
-      {vowelSpelling && <div className="am-simple-target-letters"><span>{round.targetWord}</span></div>}
+      {contextSpelling && <div className="am-simple-target-letters"><span>{round.targetWord}</span></div>}
       <div className="am-sound-choice__tiles" role="group" aria-label="Spelling choices">
         {round.choices.map(choice => (
           <ActivityButton
@@ -126,7 +128,9 @@ export function SoundChoiceMechanic({
             aria-pressed={soundState.selected === choice}
             onClick={() => handleSelect(choice)}
           >
-            {choice}
+            {contextSpelling ? (
+              <span className="am-context-spelling">{round.targetKind === "suffix_spelling" ? `-${choice}` : choice}</span>
+            ) : choice}
           </ActivityButton>
         ))}
       </div>

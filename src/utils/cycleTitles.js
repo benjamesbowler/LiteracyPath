@@ -1,4 +1,5 @@
 import { longVowelCycle } from "../data/longVowelCycles.js";
+import { cycleSpellingExtension } from "../data/cycleSpellingExtensions.js";
 
 // Explicit curriculum titles take precedence over topics derived from cards.
 const ASSESSMENT_WEEK_TITLES = Object.freeze({
@@ -108,6 +109,8 @@ export function cyclePracticeDisplayTitle(cycle = {}, fallbackTitle = cyclePicke
   const number = Number(cycle?.cycleNumber);
   const lesson = longVowelCycle(number);
   if (lesson) return `Cycle ${number}: ${lesson.topic}`;
+  const extension = cycleSpellingExtension(number);
+  if (extension) return `Cycle ${number}: ${extension.cycleTitle}`;
   return number === 27 ? "Cycle 27: Word and sound review" : fallbackTitle;
 }
 

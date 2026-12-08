@@ -3,6 +3,7 @@ import { learningResponseEpisodes } from "./learningResponseState.js";
 import { learningModelLabel } from "./learningResponseAdapters.js";
 import { buildLearningEvidenceProfile } from "./learningEvidenceInsights.js";
 import { cyclePracticeDisplayTitle } from "./cycleTitles.js";
+import { cycleSpellingExtension } from "../data/cycleSpellingExtensions.js";
 import { longVowelCycle } from "../data/longVowelCycles.js";
 
 export function memberCyclePracticeTitle(member) {
@@ -11,9 +12,12 @@ export function memberCyclePracticeTitle(member) {
   const cycleNumber = config.cycle_number || Number(config.cycle_id?.replace("cycle-", ""));
   const title = cyclePracticeDisplayTitle({ cycleNumber }, config.cycle_title || `Cycle ${cycleNumber}`);
   const result = member.cycle_practice_result;
-  const hasVowelCheck = result?.checkedConstructs?.includes("long_vowel_spelling_identification")
-    || result?.questionRecords?.some(row => row.construct === "long_vowel_spelling_identification");
-  return result && longVowelCycle(cycleNumber) && !hasVowelCheck ? `${title} · Earlier review` : title;
+  const spellingConstruct = longVowelCycle(cycleNumber) ? "long_vowel_spelling_identification"
+    : cycleSpellingExtension(cycleNumber) ? "spelling_pattern_identification" : null;
+  if (!result || !spellingConstruct) return title;
+  const hasSpellingCheck = result.checkedConstructs?.includes(spellingConstruct)
+    || result.questionRecords?.some(row => row.construct === spellingConstruct);
+  return hasSpellingCheck ? title : `${title} · Earlier review`;
 }
 
 export function sessionCyclePracticeTitle(members = []) {

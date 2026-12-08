@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { elSkillsBlockCycles } from '../../src/data/elSkillsBlockCycles.js';
 import { longVowelCycle, longVowelSpellingAppearsInWord } from '../../src/data/longVowelCycles.js';
+import { cycleSpellingExtension } from '../../src/data/cycleSpellingExtensions.js';
 import {
   buildCyclePracticePlan, buildCyclePracticePools, cyclePictureCoverage, cycleWordAudio,
   cycleFocusGraphemes, cycleTaughtGraphemes, cycleSoundMatches, cycleSoundsEquivalent,
@@ -43,7 +44,7 @@ test('every numbered cycle has six meaningful actions, all focus sounds, and its
 
 test('every authored question and picture choice uses real local media and a recorded exact instruction', () => {
   for (const cycle of cycles) for (const rows of Object.values(buildCyclePracticePools(cycle, 'media'))) for (const round of rows) {
-    if (round.variant !== 'longVowelSpelling') assert.ok(exists(round.image), `${round.id}: missing image ${round.image}`);
+    if (!['longVowelSpelling', 'supplementalSpelling'].includes(round.variant)) assert.ok(exists(round.image), `${round.id}: missing image ${round.image}`);
     assert.ok(exists(round.audio), `${round.id}: missing word recording ${round.audio}`);
     assert.equal(round.audioRequired, true);
     const resolved = resolveCyclePracticeAudio(round);
@@ -172,6 +173,34 @@ test('Cycles 16–20 introduce and assess every recorded long vowel spelling in 
         assert.ok(exists(round.soundAudio), `${cycle.id}: missing exact sound model for ${round.model}`);
         assert.equal(round.choices.filter(choice => choice.value === round.answer).length, 1);
         assert.equal(round.choices.length, 3);
+        assert.ok(round.choices.every(choice => choice.value === round.answer || !longVowelSpellingAppearsInWord(choice.value, round.model)));
+      }
+    }
+  }
+});
+
+test('later-cycle spelling turns add the new sounds alongside original practice and assessment', () => {
+  for (const cycle of cycles.filter(item => cycleSpellingExtension(item.cycleNumber))) {
+    const lesson = cycleSpellingExtension(cycle.cycleNumber);
+    const spellings = new Map(lesson.spellings.map(pattern => [pattern.spelling, pattern.words]));
+    const supplemental = round => round.variant === 'supplementalSpelling';
+    const assessment = buildCyclePracticePlan(cycle, 'added-patterns', 0, true).rounds;
+    const check = assessment.filter(supplemental);
+    assert.deepEqual([...new Set(check.map(round => round.answer))].sort(), [...spellings.keys()].sort());
+    for (const focus of cycleFocusGraphemes(cycle)) {
+      assert.ok(assessment.some(round => !supplemental(round) && round.targetGrapheme === focus), `${cycle.id}: keeps ${focus}`);
+    }
+    for (const pass of [0, 1]) {
+      const practice = buildCyclePracticePlan(cycle, 'added-patterns', pass).rounds.slice(0, 36);
+      assert.deepEqual([...new Set(practice.filter(supplemental).map(round => round.answer))].sort(), [...spellings.keys()].sort());
+      const records = practice.map(round => ({ semanticKey: round.semanticKey, activityCompleted: true }));
+      assert.equal(cyclePracticeReadiness(cycle, records, 1800).ready, true, cycle.id);
+      for (const round of [...practice.filter(supplemental), ...check]) {
+        assert.ok(spellings.get(round.answer).includes(round.model));
+        assert.ok(exists(round.audio) && exists(round.soundAudio), round.id);
+        assert.ok(round.checkEligible && round.audioRequired, round.id);
+        assert.equal(round.choices.length, 3);
+        assert.equal(round.choices.filter(choice => choice.value === round.answer).length, 1);
         assert.ok(round.choices.every(choice => choice.value === round.answer || !longVowelSpellingAppearsInWord(choice.value, round.model)));
       }
     }
@@ -370,7 +399,7 @@ test('early cycles mix every taught sound into the opening activities with varie
   }
 });
 
-test('Cycle Checks outside the long vowel weeks keep their existing decks', () => {
+test('Cycle Checks outside the new later-cycle spelling weeks keep their existing decks', () => {
   // A new shared Mock MAP recording must not silently change the vocabulary
   // underlying this existing Cycle revision's saved seeded plans.
   assert.ok(exists(cycleWordAudio('skunk')), 'shared skunk recording remains available');
@@ -380,10 +409,10 @@ test('Cycle Checks outside the long vowel weeks keep their existing decks', () =
   // media validity are checked above; pin this corrected check selection.
   // Final-phoneme exceptions and /kw/, /ks/ overlaps remove false-negative
   // distractors. The assigned target scope and independent check stay fixed.
-  const hashes = cycles.filter(cycle => !longVowelCycle(cycle.cycleNumber))
+  const hashes = cycles.filter(cycle => !cycleSpellingExtension(cycle.cycleNumber))
     .map(cycle => createHash('sha256').update(JSON.stringify(buildCyclePracticePlan(cycle, 'check-contract', 0, true).rounds)).digest('hex'));
   // The beginner vocabulary revision removes niche targets and distractors.
   // Recovery tests keep pending saves and completed results unchanged.
   // Earlier image repairs remain selected through the same media resolver.
-  assert.equal(createHash('sha256').update(hashes.join('|')).digest('hex'), '6e5befaa8e2a7eaeb7fd881debdd639dacc7117c5d3fbe2416784b5bdb63cc80');
+  assert.equal(createHash('sha256').update(hashes.join('|')).digest('hex'), 'dd845bf217cb0c9e8d68afa554bda7dec98a8e228815c7a339a7b27f0c113846');
 });

@@ -7,6 +7,8 @@ import { getCyclePracticeWordAudio } from './cyclePracticeAudio.js';
 import { getPreferredPhonemeAudioPath } from '../../data/phonemeAudioBank.js';
 import { getApprovedPhonemeAudioPath } from '../../data/approvedPhonemeAudio.js';
 import { longVowelCycle, longVowelSpellingAppearsInWord } from '../../data/longVowelCycles.js';
+import { cycleSpellingExtension } from '../../data/cycleSpellingExtensions.js';
+import { supplementalSpellingFoils, supplementalSpellingLabel } from './cycleSpellingActivity.js';
 import { CYCLE_PRACTICE_MINIMUM_SECONDS } from '../../policy/cyclePracticePolicy.js';
 import { CYCLE_SOUND_WORDS, cycleSoundsEquivalent, cycleSoundPosition, cycleSoundMatches, isCyclePictureWordEligible } from '../../data/cycleSoundWords.js';
 export { CYCLE_SOUND_WORDS, cycleSoundsEquivalent, cycleSoundPosition, cycleSoundMatches } from '../../data/cycleSoundWords.js';
@@ -202,14 +204,34 @@ function longVowelSpellingRounds(cycle, lesson, seed) {
     });
   }));
 }
+
+function supplementalSpellingRounds(cycle, extension, seed) {
+  if (!extension) return [];
+  return extension.spellings.flatMap(pattern => pattern.words.flatMap(word => {
+    const audio = cycleWordAudio(word);
+    const soundAudio = getApprovedPhonemeAudioPath(pattern.audioKey) || getPreferredPhonemeAudioPath(pattern.audioKey);
+    if (!audio || !soundAudio) return [];
+    const foils = supplementalSpellingFoils(extension.spellings, pattern.spelling, word);
+    const choices = [pattern.spelling, ...shuffled(foils, `${seed}:extra-spelling:${word}`).slice(0, 2)]
+      .map(value => ({ id: value, label: supplementalSpellingLabel(value, pattern.spelling), value }));
+    return roundBase(cycle, 'letterMatch', word, {
+      variant: 'supplementalSpelling', instructionKey: 'spellingInWord', construct: 'spelling_pattern_identification',
+      targetKind: 'supplemental_spelling', targetGrapheme: pattern.spelling, model: word,
+      soundLabel: pattern.soundLabel, ...(pattern.baseWords?.[word] ? { actionBase: pattern.baseWords[word] } : {}),
+      answer: pattern.spelling, choices, audio, soundAudio, image: '',
+    });
+  }));
+}
 export function buildCyclePracticePools(cycle, seed, check = false) {
   const lesson = longVowelCycle(cycle.cycleNumber);
+  const extension = cycleSpellingExtension(cycle.cycleNumber);
   const taught = cycleTaughtGraphemes(cycle), focus = lesson ? [] : cycleFocusGraphemes(cycle), coverage = cyclePictureCoverage();
   // Assessment keeps its assigned-target sampling contract. Practice reviews
   // every taught mapping, rather than dropping all but the six most recent.
   const practiceGraphemes = check ? [...focus, ...taught.filter(g => !focus.includes(g)).slice(-6)] : cyclePracticeGraphemes(cycle);
   const pools = Object.fromEntries(Object.keys(STATIONS).map(key => [key, []]));
   pools.letterMatch.push(...longVowelSpellingRounds(cycle, lesson, seed));
+  pools.letterMatch.push(...supplementalSpellingRounds(cycle, extension, seed));
   const picturePool = unique(Object.values(coverage).flat());
   const sortingKeys = new Set();
   for (const grapheme of practiceGraphemes) {
@@ -361,7 +383,8 @@ export function buildCyclePracticePools(cycle, seed, check = false) {
     const semanticKey = cyclePracticeSemanticKey(round);
     const focusGrapheme = round.focusGrapheme || round.targetGrapheme;
     const coverageTags = [`activity:${mechanic}`, `construct:${round.construct}`,
-      ...(round.isLongVowel ? [`focus:long-vowel:${round.targetGrapheme}`]
+      ...(round.variant === 'supplementalSpelling' ? [`focus:extension:${round.targetGrapheme}`]
+        : round.isLongVowel ? [`focus:long-vowel:${round.targetGrapheme}`]
         : focus.includes(focusGrapheme) ? [`focus:${focusGrapheme}`] : !check && focusGrapheme ? [`review:${focusGrapheme.toLowerCase()}`] : []),
       ...(!check && round.variant === 'letterCase' ? [`case:${round.answer}`] : []),
       ...(['highFrequency', 'wordListen'].includes(round.variant) && !round.decodableWord ? [`hfw:${round.targetWord}`] : []),
@@ -369,7 +392,8 @@ export function buildCyclePracticePools(cycle, seed, check = false) {
       ...(round.variant === 'wordListen' && !round.decodableWord ? [`hfwListen:${round.targetWord}`] : []),
       ...(round.decodableWord ? ['practice:decodable-word-recognition'] : []),
     ];
-    return { ...round, id: `${cycle.id}:${semanticKey}`, semanticKey, coverageTags, isCurrentFocus: Boolean(round.isLongVowel || focus.includes(focusGrapheme)) };
+    return { ...round, id: `${cycle.id}:${semanticKey}`, semanticKey, coverageTags,
+      isCurrentFocus: Boolean(round.isLongVowel || round.variant === 'supplementalSpelling' || focus.includes(focusGrapheme)) };
   }).filter(round => { if (seen.has(round.semanticKey)) return false; seen.add(round.semanticKey); return true; });
   // Keep rhyme as one balanced part of the lesson, not a long filler tail.
   // Select across families and both cue/response directions before returning
@@ -411,6 +435,7 @@ export function cyclePracticeSemanticKey(round) {
 export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false) {
   if (!cycle?.cycleNumber) return { rounds: [], unavailable: ['Cycle content'] };
   const lesson = longVowelCycle(cycle.cycleNumber);
+  const extension = cycleSpellingExtension(cycle.cycleNumber);
   const stableSeed = `${seed}:${cycle.id}`;
   const pools = buildCyclePracticePools(cycle, check ? `${stableSeed}:pass:${pass}` : `${stableSeed}:inventory`, check);
   if (!check) {
@@ -454,7 +479,7 @@ export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false) {
     ...(cycle.cycleNumber <= 4 ? heardWordOpeningTags(cycle) : []),
   ];
   const core = new Set(), coveredCoreTags = new Set(), coreWords = new Set();
-  const readinessTags = new Set(lesson ? required : []);
+  const readinessTags = new Set(lesson || extension ? required : []);
   const readinessRounds = new Set();
   const wantedCoreTags = new Set([...required, ...openingTags]);
   for (const tag of [...required, ...openingTags]) {
@@ -514,7 +539,7 @@ export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false) {
     }
     // Letter Friends carries most required long-vowel turns. Use its early
     // turns whenever the preceding activity leaves room to alternate.
-    const focusedMatch = lesson && highestPriority === 2 && selection.find(pool => pool[0].mechanicId === 'letterMatch');
+    const focusedMatch = (lesson || extension) && highestPriority === 2 && selection.find(pool => pool[0].mechanicId === 'letterMatch');
     const selected = openingVowel || focusedMatch || (check ? selection.reduce((best, pool) => pool.length > best.length ? pool : best)
       : selection.reduce((best, pool) => {
         const use = candidate => (activityUse.get(candidate[0].mechanicId) || 0) / PRACTICE_ACTIVITY_WEIGHTS[candidate[0].mechanicId];
@@ -536,10 +561,18 @@ export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false) {
     // Review cycles can name more than ten mappings. Retain every current
     // focus rather than claiming a short mixed score covered an omitted sound.
     const focus = lesson ? lesson.spellings.map(pattern => pattern.spelling) : cycleFocusGraphemes(cycle);
-    const matches = (round, grapheme) => round.targetGrapheme === grapheme && (!lesson || round.isLongVowel);
+    const matches = (round, grapheme) => round.targetGrapheme === grapheme
+      && (lesson ? round.isLongVowel : round.variant !== 'supplementalSpelling');
     for (const grapheme of focus) {
       if (!first.some(round => matches(round, grapheme))) {
         const candidate = rounds.find(round => matches(round, grapheme));
+        if (candidate) first.push(candidate);
+      }
+    }
+    for (const { spelling } of extension?.spellings || []) {
+      const matchesSpelling = round => round.variant === 'supplementalSpelling' && round.targetGrapheme === spelling;
+      if (!first.some(matchesSpelling)) {
+        const candidate = rounds.find(matchesSpelling);
         if (candidate) first.push(candidate);
       }
     }
@@ -575,10 +608,12 @@ function heardWordOpeningTags(cycle) {
 }
 function requiredCoverage(cycle, rounds) {
   const lesson = longVowelCycle(cycle.cycleNumber);
+  const extension = cycleSpellingExtension(cycle.cycleNumber);
   const tags = [
     ...Object.keys(STATIONS).map(id => `activity:${id}`),
     ...(lesson ? lesson.spellings.map(pattern => `focus:long-vowel:${pattern.spelling}`)
       : cycleFocusGraphemes(cycle).map(grapheme => `focus:${grapheme}`)),
+    ...(extension?.spellings || []).map(pattern => `focus:extension:${pattern.spelling}`),
     ...(cycle.highFrequencyWords || []).flatMap(word => [`hfwCopy:${word.toLowerCase()}`, `hfwListen:${word.toLowerCase()}`]),
     'construct:rhyme_recognition', 'construct:spoken_syllable_counting',
     'construct:auditory_word_recognition', 'construct:supported_high_frequency_word_building',
@@ -595,6 +630,7 @@ export function cyclePracticeSessionBlueprint(cycle, suppliedRounds) {
   if (!suppliedRounds && SESSION_BLUEPRINT_CACHE.has(cycle.id)) return SESSION_BLUEPRINT_CACHE.get(cycle.id);
   const rounds = suppliedRounds || buildCyclePracticePlan(cycle, 'session-blueprint').rounds;
   const lesson = longVowelCycle(cycle.cycleNumber);
+  const extension = cycleSpellingExtension(cycle.cycleNumber);
   const seconds = rounds.reduce(([minimum, maximum], round) => {
     const allowance = round.variant === 'syllableSort' ? [15, 25] : PLANNING_SECONDS[round.mechanicId];
     return [minimum + allowance[0], maximum + allowance[1]];
@@ -610,7 +646,8 @@ export function cyclePracticeSessionBlueprint(cycle, suppliedRounds) {
     assessedConstructs: unique(Object.values(buildCyclePracticePools(cycle, 'assessment-blueprint', true)).flat().filter(round => round.checkEligible).map(round => round.construct)),
     curriculumPhonemicAwareness: [...(cycle.phonemicAwareness || [])],
     curriculumCoverageBoundary: 'The source phonemic-awareness notes provide curriculum context. This original programme practises and checks the declared constructs; it does not assess every source lesson subroutine or oral production. Supported copying and letter formation are practice, not independent handwriting or spelling proficiency.',
-    focusGraphemes: lesson ? lesson.spellings.map(pattern => pattern.spelling) : cycleFocusGraphemes(cycle),
+    focusGraphemes: lesson ? lesson.spellings.map(pattern => pattern.spelling)
+      : unique([...cycleFocusGraphemes(cycle), ...(extension?.spellings || []).map(pattern => pattern.spelling)]),
     reviewGraphemes: cyclePracticeGraphemes(cycle).filter(g => lesson || !cycleFocusGraphemes(cycle).includes(g)),
     highFrequencyWords: (cycle.highFrequencyWords || []).map(word => word.toLowerCase()),
     requiredCoverageTags: requiredCoverage(cycle, rounds),

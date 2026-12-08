@@ -6,9 +6,11 @@ import { TeacherPageHeader, TeacherPageShell } from './ui/TeacherPrimitives.jsx'
 import { teacherCycleOptions } from './teacherCycleReference.js';
 import { elSkillsBlockCycles } from '../../data/elSkillsBlockCycles.js';
 import { longVowelCycle, longVowelSpellingAppearsInWord } from '../../data/longVowelCycles.js';
+import { cycleSpellingExtension } from '../../data/cycleSpellingExtensions.js';
 import { buildCyclePracticePlan } from '../cycle-practice/cyclePracticeContent.js';
 import { CycleActivityRenderer } from '../cycle-practice/CycleActivityRenderer.jsx';
 import { getCyclePracticeWordAudio, resolveCyclePracticeAudio } from '../cycle-practice/cyclePracticeAudio.js';
+import { supplementalSpellingFoils, supplementalSpellingLabel } from '../cycle-practice/cycleSpellingActivity.js';
 import { playCueAudio, playCueSequence, stopCueAudio } from '../../utils/audio/cuePlayer.js';
 import { loadLiteracyMockRuntimeBank } from '../../data/literacyMockRuntimeBank.js';
 import { getAvailableLiteracyMockVersion, LITERACY_MOCK_CONTENT_VERSION } from '../../data/literacyMockSessionCore.js';
@@ -23,31 +25,35 @@ import '../../styles/teacher-whole-class-practice.css';
 const noop = () => {};
 const newSeed = () => `class-practice:${globalThis.crypto?.randomUUID?.() || `${Date.now()}:${Math.random()}`}`;
 const LONG_VOWEL_SPELLINGS = 'long-vowel-spellings';
+const SUPPLEMENTAL_SPELLINGS = 'supplemental-spellings';
 
-function longVowelRounds({ spellings, topic, vowel }) {
+function spellingRounds({ spellings, topic, vowel }) {
   const passes = Math.max(...spellings.map(pattern => pattern.words.length));
   // Show one example of every spelling before introducing a second example.
   return Array.from({ length: passes }, (_, pass) => spellings.flatMap((pattern, index) => {
     const word = pattern.words[pass];
     if (!word) return [];
     const after = index + 1;
-    const choices = [...spellings.slice(after), ...spellings.slice(0, index)].map(item => item.spelling)
-      .filter(spelling => !longVowelSpellingAppearsInWord(spelling, word)).slice(0, 2);
+    const choices = (vowel ? [...spellings.slice(after), ...spellings.slice(0, index)].map(item => item.spelling)
+      .filter(spelling => !longVowelSpellingAppearsInWord(spelling, word))
+      : supplementalSpellingFoils(spellings, pattern.spelling, word)).slice(0, 2);
     choices.splice((index + pass) % 3, 0, pattern.spelling);
-    return [{ mechanicId: LONG_VOWEL_SPELLINGS, topic, vowel, word, answer: pattern.spelling, choices }];
+    return [{ mechanicId: vowel ? LONG_VOWEL_SPELLINGS : SUPPLEMENTAL_SPELLINGS, topic, vowel, word,
+      soundLabel: pattern.soundLabel, actionBase: pattern.baseWords?.[word], answer: pattern.spelling, choices }];
   })).flat();
 }
 
-function LongVowelClassQuestion({ round, onFeedback, showAnswer, onHideAnswer }) {
+function SpellingClassQuestion({ round, onFeedback, showAnswer, onHideAnswer }) {
   const [choice, setChoice] = useState('');
   const [soundFailed, setSoundFailed] = useState(false);
   const audio = getCyclePracticeWordAudio(round.word);
   const correct = choice === round.answer;
+  const display = value => round.vowel ? value : supplementalSpellingLabel(value, round.answer);
   function pick(spelling) {
     setChoice(spelling);
     onFeedback(spelling === round.answer
       ? { tone: 'correct', text: `Correct! Read ${round.word} together.` }
-      : { tone: 'incorrect', text: 'Check which letters spell the vowel sound and try again.' });
+      : { tone: 'incorrect', text: `Check which letters spell the ${round.vowel ? 'vowel ' : ''}sound and try again.` });
   }
   function retry() {
     setChoice('');
@@ -57,7 +63,7 @@ function LongVowelClassQuestion({ round, onFeedback, showAnswer, onHideAnswer })
   return <div className="whole-class-vowel">
     <div className="whole-class-instruction">
       <h3>{round.topic}</h3>
-      <p data-child-instruction>{round.vowel === 'U'
+      <p data-child-instruction>{round.soundLabel ? `Which letters spell ${round.soundLabel}?` : round.vowel === 'U'
         ? 'Which letters spell the vowel sound you hear in cube or moon?'
         : `Which letters spell the long ${round.vowel} sound?`}</p>
       {audio ? <button type="button" className="lp-button" onClick={() => {
@@ -67,11 +73,14 @@ function LongVowelClassQuestion({ round, onFeedback, showAnswer, onHideAnswer })
     </div>
     {soundFailed && <p role="status">Sound did not play. Try Hear the word again, or say the word together.</p>}
     <p className="whole-class-vowel-word">{round.word}</p>
-    <div className="whole-class-vowel-choices" role="group" aria-label="Vowel spellings">
+    {round.actionBase && <p>Action word: {round.actionBase}</p>}
+    <div className="whole-class-vowel-choices" role="group" aria-label={round.vowel ? 'Vowel spellings' : 'Spellings'}>
       {round.choices.map(spelling => <button key={spelling} type="button" className="lp-button cycle-answer"
-        disabled={Boolean(choice)} aria-pressed={choice === spelling} onClick={() => pick(spelling)}>{spelling}</button>)}
+        disabled={Boolean(choice)} aria-pressed={choice === spelling} onClick={() => pick(spelling)}>{display(spelling)}</button>)}
     </div>
-    {showAnswer && <p className="whole-class-answer" role="status">The target spelling in {round.word} is {round.answer}.</p>}
+    {showAnswer && <p className="whole-class-answer" role="status">{round.actionBase
+      ? `${round.actionBase} + ${display(round.answer)} makes ${round.word}.`
+      : `The target spelling in ${round.word} is ${display(round.answer)}.`}</p>}
     {choice && <button type="button" className="lp-button" onClick={retry}>{correct ? 'Try this question again' : 'Try again'}</button>}
   </div>;
 }
@@ -184,6 +193,7 @@ export default function TeacherWholeClassPractice({ kind, initialCycleId, client
   const stage = useRef(null);
   const cycle = elSkillsBlockCycles.find(item => item.id === cycleId);
   const longVowels = longVowelCycle(cycle?.cycleNumber);
+  const extension = cycleSpellingExtension(cycle?.cycleNumber);
   const selectedActivity = activity || (longVowels ? LONG_VOWEL_SPELLINGS : 'all');
   useEffect(() => {
     if (cycles) return;
@@ -211,8 +221,9 @@ export default function TeacherWholeClassPractice({ kind, initialCycleId, client
   function start() {
     const seed = newSeed();
     if (cycles) {
-      const rounds = selectedActivity === LONG_VOWEL_SPELLINGS
-        ? longVowelRounds(longVowels)
+      const spellingLesson = selectedActivity === LONG_VOWEL_SPELLINGS ? longVowels : selectedActivity === SUPPLEMENTAL_SPELLINGS ? extension : null;
+      const rounds = spellingLesson
+        ? spellingRounds(spellingLesson)
         : buildCyclePracticePlan(cycle, seed).rounds
           .filter(round => selectedActivity === 'all' || round.mechanicId === selectedActivity);
       setSession({seed,rounds:count === 'all' ? rounds : rounds.slice(0,Number(count))});
@@ -269,12 +280,13 @@ export default function TeacherWholeClassPractice({ kind, initialCycleId, client
     </TeacherPageHeader>
     {!session ? <section className="whole-class-setup" aria-label="Class practice settings">
       {cycles ? <><label>Cycle<select value={cycleId} onChange={event => {
-        if (longVowels || longVowelCycle(elSkillsBlockCycles.find(item => item.id === event.target.value)?.cycleNumber)) setActivity('');
+        if (longVowels || selectedActivity === SUPPLEMENTAL_SPELLINGS || longVowelCycle(elSkillsBlockCycles.find(item => item.id === event.target.value)?.cycleNumber)) setActivity('');
         setCycleId(event.target.value);
       }}>
         {teacherCycleOptions().map(cycle => <option key={cycle.id} value={cycle.id}>{cycle.label}</option>)}</select></label>
         <label>Activity<select value={selectedActivity} onChange={event => setActivity(event.target.value)}>
           {longVowels && <option value={LONG_VOWEL_SPELLINGS}>Long vowel spellings</option>}
+          {extension && <option value={SUPPLEMENTAL_SPELLINGS}>Additional spellings</option>}
           <option value="all">{longVowels ? 'Mixed review activities' : 'Mixed activities'}</option>
           {WHOLE_CLASS_CYCLE_ACTIVITIES.map(([id,label]) => <option key={id} value={id}>{longVowels ? `${label} (review)` : label}</option>)}</select></label></>
         : <p>Start the same eight-area adaptive test used on pupil devices. The test starts at Starter and adjusts across areas as the class answers.</p>}
@@ -289,8 +301,8 @@ export default function TeacherWholeClassPractice({ kind, initialCycleId, client
         <button type="button" className="lp-button" onClick={settings}>Change practice</button>
         <button type="button" className="lp-button" aria-pressed={isFullscreen} onClick={fullscreen}>{isFullscreen ? 'Exit full screen' : 'Full screen'}</button></div>
       <div className="whole-class-question" key={`${session.seed}:${index}`}>
-        {item.mechanicId === LONG_VOWEL_SPELLINGS
-          ? <LongVowelClassQuestion round={item} onFeedback={setFeedback} showAnswer={showAnswer} onHideAnswer={() => setShowAnswer(false)}/>
+        {[LONG_VOWEL_SPELLINGS, SUPPLEMENTAL_SPELLINGS].includes(item.mechanicId)
+          ? <SpellingClassQuestion round={item} onFeedback={setFeedback} showAnswer={showAnswer} onHideAnswer={() => setShowAnswer(false)}/>
           : <CycleClassQuestion round={item} onFeedback={setFeedback} showAnswer={showAnswer} onHideAnswer={() => setShowAnswer(false)}/>}
       </div>
       {feedback && <p className={`whole-class-feedback is-${feedback.tone}`} role="status">{feedback.tone === 'correct' ? '✓ ' : '↻ '}{feedback.text}</p>}

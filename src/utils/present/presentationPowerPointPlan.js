@@ -37,11 +37,13 @@ export function buildPresentationPowerPointPlan(deck, document) {
       });
     } else if (section.classList.contains('p-long-vowel-focus')) {
       [...section.querySelectorAll('[data-vowel-spelling]')].forEach((row, index) => {
-        const spelling = row.getAttribute('data-vowel-spelling');
+        const spelling = clean(row.querySelector('.p-vowel-spelling strong')) || row.getAttribute('data-vowel-spelling');
         const soundExample = clean(row.querySelector('.p-vowel-spelling span'));
         const words = [...row.querySelectorAll('.p-vowel-word')];
         const wordAudio = words.map(word => ({ src: word.getAttribute('data-play'), label: `Hear ${clean(word)}` }));
-        const sound = audio.find(cue => cue.label === 'Hear the vowel sound');
+        const rowSound = row.querySelector('.p-vowel-words .p-audio[data-play]');
+        const sound = rowSound ? { src: rowSound.getAttribute('data-play'), label: clean(rowSound) }
+          : audio.find(cue => cue.label === 'Hear the vowel sound');
         push(source, `vowel${index}`, {
           ...base,
           main: true,

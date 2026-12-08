@@ -1,6 +1,7 @@
 /* eslint-disable no-unused-vars -- LEGACY-LINT: pre-strict-rules file; new code must not add violations. */
 import { makeChildFacingTextSafe } from "../utils/childFacingText.js";
 import { longVowelCycle } from "./longVowelCycles.js";
+import { cycleSpellingExtension } from "./cycleSpellingExtensions.js";
 
 export const EL_LEARN_SECTION_IDS = [
   "overview",
@@ -1250,6 +1251,52 @@ function applyLongVowelTeaching(cycle, lesson) {
   };
 }
 
+function addSpellingExtension(cycle, extension) {
+  const { sections, dailyFlow } = cycle;
+  const cards = extension.spellings.map(card => ({
+    ...card,
+    grapheme: card.display,
+    sound: card.soundLabel,
+    examples: card.words,
+    articulation: `Say ${card.words[0]} slowly. Listen for ${card.soundLabel}.`,
+    childExplanation: `Look for ${card.display} in ${card.words[0]}.`,
+    teacherScript: card.baseWords
+      ? `Read ${card.baseWords[card.words[0]]}, add ${card.display}, then read ${card.words[0]}.`
+      : `Say ${card.words[0]}. Point to ${card.display} and find it in the other examples.`,
+    formation: [`Write ${card.words[1]}. Circle ${card.display}.`]
+  }));
+  const firstReviewDay = dailyFlow.findIndex(item => item.day === "Wednesday");
+  const extensionDay = {
+    day: cards[0].day,
+    focus: extension.topic,
+    lessonType: "spelling-pattern",
+    description: extension.goal
+  };
+  return {
+    ...cycle,
+    title: `Cycle ${cycle.cycleNumber}: ${extension.cycleTitle}`,
+    dailyFlow: [...dailyFlow.slice(0, firstReviewDay), extensionDay, ...dailyFlow.slice(firstReviewDay)],
+    sections: {
+      ...sections,
+      overview: { ...sections.overview, goals: [...sections.overview.goals, extension.goal] },
+      letterLearning: { ...sections.letterLearning, cards: [...sections.letterLearning.cards, ...cards] },
+      decoding: {
+        ...sections.decoding,
+        chains: [...sections.decoding.chains, ...cards.map(card => ({ start: card.display, steps: card.words }))]
+      },
+      writing: {
+        ...sections.writing,
+        wordWriting: [...sections.writing.wordWriting, ...cards.map(card => `Write ${card.words[0]}. Keep ${card.display} together.`)]
+      },
+      worksheets: {
+        ...sections.worksheets,
+        templates: [...sections.worksheets.templates, "Sound spelling practice"]
+      }
+    },
+    searchText: [cycle.searchText, extension.topic, ...cards.flatMap(card => [card.spelling, ...card.words])].join(" ").toLowerCase()
+  };
+}
+
 function buildCycle(seed) {
   const focusLetters = (seed.focusLetters || []).map(normalizeLetter);
   const reviewLetters = (seed.reviewLetters || []).map(normalizeLetter);
@@ -1282,7 +1329,9 @@ function buildCycle(seed) {
   // Existing review games and saved check evidence still use focusLetters.
   // The long-vowel section supplies the teaching sequence and examples.
   const lesson = longVowelCycle(cycle.cycleNumber);
-  const safeCycle = makeChildFacingTextSafe(lesson ? applyLongVowelTeaching(cycle, lesson) : applyPriorityCycleContent(cycle));
+  const extension = cycleSpellingExtension(cycle.cycleNumber);
+  const teachingCycle = lesson ? applyLongVowelTeaching(cycle, lesson) : applyPriorityCycleContent(cycle);
+  const safeCycle = makeChildFacingTextSafe(extension ? addSpellingExtension(teachingCycle, extension) : teachingCycle);
   // Child-safe variant labels and media identifiers survive the prose sanitizer.
   // Exact sound notation belongs to the private Present media manifest.
   for (const card of safeCycle.focusLetters) if (card.spelling === "th") {
