@@ -75,7 +75,7 @@ test('children can find every cycle, read all questions, retry and return to Boo
  await page.getByRole('button',{name:'← Back to Guided Reading',exact:true}).click();await expect(page.getByRole('heading',{name:'Books',exact:true})).toBeVisible();
 });
 
-for(const [width,height] of [[320,568],[568,320],[768,1024],[1024,768],[1920,1080]])test(`Cycle Shorts reading and projector fit at ${width}x${height}`,async({page})=>{
+for(const [width,height] of [[320,568],[568,320],[768,1024],[1024,768],[1280,720],[1920,1080]])test(`Cycle Shorts reading and projector fit at ${width}x${height}`,async({page})=>{
  test.setTimeout(180000);await page.setViewportSize({width,height});
  await openLibrary(page);
  let stage=await openShort(page,CYCLE_SHORTS[22]);
@@ -93,9 +93,9 @@ for(const [width,height] of [[320,568],[568,320],[768,1024],[1024,768],[1920,108
  await stage.getByRole('button',{name:'All Cycle Shorts',exact:true}).click();
  // A fixed, authored canvas intentionally scales for the projector. Check all
  // story/question views against its true content region, including longest texts.
- // All manuscripts exercise the fixed canvas at tablet size. Other viewports
- // repeat the shortest and longest representative texts against native controls.
- const manuscripts=width===1024?CYCLE_SHORTS:[CYCLE_SHORTS[0],CYCLE_SHORTS[11],CYCLE_SHORTS[13],CYCLE_SHORTS[22],CYCLE_SHORTS[26]];
+ // Check every story on the full projector and tablet layouts, plus a
+ // representative range on smaller displays. Cycle 16 has a wide comic strip.
+ const manuscripts=[1024,1920].includes(width)?CYCLE_SHORTS:[0,11,13,15,22,26].map(index=>CYCLE_SHORTS[index]);
  for(const p of manuscripts){
   const deck=buildCyclePresentation(`cycle-${p.cycleNumber}`,{day:'friday',startIndex:buildCyclePresentation(`cycle-${p.cycleNumber}`,{day:'friday'}).slideCount-4});
   await page.route('**/cycle-shorts-deck',route=>route.fulfill({contentType:'text/html',body:deck.html}));
@@ -105,7 +105,16 @@ for(const [width,height] of [[320,568],[568,320],[768,1024],[1024,768],[1920,108
    const image=active.locator('.p-short-picture');await expect(image).toBeVisible();
    await expect.poll(()=>image.evaluate(el=>el.complete&&el.naturalWidth>0)).toBe(true);
    if(i){await expect(active.locator('.p-answer')).toBeHidden();await active.locator('[data-reveal-toggle]').click();await expect(active.locator('.p-answer')).toBeVisible();await expect(active.locator('.p-answer')).toHaveCSS('opacity','1');await expect(active.locator('.p-answer')).toContainText(p.questions[i-1].answer);}
-   const outside=await active.evaluate(el=>{const r=el.getBoundingClientRect();return [...el.querySelectorAll('p,h2,h3,li,button,img')].filter(n=>n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden').filter(n=>{const b=n.getBoundingClientRect();return b.bottom>r.bottom+1||b.right>r.right+1||b.left<r.left-1;}).map(n=>n.textContent);});
+   if(p.cycleNumber===16&&width>=1024){
+    const coverage=await image.evaluate(el=>{
+     const box=el.getBoundingClientRect(),slide=el.closest('.slide').getBoundingClientRect();
+     const paintedWidth=Math.min(box.width,box.height*el.naturalWidth/el.naturalHeight);
+     return paintedWidth/slide.width;
+    });
+    const minimumCoverage=width===1024?0.8:i?0.65:0.75;
+    expect(coverage,`Cycle 16 painted comic width on view ${i}`).toBeGreaterThanOrEqual(minimumCoverage);
+   }
+   const outside=await active.evaluate((el,projector)=>{const r=el.getBoundingClientRect();return [...el.querySelectorAll('p,h2,h3,li,button,img')].filter(n=>n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden').filter(n=>{const b=n.getBoundingClientRect();return (projector&&b.top<r.top-1)||b.bottom>r.bottom+1||b.right>r.right+1||b.left<r.left-1;}).map(n=>n.textContent);},width>=1280);
    expect(outside,`${p.id} view ${i}`).toEqual([]);
    if(p.cycleNumber===12&&i===0)await page.screenshot({path:`${out}/story-cycle-12-${width}x${height}.png`});
    if([12,23].includes(p.cycleNumber)&&i===1)await page.screenshot({path:`${out}/projector-cycle-${p.cycleNumber}-${width}x${height}.png`});
