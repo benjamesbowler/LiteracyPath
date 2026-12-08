@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { getRuntimeGuidedReadingBooks } from "../../src/utils/guidedReading/runtimeBooks.js";
 import { tokenizeReadingText } from "../../src/utils/guidedReading/textMetrics.js";
+import { STUDENT_BOOK_TITLE_AUDIO } from "../../src/data/generated/studentBookTitleAudio.generated.js";
+import { normalizeLedaAudioText } from "../../src/data/normalizeLedaAudioText.js";
 
 test.skip(({ browserName, hasTouch }) => browserName !== "webkit" || !hasTouch,
   "Run npm run check:ipad-workflows for WebKit touch emulation.");
@@ -55,6 +57,59 @@ test("child title search accepts either apostrophe and keeps the printed title",
     await show.tap();
     await expect(page.locator(".kg-book-card .kg-book-title")).toHaveText(title);
   }
+});
+
+test("Books speaks its recommended title, restarts on repeat and stops on exit", async ({ page }) => {
+  await page.addInitScript(() => {
+    const originalPlay = HTMLMediaElement.prototype.play;
+    window.shelfPlaybacks = [];
+    HTMLMediaElement.prototype.play = function (...args) {
+      window.shelfPlaybacks.push({ element: this, path: new URL(this.src || location.href).pathname });
+      return originalPlay.apply(this, args);
+    };
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Try for free", exact: true }).tap();
+  await page.getByRole("button", { name: "Start playing", exact: true }).tap();
+  const chooser = page.getByRole("dialog", { name: "Choose your Little Literacy Guide" });
+  if (await chooser.isVisible()) await chooser.getByRole("button", { name: "Fluff Bob and Nan" }).tap();
+  const nav = page.getByRole("navigation", { name: "Where to go" });
+  await nav.getByRole("button", { name: "Books", exact: true }).tap();
+  const panel = page.locator(".kg-continue");
+  const hear = panel.getByRole("button", { name: "Hear this" });
+  const title = await panel.locator("h2").innerText();
+  const titlePath = STUDENT_BOOK_TITLE_AUDIO[normalizeLedaAudioText(title)];
+  expect(titlePath).toBeTruthy();
+  const startedTitles = () => page.evaluate(path => window.shelfPlaybacks.filter(
+    item => item.path === path && item.element.currentSrc.endsWith(path)
+      && item.element.currentTime > 0 && !item.element.paused
+  ).length, titlePath);
+
+  await hear.tap();
+  await expect.poll(startedTitles, { intervals: [50, 100] }).toBe(1);
+  await hear.tap();
+  await expect.poll(() => page.evaluate(path =>
+    window.shelfPlaybacks.find(item => item.path === path).element.paused, titlePath)).toBe(true);
+  await expect.poll(startedTitles, { intervals: [50, 100] }).toBe(1);
+  const titlePlays = () => page.evaluate(path => window.shelfPlaybacks.filter(item => item.path === path).length, titlePath);
+  await expect.poll(titlePlays).toBe(2);
+  await nav.getByRole("button", { name: "Home", exact: true }).tap();
+  const stopped = () => page.evaluate(path => window.shelfPlaybacks
+    .filter(item => item.path === path).every(item => item.element.paused), titlePath);
+  await expect.poll(stopped).toBe(true);
+
+  await nav.getByRole("button", { name: "Books", exact: true }).tap();
+  await hear.tap();
+  await expect.poll(startedTitles, { intervals: [50, 100] }).toBe(1);
+  // The React button handler runs before this document listener. The reader
+  // may still be downloading, but tapping it must silence the shelf at once.
+  await page.evaluate(path => document.addEventListener("click", () => {
+    window.shelfStoppedAtReaderTap = window.shelfPlaybacks.filter(item => item.path === path)
+      .every(item => item.element.paused);
+  }, { once: true }), titlePath);
+  await panel.getByRole("button", { name: "Start reading", exact: true }).tap();
+  expect(await page.evaluate(() => window.shelfStoppedAtReaderTap)).toBe(true);
+  await expect(page.getByRole("region", { name: `${title} full-screen reader` })).toBeVisible();
 });
 
 test("guest Books reader controls support touch, keyboard and return to the shelf", async ({ page }, info) => {

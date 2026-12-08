@@ -35,7 +35,3 @@ export function homeHeroInstruction(cardState) {
   if (cardState?.label === "Continue") return STUDENT_HOME_COPY.continue;
   return STUDENT_HOME_COPY.start;
 }
-
-export function studentBookPanelAudioText(resuming, title) {
-  return `${resuming ? "You stopped here." : "Start here."} ${title}.`;
-}

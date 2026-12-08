@@ -10,8 +10,7 @@ import { PROJECTS } from '../demos/sound-seekers/src/chapter/content.js';
 import {
   STUDENT_HOME_ACTIVITY_TITLES,
   STUDENT_HOME_COPY,
-  homeHeroInstruction,
-  studentBookPanelAudioText
+  homeHeroInstruction
 } from "../src/copy/studentNavigationCopy.js";
 import {
   STUDENT_RAIL_HOME,
@@ -41,8 +40,7 @@ export const STUDENT_LOGIN_VOICE_LINES = Object.freeze({
 
 // Enumerate the exact strings passed to speakStudentRailLabel. Full book and
 // learning data are build-time inputs only; none enter the student shell.
-// Include both shelf states and every title, stop and cycle so adding a long
-// recorded phrase works without widening a hand-picked/length-filtered list.
+// Separate title recordings are built by generateStudentSupportAudio --book-titles.
 export function getStudentNavigationAudioTexts() {
   const bookTitles = [...new Set(guidedReadingBooks.map(book => book.title))];
   const gameTitles = [...new Set(GAME_LIST.map(game => game.title))];
@@ -66,11 +64,7 @@ export function getStudentNavigationAudioTexts() {
     ...elSkillsBlockCycles.filter(cycle => cycle.cycleNumber)
       .map(cycle => STUDENT_HOME_COPY.mapStop(cycle.cycleNumber)),
     ...[...bookTitles, STUDENT_HOME_COPY.fallbackBookTitle].map(STUDENT_HOME_COPY.bookStop),
-    ...[...gameTitles, STUDENT_HOME_COPY.fallbackGameTitle].map(STUDENT_HOME_COPY.gameStop),
-    ...bookTitles.flatMap(title => [
-      studentBookPanelAudioText(false, title),
-      studentBookPanelAudioText(true, title)
-    ])
+    ...[...gameTitles, STUDENT_HOME_COPY.fallbackGameTitle].map(STUDENT_HOME_COPY.gameStop)
   ])];
 }
 
