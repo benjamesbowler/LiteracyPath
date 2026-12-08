@@ -2,11 +2,12 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
-import { COHORTS, STATIC_HEADERS } from '../infra/shared-media/protocol.mjs';
+import { cohortsForVersion, STATIC_HEADERS } from '../infra/shared-media/protocol.mjs';
 import { planSharedMedia, stageSharedMedia, verifyPublishedMedia } from './lib/sharedMediaPublisher.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const plan = await planSharedMedia({ distRoot: path.join(root, 'dist'), publicRoot: path.join(root, 'public') });
+const COHORTS = cohortsForVersion(3);
+const plan = await planSharedMedia({ distRoot: path.join(root, 'dist'), publicRoot: path.join(root, 'public'), schemaVersion: 3 });
 const summary = { files: plan.files.length, bytes: plan.bytes, local: plan.retained,
   cohorts: Object.fromEntries(COHORTS.map(cohort => [cohort, { files: plan.cohorts[cohort].files.length, bytes: plan.cohorts[cohort].bytes }])) };
 console.log('[free static media]', JSON.stringify(summary));
@@ -29,7 +30,7 @@ if (process.argv.includes('--publish') || verifyOnly) {
     }
   } else await stageSharedMedia(plan, staging);
   const receipt = verifyOnly ? JSON.parse(await fs.readFile(path.join(staging, 'candidate.json'), 'utf8'))
-    : { schemaVersion: 2, provider: 'cloudflare-static-free', enabled: true, cohorts: {} };
+    : { schemaVersion: 3, provider: 'cloudflare-static-free', enabled: true, cohorts: {} };
   for (const cohort of verifyOnly ? [] : COHORTS) {
     const name = `literacy-media-${cohort}`;
     // Assets-only deployments never enable an R2, KV, D1 or paid compute service.

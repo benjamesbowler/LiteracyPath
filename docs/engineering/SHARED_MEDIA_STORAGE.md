@@ -90,3 +90,21 @@ This receipt stays outside `dist`. Upload-input savings are separate from served
 output and from Vercel's reported Deployment Storage; do not report them as billed
 quota savings. New or changed media stays local until separately published and
 fully verified under the process above.
+
+## Version 3 storage boundary
+
+Version 2 receipts remain supported for retained deployments. Version 3 uses six
+collections: words, speech, stories, readers, app and art. Reader assets use the
+`/guided-reading/` prefix; emitted client assets use `/assets/`. Both retain the
+same canonical browser URLs, filesystem precedence and private-header removal.
+Each collection still has the 19,000-file and 25 MiB per-file guards. Publication
+must verify every served byte before the candidate receipt is activated.
+
+Normal version 3 builds fail if final served output exceeds 150,000,000 bytes.
+Refresh verified static collections before releasing new growth. Full-media
+preparation is permitted locally, but fails when VERCEL is set so it cannot ship
+as an oversized production build. This guards output size per release; it does
+not by itself bound the number of retained deployments or erase existing usage.
+Preserve the live site, active previews and at least three prior production
+rollbacks when reviewing retention. Never remove immutable versions still used
+by retained releases.

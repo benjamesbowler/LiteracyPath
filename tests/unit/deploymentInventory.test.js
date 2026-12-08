@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { prepareDeploymentInventory } from '../../tools/lib/deploymentInventory.mjs';
+import { prepareDeploymentInventory, assertDeploymentBudget } from '../../tools/lib/deploymentInventory.mjs';
 
 test('deployment omits atomic audio scratch only; playback, offline files and source survive', async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'lp-deployment-inventory-'));
@@ -51,4 +51,12 @@ test('Vercel input filtering retains production lineage receipts while excluding
     const ignored = execFileSync('git', ['-C', root, 'check-ignore', '--no-index', '--stdin'], { input: [...required, ...excluded].join('\n')+'\n', encoding: 'utf8' }).trim().split('\n');
     assert.deepEqual(ignored, excluded);
   } finally { await fs.rm(root, { recursive: true, force: true }); }
+});
+
+
+test('release budget fails closed at 150 MB and full-media preparation cannot ship on Vercel', () => {
+  assert.doesNotThrow(() => assertDeploymentBudget({ bytes: 150_000_000, schemaVersion: 3 }));
+  assert.throws(() => assertDeploymentBudget({ bytes: 150_000_001, schemaVersion: 3 }), /150 MB storage budget/);
+  assert.doesNotThrow(() => assertDeploymentBudget({ bytes: 5e9, schemaVersion: 3, prepare: true }));
+  assert.throws(() => assertDeploymentBudget({ bytes: 5e9, schemaVersion: 3, prepare: true, vercel: true }), /cannot run in a Vercel deployment/);
 });

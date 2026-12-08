@@ -1,4 +1,4 @@
-import { COHORTS, MEDIA_ROOTS, validateRelease } from '../../infra/shared-media/protocol.mjs';
+import { cohortsForVersion, rootsForVersion, validateRelease } from '../../infra/shared-media/protocol.mjs';
 import { getTransformedRoutes } from '@vercel/routing-utils';
 
 export function sharedMediaVercelConfig(base, release) {
@@ -9,9 +9,10 @@ export function sharedMediaVercelConfig(base, release) {
     '^(/audio/production/en-US/isolated_word/.*)$',
     '^(/audio/production/en-US/(?:assessment_prompt|assessment_passage|instruction)/.*)$',
     '^(/audio/production/en-US/(?:guided_page|supplemental|story_page|comprehension)/.*)$',
-    `^(/(?:${MEDIA_ROOTS.join('|')})/.*)$`
+    ...(release.schemaVersion === 3 ? ['^(/guided-reading/.*)$', '^(/assets/.*)$'] : []),
+    `^(/(?:${rootsForVersion(release.schemaVersion).join('|')})/.*)$`
   ];
-  const mediaRoutes = COHORTS.map((cohort, index) => ({
+  const mediaRoutes = cohortsForVersion(release.schemaVersion).map((cohort, index) => ({
     src: patterns[index], dest: `${release.cohorts[cohort].origin}$1`,
     transforms: ['cookie', 'authorization', 'x-vercel-protection-bypass', 'x-forwarded-for', 'x-real-ip', 'forwarded', 'true-client-ip']
       .map(key => ({ type: 'request.headers', op: 'delete', target: { key } }))
