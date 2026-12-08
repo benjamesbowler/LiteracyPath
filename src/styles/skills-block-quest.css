@@ -1598,6 +1598,10 @@
   box-shadow: 0 7px 0 #18263E, inset 0 0 0 3px #fff7da;
 }
 
+.skills-block-quest .am-context-spelling {
+  font-size: clamp(28px, 5vw, 44px);
+}
+
 .skills-block-quest .am-sound-choice__tile:focus-visible {
   outline: 5px solid #245f85;
   outline-offset: 5px;

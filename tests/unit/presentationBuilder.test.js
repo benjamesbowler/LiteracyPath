@@ -5,6 +5,8 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import { elSkillsBlockCycles } from '../../src/data/elSkillsBlockCycles.js';
 import { longVowelCycle } from '../../src/data/longVowelCycles.js';
+import { cycleSpellingExtension } from '../../src/data/cycleSpellingExtensions.js';
+import { graphemeAudioPath, wordAudioPath } from '../../src/components/elQuest/elQuestEngine.js';
 import { getApprovedPhonemeAudioPath } from '../../src/data/approvedPhonemeAudio.js';
 import { worldForCycle } from '../../src/utils/palWorlds.js';
 import { bookCharacterAsset } from '../../src/components/quest/bookCharacterAvatar.js';
@@ -104,6 +106,39 @@ test('long-vowel lessons model all spellings, then practise reading and building
   const mondayU = buildCyclePresentation('cycle-19', { day: 'monday' });
   assert.match(mondayU.html, /as in cube or flute/);
   assert.doesNotMatch(mondayU.html.match(/class="slide p-long-vowel-focus"[\s\S]*?<\/section>/)[0], /Hear the vowel sound/);
+});
+
+test('later spelling extensions teach each pattern after the core and practise every pattern through Friday', () => {
+  for (const number of [21, 22, 23, 24, 26]) {
+    const id = `cycle-${number}`;
+    const extension = cycleSpellingExtension(number);
+    const decks = days.map(day => buildCyclePresentation(id, { day }));
+    const [monday, tuesday, , , friday] = decks;
+    assert.ok(!monday.manifest.slides.some(slide => slide.construct === 'spelling-extension'), id);
+    const focus = tuesday.manifest.slides.filter(slide => slide.construct === 'spelling-extension');
+    assert.equal(focus.length, 1, id);
+    assert.equal(focus[0].target, extension.topic, id);
+    assert.deepEqual(tuesday.lessonPlan.extensionSpellings, extension.spellings.map(card => card.spelling));
+    assert.ok(decks.slice(2).every(deck => !deck.manifest.slides.some(slide => slide.construct === 'spelling-extension')));
+    assert.deepEqual(friday.lessonPlan.newGraphemes, []);
+    const weekly = friday.manifest.slides.find(slide => slide.construct === 'weekly-retrieval');
+    for (const { spelling, display, words, audioKey } of extension.spellings) {
+      const sound = graphemeAudioPath(audioKey);
+      assert.ok(sound && tuesday.html.includes(`data-play="${sound}"`), `${id}: ${display} has a sound cue`);
+      assert.ok(tuesday.html.includes(`data-vowel-spelling="${spelling}"`), id);
+      for (const word of words) {
+        const audio = wordAudioPath(word);
+        assert.ok(audio && tuesday.html.includes(`data-play="${audio}"`), `${id}: ${word} has a recorded model`);
+      }
+      assert.ok(decks.slice(1).some(deck => deck.manifest.slides.some(slide =>
+        slide.construct === 'decoding' && slide.patternFocus === display && words.includes(slide.target)
+      )), `${id}: ${display} is practised`);
+      assert.ok(weekly.reviewItems.some(item => item.target === spelling && words.includes(item.anchorWord)), id);
+    }
+    assert.ok(friday.manifest.slides.some(slide => slide.construct === 'decoding' && slide.priority === 'extra'
+      && extension.spellings.some(card => slide.patternFocus === card.display && card.words.includes(slide.target))), id);
+  }
+  assert.match(buildCyclePresentation('cycle-23', { day: 'tuesday' }).html, /sing<mark>ing<\/mark>/);
 });
 
 test('wide uppercase/lowercase sound glyphs fit their circle',()=>{

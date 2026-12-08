@@ -15,6 +15,10 @@ export function isAdventureHighFrequencyWordRound(round) {
   return round.mechanicId === "sightWordChoice" && round.targetKind === "high_frequency_word";
 }
 
+export function isAdventureContextSpellingRound(round) {
+  return round?.variant === "longVowelSpelling" || round?.variant === "cycleExtensionSpelling";
+}
+
 const MULTI_LETTER_GRAPHEMES = Object.freeze([
   "sh", "ch", "th", "wh", "ck", "ng", "ff", "ss", "zz", "ll"
 ]);

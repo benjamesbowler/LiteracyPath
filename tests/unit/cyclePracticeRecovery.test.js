@@ -91,5 +91,21 @@ test("the long-vowel revision restarts only affected unfinished decks and keeps 
     const frozen = restoreCyclePracticeSession({ ...saved, pendingAttempt }, freshSession(), activityRevision);
     assert.equal(frozen.pendingAttempt, pendingAttempt);
   }
-  assert.equal(restoreCyclePracticeSession(saved, freshSession(), cycleActivityRevision(21)), saved);
+  assert.equal(restoreCyclePracticeSession(saved, freshSession(), cycleActivityRevision(25)), saved);
+});
+
+test("later spelling weeks restart only their affected unfinished plans, preserving earlier long-vowel attempts", () => {
+  const saved = { ...freshSession(), activityRevision: CYCLE_ACTIVITY_REVISION, practiceIndex: 11 };
+  const earlier = { ...saved, activityRevision: cycleActivityRevision(19) };
+  assert.equal(restoreCyclePracticeSession(earlier, freshSession(), cycleActivityRevision(19)), earlier);
+  assert.equal(restoreCyclePracticeSession(saved, freshSession(), cycleActivityRevision(27)), saved);
+  for (const cycleNumber of [21, 22, 23, 24, 26]) {
+    const activityRevision = cycleActivityRevision(cycleNumber);
+    const restored = restoreCyclePracticeSession(saved, freshSession(), activityRevision);
+    assert.notEqual(activityRevision, CYCLE_ACTIVITY_REVISION);
+    assert.equal(restored.practiceIndex, 0);
+    assert.equal(restored.previousContentSession, saved);
+    const pendingAttempt = Object.freeze({ attemptId: 'previous-pending-save' });
+    assert.equal(restoreCyclePracticeSession({ ...saved, pendingAttempt }, freshSession(), activityRevision).pendingAttempt, pendingAttempt);
+  }
 });

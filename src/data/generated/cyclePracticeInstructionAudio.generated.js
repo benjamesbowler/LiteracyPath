@@ -69,6 +69,7 @@ export const CYCLE_PRACTICE_INSTRUCTION_AUDIO = Object.freeze({
   "listen. tap the picture that rhymes with this word": "/audio/production/en-US/instruction/listen-tap-the-picture-that-rhymes-with-this-word-638e785986.mp3",
   "listen. tap the picture that starts with this sound": "/audio/production/en-US/instruction/listen-tap-the-picture-that-starts-with-this-sound-231acf53cb.mp3",
   "listen. tap the picture with this ending": "/audio/production/en-US/instruction/listen-tap-the-picture-with-this-ending-803bdc00f0.mp3",
+  "listen. tap the spelling in the word": "/audio/production/en-US/instruction/listen-tap-the-spelling-in-the-word-bc4cff50a9.mp3",
   "listen. tap the word": "/audio/production/en-US/instruction/listen-tap-the-word-397d7924c5.mp3",
   "listen. toothbrush. take away brush. tap what is left": "/audio/production/en-US/instruction/listen-toothbrush-take-away-brush-tap-what-is-left-9d97be84c4.mp3",
   "listen. toothbrush. take away tooth. tap what is left": "/audio/production/en-US/instruction/listen-toothbrush-take-away-tooth-tap-what-is-left-77ce6290d4.mp3",
@@ -1601,6 +1602,18 @@ export const CYCLE_PRACTICE_AUDIO_METADATA = Object.freeze({
     "reused": false,
     "sha256": "d58f6df8dde5c7348242d026889db42ee5e6324237d8adb18056459586455205",
     "durationSeconds": 3.299342,
+    "humanListening": "unknown"
+  },
+  "listen. tap the spelling in the word": {
+    "text": "Listen. Tap the spelling in the word.",
+    "role": "instruction",
+    "audio": "/audio/production/en-US/instruction/listen-tap-the-spelling-in-the-word-bc4cff50a9.mp3",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "reused": false,
+    "sha256": "9fd68245ed5410c6f37f9ee8401a34a7ea99edc609671d387ae99ca43b5c58a8",
+    "durationSeconds": 3.125329,
     "humanListening": "unknown"
   },
   "listen. tap the word": {

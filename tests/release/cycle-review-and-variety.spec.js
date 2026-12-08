@@ -129,3 +129,15 @@ test("Adventure Map practises a long vowel in a real written word", async ({ pag
   await correct.click();
   await expect(page.getByText(`${answer} spells the vowel sound in ${word}.`, { exact: true }).first()).toBeVisible();
 });
+
+test("Adventure Map practises the -tion ending in Cycle 26", async ({ page }) => {
+  await page.goto("/preview/child-surfaces.html?surface=adventure-map&quest=cycle-26&station=pattern&motion=reduced");
+  const ending = page.getByRole("region", { name: "Choose the word ending" });
+  const model = ending.locator(".am-simple-target-letters");
+  await expect(model).toHaveText(/^(action|station|motion)$/);
+  const word = await model.textContent();
+  const spelling = ending.getByRole("button", { name: "-tion", exact: true });
+  await expect(spelling).toBeEnabled();
+  await spelling.click();
+  await expect(page.locator(".adventure-round-frame__feedback")).toHaveText(`${word} ends with -tion.`);
+});
