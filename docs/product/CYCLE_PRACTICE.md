@@ -85,12 +85,14 @@ visible caption come from `cyclePracticeAudioScripts.js` and its generated
 Leda manifest. No device speech synthesis or live generation service is used.
 Children can respond while narration plays, or continue if it cannot play. Replay remains available without a launch card or a listen-first gate. Actual audio delivery is retained: an early response never fabricates delivered-audio evidence or an independent listening score. Loaded pictures remain necessary for picture-based responses; a picture that fails or stalls for 15 seconds offers Reload pictures without adding an attempt or erasing accepted word parts.
 
-Responses validate automatically. Practice errors remain on the same item,
-name the selected picture when appropriate, replay the learning cue, and give
-another attempt. Repeated errors reveal a teaching hint; subsequent attempts
-remain marked supported. Correct responses receive spoken and visual feedback
-before automatic advancement. Duplicate taps cannot create extra records.
-Accepted word-building letters survive a wrong next letter, pause and replay.
+Responses validate automatically. In picture, spelling and word-building
+practice, a first error is saved with the pupil’s answer. The pupil works
+through an example and tries a fresh question on the same skill when one is
+available. The record identifies this work as supported. In word building,
+the first response includes the letters the pupil placed before the error.
+Pausing and resuming preserves letters already placed on an open word.
+Correct responses receive spoken and visual feedback before the next turn.
+Repeated taps create a single response.
 Completed sorting pictures sit on a separate shelf below each sound basket,
 clear of its permanent letter and speaker. In Cycle Check, an incorrect first
 classification stays in the record while the shelf shows the corrected match.
