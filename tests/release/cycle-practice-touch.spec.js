@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { elSkillsBlockCycles } from '../../src/data/elSkillsBlockCycles.js';
 import { buildCyclePlan, cycleStorageKey } from '../../src/components/cycle-practice/cyclePracticeState.js';
-import { cycleActivityRevision, CYCLE_ACTIVITY_REVISION, CYCLE_PRACTICE_VERSION } from '../../src/policy/cyclePracticePolicy.js';
+import { cycleActivityRevision, CYCLE_ACTIVITY_REVISION, CYCLE_CHECK_REVISION, CYCLE_PRACTICE_VERSION } from '../../src/policy/cyclePracticePolicy.js';
 import { mkdir } from 'node:fs/promises';
 import { createCycleTraceModel } from '../../src/components/cycle-practice/cycleTraceRules.js';
 
@@ -16,8 +16,8 @@ async function start(page, cycle, match, { duration = 8, mode = 'practice', expe
   const index = rounds.findIndex(match);
   expect(index).toBeGreaterThanOrEqual(0);
   const key = cycleStorageKey(scope, 'preview', cycle.id);
-  await page.addInitScript(({ key, index, duration, mode, revision, version, blockedClip, practiceSeconds }) => {
-    localStorage.setItem(key, JSON.stringify({ version, activityRevision: revision, mode, practiceIndex: index, assessmentIndex: index,
+  await page.addInitScript(({ key, index, duration, mode, revision, checkRevision, version, blockedClip, practiceSeconds }) => {
+    localStorage.setItem(key, JSON.stringify({ version, activityRevision: revision, checkRevision, mode, practiceIndex: index, assessmentIndex: index,
       pass: 0, assessmentRecords: [], practiceRecords: [], attempts: 0, earnedCount: 0, paused: false,
       pendingAttempt: null, result: null, attemptId: 'cycle-touch-audit', startedAt: '2026-09-09T01:00:00Z',
       clock: { activePracticeSeconds: practiceSeconds, sessionElapsedSeconds: practiceSeconds, checkSeconds: 0 } }));
@@ -36,6 +36,7 @@ async function start(page, cycle, match, { duration = 8, mode = 'practice', expe
       pause() { clearTimeout(this.timer); this.paused = true; window.__touchAudio.active.delete(this.id); }
     };
   }, { key, index, duration, mode, revision: priorSpellingRevision || cycleActivityRevision(cycle.cycleNumber), version: CYCLE_PRACTICE_VERSION,
+    checkRevision: mode === 'assessment' ? CYCLE_CHECK_REVISION : undefined,
     blockedClip: blockTargetAudio ? rounds[index].audio : "", practiceSeconds: priorSpellingRevision ? 640 : 0 });
   page.on('pageerror', error => { throw error; });
   await page.goto(`/preview/child-surfaces.html?surface=cycle-practice&cycle=${cycle.id}&motion=reduced`, { waitUntil: 'domcontentloaded' });
