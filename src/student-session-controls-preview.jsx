@@ -8,6 +8,9 @@ import "./styles/student-sessions.css";
 import { StudentSessionBar } from "./components/student-sessions/StudentSessionBar.jsx";
 import { StudentSessionSetupDialog } from "./components/student-sessions/StudentSessionSetupDialog.jsx";
 import { STUDENT_FOCUS_TARGETS } from "./policy/studentFocusTargets.js";
+import { useStudentFocusSessionHost } from "./hooks/useStudentFocusSessionHost.js";
+import { TeacherFocusCompletion } from "./components/teacher/sessions/TeacherReadingSessionStrip.jsx";
+import { TeacherFocusResultsPage } from "./components/teacher/sessions/TeacherFocusResultsPage.jsx";
 
 const STUDENTS = [
   { id: "student-a", name: "Amina", symbol_password: ["sun", "tree", "fish"] },
@@ -132,4 +135,36 @@ export function StudentSessionControlsPreview() {
   );
 }
 
-createRoot(document.getElementById("root")).render(<StudentSessionControlsPreview />);
+const receiptClient = {
+  async call(name, args) {
+    const response = await fetch(`/fixture/focus-session/${name}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(args)
+    });
+    if (!response.ok) throw new Error("Fixture receipt unavailable");
+    return { data: await response.json() };
+  }
+};
+
+function FocusReceiptPreview() {
+  const [sessionId, setSessionId] = useState(() => new URLSearchParams(window.location.hash.slice(1)).get("focusSession"));
+  const host = useStudentFocusSessionHost({ client: receiptClient, teacherId: "teacher-preview" });
+
+  function openResults(id) {
+    window.history.replaceState(null, "", id ? `#focusSession=${id}` : window.location.pathname + window.location.search);
+    setSessionId(id);
+  }
+
+  if (sessionId) return <TeacherFocusResultsPage client={receiptClient} sessionId={sessionId} teacherId="teacher-preview"
+    classId="class-preview" className="Maple Class" students={STUDENTS} onBack={() => openResults(null)} />;
+
+  return <main>
+    <StudentSessionBar session={host.session} members={host.members} students={STUDENTS} onEnd={host.end} />
+    <TeacherFocusCompletion completed={host.lastCompleted} onOpenResults={session => openResults(session.id)} onDismiss={host.dismissCompleted} />
+  </main>;
+}
+
+createRoot(document.getElementById("root")).render(PREVIEW_PARAMS.has("focusReceipt")
+  ? <FocusReceiptPreview />
+  : <StudentSessionControlsPreview />);

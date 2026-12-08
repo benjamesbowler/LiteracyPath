@@ -299,6 +299,8 @@
 }
 .cycle-choice-play--letterMatch .cycle-vowel-model {min-width:0;gap:10px;}
 .cycle-vowel-word {font:750 clamp(28px,5vw,60px)/1.25 var(--lp-font-reading);overflow-wrap:anywhere;}
+.cycle-spelling-gap { display: inline-block; width: 1em; margin-inline: .1em; border-bottom: .08em solid currentColor; }
+.cycle-practice-page .cycle-spelling-word-help { min-height: var(--kg-physical-hit, 56px); padding-inline: 12px; }
 .cycle-vowel-choices .cycle-choice-wrap {min-width:0;}
 .cycle-practice-page .cycle-vowel-choices .cycle-answer {font-size:clamp(23px,4vw,58px);padding-inline:6px;}
 

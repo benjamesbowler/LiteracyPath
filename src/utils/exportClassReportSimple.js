@@ -65,7 +65,8 @@ function bySeverity(left, right) {
 export function buildWhoNeedsYou(model = {}) {
   return (model.studentRows || [])
     .map(student => {
-      const scored = Number(student.totalQuestions ?? student.savedAnswers ?? 0);
+      const scored = student.currentEvidence?.scored ?? student.totalQuestions ?? student.savedAnswers ?? 0;
+      const accuracy = student.currentEvidence ? student.currentEvidence.accuracy : student.accuracy;
       const sufficiency = evaluateEvidenceSufficiency(scored);
       return {
         student: student.studentName || "Unnamed",
@@ -75,9 +76,7 @@ export function buildWhoNeedsYou(model = {}) {
         //
         // An accuracy computed from four answers is a number, not a finding, so
         // it is suppressed entirely rather than shown with a caveat nobody reads.
-        accuracy: sufficiency.ready && Number.isFinite(Number(student.accuracy))
-          ? Number(student.accuracy)
-          : null,
+        accuracy: sufficiency.ready && Number.isFinite(accuracy) ? accuracy : null,
         focus: (student.supportSkills || []).slice(0, 3).join(", "),
         note: sufficiency.ready ? "" : sufficiency.label
       };
@@ -94,19 +93,15 @@ export function buildWhoNeedsYou(model = {}) {
  */
 export function buildClassTeachNext(model = {}) {
   const rows = (model.heatmap || [])
-    .map(skill => {
-      const scored = Number(skill.totalScoredResponses ?? skill.scoredResponses ?? 0);
-      const sufficiency = evaluateEvidenceSufficiency(scored);
-      return {
-        skill: skill.displaySkillName || skill.skillName || "",
-        area: skill.skillArea?.label || skill.skillArea || "",
-        status: canonicalStatusId(skill.classStatusId),
-        needing: Number(skill.needsSupportCount || 0) + Number(skill.developingCount || 0),
-        secure: Number(skill.masteredCount || 0),
-        ready: sufficiency.ready
-      };
-    })
-    .filter(row => row.skill && row.ready && row.needing > 0)
+    .filter(skill => skill.comparability?.comparable)
+    .map(skill => ({
+      skill: skill.displaySkillName || skill.skillName || "",
+      area: skill.skillArea?.label || skill.skillArea || "",
+      status: canonicalStatusId(skill.classStatusId),
+      needing: Number(skill.needsSupportCount || 0) + Number(skill.developingCount || 0),
+      secure: Number(skill.masteredCount || 0)
+    }))
+    .filter(row => row.skill && row.needing > 0)
     .sort((left, right) => right.needing - left.needing
       || String(left.skill).localeCompare(String(right.skill)))
     .slice(0, TEACH_NEXT_LIMIT);
@@ -116,7 +111,7 @@ export function buildClassTeachNext(model = {}) {
       skill: "Nothing stands out yet",
       area: "",
       status: REPORT_STATUS_IDS.NOT_ENOUGH_EVIDENCE,
-      whoFor: "Not enough of the class has been assessed to name a shared priority."
+      whoFor: "The current results do not show a shared teaching priority."
     }];
   }
 
@@ -135,10 +130,10 @@ function classGridRows(model = {}) {
     .map(student => ({
       label: student.studentName || "Unnamed",
       status: canonicalStatusId(student.status?.id || student.status),
-      accuracy: Number.isFinite(Number(student.accuracy)) ? Number(student.accuracy) : null,
+      accuracy: student.currentEvidence ? student.currentEvidence.accuracy : student.accuracy,
       student: student.studentName || "",
       cells: (model.heatmap || []).map(skill => {
-        const cell = (skill.learners || skill.students || [])
+        const cell = (skill.cells || skill.learners || skill.students || [])
           .find(entry => (entry.studentId || entry.id) === (student.studentId || student.id));
         return canonicalStatusId(cell?.statusId || cell?.status);
       })

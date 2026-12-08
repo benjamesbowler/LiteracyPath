@@ -130,7 +130,7 @@ test("Story Quests appears in both child navigation sources with a real story ic
   // REACHABLE and that entering it does not leave the bar with nothing lit.
   assert.match(
     appSource,
-    /onOpenStoryQuests=\{\(\)\s*=>\s*\{[\s\S]*?setAppView\(APP_VIEWS\.LEARN\)/,
+    /<StudentHomePage[\s\S]*?onOpenStoryQuests=\{openChildStoryQuests\}/,
     "the Home doorway must still open Story Quests"
   );
   assert.equal(

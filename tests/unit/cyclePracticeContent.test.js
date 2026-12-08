@@ -12,7 +12,7 @@ import {
   cycleFocusGraphemes, cycleTaughtGraphemes, cycleSoundMatches, cycleSoundsEquivalent,
   CYCLE_SOUND_WORDS, CYCLE_HFW_CONTEXTS, CYCLE_SYLLABLE_COUNTS, cyclePracticeSemanticKey, cyclePracticeReadiness,
 } from '../../src/components/cycle-practice/cyclePracticeContent.js';
-import { resolveCyclePracticeAudio } from '../../src/components/cycle-practice/cyclePracticeAudio.js';
+import { getCyclePracticeWordAudio, resolveCyclePracticeAudio } from '../../src/components/cycle-practice/cyclePracticeAudio.js';
 import { taughtCycleHighFrequencyWords } from '../../src/utils/cyclePracticeVariation.js';
 import { CYCLE_WORD_BUILD_INVENTORY, CYCLE_WORD_BUILD_IMAGE_HOLDOUTS } from '../../src/data/cycleWordBuildInventory.js';
 import { getChildWordAsset } from '../../src/data/childAssets.js';
@@ -44,7 +44,7 @@ test('every numbered cycle has six meaningful actions, all focus sounds, and its
 
 test('every authored question and picture choice uses real local media and a recorded exact instruction', () => {
   for (const cycle of cycles) for (const rows of Object.values(buildCyclePracticePools(cycle, 'media'))) for (const round of rows) {
-    if (!['longVowelSpelling', 'supplementalSpelling'].includes(round.variant)) assert.ok(exists(round.image), `${round.id}: missing image ${round.image}`);
+    if (!['longVowelSpelling', 'supplementalSpelling', 'spellingTransfer'].includes(round.variant)) assert.ok(exists(round.image), `${round.id}: missing image ${round.image}`);
     assert.ok(exists(round.audio), `${round.id}: missing word recording ${round.audio}`);
     assert.equal(round.audioRequired, true);
     const resolved = resolveCyclePracticeAudio(round);
@@ -203,6 +203,44 @@ test('later-cycle spelling turns add the new sounds alongside original practice 
         assert.equal(round.choices.filter(choice => choice.value === round.answer).length, 1);
         assert.ok(round.choices.every(choice => choice.value === round.answer || !longVowelSpellingAppearsInWord(choice.value, round.model)));
       }
+    }
+  }
+});
+
+test('later cycle spelling transfer uses fresh masked words with exact audio and stays out of Cycle Check', () => {
+  for (const cycle of cycles) {
+    const lesson = longVowelCycle(cycle.cycleNumber) || cycleSpellingExtension(cycle.cycleNumber);
+    const practice = buildCyclePracticePlan(cycle, 'spelling-transfer');
+    const transfers = practice.rounds.filter(round => round.variant === 'spellingTransfer');
+    assert.equal(transfers.length, lesson ? 2 : 0, cycle.id);
+    if (!lesson) continue;
+    const teachingExamples = lesson.spellings.flatMap(pattern => pattern.words);
+    const check = buildCyclePracticePlan(cycle, 'spelling-transfer', 0, true);
+    assert.ok(check.rounds.every(round => round.variant !== 'spellingTransfer'));
+    assert.ok(!practice.blueprint.requiredCoverageTags.includes('construct:supported_spelling_pattern_completion'));
+    const oldPass = buildCyclePracticePlan(cycle, 'spelling-transfer', 0, false, { includeSpellingTransfer: false });
+    assert.deepEqual(oldPass.rounds.map(round => round.id), practice.rounds.filter(round => round.variant !== 'spellingTransfer').map(round => round.id));
+    const records = practice.rounds.slice(0, 36).map(round => ({ semanticKey: round.semanticKey, activityCompleted: true }));
+    assert.equal(cyclePracticeReadiness(cycle, records, 1800).ready, true, cycle.id);
+    for (const round of transfers) {
+      assert.ok(!teachingExamples.includes(round.targetWord), round.id);
+      assert.equal(round.model, undefined, round.id);
+      assert.equal(round.image, '', round.id);
+      assert.equal(round.wordBeforeGap + round.answer + round.wordAfterGap, round.targetWord, round.id);
+      assert.equal(round.choices.filter(choice => choice.value === round.answer).length, 1, round.id);
+      assert.equal(round.construct, 'supported_spelling_pattern_completion');
+      assert.equal(round.checkEligible, false);
+      assert.equal(round.audio, getCyclePracticeWordAudio(round.targetWord), round.id);
+      assert.ok(exists(round.audio), round.id);
+      const audio = resolveCyclePracticeAudio(round);
+      assert.ok(exists(audio.instructionAudio), round.id);
+      assert.deepEqual(audio.targetAudio, [round.audio]);
+      const modelIndex = practice.rounds.findIndex(model => ['longVowelSpelling', 'supplementalSpelling'].includes(model.variant)
+        && model.targetGrapheme === round.targetGrapheme);
+      const transferIndex = practice.rounds.indexOf(round);
+      assert.ok(modelIndex >= 0 && transferIndex >= modelIndex + 4 && transferIndex < 50, round.id);
+      assert.notEqual(practice.rounds[transferIndex - 1].mechanicId, round.mechanicId, round.id);
+      assert.notEqual(practice.rounds[transferIndex + 1].mechanicId, round.mechanicId, round.id);
     }
   }
 });
@@ -405,7 +443,7 @@ test('shortened checks preserve assigned spellings, words and the original in-pr
     [26, 'bounds-80', 'b5455e0c4e031676ca10fbf04890e8445f21f3021f108b468665b509ea8e437a'],
   ]) {
     const cycle = cycles.find(row => row.cycleNumber === number);
-    const previous = buildCyclePracticePlan(cycle, seed, 0, true, 1).rounds;
+    const previous = buildCyclePracticePlan(cycle, seed, 0, true, { checkRevision: 1 }).rounds;
     assert.equal(createHash('sha256').update(JSON.stringify(previous)).digest('hex'), previousHash);
     assert.equal(previous.length, 25);
     const current = buildCyclePracticePlan(cycle, seed, 0, true).rounds;

@@ -4,11 +4,13 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const navigation = ["map", "books", "story", "arcade", "letters", "words", "sounds", "hollow"];
+const navigation = ["map", "books", "story", "arcade", "letters", "words", "sounds", "hollow"]
+  .map(name => [name, `public/images/navigation/${name}-icon.webp`]);
+navigation.push(["skills", "public/images/hollow/gear-trail-boots.webp"]);
 await fs.mkdir(path.join(root, "public/images/navigation/ui"), { recursive: true });
 await fs.mkdir(path.join(root, "public/images/brand"), { recursive: true });
-for (const name of navigation) {
-  await sharp(path.join(root, `public/images/navigation/${name}-icon.webp`))
+for (const [name, source] of navigation) {
+  await sharp(path.join(root, source))
     .resize({ width: 384, height: 384, fit: "inside", withoutEnlargement: true })
     .webp({ quality: 85, effort: 6 })
     .toFile(path.join(root, `public/images/navigation/ui/${name}-icon.webp`));
@@ -25,4 +27,4 @@ await sharp(path.join(root, "src/assets/logo.png"))
   .flatten({ background: "#ffffff" })
   .png({ compressionLevel: 9 })
   .toFile(path.join(root, "public/images/brand/literacy-guide-share.png"));
-console.log("Built 8 navigation, 2 brand and 1 sharing renditions from retained source artwork.");
+console.log(`Built ${navigation.length} navigation, 2 brand and 1 sharing renditions from retained source artwork.`);

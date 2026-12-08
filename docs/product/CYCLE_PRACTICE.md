@@ -14,11 +14,10 @@ spellings using the examples in `longVowelCycles.js`. The original whole-class
 activities are available as earlier review. Assigned practice teaches each
 spelling in a real word alongside cumulative review. Cycle Check samples each
 taught spelling using the declared `long_vowel_spelling_identification`
-construct. Cycle 16 uses `cycle-play-long-a-examples-2026-12-08` for the revised
-ei examples. Cycles 17–20 use `cycle-play-long-vowel-spellings-2026-12`.
-Older unfinished decks for those five cycles restart against the current
-activities with their earlier evidence retained. Completed and pending-save
-attempts keep their original records.
+construct. Cycle 16 uses `cycle-play-long-a-examples-2026-12-08` for its revised
+ei examples. A pupil with an unfinished earlier Cycle 16 deck starts the new
+deck with their earlier evidence retained. Completed results and attempts
+waiting to save keep their original records.
 
 Cycles 21–24 and 26 also model the contextual spellings in
 `cycleSpellingExtensions.js`. Learners hear the sound or ending and its
@@ -26,6 +25,17 @@ example word before selecting the spelling in that word. The taught core
 activities and earlier review remain in the deck and check. Whole-class Cycles
 offers the additional spellings as a separate option, and the worksheet studio
 can generate an A4 pack for each of these five extensions.
+
+In assigned practice for Cycles 16–24 and 26, two additional turns follow
+modeled pattern recognition. Children hear a different recorded word and tap
+the missing spelling in its partly written form. The complete word appears
+after a correct response, or as an optional reading model if the audio fails.
+These turns are supported spelling practice, are excluded from Cycle Check and
+do not replace any coverage tags for the original teaching. Outside Cycle 16, the affected
+practice decks use `cycle-play-spelling-transfer-2026-12`. In those cycles, a learner who
+already started one of the two earlier spelling revisions keeps their place,
+recorded work and elapsed time. The next practice pass uses the new deck. An already
+started check keeps its recorded items and place.
 
 ## Learning through play
 
@@ -143,8 +153,8 @@ same attempt. A saved result is announced only after the corresponding save
 succeeds. Children see a brief completion celebration; teachers retain the
 existing detailed results and support/media distinctions.
 
-The reporting protocol remains `cycle-practice-v2`; the activity revision is
-`cycle-play-familiar-words-2026-10-28`. Change this revision when a future deck replacement makes
+The reporting protocol remains `cycle-practice-v2`. Cycles without the new
+spelling practice use `cycle-play-familiar-words-2026-10-28`. Change the activity revision when a future deck replacement makes
 saved indexes or question identities incompatible. Old unfinished local sessions restart against the new deck
 and retain their previous evidence locally. Frozen pending saves and completed
 results remain unchanged. Sorting resumes from its recorded object responses.

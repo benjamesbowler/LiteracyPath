@@ -222,6 +222,36 @@ function supplementalSpellingRounds(cycle, extension, seed) {
     });
   }));
 }
+
+// These examples apply the week's spellings to new words. The response
+// supplies just the missing pattern in a partly written word.
+const SPELLING_TRANSFER_EXAMPLES = {
+  16: [['mail', 'ai', 'a', 'ay'], ['clay', 'ay', 'ai', 'a']],
+  17: [['sight', 'igh', 'i', 'y'], ['shy', 'y', 'i', 'ie']],
+  18: [['road', 'oa', 'o', 'ow'], ['show', 'ow', 'o', 'oa']],
+  19: [['cool', 'oo', 'ou', 'u'], ['true', 'ue', 'oo', 'ew']],
+  20: [['seed', 'ee', 'ea', 'e'], ['peach', 'ea', 'ee', 'e']],
+  21: [['star', 'ar', 'or', 'a'], ['porch', 'or', 'ar', 'o']],
+  22: [['skirt', 'ir', 'er', 'ur'], ['burn', 'ur', 'er', 'ir']],
+  23: [['playing', 'ing', 's'], ['walking', 'ing', 's']],
+  24: [['claw', 'aw', 'au', 'air'], ['square', 'are', 'air', 'au']],
+  26: [['option', 'tion', 't', 'ing'], ['potion', 'tion', 't', 'ing']],
+};
+
+function spellingTransferRounds(cycle) {
+  return (SPELLING_TRANSFER_EXAMPLES[cycle.cycleNumber] || []).flatMap(([word, spelling, ...foils]) => {
+    const audio = cycleWordAudio(word);
+    if (!audio) return [];
+    const start = word.lastIndexOf(spelling);
+    const choices = [spelling, ...foils].map(value => ({ id: value, label: value, value }));
+    return roundBase(cycle, 'letterMatch', word, {
+      variant: 'spellingTransfer', instructionKey: 'wordBuild', construct: 'supported_spelling_pattern_completion',
+      targetKind: 'spelling_completion', targetGrapheme: spelling, audio, image: '', checkEligible: false,
+      answer: spelling, choices, wordBeforeGap: word.slice(0, start), wordAfterGap: word.slice(start + spelling.length)
+    });
+  });
+}
+
 export function buildCyclePracticePools(cycle, seed, check = false, checkRevision = CYCLE_CHECK_REVISION) {
   const lesson = longVowelCycle(cycle.cycleNumber);
   const extension = cycleSpellingExtension(cycle.cycleNumber);
@@ -232,6 +262,7 @@ export function buildCyclePracticePools(cycle, seed, check = false, checkRevisio
   const pools = Object.fromEntries(Object.keys(STATIONS).map(key => [key, []]));
   pools.letterMatch.push(...longVowelSpellingRounds(cycle, lesson, seed));
   pools.letterMatch.push(...supplementalSpellingRounds(cycle, extension, seed));
+  if (!check) pools.letterMatch.push(...spellingTransferRounds(cycle));
   const picturePool = unique(Object.values(coverage).flat());
   const sortingKeys = new Set();
   for (const grapheme of practiceGraphemes) {
@@ -400,7 +431,7 @@ export function buildCyclePracticePools(cycle, seed, check = false, checkRevisio
   // Keep rhyme as one balanced part of the lesson, not a long filler tail.
   // Select across families and both cue/response directions before returning
   // to another pair in the same family. The selection is content-stable.
-  const rhymeBudget = Math.min(pools.rhymeMatch.length, Math.floor(Object.entries(pools).filter(([mechanic]) => mechanic !== 'rhymeMatch').reduce((count, [, rows]) => count + rows.length, 0) / 2));
+  const rhymeBudget = Math.min(pools.rhymeMatch.length, Math.floor(Object.entries(pools).filter(([mechanic]) => mechanic !== 'rhymeMatch').reduce((count, [, rows]) => count + rows.filter(round => round.variant !== 'spellingTransfer').length, 0) / 2));
   const rhymeFamilies = new Map();
   for (const round of pools.rhymeMatch) {
     const familyKey = [...round.rhymeFamily].sort().join('|');
@@ -434,12 +465,14 @@ export function cyclePracticeSemanticKey(round) {
   return [round.mechanicId, round.variant || '', round.targetWord, round.targetGrapheme || '', Array.isArray(round.answer) ? round.answer.join('|') : round.answer].join(':');
 }
 
-export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, checkRevision = CYCLE_CHECK_REVISION) {
+export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, { includeSpellingTransfer = true, checkRevision = CYCLE_CHECK_REVISION } = {}) {
   if (!cycle?.cycleNumber) return { rounds: [], unavailable: ['Cycle content'] };
   const lesson = longVowelCycle(cycle.cycleNumber);
   const extension = cycleSpellingExtension(cycle.cycleNumber);
   const stableSeed = `${seed}:${cycle.id}`;
   const pools = buildCyclePracticePools(cycle, check ? `${stableSeed}:pass:${pass}` : `${stableSeed}:inventory`, check, checkRevision);
+  const spellingTransfers = includeSpellingTransfer ? pools.letterMatch.filter(round => round.variant === 'spellingTransfer') : [];
+  pools.letterMatch = pools.letterMatch.filter(round => round.variant !== 'spellingTransfer');
   if (!check) {
     // A new picture is useful context, but it does not buy unlimited repeats
     // of the same sound and action. Select fresh examples from the full bank.
@@ -502,7 +535,7 @@ export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, che
   // opening review so the original breadth fits within the first 36 turns.
   const openingPriority = round => readinessRounds.has(round.semanticKey) ? 2 : Number(core.has(round.semanticKey));
   const ordered = Object.entries(pools).map(([mechanicId, rows]) => {
-    const pool = shuffled(rows.filter(r => !check || r.checkEligible), `${stableSeed}:order:${mechanicId}:${pass}`);
+    const pool = shuffled(rows.filter(round => !check || round.checkEligible), `${stableSeed}:order:${mechanicId}:${pass}`);
     return pool.sort((a, b) => openingPriority(b) - openingPriority(a) || (check ? Number(b.isCurrentFocus || b.variant === 'highFrequency') - Number(a.isCurrentFocus || a.variant === 'highFrequency') : 0));
   });
   // Core breadth comes first; every genuine authored task is retained. Empty
@@ -555,6 +588,25 @@ export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, che
     const mapping = next.focusGrapheme || next.targetGrapheme?.toLowerCase() || next.construct;
     soundUse.set(mapping, (soundUse.get(mapping) || 0) + 1);
     activityUse.set(next.mechanicId, (activityUse.get(next.mechanicId) || 0) + 1);
+  }
+  const lastRequiredIndex = rounds.findLastIndex(round => readinessRounds.has(round.semanticKey));
+  let earlyTransferSlots = Math.max(0, MINIMUM_COMPLETED_TASKS - lastRequiredIndex - 1);
+  let lastTransferIndex = -1;
+  for (const transfer of spellingTransfers) {
+    const modelIndex = rounds.findIndex(round => ['longVowelSpelling', 'supplementalSpelling'].includes(round.variant)
+      && round.targetGrapheme === transfer.targetGrapheme);
+    if (modelIndex >= 0) {
+      // Leave other activities between finding the letters and recalling them.
+      // Keep the original opening coverage before an optional extra turn when
+      // all available slots are needed for the assigned patterns or words.
+      const earliestIndex = earlyTransferSlots > 0 ? 0 : MINIMUM_COMPLETED_TASKS;
+      const startIndex = Math.max(earliestIndex, modelIndex + 4, lastTransferIndex + 4);
+      const nextGap = rounds.findIndex((round, index) => index >= startIndex
+        && round.mechanicId !== transfer.mechanicId && rounds[index - 1]?.mechanicId !== transfer.mechanicId);
+      lastTransferIndex = nextGap >= 0 ? nextGap : rounds.length;
+      rounds.splice(lastTransferIndex, 0, transfer);
+      if (lastTransferIndex < MINIMUM_COMPLETED_TASKS) earlyTransferSlots--;
+    }
   }
   if (check) {
     const representatives = new Map();

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { restoreCyclePracticeSession } from "../../src/components/cycle-practice/cyclePracticeRecovery.js";
+import { nextCyclePracticeTurn, preservesSpellingPracticePass, restoreCyclePracticeSession } from "../../src/components/cycle-practice/cyclePracticeRecovery.js";
 import { CYCLE_ACTIVITY_REVISION, CYCLE_CHECK_REVISION, cycleActivityRevision, cycleCheckRevision } from "../../src/policy/cyclePracticePolicy.js";
 
 function freshSession() {
@@ -110,16 +110,50 @@ test("later spelling weeks restart only their affected unfinished plans, preserv
   }
 });
 
+test("spelling transfer upgrades preserve earlier checks and defer changes to a new practice pass", () => {
+  const earlierRevisions = [
+    [19, "cycle-play-long-vowel-spellings-2026-12"],
+    [22, "cycle-play-spelling-extensions-2026-12"]
+  ];
+  for (const [cycle, activityRevision] of earlierRevisions) {
+    const revision = cycleActivityRevision(cycle);
+    const assessmentRecords = [{ questionId: "recorded-spelling-check" }];
+    const saved = { ...freshSession(), activityRevision, mode: "assessment", assessmentIndex: 1, assessmentRecords };
+    assert.notEqual(revision, activityRevision);
+    assert.deepEqual(restoreCyclePracticeSession(saved, freshSession(), revision), { ...saved, activityRevision: revision });
+    const practice = { ...saved, mode: "practice", practiceIndex: 6, pass: 2, clock: { activePracticeSeconds: 640 },
+      practiceRecords: [{ questionId: "recorded-pattern" }] };
+    const restored = restoreCyclePracticeSession(practice, freshSession(), revision);
+    assert.equal(restored, practice);
+    assert.equal(preservesSpellingPracticePass(restored.activityRevision, revision), true);
+    const next = { ...restored, ...nextCyclePracticeTurn(restored, 8, revision) };
+    assert.deepEqual(next, { ...practice, practiceIndex: 7 });
+    const newPass = { ...next, ...nextCyclePracticeTurn(next, 8, revision) };
+    assert.deepEqual(newPass, { ...practice, practiceIndex: 0, pass: 3, activityRevision: revision });
+    assert.equal(preservesSpellingPracticePass(newPass.activityRevision, revision), false);
+  }
+});
+
 test("a check keeps its starting revision when resumed and existing practice enters the shorter check", () => {
   const practice = { ...freshSession(), activityRevision: cycleActivityRevision(19), practiceIndex: 42 };
   assert.equal(restoreCyclePracticeSession(practice, freshSession(), cycleActivityRevision(19)), practice);
   assert.equal(cycleCheckRevision(practice), CYCLE_CHECK_REVISION);
   assert.equal(cycleCheckRevision({ ...practice, mode: "assessment" }), 1);
   assert.equal(cycleCheckRevision({ ...practice, mode: "assessment", checkRevision: CYCLE_CHECK_REVISION }), CYCLE_CHECK_REVISION);
-  const earlier = { ...practice, activityRevision: "cycle-play-long-vowel-spellings-2026-12" };
-  const revised = restoreCyclePracticeSession(earlier, freshSession(), cycleActivityRevision(16));
-  assert.equal(revised.previousContentSession, earlier);
-  assert.equal(revised.practiceIndex, 0);
+});
+
+test("updated long-A vocabulary keeps earlier evidence separate from the new seed and preserves frozen saves", () => {
+  const revision = cycleActivityRevision(16);
   const pendingAttempt = Object.freeze({ attemptId: "long-a-pending" });
-  assert.equal(restoreCyclePracticeSession({ ...earlier, pendingAttempt }, freshSession(), cycleActivityRevision(16)).pendingAttempt, pendingAttempt);
+  for (const activityRevision of ["cycle-play-long-vowel-spellings-2026-12", "cycle-play-spelling-transfer-2026-12"]) {
+    for (const mode of ["practice", "assessment"]) {
+      const earlier = { ...freshSession(), mode, practiceIndex: 42, assessmentIndex: 2, activityRevision };
+      const revised = restoreCyclePracticeSession(earlier, freshSession(), revision);
+      assert.equal(revised.previousContentSession, earlier);
+      assert.equal(revised.practiceIndex, 0);
+      assert.equal(revised.assessmentIndex, 0);
+      assert.equal(preservesSpellingPracticePass(activityRevision, revision), false);
+      assert.equal(restoreCyclePracticeSession({ ...earlier, pendingAttempt }, freshSession(), revision).pendingAttempt, pendingAttempt);
+    }
+  }
 });
