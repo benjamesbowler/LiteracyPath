@@ -149,7 +149,7 @@ test.describe('classroom duration', () => {
           const beforePause = (await saved()).clock.activePracticeSeconds;
           await page.waitForTimeout(4_000);
           expect((await saved()).clock.activePracticeSeconds).toBe(beforePause);
-          await page.locator('.cycle-play-overlay').getByRole('button', { name: 'Resume practice', exact: true }).tap();
+          await page.locator('.cycle-play-overlay').getByRole('button', { name: 'Keep playing', exact: true }).tap();
           paused = true;
           await ready();
         }
@@ -157,7 +157,7 @@ test.describe('classroom duration', () => {
           await page.reload({ waitUntil: 'domcontentloaded' });
           await expect(page.locator('.cycle-playground')).toBeVisible();
           expect((await saved()).practiceIndex).toBe(index);
-          if ((await saved()).paused) await page.locator('.cycle-play-overlay').getByRole('button', { name: 'Resume practice', exact: true }).tap();
+          if ((await saved()).paused) await page.locator('.cycle-play-overlay').getByRole('button', { name: 'Keep playing', exact: true }).tap();
           await page.getByRole('button', { name: 'Hear what to do', exact: true }).tap();
           reloaded = true;
           await ready();
