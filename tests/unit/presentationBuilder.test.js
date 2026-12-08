@@ -82,6 +82,7 @@ test('long-vowel lessons model all spellings, then practise reading and building
       const weeklyWords = curriculum.spellings.filter(card => (
         taught.has(card.spelling) || card.day.toLowerCase() === day
       )).flatMap(card => card.words);
+      if (day !== "monday") weeklyWords.push(...(cycleSpellingExtension(cycleNumber)?.spellings.flatMap(card => card.words) || []));
       const expected = curriculum.spellings.filter(card => card.day.toLowerCase() === day);
       const teaching = deck.manifest.slides.filter(slide => slide.construct === 'long-vowel-spelling');
       assert.equal(teaching.length, Math.ceil(expected.length / 5), `${cycleNumber} ${day}`);
@@ -108,8 +109,8 @@ test('long-vowel lessons model all spellings, then practise reading and building
   assert.doesNotMatch(mondayU.html.match(/class="slide p-long-vowel-focus"[\s\S]*?<\/section>/)[0], /Hear the vowel sound/);
 });
 
-test('later spelling extensions teach each pattern after the core and practise every pattern through Friday', () => {
-  for (const number of [21, 22, 23, 24, 26]) {
+test('extra spelling patterns are taught alongside the core and practised through Friday', () => {
+  for (const number of [16, 21, 22, 23, 24, 26]) {
     const id = `cycle-${number}`;
     const extension = cycleSpellingExtension(number);
     const decks = days.map(day => buildCyclePresentation(id, { day }));
@@ -139,6 +140,7 @@ test('later spelling extensions teach each pattern after the core and practise e
       && extension.spellings.some(card => slide.patternFocus === card.display && card.words.includes(slide.target))), id);
   }
   assert.match(buildCyclePresentation('cycle-23', { day: 'tuesday' }).html, /sing<mark>ing<\/mark>/);
+  assert.match(buildCyclePresentation('cycle-16', { day: 'tuesday' }).html, /b<mark>all<\/mark>/);
 });
 
 test('wide uppercase/lowercase sound glyphs fit their circle',()=>{
@@ -199,7 +201,14 @@ test('spelling targets vary across cycles and remain hidden while children build
     targets.push(deck.manifest.slides.filter(s=>s.construct==='encoding').map(s=>s.target).join(','));
     for(const match of deck.html.matchAll(/<section class="slide p-word-build"[\s\S]*?<\/section>/g)){
       const parts=JSON.parse(/data-build-target="([^"]+)"/.exec(match[0])[1].replaceAll('&quot;','"'));
-      assert.ok(parts.length>=2);assert.ok(!match[0].includes(`>${parts.join('')}<`));assert.match(match[0],/data-build-check/);assert.match(match[0],/data-build-undo/);
+      assert.ok(parts.length >= 2);
+      const [preview, workspace] = match[0].split('data-build-work hidden');
+      assert.match(preview, /data-build-preview/);
+      assert.ok(preview.includes(`>${parts.join('')}<`));
+      assert.ok(workspace && !workspace.includes(`>${parts.join('')}<`));
+      assert.match(preview, /data-build-cover/);
+      assert.match(workspace, /data-build-check/);
+      assert.match(workspace, /data-build-undo/);
     }
   }
   assert.ok(new Set(targets).size>=20);

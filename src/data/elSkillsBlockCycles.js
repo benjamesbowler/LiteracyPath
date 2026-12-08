@@ -1275,6 +1275,7 @@ function addSpellingExtension(cycle, extension) {
   return {
     ...cycle,
     title: `Cycle ${cycle.cycleNumber}: ${extension.cycleTitle}`,
+    ...(extension.childGoal ? { childFriendlyGoal: extension.childGoal } : {}),
     dailyFlow: [...dailyFlow.slice(0, firstReviewDay), extensionDay, ...dailyFlow.slice(firstReviewDay)],
     sections: {
       ...sections,

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { elSkillsBlockCycles } from "../../src/data/elSkillsBlockCycles.js";
+import { longVowelCycle } from "../../src/data/longVowelCycles.js";
 import { cycleOptionLabel, cyclePickerTitle, cyclePracticeDisplayTitle } from "../../src/utils/cycleTitles.js";
 
 test("every selectable cycle has a content title", () => {
@@ -26,7 +27,7 @@ test("every selectable cycle has a content title", () => {
     "Cycle 13: K, J, and Z",
     "Cycle 14: Review letters B to Z",
     "Cycle 15: sh, ch, th",
-    "Cycle 16: Long A sound",
+    "Cycle 16: Long A sound and the -all word family",
     "Cycle 17: Long I sound",
     "Cycle 18: Long O sound",
     "Cycle 19: Long U sound",
@@ -63,15 +64,27 @@ test("long-vowel cycle titles and teaching cards describe sounds across multiple
     const number = 16 + index;
     const cycle = elSkillsBlockCycles.find(item => item.cycleNumber === number);
     const cards = cycle.sections.letterLearning.cards;
-    assert.equal(cycleOptionLabel(cycle), `Cycle ${number} · Long ${vowel} sound`);
+    assert.equal(cycleOptionLabel(cycle), `Cycle ${number} · Long ${vowel} sound${number === 16 ? " and the -all word family" : ""}`);
     assert.equal(cyclePracticeDisplayTitle({ cycleNumber: String(number) }, "historical title"), cycle.title);
-    assert.deepEqual(cards.map(card => card.spelling), spellings);
+    assert.deepEqual(longVowelCycle(number).spellings.map(card => card.spelling), spellings);
+    assert.deepEqual(cards.map(card => card.spelling), number === 16 ? [...spellings, "all"] : spellings);
     assert.deepEqual(cycle.dailyFlow.slice(0, 2).map(item => item.lessonType), ["spelling-pattern", "spelling-pattern"]);
     for (const { spelling, examples } of cards) {
       const pattern = new RegExp(spelling.replace("_", "[^aeiou]"));
       assert.ok(examples.length && examples.every(word => pattern.test(word)), `${spelling}: ${examples.join(", ")}`);
     }
   });
+});
+
+test("Cycle 16 teaches the -all word family as a separate Tuesday target", () => {
+  const cycle = elSkillsBlockCycles.find(item => item.cycleNumber === 16);
+  const card = cycle.sections.letterLearning.cards.find(item => item.spelling === "all");
+  assert.equal(card.grapheme, "-all");
+  assert.equal(card.day, "Tuesday");
+  assert.deepEqual(card.examples, ["ball", "fall", "wall", "call"]);
+  assert.ok(cycle.dailyFlow.some(day => day.day === "Tuesday" && day.focus === "the -all word family"));
+  assert.equal(elSkillsBlockCycles.filter(item => item.cycleNumber >= 16 && item.cycleNumber <= 20)
+    .reduce((sum, item) => sum + longVowelCycle(item.cycleNumber).spellings.length, 0), 51);
 });
 
 test("later cycles teach the extension words alongside their core focus", () => {

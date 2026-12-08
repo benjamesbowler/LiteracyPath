@@ -1,6 +1,15 @@
 // Additional teaching alongside the existing later-cycle core. The examples
 // fix the intended sound when a spelling can represent more than one sound.
 const extensionLessons = {
+  16: {
+    topic: "the -all word family",
+    cycleTitle: "Long A sound and the -all word family",
+    goal: "Read and compare the ending in ball, fall, wall and call.",
+    childGoal: "I can read words with the long A sound and words that end in -all.",
+    patterns: [
+      ["all", "all", "the ending sound in ball", ["ball", "fall", "wall", "call"], "-all"]
+    ]
+  },
   21: {
     topic: "ar and or spellings",
     cycleTitle: "wh and the ar and or spellings",
@@ -49,12 +58,13 @@ const extensionLessons = {
   }
 };
 
-const lessons = Object.fromEntries(Object.entries(extensionLessons).map(([cycleNumber, { topic, cycleTitle, goal, patterns }]) => [
+const lessons = Object.fromEntries(Object.entries(extensionLessons).map(([cycleNumber, { topic, cycleTitle, goal, childGoal, patterns }]) => [
   cycleNumber,
   {
     topic,
     cycleTitle,
     goal,
+    ...(childGoal ? { childGoal } : {}),
     spellings: patterns.map(([spelling, audioKey, soundLabel, words, display, baseWords]) => ({
       spelling,
       audioKey,

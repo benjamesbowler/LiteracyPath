@@ -19,6 +19,10 @@ export function isAdventureContextSpellingRound(round) {
   return round?.variant === "longVowelSpelling" || round?.variant === "cycleExtensionSpelling";
 }
 
+export function isAdventureEndingSpellingRound(round) {
+  return round?.targetKind === "suffix_spelling" || round?.targetKind === "word_ending_spelling";
+}
+
 const MULTI_LETTER_GRAPHEMES = Object.freeze([
   "sh", "ch", "th", "wh", "ck", "ng", "ff", "ss", "zz", "ll"
 ]);

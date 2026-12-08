@@ -33,14 +33,32 @@ test('Present opens the chosen day at its start and blocked windows expose a usa
  await page.evaluate(()=>{window.open=()=>null;});await page.getByRole('button',{name:'Present',exact:true}).click();await expect(page.getByRole('link',{name:'Open presentation'})).toHaveAttribute('href',/^blob:/);
 });
 
-test('whole spelling preserves errors for checking and supports repair without exposing a copying model',async({page})=>{
+test('spelling works with projector sound off and lets the class repair its draft',async({page})=>{
+ await page.addInitScript(() => {
+   window.spellingAudioAttempts = 0;
+   HTMLMediaElement.prototype.play = () => {
+     window.spellingAudioAttempts += 1;
+     return Promise.reject(new Error('Projector audio is unavailable'));
+   };
+ });
  const deck=await deckPage(page),active=await jump(page,deck,'p-word-build');
  const parts=JSON.parse(await active.locator('[data-build-target]').getAttribute('data-build-target'));
+ const preview = active.locator('[data-build-preview]');
+ await expect(preview.locator('.p-spelling-model')).toHaveText(parts.join(''));
+ await expect(active.locator('[data-build-work]')).toBeHidden();
+ await active.locator('[data-build-cover]').press('Enter');
+ await expect(preview).toBeHidden();
  for(const part of [...parts].reverse())await active.locator(`[data-build-part="${part}"]:not(:disabled)`).first().click();
  const draft=await active.locator('.p-build-slot').allTextContents();await active.locator('[data-build-check]').click();expect(await active.locator('.p-build-slot').allTextContents()).toEqual(draft);
+ await active.locator('[data-build-revisit]').click();
+ await expect(preview).toBeVisible();
+ await active.locator('[data-build-cover]').click();
+ await expect(preview).toBeHidden();
+ expect(await active.locator('.p-build-slot').allTextContents()).toEqual(draft);
  for(let i=0;i<parts.length;i++)await active.locator('[data-build-undo]').click();
  for(const part of parts)await active.locator(`[data-build-part="${part}"]:not(:disabled)`).first().press('Enter');
  await active.locator('[data-build-check]').click();await expect(active.locator('.p-build-feedback')).toContainText(parts.join(''));
+ expect(await page.evaluate(() => window.spellingAudioAttempts)).toBe(0);
  await page.screenshot({path:`${artifacts}/regression/spelling.png`});
 });
 

@@ -107,10 +107,10 @@ export function cyclePickerTitle(cycle = {}) {
 // Use the current teaching topic even if a saved assignment has an older title.
 export function cyclePracticeDisplayTitle(cycle = {}, fallbackTitle = cyclePickerTitle(cycle)) {
   const number = Number(cycle?.cycleNumber);
-  const lesson = longVowelCycle(number);
-  if (lesson) return `Cycle ${number}: ${lesson.topic}`;
   const extension = cycleSpellingExtension(number);
   if (extension) return `Cycle ${number}: ${extension.cycleTitle}`;
+  const lesson = longVowelCycle(number);
+  if (lesson) return `Cycle ${number}: ${lesson.topic}`;
   return number === 27 ? "Cycle 27: Word and sound review" : fallbackTitle;
 }
 

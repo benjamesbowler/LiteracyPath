@@ -116,11 +116,15 @@ test("Cycle first/model/transfer detail stays separate in teacher view/export an
 test("long-vowel cycle reports distinguish historical short-vowel evidence", async () => {
   const { memberCyclePracticeTitle } = await import("../../src/utils/cyclePracticeReporting.js");
   const member = { resolved_config: { cycle_id: "cycle-16", cycle_title: "Cycle 16: a and all" } };
-  assert.equal(memberCyclePracticeTitle(member), "Cycle 16: Long A sound");
+  assert.equal(memberCyclePracticeTitle(member), "Cycle 16: Long A sound and the -all word family");
   assert.equal(memberCyclePracticeTitle({ ...member, cycle_practice_result: { checkedConstructs: ["letter_match"] } }),
     "Cycle 16: Long A sound · Earlier review");
   assert.equal(memberCyclePracticeTitle({ ...member, cycle_practice_result: { checkedConstructs: ["long_vowel_spelling_identification"] } }),
     "Cycle 16: Long A sound");
+  assert.equal(memberCyclePracticeTitle({ ...member, cycle_practice_result: { questionRecords: [
+    { construct: "long_vowel_spelling_identification", targetSound: "ai" },
+    { construct: "spelling_pattern_identification", targetSound: "all" }
+  ] } }), "Cycle 16: Long A sound and the -all word family");
 });
 
 

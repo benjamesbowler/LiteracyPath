@@ -25,6 +25,8 @@ game in every cycle; it supersedes the earlier occasional-pairs schedule.
 | Thursday | Remaining cycle sight words | Hidden sight words, fresh Sentence Detective, spelling and starting-sound sorting |
 | Friday | None | Current-week recap, Sentence Detective, Sentence Mix-Up, What's Missing?, hidden sight words, rhyming, three spelling and three picture-match rounds, sound sorting, six picture sentences and four language choices |
 
+Cycle 16 teaches the `-all` word family alongside its assigned Long A spellings. Its Tuesday lesson compares examples such as *ball* and *wall*, and its Friday recap includes both patterns.
+
 Review and fluency cycles introduce no new letters. They trace familiar letters
 and retain the applicable taught reading/spelling patterns. Formal Cycle Checks
 remain separate from the Friday whole-class games.
@@ -115,8 +117,9 @@ explains and repairs before the teacher advances. Participation is unscored.
   names and choose the one with the same ending sound. Both use existing exact
   word recordings, pictures and green/red retry feedback. These are oral
   awareness activities, never independent decoding or spelling claims.
-  Each activity has three numbered rounds, advanced with the normal Next slide
-  control. The two activities use six distinct spoken targets across the week.
+  Each syllable activity contrasts one, two and three beats in three numbered
+  rounds, advanced with the normal Next slide control. The two activities use
+  six distinct spoken targets across the week.
   From cycle 2, each activity includes a review round naming an actual earlier
   occurrence: last-week retrieval first, then rotating older retrieval from
   cycle 3 onward. Cycle 1 uses six starter examples. Weekly practice prioritises
@@ -179,10 +182,13 @@ explains and repairs before the teacher advances. Participation is unscored.
   or essential-picture failure pauses timing; navigation/replay/exit cancel
   pending callbacks. No additional race timer or speed score is added.
 - CVC blends vary with cycle and day and use only already-taught letters.
-  Pattern lessons retain eligible spelling chunks. Spelling gives the spoken
-  target, a useful picture when available and shuffled tiles; it withholds the
-  printed answer during the attempt. Check retains an incorrect draft for
-  discussion and Undo allows repair. There are no guided/model-mode toggles.
+  Pattern lessons retain eligible spelling chunks. Spelling begins with the
+  written word and a picture where available. **Cover and build** hides the
+  model and opens the shuffled tiles. Teachers can reopen the word and return
+  to the same draft. **Hear the word** is optional, so the board routine works
+  with projector sound off. Check keeps an incorrect draft for discussion and
+  Undo allows repair. The native PowerPoint uses the same visual model followed
+  by a linked, covered attempt.
   In Cycles 25–27, a teacher-modelled spelling example shares its ending with
   the word children build. Use the authored sound–spelling map on new sight-word
   slides to point out the tricky spelling. Hide the model and example together

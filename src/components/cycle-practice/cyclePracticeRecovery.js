@@ -1,5 +1,5 @@
 import { learningResponseRecoveryIssue } from "../../utils/learningResponseState.js";
-import { CYCLE_ACTIVITY_REVISION, CYCLE_SPELLING_TRANSFER_REVISION } from "../../policy/cyclePracticePolicy.js";
+import { CYCLE_16_ALL_ACTIVITY_REVISION, CYCLE_ACTIVITY_REVISION, CYCLE_SPELLING_TRANSFER_REVISION, PREVIOUS_CYCLE_16_ACTIVITY_REVISION } from "../../policy/cyclePracticePolicy.js";
 
 const PREVIOUS_SPELLING_REVISIONS = new Set(["cycle-play-long-vowel-spellings-2026-12", "cycle-play-spelling-extensions-2026-12"]);
 
@@ -18,6 +18,15 @@ export function restoreCyclePracticeSession(saved, fresh, activityRevision = CYC
   if (!saved) return { ...fresh, activityRevision };
   if (saved.activityRevision === activityRevision) return saved;
   if (saved.pendingAttempt || saved.result) return { ...saved, activityRevision };
+  if (activityRevision === CYCLE_16_ALL_ACTIVITY_REVISION && saved.activityRevision === PREVIOUS_CYCLE_16_ACTIVITY_REVISION) {
+    // A pinned Check retains its exact questions. Practice opens the revised
+    // queue so the new ending is reachable, with earlier work and time intact.
+    if (saved.mode === "assessment") return { ...saved, activityRevision };
+    return { ...fresh, activityRevision, previousContentSession: saved,
+      attemptId: saved.attemptId, startedAt: saved.startedAt || fresh.startedAt, clock: saved.clock,
+      practiceRecords: saved.practiceRecords, learningResponses: saved.learningResponses,
+      earnedCount: saved.earnedCount ?? fresh.earnedCount, paused: saved.paused ?? fresh.paused };
+  }
   if (preservesSpellingPracticePass(saved.activityRevision, activityRevision)) {
     // The earlier practice plan stays in use through its current pass. A
     // spelling check can keep its index because its plan did not change.

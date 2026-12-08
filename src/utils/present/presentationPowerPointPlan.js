@@ -56,21 +56,28 @@ export function buildPresentationPowerPointPlan(deck, document) {
     } else if (source.construct === 'supported-sentence-picture-comparison') {
       source.rounds.forEach((round, index) => choices(source, `round${index}`, { ...base, title: `${source.title} · ${index + 1} of ${source.rounds.length}`, images: [{ src: round.imagePath, label: round.sceneAlt }], text: round.sentence, audio: round.audioPath ? [{ src: round.audioPath, label: 'Hear sentence' }] : [], answerAudio: [{ src: round.correctAudioPath, label: 'Hear true sentence' }] }, [{ text: 'True', correct: round.matches }, { text: 'False', correct: !round.matches }], `${round.matches ? 'True.' : 'False.'}\n${round.correctSentence}`));
     } else if (source.construct === 'supported-sentence-ordering' || source.construct === 'encoding') {
+      const spelling = source.construct === 'encoding';
       const rounds = source.rounds || [{ sentence: source.answer, imagePath: images[0]?.src, audioPath: audio[0]?.src }];
       rounds.forEach((round, index) => {
         const sentence = round.sentence;
-        const parts = source.construct === 'encoding' ? source.materials.graphemes : sentence.split(/\s+/);
+        const parts = spelling ? source.materials.graphemes : sentence.split(/\s+/);
         const bank = parts.map((text, i) => ({ text, i })).sort((a, b) => (a.i * 7 + 3) % parts.length - (b.i * 7 + 3) % parts.length).reverse();
         const key = `build${index}`;
         const roundBase = { ...base, images: round.imagePath ? [{ src: round.imagePath, label: round.sceneAlt || '' }] : [], title: `${source.title}${rounds.length > 1 ? ` · ${index + 1} of ${rounds.length}` : ''}` };
-        if (source.construct !== 'encoding') push(source, `${key}:read`, { ...roundBase, main: true, text: sentence, prompt: 'Read together for 15 seconds. When ready, choose Mix the words.', audio: [{ src: round.audioPath, label: 'Hear sentence' }], buttons: [{ label: 'Mix the words', target: `${source.index}:${key}:0` }] });
+        const hearLabel = spelling ? 'Hear word' : 'Hear sentence';
+        const read = push(source, `${key}:read`, {
+          ...roundBase, main: true, text: sentence,
+          prompt: spelling ? 'Look at the word. Cover it. Build it.' : 'Read together for 15 seconds. When ready, choose Mix the words.',
+          audio: [{ src: round.audioPath, label: hearLabel }],
+          buttons: [{ label: spelling ? 'Cover and build' : 'Mix the words', target: `${source.index}:${key}:0` }]
+        });
         for (let step = 0; step <= parts.length; step++) {
           const done = step === parts.length;
-          const node = push(source, `${key}:${step}`, { ...roundBase, main: source.construct === 'encoding' && step === 0, text: `${parts.slice(0, step).join(source.construct === 'encoding' ? '' : ' ')}${done ? '' : ' ___'}`, prompt: done ? 'Read and explain the complete word or sentence.' : 'Everyone proposes the next part. The teacher chooses. Use Undo to repair.', feedback: done ? 'correct' : '', audio: source.construct === 'encoding' || done ? [{ src: round.audioPath, label: source.construct === 'encoding' ? 'Hear word' : 'Hear sentence' }] : [], buttons: [] });
+          const node = push(source, `${key}:${step}`, { ...roundBase, text: `${parts.slice(0, step).join(spelling ? '' : ' ')}${done ? '' : ' ___'}`, prompt: done ? 'Read and explain the complete word or sentence.' : 'Everyone proposes the next part. The teacher chooses. Use Undo to repair.', feedback: done ? 'correct' : '', audio: spelling || done ? [{ src: round.audioPath, label: hearLabel }] : [], buttons: [] });
           if (!done) node.buttons.push(...bank.filter(item => item.i >= step).map(item => ({ label: item.text, target: `${source.index}:${key}:${item.text === parts[step] ? step + 1 : `wrong${step}-${item.i}`}` })));
           if (step) node.buttons.push({ label: 'Undo', target: `${source.index}:${key}:${step - 1}` });
-          node.buttons.push({ label: 'Read it again', target: `${source.index}:${key}:${source.construct === 'encoding' ? '0' : 'read'}` });
-          if (!done) bank.filter(item => item.i >= step && item.text !== parts[step]).forEach(item => push(source, `${key}:wrong${step}-${item.i}`, { ...roundBase, text: [...parts.slice(0, step), item.text].join(source.construct === 'encoding' ? '' : ' '), prompt: 'Read this draft. Compare its order with the sounds or meaning. Undo to repair.', audio: source.construct === 'encoding' ? [{ src: round.audioPath, label: 'Hear word' }] : [], feedback: 'incorrect', buttons: [{ label: 'Undo and try again', target: node.id }] }));
+          node.buttons.push({ label: spelling ? 'See word again' : 'Read it again', target: read.id });
+          if (!done) bank.filter(item => item.i >= step && item.text !== parts[step]).forEach(item => push(source, `${key}:wrong${step}-${item.i}`, { ...roundBase, text: [...parts.slice(0, step), item.text].join(spelling ? '' : ' '), prompt: 'Read this draft. Compare its order with the sounds or meaning. Undo to repair.', audio: spelling ? [{ src: round.audioPath, label: hearLabel }] : [], feedback: 'incorrect', buttons: [{ label: 'Undo and try again', target: node.id }] }));
         }
       });
     } else if (source.rounds?.[0]?.items) {

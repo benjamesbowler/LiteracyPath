@@ -181,17 +181,19 @@ function buildContextSpellingRounds(cycle, lesson, extension = false) {
   return spellings.flatMap(spelling => shuffleItems(examples.filter(example => example.spelling === spelling)).slice(0, 2)
     .map(({ word, audio }) => {
       const suffix = extension && (spelling === "ing" || spelling === "tion");
-      const instruction = suffix ? ADVENTURE_MAP_INSTRUCTIONS.suffixSpelling : ADVENTURE_MAP_INSTRUCTIONS.vowelSpelling;
+      const wordFamilyEnding = extension && spelling === "all";
+      const ending = suffix || wordFamilyEnding;
+      const instruction = ending ? ADVENTURE_MAP_INSTRUCTIONS.suffixSpelling : ADVENTURE_MAP_INSTRUCTIONS.vowelSpelling;
       // A printed word anchors the choice: several spellings may make the
       // same sound, but only one displayed candidate spells it in this word.
       const isFoil = other => other !== spelling && !spellingOccursInWord(other, word);
       const sameLessonFoils = spellings.filter(isFoil);
       const foils = shuffleItems(sameLessonFoils.length ? sameLessonFoils : review.filter(isFoil)).slice(0, 2);
       return round(cycle, "soundChoice", `${extension ? "extension" : "vowel"}:${spelling}:${word}`, {
-        type: "sound", variant, construct: suffix ? "word_ending_spelling_in_a_word" : "vowel_spelling_in_a_word",
+        type: "sound", variant, construct: ending ? "word_ending_spelling_in_a_word" : "vowel_spelling_in_a_word",
         prompt: instruction, instruction, targetGrapheme: spelling, targetWord: word,
-        targetKind: suffix ? "suffix_spelling" : extension ? "vowel_spelling" : "long_vowel_spelling",
-        responseFormat: suffix ? "spoken_and_printed_word_to_ending_spelling" : "spoken_and_printed_word_to_vowel_spelling",
+        targetKind: suffix ? "suffix_spelling" : wordFamilyEnding ? "word_ending_spelling" : extension ? "vowel_spelling" : "long_vowel_spelling",
+        responseFormat: ending ? "spoken_and_printed_word_to_ending_spelling" : "spoken_and_printed_word_to_vowel_spelling",
         acceptedAnswers: [spelling], choices: shuffleItems([spelling, ...foils]), answer: spelling,
         audio, audioRequired: true, choiceStyle: "letter"
       });
@@ -662,7 +664,7 @@ export function stationsForCycle(cycle) {
       const fluency = isFluencyCycle(cycle);
       const templates = lesson ? vowelStations(cycle, lesson) : fluency ? FLUENCY_STATIONS : STANDARD_STATIONS;
       return templates.map(station => extension && station.id === (fluency ? "pattern" : "sounds") ? {
-        ...station, subtitle: `Find ${extension.topic} in words and review earlier sounds`,
+        ...station, subtitle: lesson ? `Find Long ${lesson.vowel} spellings and ${extension.topic} in words` : `Find ${extension.topic} in words and review earlier sounds`,
         build: row => [...buildContextSpellingRounds(row, extension, true), ...station.build(row)]
       } : station).filter(definition => definition.build(cycle).length > 0);
     });

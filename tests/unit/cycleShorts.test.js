@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync,readdirSync} from 'node:fs';
 import {CYCLE_SHORTS,cycleShortFor,cycleShortLearningWords} from '../../src/content/cycle-shorts/passages.js';
 import {COMPREHENSION_PASSAGES} from '../../src/content/comprehension/passages.js';
+import {passagePicture} from '../../src/content/comprehension/pictures.js';
 import {resolveComprehensionPassageAudio,resolveComprehensionQuestionAudio} from '../../src/content/comprehension/audio.js';
 import {cycleShortPicture} from '../../src/content/cycle-shorts/pictures.js';
 import {buildCyclePresentation} from '../../src/utils/present/presentationBuilder.js';
@@ -26,7 +27,7 @@ test('all 27 farm weeks have short connected texts and three evidenced four-choi
  assert.equal(cycleShortFor(0),null);assert.equal(cycleShortFor(28),null);
 });
 
-test('eight existing comprehension passages retain every source word, question, picture and recording', () => {
+test('eight reused passages retain their exact text, questions and recordings with a color picture for Cycle Shorts', () => {
  const reused = CYCLE_SHORTS.filter(passage => passage.sourcePassageId);
  assert.equal(reused.length, 8);
  const questions = passage => passage.questions.map(({ prompt, answer, options, evidence }) => ({ prompt, answer, options, evidence }));
@@ -35,7 +36,12 @@ test('eight existing comprehension passages retain every source word, question, 
   assert.equal(passage.text, source.text);
   assert.equal(passage.title, source.title);
   assert.deepEqual(questions(passage), questions(source));
-  assert.match(cycleShortPicture(passage).src, new RegExp(passage.sourcePassageId));
+  const original = passagePicture(source);
+  const color = cycleShortPicture(passage);
+  assert.equal(original.src, `/images/comprehension/passages/${passage.sourcePassageId}.webp`);
+  assert.equal(color.src, `/images/comprehension/cycle-shorts/${passage.id}-color.webp`);
+  assert.equal(color.sourceText, original.sourceText);
+  assert.equal(color.alt, original.alt);
   assert.deepEqual(resolveComprehensionPassageAudio(passage), resolveComprehensionPassageAudio(source));
   for (const [index, question] of passage.questions.entries()) {
    assert.deepEqual(resolveComprehensionQuestionAudio(question), resolveComprehensionQuestionAudio(source.questions[index]));
@@ -83,19 +89,18 @@ test('all 135 daily decks end with the matching complete story and its three uns
   assert.ok(ending.every(s=>s.codeStatus==='adult-supported'));
   for(const view of ending){
    assert.equal(view.materials.images.length,1,`${p.id}: each story/question view needs its story picture`);
-   assert.match(view.materials.images[0],/\/images\/comprehension\/(?:cycle-shorts|passages)\//);
+   assert.equal(new URL(view.materials.images[0], 'https://literacy.guide').pathname, cycleShortPicture(p).src);
   }
   for(const [index,q] of p.questions.entries())assert.deepEqual(new Set(ending[index+1].options),new Set(q.options));
  }
 });
 
 
-test('every cycle resolves only its own current story picture, including unchanged reused passages',()=>{
+test('every cycle resolves only the color picture reviewed against its current story',()=>{
  for(const p of CYCLE_SHORTS){
   const picture=cycleShortPicture(p);assert.ok(picture,p.id);assert.ok(picture.alt.length>30);
   assert.equal(cycleShortPicture({...p,text:p.text+' Changed.'}),null);
-  if(p.sourcePassageId)assert.match(picture.src,new RegExp(p.sourcePassageId));
-  else assert.match(picture.src,new RegExp(p.id+'\\.webp$'));
+  assert.equal(picture.src, `/images/comprehension/cycle-shorts/${p.id}${p.sourcePassageId ? '-color' : ''}.webp`);
  }
  assert.equal(cycleShortPicture(null),null);
  assert.equal(cycleShortPicture({id:'constructor',text:'unknown'}),null);

@@ -1,5 +1,5 @@
 import { isIndependentOutcome } from "../../policy/outcomeIndependence.js";
-import { isAdventureContextSpellingRound } from "./adventureRoundModel.js";
+import { isAdventureContextSpellingRound, isAdventureEndingSpellingRound } from "./adventureRoundModel.js";
 
 // First attempts remain immutable during supported retry. These helpers name
 // the direct learning action; retired gate/assembly instructions cannot return
@@ -28,7 +28,7 @@ function model(instruction, units) {
 function contextSpellingExplanation(round) {
   const spelling = round.targetGrapheme;
   const word = round.targetWord;
-  return round.targetKind === "suffix_spelling" ? `${word} ends with -${spelling}.` : `${spelling} spells the vowel sound in ${word}.`;
+  return isAdventureEndingSpellingRound(round) ? `${word} ends with -${spelling}.` : `${spelling} spells the vowel sound in ${word}.`;
 }
 export function correctionModelForOutcome(round = {}) {
   const target = text(round.targetGrapheme);

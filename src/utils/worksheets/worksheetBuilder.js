@@ -453,9 +453,14 @@ function esc(value) {
 }
 
 function pageHeader(cycle, typeLabel) {
+  const vowel = longVowelCycle(cycle.cycleNumber);
+  const extension = cycleSpellingExtension(cycle.cycleNumber);
+  const heading = vowel && extension
+    ? `Cycle ${cycle.cycleNumber} · ${vowel.topic} and ${extension.spellings.map(card => card.display).join(", ")}`
+    : worksheetCycleLabel(cycle);
   return `<div class="ws-head">
     <div class="ws-name">Name: <span class="ws-line"></span> &nbsp; Date: <span class="ws-line short"></span></div>
-    <div class="ws-meta"><strong>${esc(worksheetCycleLabel(cycle))}</strong> <span class="ws-type">${esc(typeLabel)}</span></div>
+    <div class="ws-meta"><strong>${esc(heading)}</strong> <span class="ws-type">${esc(typeLabel)}</span></div>
   </div>`;
 }
 
@@ -898,6 +903,7 @@ function longVowelPatternPage(lesson, page) {
 }
 
 const EXTENSION_SENTENCES = {
+  16: [["Kick the ___ into the net.", "ball", "wall"], ["The picture hangs on the ___.", "wall", "call"]],
   21: [["Use a ___ to eat.", "fork", "park"], ["Dad parks the ___.", "car", "corn"]],
   22: [["A ___ has wings.", "bird", "fern"]],
   23: [["Zoe is ___ the tune.", "singing", "looking"], ["The frog is ___ over the log.", "jumping", "singing"]],

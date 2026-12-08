@@ -4,15 +4,22 @@ import { cycleSpellingExtension } from "../data/cycleSpellingExtensions.js";
 
 export const CYCLE_ACTIVITY_REVISION = "cycle-play-familiar-words-2026-10-28";
 export const CYCLE_CHECK_REVISION = 2;
+const CYCLE_16_ALL_CHECK_REVISION = 3;
 
-export function cycleCheckRevision(state) {
+export function defaultCycleCheckRevision(cycleNumber) {
+  return Number(cycleNumber) === 16 ? CYCLE_16_ALL_CHECK_REVISION : CYCLE_CHECK_REVISION;
+}
+
+export function cycleCheckRevision(state, cycleNumber) {
   // Checks already in progress before revisions were recorded keep their original questions.
-  return state.mode === "assessment" ? state.checkRevision ?? 1 : CYCLE_CHECK_REVISION;
+  return state.mode === "assessment" ? state.checkRevision ?? 1 : defaultCycleCheckRevision(cycleNumber);
 }
 
 export const CYCLE_SPELLING_TRANSFER_REVISION = "cycle-play-spelling-transfer-2026-12";
+export const PREVIOUS_CYCLE_16_ACTIVITY_REVISION = "cycle-play-long-a-examples-2026-12-08";
+export const CYCLE_16_ALL_ACTIVITY_REVISION = "cycle-play-long-a-and-all-2026-12";
 export function cycleActivityRevision(cycleNumber) {
-  if (Number(cycleNumber) === 16) return "cycle-play-long-a-examples-2026-12-08";
+  if (Number(cycleNumber) === 16) return CYCLE_16_ALL_ACTIVITY_REVISION;
   return longVowelCycle(cycleNumber) || cycleSpellingExtension(cycleNumber) ? CYCLE_SPELLING_TRANSFER_REVISION : CYCLE_ACTIVITY_REVISION;
 }
 export const CYCLE_PRACTICE_VERSION = "cycle-practice-v2";

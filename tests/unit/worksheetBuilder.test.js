@@ -343,7 +343,8 @@ test("Cycles 16–20 print and suggest work on their long vowel spellings", () =
     const cycle = getWorksheetCycle(cycleId);
     const recipe = { cycleId, type: "patternFluency", pages: 6 };
     const { html } = buildWorksheetDocument(recipe);
-    assert.equal(worksheetCycleLabel(cycle), `Cycle ${number} · Long ${vowel} sound`);
+    const extension = cycleSpellingExtension(number);
+    assert.equal(worksheetCycleLabel(cycle), `Cycle ${number} · ${extension?.cycleTitle || `Long ${vowel} sound`}`);
     assert.equal(suggestWorksheetActivity({ cycle }).type, recipe.type);
     const printed = html.replace(/<[^>]*>/g, " ");
     for (const word of expectedWords) assert.match(printed, new RegExp(`\\b${word}\\b`, "i"));
@@ -452,8 +453,8 @@ test("the mini-book uses a printable eight-panel fold layout", () => {
   assert.match(html, /class="ws-mini-centre-cut"/);
 });
 
-test("later sound-spelling packs teach their extra patterns and preserve existing recipes", () => {
-  for (const number of [21, 22, 23, 24, 26]) {
+test("sound-spelling packs teach their extra patterns and preserve existing recipes", () => {
+  for (const number of [16, 21, 22, 23, 24, 26]) {
     const cycleId = `cycle-${number}`;
     const extension = cycleSpellingExtension(number);
     const cycle = getWorksheetCycle(cycleId);
@@ -466,6 +467,10 @@ test("later sound-spelling packs teach their extra patterns and preserve existin
     }
     assert.equal(worksheetAnswerRecords(recipe).length, 6);
   }
+  const cycle16 = getWorksheetCycle("cycle-16");
+  assert.ok(availableWorksheetTypes(cycle16).includes("patternFluency"));
+  assert.equal(suggestWorksheetActivity({ cycle: cycle16, focusId: "-all" }).type, "soundSpelling");
+  assert.match(buildWorksheetDocument({ cycleId: cycle16.id, type: "soundSpelling" }).html, /Cycle 16 · Long A sound and -all/);
   assert.ok(availableWorksheetTypes(getWorksheetCycle("cycle-26")).includes("patternFluency"));
   assert.ok(!availableWorksheetTypes(getWorksheetCycle("cycle-25")).includes("soundSpelling"));
 });
