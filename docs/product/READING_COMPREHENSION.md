@@ -24,8 +24,12 @@ passages available together for group checks and print selection.
 
 ## Modes and evidence
 
-- **Whole group:** four visible A–D choices, optional group selection and
-  teacher-controlled answer/evidence reveals. Teachers can open the passage’s oral discussion before the first choice or after the third, then return to the same question. Selecting does not reveal a key.
+- **Whole group:** four visible A–D choices in the same order as the printed
+  choice sheet and teacher key, optional group selection and
+  teacher-controlled reveals. Revealing shows the matching letter, answer words
+  and story evidence. Teachers can open the passage’s oral discussion before the
+  first choice or after the third, then return to the same question. Selecting
+  does not reveal a key.
 - **Small group:** the same four choices and reading with initially hidden before/during/after
   notes and answer guidance. Preview the one or two glossary words and the phonics targets, then use the authored discussion and drawing tasks with partners. Hide teacher notes before sharing the screen.
 - **Student practice:** passage remains available, one question at a time,
@@ -35,9 +39,10 @@ passages available together for group checks and print selection.
 Teacher preview uses a separate storage scope. Practice and three optional
 rereading ticks live only in session storage, keyed by account/learner and
 passage. First responses are retained across retry. A fresh run saves a new
-seed; the shared Fisher–Yates helper shuffles each complete choice bank from
-that seed. Replay, retry and reload keep the exact order. Reset starts a new
-run. Answer values remain attached to their choices; group selections do not
+seed. Small group and Student practice use the shared Fisher–Yates helper to
+shuffle each complete choice bank from that seed. Cycle Shorts have no printed
+choice sheet and keep the saved shuffle in all modes. Replay, retry and reload
+keep the exact order. Reset starts a new run. Answer values remain attached to their choices; group selections do not
 write student responses. Reload validates saved
 shape/content; corrupt or unavailable storage starts safely or keeps the
 current work in memory. Start again clears that passage's current practice.
@@ -157,7 +162,7 @@ a separate teacher guide. The default two-sheet pack is multiple choice plus
 drawing. A separate **Picture story** page pairs the complete text with its
 approved scene/comic and its oral discussion and colouring task; it preserves the child's
 independent drawing activity. Printed A–D order is deterministic Fisher–Yates by question ID; the
-teacher guide uses that same order and states that letters match print.
+teacher guide and Whole group use that same order, including in full screen.
 Teachers can select all shown passages or add individual stories to a pack;
 selections persist while filtering. Print actions stay above the gallery.
 

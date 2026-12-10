@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { COMPREHENSION_PASSAGES, passageById } from "../../src/content/comprehension/passages.js";
+import { initialPractice, practiceQuestion, savePractice } from "../../src/content/comprehension/practice.js";
+import { resolveComprehensionQuestionAudio } from "../../src/content/comprehension/audio.js";
 
 const passage = passageById("pip-bag");
 const preview = "/preview/child-surfaces.html?surface=reading-comprehension";
@@ -152,4 +154,82 @@ test("teacher comprehension opens the workbook with class and print actions", as
   await expect(page.getByRole("button", { name: "Reveal answer and evidence" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Print / Save as PDF" })).toBeVisible();
   await expect(page.getByRole("checkbox", { name: `Whole group completed: ${passage.title}` })).toBeVisible();
+});
+
+test("Whole group follows the printed sheet and narration without changing practice", async ({ page }) => {
+  test.setTimeout(60_000);
+  const story = passageById("muddy-mat");
+  const run = initialPractice(story, "projector-1");
+  const saved = new Map();
+  savePractice({ setItem: (key, value) => saved.set(key, value) }, "comprehension-teacher-preview:teacher-preview", story, run);
+  await page.addInitScript(entries => {
+    for (const [key, value] of entries) sessionStorage.setItem(key, value);
+    window.spoken = [];
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (...args) {
+      this.addEventListener("playing", () => {
+        const path = new URL(this.currentSrc).pathname;
+        if (path.includes("/comprehension/")) window.spoken.push(path);
+      }, { once: true });
+      return play.apply(this, args);
+    };
+  }, [...saved]);
+  const button = name => page.getByRole("button", { name, exact: true });
+  const options = page.getByRole("group", { name: "Answer choices" }).getByRole("button");
+  const rendered = () => options.evaluateAll(nodes => nodes.map(el => el.getAttribute("aria-label")));
+  await page.goto(`${preview}&teacher=1`);
+  await button(`Read ${story.title}`).click();
+  await button("Preview page").click();
+  const paper = page.locator(".choice-question").first().locator(".printed-option");
+  await expect(paper).toHaveCount(4);
+  const printed = (await paper.allTextContents()).map((text, i) => {
+    expect(text).toMatch(new RegExp(`^${"ABCD"[i]}\\. `));
+    return text.slice(3);
+  });
+  const first = story.questions[0];
+  const shuffled = practiceQuestion(story, run, 0).options;
+  const revealed = `Answer: ${"ABCD"[printed.indexOf(first.answer)]}. ${first.answer}`;
+  expect(printed).not.toEqual(shuffled);
+  expect(await rendered()).toEqual(printed);
+  await button("Full screen").click();
+  if (await button("Questions").isVisible()) await button("Questions").click();
+  await expect(options).toHaveCount(4);
+  expect(await rendered()).toEqual(printed);
+  await button("Hear question and choices").click();
+  const paths = resolveComprehensionQuestionAudio({ ...first, options: printed }).parts.map(part => part.path);
+  await expect.poll(() => page.evaluate(() => window.spoken), { timeout: 30_000 }).toEqual(paths);
+  const lesson = page.locator("#rc-lesson-stage");
+  await expect(lesson).not.toContainText(revealed);
+  await button("Reveal answer").click();
+  await expect(lesson.locator(".rc-lesson-inline-feedback:visible, .rc-lesson-clue:visible")).toContainText(revealed);
+  if (await button("Back to choices").isVisible()) await button("Back to choices").click();
+  await button("Hide answer").click();
+  await expect(lesson).not.toContainText(revealed);
+  await button(`Exit full screen: ${story.title}`).click();
+  await options.nth(0).click();
+  await expect(page.locator(".rc-feedback")).toHaveCount(0);
+  await button("Reveal answer and evidence").click();
+  await expect(options.nth(printed.indexOf(first.answer))).toHaveAttribute("data-correct", "true");
+  await expect(page.locator(".rc-feedback")).toContainText(revealed);
+  await expect(page.locator(".rc-feedback")).toContainText(first.evidence[0]);
+  await button("Small group").click();
+  expect(await rendered()).toEqual(shuffled);
+  await expect(page.locator(".rc-feedback, .rc-options [aria-pressed=true]")).toHaveCount(0);
+  await button("Reveal answer and evidence").click();
+  await expect(page.locator(".rc-feedback strong")).toHaveText(`Answer: ${first.answer}`);
+  await button("Hear question and choices").click();
+  await expect(page.locator(".rc-speech-note")).toHaveText("Playing with Leda.");
+  await button("Student practice").click();
+  await expect(page.locator(".rc-speech-note")).toBeEmpty();
+  expect(await rendered()).toEqual(shuffled);
+  await button(first.answer).click();
+  await button("Check answer").click();
+  await expect(page.locator(".rc-feedback")).toContainText("That fits the story.");
+  await button("Whole group").click();
+  expect(await rendered()).toEqual(printed);
+  await expect(page.locator(".rc-feedback, .rc-options [aria-pressed=true]")).toHaveCount(0);
+  await button("Student practice").click();
+  await expect(button(first.answer)).toHaveAttribute("aria-pressed", "true");
+  await expect(button(first.answer)).toBeDisabled();
+  await expect(page.locator(".rc-feedback")).toContainText("That fits the story.");
 });

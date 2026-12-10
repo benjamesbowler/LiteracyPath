@@ -12,6 +12,7 @@ import { elSkillsBlockCycles, LETTER_EXAMPLES } from "../../data/elSkillsBlockCy
 import { longVowelCycle } from "../../data/longVowelCycles.js";
 import { cycleSpellingExtension } from "../../data/cycleSpellingExtensions.js";
 import { cycleOptionLabel } from "../cycleTitles.js";
+import { shuffleAnswerPositions } from "../answerPositionShuffle.js";
 import { getChildWordAsset } from "../../data/childAssets.js";
 import { makePictureCrossword } from "./pictureCrossword.js";
 import { WORKSHEET_CHARACTER_ART } from "./worksheetCharacterArt.js";
@@ -563,8 +564,8 @@ function capitalLowercaseMatchBlock(cycle, cards, page) {
   return `<div class="ws-block" data-task-kind="capital-lowercase-match" data-task-id="case-match-${cycle.cycleNumber}-${page}">
       <div class="ws-block-title small ws-instruction">Draw a line from each capital letter to its small letter.</div>
       <div class="ws-match">
-        <div>${letters.map(letter => `<span>${esc(letter.toUpperCase())}</span>`).join("")}</div>
-        <div>${answers.map(letter => `<span data-answer="${esc(letter.toUpperCase())}">${esc(letter)}</span>`).join("")}</div>
+        <div>${letters.map(letter => `<span data-answer="${esc(letter)}">${esc(letter.toUpperCase())}</span>`).join("")}</div>
+        <div>${answers.map(letter => `<span>${esc(letter)}</span>`).join("")}</div>
       </div>
     </div>`;
 }
@@ -666,12 +667,19 @@ function copyWordsBlock(words, page, label = "Trace each word. Write it once.") 
     </div>`;
 }
 
+function scrambledLetters(word, page, index) {
+  const letters = word.split("");
+  const shuffled = shuffleAnswerPositions(letters, `worksheet:${page}:${index}:${word}`);
+  // A shuffle can reproduce the word, even when repeated letters swap places.
+  return shuffled.join("") === word ? rotate(letters, 1) : shuffled;
+}
+
 function pictureBuildBlock(words, page, independent = false) {
   const selected = words.slice(0, independent ? 4 : 3);
   return `<div class="ws-block" data-task-kind="${independent ? "word-spell" : "word-build"}" data-task-id="${independent ? "spell" : "build"}-${page}">
       <div class="ws-block-title small ws-instruction">${independent ? "Name each picture. Write the whole word in the boxes." : "Put the letters in order. Write the whole word in the boxes."}</div>
       <div class="ws-build-rows">${selected.map((word, index) => {
-        const tiles = independent ? "" : `<span class="ws-tiles" aria-label="letters to order">${rotate(word.split(""), index + 1).map(letter => `<span>${esc(letter)}</span>`).join("")}</span>`;
+        const tiles = independent ? "" : `<span class="ws-tiles" aria-label="letters to order">${scrambledLetters(word, page, index).map(letter => `<span>${esc(letter)}</span>`).join("")}</span>`;
         const boxes = word.split("").map(() => '<span class="ws-box"></span>').join("");
         return `<div class="ws-build-row" data-answer="${esc(word)}"><img class="ws-cue" src="${esc(wordImage(word))}" alt="${esc(word)}"/>${tiles}<span class="ws-boxes">${boxes}</span></div>`;
       }).join("")}</div>
@@ -684,8 +692,8 @@ function pictureWordMatchBlock(words, page) {
   return `<div class="ws-block" data-task-kind="picture-word-match" data-task-id="picture-match-${page}">
       <div class="ws-block-title small ws-instruction">Draw a line from each picture to its word.</div>
       <div class="ws-picture-match">
-        <div>${selected.map(word => `<img class="ws-cue large" src="${esc(wordImage(word))}" alt="${esc(word)}"/>`).join("")}</div>
-        <div>${answerWords.map(word => `<span data-answer="${esc(word)}">${esc(word)}</span>`).join("")}</div>
+        <div>${selected.map(word => `<img class="ws-cue large" src="${esc(wordImage(word))}" alt="${esc(word)}" data-answer="${esc(word)}"/>`).join("")}</div>
+        <div>${answerWords.map(word => `<span>${esc(word)}</span>`).join("")}</div>
       </div>
     </div>`;
 }
@@ -1721,7 +1729,8 @@ export function worksheetAnswerRecords(recipe) {
       if (kind === 'picture-crossword') answers = [...body.matchAll(/class="ws-cross-clue" data-answer="([^"]+)" data-direction="([^"]+)"[^>]*><b>(\d+)/g)].map(m => `${m[3]} ${m[2]}: ${m[1]}`);
       if (kind === 'character-colour-code') answers = [answers[0].replaceAll('|', '; ').replaceAll(':', ' = ')];
       const openResponse = ['writing-plan', 'writing-compose', 'tracing-review', 'word-search-review', 'crossword-review', 'character-word-review', 'matching-card-review'].includes(kind) || (kind === 'sentence-construction' && pageIndex === 4);
-      return { kind, instruction: plainWorksheetText(instruction), answers: openResponse ? [] : [...new Set(answers)], review: openResponse ? 'Responses vary. Check against the printed direction, taught words and the child\'s idea.' : answers.length ? '' : 'Use the printed model to check formation, reading or matching. This task does not have one written key.' };
+      // Each prompt gets a position in the key, even when two answers are identical.
+      return { kind, instruction: plainWorksheetText(instruction), answers: openResponse ? [] : answers, review: openResponse ? 'Responses vary. Check against the printed direction, taught words and the child\'s idea.' : answers.length ? '' : 'Use the printed model to check formation, reading or matching. This task does not have one written key.' };
     });
     return { page: pageIndex + 1, stage: WORKSHEET_PAGE_STAGES[pageIndex].label, tasks };
   });

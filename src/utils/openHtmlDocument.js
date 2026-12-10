@@ -10,6 +10,27 @@ function safelyRevoke(url) {
   }
 }
 
+async function finishPrintDocument(popup, url, autoPrint) {
+  // Navigation replaces the blank or previously printed Window and its load
+  // listeners. Only act on this request's final document, from the opener.
+  const deadline = Date.now() + 30_000;
+  while (!popup.closed) {
+    const doc = popup.document;
+    if (doc.URL === url && doc.readyState === "complete") {
+      if (autoPrint) {
+        await doc.fonts.ready;
+        if (popup.closed || popup.document !== doc) throw new Error("The print document is no longer open.");
+        popup.focus();
+        popup.print();
+      }
+      return true;
+    }
+    if (Date.now() >= deadline) throw new Error("The print document did not finish loading.");
+    await new Promise(resolve => window.setTimeout(resolve, 50));
+  }
+  throw new Error("The print window was closed before it was ready.");
+}
+
 export function openHtmlDocument({
   html,
   prepareHtml,
@@ -33,50 +54,20 @@ export function openHtmlDocument({
 
       const ready = Promise.resolve()
         .then(() => prepareHtml())
-        .then(preparedHtml => new Promise((resolve, reject) => {
-          if (openedWindow.closed) {
-            reject(new Error("The print window was closed before it was ready."));
-            return;
-          }
-
+        .then(preparedHtml => {
+          if (openedWindow.closed) throw new Error("The print window was closed before it was ready.");
           url = makeHtmlUrl(preparedHtml);
-          const afterLoad = () => {
-            // A newly opened about:blank window can still deliver its own load
-            // event. Ignore that event and wait for the prepared Blob document.
-            try {
-              if (openedWindow.location.href && openedWindow.location.href !== url) return;
-            } catch { /* the final document load is still authoritative */ }
-            try { openedWindow.removeEventListener("load", afterLoad); } catch { /* best effort */ }
-            safelyRevoke(url);
-            url = "";
-            if (!autoPrint) {
-              resolve(true);
-              return;
-            }
-            window.setTimeout(() => {
-              try {
-                openedWindow.focus();
-                openedWindow.print();
-                resolve(true);
-              } catch (error) {
-                reject(error);
-              }
-            }, 300);
-          };
-
-          openedWindow.addEventListener("load", afterLoad);
-          try {
-            openedWindow.location.replace(url);
-          } catch (error) {
-            safelyRevoke(url);
-            url = "";
-            reject(error);
-          }
-        }))
+          openedWindow.location.replace(url);
+          return finishPrintDocument(openedWindow, url, autoPrint);
+        })
         .catch(error => {
-          if (url) safelyRevoke(url);
-          try { openedWindow.close(); } catch { /* best-effort cleanup */ }
+          try {
+            if (["about:blank", url].includes(openedWindow.document.URL)) openedWindow.close();
+          } catch { /* best-effort cleanup */ }
           throw error;
+        })
+        .finally(() => {
+          if (url) safelyRevoke(url);
         });
 
       return { ok: true, url: "", window: openedWindow, ready };
@@ -90,20 +81,15 @@ export function openHtmlDocument({
       return { ok: false, url: "", window: null };
     }
 
-    const afterLoad = () => {
-      safelyRevoke(url);
-      if (!autoPrint) return;
-      window.setTimeout(() => {
-        try {
-          openedWindow.focus();
-          openedWindow.print();
-        } catch {
-          // The print surface remains open even when the browser blocks printing.
-        }
-      }, 300);
-    };
-
-    openedWindow.addEventListener("load", afterLoad, { once: true });
+    if (autoPrint) {
+      // Direct callers use the synchronous open result. Leave the document
+      // available for manual printing if the browser blocks the print dialog.
+      void finishPrintDocument(openedWindow, url, true)
+        .catch(() => {})
+        .finally(() => safelyRevoke(url));
+    } else {
+      openedWindow.addEventListener("load", () => safelyRevoke(url), { once: true });
+    }
     return { ok: true, url: "", window: openedWindow };
   } catch {
     if (url) safelyRevoke(url);

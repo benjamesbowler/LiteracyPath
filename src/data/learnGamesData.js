@@ -1,4 +1,4 @@
-import {withRepairedImageVersion} from '../utils/repairedImageVersion.js';
+import {withShellImageVersion} from '../utils/shellArtwork.js';
 
 export const CVC_WORDS = {
   easy: [
@@ -558,7 +558,7 @@ export const GAME_LIST = [
     engineModule: "src/components/learn/games/games/BurrowBuildersGame.jsx",
     assetManifest: "source-art/arcade/physical-worlds/manifest.json"
   }
-].map(game => ({ ...game, menuArt: withRepairedImageVersion(`/images/learn-games/menu/${game.id}.webp`) }));
+].map(game => ({ ...game, menuArt: withShellImageVersion(`/images/learn-games/menu/${game.id}.webp`) }));
 
 // Catalogue grouping is independent of Daily Challenge and saved-journey
 // eligibility. Moving a learning game between menu sections must retain saves.

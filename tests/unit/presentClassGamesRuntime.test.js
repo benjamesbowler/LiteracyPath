@@ -217,9 +217,14 @@ test('picture choices keep the wrong attempt red, allow a correct retry and clea
 });
 
 test('spelling check marks the intact draft and Undo/reset clear its result', () => {
-  const f = deckFixture(['resetBuild', 'paintBuild', 'checkBuild', 'undoBuild']);
+  const f = deckFixture(['setBuildPreview', 'resetBuild', 'paintBuild', 'checkBuild', 'undoBuild']);
   const build = append(f.game, 'div', { class: 'p-build', 'data-build-target': '["c","a","t"]' });
-  const slots = append(build, 'div', { class: 'p-build-slots' });
+  const preview = append(build, 'div', { 'data-build-preview': '' });
+  const workspace = append(build, 'div', { 'data-build-work': '' });
+  f.context.setBuildPreview(build, false, false);
+  assert.equal(preview.hidden, true);
+  assert.equal(workspace.hidden, false);
+  const slots = append(workspace, 'div', { class: 'p-build-slots' });
   for (let i = 0; i < 3; i++) append(slots, 'span', { class: 'p-build-slot' });
   const feedback = append(build, 'p', { class: 'p-build-feedback' });
   const wrongDraft = JSON.stringify(['c', 'i', 't'].map((part, id) => ({part, id: String(id)})));
@@ -229,6 +234,8 @@ test('spelling check marks the intact draft and Undo/reset clear its result', ()
   build.dataset.draft = JSON.stringify(['c', 'a', 't'].map((part, id) => ({part, id: String(id)})));
   f.context.checkBuild(build); assertFeedback(feedback, 'correct'); assert.equal(slots.classList.contains('is-correct'), true);
   f.context.resetBuild(f.game); assertFeedback(feedback, 'neutral'); assert.equal(slots.classList.contains('is-correct'), false);
+  assert.equal(preview.hidden, false);
+  assert.equal(workspace.hidden, true);
   assert.deepEqual(slots.children.map(node => node.textContent), ['', '', '']);
 });
 

@@ -11,7 +11,7 @@ import { createComprehensionPlayer } from '../../content/comprehension/playback.
 import { STOP_CHILD_AUDIO_EVENT, stopAllChildAudio } from '../../utils/audio/childAudioLifecycle.js';
 import { groupCompletionPrefix, readGroupCompletion, saveGroupCompletion } from '../../content/comprehension/groupCompletion.js';
 import { currentPracticeChoice, readPractice, reducePractice, savePractice, practiceQuestion } from '../../content/comprehension/practice.js';
-import { buildComprehensionDocument, openComprehensionPrint, teachingPrompts } from '../../content/comprehension/print.js';
+import { buildComprehensionDocument, openComprehensionPrint, teachingPrompts, worksheetQuestion } from '../../content/comprehension/print.js';
 import { TeacherPageShell, TeacherPageHeader } from '../teacher/ui/TeacherPrimitives.jsx';
 import { WorksheetPreview } from '../WorksheetPreview.jsx';
 import ChildPageControls from '../ChildPageControls.jsx';
@@ -144,7 +144,9 @@ export function PassageWorkspace({passage:p,teacher,scope,print,busy,printNote,p
  const [supportOpen,setSupportOpen]=useState(false);
  const fullscreenEntry=useRef(null);
  const heading=useRef(null);const questionHeading=useRef(null);const completeHeading=useRef(null);
- const q=practiceQuestion(p,practice,questionIndex);
+ const q=mode==='whole'&&printable
+  ? worksheetQuestion(p.questions[questionIndex])
+  : practiceQuestion(p,practice,questionIndex);
  const response=practice.responses[q.id];
  const prompts=teachingPrompts(p);
  const {audioNote,playAudio,stopAudio}=useComprehensionAudio(`${p.id}:${mode}:${questionIndex}`);
@@ -170,7 +172,7 @@ export function PassageWorkspace({passage:p,teacher,scope,print,busy,printNote,p
   <header className="rc-story-heading"><div><p className="rc-focus">{p.focus} · {p.wordCount} words</p><h1 ref={heading} tabIndex={-1} data-child-title={teacher?undefined:""}>{p.title}</h1></div><img src={`/images/worksheets/${p.character}-colouring.webp`} alt={`${titleCase(p.character)}, the character in this story`}/></header>
   <div className="rc-workspace-actions"><button ref={fullscreenEntry} className="rc-fullscreen-entry" onClick={enterLesson}>Full screen</button>{teacher&&onGroupCompleted&&<label className="rc-group-check"><input type="checkbox" aria-label={`Whole group completed: ${p.title}`} checked={groupCompleted} disabled={groupCompletionDisabled} onChange={e=>onGroupCompleted(e.target.checked)}/> Whole group completed</label>}</div>
   {teacher&&<div className="rc-modes" role="group" aria-label="Teaching mode">{[['whole','Whole group'],['small','Small group'],['student','Student practice']].map(([id,label])=><button key={id} aria-pressed={mode===id} onClick={()=>changeMode(id)}>{label}</button>)}</div>}
-  {teacher&&<p className="rc-note">{mode==='student'?'Teacher preview. Responses stay on this device and do not become student results.':mode==='small'?'Read with your group, discuss the story, then find the evidence together.':'Read on the class screen. Reveal each answer when you are ready.'}</p>}
+  {teacher&&<p className="rc-note">{mode==='student'?'Teacher preview. Responses stay on this device and do not become student results.':mode==='small'?'Read with your group, discuss the story, then find the evidence together.':printable?'Choices match the printed sheet. Reveal each answer when you are ready.':'Read on the class screen. Reveal each answer when you are ready.'}</p>}
   <section className="rc-support rc-panel"><button aria-expanded={supportOpen} onClick={()=>setSupportOpen(!supportOpen)}>Words to read together</button>{supportOpen&&<div><p><strong>{p.cycleNumber?'Learning words:':'Pattern words:'}</strong> {[...exactWords].map(w=>p.cycleNumber&&w==='i'?'I':w).join(', ')}</p><p><strong>Support words:</strong> {p.supportWords.join(', ')||'No additional words.'}</p>{teacher&&<p><strong>Before reading:</strong> {p.prerequisites.join('; ')}.</p>}<div className="rc-word-help"><strong>Word help</strong>{p.wordHelp.map(([word,meaning])=><p key={word}><strong>{word}:</strong> {meaning}</p>)}</div><p>Read new words together first. You can listen to the story for help.</p></div>}</section>
   {teacher&&mode==='small'&&<section className="rc-private rc-panel"><button aria-expanded={notes} onClick={()=>setNotes(!notes)}>Teacher notes · show privately</button>{notes&&<div><h2>Before</h2><p>{prompts.before}</p><h2>During</h2><p>{prompts.during}</p><h2>After</h2><p>{prompts.after}</p><details><summary>Answer guidance</summary>{p.questions.map(q=><p key={q.id}><strong>{q.prompt}</strong> {q.answer}. Listen for: {q.evidence.join(' ')}</p>)}</details><p>Hide these notes before showing the screen to the group.</p></div>}</section>}
   <div className="rc-reading-layout">
@@ -187,7 +189,7 @@ export function PassageWorkspace({passage:p,teacher,scope,print,busy,printNote,p
      {mode==='student'?<>
       {(!response?.correct)&&<button className="rc-primary" data-child-primary="" disabled={!selection||checked} onClick={()=>{stopAudio();update({type:'answer',questionId:q.id,value:selection});setChecked(true);}}>Check answer</button>}
       {(checked||response?.correct||(!selection&&response))&&<div className="rc-feedback" role="status"><strong>{response?.correct?'That fits the story.':'Look back at this part. Try another answer.'}</strong><p>{q.evidence.join(' ')}</p></div>}
-     </>:<><p>Point to the part of the story that helps.</p><button className="rc-primary" aria-expanded={reveal} onClick={()=>{stopAudio();setReveal(!reveal);}}>{reveal?'Hide answer and evidence':'Reveal answer and evidence'}</button>{reveal&&<div className="rc-feedback"><p><strong>Answer: {q.answer}</strong></p><p>{q.evidence.join(' ')}</p><p>Accept answers in the reader’s own words when they match the story.</p></div>}</>}
+     </>:<><p>Point to the part of the story that helps.</p><button className="rc-primary" aria-expanded={reveal} onClick={()=>{stopAudio();setReveal(!reveal);}}>{reveal?'Hide answer and evidence':'Reveal answer and evidence'}</button>{reveal&&<div className="rc-feedback"><p><strong>Answer: {q.answerLabel??q.answer}</strong></p><p>{q.evidence.join(' ')}</p><p>Accept answers in the reader’s own words when they match the story.</p></div>}</>}
      <div className="rc-question-nav">{mode!=='student' && p.discussion && questionIndex===0
        ? <button onClick={finishQuestions}>Discuss first</button>
        : <button disabled={questionIndex===0} onClick={()=>nextQuestion(questionIndex-1)}>Previous question</button>}{questionIndex<2?<button data-child-primary={mode==='student'&&response?.correct?"":undefined} className={mode==='student'&&response?.correct?"rc-primary":undefined} disabled={mode==='student'&&!response?.correct} onClick={()=>nextQuestion(questionIndex+1)}>Next question</button>:mode==='student'?<button data-child-primary={response?.correct?"":undefined} className={response?.correct?"rc-primary":undefined} disabled={!practice.completed} onClick={finishQuestions}>Finish practice</button>:p.discussion&&<button onClick={finishQuestions}>Discuss the story</button>}</div>

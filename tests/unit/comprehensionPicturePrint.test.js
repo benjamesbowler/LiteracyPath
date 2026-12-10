@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { COMPREHENSION_PASSAGES } from '../../src/content/comprehension/passages.js';
 import { passagePicture } from '../../src/content/comprehension/pictures.js';
-import { buildComprehensionDocument as build, embedComprehensionImages, esc } from '../../src/content/comprehension/print.js';
+import { buildComprehensionDocument as build, embedComprehensionImages, esc, worksheetQuestion } from '../../src/content/comprehension/print.js';
+import { resolveComprehensionQuestionAudio } from '../../src/content/comprehension/audio.js';
+import { COMPREHENSION_LEDA_AUDIO } from '../../src/content/comprehension/audio.generated.js';
 import { shuffleAnswerPositions } from '../../src/utils/answerPositionShuffle.js';
 
 test('every picture sheet preserves its exact passage and authoritative story illustration', () => {
@@ -50,7 +52,7 @@ test('picture print preparation rejects missing story assets instead of printing
   await assert.rejects(embedComprehensionImages(document.html, { fetchImpl: async () => ({ ok: false }) }), /Worksheet picture could not be loaded/);
 });
 
-test('picture pages do not alter the independent drawing activity or matching print answer keys', () => {
+test('every drawing task, projected choice, spoken option and print key matches its worksheet', () => {
   for (const passage of COMPREHENSION_PASSAGES) {
     const extension = build({ passageIds: [passage.id], variant: 'extension' }).html;
     assert.ok(extension.includes(esc(passage.draw)));
@@ -61,9 +63,20 @@ test('picture pages do not alter the independent drawing activity or matching pr
     const guide = build({ passageIds: [passage.id], variant: 'teacher' }).html;
     for (const question of passage.questions) {
       const options = shuffleAnswerPositions(question.options, `comprehension-print-v1:${question.id}`);
+      const projected = worksheetQuestion(question);
+      assert.deepEqual(projected.options, options, question.id);
+      const block = choice.split(`data-question-id="${question.id}"`)[1].split('</div></div></div>')[0];
+      const spoken = [question.prompt];
+      for (const [i, option] of options.entries()) {
+        assert.ok(block.includes(`<strong>${'ABCD'[i]}.</strong> ${esc(option)}</span>`), question.id);
+        spoken.push(`Option ${'ABCD'[i]}.`, option);
+      }
+      const audio = resolveComprehensionQuestionAudio(projected);
+      assert.equal(audio.status, 'ready', question.id);
+      assert.deepEqual(audio.parts.map(part => part.path), spoken.map(text => COMPREHENSION_LEDA_AUDIO[text]), question.id);
       const letter = 'ABCD'[options.indexOf(question.answer)];
+      assert.equal(projected.answerLabel, `${letter}. ${question.answer}`, question.id);
       assert.ok(guide.includes(`Answer: ${letter}. ${esc(question.answer)}.`), question.id);
-      assert.ok(choice.includes(`<strong>${letter}.</strong> ${esc(question.answer)}`), question.id);
     }
   }
 });

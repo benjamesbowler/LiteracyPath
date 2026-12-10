@@ -230,10 +230,16 @@ try{
  }
  await exitChild();
  // A failed image has a reachable recovery action without blocking reading or Leda.
- await page.setViewportSize({width:568,height:320});await context.route('**/images/comprehension/passages/*.webp',route=>route.abort());
- await openChild(p);await lessonButton('Pictures').click();
- await page.getByRole('button',{name:'Try picture again',exact:true}).waitFor();await fit('failed image');
- await page.getByRole('button',{name:'Try picture again',exact:true}).click();await page.getByRole('button',{name:'Try picture again',exact:true}).waitFor();
+ // A new document avoids reusing the decoded picture from the preceding lesson.
+ await page.setViewportSize({width:568,height:320});
+ const picturePath=passagePicture(p).src;
+ await page.route(url=>url.pathname===picturePath,route=>route.abort());
+ await page.goto(`${child}&scope=fullscreen-picture-failure`,navigation);
+ const pictureFailed=()=>page.waitForEvent('requestfailed',request=>new URL(request.url()).pathname===picturePath);
+ const retryPicture=lessonButton('Try picture again');
+ await Promise.all([pictureFailed(),openChild(p)]);
+ await lessonButton('Pictures').click();await retryPicture.waitFor();await fit('failed image');
+ await Promise.all([pictureFailed(),retryPicture.click()]);await retryPicture.waitFor();
  await page.getByRole('button',{name:'Read',exact:true}).click();assert.equal(await allText('story'),p.text);
  if(!soundOff){
   // Cue audio can play through an Audio element outside the DOM.
