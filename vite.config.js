@@ -74,7 +74,9 @@ const shellSupportModules = new Set([
   'utils/letterPracticeProgress.js',
   'utils/palWorlds.js',
   'utils/practiceCompletionRecords.js',
-  'utils/repairedImageVersion.js',
+  'utils/imageVersion.js',
+  'utils/shellArtwork.js',
+  'data/generated/shellArtwork.generated.js',
   'utils/teacherLaunchContext.js',
   'utils/teacherSessionModel.js'
 ])

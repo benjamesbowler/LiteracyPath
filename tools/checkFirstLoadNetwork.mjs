@@ -32,6 +32,8 @@ const mimeTypes = Object.freeze({
   ".woff2": "font/woff2"
 });
 const forbiddenModuleFragments = Object.freeze([
+  "/src/data/generated/repairedImageRevisions.generated.js",
+  "/src/data/companionArtwork.generated.js",
   "/src/data/generated/audioPhonemePaths.generated.js",
   "/src/data/generated/runtimeShards/",
   "/src/data/generated/languageSkillQuestions.generated.js",

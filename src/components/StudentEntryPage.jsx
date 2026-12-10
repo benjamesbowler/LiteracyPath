@@ -1,4 +1,4 @@
-import { withRepairedImageVersion } from '../utils/repairedImageVersion.js';
+import { withShellImageVersion } from '../utils/shellArtwork.js';
 import { CHILD_BRAND } from "../data/childBrand.js";
 import { PRODUCT_CATALOG_FACTS } from "../data/productCatalogFacts.js";
 import { TEACHER_BRAND } from "../data/teacherBrand.js";
@@ -204,14 +204,14 @@ export function StudentEntryPage({ onStudent, onTeacher, onTry }) {
           </p>
         </div>
         <img
-          src={withRepairedImageVersion("/images/pals/poses/meadow-wave.webp")}
+          src={withShellImageVersion("/images/pals/poses/meadow-wave.webp")}
           alt=""
           className="lp-landing-pal lp-landing-pal-wave"
         />
         <ul className="lp-landing-tiles">
           {FEATURE_TILES.map(tile => (
             <li key={tile.id} className="lp-landing-tile">
-              <img src={withRepairedImageVersion(tile.image)} alt="" className="lp-landing-tile-art" loading="lazy" decoding="async" />
+              <img src={withShellImageVersion(tile.image)} alt="" className="lp-landing-tile-art" loading="lazy" decoding="async" />
               <h3>{tile.title}</h3>
               <p>{tile.text}</p>
             </li>
@@ -232,9 +232,9 @@ export function StudentEntryPage({ onStudent, onTeacher, onTry }) {
         <ul className="lp-landing-world-grid">
           {WORLD_CARDS.map(world => (
             <li key={world.id} className="lp-landing-world">
-              <img className="lp-landing-panorama" src={withRepairedImageVersion(world.panorama)} alt="" loading="lazy" decoding="async" />
+              <img className="lp-landing-panorama" src={withShellImageVersion(world.panorama)} alt="" loading="lazy" decoding="async" />
               <span className="lp-landing-world-band">
-                <img src={withRepairedImageVersion(world.emblem)} alt="" loading="lazy" decoding="async" />
+                <img src={withShellImageVersion(world.emblem)} alt="" loading="lazy" decoding="async" />
                 {world.band}
               </span>
               <h3>{world.name}</h3>
@@ -297,14 +297,14 @@ export function StudentEntryPage({ onStudent, onTeacher, onTry }) {
           </ul>
         </div>
         <div className="lp-landing-safe-art" aria-hidden="true">
-          <img src={withRepairedImageVersion("/images/pals/poses/dino-read.webp")} alt="" loading="lazy" decoding="async" />
-          <img src={withRepairedImageVersion("/images/pals/poses/moonwood-celebrate.webp")} alt="" loading="lazy" decoding="async" />
+          <img src={withShellImageVersion("/images/pals/poses/dino-read.webp")} alt="" loading="lazy" decoding="async" />
+          <img src={withShellImageVersion("/images/pals/poses/moonwood-celebrate.webp")} alt="" loading="lazy" decoding="async" />
         </div>
       </section>
 
       {/* ── Final call to action ──────────────────────────────────────── */}
       <section className="lp-landing-final" aria-labelledby="landing-final-title">
-        <img className="lp-landing-panorama" src={withRepairedImageVersion("/images/pals/moonwood-panorama.webp")} alt="" loading="lazy" decoding="async" />
+        <img className="lp-landing-panorama" src={withShellImageVersion("/images/pals/moonwood-panorama.webp")} alt="" loading="lazy" decoding="async" />
         <h2 id="landing-final-title">Choose your space and start today.</h2>
         <p>One platform, with the right experience for every reader and teacher.</p>
         <div className="lp-landing-final-actions">

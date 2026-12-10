@@ -1,9 +1,7 @@
 import { COMPANION_ARTWORK, HOLLOW_ITEM_ARTWORK } from './companionArtwork.generated.js';
 import { withRepairedImageVersion } from '../utils/repairedImageVersion.js';
 
-export function companionPortraitPath(characterId) {
-  return withRepairedImageVersion(COMPANION_ARTWORK[characterId]?.portrait || `/images/companions/${characterId}.webp`);
-}
+export { companionPortraitPath } from '../utils/shellArtwork.js';
 
 export function companionFullArtworkPath(characterId, gearId = '') {
   const artwork = COMPANION_ARTWORK[characterId];

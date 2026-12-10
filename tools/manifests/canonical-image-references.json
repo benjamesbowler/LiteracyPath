@@ -53,7 +53,11 @@
         },
         {
           "path": "src/utils/repairedImageVersion.js",
-          "sha256": "45079cc21412bb5ec98a4eb3f19e21dd1aa8263c65b59611009ebbba8cfdfaa6"
+          "sha256": "460fa51258e2f05532fb85c38473538c82a7a20206f2d11a474cdecb5999489c"
+        },
+        {
+          "path": "src/utils/imageVersion.js",
+          "sha256": "035a02568048b633173d54ce5532e0008495dbaddd08b49b4f00744ed8c21f52"
         }
       ]
     }

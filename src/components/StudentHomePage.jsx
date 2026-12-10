@@ -26,7 +26,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "../styles/skills-practice.css";
 import { worldForScope } from "../utils/palWorlds.js";
-import { withRepairedImageVersion } from "../utils/repairedImageVersion.js";
+import { withShellImageVersion } from "../utils/shellArtwork.js";
 import { ConfettiCelebration } from "./learn/games/shared/ConfettiCelebration.jsx";
 import { playCelebrationFanfare } from "../utils/audio/gameSfx.js";
 import {
@@ -811,7 +811,7 @@ export function StudentHomePage({
         <div className="kg-home-feature" hidden={showPlaces}>
         <section className="kg-home-continue" aria-labelledby="kg-home-hero-title">
           <div className="kg-home-continue-copy">
-            {primary?.art && <img className="kg-home-continue-art" src={withRepairedImageVersion(primary.art)}
+            {primary?.art && <img className="kg-home-continue-art" src={withShellImageVersion(primary.art)}
               width="64" height="64" alt="" onError={event => { event.currentTarget.hidden = true; }} />}
             <span className="kg-home-eyebrow" data-child-instruction="" data-learning-state-label="">{heroInstruction}</span>
             <h1 id="kg-home-hero-title" data-child-title="">{primary ? primary.title : "Choose a place to go"}</h1>
@@ -839,7 +839,7 @@ export function StudentHomePage({
           </div>
         </section>
           {onOpenRewards && !reducedChoiceMode && !compactHome && <section className="kg-home-hollow" aria-label="My Hollow">
-            <img src={withRepairedImageVersion(STUDENT_NAVIGATION_ART.hollow)} alt="" />
+            <img src={withShellImageVersion(STUDENT_NAVIGATION_ART.hollow)} alt="" />
             <div><h2>My Hollow</h2><p>Your Guide, your friends, your place.</p></div>
             <button type="button" className="kg-home-guide-choice" onClick={onOpenRewards}>Open my Hollow</button>
           </section>}
@@ -875,7 +875,7 @@ export function StudentHomePage({
                 data-progress-marker={door.cardState?.progressText || undefined}>
                 <span className="kg-home-door-art" aria-hidden="true">
                   <span className={`kg-home-menu-object${door.id === "words" ? " kg-home-word-object" : door.id === "phonics" ? " kg-home-letter-object" : ""}`}>
-                    <img src={withRepairedImageVersion(STUDENT_NAVIGATION_ART[door.id])} alt="" loading="eager" />
+                    <img src={withShellImageVersion(STUDENT_NAVIGATION_ART[door.id])} alt="" loading="eager" />
                     {door.id === "words" && <span className="kg-home-word-glyphs"><span>c</span><span>a</span><span>t</span></span>}
                     {door.id === "phonics" && <span className="kg-home-letter-glyphs"><span>a</span><span>b</span><span>c</span></span>}
                   </span>
