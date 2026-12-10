@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { createCycleClock, buildCyclePlan, readCycleState, writeCycleState } from '../../src/components/cycle-practice/cyclePracticeState.js';
 import { cycleQuestionRecord, summarizeCycleRecords } from '../../src/policy/cyclePracticePolicy.js';
 import { buildCyclePracticePools, cycleFocusGraphemes } from '../../src/components/cycle-practice/cyclePracticeContent.js';
+import { longVowelCycle } from '../../src/data/longVowelCycles.js';
+import { cycleSpellingExtension } from '../../src/data/cycleSpellingExtensions.js';
 import { elSkillsBlockCycles } from '../../src/data/elSkillsBlockCycles.js';
 
 test('activity requires bracketed inputs; background, pause, idle and check never add practice', () => {
@@ -48,7 +50,23 @@ test('all 27 cycles generate stable resumable plans and changing passes cover fr
     assert.deepEqual(first.unavailable,[],cycle.id);assert.deepEqual(check.unavailable,[],cycle.id);
     assert.ok(check.rounds.every(r=>r.mechanicId!=='phraseFlow'));
     const constructs = new Set(Object.values(buildCyclePracticePools(cycle, 'coverage', true)).flat().filter(r => r.checkEligible).map(r => r.construct));
-    for (const grapheme of cycleFocusGraphemes(cycle)) assert.ok(check.rounds.some(r => r.targetGrapheme === grapheme), `${cycle.id}: ${grapheme}`);
+    // Cumulative practice still includes earlier letter cards. The current
+    // Check samples the assigned long-vowel lesson and any separate endings.
+    const lesson = longVowelCycle(cycle.cycleNumber);
+    for (const grapheme of cycleFocusGraphemes(cycle)) {
+      const rounds = lesson ? first.rounds : check.rounds;
+      assert.ok(rounds.some(r => r.targetGrapheme === grapheme && r.variant !== 'supplementalSpelling'), `${cycle.id}: ${grapheme}`);
+    }
+    const extension = cycleSpellingExtension(cycle.cycleNumber);
+    for (const [bank, matches, label] of [
+      [lesson, round => round.isLongVowel, 'long vowels'],
+      [extension, round => round.variant === 'supplementalSpelling', 'additional spellings']
+    ]) {
+      const assigned = new Set((bank?.spellings || []).map(item => item.spelling));
+      const assessed = check.rounds.filter(matches);
+      assert.deepEqual(new Set(assessed.map(r => r.targetGrapheme)), assigned, `${cycle.id}: ${label}`);
+      assert.ok(assessed.every(r => r.checkEligible && r.answer === r.targetGrapheme), cycle.id);
+    }
     assert.deepEqual(new Set(check.rounds.map(r=>r.construct)),constructs,cycle.id);
     assert.deepEqual(new Set(first.blueprint.assessedConstructs), constructs, `${cycle.id}: report only actual Check constructs`);
     for (const construct of constructs) assert.ok(first.blueprint.practisedConstructs.includes(construct));
