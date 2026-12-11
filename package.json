@@ -284,7 +284,7 @@
     "jszip": "^3.10.1",
     "openai": "^6.38.0",
     "pdf-lib": "1.17.1",
-    "phaser": "^4.2.0",
+    "phaser": "^4.3.0",
     "postprocessing": "^6.39.2",
     "pptxgenjs": "^4.0.1",
     "react": "^19.2.6",

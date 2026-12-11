@@ -28,6 +28,50 @@ export function campaignDiscoveryTargets(layout, state = {}) {
   });
 }
 
+// While walking to a selected mission, passing a different Pal must not
+// replace the child's chosen activity. Ordinary exploration still uses proximity.
+export function campaignHelpMissionId(snapshot) {
+  const route = snapshot.navigation;
+  if (route?.kind === 'mission') return route.arrived ? route.id : null;
+  if (route?.kind === 'discovery' && snapshot.worldInteraction?.id === route.id) return null;
+  return snapshot.nearMissionId;
+}
+
+// Mission portraits are navigation buttons. Keep their tap targets in the scene
+// beside occluding controls while preserving the projected world destination.
+export function campaignMissionMarkerPositions(missions, bounds, blocked) {
+  const padding = 38; // up to a 68px portrait plus clearance for its focus ring
+  const occupied = blocked.filter(box => box.right > box.left && box.bottom > box.top);
+  const result = [];
+  for (const marker of missions.filter(item => item.visible)) {
+    const left = padding, right = bounds.width - padding, top = padding, bottom = bounds.height - padding;
+    if (right < left || bottom < top) break;
+    const x = Math.max(left, Math.min(marker.x, right)), y = Math.max(top, Math.min(marker.y, bottom));
+    const clear = (cx, cy) => !occupied.some(box =>
+      cx + padding > box.left && cx - padding < box.right &&
+      cy + padding > box.top && cy - padding < box.bottom);
+    let best = clear(x, y) ? { x, y } : null;
+    if (!best) {
+      // The nearest free point lies on an edge or a corner of an obstruction.
+      const xs = [x, left, right], ys = [y, top, bottom];
+      for (const box of occupied) {
+        xs.push(box.left - padding, box.right + padding);
+        ys.push(box.top - padding, box.bottom + padding);
+      }
+      let distance = Infinity;
+      for (const cx of xs) for (const cy of ys) {
+        if (cx < left || cx > right || cy < top || cy > bottom) continue;
+        const squared = (cx - x) ** 2 + (cy - y) ** 2;
+        if (squared < distance && clear(cx, cy)) { best = { x: cx, y: cy }; distance = squared; }
+      }
+    }
+    if (!best) continue; // Places still lists the mission on a crowded screen.
+    result.push({ ...marker, ...best });
+    occupied.push({ left: best.x - padding, right: best.x + padding, top: best.y - padding, bottom: best.y + padding });
+  }
+  return result;
+}
+
 // Optional objects yield space to mission portraits and actual HUD rectangles.
 // Returning the original coordinates prevents a cue from pointing at another prop.
 export function campaignUnobscuredDiscoveries(discoveries, missions, bounds, blocked = []) {

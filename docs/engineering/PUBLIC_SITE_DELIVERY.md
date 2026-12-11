@@ -12,8 +12,10 @@ also adds sharing metadata to the existing legal HTML, generates robots/sitemap
 files, and preserves the source legal titles and descriptions. Vercel serves
 `public/404.html` as the branded missing-page response with HTTP 404.
 
-Run `node tools/buildUiImageVariants.mjs` to regenerate the navigation and
-brand delivery renditions. The original navigation WebP and brand PNG files
+Run `node tools/buildUiImageVariants.mjs` to regenerate the navigation, brand
+and public homepage delivery renditions. Homepage variants are generated from
+the original logo, tile, world badge and panorama WebPs. Vite gives each
+variant a content-hashed URL. The original navigation WebP and brand PNG files
 are active authoring inputs and must be retained. Runtime UI imports use the
 smaller renditions; full-page book artwork is outside this optimisation.
 

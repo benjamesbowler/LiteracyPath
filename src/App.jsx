@@ -1,3 +1,5 @@
+import { localDateKey } from "./utils/localDateKey.js";
+import { reportNamePart } from "./utils/reportFileName.js";
 import { preparedClassCode } from "./policy/preparedClassEntry.js";
 import { assessmentBankWarmupAllowed } from "./policy/assessmentWarmup.js";
 import ProgressSyncNotice from "./components/ProgressSyncNotice.jsx";
@@ -1989,13 +1991,8 @@ export default function App() {
   async function exportLetterAssessment() {
     try {
       const generatedAt = new Date();
-      const today =
-        generatedAt.toISOString().slice(0, 10);
-
-      const safeName =
-        (studentName || "Unnamed student")
-          .replace(/[^a-z0-9]/gi, "_")
-          .toLowerCase();
+      const today = localDateKey(generatedAt);
+      const safeName = reportNamePart(studentName, "unnamed_student", "_");
 
       const alphabet =
         "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
@@ -2212,13 +2209,8 @@ export default function App() {
   async function exportPatternAssessment() {
     try {
       const generatedAt = new Date();
-      const today =
-        generatedAt.toISOString().slice(0, 10);
-
-      const safeName =
-        (studentName || "Unnamed student")
-          .replace(/[^a-z0-9]/gi, "_")
-          .toLowerCase();
+      const today = localDateKey(generatedAt);
+      const safeName = reportNamePart(studentName, "unnamed_student", "_");
 
     const results =
       new Map(patternAssessment.map(item => [item.pattern, item]));

@@ -1,3 +1,5 @@
+import { localDateKey } from "../utils/localDateKey.js";
+import { reportNamePart } from "../utils/reportFileName.js";
 import { normalizeAssessmentAttempt } from "./assessmentHistoryStore.js";
 import {
   buildClassElFormalAssessmentReport,
@@ -221,12 +223,6 @@ function slugify(value) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 80) || "report";
-}
-
-function formatDate(value) {
-  if (!value) return "";
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "" : date.toISOString().slice(0, 10);
 }
 
 function average(values = []) {
@@ -921,9 +917,9 @@ export function buildStudentElAssessmentReportData({
     benchmarkDetails: formalAssessments.individualBenchmarkDetails || [],
     exportVersionSummary: buildExportVersionSummary(records),
     ...storedArtifacts,
-    fileName: `el-assessment-student-${slugify(studentName)}-${slugify(
-      resolvedBenchmarkScope.isRouteScoped ? resolvedBenchmarkScope.label : "scope-required"
-    )}-${formatDate(generatedAt)}.xlsx`,
+    fileName: `el-assessment-student-${reportNamePart(studentName, "student")}-${reportNamePart(
+      resolvedBenchmarkScope.isRouteScoped ? resolvedBenchmarkScope.label : "", "scope-required"
+    )}-${localDateKey(generatedAt)}.xlsx`,
     schemaVersion: EL_REPORT_SCHEMA_VERSION
   };
   const previous = findPreviousReport({
@@ -1231,7 +1227,7 @@ export function buildClassElAssessmentReportData({
     exportVersionSummary: buildExportVersionSummary(records),
     classWeakPointRows: buildStoredClassWeakPointRows(records, classStudents, now),
     weeklyAccuracyRows: buildStoredClassWeeklyRows(records),
-    fileName: `el-assessment-class-${slugify(className)}-${slugify(resolvedBenchmarkScope.label)}-${formatDate(generatedAt)}.xlsx`,
+    fileName: `el-assessment-class-${reportNamePart(className, "class")}-${reportNamePart(resolvedBenchmarkScope.label, "scope-required")}-${localDateKey(generatedAt)}.xlsx`,
     schemaVersion: EL_REPORT_SCHEMA_VERSION
   };
   const previous = findPreviousReport({

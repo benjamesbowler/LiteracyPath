@@ -1,3 +1,5 @@
+import { localDateKey } from "./localDateKey.js";
+import { reportNamePart } from "./reportFileName.js";
 import {
   buildClassElAssessmentReportData,
   buildStudentElAssessmentReportData,
@@ -2793,13 +2795,8 @@ export async function exportStudentElAssessmentBatch(options = {}) {
     compressionOptions: { level: 6 }
   });
   const className = reports[0]?.className || "class";
-  const classSlug = String(className)
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "") || "class";
-  const date = new Date().toISOString().slice(0, 10);
+  const classSlug = reportNamePart(className, "class");
+  const date = localDateKey(reports[0].generatedAt);
   const batchFileName = `${classSlug}-student-letter-reports-${date}.zip`;
   downloadGeneratedBlob(blob, batchFileName);
 
@@ -2834,7 +2831,7 @@ export async function downloadElAssessmentReport(report = {}) {
     workbook,
     safeElAssessmentFileName(
       report.fileName,
-      `el-assessment-report-${formatDate(new Date())}.xlsx`
+      `el-assessment-report-${localDateKey()}.xlsx`
     )
   );
   return report;

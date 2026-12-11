@@ -21,6 +21,8 @@
  * The full twelve-sheet builder (exportStudentReportWorkbook.js) is unchanged
  * and still available; this is what the teacher-facing button produces.
  */
+import { localDateKey } from "./localDateKey.js";
+import { reportNamePart } from "./reportFileName.js";
 import {
   REPORT_STATUS_IDS,
   canonicalStatusId,
@@ -413,11 +415,8 @@ export async function createSimpleStudentProgressWorkbook(workspace = {}, {
 }
 
 function fileNameFor(studentName, generatedAt) {
-  const slug = String(studentName || "student")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "") || "student";
-  return `${slug}-progress-${generatedAt.toISOString().slice(0, 10)}.xlsx`;
+  const slug = reportNamePart(studentName, "student");
+  return `${slug}-progress-${localDateKey(generatedAt)}.xlsx`;
 }
 
 export async function exportSimpleStudentProgressExcel(workspace = {}, options = {}) {
