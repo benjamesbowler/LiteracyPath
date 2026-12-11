@@ -21,7 +21,7 @@ import { soundPictureCue } from '../v3/engine/campaignSoundPictures.js';
 import { createCampaignPlayClock, advanceCampaignPlayClock, campaignPlayTimeSnapshot } from '../v3/engine/campaignPlayTime.js';
 import { AUDIO, createAudio } from '../../../../demos/sound-seekers/src/audio.js';
 import { woodlandAssetUrl } from '../../../../demos/sound-seekers/src/assetUrls.js';
-import { campaignUnobscuredDiscoveries } from './campaignNavigation.js';
+import { campaignHelpMissionId, campaignMissionMarkerPositions, campaignUnobscuredDiscoveries } from './campaignNavigation.js';
 import { campaignQuestionImage } from './campaignQuestionArt.js';
 import { createCampaignWorld } from './campaignWorld.js';
 import CampaignActivity, { CampaignPropArt, CampaignPracticeChoice } from './CampaignActivity.jsx';
@@ -125,7 +125,7 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
   const paused = modal !== null;
   const available = progress ? CAMPAIGN_MISSIONS.filter(item => item.stageId === stage.id && !progress.campaign.completedMissions[item.id] && isCampaignMissionUnlocked(progress, item.id, ROUND_CAMPAIGN)) : [];
   const focusedMission = available.find(item => item.kind === 'main') || available[0];
-  const nearbyMission = available.find(item => item.id === snapshot.nearMissionId);
+  const nearbyMission = available.find(item => item.id === campaignHelpMissionId(snapshot));
   const stageRepaired = stage.missionIds.every(id => progress?.campaign?.completedMissions[id]);
   const objectiveResident = CAST[nearbyMission?.residentId || focusedMission?.residentId || stage.residentId];
   const availableIds = available.map(item => item.id).join(',');
@@ -172,10 +172,11 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
       ready: () => { ready = true; },
       failure: () => { if (active) { setSceneError('The landscape could not open. You can still help every Pal from Places.'); setSceneReady(false); } },
       snapshot: value => { if (active) {
-        nearMission.current = value.navigation?.kind === 'discovery' && value.worldInteraction?.id === value.navigation.id ? null : value.nearMissionId;
+        nearMission.current = campaignHelpMissionId(value);
         const rect = host.current.getBoundingClientRect();
         const blocked = [...host.current.parentElement.querySelectorAll('.rc-header,.rc-objective,.rc-explore-footer > p,.rc-movement button,.rc-explore-footer > button')].map(element => { const box = element.getBoundingClientRect(); return { left: box.left - rect.left, right: box.right - rect.left, top: box.top - rect.top, bottom: box.bottom - rect.top }; });
-        setSnapshot({ ...value, visibleDiscoveries: campaignUnobscuredDiscoveries(value.discoveryTargets || [], value.markers || [], rect, blocked) });
+        const markers = campaignMissionMarkerPositions(value.markers || [], rect, blocked);
+        setSnapshot({ ...value, markers, visibleDiscoveries: campaignUnobscuredDiscoveries(value.discoveryTargets || [], markers, rect, blocked) });
       } },
       interaction: event => { if (active) { const next = recordRoundedInventory(progressRef.current, event, Date.now()); if (next !== progressRef.current) save(next); } },
       discovery: event => { if (active) save(recordRoundedDiscovery(progressRef.current, event, Date.now())); },

@@ -1,3 +1,5 @@
+import { localDateKey } from "./localDateKey.js";
+import { reportNamePart } from "./reportFileName.js";
 import { csvCell } from "./csvCell.js";
 import { buildMetricDefinitionCsvRows } from "./metricDefinitions.js";
 import {
@@ -44,9 +46,7 @@ export function exportStudentAnswerHistoryCsv({
   studentId = "",
   studentName = ""
 } = {}) {
-  const safeName = (studentName || "Unnamed student")
-    .replace(/[^a-z0-9]/gi, "_")
-    .toLowerCase();
+  const safeName = reportNamePart(studentName, "unnamed_student", "_");
   const rows = [[
     "Date",
     "Student",
@@ -98,6 +98,6 @@ export function exportStudentAnswerHistoryCsv({
     "",
     ...dataRows
   ].join("\n");
-  downloadCsv(csv, `${safeName}_reading_data_${generatedAt.toISOString().slice(0, 10)}.csv`);
+  downloadCsv(csv, `${safeName}_reading_data_${localDateKey(generatedAt)}.csv`);
   return csv;
 }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { campaignRouteBreadcrumbs, campaignDiscoveryTargets, campaignUnobscuredDiscoveries } from '../../src/features/soundSeekers/rounded/campaignNavigation.js';
+import { campaignRouteBreadcrumbs, campaignDiscoveryTargets, campaignHelpMissionId, campaignMissionMarkerPositions, campaignUnobscuredDiscoveries } from '../../src/features/soundSeekers/rounded/campaignNavigation.js';
 import { CAMPAIGN_WORLD_LAYOUTS, campaignCanWalk, campaignRoute } from '../../src/features/soundSeekers/rounded/campaignWorldLayouts.js';
 import { campaignCollisionLayout } from '../../src/features/soundSeekers/rounded/campaignWorld.js';
 import { campaignQuestionImage } from '../../src/features/soundSeekers/rounded/campaignQuestionArt.js';
@@ -38,4 +38,27 @@ test('optional map cues yield to real HUD bounds, mission portraits and one anot
   const result = campaignUnobscuredDiscoveries([cue('edge',10,200),cue('header',200,80),cue('hud',200,200),cue('mission',450,200),cue('clear',650,300),cue('crowded',700,300),{...cue('hidden',600,500),visible:false}], [cue('pal',460,200)], {width:800,height:700}, [{left:100,right:300,top:100,bottom:300}]);
   assert.deepEqual(result.map(item => item.id), ['clear']);
   assert.equal(result[0].x,650);
+});
+
+test('mission taps stay clear of the header, objective and each other on an iPad', () => {
+  const markers = [{ missionId: 'in-header', x: 293, y: 64, visible: true },
+    { missionId: 'in-panel', x: 275, y: 200, visible: true },
+    { missionId: 'clear', x: 800, y: 400, visible: true },
+    { missionId: 'offscreen', x: 0, y: 0, visible: false }];
+  const boxes = [{ left: 0, top: 0, right: 1080, bottom: 90 }, { left: 20, top: 104, right: 360, bottom: 315 }];
+  const result = campaignMissionMarkerPositions(markers, {width:1080,height:810}, boxes);
+  assert.deepEqual(result.map(marker => marker.missionId), ['in-header', 'in-panel', 'clear']);
+  assert.deepEqual(result[2], markers[2]);
+  for (const marker of result) {
+    for (const box of boxes) assert.ok(marker.x+34 <= box.left || marker.x-34 >= box.right || marker.y+34 <= box.top || marker.y-34 >= box.bottom);
+    for (const other of result.filter(item => item !== marker)) assert.ok(Math.abs(marker.x-other.x) >= 68 || Math.abs(marker.y-other.y) >= 68);
+  }
+});
+
+
+test('Help and its keyboard shortcut follow the selected mission past another nearby Pal', () => {
+  const snapshot = { nearMissionId: 'first', navigation: { kind: 'mission', id: 'second', arrived: false } };
+  assert.equal(campaignHelpMissionId(snapshot), null);
+  assert.equal(campaignHelpMissionId({ ...snapshot, navigation: { ...snapshot.navigation, arrived: true } }), 'second');
+  assert.equal(campaignHelpMissionId({ ...snapshot, navigation: null }), 'first');
 });

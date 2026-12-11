@@ -254,6 +254,7 @@
 }
 
 .entry-student-logo {
+  aspect-ratio: 1750 / 899;
   width: min(240px, 70%);
   height: auto;
 }

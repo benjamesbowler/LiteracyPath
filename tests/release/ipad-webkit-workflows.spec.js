@@ -195,3 +195,22 @@ test("teacher can open, progress and close class session dialogs on touch", asyn
   await expect(practice).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test("the homepage selects and decodes smaller illustrations on a Retina iPad", async ({ page }) => {
+  await page.goto("/");
+  for (const selector of [
+    ".entry-student-logo", ".lp-landing-tile-art", ".lp-landing-world .lp-landing-panorama", ".lp-landing-world-band img"
+  ]) {
+    const images = page.locator(selector);
+    await expect(images.first()).toBeAttached();
+    for (const image of await images.all()) {
+      await image.scrollIntoViewIfNeeded();
+      const { currentSrc, src } = await image.evaluate(async element => {
+        await element.decode();
+        return { currentSrc: element.currentSrc, src: element.src };
+      });
+      expect(currentSrc).not.toEqual(src);
+      expect(new URL(currentSrc).pathname).toMatch(/\.webp$/);
+    }
+  }
+});

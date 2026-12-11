@@ -2,6 +2,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { LANDING_IMAGE_WIDTHS } from "../src/data/landingImageWidths.js";
+import { CHILD_BRAND } from "../src/data/childBrand.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const navigation = ["map", "books", "story", "arcade", "letters", "words", "sounds", "hollow"]
@@ -27,4 +29,26 @@ await sharp(path.join(root, "src/assets/logo.png"))
   .flatten({ background: "#ffffff" })
   .png({ compressionLevel: 9 })
   .toFile(path.join(root, "public/images/brand/literacy-guide-share.png"));
-console.log(`Built ${navigation.length} navigation, 2 brand and 1 sharing renditions from retained source artwork.`);
+const landingDir = path.join(root, "src/assets/landing");
+await fs.mkdir(landingDir, { recursive: true });
+const worlds = ["meadow", "dino", "moonwood"];
+const landingSources = {
+  logo: [CHILD_BRAND.logoPath],
+  tile: ["reading-library", "adventure-map", "arcade", "story-quests"].map(name => `/images/home-sage/${name}.webp`),
+  emblem: worlds.map(name => `/images/pals/${name}-emblem.webp`),
+  panorama: worlds.map(name => `/images/pals/${name}-panorama.webp`)
+};
+for (const [role, sources] of Object.entries(landingSources)) {
+  for (const source of sources) {
+    for (const width of LANDING_IMAGE_WIDTHS[role]) {
+      const file = `${path.basename(source, ".webp")}-${width}.webp`;
+      const rendition = sharp(path.join(root, "public", source))
+        .resize({ width, withoutEnlargement: true, fastShrinkOnLoad: role !== "logo" });
+      // Keep the small lettering in the approved wordmark crisp on Retina screens.
+      if (role === "logo") rendition.sharpen();
+      await rendition.webp({ quality: role === "logo" ? 94 : 88, effort: 6 })
+        .toFile(path.join(landingDir, file));
+    }
+  }
+}
+console.log(`Built ${navigation.length} navigation, 2 brand, 1 sharing and homepage renditions from retained source artwork.`);

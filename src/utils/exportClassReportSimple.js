@@ -17,6 +17,8 @@
  * The ten-sheet builder (exportClassReportWorkbook.js) is unchanged and still
  * available. What changed is what the button produces.
  */
+import { localDateKey } from "./localDateKey.js";
+import { reportNamePart } from "./reportFileName.js";
 import {
   REPORT_STATUS_IDS,
   REPORT_STATUS_ORDER,
@@ -266,7 +268,6 @@ export async function createSimpleClassReportWorkbook({
 export async function exportSimpleClassReportExcel(options = {}) {
   const generatedAt = options.generatedAt || new Date();
   const workbook = await createSimpleClassReportWorkbook({ ...options, generatedAt });
-  const slug = String(options.model?.className || "class")
-    .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "class";
-  return downloadWorkbook(workbook, `${slug}-class-report-${generatedAt.toISOString().slice(0, 10)}.xlsx`);
+  const slug = reportNamePart(options.model?.className, "class");
+  return downloadWorkbook(workbook, `${slug}-class-report-${localDateKey(generatedAt)}.xlsx`);
 }

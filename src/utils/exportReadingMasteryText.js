@@ -1,3 +1,5 @@
+import { localDateKey } from "./localDateKey.js";
+import { reportNamePart } from "./reportFileName.js";
 import { getGuidedReadingEvidenceMetadata } from "./guidedReading/bookLevelMetadata.js";
 import { buildMetricDefinitionsText } from "./metricDefinitions.js";
 import {
@@ -95,7 +97,7 @@ export function buildReadingMasteryTextReport({
 Reading Mastery Report
 
 Student: ${learnerName}
-Date: ${generatedDate.toISOString().slice(0, 10)}
+Date: ${localDateKey(generatedAt)}
 
 ${provenanceText}
 
@@ -136,16 +138,14 @@ ${buildMetricDefinitionsText()}
 }
 
 export function exportReadingMasteryText(options = {}) {
-  const generatedAt = options.generatedAt instanceof Date ? options.generatedAt : new Date(options.generatedAt);
+  const generatedAt = options.generatedAt ?? new Date();
   const reportText = buildReadingMasteryTextReport({ ...options, generatedAt });
-  const safeName = (options.studentName || "Unnamed student")
-    .replace(/[^a-z0-9]/gi, "_")
-    .toLowerCase();
+  const safeName = reportNamePart(options.studentName, "unnamed_student", "_");
   const blob = new Blob([reportText], { type: "text/plain" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `${safeName}_reading_mastery_report_${generatedAt.toISOString().slice(0, 10)}.txt`;
+  link.download = `${safeName}_reading_mastery_report_${localDateKey(generatedAt)}.txt`;
   link.style.display = "none";
   document.body.appendChild(link);
   link.click();
