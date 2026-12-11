@@ -73,3 +73,18 @@ for (const fps of [30, 60, 120]) {
     await info.attach("quest-ipad-camera", { body: JSON.stringify({ simulatedFps: fps, ...walk }), contentType: "application/json" });
   });
 }
+
+test("Sound Seekers opens the mission the child tapped, after walking to its Pal", async ({ page }) => {
+  await page.goto("/preview/rounded-campaign.html?stage=meadow-01&scope=ipad-marker&sound=0");
+  const game = page.locator('[data-sound-seekers-game="rounded-campaign"]');
+  await game.getByRole("button", { name: "Start exploring", exact: true }).tap();
+  const marker = game.getByRole("button", { name: "Walk to Muddy: Soap on the Shelf", exact: true });
+  await marker.tap();
+  const landscape = game.locator(".rc-landscape canvas");
+  await expect(landscape).toHaveAttribute("data-navigation-target", "meadow-01-2");
+  await expect(landscape).toHaveAttribute("data-navigation-arrived", "true", { timeout: 45_000 });
+  await expect(game).toHaveAttribute("data-mode", "explore");
+  await game.getByRole("button", { name: "Help Muddy", exact: true }).tap();
+  await expect(game).toHaveAttribute("data-mode", "activity");
+  await expect(game.getByRole("region", { name: "Soap on the Shelf", exact: true })).toBeVisible();
+});
