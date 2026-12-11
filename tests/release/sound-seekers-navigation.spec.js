@@ -1,10 +1,12 @@
 import { test, expect } from '@playwright/test';
+import { getCampaignStage } from '../../src/features/soundSeekers/v3/content/campaign.js';
 
 const GAME = '[data-sound-seekers-game="rounded-campaign"]';
 const CANVAS = '.rc-landscape canvas';
 async function open(page, stage = 'meadow-01') {
   await page.goto(`/preview/rounded-campaign.html?stage=${stage}&scope=nav-${stage}&simple=1`);
-  await page.getByRole('button', {name:'Start exploring',exact:true}).click();
+  const entry = stage === 'meadow-01' ? 'Start exploring' : `Back to ${getCampaignStage(stage).name}`;
+  await page.getByRole('button', {name:entry,exact:true}).click();
   await expect(page.locator(GAME)).toHaveAttribute('data-scene-ready','true');
 }
 async function chooseObject(page, text) {
@@ -15,11 +17,17 @@ async function chooseObject(page, text) {
 
 test('selected journey shows route, stops safely, and arrives without opening or completing a mission', async ({page},info) => {
   test.setTimeout(180000);
+  await page.clock.install();
   await open(page);
+  // The short route can finish while a busy software renderer processes assertions.
+  // Hold browser time so Stop is exercised during travel, then restore normal playback.
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 300));
   await chooseObject(page,'Find the oak seed');
+  await page.clock.runFor(100);
   await expect(page.locator('.rc-route-status')).toContainText('Find the oak seed');
   await expect.poll(async()=>Number(await page.locator(CANVAS).getAttribute('data-route-breadcrumbs'))).toBeGreaterThan(0);
   await page.getByRole('button',{name:'Stop walking',exact:true}).click();
+  await page.clock.resume();
   await expect(page.locator(CANVAS)).toHaveAttribute('data-navigation','');
   await expect(page.locator(CANVAS)).toHaveAttribute('data-route-breadcrumbs','0');
   await chooseObject(page,'Find the oak seed');
