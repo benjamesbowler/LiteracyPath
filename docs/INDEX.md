@@ -60,6 +60,7 @@ A dated document must never override current code.
 - [Story writing standard](content/STORY_BIBLE_PART_1_WRITING.md)
 - [Little Literacy Guides SEL Books 1-10](content/sel-books/README.md)
 - [Story canon](content/STORY_BIBLE_PART_2_CANON.md)
+- Story Quest routes for [Early and Meadow](content/references/story-quests/meadow-branching.md), [Dino](content/references/story-quests/dino-branching.md) and [Moonwood](content/references/story-quests/moonwood-branching.md)
 - [Story Quest production contract](content/STORY_QUEST_PRODUCTION.md)
 
 The Skills assessment has one current progression threshold: the 70% phase rule in

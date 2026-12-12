@@ -71,9 +71,9 @@ export const guidedReadingSharedStoryReviews = Object.freeze([Object.freeze({
 export const storyQuestPolicyReviews = Object.freeze([
   {
     "id": "mw_ra_c_01_pip_stone_loud_thing",
-    "sourceFingerprint": "75723ff207d2b58dfb8b22640d51e47c4f3f3268480b1efa6e7cd591e29962ee",
+    "sourceFingerprint": "8cae4a8f6aa20fee5bf553b68c53ff4a28433d46c003a70a7cee8ca9bd3b5af0",
     "status": "approved",
-    "reviewer": "Codex editorial and direct visual review",
+    "reviewer": "Codex manuscript, route and visual review",
     "reviewedAt": "2026-12-12",
     "scores": {
       "character": 3,
@@ -90,94 +90,94 @@ export const storyQuestPolicyReviews = Object.freeze([
       "audio": 3
     },
     "mandatoryViolations": [],
-    "targetGoal": "Find the hidden source of the enormous croak and help the separated frogs reunite.",
-    "summary": "Pip can follow the tracks to the toes or part the reeds to find the mouth. Both discoveries prepare the tiny frog’s huge croak.",
+    "targetGoal": "Find the huge croak and reunite a little frog with its family.",
+    "summary": "Wet prints lead to a shallow crossing. A shaking reed points to a log. Stone has to stop calling so Pip can hear the answer.",
     "rewriteActions": [
-      "Pip identifies the end of the tracks. The reeds lead to a different sight gag. Later the child chooses whether the frog calls or Stone carries it."
+      "Each crossing has a second decision about how to find the family. Carrying, bridging, calling and balancing change how the family meets."
     ],
     "illustrationActions": [
-      "Checked the toes under moss and the open mouth by the reeds against the two approaches to the same rock."
+      "Checked the thumb against the rock, the finger against the log and the frog’s return from the root after the loud call."
     ],
     "routeEvidence": {
-      "completeRoutes": 4,
-      "pageNodes": 13,
-      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
+      "completeRoutes": 8,
+      "pageNodes": 31,
+      "method": "Traversed every finite choice path through Finish, excluding replay. Includes both inherited openings where applicable."
     },
     "pageEvidence": {
-      "pages": 13,
-      "images": 13,
-      "imageTextMatches": 13,
-      "method": "Existing illustrations retained. Revised moments, endings and action targets checked against the active scene art."
+      "pages": 31,
+      "images": 31,
+      "imageTextMatches": 31,
+      "method": "Reviewed scene sequences against the manuscript, the route-specific outcome and visible clues. Additional close-ups are optional."
     },
     "audioEvidence": {
-      "pages": 13,
-      "exactTextMappings": 13,
+      "pages": 31,
+      "exactTextMappings": 31,
       "pendingExactTextMappings": 0,
-      "pendingListeningValidation": 13,
+      "pendingListeningValidation": 31,
       "voice": "en-US-Chirp3-HD-Leda",
       "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
       "provenance": "src/content/storyQuestNarrationManifest.generated.json",
-      "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
+      "method": "Exact utterance lookup, file hash and decoded signal checks. Includes choices, exploration, word support and endings.",
+      "limitation": "No complete listening review or classroom observation is claimed."
     }
   },
   {
     "id": "mw_ra_c_02_fern_wren_walking_garden",
-    "sourceFingerprint": "c3492c494f95182d388c997e69b96a5e4e5d6a43723009e53e5ee4a36af195fa",
+    "sourceFingerprint": "6be9b5d0bbbb3ea0407956f1a2308dca1a7785adb4d807de0ed9777caa0d2a3b",
     "status": "approved",
-    "reviewer": "Codex editorial and direct visual review",
+    "reviewer": "Codex manuscript, route and visual review",
     "reviewedAt": "2026-12-12",
     "scores": {
-      "character": 3,
+      "character": 4,
       "goal": 4,
       "causality": 4,
       "obstacle": 4,
       "agency": 4,
       "ending": 4,
-      "language": 3,
-      "voice": 3,
+      "language": 4,
+      "voice": 4,
       "delight": 4,
       "canon": 3,
       "illustration": 3,
       "audio": 3
     },
     "mandatoryViolations": [],
-    "targetGoal": "Restore Fern's drooping plant while controlling Wren's walking-foot potion.",
-    "summary": "Green potion raises leaves, purple grows feet and water washes feet away. The child decides whether to keep one dancer.",
+    "targetGoal": "Get three runaway pots home and lift the drooping leaves. In The Midnight Knock, find what wakes a moth.",
+    "summary": "The cauldron can lead a parade or carry a fourth passenger. Fern can walk backwards or sing the pots to sleep. Which feet remain changes who answers the first knock.",
     "rewriteActions": [
-      "The pit-pat sound returns only when the dancer keeps its feet. Wren names both leaves and feet. The final recording speaks the conjunction as a word."
+      "All eight Garden routes pay off a different use of the original rule. In the next episode the reader can trace a sound or a shadow, then quiet the gate or move the moth."
     ],
     "illustrationActions": [
-      "Checked that the small pot can still dance on the keep route. The other ending has no dancing feet."
+      "Checked all four homecomings, the foot count after washing, the two opening responses at midnight and the four shelters. Corrected the bare pots, the acorn, the hat and the wedge."
     ],
     "routeEvidence": {
-      "completeRoutes": 4,
-      "pageNodes": 15,
-      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
+      "completeRoutes": 16,
+      "pageNodes": 77,
+      "method": "Traversed every finite choice path through Finish, excluding replay. Includes both inherited openings where applicable."
     },
     "pageEvidence": {
-      "pages": 15,
-      "images": 15,
-      "imageTextMatches": 15,
-      "method": "Existing illustrations retained. Revised moments, endings and action targets checked against the active scene art."
+      "pages": 77,
+      "images": 77,
+      "imageTextMatches": 77,
+      "method": "Reviewed scene sequences against the manuscript, the route-specific outcome and visible clues. Additional close-ups are optional."
     },
     "audioEvidence": {
-      "pages": 15,
-      "exactTextMappings": 15,
+      "pages": 77,
+      "exactTextMappings": 77,
       "pendingExactTextMappings": 0,
-      "pendingListeningValidation": 15,
+      "pendingListeningValidation": 77,
       "voice": "en-US-Chirp3-HD-Leda",
       "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
       "provenance": "src/content/storyQuestNarrationManifest.generated.json",
-      "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
+      "method": "Exact utterance lookup, file hash and decoded signal checks. Includes choices, exploration, word support and endings.",
+      "limitation": "No complete listening review or classroom observation is claimed."
     }
   },
   {
     "id": "mw_ra_c_03_luna_burrow_star_shell_door",
-    "sourceFingerprint": "3aa5d997b9cafb37a93449e220de003b919f4a60a9d73010bba4168be926f829",
+    "sourceFingerprint": "0b85c2c9f67084481f8d49e38b05b64aea65763861d9fc1ee5ae7c7e2b1bc358",
     "status": "approved",
-    "reviewer": "Codex editorial and direct visual review",
+    "reviewer": "Codex manuscript, route and visual review",
     "reviewedAt": "2026-12-12",
     "scores": {
       "character": 3,
@@ -194,24 +194,388 @@ export const storyQuestPolicyReviews = Object.freeze([
       "audio": 3
     },
     "mandatoryViolations": [],
-    "targetGoal": "Follow the map and fit the star shell to open the door, then choose what to explore.",
-    "summary": "Burrow’s failed push breaks the shell. Both pieces still fit when he turns them. Drawing the stars gives him a second surprise.",
+    "targetGoal": "Reach the hidden room with a snapped shell and follow the clues inside.",
+    "summary": "A reflection or a mark in the dust helps Burrow orient the shell. The view from above, the wings, the lit tunnel and the star on the floor each reward a different search.",
     "rewriteActions": [
-      "Kept the folded map available for the drawing. Two eyes and two wings give the reader a chance to recognize Luna before Burrow does."
+      "Kept the missing point visible through repair. Made the tunnel and stream support different clues on both sides of the door."
     ],
     "illustrationActions": [
-      "Checked the map and recognizable owl in the blue stars. The high window remains specific to the other ending."
+      "Checked shell orientation, the two pieces, the star-shaped recess and the placement of the lit trails."
     ],
     "routeEvidence": {
       "completeRoutes": 6,
+      "pageNodes": 29,
+      "method": "Traversed every finite choice path through Finish, excluding replay. Includes both inherited openings where applicable."
+    },
+    "pageEvidence": {
+      "pages": 29,
+      "images": 29,
+      "imageTextMatches": 29,
+      "method": "Reviewed scene sequences against the manuscript, the route-specific outcome and visible clues. Additional close-ups are optional."
+    },
+    "audioEvidence": {
+      "pages": 29,
+      "exactTextMappings": 29,
+      "pendingExactTextMappings": 0,
+      "pendingListeningValidation": 29,
+      "voice": "en-US-Chirp3-HD-Leda",
+      "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
+      "provenance": "src/content/storyQuestNarrationManifest.generated.json",
+      "method": "Exact utterance lookup, file hash and decoded signal checks. Includes choices, exploration, word support and endings.",
+      "limitation": "No complete listening review or classroom observation is claimed."
+    }
+  },
+  {
+    "id": "mw_ra_c_04_dewdrop_flint_lost_glow",
+    "sourceFingerprint": "c237ae5e119bf7f9c46f1beb682e788e3579c38aa460f23e6d4a02d167a67167",
+    "status": "approved",
+    "reviewer": "Codex manuscript, route and visual review",
+    "reviewedAt": "2026-12-12",
+    "scores": {
+      "character": 3,
+      "goal": 4,
+      "causality": 4,
+      "obstacle": 4,
+      "agency": 4,
+      "ending": 4,
+      "language": 3,
+      "voice": 3,
+      "delight": 4,
+      "canon": 3,
+      "illustration": 3,
+      "audio": 3
+    },
+    "mandatoryViolations": [],
+    "targetGoal": "Bring running water back and give the little glow a quiet place.",
+    "summary": "A loud call and a dead lantern send the friends back to the blockage. At the cave or bank they must find a way to move water without frightening the glow.",
+    "rewriteActions": [
+      "Made the channel fork pay off at the cave and gave the soft moss a second use at the bank."
+    ],
+    "illustrationActions": [
+      "Removed premature appearances of the glow and relit lanterns. Checked the lever, the quiet pool, the current under the root, the leaf raft and the nook."
+    ],
+    "routeEvidence": {
+      "completeRoutes": 8,
+      "pageNodes": 28,
+      "method": "Traversed every finite choice path through Finish, excluding replay. Includes both inherited openings where applicable."
+    },
+    "pageEvidence": {
+      "pages": 28,
+      "images": 28,
+      "imageTextMatches": 28,
+      "method": "Reviewed scene sequences against the manuscript, the route-specific outcome and visible clues. Additional close-ups are optional."
+    },
+    "audioEvidence": {
+      "pages": 28,
+      "exactTextMappings": 28,
+      "pendingExactTextMappings": 0,
+      "pendingListeningValidation": 28,
+      "voice": "en-US-Chirp3-HD-Leda",
+      "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
+      "provenance": "src/content/storyQuestNarrationManifest.generated.json",
+      "method": "Exact utterance lookup, file hash and decoded signal checks. Includes choices, exploration, word support and endings.",
+      "limitation": "No complete listening review or classroom observation is claimed."
+    }
+  },
+  {
+    "id": "dp_ra_b_01_chompy_big_lunch_hunt",
+    "sourceFingerprint": "e62e1e0f8605e62b5a00e4632d2e08b48aca1e9ec17196dbdce4f92e4dc53b4b",
+    "status": "approved",
+    "reviewer": "Codex manuscript, route and visual review",
+    "reviewedAt": "2026-12-12",
+    "scores": {
+      "character": 4,
+      "goal": 4,
+      "causality": 4,
+      "obstacle": 4,
+      "agency": 4,
+      "ending": 4,
+      "language": 4,
+      "voice": 3,
+      "delight": 4,
+      "canon": 3,
+      "illustration": 3,
+      "audio": 3
+    },
+    "mandatoryViolations": [],
+    "targetGoal": "Give each friend something to eat before the picnic falls apart.",
+    "summary": "Grumpy turns down a berry. Chompy can ask Sunny to bring slices or go after a whole melon. If he finds Sunny first, Bouncy spills the fruit and the friends have to wash it.",
+    "rewriteActions": [
+      "Gave the rolling melon to Grumpy to stop with his tail. At the spill, children can choose a leaf bowl or a rinsing line that ends in a berry slide."
+    ],
+    "illustrationActions": [
+      "Checked the split after the tail stop, the four leaves in Grumpy’s mouth, and the last berry on the slide. The green leaf basket belongs to this picnic."
+    ],
+    "routeEvidence": {
+      "completeRoutes": 4,
+      "pageNodes": 26,
+      "method": "Traversed every finite choice path through Finish, excluding replay. Includes both inherited openings where applicable."
+    },
+    "pageEvidence": {
+      "pages": 26,
+      "images": 26,
+      "imageTextMatches": 26,
+      "method": "Reviewed scene sequences against the manuscript, the route-specific outcome and visible clues. Additional close-ups are optional."
+    },
+    "audioEvidence": {
+      "pages": 26,
+      "exactTextMappings": 26,
+      "pendingExactTextMappings": 0,
+      "pendingListeningValidation": 26,
+      "voice": "en-US-Chirp3-HD-Leda",
+      "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
+      "provenance": "src/content/storyQuestNarrationManifest.generated.json",
+      "method": "Exact utterance lookup, file hash and decoded signal checks. Includes choices, exploration, word support and endings.",
+      "limitation": "No complete listening review or classroom observation is claimed."
+    }
+  },
+  {
+    "id": "dp_ra_b_02_sunnys_rainy_day_rescue",
+    "sourceFingerprint": "1c4f0f1aa9d2e61979ff9117b56a3e8474338d005753ac7590ff703ebfa2a1ff",
+    "status": "approved",
+    "reviewer": "Codex manuscript, route and visual review",
+    "reviewedAt": "2026-12-12",
+    "scores": {
+      "character": 4,
+      "goal": 4,
+      "causality": 4,
+      "obstacle": 4,
+      "agency": 4,
+      "ending": 4,
+      "language": 4,
+      "voice": 3,
+      "delight": 4,
+      "canon": 3,
+      "illustration": 3,
+      "audio": 3
+    },
+    "mandatoryViolations": [],
+    "targetGoal": "Get all three friends out of the rain and dry Dozy’s pillow so he can nap.",
+    "summary": "The exposed rock leaves everyone wet. A broad leaf channels the leak until they patch the roof. On the direct cave route the leaf cup overflows, so Grumpy looks up to find the cause.",
+    "rewriteActions": [
+      "Kept the pillow wet until sunlight reaches it on both routes. Children decide between two forms of shade or choose whether Sunny and Grumpy rest or float a boat."
+    ],
+    "illustrationActions": [
+      "Checked the blue star pillow, roof leaves, angle of the slide and direction of sunlight. The final leaf can stand in the beam or cover Dozy’s eyes."
+    ],
+    "routeEvidence": {
+      "completeRoutes": 4,
+      "pageNodes": 24,
+      "method": "Traversed every finite choice path through Finish, excluding replay. Includes both inherited openings where applicable."
+    },
+    "pageEvidence": {
+      "pages": 24,
+      "images": 24,
+      "imageTextMatches": 24,
+      "method": "Reviewed scene sequences against the manuscript, the route-specific outcome and visible clues. Additional close-ups are optional."
+    },
+    "audioEvidence": {
+      "pages": 24,
+      "exactTextMappings": 24,
+      "pendingExactTextMappings": 0,
+      "pendingListeningValidation": 24,
+      "voice": "en-US-Chirp3-HD-Leda",
+      "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
+      "provenance": "src/content/storyQuestNarrationManifest.generated.json",
+      "method": "Exact utterance lookup, file hash and decoded signal checks. Includes choices, exploration, word support and endings.",
+      "limitation": "No complete listening review or classroom observation is claimed."
+    }
+  },
+  {
+    "id": "dp_ra_b_03_grumpy_almost_good_day",
+    "sourceFingerprint": "d032cabf60eb679003659deb358ec3fa1609c7cbb9cb0a1980639adc2f378e78",
+    "status": "approved",
+    "reviewer": "Codex manuscript, route and visual review",
+    "reviewedAt": "2026-12-12",
+    "scores": {
+      "character": 4,
+      "goal": 4,
+      "causality": 4,
+      "obstacle": 4,
+      "agency": 4,
+      "ending": 4,
+      "language": 4,
+      "voice": 3,
+      "delight": 4,
+      "canon": 3,
+      "illustration": 3,
+      "audio": 3
+    },
+    "mandatoryViolations": [],
+    "targetGoal": "Find Grumpy a quiet place to sleep after a twig pokes him.",
+    "summary": "The twig springs up when he lifts his foot. Sunny can help him shift it or point out soft moss. A dry-looking patch by the stream gives Grumpy a cold surprise.",
+    "rewriteActions": [
+      "Kept the dry-grass test in the water routes. Chompy can give Grumpy space or join him for a splash. On the bank, Grumpy helps Fancy rebuild the tower he knocked down."
+    ],
+    "illustrationActions": [
+      "Checked the trapped twig and raised foot, the rear foot in water, then the flat base and free-standing stone tower. Fancy’s plates stay pointed and Grumpy’s club tail stays away from the rebuilt stack."
+    ],
+    "routeEvidence": {
+      "completeRoutes": 5,
+      "pageNodes": 29,
+      "method": "Traversed every finite choice path through Finish, excluding replay. Includes both inherited openings where applicable."
+    },
+    "pageEvidence": {
+      "pages": 29,
+      "images": 29,
+      "imageTextMatches": 29,
+      "method": "Reviewed scene sequences against the manuscript, the route-specific outcome and visible clues. Additional close-ups are optional."
+    },
+    "audioEvidence": {
+      "pages": 29,
+      "exactTextMappings": 29,
+      "pendingExactTextMappings": 0,
+      "pendingListeningValidation": 29,
+      "voice": "en-US-Chirp3-HD-Leda",
+      "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
+      "provenance": "src/content/storyQuestNarrationManifest.generated.json",
+      "method": "Exact utterance lookup, file hash and decoded signal checks. Includes choices, exploration, word support and endings.",
+      "limitation": "No complete listening review or classroom observation is claimed."
+    }
+  },
+  {
+    "id": "dp_ra_b_04_bouncy_big_bounce",
+    "sourceFingerprint": "2035a684d8a38c0f16aa24c1976e7b985fb155b894a2000fd14ced4f49e8e1cd",
+    "status": "approved",
+    "reviewer": "Codex manuscript, route and visual review",
+    "reviewedAt": "2026-12-12",
+    "scores": {
+      "character": 4,
+      "goal": 4,
+      "causality": 4,
+      "obstacle": 4,
+      "agency": 4,
+      "ending": 4,
+      "language": 4,
+      "voice": 3,
+      "delight": 4,
+      "canon": 3,
+      "illustration": 3,
+      "audio": 3
+    },
+    "mandatoryViolations": [],
+    "targetGoal": "Get berries down from a high branch and share them at a picnic.",
+    "summary": "One big bounce scatters the fruit. Smaller bounces let Chompy catch it. The first trip needs a cleanup and the second takes Bouncy past sleeping Dozy.",
+    "rewriteActions": [
+      "Made the leaf ramp fail uphill and work as a tray in the stream. Bouncy can step round the pebble, steady one last loose berry or hand off the basket. Waking Dozy changes who comes to lunch."
+    ],
+    "illustrationActions": [
+      "Checked the woven basket, handle, last rolling berry, Bouncy’s green feet and separate springs. Dozy’s pillow stays in the cave when he joins the picnic."
+    ],
+    "routeEvidence": {
+      "completeRoutes": 5,
+      "pageNodes": 28,
+      "method": "Traversed every finite choice path through Finish, excluding replay. Includes both inherited openings where applicable."
+    },
+    "pageEvidence": {
+      "pages": 28,
+      "images": 28,
+      "imageTextMatches": 28,
+      "method": "Reviewed scene sequences against the manuscript, the route-specific outcome and visible clues. Additional close-ups are optional."
+    },
+    "audioEvidence": {
+      "pages": 28,
+      "exactTextMappings": 28,
+      "pendingExactTextMappings": 0,
+      "pendingListeningValidation": 28,
+      "voice": "en-US-Chirp3-HD-Leda",
+      "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
+      "provenance": "src/content/storyQuestNarrationManifest.generated.json",
+      "method": "Exact utterance lookup, file hash and decoded signal checks. Includes choices, exploration, word support and endings.",
+      "limitation": "No complete listening review or classroom observation is claimed."
+    }
+  },
+  {
+    "id": "dp_ra_b_05_shys_snail_shade",
+    "sourceFingerprint": "f232090988d23f9c3bd6307a91759d899857301523a558afd99e16016243ecb3",
+    "status": "approved",
+    "reviewer": "Codex manuscript, route and visual review",
+    "reviewedAt": "2026-12-12",
+    "scores": {
+      "character": 4,
+      "goal": 4,
+      "causality": 4,
+      "obstacle": 4,
+      "agency": 4,
+      "ending": 4,
+      "language": 4,
+      "voice": 3,
+      "delight": 4,
+      "canon": 3,
+      "illustration": 3,
+      "audio": 3
+    },
+    "mandatoryViolations": [],
+    "targetGoal": "Help the snail cross hot sand to reach shade.",
+    "summary": "A leaf tips, then works as a sunshade on the moss path. A twig rolls, then steadies a piece of bark on the path to the log.",
+    "rewriteActions": [
+      "Connected each first attempt to a different material and shelter. Children can bend down, raise a fern, step back or build a little bark ramp."
+    ],
+    "illustrationActions": [
+      "Checked feelers, damp moss, bare gap, the uneven bark and the twig at its edge. The silver trail climbs the ramp in the log-door ending and the shell disappears into fern shade in the tunnel ending."
+    ],
+    "routeEvidence": {
+      "completeRoutes": 4,
+      "pageNodes": 24,
+      "method": "Traversed every finite choice path through Finish, excluding replay. Includes both inherited openings where applicable."
+    },
+    "pageEvidence": {
+      "pages": 24,
+      "images": 24,
+      "imageTextMatches": 24,
+      "method": "Reviewed scene sequences against the manuscript, the route-specific outcome and visible clues. Additional close-ups are optional."
+    },
+    "audioEvidence": {
+      "pages": 24,
+      "exactTextMappings": 24,
+      "pendingExactTextMappings": 0,
+      "pendingListeningValidation": 24,
+      "voice": "en-US-Chirp3-HD-Leda",
+      "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
+      "provenance": "src/content/storyQuestNarrationManifest.generated.json",
+      "method": "Exact utterance lookup, file hash and decoded signal checks. Includes choices, exploration, word support and endings.",
+      "limitation": "No complete listening review or classroom observation is claimed."
+    }
+  },
+  {
+    "id": "story_quest_short_a_sam_pam_01",
+    "sourceFingerprint": "69ad77e294bbbaebed89c814ca84e93e518fb1220a1b70d32f3520a81be444c1",
+    "status": "approved",
+    "reviewer": "Codex manuscript, route and visual review",
+    "reviewedAt": "2026-12-12",
+    "scores": {
+      "character": 3,
+      "goal": 4,
+      "causality": 4,
+      "obstacle": 3,
+      "agency": 4,
+      "ending": 4,
+      "language": 4,
+      "voice": 3,
+      "delight": 4,
+      "canon": 3,
+      "illustration": 3,
+      "audio": 3
+    },
+    "mandatoryViolations": [],
+    "targetGoal": "Free the map from the sleeping cat so the family can decide where to spend the day.",
+    "summary": "Tapping the paper fails. A pat draws the cat to Pam and her lunch bag. Tapping the mat moves the cat onto a soft seat. Both routes recover the map before an explicit stay or go choice.",
+    "rewriteActions": [
+      "Kept the short-a code and declared common words. The pat route can end in shared jam. The mat route can end in a garden nap. Either route can end with the cat in its carrier in the van."
+    ],
+    "illustrationActions": [
+      "Checked the sleeping cat, Pam’s bag, Sam lifting the map and the jam picnic against the lawn sequence. The lunch bag stays on the table until Pam picks it up."
+    ],
+    "routeEvidence": {
+      "completeRoutes": 4,
       "pageNodes": 13,
-      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
+      "method": "Traversed every finite choice path through Finish, excluding replay. Includes both inherited openings where applicable."
     },
     "pageEvidence": {
       "pages": 13,
       "images": 13,
       "imageTextMatches": 13,
-      "method": "Existing illustrations retained. Revised moments, endings and action targets checked against the active scene art."
+      "method": "Reviewed scene sequences against the manuscript, the route-specific outcome and visible clues. Additional close-ups are optional."
     },
     "audioEvidence": {
       "pages": 13,
@@ -221,24 +585,24 @@ export const storyQuestPolicyReviews = Object.freeze([
       "voice": "en-US-Chirp3-HD-Leda",
       "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
       "provenance": "src/content/storyQuestNarrationManifest.generated.json",
-      "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
+      "method": "Exact utterance lookup, file hash and decoded signal checks. Includes choices, exploration, word support and endings.",
+      "limitation": "No complete listening review or classroom observation is claimed."
     }
   },
   {
-    "id": "mw_ra_c_04_dewdrop_flint_lost_glow",
-    "sourceFingerprint": "9b0a45171c370eaa5a021063d6135eaca7c87c32027f3f44d4440c3c4a6ce771",
+    "id": "mp_ra_a_01_muddy_splashy_missing_hat",
+    "sourceFingerprint": "737519ac633ca7a488cbbe08ef64cf7f4ad4754c2fec25e6882a9d8ffd21f034",
     "status": "approved",
-    "reviewer": "Codex editorial and direct visual review",
+    "reviewer": "Codex manuscript, route and visual review",
     "reviewedAt": "2026-12-12",
     "scores": {
-      "character": 3,
+      "character": 4,
       "goal": 4,
       "causality": 4,
-      "obstacle": 4,
+      "obstacle": 3,
       "agency": 4,
       "ending": 4,
-      "language": 3,
+      "language": 4,
       "voice": 3,
       "delight": 4,
       "canon": 3,
@@ -246,238 +610,24 @@ export const storyQuestPolicyReviews = Object.freeze([
       "audio": 3
     },
     "mandatoryViolations": [],
-    "targetGoal": "Find the missing glow and restore light to the stream without forcing it awake.",
-    "summary": "Flint follows gold specks or Dewdrop listens. Both reach the sleeping glow before the stream runs again.",
+    "targetGoal": "Find Clucky’s hat and get it dry enough to return.",
+    "summary": "The wrong red object becomes a useful tool. The clean stick supports the muddy hat after washing. The leaf makes a better fan when the wet brim keeps dripping.",
     "rewriteActions": [
-      "A snore lets Dewdrop recognize the glow from either approach. The first noisy attempt to wake it makes it curl tighter."
+      "Gave each search its own second problem, solution and two outcomes. Clucky gets the dry hat before it goes on a stand or on Muddy. Splashy can splash or wear the leaf."
     ],
     "illustrationActions": [
-      "Checked the sleeping light against dry moss and the empty channel. Its light can reach the channel before water returns."
+      "Checked the forked stick under the dripping hat and the red leaf in Splashy’s wing. Kept the muddy stick out of the pond search. The wet hat rests on a stool while Splashy works."
     ],
     "routeEvidence": {
       "completeRoutes": 4,
-      "pageNodes": 15,
-      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
-    },
-    "pageEvidence": {
-      "pages": 15,
-      "images": 15,
-      "imageTextMatches": 15,
-      "method": "Existing illustrations retained. Revised moments, endings and action targets checked against the active scene art."
-    },
-    "audioEvidence": {
-      "pages": 15,
-      "exactTextMappings": 15,
-      "pendingExactTextMappings": 0,
-      "pendingListeningValidation": 15,
-      "voice": "en-US-Chirp3-HD-Leda",
-      "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
-      "provenance": "src/content/storyQuestNarrationManifest.generated.json",
-      "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
-    }
-  },
-  {
-    "id": "dp_ra_b_01_chompy_big_lunch_hunt",
-    "sourceFingerprint": "49757d77a75d7e0478d59710aff86207bd1d7ad2cafe79573db209bcb49683bb",
-    "status": "approved",
-    "reviewer": "Codex editorial and direct visual review",
-    "reviewedAt": "2026-12-12",
-    "scores": {
-      "character": 4,
-      "goal": 4,
-      "causality": 4,
-      "obstacle": 4,
-      "agency": 4,
-      "ending": 4,
-      "language": 4,
-      "voice": 3,
-      "delight": 4,
-      "canon": 3,
-      "illustration": 3,
-      "audio": 3
-    },
-    "mandatoryViolations": [],
-    "targetGoal": "Gather picnic food and invite companions who can choose what they enjoy.",
-    "summary": "Grumpy can refuse berries. The picnic still works when Sunny brings melon and Chompy shares his berries.",
-    "rewriteActions": [
-      "Kept the fruit and melon on both approaches to Sunny. Chompy eats before the rumbling stops. The spilled berries still require washing on the other branch."
-    ],
-    "illustrationActions": [
-      "Checked Sunny’s plate of melon and the basket on the rock. Each food at the quiet picnic has an eater."
-    ],
-    "routeEvidence": {
-      "completeRoutes": 3,
-      "pageNodes": 17,
-      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
-    },
-    "pageEvidence": {
-      "pages": 17,
-      "images": 17,
-      "imageTextMatches": 17,
-      "method": "Existing illustrations retained. Revised moments, endings and action targets checked against the active scene art."
-    },
-    "audioEvidence": {
-      "pages": 17,
-      "exactTextMappings": 17,
-      "pendingExactTextMappings": 0,
-      "pendingListeningValidation": 17,
-      "voice": "en-US-Chirp3-HD-Leda",
-      "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
-      "provenance": "src/content/storyQuestNarrationManifest.generated.json",
-      "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
-    }
-  },
-  {
-    "id": "dp_ra_b_02_sunnys_rainy_day_rescue",
-    "sourceFingerprint": "43b7bb3eabe899cdc405bdaa78b57cd04ab4fee74b41bb32598fd3e6fbcb84f1",
-    "status": "approved",
-    "reviewer": "Codex editorial and direct visual review",
-    "reviewedAt": "2026-12-12",
-    "scores": {
-      "character": 4,
-      "goal": 4,
-      "causality": 4,
-      "obstacle": 4,
-      "agency": 4,
-      "ending": 4,
-      "language": 4,
-      "voice": 3,
-      "delight": 4,
-      "canon": 3,
-      "illustration": 3,
-      "audio": 3
-    },
-    "mandatoryViolations": [],
-    "targetGoal": "Get Grumpy and Dozy dry when rain exposes each shelter's weakness.",
-    "summary": "Sunny, Grumpy and Dozy need shelter together. The pillow can get wet again under the leaking cave roof.",
-    "rewriteActions": [
-      "Dozy hugs his dripping pillow before the first choice. Either route can lead to the leak, leaf repair and eventual dry pillow."
-    ],
-    "illustrationActions": [
-      "Kept Dozy’s star-patterned blue cover throughout this adventure. The plain blue cover belongs to the waterfall story."
-    ],
-    "routeEvidence": {
-      "completeRoutes": 6,
-      "pageNodes": 14,
-      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
-    },
-    "pageEvidence": {
-      "pages": 14,
-      "images": 14,
-      "imageTextMatches": 14,
-      "method": "Existing illustrations retained. Revised moments, endings and action targets checked against the active scene art."
-    },
-    "audioEvidence": {
-      "pages": 14,
-      "exactTextMappings": 14,
-      "pendingExactTextMappings": 0,
-      "pendingListeningValidation": 14,
-      "voice": "en-US-Chirp3-HD-Leda",
-      "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
-      "provenance": "src/content/storyQuestNarrationManifest.generated.json",
-      "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
-    }
-  },
-  {
-    "id": "dp_ra_b_03_grumpy_almost_good_day",
-    "sourceFingerprint": "9d0129385972e08565b902609db42020a224a7b661766a224ac2872d10cbd3fa",
-    "status": "approved",
-    "reviewer": "Codex editorial and direct visual review",
-    "reviewedAt": "2026-11-22",
-    "scores": {
-      "character": 4,
-      "goal": 4,
-      "causality": 4,
-      "obstacle": 4,
-      "agency": 4,
-      "ending": 4,
-      "language": 4,
-      "voice": 3,
-      "delight": 4,
-      "canon": 3,
-      "illustration": 3,
-      "audio": 3
-    },
-    "mandatoryViolations": [],
-    "targetGoal": "Find a cool quiet nap through practical repairs, help or a different resting place.",
-    "summary": "Replaced mood-correction language with nap choices; seven stones, twig repair and quiet boundaries stay consistent.",
-    "rewriteActions": [
-      "Replaced mood-correction language with nap choices; seven stones, twig repair and quiet boundaries stay consistent.",
-      "Natural compact prose, explicit Next links, story-specific replay and independently audible invitations/decisions replace repetitive forced questions.",
-      "Added 3 scene encounters with distinct clues or reactions and 5 named endings. Recorded the new prompts, reveals and revised story copy."
-    ],
-    "illustrationActions": [
-      "Current scene art and dedicated cover inspected against final prose, anatomy, recurring props and incoming route state; exact accepted bytes are locked by cache identity and the scoped app visual review.",
-      "Checked 6 illustration targets directly on the active scenes. Preserved the scene artwork and matching route state."
-    ],
-    "routeEvidence": {
-      "completeRoutes": 5,
-      "pageNodes": 21,
-      "method": "Traversed the finite graph to check every path reaches an authored ending through at least one playable encounter. Replay links excluded."
-    },
-    "pageEvidence": {
-      "pages": 21,
-      "images": 21,
-      "imageTextMatches": 21,
-      "method": "Existing illustrations retained. Revised moments, endings and action targets checked against the active scene art."
-    },
-    "audioEvidence": {
-      "pages": 21,
-      "exactTextMappings": 21,
-      "pendingExactTextMappings": 0,
-      "pendingListeningValidation": 21,
-      "voice": "en-US-Chirp3-HD-Leda",
-      "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
-      "provenance": "src/content/storyQuestNarrationManifest.generated.json",
-      "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The new recordings were machine-checked. No human listening or classroom observation is claimed."
-    }
-  },
-  {
-    "id": "dp_ra_b_04_bouncy_big_bounce",
-    "sourceFingerprint": "9e618cb55cd5b86d9bddd0a2caa22d049862500cef8b10d832c7ffdf04517fc6",
-    "status": "approved",
-    "reviewer": "Codex editorial and direct visual review",
-    "reviewedAt": "2026-11-22",
-    "scores": {
-      "character": 4,
-      "goal": 4,
-      "causality": 4,
-      "obstacle": 4,
-      "agency": 4,
-      "ending": 4,
-      "language": 4,
-      "voice": 3,
-      "delight": 4,
-      "canon": 3,
-      "illustration": 3,
-      "audio": 3
-    },
-    "mandatoryViolations": [],
-    "targetGoal": "Pick and carry berries, changing the bounce and route when berries spill.",
-    "summary": "Established two-legged spring anatomy and fixed basket; different bounces change berry loss and cave travel.",
-    "rewriteActions": [
-      "Established two-legged spring anatomy and fixed basket; different bounces change berry loss and cave travel.",
-      "Natural compact prose, explicit Next links, story-specific replay and independently audible invitations/decisions replace repetitive forced questions.",
-      "Added 3 scene encounters with distinct clues or reactions and 3 named endings. Recorded the new prompts, reveals and revised story copy."
-    ],
-    "illustrationActions": [
-      "Current scene art and dedicated cover inspected against final prose, anatomy, recurring props and incoming route state; exact accepted bytes are locked by cache identity and the scoped app visual review.",
-      "Checked 6 illustration targets directly on the active scenes. Preserved the scene artwork and matching route state."
-    ],
-    "routeEvidence": {
-      "completeRoutes": 3,
       "pageNodes": 19,
-      "method": "Traversed the finite graph to check every path reaches an authored ending through at least one playable encounter. Replay links excluded."
+      "method": "Traversed every finite choice path through Finish, excluding replay. Includes both inherited openings where applicable."
     },
     "pageEvidence": {
       "pages": 19,
       "images": 19,
       "imageTextMatches": 19,
-      "method": "Existing illustrations retained. Revised moments, endings and action targets checked against the active scene art."
+      "method": "Reviewed scene sequences against the manuscript, the route-specific outcome and visible clues. Additional close-ups are optional."
     },
     "audioEvidence": {
       "pages": 19,
@@ -487,21 +637,21 @@ export const storyQuestPolicyReviews = Object.freeze([
       "voice": "en-US-Chirp3-HD-Leda",
       "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
       "provenance": "src/content/storyQuestNarrationManifest.generated.json",
-      "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The new recordings were machine-checked. No human listening or classroom observation is claimed."
+      "method": "Exact utterance lookup, file hash and decoded signal checks. Includes choices, exploration, word support and endings.",
+      "limitation": "No complete listening review or classroom observation is claimed."
     }
   },
   {
-    "id": "dp_ra_b_05_shys_snail_shade",
-    "sourceFingerprint": "f532d05f14e3c3260777e79471d0dbdd7c32caa539288407d34f4a7cdf3872fc",
+    "id": "mp_ra_a_02_shy_cuddly_quiet_adventure",
+    "sourceFingerprint": "f7c85392417a018ffebaa881d6e3f7512068b06229f1845e6db04e39988791de",
     "status": "approved",
-    "reviewer": "Codex editorial and direct visual review",
+    "reviewer": "Codex manuscript, route and visual review",
     "reviewedAt": "2026-12-12",
     "scores": {
       "character": 4,
       "goal": 4,
       "causality": 4,
-      "obstacle": 4,
+      "obstacle": 3,
       "agency": 4,
       "ending": 4,
       "language": 4,
@@ -512,24 +662,24 @@ export const storyQuestPolicyReviews = Object.freeze([
       "audio": 3
     },
     "mandatoryViolations": [],
-    "targetGoal": "Help a snail reach shade using stable reused bark or a joined damp moss path.",
-    "summary": "A tipping leaf and a rolling twig give the child different reasons to try flat bark or damp moss.",
+    "targetGoal": "Give Shy a way to greet Cuddly without another scare.",
+    "summary": "Cuddly steps back after a loud greeting. Shy can take one step and pause or wave across the grass. Both friends wait for the other’s response.",
     "rewriteActions": [
-      "The first retry asks what can stay flat after the leaf tips. The other asks what can stay still after the twig rolls. The later bark and moss routes remain distinct."
+      "Kept the hug and the quiet rest on Shy’s terms. A full wave route ends with a reciprocal greeting across the gap."
     ],
     "illustrationActions": [
-      "Checked the snail slipping on the leaf or retracting its feelers by the twig before it reaches bark or moss."
+      "Compared Shy’s lifted foot with the pause and checked the two paws in sequence. Cuddly stays seated. The wave ending preserves the space between them."
     ],
     "routeEvidence": {
-      "completeRoutes": 4,
+      "completeRoutes": 3,
       "pageNodes": 12,
-      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
+      "method": "Traversed every finite choice path through Finish, excluding replay. Includes both inherited openings where applicable."
     },
     "pageEvidence": {
       "pages": 12,
       "images": 12,
       "imageTextMatches": 12,
-      "method": "Existing illustrations retained. Revised moments, endings and action targets checked against the active scene art."
+      "method": "Reviewed scene sequences against the manuscript, the route-specific outcome and visible clues. Additional close-ups are optional."
     },
     "audioEvidence": {
       "pages": 12,
@@ -539,174 +689,15 @@ export const storyQuestPolicyReviews = Object.freeze([
       "voice": "en-US-Chirp3-HD-Leda",
       "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
       "provenance": "src/content/storyQuestNarrationManifest.generated.json",
-      "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
-    }
-  },
-  {
-    "id": "story_quest_short_a_sam_pam_01",
-    "sourceFingerprint": "91693b83cf427a0b09fbaac1aae7be057633586bb97317b57e034f0a39efd50f",
-    "status": "approved",
-    "reviewer": "Codex editorial and direct visual review",
-    "reviewedAt": "2026-12-12",
-    "scores": {
-      "character": 3,
-      "goal": 4,
-      "causality": 4,
-      "obstacle": 3,
-      "agency": 3,
-      "ending": 4,
-      "language": 4,
-      "voice": 3,
-      "delight": 3,
-      "canon": 3,
-      "illustration": 3,
-      "audio": 3
-    },
-    "mandatoryViolations": [],
-    "targetGoal": "Move the cat from the map and choose a trip or a picnic at home.",
-    "summary": "Pam can pat the cat or Sam can tap the mat. Both actions uncover the map before the child chooses where the cat naps.",
-    "rewriteActions": [
-      "Kept the existing short-a manuscript and its exceptions. The Pat and Tap branches retain their different actors and actions."
-    ],
-    "illustrationActions": [
-      "Replaced page-03. Pam’s hand now touches the ginger cat. Sam can reach the uncovered map. The red mat, picnic table and yellow bag match the surrounding sequence."
-    ],
-    "routeEvidence": {
-      "completeRoutes": 4,
-      "pageNodes": 9,
-      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
-    },
-    "pageEvidence": {
-      "pages": 9,
-      "images": 9,
-      "imageTextMatches": 9,
-      "method": "Inspected the replacement for page-03 against the printed action and adjacent pictures. The Tap alternative keeps its existing illustration."
-    },
-    "audioEvidence": {
-      "pages": 9,
-      "exactTextMappings": 9,
-      "pendingExactTextMappings": 0,
-      "pendingListeningValidation": 9,
-      "voice": "en-US-Chirp3-HD-Leda",
-      "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
-      "provenance": "src/content/storyQuestNarrationManifest.generated.json",
-      "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The words and recordings stayed the same. No human listening or classroom observation is claimed."
-    }
-  },
-  {
-    "id": "mp_ra_a_01_muddy_splashy_missing_hat",
-    "sourceFingerprint": "81e27317346b0e6322655decbaea3bbd3c83a2c51d02db3cb22a198003b63ea1",
-    "status": "approved",
-    "reviewer": "Codex editorial and direct visual review",
-    "reviewedAt": "2026-12-12",
-    "scores": {
-      "character": 4,
-      "goal": 4,
-      "causality": 4,
-      "obstacle": 3,
-      "agency": 4,
-      "ending": 4,
-      "language": 4,
-      "voice": 3,
-      "delight": 3,
-      "canon": 3,
-      "illustration": 3,
-      "audio": 3
-    },
-    "mandatoryViolations": [],
-    "targetGoal": "Recover Clucky's red hat and choose who wears it after the muddy surprise.",
-    "summary": "The hat reaches Clucky after a search in the mud or the pond. The last choice identifies who wears it.",
-    "rewriteActions": [
-      "Named Clucky and Muddy in the two labels so the reader can choose a wearer before seeing the final picture."
-    ],
-    "illustrationActions": [
-      "Compared both hat endings with the new labels and checked that Clucky first receives the recovered hat."
-    ],
-    "routeEvidence": {
-      "completeRoutes": 4,
-      "pageNodes": 12,
-      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
-    },
-    "pageEvidence": {
-      "pages": 12,
-      "images": 12,
-      "imageTextMatches": 12,
-      "method": "Existing illustrations retained. Revised moments, endings and action targets checked against the active scene art."
-    },
-    "audioEvidence": {
-      "pages": 12,
-      "exactTextMappings": 12,
-      "pendingExactTextMappings": 0,
-      "pendingListeningValidation": 12,
-      "voice": "en-US-Chirp3-HD-Leda",
-      "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
-      "provenance": "src/content/storyQuestNarrationManifest.generated.json",
-      "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
-    }
-  },
-  {
-    "id": "mp_ra_a_02_shy_cuddly_quiet_adventure",
-    "sourceFingerprint": "30ded24da0ffaf5dd98d8c7bc151bc56e49b5810316397d5bab6a300541a58e6",
-    "status": "approved",
-    "reviewer": "Codex editorial and direct visual review",
-    "reviewedAt": "2026-11-22",
-    "scores": {
-      "character": 4,
-      "goal": 4,
-      "causality": 4,
-      "obstacle": 3,
-      "agency": 4,
-      "ending": 4,
-      "language": 4,
-      "voice": 3,
-      "delight": 3,
-      "canon": 3,
-      "illustration": 3,
-      "audio": 3
-    },
-    "mandatoryViolations": [],
-    "targetGoal": "Let Shy choose space or a quiet greeting, and have Cuddly respect that choice.",
-    "summary": "Preserved quietness as valid; separated requesting space from accepting contact and made the final greeting visible.",
-    "rewriteActions": [
-      "Preserved quietness as valid; separated requesting space from accepting contact and made the final greeting visible.",
-      "Natural compact prose, explicit Next links, story-specific replay and independently audible invitations/decisions replace repetitive forced questions.",
-      "Added 3 scene encounters with distinct clues or reactions and 2 named endings. Recorded the new prompts, reveals and revised story copy."
-    ],
-    "illustrationActions": [
-      "Current scene art and dedicated cover inspected against final prose, anatomy, recurring props and incoming route state; exact accepted bytes are locked by cache identity and the scoped app visual review.",
-      "Checked 6 illustration targets directly on the active scenes. Preserved the scene artwork and matching route state."
-    ],
-    "routeEvidence": {
-      "completeRoutes": 2,
-      "pageNodes": 7,
-      "method": "Traversed the finite graph to check every path reaches an authored ending through at least one playable encounter. Replay links excluded."
-    },
-    "pageEvidence": {
-      "pages": 7,
-      "images": 7,
-      "imageTextMatches": 7,
-      "method": "Existing illustrations retained. Revised moments, endings and action targets checked against the active scene art."
-    },
-    "audioEvidence": {
-      "pages": 7,
-      "exactTextMappings": 7,
-      "pendingExactTextMappings": 0,
-      "pendingListeningValidation": 7,
-      "voice": "en-US-Chirp3-HD-Leda",
-      "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
-      "provenance": "src/content/storyQuestNarrationManifest.generated.json",
-      "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The new recordings were machine-checked. No human listening or classroom observation is claimed."
+      "method": "Exact utterance lookup, file hash and decoded signal checks. Includes choices, exploration, word support and endings.",
+      "limitation": "No complete listening review or classroom observation is claimed."
     }
   },
   {
     "id": "mp_ra_a_03_bouncy_speedy_fast_map",
-    "sourceFingerprint": "499993f54b871d6b280fb21b2a55a29f69a753c12f9f69992a3f70a44405da57",
+    "sourceFingerprint": "c6992a76b456950ee3ffc1c53055b37f4ebff7737b4a098553ae2a738939ac9b",
     "status": "approved",
-    "reviewer": "Codex editorial and direct visual review",
+    "reviewer": "Codex manuscript, route and visual review",
     "reviewedAt": "2026-12-12",
     "scores": {
       "character": 4,
@@ -717,48 +708,48 @@ export const storyQuestPolicyReviews = Object.freeze([
       "ending": 4,
       "language": 4,
       "voice": 3,
-      "delight": 3,
+      "delight": 4,
       "canon": 3,
       "illustration": 3,
       "audio": 3
     },
     "mandatoryViolations": [],
-    "targetGoal": "Recover Tiny's wind-blown map and follow its actual landmarks to find him.",
-    "summary": "The wind carries the map away. A leap or a run recovers it before the friends can look for Tiny.",
+    "targetGoal": "Recover the map and use it to reach Tiny at the oak.",
+    "summary": "A high leap reveals the oak. A low catch reveals a gap in the fence. Both journeys reach Tiny by following a different clue.",
     "rewriteActions": [
-      "Give Bouncy a spring and Speedy a run and a snap. Each catch finishes before the two friends spread out the paper."
+      "After the jump, the friends follow the old route and choose berries or home. After the run, Tiny can mark the shortcut or guide the friends home from Speedy’s back."
     ],
     "illustrationActions": [
-      "Checked the paper in the two recovery scenes and the return to the shared map, barn and tree."
+      "Checked Bouncy’s two spring legs, Speedy’s recovered map, the opening in the fence, the three landmarks and Tiny’s pencil mark or ride."
     ],
     "routeEvidence": {
       "completeRoutes": 4,
-      "pageNodes": 11,
-      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
+      "pageNodes": 18,
+      "method": "Traversed every finite choice path through Finish, excluding replay. Includes both inherited openings where applicable."
     },
     "pageEvidence": {
-      "pages": 11,
-      "images": 11,
-      "imageTextMatches": 11,
-      "method": "Existing illustrations retained. Revised moments, endings and action targets checked against the active scene art."
+      "pages": 18,
+      "images": 18,
+      "imageTextMatches": 18,
+      "method": "Reviewed scene sequences against the manuscript, the route-specific outcome and visible clues. Additional close-ups are optional."
     },
     "audioEvidence": {
-      "pages": 11,
-      "exactTextMappings": 11,
+      "pages": 18,
+      "exactTextMappings": 18,
       "pendingExactTextMappings": 0,
-      "pendingListeningValidation": 11,
+      "pendingListeningValidation": 18,
       "voice": "en-US-Chirp3-HD-Leda",
       "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
       "provenance": "src/content/storyQuestNarrationManifest.generated.json",
-      "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
+      "method": "Exact utterance lookup, file hash and decoded signal checks. Includes choices, exploration, word support and endings.",
+      "limitation": "No complete listening review or classroom observation is claimed."
     }
   },
   {
     "id": "mp_ra_a_04_brave_tiny_big_little_rescue",
-    "sourceFingerprint": "cbbf691cb064f20308ff2a021c8cd61824115f4ce91ab763a9add885d088e376",
+    "sourceFingerprint": "f2ed6e47abf4216583ec5f6de45d2c36afe66b0483ea85c66057e092b7d009e8",
     "status": "approved",
-    "reviewer": "Codex editorial and direct visual review",
+    "reviewer": "Codex manuscript, route and visual review",
     "reviewedAt": "2026-12-12",
     "scores": {
       "character": 4,
@@ -769,41 +760,41 @@ export const storyQuestPolicyReviews = Object.freeze([
       "ending": 4,
       "language": 4,
       "voice": 3,
-      "delight": 3,
+      "delight": 4,
       "canon": 3,
       "illustration": 3,
       "audio": 3
     },
     "mandatoryViolations": [],
-    "targetGoal": "Recover Clucky's hat using Brave's effort, Tiny's rope or Woolly's help.",
-    "summary": "Woolly can tip the pot or Tiny can drop a rope. Once Clucky has her hat she can thank the helpers in two ways.",
+    "targetGoal": "Get Brave and the red hat out of the flowerpot and return the hat to Clucky.",
+    "summary": "Woolly tips the pot onto hay so Brave can roll the hat to Tiny. With the pot upright, Tiny pulls the hat up by the red thread first. Brave can then climb the thick rope.",
     "rewriteActions": [
-      "The question names both possibilities before the choice. Two feathers and a turn in the hat lead to different endings."
+      "Separated the rescue methods through both returns and all four endings. The feathers become gifts or mark the drop. Brave can wear the hat alone or share it with Tiny."
     ],
     "illustrationActions": [
-      "Checked the red hat passing through Tiny to Clucky, then the pair of red feathers or Brave trying the hat."
+      "Checked the tipped pot and rolled hat separately from the upright pot route. The red thread lifts only the hat. The thick rope runs from the pot to the fence. Exactly two feathers mark the rim."
     ],
     "routeEvidence": {
       "completeRoutes": 4,
-      "pageNodes": 12,
-      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
+      "pageNodes": 16,
+      "method": "Traversed every finite choice path through Finish, excluding replay. Includes both inherited openings where applicable."
     },
     "pageEvidence": {
-      "pages": 12,
-      "images": 12,
-      "imageTextMatches": 12,
-      "method": "Existing illustrations retained. Revised moments, endings and action targets checked against the active scene art."
+      "pages": 16,
+      "images": 16,
+      "imageTextMatches": 16,
+      "method": "Reviewed scene sequences against the manuscript, the route-specific outcome and visible clues. Additional close-ups are optional."
     },
     "audioEvidence": {
-      "pages": 12,
-      "exactTextMappings": 12,
+      "pages": 16,
+      "exactTextMappings": 16,
       "pendingExactTextMappings": 0,
-      "pendingListeningValidation": 12,
+      "pendingListeningValidation": 16,
       "voice": "en-US-Chirp3-HD-Leda",
       "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
       "provenance": "src/content/storyQuestNarrationManifest.generated.json",
-      "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
+      "method": "Exact utterance lookup, file hash and decoded signal checks. Includes choices, exploration, word support and endings.",
+      "limitation": "No complete listening review or classroom observation is claimed."
     }
   }
 ].map(review => Object.freeze(review)));

@@ -146,6 +146,9 @@ function validatePlayActions(quest, page) {
     addError(quest, `${page.id} must have a readable exploration prompt and two actions`);
     return;
   }
+  if (play.experiment && !["recipe", "rhythm"].includes(play.experiment)) {
+    addError(quest, page.id + " has an unknown picture experiment");
+  }
   const labels = new Set();
   const reveals = new Set();
   for (const action of play.actions) {
@@ -243,6 +246,22 @@ function validateNarrativeContracts(quest, pageById, startPageId, endingPages) {
       }
     }
   }
+
+  function alternative(first, other, reason) {
+    const branches = [first, other].map(sequence => sequence.split(" "));
+    for (const route of routes) {
+      const valid = branches.filter(ids => {
+        let last = -1;
+        for (const id of ids) {
+          const index = route.indexOf(id);
+          if (index <= last) return false;
+          last = index;
+        }
+        return true;
+      });
+      if (valid.length !== 1) addError(quest, reason + ": " + route.join(" -> "));
+    }
+  }
   function before(later, earlier, reason) {
     for (const route of routes.filter(path => path.includes(later))) {
       if (!route.includes(earlier) || route.indexOf(earlier) >= route.indexOf(later)) {
@@ -254,28 +273,29 @@ function validateNarrativeContracts(quest, pageById, startPageId, endingPages) {
 
   switch (quest.id) {
     case "story_quest_short_a_sam_pam_01":
-      everyRouteIncludes(["page-01", "page-02", "page-04", "page-05", "page-07"], "Packing, obstruction and map recovery must precede either family ending");
-      text("page-07", /Sam has the map/, "must confirm recovery before choosing the day");
-      if (pageById.get("page-07")?.choicePrompt !== "Will they go or stay?") addError(quest, "The stay-home ending must be an explicit family choice");
+      everyRouteIncludes(["page-01", "page-02", "page-04", "page-05", "page-nap"], "Pack and meet the obstacle before the family decides");
+      alternative("page-03 page-07-bag", "page-06 page-mat page-07", "Both routes must recover the map");
+      for (const id of ["page-07", "page-07-bag"]) {
+        text(id, /Sam has the map/, "must confirm recovery before choosing the day");
+        if (pageById.get(id)?.choicePrompt !== "Will they go or stay?") addError(quest, "The stay-home ending must be an explicit family choice");
+      }
       break;
     case "mp_ra_a_01_muddy_splashy_missing_hat":
-      everyRouteIncludes(["p07_dry_hat", "p07_clucky_muddy_hat"], "The wet hat must dry and return to its owner before lending");
-      before("p07_wash_hat", "p06_hat_muddy", "Washing follows finding the muddy hat");
-      for (const route of routes.filter(path => path.includes("p06_hat_muddy"))) {
-        if (!route.includes("p07_wash_hat") || route.indexOf("p07_wash_hat") > route.indexOf("p07_dry_hat")) addError(quest, "Mud route needs washing before drying");
-      }
-      // Pond routes arrive wet but already clean; they do not need the mud wash.
+      alternative("p06_hat_muddy p07_wash_hat p06_clean_stick p07_stick_hat p07_clucky_muddy_hat",
+        "p06_hat_wet p07_dry_hat p06_brim p07_fan_leaf p08_clucky_leaf", "A clean, dry hat must return to Clucky");
       break;
     case "mp_ra_a_02_shy_cuddly_quiet_adventure":
       everyRouteIncludes(["p04_call_shy", "p02_cuddly", "p06_go_to_tree", "p07_tree_under"], "The startled friend receives space and leads the next step");
       text("p08_tree_purr", /rests nearby/, "must honour the space choice");
       break;
     case "mp_ra_a_03_bouncy_speedy_fast_map":
-      everyRouteIncludes(["p02_speedy", "p03_barn_fast", "p04_too_fast", "p05_speedy_waits", "p03_barn", "p05_big_tree"], "Both catches must recover the map and complete the search for Tiny");
+      everyRouteIncludes(["p02_speedy", "p03_barn_fast", "p04_too_fast"], "Both catches must recover the map and complete the search for Tiny");
+      alternative("p02_bouncy p06_treetop p05_speedy_waits p03_barn p05_big_tree",
+        "p04_map_caught p06_gap p07_gap_map p08_gap_barn p09_gap_tree", "Follow the recovered map all the way to Tiny");
       text("p05_speedy_waits", /spread out the map/, "must make recovered map possession explicit");
       break;
     case "mp_ra_a_04_brave_tiny_big_little_rescue":
-      everyRouteIncludes(["p05_brave_stuck", "p05_hat_found", "p07_clucky_happy"], "Both rescues must free Brave and return Clucky's hat");
+      alternative("p05_brave_stuck p06_woolly_helps p05_hat_found p07_clucky_happy", "p05_brave_stuck p06_tiny_helps p07_hat_up p04_tiny_in_pot p09_rope_return", "Both rescues must free Brave and return Clucky's hat");
       before("p04_tiny_in_pot", "p06_tiny_helps", "Brave cannot climb the rope before Tiny provides it");
       text("p06_tiny_helps", /rope/, "must provide the rescue equipment");
       break;
@@ -286,7 +306,9 @@ function validateNarrativeContracts(quest, pageById, startPageId, endingPages) {
       text("p08_berry_mess_ending", /washes/, "must repair the spill");
       break;
     case "dp_ra_b_02_sunnys_rainy_day_rescue":
-      everyRouteIncludes(["p04_cave_grumpy", "p05_leaf_roof", "p06_grumpy_dry", "p06_dozy_dry", "p06_grumpy_smile"], "Every ending must follow shelter, leak repair and a dry pillow");
+      text("rock_sun", /pillow dries/i, "must dry the pillow before the final choice");
+      alternative("p04_cave_grumpy catch_drip full_cup p05_leaf_roof p06_grumpy_dry p06_dozy_dry p06_grumpy_smile",
+        "rock_leak rock_slide rock_patch rock_seal rock_dry rock_sun", "Every ending must follow shelter, leak repair and a dry pillow");
       text("p06_grumpy_smile", /pillow dries/, "must resolve Dozy's need before the final choice");
       before("p08_grumpy_laugh_ending", "p07_leaf_boat", "The boat must exist before its payoff");
       break;
@@ -308,25 +330,56 @@ function validateNarrativeContracts(quest, pageById, startPageId, endingPages) {
       for (const route of routes) {
         const bark = route.includes("p03_bark");
         if (route.some(id => id.includes(bark ? "moss" : "bark"))) addError(quest, "A snail route changes path material without an action");
-        if (route.at(-1) !== (bark ? "p06_log_ending" : "p06_fern_ending")) addError(quest, "Snail route ends at the wrong shelter");
+        if (!(bark ? ["p06_log_ending", "log_window_end"] : ["p06_fern_ending", "fern_tunnel_end"]).includes(route.at(-1))) addError(quest, "Snail route ends at the wrong shelter");
       }
       before("p04_moss_strip", "p04_moss_dots", "Filling the moss gap must follow encountering it");
       break;
     case "mw_ra_c_01_pip_stone_loud_thing":
-      everyRouteIncludes(["p06_mossy_stone", "p07_pip_speaks", "p08_stone_calls", "p09_pip_covers_ears", "p09_pip_listens"], "The frog's need, failed loud call and heard answer precede either reunion");
+      alternative("p06_mossy_stone p07_pip_speaks p08_stone_calls p09_pip_covers_ears p09_pip_listens", "log_cave log_lost log_loud log_hush log_plan", "The frog's need, failed loud call and heard answer precede either reunion");
       endingPages.forEach(page => { if (!/family/i.test(pageText(page))) addError(quest, `${page.id} must reunite the frog's family`); });
       break;
     case "mw_ra_c_02_fern_wren_walking_garden":
-      everyRouteIncludes(["p02_recipe", "p03_pour_potion", "p04_all_walk", "p05_too_late", "p08_return_home"], "Potion rules, spill, failed catch and return must precede both solutions");
+      if (quest.episodeNumber === 2) {
+        everyRouteIncludes(["moth", "rattle"], "The moth must wake before the investigation");
+        alternative("sound buzz clang gust moss", "shade leaf loose crack wedge", "Find the cause of the knock");
+        for (const route of routes) {
+          const solutions = [["pad", "soft", "soft_end"], ["seat", "carry", "fronds", "fronds_end"],
+            ["brace", "firm", "firm_end"], ["tent", "two", "fly", "tent_end"]];
+          const offset = route.includes("sound") ? 0 : 2;
+          if (!solutions.slice(offset, offset + 2).some(ids => route.slice(-ids.length).join() === ids.join())) {
+            addError(quest, "Use the clue to quiet the gate or shelter the moth");
+          }
+        }
+        break;
+      }
+      for (const route of routes) {
+        const returns = route.filter(id => /^M[0-3]-10$/.test(id));
+        const method = returns[0];
+        if (returns.length !== 1) addError(quest, "A Garden route needs exactly one homecoming");
+        const index = Number(route.at(-1).split("-")[0].slice(1));
+        if (method !== "M" + Math.floor(index / 2) + "-10" || route.indexOf(method) <= route.indexOf("p05_too_late")
+          || pageById.get(route.at(-1)).keptFeet !== Boolean(index % 2)) addError(quest, "Each method needs its homecoming and correct carry-over");
+      }
+      for (const id of ["M1-8", "M1-9", "M1-10", "M1-11", "E2-13", "E3-13"]) text(id, /acorn/i, "must carry the fourth passenger through planting");
+      for (const page of endingPages) {
+        const wash = page.id.replace("-14", "-12");
+        text(wash, page.keptFeet ? /big pots|four feet/i : /all six feet|feet one by one/i, "must account for all the feet before the green drop");
+      }
+      everyRouteIncludes(["p02_recipe", "p03_pour_potion", "p04_all_walk", "p05_too_late"], "Potion rules, spill, failed catch and return must precede both solutions");
       endingPages.forEach(page => { if (!/green drop/i.test(pageText(page)) || !/leaves/i.test(pageText(page))) addError(quest, `${page.id} leaves the original drooping plant unresolved`); });
       break;
     case "mw_ra_c_03_luna_burrow_star_shell_door":
-      everyRouteIncludes(["p02_moon_map", "p06_hidden_door", "p05_cracked_shell", "p05_burrow_repairs", "p07_door_opens", "p08_map_inside"], "Both discoveries require the map, broken shell and visible repair");
+      text("dust", /upside down/, "must explain the failed fit in the tunnel");
+      text("fit", /both pieces/, "must repair and fit the shell in the tunnel");
+      alternative("p02_moon_map p06_hidden_door p05_cracked_shell p05_burrow_repairs match p07_door_opens p08_map_inside",
+        "p02_moon_map notch dust snap collect fit under", "Both discoveries require the map, broken shell and visible repair");
       text("p06_hidden_door", /upside down/, "must explain the failed fit");
       text("p07_door_opens", /turn/i, "must correct the fit rather than magically repair it");
       break;
     case "mw_ra_c_04_dewdrop_flint_lost_glow":
-      everyRouteIncludes(["p03_water_whisper", "p06_glow_cave", "p07_glow_sleeps", "p06_lantern_pop", "p07_heavy_crystal", "p08_team_pull", "p08_crystal_moves", "p07_glow_wakes", "p08_sorry_glow"], "Both endings require a seeded water rule, released flow and respect for the glow's quiet home");
+      text("push", /dark lantern/, "must preserve the extinguished lantern state on the bank");
+      alternative("p03_water_whisper p06_glow_cave p07_glow_sleeps p06_lantern_pop p07_heavy_crystal p08_team_pull p08_crystal_moves p07_glow_wakes p08_sorry_glow",
+        "p03_water_whisper soft_bank nest startle splash push lever awake cover", "Both endings require a seeded water rule, released flow and respect for the glow's quiet home");
       text("p07_heavy_crystal", /dark lantern/, "must preserve the extinguished lantern state");
       endingPages.forEach(page => { if (!/Gold light fills the path/i.test(pageText(page))) addError(quest, `${page.id} must resolve the dark path`); });
       break;
@@ -339,7 +392,25 @@ if (!Array.isArray(storyQuests) || storyQuests.length === 0) {
   errors.push("storyQuests must export a non-empty array");
 }
 
-(storyQuests || []).forEach(quest => {
+// Project each entry separately. Both inherited openings must reach all
+// episode scenes except the other opening. Only the replay edge is remapped.
+function episodes(quest) {
+  if (!quest?.episode || !Array.isArray(quest.pages)) return [quest];
+  const { title, startPageId, alternateStartPageId } = quest.episode;
+  const entries = [startPageId, alternateStartPageId];
+  if (!title || new Set(entries).size !== 2 || new Set(quest.pages.map(p => p.id)).size !== quest.pages.length) {
+    addError(quest, "An episode needs distinct entries, title and globally unique page ids");
+  }
+  const endings = quest.pages.filter(page => page.endingTitle && page.episode !== 2);
+  if (![true, false].every(flag => endings.some(p => p.keptFeet === flag))) addError(quest, "Both episode openings must be reachable");
+  return [{ ...quest, pages: quest.pages.filter(page => page.episode !== 2) }, ...entries.map(entry => ({
+    ...quest, episodeNumber: 2, startPageId: entry,
+    pages: quest.pages.filter(p => p.episode === 2 && (!entries.includes(p.id) || p.id === entry))
+      .map(page => ({ ...page, choices: page.choices.map(c => isReplayChoice(c, startPageId) ? { ...c, nextPageId: entry } : c) }))
+  }))];
+}
+
+(storyQuests || []).flatMap(episodes).forEach(quest => {
   if (!isPlainObject(quest)) {
     errors.push("Each story quest must be an object");
     return;

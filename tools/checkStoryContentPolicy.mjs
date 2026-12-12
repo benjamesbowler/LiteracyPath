@@ -117,7 +117,7 @@ function countFiniteRoutes(quest) {
     active.add(pageId);
     const count = (page.choices || []).reduce((sum, choice) => {
       const isReplay =
-        choice.nextPageId === quest.startPageId &&
+        [quest.startPageId, quest.episode?.startPageId].includes(choice.nextPageId) &&
         String(choice.label).trim().toLowerCase() === "read again";
       return sum + (isReplay ? 0 : walk(choice.nextPageId, active));
     }, 0);
@@ -125,7 +125,8 @@ function countFiniteRoutes(quest) {
     memo.set(pageId, count);
     return count;
   }
-  return walk(quest.startPageId, new Set());
+  return [quest.startPageId, quest.episode?.startPageId, quest.episode?.alternateStartPageId]
+    .filter(Boolean).reduce((n, id) => n + walk(id, new Set()), 0);
 }
 
 if (!STORY_CONTENT_FORMATS.includes(guidedReadingPolicyBaseline.format)) {

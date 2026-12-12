@@ -7,7 +7,10 @@ export const STORY_QUEST_READER_COPY = Object.freeze([
   "Choose a story", "Continue", "Read with me", "Hear the word", "Hear the letters",
   "Tap a word to hear it.", "Try a different path.", "Back", "More", "Start over",
   "Full screen", "Exit full screen", "The end", "Previous scene",
-  "Try another path"
+  "Try another path", "My paths", "Read my path", "Tell the story", "What changed?",
+  "Previous path", "Next path", "Last choice", "Close", "Read", "Picture",
+  "Choose", "Endings", "Explore", "Replay", "Stop audio", "Stop", "Close word help",
+  "Play scene", "Stop scene", "See it again", "Continue your story", "Tink! Tap once more."
 ]);
 
 function spokenSentences(parts) {
@@ -66,6 +69,8 @@ export function storyQuestSpokenItems(quests = []) {
     ...STORY_QUEST_READER_COPY.map(text => ({ questId: "reader", pageId: "control", text })),
     ...quests.flatMap(quest => [
       { questId: quest.id, pageId: "invitation", text: storyQuestInvitation(quest) },
+      ...(quest.episode ? [quest.shortTitle || quest.title, quest.episode.title]
+        .map(text => ({ questId: quest.id, pageId: "episode", text })) : []),
       ...storyQuestEndingCountItems(quest),
       ...quest.pages.flatMap(page => [
         { questId: quest.id, pageId: page.id, text: page.text.join(" ") },

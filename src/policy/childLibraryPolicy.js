@@ -7,7 +7,7 @@ import { currentGuidedReadingRecord, getCurrentGuidedReadingRecord } from "../ut
 import { guidedReadingBookmark } from "../utils/guidedReading/bookmark.js";
 import { guidedReadingCompletion } from "../utils/guidedReading/completionPolicy.js";
 import { getPublicBookMetadata } from "../utils/guidedReading/bookLevelMetadata.js";
-import { readStoryQuestCheckpoint } from "../utils/storyQuestRoutes.js";
+import { isStoryQuestPath, readStoryQuestCheckpoint, storyQuestPathLibrary, storyQuestReplayOption, storyQuestReplayQuestion } from "../utils/storyQuestRoutes.js";
 
 export const BOOK_SHELF_SLOTS = 6;
 export const QUEST_GRID_SLOTS = 6;
@@ -284,10 +284,22 @@ export function buildQuestCard({ quest = {}, row = {} } = {}) {
   const world = questWorldId(quest);
   const checkpoint = readStoryQuestCheckpoint(row);
   const compatibleRevision = !quest.contentRevision || checkpoint.contentRevision === quest.contentRevision;
-  const canContinue = Boolean(compatibleRevision && row.opened && checkpoint.lastPageId && checkpoint.routeFinished !== true
+  const pages = new Map((quest.pages || []).map(page => [page.id, page]));
+  const canContinue = Boolean(compatibleRevision && (!quest.contentRevision
+    || (isStoryQuestPath(quest, checkpoint.visitedPageIds, pages) && checkpoint.visitedPageIds.at(-1) === checkpoint.lastPageId))
+    && row.opened && checkpoint.lastPageId && checkpoint.routeFinished !== true
     && (!row.completed || checkpoint.routeFinished === false));
   const state = canContinue ? "carry-on" : row.completed ? "done" : "new";
-  const page = questPageNumber(checkpoint.lastPageId, checkpoint.visitedPageIds || []);
+  const page = questPageNumber(checkpoint.lastPageId, Array.isArray(checkpoint.visitedPageIds) ? checkpoint.visitedPageIds : []);
+  let returnNote = "";
+  if (state === "done" && compatibleRevision) {
+    const { paths, explored } = storyQuestPathLibrary(quest, row, pages);
+    if (paths.length) {
+      const replay = storyQuestReplayOption(paths[0], paths.map(path => path.at(-1)), explored, pages);
+      const ending = pages.get(paths[0].at(-1));
+      returnNote = storyQuestReplayQuestion(paths[0], pages, replay) || ending.endingTitle || "";
+    }
+  }
   return {
     id: quest.id,
     title: quest.shortTitle || quest.title || "",
@@ -295,7 +307,7 @@ export function buildQuestCard({ quest = {}, row = {} } = {}) {
     hook: quest.hook || "",
     level: quest.level,
     art: quest.coverImageUrl || quest.pages?.[0]?.imageUrl || "",
-    world, state,
+    world, state, returnNote,
     badge: { "carry-on": "Continue", done: "Read again", new: "New" }[state],
     note: canContinue ? "Continue your story" : quest.hook || "You choose what happens",
     readingNote: String(quest.level).toUpperCase() === "EARLY" ? "Short a sounds" : "",

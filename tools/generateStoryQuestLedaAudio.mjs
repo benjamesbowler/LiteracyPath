@@ -1,3 +1,4 @@
+import { writeFileSync as recordUsage } from "node:fs";
 import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdir, readFile, stat, unlink, writeFile } from "node:fs/promises";
@@ -95,6 +96,21 @@ async function normalizeWave(record) {
   await unlink(record.wavPath);
 }
 
+// Optional maximum across retries and interrupted runs. Reserve the full
+// request before submission, even if a service error follows.
+const budget = process.env.STORY_QUEST_TTS_BUDGET;
+const usage = path.join(repositoryRoot, ".artifacts/story-quests/tts-count.txt");
+let submitted = 0;
+if (budget) {
+  if (!/^[1-9][0-9]*$/.test(budget)) throw new Error('Invalid TTS character limit');
+  await mkdir(path.dirname(usage), {recursive: true});
+  try {
+    submitted = Number(await readFile(usage, "utf8"));
+  } catch (err) {
+    if (err.code !== "ENOENT") throw err;
+  }
+  if (!Number.isSafeInteger(submitted) || submitted < 0) throw new Error('Invalid TTS usage');
+}
 async function synthesize(accessToken, record, attempt = 0) {
   if (await hasNonEmptyFile(record.mp3Path)) return false;
   if (await hasNonEmptyFile(record.wavPath)) {
@@ -102,19 +118,32 @@ async function synthesize(accessToken, record, attempt = 0) {
     return true;
   }
 
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      "Content-Type": "application/json; charset=utf-8",
-      "x-goog-user-project": projectId
-    },
-    body: JSON.stringify({
-      input: { text: record.synthesisText },
-      voice: { languageCode: "en-US", name: voiceName },
-      audioConfig: { audioEncoding: "LINEAR16", sampleRateHertz: 24000 }
-    })
-  });
+  if (budget) {
+    const updated = submitted + [...record.synthesisText].length;
+    if (updated > Number(budget)) throw new Error("Story Quest synthesis character budget reached");
+    recordUsage(usage, String(updated));
+    submitted = updated;
+  }
+  let response;
+  try {
+    response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json; charset=utf-8",
+        "x-goog-user-project": projectId
+      },
+      body: JSON.stringify({
+        input: { text: record.synthesisText },
+        voice: { languageCode: "en-US", name: voiceName },
+        audioConfig: { audioEncoding: "LINEAR16", sampleRateHertz: 24000 }
+      })
+    });
+  } catch (error) {
+    if (error.cause?.code !== "UND_ERR_CONNECT_TIMEOUT" || attempt >= 4) throw error;
+    await wait(2_000 * (attempt + 1));
+    return synthesize(accessToken, record, attempt + 1);
+  }
 
   if (!response.ok) {
     const responseText = await response.text();
@@ -178,6 +207,10 @@ for (const record of selectedRecords.filter(
   if (!(await hasNonEmptyFile(record.mp3Path))) missingRecords.push(record);
 }
 
+const characters = missingRecords.reduce((n, item) => n + [...item.synthesisText].length, 0);
+console.log({ newClips: missingRecords.length, characters, submitted });
+if (process.argv.includes('--estimate')) process.exit(0);
+if (budget && submitted + characters > Number(budget)) throw new Error("Not enough remaining TTS budget");
 let accessToken = "";
 if (missingRecords.length) {
   accessToken = execFileSync(

@@ -1,0 +1,116 @@
+.story-quest-paths {
+  width: min(850px, calc(100% - 18px));
+  height: min(620px, calc(100dvh - 20px));
+  max-width: none;
+  max-height: none;
+  border: 1px solid #b5bed0;
+  border-radius: 20px;
+  background: #fffdf7;
+  color: var(--quest-ink);
+  padding: clamp(10px, 2vw, 24px);
+  font-family: var(--lp-font-ui);
+}
+.story-quest-paths::backdrop { background: #142441a8; }
+.story-quest-paths[open] {
+  display: grid;
+  grid-template: auto auto minmax(0, 1fr) auto auto / minmax(0, 1fr);
+  gap: clamp(6px, 1.75vh, 12px);
+}
+.story-quest-paths .quest-paths-header,
+.story-quest-paths .quest-paths-paging,
+.story-quest-paths .quest-paths-name,
+.story-quest-paths .quest-path-tools,
+.story-quest-paths .quest-path-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.story-quest-paths .quest-paths-header { justify-content: space-between; }
+.story-quest-paths .quest-paths-header h2 {
+  margin: 0 auto 0 0;
+  font: 850 clamp(20px, 3vw, 28px)/1.2 var(--lp-font-ui);
+}
+.story-quest-paths .quest-paths-name {
+  min-width: 0;
+  flex: 1;
+  justify-content: center;
+  text-align: center;
+  font-size: clamp(16px, 2.4vw, 23px);
+  line-height: 1.25;
+}
+.story-quest-paths .quest-paths-name > span { white-space: nowrap; color: #4c5c78; font-size: 14px; }
+.story-quest-reader .story-quest-paths button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 46px;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 13px;
+  border: 1px solid var(--quest-line);
+  color: var(--quest-ink);
+  background: #fff;
+  font: 750 clamp(15px, 1.65vw, 19px)/1.25 var(--lp-font-ui);
+  cursor: pointer;
+}
+.story-quest-paths button > svg { flex-shrink: 0; }
+.story-quest-paths .quest-path-pictures {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(5px, 1vw, 12px);
+}
+.story-quest-paths .quest-path-pictures button {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  padding: 5px;
+  background: var(--quest-tint);
+}
+.story-quest-paths .quest-path-pictures button img { width: 100%; height: 100%; object-fit: contain; }
+.story-quest-paths .quest-path-pictures button span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 2.55em;
+  text-wrap: balance;
+}
+.story-quest-paths .quest-path-pictures button span svg { flex-shrink: 0; }
+.story-quest-paths :is(.quest-path-tools, .quest-path-footer) { align-items: stretch; }
+.story-quest-paths :is(.quest-path-tools, .quest-path-footer) button { flex: 1; }
+.story-quest-paths .quest-path-footer button:first-child {
+  border-color: var(--quest-accent);
+  background: var(--quest-accent);
+  color: white;
+}
+.story-quest-paths button:hover { border-color: #243c9b; box-shadow: inset 0 0 0 1px #243c9b; }
+@media (max-width: 560px) and (min-height: 450px) {
+  .story-quest-paths .quest-path-pictures {
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    grid-auto-rows: minmax(0, 1fr);
+  }
+  .story-quest-paths .quest-path-pictures button {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .story-quest-paths .quest-path-pictures[data-view="tell"] button {
+    grid-template-columns: minmax(0, 1fr) 26%;
+  }
+  .story-quest-paths .quest-path-tools svg, .story-quest-paths .quest-path-footer svg { display: none; }
+  .story-quest-reader .story-quest-paths .quest-path-tools button { padding-inline: 2px; }
+}
+@media (max-height: 450px) {
+  .story-quest-paths[open] {
+    padding: 7px;
+    grid-template: auto minmax(0, 1fr) auto auto / auto minmax(0, 1fr);
+    gap: 4px 10px;
+    height: calc(100dvh - 8px);
+  }
+  .story-quest-paths .quest-paths-header { flex-direction: row-reverse; }
+  .story-quest-paths .quest-paths-header h2 { font-size: 17px; }
+  .story-quest-paths :is(.quest-path-pictures, .quest-path-tools, .quest-path-footer) { grid-column: 1 / -1; }
+  .story-quest-reader .story-quest-paths button { font-size: 14px; padding: 3px 4px; }
+  .story-quest-paths .quest-path-pictures button span { min-height: 1.3em; }
+}

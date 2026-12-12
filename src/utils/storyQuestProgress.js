@@ -1,7 +1,7 @@
 import { getActiveProgressSyncSession, getCachedCloudProgressRows, queueProgressSave } from "./progressSync.js";
 import { localProgressStorageKey } from "./progressKeys.js";
 import { decodeProgressStorage } from "./progressStorageCodec.js";
-import { isStoryQuestProgressLedger, isStoryQuestProgressRow, readStoryQuestCheckpoint, storyQuestEndingIds } from "./storyQuestRoutes.js";
+import { isStoryQuestEnding, isStoryQuestPath, isStoryQuestProgressLedger, isStoryQuestProgressRow, readStoryQuestCheckpoint, storyQuestEndingIds } from "./storyQuestRoutes.js";
 
 export function storyQuestProgressStorageKey(progressScopeKey = "default") {
   return localProgressStorageKey("story_quests", progressScopeKey);
@@ -116,16 +116,23 @@ export function resolveStoryQuestResume(quest = {}, progress = {}, requestedPage
   const fresh = { pageId: start, history: [] };
   const checkpoint = readStoryQuestCheckpoint(progress);
   if (quest.contentRevision && checkpoint.contentRevision !== quest.contentRevision) return fresh;
+  const route = checkpoint.visitedPageIds;
+  // The shelf's Read again action reopens the chapter just completed. Only
+  // the ordered finished checkpoint can carry a particular opening forward.
+  if (!requestedPageId && quest.episode && checkpoint !== progress && checkpoint.routeFinished
+    && isStoryQuestPath(quest, route, pages) && isStoryQuestEnding(pages.get(route.at(-1)))) {
+    return { pageId: route[0], history: [] };
+  }
   if (!requestedPageId || !pages.has(requestedPageId)) return fresh;
   if (checkpoint !== progress && checkpoint.lastPageId !== requestedPageId) return fresh;
-  const history = buildStoryQuestResumeHistory({
-    currentPageId: requestedPageId, progress: checkpoint, validPageIds: [...pages.keys()]
-  });
-  const route = [...history, requestedPageId];
-  if (route[0] !== start) return fresh;
-  if (route.some((pageId, index) => index > 0
-    && !pages.get(route[index - 1])?.choices?.some(choice => choice.nextPageId === pageId))) return fresh;
-  return { pageId: requestedPageId, history };
+  if (checkpoint.routeFinished || !isStoryQuestPath(quest, route, pages) || route.at(-1) !== requestedPageId) return fresh;
+  return { pageId: requestedPageId, history: route.slice(0, -1) };
+}
+
+function mergeDiscoveries(previous, patch, key) {
+  const entries = new Set([previous[key], patch[key]].flatMap(values =>
+    Array.isArray(values) ? values.filter(value => typeof value === "string") : []));
+  return entries.size ? { [key]: [...entries] } : {};
 }
 
 export function mergeStoryQuestProgressRow(
@@ -153,6 +160,8 @@ export function mergeStoryQuestProgressRow(
   return {
     ...previous,
     ...patch,
+    ...mergeDiscoveries(previous, patch, "completedPaths"),
+    ...mergeDiscoveries(previous, patch, "exploredSceneKeys"),
     ...(previousWords.length || patchWords.length ? {
       wordsFound,
       wordsFoundCount: Math.max(

@@ -65,8 +65,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "pip",
-          "stone",
+          "Pip",
+          "Stone",
           "marsh"
         ],
         "choices": [
@@ -87,10 +87,10 @@ export const storyQuests = [
         "imageAlt": "Pip and Stone stand on firm ground beside the marsh. Distinct wet frog tracks cross the mud toward a mossy rock half hidden by shaking reeds.",
         "audioUrl": "/audio/production/en-US/story_page/pip-and-stone-reach-the-marsh-reeds-shake-beside-a-mossy-rock-wet-tracks-dbcad70f9c.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "How can they find the caller?",
+        "choicePrompt": "Where is that croak coming from?",
         "skillTags": [
-          "pip",
-          "stone",
+          "Pip",
+          "Stone",
           "marsh",
           "tracks",
           "reeds",
@@ -98,12 +98,12 @@ export const storyQuests = [
         ],
         "choices": [
           {
-            "label": "Follow the tracks",
-            "nextPageId": "p05_tiny_tracks"
+            "label": "Follow wet tracks",
+            "nextPageId": "wet_edge"
           },
           {
             "label": "Part the reeds",
-            "nextPageId": "p05_reeds_shake"
+            "nextPageId": "rush"
           }
         ],
         "play": {
@@ -131,6 +131,30 @@ export const storyQuests = [
         }
       },
       {
+        "id": "wet_edge",
+        "skillTags": [
+          "Pip",
+          "tracks",
+          "water"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/wet_edge.webp?v=cec8e52a21ba",
+        "imageAlt": "Pip kneels beside wet prints at the water’s edge. Stone peers over his shoulder.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p05_tiny_tracks"
+          }
+        ],
+        "text": [
+          "Pip kneels by the tracks.",
+          "Water barely covers the stones here.",
+          "“Even I can wade across.”"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/pip-kneels-by-the-tracks-water-barely-covers-the-stones-here-even-i-can-f8b6cb12d1.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
         "id": "p05_tiny_tracks",
         "text": [
           "The wet tracks stop at the rock.",
@@ -143,34 +167,9 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "pip",
-          "stone",
+          "Pip",
+          "Stone",
           "tracks",
-          "rock"
-        ],
-        "choices": [
-          {
-            "label": "Next",
-            "nextPageId": "p06_mossy_stone"
-          }
-        ]
-      },
-      {
-        "id": "p05_reeds_shake",
-        "text": [
-          "Pip parts the shaking reeds by the rock.",
-          "“Look, Stone!”",
-          "A tiny green face opens a huge mouth."
-        ],
-        "imageUrl": "/images/story-quests/moonwood/pip-stone-loud-thing/p05_reeds_shake.webp?v=84f06295ac01",
-        "imageAlt": "Pip holds two reeds apart, revealing a tiny green frog with its mouth opening on the mossy rock. Stone bends to look, remaining much larger than Pip.",
-        "audioUrl": "/audio/production/en-US/story_page/pip-parts-the-shaking-reeds-by-the-rock-look-stone-a-tiny-green-face-ope-edd6c54cd7.mp3",
-        "narrationNeedsRebuild": false,
-        "choicePrompt": "",
-        "skillTags": [
-          "pip",
-          "stone",
-          "reeds",
           "rock"
         ],
         "choices": [
@@ -193,8 +192,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "pip",
-          "stone",
+          "Pip",
+          "Stone",
           "frog"
         ],
         "choices": [
@@ -202,7 +201,8 @@ export const storyQuests = [
             "label": "Next",
             "nextPageId": "p07_pip_speaks"
           }
-        ]
+        ],
+        "motion": "frog"
       },
       {
         "id": "p07_pip_speaks",
@@ -217,7 +217,7 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "stone",
+          "Stone",
           "frog",
           "call",
           "family"
@@ -242,8 +242,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "pip",
-          "stone",
+          "Pip",
+          "Stone",
           "frog",
           "root"
         ],
@@ -275,7 +275,8 @@ export const storyQuests = [
               ]
             }
           ]
-        }
+        },
+        "retellRole": "setback"
       },
       {
         "id": "p09_pip_covers_ears",
@@ -288,19 +289,46 @@ export const storyQuests = [
         "imageAlt": "Stone kneels silently, holding one broad open hand low beside the root without touching the frog. The frog cautiously peeps out while Pip lowers his hands.",
         "audioUrl": "/audio/production/en-US/story_page/stone-closes-his-mouth-he-lowers-one-hand-beside-the-root-the-frog-peeps-6b97a9e8b5.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "",
+        "choicePrompt": "How can Pip find the family?",
         "skillTags": [
-          "stone",
+          "Stone",
           "frog",
           "root",
           "hand"
         ],
         "choices": [
           {
+            "label": "Look for rings",
+            "nextPageId": "follow_rings"
+          },
+          {
+            "label": "Close his eyes",
+            "nextPageId": "ears"
+          }
+        ]
+      },
+      {
+        "id": "follow_rings",
+        "skillTags": [
+          "Pip",
+          "water"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/follow_rings.webp?v=acb36b730d47",
+        "imageAlt": "Pip points to rings on the far side of the moonlit marsh.",
+        "choicePrompt": "",
+        "choices": [
+          {
             "label": "Next",
             "nextPageId": "p09_pip_listens"
           }
-        ]
+        ],
+        "text": [
+          "Pip points to ripples in the water.",
+          "Ring after ring rolls toward the bank.",
+          "A small croak follows."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/pip-points-to-ripples-in-the-water-ring-after-ring-rolls-toward-the-bank-29683f17c6.mp3",
+        "narrationNeedsRebuild": false
       },
       {
         "id": "p09_pip_listens",
@@ -313,20 +341,20 @@ export const storyQuests = [
         "imageAlt": "Pip cups an ear toward reeds on the far bank. The frog has emerged beside Stone’s open hand and also faces the distant reeds.",
         "audioUrl": "/audio/production/en-US/story_page/pip-cups-one-ear-a-small-croak-comes-from-across-the-water-the-frog-hops-688767f728.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "How can the frog reach its family?",
+        "choicePrompt": "How can the frog cross?",
         "skillTags": [
-          "pip",
+          "Pip",
           "frog",
           "water"
         ],
         "choices": [
           {
-            "label": "Let the frog call",
-            "nextPageId": "p09_toadling_calls"
+            "label": "Ride with Stone",
+            "nextPageId": "feet"
           },
           {
-            "label": "Ask Stone to carry",
-            "nextPageId": "p08_search_family"
+            "label": "Make a bridge",
+            "nextPageId": "palm"
           }
         ],
         "play": {
@@ -354,15 +382,451 @@ export const storyQuests = [
         }
       },
       {
+        "id": "ears",
+        "skillTags": [
+          "Pip",
+          "reeds",
+          "water"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/ears.webp?v=c24e416a488b",
+        "imageAlt": "Pip listens with his eyes shut. Stone and the frog sit quietly beside him.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p09_pip_listens"
+          }
+        ],
+        "text": [
+          "Pip closes his eyes.",
+          "The reeds rustle. Water laps.",
+          "Then he hears a little croak across the water."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/pip-closes-his-eyes-the-reeds-rustle-water-laps-then-he-hears-a-little-c-64f9cd7fa3.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "feet",
+        "skillTags": [
+          "Pip",
+          "Stone",
+          "frog",
+          "tracks"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/feet.webp?v=82618401c1cc",
+        "imageAlt": "Pip points to the prints on the bank. Stone wades in with the little frog on his palm.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p08_search_family"
+          }
+        ],
+        "text": [
+          "“Here!” Pip points to the wet tracks.",
+          "Stone steps into the shallows.",
+          "The frog sits on his palm."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/here-pip-points-to-the-wet-tracks-stone-steps-into-the-shallows-the-frog-d9211dce8e.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "p08_search_family",
+        "text": [
+          "Stone holds the frog in one palm.",
+          "He steps across the shallow water.",
+          "Pip walks along the bank."
+        ],
+        "imageUrl": "/images/story-quests/moonwood/pip-stone-loud-thing/p08_search_family.webp?v=027d783ea223",
+        "imageAlt": "Stone stands in ankle-deep water with the tiny frog resting in one open palm, taking a long step toward the far bank. Pip follows on the firm bank.",
+        "audioUrl": "/audio/production/en-US/story_page/stone-holds-the-frog-in-one-palm-he-steps-across-the-shallow-water-pip-w-4c86ea2c1e.mp3",
+        "narrationNeedsRebuild": false,
+        "choicePrompt": "",
+        "skillTags": [
+          "Pip",
+          "Stone",
+          "frog",
+          "water"
+        ],
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p10_family_found"
+          }
+        ],
+        "retellRole": "action"
+      },
+      {
+        "id": "p10_family_found",
+        "text": [
+          "The frog leaps onto the far bank.",
+          "Its family crowds round.",
+          "Stone gives a very small wave."
+        ],
+        "imageUrl": "/images/story-quests/moonwood/pip-stone-loud-thing/p10_family_found.webp?v=87235adb5351",
+        "imageAlt": "The frog lands among its family on the far bank. Stone, still much taller than Pip, gives a tiny finger-wave beside the shallow water. Pip watches the reunion.",
+        "audioUrl": "/audio/production/en-US/story_page/the-frog-leaps-onto-the-far-bank-its-family-crowds-round-stone-gives-a-v-396128d5fb.mp3",
+        "narrationNeedsRebuild": false,
+        "choicePrompt": "What makes the reeds shake?",
+        "skillTags": [
+          "Stone",
+          "frog",
+          "family"
+        ],
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "endingTitle": "Stone’s tiny wave",
+        "replayPrompt": "What makes the reeds shake?"
+      },
+      {
+        "id": "palm",
+        "skillTags": [
+          "Pip",
+          "Stone",
+          "frog",
+          "water",
+          "hand"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/palm.webp?v=6f787dedb90a",
+        "imageAlt": "The little frog leaps onto Stone’s flat hand in the shallow water.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "bridge"
+          }
+        ],
+        "text": [
+          "Pip shows Stone the shallow spot.",
+          "Stone lays one hand flat in the water.",
+          "The frog hops on."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/pip-shows-stone-the-shallow-spot-stone-lays-one-hand-flat-in-the-water-t-40dd1554c7.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "bridge",
+        "skillTags": [
+          "Stone",
+          "frog",
+          "rock",
+          "hand"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/bridge.webp?v=d73839a8c4fa",
+        "imageAlt": "The frog jumps from Stone’s hand to the rock just beyond it.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "rock_end"
+          }
+        ],
+        "text": [
+          "Stone reaches toward a flat rock.",
+          "His hand makes a short bridge.",
+          "The frog hops from thumb to rock."
+        ],
+        "retellRole": "action",
+        "audioUrl": "/audio/production/en-US/story_page/stone-reaches-toward-a-flat-rock-his-hand-makes-a-short-bridge-the-frog-bd81efe29f.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "rock_end",
+        "skillTags": [
+          "Stone",
+          "frog",
+          "rock",
+          "family"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/rock_end.webp?v=278a3977894d",
+        "imageAlt": "Two frogs perch on Stone’s thumb. He covers his mouth with his other hand.",
+        "choicePrompt": "What makes the reeds shake?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "The frog’s family leaps onto the rock.",
+          "Four wet feet tickle Stone’s thumb.",
+          "He holds very still."
+        ],
+        "endingTitle": "A very tickly bridge",
+        "replayPrompt": "What makes the reeds shake?",
+        "audioUrl": "/audio/production/en-US/story_page/the-frog-s-family-leaps-onto-the-rock-four-wet-feet-tickle-stone-s-thumb-d086162c9e.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "rush",
+        "skillTags": [
+          "Pip",
+          "reeds"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/rush.webp?v=0f9bd116d93a",
+        "imageAlt": "Pip reaches across the reeds and touches a log that crosses the water.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p05_reeds_shake"
+          }
+        ],
+        "text": [
+          "The reeds part around a fallen log.",
+          "Pip pats the wood.",
+          "“A bridge!”"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/the-reeds-part-around-a-fallen-log-pip-pats-the-wood-a-bridge-d211bcd86a.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "p05_reeds_shake",
+        "text": [
+          "Pip parts the shaking reeds by the rock.",
+          "“Look, Stone!”",
+          "A tiny green face opens a huge mouth."
+        ],
+        "imageUrl": "/images/story-quests/moonwood/pip-stone-loud-thing/p05_reeds_shake.webp?v=84f06295ac01",
+        "imageAlt": "Pip holds two reeds apart, revealing a tiny green frog with its mouth opening on the mossy rock. Stone bends to look, remaining much larger than Pip.",
+        "audioUrl": "/audio/production/en-US/story_page/pip-parts-the-shaking-reeds-by-the-rock-look-stone-a-tiny-green-face-ope-edd6c54cd7.mp3",
+        "narrationNeedsRebuild": false,
+        "choicePrompt": "",
+        "skillTags": [
+          "Pip",
+          "Stone",
+          "reeds",
+          "rock"
+        ],
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "log_cave"
+          }
+        ]
+      },
+      {
+        "id": "log_cave",
+        "skillTags": [
+          "Pip",
+          "Stone",
+          "frog"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/log_cave.webp?v=0e450d67810d",
+        "imageAlt": "Stone sits down hard next to a tiny frog by the log.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "log_lost"
+          }
+        ],
+        "text": [
+          "A tiny frog croaks beside the log.",
+          "Stone sits down with a thump.",
+          "“That big sound?” says Pip. “You?”"
+        ],
+        "motion": "frog",
+        "audioUrl": "/audio/production/en-US/story_page/a-tiny-frog-croaks-beside-the-log-stone-sits-down-with-a-thump-that-big-09af0241af.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "log_lost",
+        "skillTags": [
+          "Stone",
+          "frog",
+          "call",
+          "family"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/log_lost.webp?v=3b9e713d20a9",
+        "imageAlt": "The frog faces Stone. Stone leans back, taking a deep breath.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "log_loud"
+          }
+        ],
+        "text": [
+          "“I can’t find my family,” says the frog.",
+          "Stone takes a deep breath.",
+          "“I’ll call them.”"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/i-can-t-find-my-family-says-the-frog-stone-takes-a-deep-breath-i-ll-call-6ff571cf55.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "log_loud",
+        "skillTags": [
+          "Pip",
+          "Stone",
+          "frog",
+          "root"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/log_loud.webp?v=645efe170def",
+        "imageAlt": "Stone opens his mouth wide. Pip covers his ears and the frog leaps away.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "log_hush"
+          }
+        ],
+        "text": [
+          "“CROAK!” bellows Stone.",
+          "The frog dives under a root.",
+          "Pip covers both ears."
+        ],
+        "retellRole": "setback",
+        "audioUrl": "/audio/production/en-US/story_page/croak-bellows-stone-the-frog-dives-under-a-root-pip-covers-both-ears-8265521647.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "log_hush",
+        "skillTags": [
+          "Stone",
+          "root"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/log_hush.webp?v=106c357e0a4f",
+        "imageAlt": "Stone steps back while a tiny frog peeps from the roots.",
+        "choicePrompt": "Where should Pip look for the family?",
+        "choices": [
+          {
+            "label": "Watch the reeds",
+            "nextPageId": "log_watch"
+          },
+          {
+            "label": "Listen on the log",
+            "nextPageId": "log_listen"
+          }
+        ],
+        "text": [
+          "Stone shuts his mouth.",
+          "He scoots back from the root.",
+          "One green nose pokes out."
+        ],
+        "play": {
+          "prompt": "Who is ready to come out?",
+          "actions": [
+            {
+              "label": "Look under the root",
+              "reveal": "A tiny nose. The frog is listening.",
+              "icon": "look",
+              "target": [
+                90,
+                77
+              ]
+            },
+            {
+              "label": "Give it room",
+              "reveal": "Stone slides back. Now there is space.",
+              "icon": "touch",
+              "target": [
+                50,
+                54
+              ]
+            }
+          ]
+        },
+        "audioUrl": "/audio/production/en-US/story_page/stone-shuts-his-mouth-he-scoots-back-from-the-root-one-green-nose-pokes-93f9130467.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "log_watch",
+        "skillTags": [
+          "Pip"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/log_watch.webp?v=03cc76a55ab5",
+        "imageAlt": "Pip kneels on the log to look across the water. Reeds bend on the far bank.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "log_plan"
+          }
+        ],
+        "text": [
+          "A reed bends low. Another one bends.",
+          "Something tiny moves on the far bank.",
+          "Pip holds still."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/a-reed-bends-low-another-one-bends-something-tiny-moves-on-the-far-bank-e72ca54d1e.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "log_plan",
+        "skillTags": [
+          "Pip",
+          "Stone",
+          "frog",
+          "reeds"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/log_plan.webp?v=d2506dc153fb",
+        "imageAlt": "Pip reaches toward the little frog on the log. Stone holds a finger to his lips.",
+        "choicePrompt": "How can they meet?",
+        "choices": [
+          {
+            "label": "Let Frog call",
+            "nextPageId": "p09_toadling_calls"
+          },
+          {
+            "label": "Try the log",
+            "nextPageId": "log_roll"
+          }
+        ],
+        "text": [
+          "Pip helps the frog onto the log.",
+          "A little croak comes from the reeds.",
+          "“Your turn,” whispers Stone."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/pip-helps-the-frog-onto-the-log-a-little-croak-comes-from-the-reeds-your-27319d328b.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "log_listen",
+        "skillTags": [
+          "Pip",
+          "frog"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/log_listen.webp?v=3b3256dc4508",
+        "imageAlt": "Pip rests an ear against the log beside a listening frog.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "log_plan"
+          }
+        ],
+        "text": [
+          "Pip puts an ear to the log.",
+          "“Plop. Plop. Do you hear that?”",
+          "The frog tilts its head."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/pip-puts-an-ear-to-the-log-plop-plop-do-you-hear-that-the-frog-tilts-its-789841eabc.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
         "id": "p09_toadling_calls",
         "text": [
-          "The frog climbs onto a log.",
-          "\"CROAK!\"",
+          "The frog stands tall on the log.",
+          "“CROAK!”",
           "Small croaks answer from the reeds."
         ],
         "imageUrl": "/images/story-quests/moonwood/pip-stone-loud-thing/p09_toadling_calls.webp?v=86fdbbe569b1",
         "imageAlt": "The frog calls from a log on the near bank. Several small green frog faces peer from reeds on the opposite bank. Pip and Stone listen quietly.",
-        "audioUrl": "/audio/production/en-US/story_page/the-frog-climbs-onto-a-log-croak-small-croaks-answer-from-the-reeds-281d702664.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/the-frog-stands-tall-on-the-log-croak-small-croaks-answer-from-the-reeds-8796d237c0.mp3",
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
@@ -374,7 +838,8 @@ export const storyQuests = [
             "label": "Next",
             "nextPageId": "p11_toadling_answer"
           }
-        ]
+        ],
+        "retellRole": "action"
       },
       {
         "id": "p11_toadling_answer",
@@ -387,10 +852,11 @@ export const storyQuests = [
         "imageAlt": "The frog’s family has crossed the narrow shallows and joins it on the near-bank log. Pip steps back and Stone moves his huge hand aside, leaving the reunited frogs together.",
         "audioUrl": "/audio/production/en-US/story_page/the-reeds-part-the-frog-s-family-hops-onto-the-log-pip-and-stone-make-ro-59b9db23f9.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "Read again or finish?",
+        "choicePrompt": "Where do the wet tracks lead?",
         "skillTags": [
-          "pip",
-          "stone",
+          "Pip",
+          "Stone",
+          "frog",
           "reeds",
           "family"
         ],
@@ -404,51 +870,67 @@ export const storyQuests = [
             "nextPageId": "end"
           }
         ],
-        "replayPrompt": "Could Stone carry the frog across?",
-        "endingTitle": "The Log Reunion"
+        "endingTitle": "The log reunion",
+        "replayPrompt": "Where do the wet tracks lead?"
       },
       {
-        "id": "p08_search_family",
-        "text": [
-          "Stone lifts the frog in one palm.",
-          "He steps across the shallow water.",
-          "Pip walks along the bank."
-        ],
-        "imageUrl": "/images/story-quests/moonwood/pip-stone-loud-thing/p08_search_family.webp?v=027d783ea223",
-        "imageAlt": "Stone stands in ankle-deep water with the tiny frog resting in one open palm, taking a long step toward the far bank. Pip follows on the firm bank.",
-        "audioUrl": "/audio/production/en-US/story_page/stone-lifts-the-frog-in-one-palm-he-steps-across-the-shallow-water-pip-w-ad7cbfd6ed.mp3",
-        "narrationNeedsRebuild": false,
-        "choicePrompt": "",
+        "id": "log_roll",
         "skillTags": [
-          "pip",
-          "stone",
-          "frog",
-          "water"
+          "Stone",
+          "frog"
         ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/log_roll.webp?v=c0f7e0d78480",
+        "imageAlt": "The frog slips on the rolling log. Stone reaches out a single finger.",
+        "choicePrompt": "",
         "choices": [
           {
             "label": "Next",
-            "nextPageId": "p10_family_found"
+            "nextPageId": "log_rest"
           }
-        ]
+        ],
+        "text": [
+          "A gust rocks the log.",
+          "The frog slides sideways.",
+          "Stone puts one finger against the bark."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/a-gust-rocks-the-log-the-frog-slides-sideways-stone-puts-one-finger-agai-bc98f5ffc6.mp3",
+        "narrationNeedsRebuild": false
       },
       {
-        "id": "p10_family_found",
-        "text": [
-          "The frog leaps onto the far bank.",
-          "Its family crowds round.",
-          "Stone gives a very small wave."
-        ],
-        "imageUrl": "/images/story-quests/moonwood/pip-stone-loud-thing/p10_family_found.webp?v=87235adb5351",
-        "imageAlt": "The frog lands among its family on the far bank. Stone, still much taller than Pip, gives a tiny finger-wave beside the shallow water. Pip watches the reunion.",
-        "audioUrl": "/audio/production/en-US/story_page/the-frog-leaps-onto-the-far-bank-its-family-crowds-round-stone-gives-a-v-396128d5fb.mp3",
-        "narrationNeedsRebuild": false,
-        "choicePrompt": "Read again or finish?",
+        "id": "log_rest",
         "skillTags": [
-          "stone",
+          "Stone",
+          "frog",
+          "reeds"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/log_rest.webp?v=f22775de7fd9",
+        "imageAlt": "Stone holds the log steady. The frog heads for the reeds.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "log_end"
+          }
+        ],
+        "text": [
+          "Stone holds the log with one finger.",
+          "The frog hops across.",
+          "A green nose peeks through the reeds."
+        ],
+        "retellRole": "action",
+        "audioUrl": "/audio/production/en-US/story_page/stone-holds-the-log-with-one-finger-the-frog-hops-across-a-green-nose-pe-4a8a902ffd.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "log_end",
+        "skillTags": [
+          "Stone",
           "frog",
           "family"
         ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/log_end.webp?v=f208514eeafb",
+        "imageAlt": "Four small frogs ride the log as Stone lifts his finger away.",
+        "choicePrompt": "Where do the wet tracks lead?",
         "choices": [
           {
             "label": "Read again",
@@ -459,8 +941,15 @@ export const storyQuests = [
             "nextPageId": "end"
           }
         ],
-        "replayPrompt": "Could the frog call its family over?",
-        "endingTitle": "Stone's Tiny Wave"
+        "text": [
+          "The frog lands beside its family.",
+          "Stone lifts his finger.",
+          "Now four frogs ride the rolling log!"
+        ],
+        "endingTitle": "Four on a log",
+        "replayPrompt": "Where do the wet tracks lead?",
+        "audioUrl": "/audio/production/en-US/story_page/the-frog-lands-beside-its-family-stone-lifts-his-finger-now-four-frogs-r-b68fdc75fa.mp3",
+        "narrationNeedsRebuild": false
       }
     ],
     "shortTitle": "The Loud Thing",
@@ -520,20 +1009,18 @@ export const storyQuests = [
       {
         "id": "p01_start",
         "text": [
-          "Fern’s little plant droops in its pot.",
-          "Wren carries two bottles.",
-          "\"My green potion helps leaves,\" she says."
+          "Two leaves droop in Fern’s garden.",
+          "“Quick, Wren! They’re touching the dirt!”",
+          "Wren brings two bottles."
         ],
         "imageUrl": "/images/story-quests/moonwood/fern-wren-walking-garden/p01_start.webp?v=972ad262989a",
         "imageAlt": "Fern points to a drooping two-leaf seedling in a small terracotta pot. Wren arrives carrying one green potion bottle and one purple bottle; an empty cauldron and closed book sit nearby.",
-        "audioUrl": "/audio/production/en-US/story_page/fern-s-little-plant-droops-in-its-pot-wren-carries-two-bottles-my-green-500b65aec7.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/two-leaves-droop-in-fern-s-garden-quick-wren-they-re-touching-the-dirt-w-1ae0e4721c.mp3",
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "wren",
-          "plant",
-          "pot",
-          "green"
+          "Fern",
+          "Wren"
         ],
         "choices": [
           {
@@ -545,18 +1032,17 @@ export const storyQuests = [
       {
         "id": "p02_recipe",
         "text": [
-          "\"Purple drops grow feet.",
-          "Water washes them away,\" reads Fern.",
-          "Wren reaches for the green bottle."
+          "Fern reads the recipe. “Green helps leaves.",
+          "Purple drops grow feet.",
+          "Water washes them away.”"
         ],
         "imageUrl": "/images/story-quests/moonwood/fern-wren-walking-garden/p02_recipe.webp?v=7fc48496199d",
         "imageAlt": "Fern reads an open recipe book showing purple drops making feet beneath a pot and blue water washing those feet away. Wren reaches toward the green bottle; the purple bottle stands beside her sleeve.",
-        "audioUrl": "/audio/production/en-US/story_page/purple-drops-grow-feet-water-washes-them-away-reads-fern-wren-reaches-fo-ada643110b.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/fern-reads-the-recipe-green-helps-leaves-purple-drops-grow-feet-water-wa-13b0963619.mp3",
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "fern",
-          "wren",
+          "Fern",
           "purple",
           "green",
           "water",
@@ -589,24 +1075,25 @@ export const storyQuests = [
                 39
               ]
             }
-          ]
+          ],
+          "experiment": "recipe"
         }
       },
       {
         "id": "p03_pour_potion",
         "text": [
-          "Wren reaches past the green bottle.",
+          "Wren reaches for the green bottle.",
           "Her sleeve tips the purple one.",
-          "Potion splashes from pot to pot."
+          "One splash hits all three pots."
         ],
         "imageUrl": "/images/story-quests/moonwood/fern-wren-walking-garden/p03_pour_potion.webp?v=42dfeafae182",
         "imageAlt": "Wren’s loose sleeve knocks over the purple bottle as she reaches toward the green one. A connected purple splash runs into the row of terracotta pots, including the small drooping seedling.",
-        "audioUrl": "/audio/production/en-US/story_page/wren-reaches-past-the-green-bottle-her-sleeve-tips-the-purple-one-potion-c71d5c24dc.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/wren-reaches-for-the-green-bottle-her-sleeve-tips-the-purple-one-one-spl-9e0b67028c.mp3",
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "wren",
-          "pot",
+          "Wren",
+          "pots",
           "purple",
           "green"
         ],
@@ -615,23 +1102,25 @@ export const storyQuests = [
             "label": "Next",
             "nextPageId": "p04_all_walk"
           }
-        ]
+        ],
+        "motion": "spill"
       },
       {
         "id": "p04_all_walk",
         "text": [
-          "Roots poke out beneath the pots.",
-          "Pit-pat! The pots march through the gate.",
-          "\"Those are not leaves!\" says Wren."
+          "Six purple feet pop out.",
+          "Pit-pat, pit-pat, pit-pat!",
+          "The pots march through the garden gate."
         ],
         "imageUrl": "/images/story-quests/moonwood/fern-wren-walking-garden/p04_all_walk.webp?v=7295717a62ff",
         "imageAlt": "The same three terracotta pots march through the open garden gate on pairs of little root-feet. Wren looks from the spilled purple bottle to the departing pots; Fern turns toward the gate.",
-        "audioUrl": "/audio/production/en-US/story_page/roots-poke-out-beneath-the-pots-pit-pat-the-pots-march-through-the-gate-517838bbda.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/six-purple-feet-pop-out-pit-pat-pit-pat-pit-pat-the-pots-march-through-t-48ea0d2cc1.mp3",
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "wren",
           "pots",
+          "purple",
+          "feet",
           "gate"
         ],
         "choices": [
@@ -639,33 +1128,34 @@ export const storyQuests = [
             "label": "Next",
             "nextPageId": "p05_too_late"
           }
-        ]
+        ],
+        "motion": "march"
       },
       {
         "id": "p05_too_late",
         "text": [
-          "Wren grabs for the smallest pot.",
-          "It steps over her hands.",
+          "Wren tries to catch the little pot.",
+          "It steps right over her hands.",
           "Fern hums. Two pots turn."
         ],
         "imageUrl": "/images/story-quests/moonwood/fern-wren-walking-garden/p05_too_late.webp?v=7f57e223b8b6",
         "imageAlt": "Wren kneels reaching for the smallest walking pot, which steps over her open hands. Fern hums beside her; the other two pots turn toward Fern, responding to the sound.",
-        "audioUrl": "/audio/production/en-US/story_page/wren-grabs-for-the-smallest-pot-it-steps-over-her-hands-fern-hums-two-po-566c15ea63.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/wren-tries-to-catch-the-little-pot-it-steps-right-over-her-hands-fern-hu-2bcfbc0465.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "How can they bring the pots home?",
+        "choicePrompt": "How can they get the pots back?",
         "skillTags": [
-          "fern",
-          "wren",
+          "Fern",
+          "Wren",
           "pot",
           "pots"
         ],
         "choices": [
           {
-            "label": "Follow the small pot",
+            "label": "Follow the little pot",
             "nextPageId": "p04_small_plant"
           },
           {
-            "label": "Sing to the pots",
+            "label": "Hum with Fern",
             "nextPageId": "p07_sing_softly"
           }
         ],
@@ -682,8 +1172,8 @@ export const storyQuests = [
               ]
             },
             {
-              "label": "Hum with Fern",
-              "reveal": "Two pots turn toward the tune. They like that beat!",
+              "label": "Watch Fern",
+              "reveal": "Fern hums. Two pots turn to listen.",
               "icon": "listen",
               "target": [
                 38,
@@ -691,23 +1181,24 @@ export const storyQuests = [
               ]
             }
           ]
-        }
+        },
+        "retellRole": "setback"
       },
       {
         "id": "p04_small_plant",
         "text": [
-          "The small pot trots toward a round door.",
           "Wren grabs her empty cauldron.",
-          "Fern follows with the other pots."
+          "She follows the little pot to a round door.",
+          "Fern and the big pots hurry after them."
         ],
         "imageUrl": "/images/story-quests/moonwood/fern-wren-walking-garden/p04_small_plant.webp?v=2a80f301a437",
         "imageAlt": "The small terracotta sprout pot trots toward a low round woodland door. The other two pots follow it in a line, with Fern and Wren behind; Wren carries the empty cauldron.",
-        "audioUrl": "/audio/production/en-US/story_page/the-small-pot-trots-toward-a-round-door-wren-grabs-her-empty-cauldron-fe-a2f7558a9e.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/wren-grabs-her-empty-cauldron-she-follows-the-little-pot-to-a-round-door-26ffec36ff.mp3",
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "fern",
-          "wren",
+          "Fern",
+          "Wren",
           "pot",
           "pots"
         ],
@@ -721,196 +1212,835 @@ export const storyQuests = [
       {
         "id": "p05_tiny_escape",
         "text": [
-          "The little pot knocks on the door.",
-          "Nobody answers.",
-          "Wren holds out her empty cauldron."
+          "The little pot knocks with one foot.",
+          "Tap, tap. Nobody answers.",
+          "Wren holds out the empty cauldron."
         ],
         "imageUrl": "/images/story-quests/moonwood/fern-wren-walking-garden/p05_tiny_escape.webp?v=5a65e48fa87f",
         "imageAlt": "The little pot taps the closed round door with a root-foot. The door stays closed. Wren crouches holding the empty cauldron open at ground level while the other pots queue behind.",
-        "audioUrl": "/audio/production/en-US/story_page/the-little-pot-knocks-on-the-door-nobody-answers-wren-holds-out-her-empt-31750af262.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/the-little-pot-knocks-with-one-foot-tap-tap-nobody-answers-wren-holds-ou-6f84d87ef0.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "",
+        "choicePrompt": "How can Wren lead them home?",
         "skillTags": [
-          "wren",
+          "Wren",
           "pot"
         ],
         "choices": [
           {
-            "label": "Next",
-            "nextPageId": "p08_almost_fixed"
+            "label": "Tap the cauldron",
+            "nextPageId": "M0-8"
+          },
+          {
+            "label": "Offer a ride",
+            "nextPageId": "M1-8"
           }
         ]
       },
       {
-        "id": "p08_almost_fixed",
-        "text": [
-          "The pots pile into Wren’s empty cauldron.",
-          "\"A pot of pots!\" she says.",
-          "She carries them back to the garden."
-        ],
-        "imageUrl": "/images/story-quests/moonwood/fern-wren-walking-garden/p08_almost_fixed.webp?v=143691d6a3d1",
-        "imageAlt": "Wren walks toward the clearly recognisable garden gate carrying her cauldron with all three small terracotta pots nested visibly inside. Fern walks beside her, leaving the closed round door behind.",
-        "audioUrl": "/audio/production/en-US/story_page/the-pots-pile-into-wren-s-empty-cauldron-a-pot-of-pots-she-says-she-carr-3b63bd7f10.mp3",
-        "narrationNeedsRebuild": false,
-        "choicePrompt": "",
+        "id": "M0-8",
         "skillTags": [
-          "pot",
+          "Wren",
           "pots"
         ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/M0-8.webp?v=6f1e358262a3",
+        "imageAlt": "Wren taps the black cauldron. Three little feet knock on the round door.",
+        "choicePrompt": "",
         "choices": [
           {
             "label": "Next",
-            "nextPageId": "p08_return_home"
+            "nextPageId": "M0-9"
           }
-        ]
+        ],
+        "text": [
+          "Wren taps the cauldron twice.",
+          "Tink, tink!",
+          "Three pots knock on the door at once."
+        ],
+        "play": {
+          "prompt": "Try Wren’s rhythm.",
+          "actions": [
+            {
+              "label": "Tap the rim",
+              "reveal": "Tink, tink! Three pots knock back.",
+              "icon": "touch",
+              "target": [
+                36,
+                71
+              ]
+            },
+            {
+              "label": "Play both taps",
+              "reveal": "Tink, tink! All three pots answer together.",
+              "icon": "listen",
+              "target": [
+                83,
+                54
+              ]
+            }
+          ],
+          "experiment": "rhythm"
+        },
+        "retellRole": "action",
+        "motion": "drum",
+        "audioUrl": "/audio/production/en-US/story_page/wren-taps-the-cauldron-twice-tink-tink-three-pots-knock-on-the-door-at-o-7b8b646aad.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "M0-9",
+        "skillTags": [
+          "Wren",
+          "feet"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/M0-9.webp?v=1ac416e85ef0",
+        "imageAlt": "Fern runs behind the three marching pots. Wren carries her drum in front.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "M0-10"
+          }
+        ],
+        "text": [
+          "Wren backs down the path with her drum.",
+          "Tink, tink!",
+          "Six feet patter after her."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/wren-backs-down-the-path-with-her-drum-tink-tink-six-feet-patter-after-h-d3b3081f09.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "M0-10",
+        "skillTags": [
+          "Fern",
+          "Wren",
+          "pots",
+          "gate"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/M0-10.webp?v=2d540b46172a",
+        "imageAlt": "The pots are inside the garden. Fern is at the gate and Wren sets the drum down.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "M0-11"
+          }
+        ],
+        "text": [
+          "All three pots follow Wren into the garden.",
+          "Fern shuts the gate.",
+          "Wren puts the cauldron down."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/all-three-pots-follow-wren-into-the-garden-fern-shuts-the-gate-wren-puts-46a544d36b.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "M0-11",
+        "skillTags": [
+          "Fern",
+          "plant",
+          "water"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/M0-11.webp?v=287e90b61997",
+        "imageAlt": "Fern brings water. A purple toe reaches from the little pot to the drum.",
+        "choicePrompt": "Which feet should Fern wash?",
+        "choices": [
+          {
+            "label": "Wash all six feet",
+            "nextPageId": "E0-12"
+          },
+          {
+            "label": "Keep the little drummer",
+            "nextPageId": "E1-12"
+          }
+        ],
+        "text": [
+          "Fern brings a bowl of water.",
+          "The little plant still droops.",
+          "One foot taps the drum. Tink?"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/fern-brings-a-bowl-of-water-the-little-plant-still-droops-one-foot-taps-8242e76b7a.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E0-12",
+        "skillTags": [
+          "Fern",
+          "Wren",
+          "feet"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E0-12.webp?v=044bac5e13c7",
+        "imageAlt": "Fern tips water from the bowl. Wren waits at her drum.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "E0-13"
+          }
+        ],
+        "text": [
+          "Fern washes all six feet away.",
+          "Wren taps the cauldron.",
+          "Nobody taps back."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/fern-washes-all-six-feet-away-wren-taps-the-cauldron-nobody-taps-back-46f0815458.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E0-13",
+        "skillTags": [
+          "Fern",
+          "Wren",
+          "gate"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E0-13.webp?v=8756cfcd7b19",
+        "imageAlt": "Fern taps on the gate from outside. Wren answers on the cauldron.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "E0-14"
+          }
+        ],
+        "text": [
+          "Fern slips outside and shuts the gate.",
+          "Tap, tap!",
+          "Wren taps back. Tink, tink!"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/fern-slips-outside-and-shuts-the-gate-tap-tap-wren-taps-back-tink-tink-cb54ed96f1.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E0-14",
+        "skillTags": [
+          "Fern",
+          "Wren",
+          "green",
+          "gate",
+          "drop"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E0-14.webp?v=b4cb0d556c06",
+        "imageAlt": "Wren opens the gate, green bottle in hand. The little plant stands tall.",
+        "choicePrompt": "What if Fern hums to the pots?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "One green drop. Up go the leaves!",
+          "Wren opens the gate for Fern.",
+          "“That’s our secret knock.”"
+        ],
+        "endingTitle": "A knock at the gate",
+        "replayPrompt": "What if Fern hums to the pots?",
+        "keptFeet": false,
+        "audioUrl": "/audio/production/en-US/story_page/one-green-drop-up-go-the-leaves-wren-opens-the-gate-for-fern-that-s-our-2928413f65.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E1-12",
+        "skillTags": [
+          "Fern",
+          "Wren",
+          "pot",
+          "pots",
+          "feet"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E1-12.webp?v=bcd000d74739",
+        "imageAlt": "Only the little pot still has feet. It and Wren take turns tapping.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "E1-13"
+          }
+        ],
+        "text": [
+          "Fern washes the big pots’ feet away.",
+          "The little pot taps twice.",
+          "Wren taps twice."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/fern-washes-the-big-pots-feet-away-the-little-pot-taps-twice-wren-taps-t-301bbfb7c0.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E1-13",
+        "skillTags": [
+          "Wren"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E1-13.webp?v=776c9175777a",
+        "imageAlt": "A little foot reaches for the drum. Wren holds up one finger.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "E1-14"
+          }
+        ],
+        "text": [
+          "One small foot hangs in the air.",
+          "Wren waits.",
+          "TINK! “Oh! There’s a third one!”"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/one-small-foot-hangs-in-the-air-wren-waits-tink-oh-there-s-a-third-one-0108270f0b.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E1-14",
+        "skillTags": [
+          "Wren",
+          "green",
+          "drop"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E1-14.webp?v=eeb004f035f1",
+        "imageAlt": "Wren and the little plant tap together. Its two leaves stand up.",
+        "choicePrompt": "What if Fern hums to the pots?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "Wren adds a green drop. Both leaves lift.",
+          "Tap, tap … TINK!",
+          "This time they finish together."
+        ],
+        "endingTitle": "The drum lesson",
+        "replayPrompt": "What if Fern hums to the pots?",
+        "keptFeet": true,
+        "audioUrl": "/audio/production/en-US/story_page/wren-adds-a-green-drop-both-leaves-lift-tap-tap-tink-this-time-they-fini-65f2796688.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "M1-8",
+        "skillTags": [
+          "Wren",
+          "pots"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/M1-8.webp?v=d4d76f32148b",
+        "imageAlt": "Wren tips the cauldron toward the three pots. An acorn lies by the step.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "M1-9"
+          }
+        ],
+        "text": [
+          "Wren tips the cauldron on its side.",
+          "Three pots clamber in.",
+          "An acorn rolls in after them."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/wren-tips-the-cauldron-on-its-side-three-pots-clamber-in-an-acorn-rolls-d195ce0450.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "M1-9",
+        "skillTags": [
+          "Wren"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/M1-9.webp?v=de6230123d06",
+        "imageAlt": "One purple foot curls around an acorn at the mouth of the cauldron.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "M1-10"
+          }
+        ],
+        "text": [
+          "The acorn rolls out.",
+          "One little foot hooks it back in.",
+          "“Four passengers!” says Wren."
+        ],
+        "play": {
+          "prompt": "Who else wants a ride?",
+          "actions": [
+            {
+              "label": "Spot the acorn",
+              "reveal": "A fourth passenger rolls away!",
+              "icon": "look",
+              "target": [
+                61,
+                85
+              ]
+            },
+            {
+              "label": "Watch the foot",
+              "reveal": "It curls like a hook and catches the acorn.",
+              "icon": "touch",
+              "target": [
+                51,
+                81
+              ]
+            }
+          ]
+        },
+        "retellRole": "action",
+        "motion": "hook",
+        "audioUrl": "/audio/production/en-US/story_page/the-acorn-rolls-out-one-little-foot-hooks-it-back-in-four-passengers-say-3f3b28c056.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "M1-10",
+        "skillTags": [
+          "Fern",
+          "Wren",
+          "gate"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/M1-10.webp?v=83e54a3b695e",
+        "imageAlt": "Fern helps the passengers out. An acorn lies at their feet.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "M1-11"
+          }
+        ],
+        "text": [
+          "Wren carries them into the garden.",
+          "Fern shuts the gate and helps them out.",
+          "The acorn rolls onto the path."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/wren-carries-them-into-the-garden-fern-shuts-the-gate-and-helps-them-out-59adf94b8e.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "M1-11",
+        "skillTags": [
+          "Fern",
+          "plant",
+          "purple",
+          "water",
+          "feet"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/M1-11.webp?v=59cff580a2ee",
+        "imageAlt": "The little pot nudges the acorn with one foot. Fern carries a blue bowl.",
+        "choicePrompt": "Who will plant the acorn?",
+        "choices": [
+          {
+            "label": "Let Wren plant it",
+            "nextPageId": "E2-12"
+          },
+          {
+            "label": "Keep two digging feet",
+            "nextPageId": "E3-12"
+          }
+        ],
+        "text": [
+          "Fern brings water for six feet.",
+          "The little plant droops.",
+          "One purple foot nudges the acorn."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/fern-brings-water-for-six-feet-the-little-plant-droops-one-purple-foot-n-71a313ad38.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E2-12",
+        "skillTags": [
+          "Fern",
+          "Wren",
+          "feet"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E2-12.webp?v=89ca3da58742",
+        "imageAlt": "Fern rinses the last pot as Wren looks into her empty cauldron.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "E2-13"
+          }
+        ],
+        "text": [
+          "Fern washes all six feet away.",
+          "Wren looks into the empty cauldron.",
+          "“One more trip?”"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/fern-washes-all-six-feet-away-wren-looks-into-the-empty-cauldron-one-mor-80b36fe9d9.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E2-13",
+        "skillTags": [
+          "Fern",
+          "Wren",
+          "pots"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E2-13.webp?v=519baeb7c8bc",
+        "imageAlt": "Wren plants an acorn in the big cauldron. Fern brings over a pot.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "E2-14"
+          }
+        ],
+        "text": [
+          "Wren scoops soil into the cauldron.",
+          "She tucks the acorn in.",
+          "Fern sets the three pots around it."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/wren-scoops-soil-into-the-cauldron-she-tucks-the-acorn-in-fern-sets-the-d631f55098.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E2-14",
+        "skillTags": [
+          "Wren",
+          "green",
+          "drop"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E2-14.webp?v=0d19912fb879",
+        "imageAlt": "Fern holds the green bottle. Wren pats the new bed of soil beside the three pots.",
+        "choicePrompt": "What if Fern hums to the pots?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "One green drop lifts the little leaves.",
+          "Wren pats the soil.",
+          "“Good night, number four.”"
+        ],
+        "endingTitle": "A bed for four",
+        "replayPrompt": "What if Fern hums to the pots?",
+        "keptFeet": false,
+        "audioUrl": "/audio/production/en-US/story_page/one-green-drop-lifts-the-little-leaves-wren-pats-the-soil-good-night-num-2e18470ec2.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E3-12",
+        "skillTags": [
+          "Fern",
+          "Wren",
+          "pot",
+          "pots",
+          "feet"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E3-12.webp?v=b0730efb03ac",
+        "imageAlt": "Soil flies onto Wren’s shoes as the tiny pot digs with purple feet.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "E3-13"
+          }
+        ],
+        "text": [
+          "Fern washes the two big pots’ feet away.",
+          "The little pot digs a hole.",
+          "Dirt flies over Wren’s shoes."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/fern-washes-the-two-big-pots-feet-away-the-little-pot-digs-a-hole-dirt-f-7a9491106c.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E3-13",
+        "skillTags": [
+          "Wren",
+          "purple"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E3-13.webp?v=d8b503f333a6",
+        "imageAlt": "Wren and the little pot press the soil over the acorn.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "E3-14"
+          }
+        ],
+        "text": [
+          "Wren rolls the acorn into the hole.",
+          "Two purple heels pat the dirt flat.",
+          "Pit-pat!"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/wren-rolls-the-acorn-into-the-hole-two-purple-heels-pat-the-dirt-flat-pi-15a211796d.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E3-14",
+        "skillTags": [
+          "Wren",
+          "green",
+          "drop"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E3-14.webp?v=c9f37f130c93",
+        "imageAlt": "The plant steps on Wren’s shoes with muddy feet. Its leaves stand tall.",
+        "choicePrompt": "What if Fern hums to the pots?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "A green drop lifts both leaves.",
+          "The little gardener marches over Wren’s shoes.",
+          "Two muddy prints stay behind."
+        ],
+        "endingTitle": "The traveling gardener",
+        "replayPrompt": "What if Fern hums to the pots?",
+        "keptFeet": true,
+        "audioUrl": "/audio/production/en-US/story_page/a-green-drop-lifts-both-leaves-the-little-gardener-marches-over-wren-s-s-7eec7ff3fd.mp3",
+        "narrationNeedsRebuild": false
       },
       {
         "id": "p07_sing_softly",
         "text": [
-          "Fern hums a marching tune.",
-          "One pot taps a foot.",
-          "The other pots turn toward her."
+          "Fern hums again.",
+          "The big pots march back to her.",
+          "Even the little pot turns."
         ],
         "imageUrl": "/images/story-quests/moonwood/fern-wren-walking-garden/p07_sing_softly.webp?v=f847bb8c6bef",
         "imageAlt": "Fern stands at her established full height and hums. The smallest pot taps one root-foot in rhythm; the other two pots turn to face her while Wren watches.",
-        "audioUrl": "/audio/production/en-US/story_page/fern-hums-a-marching-tune-one-pot-taps-a-foot-the-other-pots-turn-toward-0e4488b9a5.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/fern-hums-again-the-big-pots-march-back-to-her-even-the-little-pot-turns-7a48b57137.mp3",
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "fern",
+          "Fern",
           "pot",
           "pots"
         ],
         "choices": [
           {
             "label": "Next",
-            "nextPageId": "p08_tiny_dance"
+            "nextPageId": "T1-7"
           }
         ]
+      },
+      {
+        "id": "T1-7",
+        "skillTags": [
+          "Fern",
+          "pots"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/T1-7.webp?v=31b2c619fee3",
+        "imageAlt": "Fern leads the three pots along the path. Wren watches from the open gate.",
+        "choicePrompt": "How can Fern get them through the gate?",
+        "choices": [
+          {
+            "label": "March backward",
+            "nextPageId": "p08_tiny_dance"
+          },
+          {
+            "label": "Sing a lullaby",
+            "nextPageId": "M3-8"
+          }
+        ],
+        "text": [
+          "Fern takes one step toward home.",
+          "The pots copy her.",
+          "She turns around. So do the pots!"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/fern-takes-one-step-toward-home-the-pots-copy-her-she-turns-around-so-do-82920cef37.mp3",
+        "narrationNeedsRebuild": false
       },
       {
         "id": "p08_tiny_dance",
         "text": [
-          "Fern steps backward toward the garden.",
-          "The pots dance after her.",
-          "Wren holds the gate wide."
+          "Fern faces the pots and steps backward.",
+          "They step toward her.",
+          "“It works!” says Wren."
         ],
         "imageUrl": "/images/story-quests/moonwood/fern-wren-walking-garden/p08_tiny_dance.webp?v=4d875b7f417c",
         "imageAlt": "Fern walks backward through the garden gate, leading the same three pots in a dancing line. Wren holds the gate open; the empty cauldron remains beside the garden path.",
-        "audioUrl": "/audio/production/en-US/story_page/fern-steps-backward-toward-the-garden-the-pots-dance-after-her-wren-hold-0f13180bbf.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/fern-faces-the-pots-and-steps-backward-they-step-toward-her-it-works-say-dd50573913.mp3",
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "fern",
-          "wren",
-          "pots",
-          "gate"
+          "Fern",
+          "Wren",
+          "pots"
         ],
         "choices": [
           {
             "label": "Next",
-            "nextPageId": "p08_return_home"
+            "nextPageId": "M2-9"
           }
         ]
       },
       {
-        "id": "p08_return_home",
-        "text": [
-          "Fern lines the pots up by a bowl.",
-          "\"Time to wash those feet!\" says Wren.",
-          "The smallest pot twirls."
-        ],
-        "imageUrl": "/images/story-quests/moonwood/fern-wren-walking-garden/p08_return_home.webp?v=f7b276c7a5b2",
-        "imageAlt": "All three pots are inside the garden again. Wren fills a broad bowl with water from a jug; Fern stands near the smallest pot as it gives a little twirl.",
-        "audioUrl": "/audio/production/en-US/story_page/fern-lines-the-pots-up-by-a-bowl-time-to-wash-those-feet-says-wren-the-s-4d5968123f.mp3",
-        "narrationNeedsRebuild": false,
-        "choicePrompt": "Which feet shall they wash?",
+        "id": "M2-9",
         "skillTags": [
-          "fern",
-          "wren",
+          "Fern",
           "pot",
-          "pots",
-          "feet"
+          "gate"
         ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/M2-9.webp?v=7854a56f45e7",
+        "imageAlt": "Fern’s heel bumps the gatepost. One tiny pot turns its feet to the side.",
+        "choicePrompt": "",
         "choices": [
           {
-            "label": "Wash every pot",
-            "nextPageId": "p09_plants_settle"
-          },
-          {
-            "label": "Keep one dancer",
-            "nextPageId": "p09_silly_garden"
+            "label": "Next",
+            "nextPageId": "M2-10"
           }
         ],
+        "text": [
+          "Fern backs toward the gate.",
+          "Her heel bumps the post.",
+          "The little pot steps sideways."
+        ],
         "play": {
-          "prompt": "The pots are home. Now what?",
+          "prompt": "Can you see a way through?",
           "actions": [
             {
-              "label": "Check the water",
-              "reveal": "Plain water can tuck those roots back inside the pots.",
-              "icon": "touch",
+              "label": "Check the gate",
+              "reveal": "The post is right behind Fern’s heel.",
+              "icon": "look",
               "target": [
-                65,
-                79
+                26,
+                60
               ]
             },
             {
-              "label": "Copy the twirl",
-              "reveal": "Round and round! The little plant can dance, even with droopy leaves.",
-              "icon": "move",
+              "label": "Copy one step",
+              "reveal": "A step to the side takes her past it.",
+              "icon": "touch",
               "target": [
-                33,
-                79
+                52,
+                77
               ]
             }
           ]
-        }
+        },
+        "retellRole": "action",
+        "audioUrl": "/audio/production/en-US/story_page/fern-backs-toward-the-gate-her-heel-bumps-the-post-the-little-pot-steps-a53e99999c.mp3",
+        "narrationNeedsRebuild": false
       },
       {
-        "id": "p09_plants_settle",
-        "text": [
-          "Fern washes the purple feet.",
-          "The roots slip back inside each pot.",
-          "Wren picks up the green bottle."
-        ],
-        "imageUrl": "/images/story-quests/moonwood/fern-wren-walking-garden/p09_plants_settle.webp?v=53dac74006fa",
-        "imageAlt": "Fern pours a small cup of water over the last purple root-feet as they retract beneath their terracotta pot. All three pots now sit on the ground; Wren holds the green bottle.",
-        "audioUrl": "/audio/production/en-US/story_page/fern-washes-the-purple-feet-the-roots-slip-back-inside-each-pot-wren-pic-e7d5bfb5e9.mp3",
-        "narrationNeedsRebuild": false,
-        "choicePrompt": "",
+        "id": "M2-10",
         "skillTags": [
-          "fern",
-          "wren",
+          "Fern",
+          "Wren",
           "pot",
-          "purple",
-          "green",
-          "feet"
+          "pots",
+          "gate"
         ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/M2-10.webp?v=68baf85d57f7",
+        "imageAlt": "The three pots stand in a row behind Fern as Wren closes the gate.",
+        "choicePrompt": "",
         "choices": [
           {
             "label": "Next",
-            "nextPageId": "p10_garden_safe"
+            "nextPageId": "M2-11"
           }
-        ]
+        ],
+        "text": [
+          "Fern copies the little pot. Sideways!",
+          "All three pots slip into the garden.",
+          "Wren shuts the gate."
+        ],
+        "motion": "sidestep",
+        "audioUrl": "/audio/production/en-US/story_page/fern-copies-the-little-pot-sideways-all-three-pots-slip-into-the-garden-6f952f4847.mp3",
+        "narrationNeedsRebuild": false
       },
       {
-        "id": "p10_garden_safe",
-        "text": [
-          "Wren adds one green drop.",
-          "The small plant lifts its leaves.",
-          "\"Leaves!\" says Wren. \"At last!\""
-        ],
-        "imageUrl": "/images/story-quests/moonwood/fern-wren-walking-garden/p10_garden_safe.webp?v=635886b5a25a",
-        "imageAlt": "Wren carefully releases one clearly visible green drop onto the same smallest seedling. It has no feet and its two leaves stand upright. Fern watches beside the other resting pots.",
-        "audioUrl": "/audio/production/en-US/story_page/wren-adds-one-green-drop-the-small-plant-lifts-its-leaves-leaves-says-wr-066fe234f2.mp3",
-        "narrationNeedsRebuild": false,
-        "choicePrompt": "Read again or finish?",
+        "id": "M2-11",
         "skillTags": [
-          "wren",
+          "Fern",
+          "Wren",
           "plant",
+          "water"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/M2-11.webp?v=a85243eb89f5",
+        "imageAlt": "Fern points her foot to the left just like the smallest pot. Wren holds a bowl.",
+        "choicePrompt": "Who leads the next dance?",
+        "choices": [
+          {
+            "label": "Wash all six feet",
+            "nextPageId": "E4-12"
+          },
+          {
+            "label": "Let the pot lead",
+            "nextPageId": "E5-12"
+          }
+        ],
+        "text": [
+          "Wren brings water. The little plant droops.",
+          "One foot points left.",
+          "Fern takes a little step left."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/wren-brings-water-the-little-plant-droops-one-foot-points-left-fern-take-b4a6c4ed91.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E4-12",
+        "skillTags": [
+          "Fern",
+          "Wren",
+          "pots",
+          "feet"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E4-12.webp?v=7d437a403b09",
+        "imageAlt": "Wren invites the row of three pots to watch. Fern holds the water bowl.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "E4-13"
+          }
+        ],
+        "text": [
+          "Fern washes all six feet away.",
+          "Wren lines up the pots.",
+          "“Watch us!”"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/fern-washes-all-six-feet-away-wren-lines-up-the-pots-watch-us-b0f1024b38.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E4-13",
+        "skillTags": [
+          "Fern",
+          "Wren"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E4-13.webp?v=6f5d429c62ff",
+        "imageAlt": "Wren and Fern sit nose to nose in front of their audience of pots.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "E4-14"
+          }
+        ],
+        "text": [
+          "Fern steps left. Wren steps right.",
+          "Bump!",
+          "They sit down nose to nose."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/fern-steps-left-wren-steps-right-bump-they-sit-down-nose-to-nose-532c21ccab.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E4-14",
+        "skillTags": [
+          "Wren",
           "green",
           "drop"
         ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E4-14.webp?v=5ea53140bc78",
+        "imageAlt": "The two dancers bow from the grass. The small plant lifts its leaves.",
+        "choicePrompt": "What happens at the round door?",
         "choices": [
           {
             "label": "Read again",
@@ -921,53 +2051,360 @@ export const storyQuests = [
             "nextPageId": "end"
           }
         ],
-        "replayPrompt": "What if you let one pot keep its feet?",
-        "endingTitle": "A Still Little Garden"
+        "text": [
+          "Wren adds one green drop. The leaves rise.",
+          "“Can we bow from down here?”",
+          "They do."
+        ],
+        "endingTitle": "Two left feet",
+        "replayPrompt": "What happens at the round door?",
+        "keptFeet": false,
+        "audioUrl": "/audio/production/en-US/story_page/wren-adds-one-green-drop-the-leaves-rise-can-we-bow-from-down-here-they-20d076fa2d.mp3",
+        "narrationNeedsRebuild": false
       },
       {
-        "id": "p09_silly_garden",
-        "text": [
-          "Fern washes the other pots.",
-          "The smallest pot twirls beside Wren.",
-          "\"Those feet can stay!\" says Fern."
-        ],
-        "imageUrl": "/images/story-quests/moonwood/fern-wren-walking-garden/p09_silly_garden.webp?v=877f83d6852a",
-        "imageAlt": "Fern washes the broadleaf pot in the blue bowl while the fern pot rests without feet beside it. The smallest pot twirls on two root feet beside Wren, with its leaves still drooping.",
-        "audioUrl": "/audio/production/en-US/story_page/fern-washes-the-other-pots-the-smallest-pot-twirls-beside-wren-those-fee-6ea7454e07.mp3",
-        "narrationNeedsRebuild": false,
-        "choicePrompt": "",
+        "id": "E5-12",
         "skillTags": [
-          "fern",
-          "wren",
+          "Fern",
           "pot",
-          "pots",
           "feet"
         ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E5-12.webp?v=bf7cdb76d38c",
+        "imageAlt": "Fern bends low to follow the little pot under a branch. Wren follows.",
+        "choicePrompt": "",
         "choices": [
           {
             "label": "Next",
-            "nextPageId": "p12_ending_calm"
+            "nextPageId": "E5-13"
           }
-        ]
+        ],
+        "text": [
+          "Fern washes four feet away.",
+          "The little pot steps sideways under a low branch.",
+          "Fern follows."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/fern-washes-four-feet-away-the-little-pot-steps-sideways-under-a-low-bra-fcd65a1dd8.mp3",
+        "narrationNeedsRebuild": false
       },
       {
-        "id": "p12_ending_calm",
-        "text": [
-          "Wren gives the dancer one green drop.",
-          "Up go the leaves. Pit-pat!",
-          "“Leaves and feet!” says Wren."
-        ],
-        "imageUrl": "/images/story-quests/moonwood/fern-wren-walking-garden/p12_ending_calm.webp?v=e1f0f321ab8d",
-        "imageAlt": "Wren releases one green drop onto the smallest dancing seedling. Its two leaves rise upright while its purple root-feet keep tapping. Fern watches beside the other two washed, resting pots inside the closed garden gate.",
-        "audioUrl": "/audio/production/en-US/story_page/wren-gives-the-dancer-one-green-drop-up-go-the-leaves-pit-pat-leaves-and-133463df6a.mp3",
-        "narrationNeedsRebuild": false,
-        "choicePrompt": "Read again or finish?",
+        "id": "E5-13",
         "skillTags": [
-          "wren",
+          "Wren",
+          "pot"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E5-13.webp?v=0a4876a83bef",
+        "imageAlt": "Wren reaches up to free her pointed hat from the low branch.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "E5-14"
+          }
+        ],
+        "text": [
+          "Wren’s hat catches on the branch.",
+          "The pot ducks.",
+          "Wren ducks and pulls her hat free."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/wren-s-hat-catches-on-the-branch-the-pot-ducks-wren-ducks-and-pulls-her-649aec9d3c.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E5-14",
+        "skillTags": [
+          "Wren",
+          "pot",
+          "green",
+          "drop"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E5-14.webp?v=d1f874badb9f",
+        "imageAlt": "Wren carries her hat and follows the little pot with Fern.",
+        "choicePrompt": "What happens at the round door?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "A green drop lifts the leaves.",
+          "The little pot leads another lap.",
+          "Wren carries her hat."
+        ],
+        "endingTitle": "The smallest leader",
+        "replayPrompt": "What happens at the round door?",
+        "keptFeet": true,
+        "audioUrl": "/audio/production/en-US/story_page/a-green-drop-lifts-the-leaves-the-little-pot-leads-another-lap-wren-carr-76d60fb84b.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "M3-8",
+        "skillTags": [
+          "Fern",
+          "pots"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/M3-8.webp?v=babcc4ce7b78",
+        "imageAlt": "Fern sings. Three pots rest on the grass. One little purple foot points up.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "M3-9"
+          }
+        ],
+        "text": [
+          "Fern sings a slow song.",
+          "The pots sink down on the grass.",
+          "One foot sticks straight up."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/fern-sings-a-slow-song-the-pots-sink-down-on-the-grass-one-foot-sticks-s-dbeba396c8.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "M3-9",
+        "skillTags": [
+          "Wren",
+          "pot"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/M3-9.webp?v=b7999880d34b",
+        "imageAlt": "Wren puts a finger to her lips. One foot kicks up from the sleeping pot.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "M3-10"
+          }
+        ],
+        "text": [
+          "The little pot snores.",
+          "Its foot kicks with each snore.",
+          "“I can carry that one,” whispers Wren."
+        ],
+        "retellRole": "action",
+        "audioUrl": "/audio/production/en-US/story_page/the-little-pot-snores-its-foot-kicks-with-each-snore-i-can-carry-that-on-f937df11cb.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "M3-10",
+        "skillTags": [
+          "Fern",
+          "Wren",
+          "pots",
+          "gate"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/M3-10.webp?v=3bbafe76deaf",
+        "imageAlt": "Fern carries two big pots and Wren cradles the little one through the gate.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "M3-11"
+          }
+        ],
+        "text": [
+          "Fern carries two pots home. Wren carries one.",
+          "They set them inside the garden.",
+          "Wren shuts the gate."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/fern-carries-two-pots-home-wren-carries-one-they-set-them-inside-the-gar-fd06e8cf09.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "M3-11",
+        "skillTags": [
+          "Fern",
+          "plant",
+          "water",
+          "feet"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/M3-11.webp?v=ad37bb63b598",
+        "imageAlt": "A purple foot sticks out from the last pot as Wren points and Fern brings water.",
+        "choicePrompt": "How should the garden sleep?",
+        "choices": [
+          {
+            "label": "Wash all six feet",
+            "nextPageId": "E6-12"
+          },
+          {
+            "label": "Keep two rocking feet",
+            "nextPageId": "E7-12"
+          }
+        ],
+        "text": [
+          "Fern brings water. The little plant droops.",
+          "Five feet rest.",
+          "The sixth rocks back and forth."
+        ],
+        "play": {
+          "prompt": "Which foot is awake?",
+          "actions": [
+            {
+              "label": "Count the still feet",
+              "reveal": "One, two, three, four, five.",
+              "icon": "look",
+              "target": [
+                47,
+                82
+              ]
+            },
+            {
+              "label": "Rock with it",
+              "reveal": "Back and forth. One foot keeps time.",
+              "icon": "touch",
+              "target": [
+                79,
+                80
+              ]
+            }
+          ]
+        },
+        "motion": "sway",
+        "audioUrl": "/audio/production/en-US/story_page/fern-brings-water-the-little-plant-droops-five-feet-rest-the-sixth-rocks-99bd7635b2.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E6-12",
+        "skillTags": [
+          "Fern",
+          "feet"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E6-12.webp?v=7c2abaf15a8e",
+        "imageAlt": "Fern tips the last drops of water over the little pot as Wren watches.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "E6-13"
+          }
+        ],
+        "text": [
+          "Fern washes the feet one by one.",
+          "The last foot curls up and slips away.",
+          "The garden goes still."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/fern-washes-the-feet-one-by-one-the-last-foot-curls-up-and-slips-away-th-9a6526921c.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E6-13",
+        "skillTags": [
+          "Wren",
+          "pot",
+          "feet"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E6-13.webp?v=bea62fff1833",
+        "imageAlt": "Wren lifts the smallest pot and peers underneath. There are no feet.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "E6-14"
+          }
+        ],
+        "text": [
+          "Snrrrr!",
+          "Wren peers under the little pot.",
+          "No feet. Snrrrr!"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/snrrrr-wren-peers-under-the-little-pot-no-feet-snrrrr-6ddd885b21.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E6-14",
+        "skillTags": [
+          "Fern",
+          "green",
+          "gate",
+          "drop"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E6-14.webp?v=857182a4d4b3",
+        "imageAlt": "Wren tips the green bottle. Fern is asleep against the gate behind her.",
+        "choicePrompt": "What happens at the round door?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "One green drop. The leaves lift.",
+          "Behind them, Fern sleeps against the gate.",
+          "Snrrrr!"
+        ],
+        "endingTitle": "The last snore",
+        "replayPrompt": "What happens at the round door?",
+        "keptFeet": false,
+        "audioUrl": "/audio/production/en-US/story_page/one-green-drop-the-leaves-lift-behind-them-fern-sleeps-against-the-gate-adde3a018d.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E7-12",
+        "skillTags": [
+          "Fern",
+          "Wren",
+          "pots",
+          "feet"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E7-12.webp?v=83707db53120",
+        "imageAlt": "Fern dries the big pot while Wren sits on the grass with her hat off.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "E7-13"
+          }
+        ],
+        "text": [
+          "Fern washes the big pots’ feet away.",
+          "Wren sits down. Her hat slips off.",
+          "Two little feet rock the brim."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/fern-washes-the-big-pots-feet-away-wren-sits-down-her-hat-slips-off-two-547fbb95ea.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E7-13",
+        "skillTags": [
+          "Fern",
+          "Wren",
+          "green"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E7-13.webp?v=38251b9e5ed2",
+        "imageAlt": "Wren lies on the grass beside her rocking hat and reaches for the green bottle.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "E7-14"
+          }
+        ],
+        "text": [
+          "Fern sings again. The hat sways.",
+          "Wren yawns and lies beside it.",
+          "She picks up the green bottle."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/fern-sings-again-the-hat-sways-wren-yawns-and-lies-beside-it-she-picks-u-ddf8710922.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "E7-14",
+        "skillTags": [
+          "Wren",
           "green",
           "feet",
           "drop"
         ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/E7-14.webp?v=8a2d62110ca0",
+        "imageAlt": "The leaves stand tall. Purple feet rock the hat next to sleeping Wren.",
+        "choicePrompt": "What happens at the round door?",
         "choices": [
           {
             "label": "Read again",
@@ -978,8 +2415,802 @@ export const storyQuests = [
             "nextPageId": "end"
           }
         ],
-        "replayPrompt": "Can all three pots sit still?",
-        "endingTitle": "The Pot That Dances"
+        "text": [
+          "Wren adds one green drop. The leaves rise.",
+          "Down go Wren’s eyelids.",
+          "Two feet rock her hat."
+        ],
+        "endingTitle": "Wren’s rocking hat",
+        "replayPrompt": "What happens at the round door?",
+        "keptFeet": true,
+        "motion": "rock",
+        "audioUrl": "/audio/production/en-US/story_page/wren-adds-one-green-drop-the-leaves-rise-down-go-wren-s-eyelids-two-feet-93f6c54712.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "knock_start",
+        "skillTags": [
+          "Wren"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/knock_start.webp?v=7745c8280dc4",
+        "imageAlt": "Wren taps a flat stone with one finger. Fern looks toward the gate.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "moth"
+          }
+        ],
+        "text": [
+          "Tap, tap. Wren sits up.",
+          "She taps back with one finger.",
+          "“Who’s there?”"
+        ],
+        "episode": 2,
+        "audioUrl": "/audio/production/en-US/story_page/tap-tap-wren-sits-up-she-taps-back-with-one-finger-who-s-there-227cd5457d.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "moth",
+        "skillTags": [],
+        "imageUrl": "/images/story-quests/expanded/moonwood/moth.webp?v=6ddbcc87cb20",
+        "imageAlt": "Wren points to a tiny pale moth under a curled leaf on top of the post.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "rattle"
+          }
+        ],
+        "text": [
+          "A moth sleeps under a folded leaf.",
+          "Tap! The gatepost shakes.",
+          "The moth opens one eye."
+        ],
+        "episode": 2,
+        "play": {
+          "prompt": "Find the light sleeper.",
+          "actions": [
+            {
+              "label": "Check the leaf",
+              "reveal": "It bends into a tiny roof.",
+              "icon": "look",
+              "target": [
+                78,
+                36
+              ]
+            },
+            {
+              "label": "Listen for a tap",
+              "reveal": "The whole post shakes with each tap.",
+              "icon": "touch",
+              "target": [
+                70,
+                63
+              ]
+            }
+          ]
+        },
+        "audioUrl": "/audio/production/en-US/story_page/a-moth-sleeps-under-a-folded-leaf-tap-the-gatepost-shakes-the-moth-opens-8737840fc0.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "rattle",
+        "skillTags": [
+          "Fern",
+          "gate"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/rattle.webp?v=ea3d98cba50c",
+        "imageAlt": "Fern holds the gate. A long shadow falls across the path by Wren.",
+        "choicePrompt": "Which clue comes first?",
+        "choices": [
+          {
+            "label": "Follow the sound",
+            "nextPageId": "sound"
+          },
+          {
+            "label": "Watch the shadow",
+            "nextPageId": "shade"
+          }
+        ],
+        "text": [
+          "Fern holds the gate still. Silence.",
+          "She lets go. Tap, tap!",
+          "A long shadow jumps across the path."
+        ],
+        "episode": 2,
+        "play": {
+          "prompt": "Try holding the gate.",
+          "actions": [
+            {
+              "label": "Hold it still",
+              "reveal": "The tapping stops. The shadow rests.",
+              "icon": "touch",
+              "target": [
+                50,
+                55
+              ]
+            },
+            {
+              "label": "Let go",
+              "reveal": "Something jumps with every tap!",
+              "icon": "look",
+              "target": [
+                62,
+                85
+              ]
+            }
+          ]
+        },
+        "retellRole": "setback",
+        "motion": "latch",
+        "audioUrl": "/audio/production/en-US/story_page/fern-holds-the-gate-still-silence-she-lets-go-tap-tap-a-long-shadow-jump-966fd3a3ad.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "knock_feet",
+        "skillTags": [
+          "Wren",
+          "purple"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/knock_feet.webp?v=a1a1ca54d436",
+        "imageAlt": "A little pot raises its purple foot beside Wren. She sits up to listen.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "moth"
+          }
+        ],
+        "text": [
+          "Tap, tap. One purple foot taps back.",
+          "Wren sits up.",
+          "“Who’s there?”"
+        ],
+        "episode": 2,
+        "audioUrl": "/audio/production/en-US/story_page/tap-tap-one-purple-foot-taps-back-wren-sits-up-who-s-there-25e3dc624c.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "sound",
+        "skillTags": [
+          "Wren",
+          "gate"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/sound.webp?v=e7c9055d6b3b",
+        "imageAlt": "Wren cups her ear by the gate. The moth is under its leaf.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "buzz"
+          }
+        ],
+        "text": [
+          "Wren puts one ear near the gate.",
+          "Tap, tap. Then a buzz!",
+          "“There are two sounds!”"
+        ],
+        "episode": 2,
+        "audioUrl": "/audio/production/en-US/story_page/wren-puts-one-ear-near-the-gate-tap-tap-then-a-buzz-there-are-two-sounds-a30dc5e197.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "buzz",
+        "skillTags": [
+          "Wren"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/buzz.webp?v=dcfa6aba91c8",
+        "imageAlt": "Wren presses a strip of bark against the wooden post.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "clang"
+          }
+        ],
+        "text": [
+          "A strip of bark buzzes on the post.",
+          "Wren holds it down.",
+          "The buzz stops."
+        ],
+        "episode": 2,
+        "audioUrl": "/audio/production/en-US/story_page/a-strip-of-bark-buzzes-on-the-post-wren-holds-it-down-the-buzz-stops-2393f02759.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "clang",
+        "skillTags": [
+          "Wren"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/clang.webp?v=fd8db00217c5",
+        "imageAlt": "Wren points as the latch hits the post right under the moth’s leaf.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "gust"
+          }
+        ],
+        "text": [
+          "Tap! The latch hits the post again.",
+          "The moth opens both eyes.",
+          "“That’s the knock!” says Wren."
+        ],
+        "episode": 2,
+        "audioUrl": "/audio/production/en-US/story_page/tap-the-latch-hits-the-post-again-the-moth-opens-both-eyes-that-s-the-kn-55432325ea.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "gust",
+        "skillTags": [
+          "gate"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/gust.webp?v=fa28edbb8740",
+        "imageAlt": "Wind sweeps through the gate and lifts the latch. Loose leaves fly past.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "moss"
+          }
+        ],
+        "text": [
+          "A gust pushes the gate.",
+          "The latch lifts and drops.",
+          "The leaf shakes under the moth."
+        ],
+        "episode": 2,
+        "play": {
+          "prompt": "What makes the noise?",
+          "actions": [
+            {
+              "label": "Check the wind",
+              "reveal": "A gust shifts the gate.",
+              "icon": "look",
+              "target": [
+                46,
+                67
+              ]
+            },
+            {
+              "label": "Try the latch",
+              "reveal": "It knocks against the post.",
+              "icon": "touch",
+              "target": [
+                70,
+                54
+              ]
+            }
+          ]
+        },
+        "audioUrl": "/audio/production/en-US/story_page/a-gust-pushes-the-gate-the-latch-lifts-and-drops-the-leaf-shakes-under-t-64de1a97b3.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "moss",
+        "skillTags": [
+          "Fern",
+          "Wren"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/moss.webp?v=a8e1e8ea617e",
+        "imageAlt": "The moth balances on Wren’s finger. Fern brings a tuft of green moss.",
+        "choicePrompt": "How can the moth get some sleep?",
+        "choices": [
+          {
+            "label": "Pad the latch",
+            "nextPageId": "pad"
+          },
+          {
+            "label": "Move the shelter",
+            "nextPageId": "seat"
+          }
+        ],
+        "text": [
+          "Fern finds soft moss by the wall.",
+          "Wren holds out her hand.",
+          "The moth climbs onto her finger."
+        ],
+        "episode": 2,
+        "audioUrl": "/audio/production/en-US/story_page/fern-finds-soft-moss-by-the-wall-wren-holds-out-her-hand-the-moth-climbs-ceece106cc.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "pad",
+        "skillTags": [
+          "Fern",
+          "Wren"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/pad.webp?v=47f22b2bf99f",
+        "imageAlt": "Wren puts the moth back under its roof. Fern tucks moss into the latch.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "soft"
+          }
+        ],
+        "text": [
+          "Wren sets the moth under its leaf.",
+          "Fern tucks moss under the latch."
+        ],
+        "episode": 2,
+        "retellRole": "action",
+        "audioUrl": "/audio/production/en-US/story_page/wren-sets-the-moth-under-its-leaf-fern-tucks-moss-under-the-latch-e6b892e553.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "soft",
+        "skillTags": [
+          "Wren",
+          "gate"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/soft.webp?v=25ef5d7a867b",
+        "imageAlt": "With the gate shut, Wren leans close to the moss under the latch.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "soft_end"
+          }
+        ],
+        "text": [
+          "The gate swings shut.",
+          "The latch lands on soft moss.",
+          "Wren leans in. “Did it shut?”"
+        ],
+        "episode": 2,
+        "audioUrl": "/audio/production/en-US/story_page/the-gate-swings-shut-the-latch-lands-on-soft-moss-wren-leans-in-did-it-s-59e51632dc.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "soft_end",
+        "skillTags": [
+          "Wren"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/soft_end.webp?v=dca71ea4391a",
+        "imageAlt": "Wren tiptoes away from the little moth asleep above the padded latch.",
+        "choicePrompt": "What makes that long shadow jump?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "knock_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "One soft tap. An antenna brushes the leaf.",
+          "The moth sleeps on the post.",
+          "Wren tiptoes away."
+        ],
+        "episode": 2,
+        "endingTitle": "A whisper of moss",
+        "replayPrompt": "What makes that long shadow jump?",
+        "audioUrl": "/audio/production/en-US/story_page/one-soft-tap-an-antenna-brushes-the-leaf-the-moth-sleeps-on-the-post-wre-2f2d3b865e.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "seat",
+        "skillTags": [
+          "Fern",
+          "Wren",
+          "gate"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/seat.webp?v=9b3e969e1384",
+        "imageAlt": "The tiny moth steps onto a leaf in Wren’s hand.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "carry"
+          }
+        ],
+        "text": [
+          "Wren offers the folded leaf.",
+          "The moth steps off her finger.",
+          "Fern holds the gate still."
+        ],
+        "episode": 2,
+        "audioUrl": "/audio/production/en-US/story_page/wren-offers-the-folded-leaf-the-moth-steps-off-her-finger-fern-holds-the-5197493347.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "carry",
+        "skillTags": [
+          "Fern",
+          "Wren"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/carry.webp?v=9c6ec7c90b7a",
+        "imageAlt": "Fern carries the moth on a leaf. Wren watches over the gate.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "fronds"
+          }
+        ],
+        "text": [
+          "Fern takes the leaf in both hands.",
+          "“Easy,” says Wren.",
+          "One antenna peeps over the edge."
+        ],
+        "episode": 2,
+        "retellRole": "action",
+        "audioUrl": "/audio/production/en-US/story_page/fern-takes-the-leaf-in-both-hands-easy-says-wren-one-antenna-peeps-over-6d74b05c09.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "fronds",
+        "skillTags": [
+          "Fern"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/fronds.webp?v=eac998dee0ca",
+        "imageAlt": "Wren and Fern tuck the moth into a sheltered spot among the ferns.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "fronds_end"
+          }
+        ],
+        "text": [
+          "Under the tall ferns, the air is still.",
+          "Fern sets the leaf on the moss.",
+          "Far away, the latch taps again."
+        ],
+        "episode": 2,
+        "audioUrl": "/audio/production/en-US/story_page/under-the-tall-ferns-the-air-is-still-fern-sets-the-leaf-on-the-moss-far-01194a9224.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "fronds_end",
+        "skillTags": [
+          "Wren"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/fronds_end.webp?v=a6cc2c575415",
+        "imageAlt": "The moth is asleep under its leaf in the ferns. Wren leans close.",
+        "choicePrompt": "What makes that long shadow jump?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "knock_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "An antenna taps the roof of the leaf.",
+          "The moth curls up on the moss.",
+          "Wren folds her hands."
+        ],
+        "episode": 2,
+        "endingTitle": "A bed under ferns",
+        "replayPrompt": "What makes that long shadow jump?",
+        "audioUrl": "/audio/production/en-US/story_page/an-antenna-taps-the-roof-of-the-leaf-the-moth-curls-up-on-the-moss-wren-65db977d0e.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "shade",
+        "skillTags": [
+          "Fern",
+          "Wren",
+          "gate"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/shade.webp?v=6dba836ff19b",
+        "imageAlt": "Wren points to the narrow shadow stretching across the garden wall.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "leaf"
+          }
+        ],
+        "text": [
+          "Wren points to a long, thin shadow.",
+          "It flicks up the wall.",
+          "Fern follows it back to the gate."
+        ],
+        "episode": 2,
+        "audioUrl": "/audio/production/en-US/story_page/wren-points-to-a-long-thin-shadow-it-flicks-up-the-wall-fern-follows-it-9c9868af35.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "leaf",
+        "skillTags": [],
+        "imageUrl": "/images/story-quests/expanded/moonwood/leaf.webp?v=ca95622dd4dc",
+        "imageAlt": "A broad leaf pokes out under the raised latch.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "loose"
+          }
+        ],
+        "text": [
+          "A big leaf sticks under the latch.",
+          "The wind lifts the leaf.",
+          "Up jumps the shadow!"
+        ],
+        "episode": 2,
+        "audioUrl": "/audio/production/en-US/story_page/a-big-leaf-sticks-under-the-latch-the-wind-lifts-the-leaf-up-jumps-the-s-c7641c83f4.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "loose",
+        "skillTags": [
+          "Fern"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/loose.webp?v=3e413fe1a269",
+        "imageAlt": "Fern holds the big leaf. The latch hangs down beneath the moth.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "crack"
+          }
+        ],
+        "text": [
+          "Fern pulls out the big leaf.",
+          "Tap! The latch drops again.",
+          "The little moth clings to its shelter."
+        ],
+        "episode": 2,
+        "audioUrl": "/audio/production/en-US/story_page/fern-pulls-out-the-big-leaf-tap-the-latch-drops-again-the-little-moth-cl-7bfe193f5f.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "crack",
+        "skillTags": [
+          "Wren",
+          "gate"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/crack.webp?v=d2c99698809e",
+        "imageAlt": "Wren points to the gap between the gate and the post.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "wedge"
+          }
+        ],
+        "text": [
+          "Wren crouches by the gate.",
+          "A gap opens and shuts in the wind.",
+          "“It still moves!”"
+        ],
+        "episode": 2,
+        "play": {
+          "prompt": "Why does the gate move?",
+          "actions": [
+            {
+              "label": "Find the gap",
+              "reveal": "The gate has room to swing.",
+              "icon": "look",
+              "target": [
+                72,
+                78
+              ]
+            },
+            {
+              "label": "Press the wood",
+              "reveal": "The gap gets smaller. There it goes again!",
+              "icon": "touch",
+              "target": [
+                63,
+                51
+              ]
+            }
+          ]
+        },
+        "audioUrl": "/audio/production/en-US/story_page/wren-crouches-by-the-gate-a-gap-opens-and-shuts-in-the-wind-it-still-mov-d1df24be98.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "wedge",
+        "skillTags": [
+          "Fern",
+          "Wren"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/wedge.webp?v=002a4a2edac8",
+        "imageAlt": "Fern holds the large leaf. Wren has a little wooden wedge ready.",
+        "choicePrompt": "How can they help the moth?",
+        "choices": [
+          {
+            "label": "Brace the gate",
+            "nextPageId": "brace"
+          },
+          {
+            "label": "Fold another shelter",
+            "nextPageId": "tent"
+          }
+        ],
+        "text": [
+          "Wren finds a smooth wedge of wood.",
+          "Fern bends the big leaf in half.",
+          "“Just the right size!”"
+        ],
+        "episode": 2,
+        "audioUrl": "/audio/production/en-US/story_page/wren-finds-a-smooth-wedge-of-wood-fern-bends-the-big-leaf-in-half-just-t-61afb9de29.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "brace",
+        "skillTags": [
+          "Fern",
+          "Wren",
+          "gate"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/brace.webp?v=4949310f78c1",
+        "imageAlt": "Wren slides the wedge under the gate. Fern presses against the boards.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "firm"
+          }
+        ],
+        "text": [
+          "Wren slides the wedge under the gate.",
+          "Fern gives the gate a push."
+        ],
+        "episode": 2,
+        "retellRole": "action",
+        "audioUrl": "/audio/production/en-US/story_page/wren-slides-the-wedge-under-the-gate-fern-gives-the-gate-a-push-1ceebba3e6.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "firm",
+        "skillTags": [
+          "gate"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/firm.webp?v=c9d82b86ad9b",
+        "imageAlt": "Leaves blow past. The gate stays still. The little moth peeps out.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "firm_end"
+          }
+        ],
+        "text": [
+          "The wind blows. The gate stays still.",
+          "The shadow stays still, too.",
+          "One tiny shadow wiggles."
+        ],
+        "episode": 2,
+        "audioUrl": "/audio/production/en-US/story_page/the-wind-blows-the-gate-stays-still-the-shadow-stays-still-too-one-tiny-20eacfa8f4.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "firm_end",
+        "skillTags": [],
+        "imageUrl": "/images/story-quests/expanded/moonwood/firm_end.webp?v=f7fd97efb30c",
+        "imageAlt": "A tiny moth shadow rests on the wall above Wren and Fern.",
+        "choicePrompt": "What can Wren hear at the gate?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "knock_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "The moth taps its leaf with one antenna.",
+          "Its wings fold tight.",
+          "Both shadows rest at last."
+        ],
+        "episode": 2,
+        "endingTitle": "The last little shadow",
+        "replayPrompt": "What can Wren hear at the gate?",
+        "audioUrl": "/audio/production/en-US/story_page/the-moth-taps-its-leaf-with-one-antenna-its-wings-fold-tight-both-shadow-cbba056a53.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "tent",
+        "skillTags": [
+          "Fern",
+          "Wren"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/tent.webp?v=2b8fc97a3242",
+        "imageAlt": "Fern helps Wren set a folded leaf tent on the stone wall.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "two"
+          }
+        ],
+        "text": [
+          "Fern folds the big leaf into a tent.",
+          "Wren carries it to the garden wall."
+        ],
+        "episode": 2,
+        "retellRole": "action",
+        "audioUrl": "/audio/production/en-US/story_page/fern-folds-the-big-leaf-into-a-tent-wren-carries-it-to-the-garden-wall-8055cd469f.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "two",
+        "skillTags": [
+          "Wren"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/two.webp?v=d4798e211296",
+        "imageAlt": "One shelter rests on the gatepost and the new tent stands on the wall.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "fly"
+          }
+        ],
+        "text": [
+          "Wren sets the tent out of the wind.",
+          "Two leaves. Two little homes.",
+          "The moth turns toward the wall."
+        ],
+        "episode": 2,
+        "audioUrl": "/audio/production/en-US/story_page/wren-sets-the-tent-out-of-the-wind-two-leaves-two-little-homes-the-moth-2de5dce21b.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "fly",
+        "skillTags": [
+          "Wren"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/fly.webp?v=30d7b0ac3d7e",
+        "imageAlt": "Wren and Fern watch the moth fly over to the leaf tent.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "tent_end"
+          }
+        ],
+        "text": [
+          "The moth flutters over to the tent.",
+          "It slips under the big leaf.",
+          "Wren waits."
+        ],
+        "episode": 2,
+        "audioUrl": "/audio/production/en-US/story_page/the-moth-flutters-over-to-the-tent-it-slips-under-the-big-leaf-wren-wait-999bd91927.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "tent_end",
+        "skillTags": [
+          "Wren"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/tent_end.webp?v=fd0c7da8ad66",
+        "imageAlt": "Wren lifts one finger toward the moth under its new leaf roof.",
+        "choicePrompt": "What can Wren hear at the gate?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "knock_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "Tap! One antenna waves inside the tent.",
+          "Wren waves one finger back.",
+          "The moth tucks in its wings."
+        ],
+        "episode": 2,
+        "endingTitle": "A tent for one",
+        "replayPrompt": "What can Wren hear at the gate?",
+        "audioUrl": "/audio/production/en-US/story_page/tap-one-antenna-waves-inside-the-tent-wren-waves-one-finger-back-the-mot-3d29419b76.mp3",
+        "narrationNeedsRebuild": false
       }
     ],
     "shortTitle": "The Walking Garden",
@@ -987,7 +3218,12 @@ export const storyQuests = [
     "hook": "Wren’s potion gives the flowerpots feet.",
     "readingSupport": "Listen together or read with an adult; independent reading depends on the child’s taught words and reading experience.",
     "coverImageAlt": "Wren’s potion gives the flowerpots feet.",
-    "contentRevision": "2026-12-12-story-choices"
+    "contentRevision": "2026-12-12-story-choices",
+    "episode": {
+      "title": "The Midnight Knock",
+      "startPageId": "knock_start",
+      "alternateStartPageId": "knock_feet"
+    }
   },
   {
     "id": "mw_ra_c_03_luna_burrow_star_shell_door",
@@ -1050,8 +3286,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "luna",
-          "burrow",
+          "Luna",
+          "Burrow",
           "shell",
           "map"
         ],
@@ -1075,8 +3311,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "luna",
-          "burrow",
+          "Luna",
+          "Burrow",
           "shell",
           "map",
           "roots",
@@ -1100,7 +3336,7 @@ export const storyQuests = [
         "imageAlt": "Luna and Burrow stand at a narrow stream. Two clearly distinct routes lead to the same root-covered bank: stepping stones across the water and a low opening beneath a large arching root.",
         "audioUrl": "/audio/production/en-US/story_page/the-path-runs-across-the-stream-stones-lead-to-the-far-bank-roots-hide-a-a8bde787f0.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "Which way shall they try?",
+        "choicePrompt": "Which way to the star room?",
         "skillTags": [
           "stream",
           "roots",
@@ -1108,11 +3344,11 @@ export const storyQuests = [
         ],
         "choices": [
           {
-            "label": "Cross the stones",
-            "nextPageId": "p04_upstream"
+            "label": "Try the stones",
+            "nextPageId": "mirror"
           },
           {
-            "label": "Dig through the roots",
+            "label": "Dig a tunnel",
             "nextPageId": "p04_burrow_digs"
           }
         ],
@@ -1141,6 +3377,30 @@ export const storyQuests = [
         }
       },
       {
+        "id": "mirror",
+        "skillTags": [
+          "Burrow",
+          "map",
+          "stream"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/mirror.webp?v=ec9420c9b4cc",
+        "imageAlt": "Burrow and Luna look down at their reflections and an upside-down star.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p04_upstream"
+          }
+        ],
+        "text": [
+          "Burrow looks down at the stream.",
+          "A star shines upside down in the water.",
+          "He turns his map around."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/burrow-looks-down-at-the-stream-a-star-shines-upside-down-in-the-water-h-c103e36f84.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
         "id": "p04_upstream",
         "text": [
           "Burrow steps onto a wet stone.",
@@ -1151,21 +3411,17 @@ export const storyQuests = [
         "imageAlt": "Burrow’s rear paw slips on the first broad wet stepping stone. Luna stands on the next stone with one feathered wing extended to him; the banks are close and water shallow.",
         "audioUrl": "/audio/production/en-US/story_page/burrow-steps-onto-a-wet-stone-his-back-foot-slips-luna-holds-out-one-str-0910bbeb09.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "How should Burrow get across?",
+        "choicePrompt": "",
         "skillTags": [
-          "luna",
-          "burrow",
+          "Luna",
+          "Burrow",
           "stone",
           "wing"
         ],
         "choices": [
           {
-            "label": "Hold Luna's wing",
+            "label": "Next",
             "nextPageId": "p05_cross_stones"
-          },
-          {
-            "label": "Dig from the bank",
-            "nextPageId": "p04_burrow_digs"
           }
         ]
       },
@@ -1182,36 +3438,11 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "burrow",
+          "Luna",
+          "Burrow",
           "door",
           "roots",
           "wing"
-        ],
-        "choices": [
-          {
-            "label": "Next",
-            "nextPageId": "p06_hidden_door"
-          }
-        ]
-      },
-      {
-        "id": "p04_burrow_digs",
-        "text": [
-          "Burrow digs under the thick roots.",
-          "Luna follows through the tunnel.",
-          "His nose bumps a round stone door."
-        ],
-        "imageUrl": "/images/story-quests/moonwood/luna-burrow-star-shell-door/p04_burrow_digs.webp?v=52146bc37708",
-        "imageAlt": "Burrow has dug a short tunnel under the roots to the round stone door. His nose gently touches its closed surface; Luna follows behind, wearing the same small satchel.",
-        "audioUrl": "/audio/production/en-US/story_page/burrow-digs-under-the-thick-roots-luna-follows-through-the-tunnel-his-no-8bba7809f3.mp3",
-        "narrationNeedsRebuild": false,
-        "choicePrompt": "",
-        "skillTags": [
-          "luna",
-          "burrow",
-          "door",
-          "roots",
-          "stone"
         ],
         "choices": [
           {
@@ -1233,8 +3464,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "luna",
-          "burrow",
+          "Luna",
+          "Burrow",
           "shell",
           "door"
         ],
@@ -1258,7 +3489,7 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "burrow",
+          "Burrow",
           "shell",
           "door",
           "point"
@@ -1268,7 +3499,8 @@ export const storyQuests = [
             "label": "Next",
             "nextPageId": "p05_burrow_repairs"
           }
-        ]
+        ],
+        "retellRole": "setback"
       },
       {
         "id": "p05_burrow_repairs",
@@ -1283,15 +3515,15 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "luna",
-          "burrow",
+          "Luna",
+          "Burrow",
           "map",
           "point"
         ],
         "choices": [
           {
             "label": "Next",
-            "nextPageId": "p07_door_opens"
+            "nextPageId": "match"
           }
         ],
         "play": {
@@ -1319,6 +3551,31 @@ export const storyQuests = [
         }
       },
       {
+        "id": "match",
+        "skillTags": [
+          "Burrow",
+          "map",
+          "stream",
+          "point"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/match.webp?v=c7b1631c765c",
+        "imageAlt": "Burrow holds up the map. The star on the map matches the shape in the door.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p07_door_opens"
+          }
+        ],
+        "text": [
+          "Burrow remembers the star in the stream.",
+          "“Upside down!”",
+          "He turns the map. One point faces up."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/burrow-remembers-the-star-in-the-stream-upside-down-he-turns-the-map-one-796f9f6ed4.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
         "id": "p07_door_opens",
         "text": [
           "Burrow turns both pieces to fit the hole.",
@@ -1331,7 +3588,7 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "burrow",
+          "Burrow",
           "door"
         ],
         "choices": [
@@ -1339,7 +3596,9 @@ export const storyQuests = [
             "label": "Next",
             "nextPageId": "p08_map_inside"
           }
-        ]
+        ],
+        "retellRole": "action",
+        "motion": "shell"
       },
       {
         "id": "p08_map_inside",
@@ -1352,21 +3611,21 @@ export const storyQuests = [
         "imageAlt": "Inside the room, glowing blue star crystals hang over a stone table. Burrow lays his map on the table. A short gold path leads toward a high window; blue star reflections make a second path beside the table.",
         "audioUrl": "/audio/production/en-US/story_page/blue-stars-hang-over-a-stone-table-two-paths-shine-on-the-floor-burrow-s-097ef2701e.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "What shall they explore?",
+        "choicePrompt": "What should they trace?",
         "skillTags": [
-          "burrow",
+          "Burrow",
           "map",
           "stars",
           "stone"
         ],
         "choices": [
           {
-            "label": "Follow the gold path",
-            "nextPageId": "p09_gold_path"
+            "label": "Follow the gold",
+            "nextPageId": "trails"
           },
           {
-            "label": "Draw the blue stars",
-            "nextPageId": "p10_door_open_ending"
+            "label": "Find the wings",
+            "nextPageId": "orbit"
           }
         ],
         "play": {
@@ -1394,6 +3653,29 @@ export const storyQuests = [
         }
       },
       {
+        "id": "trails",
+        "skillTags": [
+          "Burrow",
+          "map"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/trails.webp?v=2f421ce6fe8a",
+        "imageAlt": "Burrow traces the gold line on the map as it curves across the stone floor.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p09_gold_path"
+          }
+        ],
+        "text": [
+          "A golden trail loops across the floor.",
+          "Burrow traces the bends on his map.",
+          "“The river has that shape!”"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/a-golden-trail-loops-across-the-floor-burrow-traces-the-bends-on-his-map-c85e53aa96.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
         "id": "p09_gold_path",
         "text": [
           "The gold path leads to a high window.",
@@ -1404,9 +3686,9 @@ export const storyQuests = [
         "imageAlt": "Luna and Burrow look through a high window at Moonwood’s treetops, stars and glowing paths below. The gold path is visible behind them inside the stone room; the map remains on the nearby table.",
         "audioUrl": "/audio/production/en-US/story_page/the-gold-path-leads-to-a-high-window-moonwood-shines-beneath-them-the-pa-46928c23c1.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "Read again or finish?",
+        "choicePrompt": "What is hiding in the tunnel?",
         "skillTags": [
-          "burrow",
+          "Burrow",
           "path"
         ],
         "choices": [
@@ -1419,8 +3701,31 @@ export const storyQuests = [
             "nextPageId": "end"
           }
         ],
-        "replayPrompt": "What shape will you find in the stars?",
-        "endingTitle": "Moonwood From Above"
+        "endingTitle": "Moonwood from above",
+        "replayPrompt": "What is hiding in the tunnel?"
+      },
+      {
+        "id": "orbit",
+        "skillTags": [
+          "Luna",
+          "Burrow"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/orbit.webp?v=3bafb58096c8",
+        "imageAlt": "Burrow holds a pencil. Blue stars form a pair of wings in the pool.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p10_door_open_ending"
+          }
+        ],
+        "text": [
+          "Luna looks into a pool by the table.",
+          "Two blue wings shine in the water.",
+          "Burrow takes out his pencil."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/luna-looks-into-a-pool-by-the-table-two-blue-wings-shine-in-the-water-bu-14a24fc824.mp3",
+        "narrationNeedsRebuild": false
       },
       {
         "id": "p10_door_open_ending",
@@ -1433,10 +3738,10 @@ export const storyQuests = [
         "imageAlt": "Burrow draws an owl-shaped arrangement of the room’s blue star crystals in an empty corner of his map. Luna indicates the matching constellation above them with her feathered wing; the door remains open behind them.",
         "audioUrl": "/audio/production/en-US/story_page/burrow-draws-the-blue-stars-on-his-map-luna-points-two-eyes-two-wings-it-49bf6530f7.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "Read again or finish?",
+        "choicePrompt": "What is hiding in the tunnel?",
         "skillTags": [
-          "luna",
-          "burrow",
+          "Luna",
+          "Burrow",
           "map",
           "stars"
         ],
@@ -1450,8 +3755,362 @@ export const storyQuests = [
             "nextPageId": "end"
           }
         ],
-        "replayPrompt": "Where will the gold path take you?",
-        "endingTitle": "An Owl Made of Stars"
+        "endingTitle": "An owl made of stars",
+        "replayPrompt": "What is hiding in the tunnel?"
+      },
+      {
+        "id": "p04_burrow_digs",
+        "text": [
+          "Burrow digs under the thick roots.",
+          "Luna follows through the tunnel.",
+          "His nose bumps a round stone door."
+        ],
+        "imageUrl": "/images/story-quests/moonwood/luna-burrow-star-shell-door/p04_burrow_digs.webp?v=52146bc37708",
+        "imageAlt": "Burrow has dug a short tunnel under the roots to the round stone door. His nose gently touches its closed surface; Luna follows behind, wearing the same small satchel.",
+        "audioUrl": "/audio/production/en-US/story_page/burrow-digs-under-the-thick-roots-luna-follows-through-the-tunnel-his-no-8bba7809f3.mp3",
+        "narrationNeedsRebuild": false,
+        "choicePrompt": "",
+        "skillTags": [
+          "Luna",
+          "Burrow",
+          "door",
+          "roots",
+          "stone"
+        ],
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "notch"
+          }
+        ]
+      },
+      {
+        "id": "notch",
+        "skillTags": [
+          "Luna",
+          "Burrow",
+          "point"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/notch.webp?v=c47c2042c265",
+        "imageAlt": "Burrow feels along a star-shaped carving under the roots.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "dust"
+          }
+        ],
+        "text": [
+          "One root curls around a star in the rock.",
+          "“A point goes up,” says Luna.",
+          "Burrow traces it with a claw."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/one-root-curls-around-a-star-in-the-rock-a-point-goes-up-says-luna-burro-a3f0cf456e.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "dust",
+        "skillTags": [
+          "Luna",
+          "Burrow",
+          "shell",
+          "door"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/dust.webp?v=edb18c0846c8",
+        "imageAlt": "Burrow holds the star shell point down near the stone door.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "snap"
+          }
+        ],
+        "text": [
+          "Burrow blows dust off the door.",
+          "Luna hands him the shell.",
+          "He holds it upside down."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/burrow-blows-dust-off-the-door-luna-hands-him-the-shell-he-holds-it-upsi-47358f6279.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "snap",
+        "skillTags": [
+          "Burrow",
+          "roots",
+          "point"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/snap.webp?v=2486d7cd1474",
+        "imageAlt": "A broken point falls to the ground. Burrow and Luna stare.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "collect"
+          }
+        ],
+        "text": [
+          "Burrow pushes hard. Snap!",
+          "One point breaks off.",
+          "Even the roots shake."
+        ],
+        "retellRole": "setback",
+        "audioUrl": "/audio/production/en-US/story_page/burrow-pushes-hard-snap-one-point-breaks-off-even-the-roots-shake-db7cd542bc.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "collect",
+        "skillTags": [
+          "Burrow",
+          "map",
+          "point"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/collect.webp?v=7f63547e0ad6",
+        "imageAlt": "Burrow brings the broken point to the map beside the rest of the shell.",
+        "choicePrompt": "How can they check the shape?",
+        "choices": [
+          {
+            "label": "Trace the print",
+            "nextPageId": "turn_claw"
+          },
+          {
+            "label": "Ask Luna",
+            "nextPageId": "turn_owl"
+          }
+        ],
+        "text": [
+          "Burrow picks up the point.",
+          "He sets both pieces on the map.",
+          "A star shows through the dust."
+        ],
+        "play": {
+          "prompt": "Look for a match.",
+          "actions": [
+            {
+              "label": "Touch the break",
+              "reveal": "The point fits against the larger piece.",
+              "icon": "touch",
+              "target": [
+                48,
+                72
+              ]
+            },
+            {
+              "label": "Find a print",
+              "reveal": "Dust leaves a star on the map.",
+              "icon": "look",
+              "target": [
+                58,
+                82
+              ]
+            }
+          ]
+        },
+        "audioUrl": "/audio/production/en-US/story_page/burrow-picks-up-the-point-he-sets-both-pieces-on-the-map-a-star-shows-th-408b003082.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "turn_claw",
+        "skillTags": [
+          "Burrow",
+          "point"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/turn_claw.webp?v=4f07dc3a06f2",
+        "imageAlt": "Burrow traces the top of the star with his claw.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "fit"
+          }
+        ],
+        "text": [
+          "Burrow traces the top with a claw.",
+          "“One point goes up!”",
+          "He fits the pieces together."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/burrow-traces-the-top-with-a-claw-one-point-goes-up-he-fits-the-pieces-t-4a9a3c4371.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "fit",
+        "skillTags": [
+          "Luna",
+          "Burrow",
+          "door"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/fit.webp?v=24d0e38b8a1f",
+        "imageAlt": "The whole shell fits in the door. A golden path shines through the opening.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "under"
+          }
+        ],
+        "text": [
+          "Burrow fits both pieces in the hole.",
+          "One soft push. The door swings wide.",
+          "“Much better,” says Luna."
+        ],
+        "retellRole": "action",
+        "motion": "shell",
+        "audioUrl": "/audio/production/en-US/story_page/burrow-fits-both-pieces-in-the-hole-one-soft-push-the-door-swings-wide-m-dd8447feec.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "under",
+        "skillTags": [
+          "Burrow",
+          "stars"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/under.webp?v=1fe4425e225a",
+        "imageAlt": "Burrow points up toward the roots above a stone table. A blue star shines below it.",
+        "choicePrompt": "Which lights will they follow?",
+        "choices": [
+          {
+            "label": "Crawl under",
+            "nextPageId": "under_table"
+          },
+          {
+            "label": "Fly up",
+            "nextPageId": "sky"
+          }
+        ],
+        "text": [
+          "A star glows beneath the table.",
+          "A trail of tiny stars climbs the wall.",
+          "Burrow points at a root overhead."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/a-star-glows-beneath-the-table-a-trail-of-tiny-stars-climbs-the-wall-bur-ff19c784e4.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "turn_owl",
+        "skillTags": [
+          "Luna",
+          "Burrow",
+          "map",
+          "wing"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/turn_owl.webp?v=235a968f4b98",
+        "imageAlt": "Luna points to a star on the map. A matching shape sits in the door.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "fit"
+          }
+        ],
+        "text": [
+          "Luna nudges the map with her wing.",
+          "The star lines up with the carving.",
+          "Burrow fits the pieces together."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/luna-nudges-the-map-with-her-wing-the-star-lines-up-with-the-carving-bur-e1a7192c3b.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "under_table",
+        "skillTags": [
+          "Luna",
+          "Burrow"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/under_table.webp?v=3cca01dd68a8",
+        "imageAlt": "Burrow crawls under the table. Luna looks at a trail of blue points.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "under_end"
+          }
+        ],
+        "text": [
+          "Burrow crawls beneath the table.",
+          "Little points of light link up.",
+          "“Luna! Come under here!”"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/burrow-crawls-beneath-the-table-little-points-of-light-link-up-luna-come-b2684b467e.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "under_end",
+        "skillTags": [
+          "stars",
+          "roots"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/under_end.webp?v=6a929944c741",
+        "imageAlt": "Two bright dots light the ends of the path on Burrow’s map.",
+        "choicePrompt": "What shines in the stream?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "The stars draw their tunnel through the roots.",
+          "A dot shines at each end.",
+          "“Now we can find our way back!”"
+        ],
+        "endingTitle": "A way home",
+        "replayPrompt": "What shines in the stream?",
+        "audioUrl": "/audio/production/en-US/story_page/the-stars-draw-their-tunnel-through-the-roots-a-dot-shines-at-each-end-n-0a06984284.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "sky",
+        "skillTags": [
+          "Luna"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/sky.webp?v=75377bf353ce",
+        "imageAlt": "Luna lifts the bark high above Burrow. A beam of light shines down.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "sky_end"
+          }
+        ],
+        "text": [
+          "Luna flies up to the highest root.",
+          "She lifts a loose curl of bark.",
+          "A line of moonlight slips through."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/luna-flies-up-to-the-highest-root-she-lifts-a-loose-curl-of-bark-a-line-09e8584cd8.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "sky_end",
+        "skillTags": [
+          "Burrow"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/sky_end.webp?v=95296bf1e874",
+        "imageAlt": "Five shafts of moonlight meet on the floor. Burrow stands in the star.",
+        "choicePrompt": "What shines in the stream?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "Moonlight pours through five little holes.",
+          "A huge star lands on the floor.",
+          "Burrow stands right in the middle."
+        ],
+        "endingTitle": "A star big enough",
+        "replayPrompt": "What shines in the stream?",
+        "audioUrl": "/audio/production/en-US/story_page/moonlight-pours-through-five-little-holes-a-huge-star-lands-on-the-floor-7a0e40c84d.mp3",
+        "narrationNeedsRebuild": false
       }
     ],
     "shortTitle": "The Star Shell Door",
@@ -1522,7 +4181,7 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "flint",
+          "Flint",
           "glow",
           "stream",
           "path",
@@ -1548,7 +4207,7 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "dewdrop",
+          "Dewdrop",
           "glow",
           "water",
           "stream",
@@ -1572,9 +4231,9 @@ export const storyQuests = [
         "imageAlt": "Flint and Dewdrop stand where the dry channel enters tree roots. His lit lantern reveals two gold specks on the moss. A small dark cave opening is partly concealed farther along the bank.",
         "audioUrl": "/audio/production/en-US/story_page/the-dry-channel-runs-under-the-roots-flint-lifts-his-lantern-a-gold-spec-2d3d122f9c.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "How can they find the glow?",
+        "choicePrompt": "Where will they search?",
         "skillTags": [
-          "flint",
+          "Flint",
           "roots",
           "moss",
           "lantern",
@@ -1582,12 +4241,12 @@ export const storyQuests = [
         ],
         "choices": [
           {
-            "label": "Follow the gold specks",
-            "nextPageId": "p06_moth_path"
+            "label": "Check the channel",
+            "nextPageId": "channel"
           },
           {
-            "label": "Listen with Dewdrop",
-            "nextPageId": "p06_quiet_tree"
+            "label": "Try the bank",
+            "nextPageId": "soft_bank"
           }
         ],
         "play": {
@@ -1615,6 +4274,34 @@ export const storyQuests = [
         }
       },
       {
+        "id": "channel",
+        "skillTags": [
+          "Flint",
+          "water",
+          "gold"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/channel.webp?v=400d793240cd",
+        "imageAlt": "Flint and Dewdrop look at two channels that fork in the rock.",
+        "choicePrompt": "Which clue leads to the cave?",
+        "choices": [
+          {
+            "label": "Trace the specks",
+            "nextPageId": "p06_moth_path"
+          },
+          {
+            "label": "Follow a snore",
+            "nextPageId": "p06_quiet_tree"
+          }
+        ],
+        "text": [
+          "The gold specks mark two little channels.",
+          "Flint points to a fork in the rock.",
+          "“Water once ran both ways.”"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/the-gold-specks-mark-two-little-channels-flint-points-to-a-fork-in-the-r-93536fa52a.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
         "id": "p06_moth_path",
         "text": [
           "Gold specks line the dry channel.",
@@ -1627,34 +4314,9 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "flint",
+          "Flint",
           "cave",
           "gold"
-        ],
-        "choices": [
-          {
-            "label": "Next",
-            "nextPageId": "p06_glow_cave"
-          }
-        ]
-      },
-      {
-        "id": "p06_quiet_tree",
-        "text": [
-          "Dewdrop listens beside the roots.",
-          "A tiny snore comes from a mossy cave.",
-          "She leads Flint to the sound."
-        ],
-        "imageUrl": "/images/story-quests/moonwood/dewdrop-flint-lost-glow/p06_quiet_tree.webp?v=aa870b24ec73",
-        "imageAlt": "Dewdrop leans close to the roots with a listening gesture and points to the partly hidden cave. Flint follows with his lit lantern along the dry channel; gold specks remain incidental background evidence.",
-        "audioUrl": "/audio/production/en-US/story_page/dewdrop-listens-beside-the-roots-a-tiny-snore-comes-from-a-mossy-cave-sh-2863945dd7.mp3",
-        "narrationNeedsRebuild": false,
-        "choicePrompt": "",
-        "skillTags": [
-          "flint",
-          "dewdrop",
-          "roots",
-          "cave"
         ],
         "choices": [
           {
@@ -1676,7 +4338,7 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "dewdrop",
+          "Dewdrop",
           "glow",
           "stream",
           "moss",
@@ -1702,8 +4364,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "flint",
-          "dewdrop",
+          "Flint",
+          "Dewdrop",
           "glow"
         ],
         "choices": [
@@ -1726,7 +4388,7 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "flint",
+          "Flint",
           "water",
           "slab",
           "lantern"
@@ -1736,7 +4398,8 @@ export const storyQuests = [
             "label": "Next",
             "nextPageId": "p07_heavy_crystal"
           }
-        ]
+        ],
+        "retellRole": "setback"
       },
       {
         "id": "p07_heavy_crystal",
@@ -1751,8 +4414,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "flint",
-          "dewdrop",
+          "Flint",
+          "Dewdrop",
           "slab",
           "lantern"
         ],
@@ -1799,8 +4462,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "flint",
-          "dewdrop",
+          "Flint",
+          "Dewdrop",
           "water",
           "slab"
         ],
@@ -1824,8 +4487,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "flint",
-          "dewdrop",
+          "Flint",
+          "Dewdrop",
           "water",
           "slab"
         ],
@@ -1834,7 +4497,9 @@ export const storyQuests = [
             "label": "Next",
             "nextPageId": "p07_glow_wakes"
           }
-        ]
+        ],
+        "retellRole": "action",
+        "motion": "stream"
       },
       {
         "id": "p07_glow_wakes",
@@ -1871,19 +4536,19 @@ export const storyQuests = [
         "imageAlt": "The awake glow pauses with paws over its ears beside the small splashing waterfall at the channel’s outlet. Dewdrop points toward a calm side bend beyond the rocks. Flint looks at moss beneath the falling water.",
         "audioUrl": "/audio/production/en-US/story_page/the-glow-covers-its-ears-beside-the-waterfall-a-quiet-bend-lies-beyond-t-b787c46ff4.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "How can they make a quieter home?",
+        "choicePrompt": "How can they quiet the splash?",
         "skillTags": [
-          "dewdrop",
+          "Dewdrop",
           "glow"
         ],
         "choices": [
           {
-            "label": "Quiet the falling water",
+            "label": "Cushion the fall",
             "nextPageId": "p10_gentle_ending"
           },
           {
-            "label": "Open the quiet bend",
-            "nextPageId": "p09_glow_chooses"
+            "label": "Split the stream",
+            "nextPageId": "fork_end"
           }
         ],
         "play": {
@@ -1911,6 +4576,31 @@ export const storyQuests = [
         }
       },
       {
+        "id": "p06_quiet_tree",
+        "text": [
+          "Dewdrop listens beside the roots.",
+          "A tiny snore comes from a mossy cave.",
+          "She leads Flint to the sound."
+        ],
+        "imageUrl": "/images/story-quests/moonwood/dewdrop-flint-lost-glow/p06_quiet_tree.webp?v=aa870b24ec73",
+        "imageAlt": "Dewdrop leans close to the roots with a listening gesture and points to the partly hidden cave. Flint follows with his lit lantern along the dry channel; gold specks remain incidental background evidence.",
+        "audioUrl": "/audio/production/en-US/story_page/dewdrop-listens-beside-the-roots-a-tiny-snore-comes-from-a-mossy-cave-sh-2863945dd7.mp3",
+        "narrationNeedsRebuild": false,
+        "choicePrompt": "",
+        "skillTags": [
+          "Flint",
+          "Dewdrop",
+          "roots",
+          "cave"
+        ],
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p06_glow_cave"
+          }
+        ]
+      },
+      {
         "id": "p10_gentle_ending",
         "text": [
           "Flint puts moss beneath the falling water.",
@@ -1921,9 +4611,9 @@ export const storyQuests = [
         "imageAlt": "Flint places a thick moss cushion where the small waterfall lands, visibly softening the splash. The gold creature curls in the now-quiet pool. Gold light travels along the water to illuminate the previously dark path; Dewdrop watches.",
         "audioUrl": "/audio/production/en-US/story_page/flint-puts-moss-beneath-the-falling-water-the-glow-slips-into-the-quiet-71769b3a32.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "Read again or finish?",
+        "choicePrompt": "Who is snoring under the bank?",
         "skillTags": [
-          "flint",
+          "Flint",
           "glow",
           "water",
           "path",
@@ -1940,28 +4630,21 @@ export const storyQuests = [
             "nextPageId": "end"
           }
         ],
-        "replayPrompt": "Where else could the glow make a home?",
-        "endingTitle": "The Soft Splash"
+        "endingTitle": "The soft splash",
+        "replayPrompt": "Who is snoring under the bank?"
       },
       {
-        "id": "p09_glow_chooses",
-        "text": [
-          "Dewdrop sends water round the quiet bend.",
-          "The glow follows beneath a leaf.",
-          "Gold light fills the path."
-        ],
-        "imageUrl": "/images/story-quests/moonwood/dewdrop-flint-lost-glow/p09_glow_chooses.webp?v=50594949cd5c",
-        "imageAlt": "Dewdrop opens a small clear channel around the quiet bend. The gold creature follows the flowing water into a sheltered pool beneath a leaf, and gold light reaches the same previously dark path. Flint crouches quietly beside her, without the lantern.",
-        "audioUrl": "/audio/production/en-US/story_page/dewdrop-sends-water-round-the-quiet-bend-the-glow-follows-beneath-a-leaf-9bfe1b3c83.mp3",
-        "narrationNeedsRebuild": false,
-        "choicePrompt": "Read again or finish?",
+        "id": "fork_end",
         "skillTags": [
-          "dewdrop",
           "glow",
-          "water",
+          "stream",
           "path",
+          "roots",
           "gold"
         ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/fork_end.webp?v=37d27c2193b2",
+        "imageAlt": "Glowing streams split around a tree. The little glow swims under the roots.",
+        "choicePrompt": "Who is snoring under the bank?",
         "choices": [
           {
             "label": "Read again",
@@ -1972,8 +4655,355 @@ export const storyQuests = [
             "nextPageId": "end"
           }
         ],
-        "replayPrompt": "Could you quiet the waterfall itself?",
-        "endingTitle": "A Leaf Overhead"
+        "text": [
+          "A second stream winds between the roots.",
+          "The glow follows it under an arch.",
+          "Gold light fills the path."
+        ],
+        "endingTitle": "Two golden paths",
+        "replayPrompt": "Who is snoring under the bank?",
+        "audioUrl": "/audio/production/en-US/story_page/a-second-stream-winds-between-the-roots-the-glow-follows-it-under-an-arc-0ff62b0340.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "soft_bank",
+        "skillTags": [
+          "Dewdrop",
+          "roots",
+          "moss"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/soft_bank.webp?v=4cdcbacf220c",
+        "imageAlt": "Dewdrop bends toward a mossy hollow. Flint holds the lantern above her.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "nest"
+          }
+        ],
+        "text": [
+          "A tiny snore comes from under the roots.",
+          "Dewdrop touches a deep pad of moss.",
+          "“It’s quieter here.”"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/a-tiny-snore-comes-from-under-the-roots-dewdrop-touches-a-deep-pad-of-mo-9b8c6073ea.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "nest",
+        "skillTags": [
+          "Flint",
+          "glow",
+          "moss"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/nest.webp?v=a6517c926faa",
+        "imageAlt": "A small gold creature sleeps in the hollow under a tree root.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "startle"
+          }
+        ],
+        "text": [
+          "Under a root, the glow snores on moss.",
+          "Its tail curls over its ears.",
+          "Flint leans closer."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/under-a-root-the-glow-snores-on-moss-its-tail-curls-over-its-ears-flint-a9e69d06c2.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "startle",
+        "skillTags": [
+          "Flint",
+          "Dewdrop",
+          "glow"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/startle.webp?v=9de8ab993df5",
+        "imageAlt": "Flint cups a hand to his mouth. The glow presses its paws to its ears.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "splash"
+          }
+        ],
+        "text": [
+          "“Up you get!” calls Flint.",
+          "The glow covers its ears.",
+          "“Shh,” says Dewdrop. “Listen.”"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/up-you-get-calls-flint-the-glow-covers-its-ears-shh-says-dewdrop-listen-5d282749b8.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "splash",
+        "skillTags": [
+          "Flint",
+          "slab",
+          "lantern"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/splash.webp?v=24910d638add",
+        "imageAlt": "Flint falls back into the stream and his lantern splashes into the water.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "push"
+          }
+        ],
+        "text": [
+          "Flint races back to the slab.",
+          "His foot slips. In goes his lantern!",
+          "The light goes out."
+        ],
+        "retellRole": "setback",
+        "audioUrl": "/audio/production/en-US/story_page/flint-races-back-to-the-slab-his-foot-slips-in-goes-his-lantern-the-ligh-1d933ca0d6.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "push",
+        "skillTags": [
+          "Flint",
+          "Dewdrop",
+          "slab",
+          "lantern"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/push.webp?v=a131832b924a",
+        "imageAlt": "Flint presses both hands against the huge slab. The lantern is dark.",
+        "choicePrompt": "Where can water get through?",
+        "choices": [
+          {
+            "label": "Feel the edge",
+            "nextPageId": "pry"
+          },
+          {
+            "label": "Look for drips",
+            "nextPageId": "find_gap"
+          }
+        ],
+        "text": [
+          "Dewdrop sets the dark lantern on the bank.",
+          "Flint pushes the slab.",
+          "It will not budge."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/dewdrop-sets-the-dark-lantern-on-the-bank-flint-pushes-the-slab-it-will-b13b443c03.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "pry",
+        "skillTags": [
+          "Flint",
+          "water"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/pry.webp?v=bc3dbe48ed06",
+        "imageAlt": "Flint pulls a stone from the gap as a little water trickles out.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "lever"
+          }
+        ],
+        "text": [
+          "Flint feels along the bottom edge.",
+          "One stone wiggles.",
+          "He pulls it out. Water seeps through."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/flint-feels-along-the-bottom-edge-one-stone-wiggles-he-pulls-it-out-wate-464d71f57e.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "lever",
+        "skillTags": [
+          "Flint",
+          "Dewdrop",
+          "water",
+          "slab"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/lever.webp?v=5d8a5dfd0fa9",
+        "imageAlt": "Flint uses a branch to lift the slab. Dewdrop guides the freed water.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "awake"
+          }
+        ],
+        "text": [
+          "Flint slides a branch under the slab.",
+          "He leans on it. The slab lifts.",
+          "Dewdrop guides the water back."
+        ],
+        "retellRole": "action",
+        "motion": "stream",
+        "audioUrl": "/audio/production/en-US/story_page/flint-slides-a-branch-under-the-slab-he-leans-on-it-the-slab-lifts-dewdr-c00eabd101.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "awake",
+        "skillTags": [
+          "glow",
+          "water",
+          "stream"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/awake.webp?v=6fa1a3bc8980",
+        "imageAlt": "The glow reaches down from the green bank toward the trickle.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "cover"
+          }
+        ],
+        "text": [
+          "Water trickles onto the soft bank.",
+          "One golden ear pops up.",
+          "The glow dips a paw in the stream."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/water-trickles-onto-the-soft-bank-one-golden-ear-pops-up-the-glow-dips-a-a37bb578e7.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "cover",
+        "skillTags": [
+          "Dewdrop",
+          "glow",
+          "moss"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/cover.webp?v=2ac57eaa872a",
+        "imageAlt": "Dewdrop lifts a leaf near a splashing waterfall. A gold tail peeks out.",
+        "choicePrompt": "What can they build for the glow?",
+        "choices": [
+          {
+            "label": "Float a raft",
+            "nextPageId": "raft"
+          },
+          {
+            "label": "Make a den",
+            "nextPageId": "den"
+          }
+        ],
+        "text": [
+          "A splash sends the glow behind a leaf.",
+          "Dewdrop remembers the quiet moss.",
+          "“Where can we make a quiet spot?”"
+        ],
+        "play": {
+          "prompt": "What makes the glow hide?",
+          "actions": [
+            {
+              "label": "Watch the splash",
+              "reveal": "Each splash makes the glow duck.",
+              "icon": "look",
+              "target": [
+                84,
+                73
+              ]
+            },
+            {
+              "label": "Touch the moss",
+              "reveal": "It is thick and soft. It soaks up drops.",
+              "icon": "touch",
+              "target": [
+                63,
+                78
+              ]
+            }
+          ]
+        },
+        "audioUrl": "/audio/production/en-US/story_page/a-splash-sends-the-glow-behind-a-leaf-dewdrop-remembers-the-quiet-moss-w-068360d8ae.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "find_gap",
+        "skillTags": [
+          "Flint",
+          "Dewdrop",
+          "stream",
+          "slab"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/find_gap.webp?v=1edfb9ae4493",
+        "imageAlt": "Dewdrop points to a tiny drip. Flint lifts a loose stone.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "lever"
+          }
+        ],
+        "text": [
+          "Dewdrop spots a drip below the slab.",
+          "“There!” Flint tugs a loose stone free.",
+          "A thin stream slips through."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/dewdrop-spots-a-drip-below-the-slab-there-flint-tugs-a-loose-stone-free-e1e908a5b6.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "raft",
+        "skillTags": [
+          "Flint",
+          "glow",
+          "path",
+          "moss",
+          "gold"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/raft.webp?v=c9da44be1be9",
+        "imageAlt": "The glow curls up on a mossy leaf and floats along a golden path.",
+        "choicePrompt": "What do the gold specks show?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "Flint lays soft moss on a leaf.",
+          "The glow climbs aboard.",
+          "Gold light fills the path."
+        ],
+        "endingTitle": "A leaf boat",
+        "replayPrompt": "What do the gold specks show?",
+        "audioUrl": "/audio/production/en-US/story_page/flint-lays-soft-moss-on-a-leaf-the-glow-climbs-aboard-gold-light-fills-t-dd72e94ab3.mp3",
+        "narrationNeedsRebuild": false
+      },
+      {
+        "id": "den",
+        "skillTags": [
+          "Dewdrop",
+          "glow",
+          "water",
+          "path",
+          "gold"
+        ],
+        "imageUrl": "/images/story-quests/expanded/moonwood/den.webp?v=1212d583df30",
+        "imageAlt": "Dewdrop guides the golden stream toward the glow in a mossy nook.",
+        "choicePrompt": "What do the gold specks show?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "Dewdrop guides water under the mossy bank.",
+          "The glow curls up in a nook.",
+          "Gold light fills the path."
+        ],
+        "endingTitle": "A snug little nook",
+        "replayPrompt": "What do the gold specks show?",
+        "audioUrl": "/audio/production/en-US/story_page/dewdrop-guides-water-under-the-mossy-bank-the-glow-curls-up-in-a-nook-go-e1023ebef2.mp3",
+        "narrationNeedsRebuild": false
       }
     ],
     "shortTitle": "The Hidden Glow",
@@ -2067,7 +5097,7 @@ export const storyQuests = [
         "imageAlt": "Chompy sits by Cozy Cave with one hand on his rumbling tummy; a berry bush grows outside.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "chompy",
+          "Chompy",
           "picnic"
         ]
       },
@@ -2089,7 +5119,7 @@ export const storyQuests = [
         "imageAlt": "Chompy puts red and purple berries onto a broad leaf beside the berry bush.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "chompy",
+          "Chompy",
           "berries",
           "leaf"
         ]
@@ -2116,7 +5146,7 @@ export const storyQuests = [
         "imageAlt": "Chompy puts the picked berries into a green leaf basket.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "chompy",
+          "Chompy",
           "leaf",
           "basket",
           "picnic"
@@ -2163,8 +5193,8 @@ export const storyQuests = [
         "imageAlt": "Chompy offers one purple berry; Grumpy gently turns his head away.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "chompy",
-          "grumpy",
+          "Chompy",
+          "Grumpy",
           "berry"
         ]
       },
@@ -2178,19 +5208,19 @@ export const storyQuests = [
         ],
         "choices": [
           {
-            "label": "Wait for leaves",
+            "label": "Call for melon",
             "nextPageId": "p06_grumpy_full"
           },
           {
-            "label": "Find Sunny's melon",
-            "nextPageId": "p04_sunny_shares"
+            "label": "Fetch a melon",
+            "nextPageId": "melon_hunt"
           }
         ],
-        "choicePrompt": "How can Chompy help with lunch?",
-        "imageAlt": "Grumpy turns from the berry and points towards broad edible leaves beside the path.",
+        "choicePrompt": "How can Chompy get melon?",
+        "imageAlt": "Chompy holds up a purple berry. Grumpy turns his head toward a patch of broad green leaves.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
+          "Grumpy",
           "berries",
           "melon",
           "leaves"
@@ -2199,9 +5229,9 @@ export const storyQuests = [
       {
         "id": "p06_grumpy_full",
         "imageUrl": "/images/story-quests/dino-pals/chompy-lunch-hunt/p06_grumpy_full.webp?v=14b1e52a8db5",
-        "audioUrl": "/audio/production/en-US/story_page/grumpy-picks-some-fresh-green-leaves-chompy-calls-sunny-for-some-melon-5646260690.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/grumpy-picks-fresh-leaves-chompy-calls-sunny-for-some-melon-70827ac548.mp3",
         "text": [
-          "Grumpy picks some fresh green leaves.",
+          "Grumpy picks fresh leaves.",
           "Chompy calls Sunny for some melon."
         ],
         "choices": [
@@ -2214,9 +5244,9 @@ export const storyQuests = [
         "imageAlt": "Grumpy gathers broad green leaves as Chompy calls towards Sunny near Cozy Cave.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "chompy",
-          "sunny",
-          "grumpy",
+          "Chompy",
+          "Sunny",
+          "Grumpy",
           "melon",
           "leaves"
         ]
@@ -2239,8 +5269,8 @@ export const storyQuests = [
         "imageAlt": "Sunny brings melon slices on a leaf plate, Chompy carries his berry basket, and Grumpy follows with leaves to Big Flat Rock.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "chompy",
-          "sunny",
+          "Chompy",
+          "Sunny",
           "berry",
           "basket",
           "melon",
@@ -2265,8 +5295,8 @@ export const storyQuests = [
         "imageAlt": "Sunny places melon slices on Big Flat Rock; Grumpy puts down his leaves and Chompy sets down the berry basket.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "sunny",
-          "grumpy",
+          "Sunny",
+          "Grumpy",
           "melon",
           "leaves"
         ],
@@ -2312,8 +5342,8 @@ export const storyQuests = [
         "imageAlt": "Bouncy joins Chompy, Sunny and Grumpy at the picnic rock; Chompy puts different foods on four leaf plates.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "chompy",
-          "bouncy",
+          "Chompy",
+          "Bouncy",
           "leaf",
           "rock",
           "four"
@@ -2341,8 +5371,8 @@ export const storyQuests = [
         "imageAlt": "Grumpy eats melon while Chompy, Sunny and Bouncy enjoy their own picnic plates.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "chompy",
-          "grumpy",
+          "Chompy",
+          "Grumpy",
           "berries",
           "melon"
         ],
@@ -2352,9 +5382,9 @@ export const storyQuests = [
       {
         "id": "p04_sunny_shares",
         "imageUrl": "/images/story-quests/dino-pals/chompy-lunch-hunt/p04_sunny_shares.webp?v=5137f6361d19",
-        "audioUrl": "/audio/production/en-US/story_page/sunny-brings-fruit-to-the-rock-melon-slices-chompy-sets-down-his-berry-b-33c56086de.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/sunny-brings-melon-slices-to-the-rock-chompy-sets-down-his-berry-basket-767d8c53c8.mp3",
         "text": [
-          "Sunny brings fruit to the rock. Melon slices!",
+          "Sunny brings melon slices to the rock.",
           "Chompy sets down his berry basket."
         ],
         "choices": [
@@ -2367,12 +5397,11 @@ export const storyQuests = [
         "imageAlt": "Sunny holds out a leaf plate of melon slices. Chompy sets his basket of berries on the flat rock.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "chompy",
-          "sunny",
+          "Chompy",
+          "Sunny",
           "berry",
           "basket",
           "melon",
-          "fruit",
           "rock"
         ]
       },
@@ -2394,7 +5423,7 @@ export const storyQuests = [
         "imageAlt": "Bouncy’s spring bumps the leaf basket on the rock; Chompy reaches towards it and Sunny watches.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "bouncy",
+          "Bouncy",
           "berry",
           "basket",
           "picnic",
@@ -2411,15 +5440,19 @@ export const storyQuests = [
         ],
         "choices": [
           {
-            "label": "Next",
+            "label": "Make a clean bowl",
             "nextPageId": "p08_berry_mess_ending"
+          },
+          {
+            "label": "Start a rinsing line",
+            "nextPageId": "rinsing_line"
           }
         ],
-        "choicePrompt": "",
+        "choicePrompt": "How can they serve the berries?",
         "imageAlt": "The same leaf basket tips off the picnic rock; berries spill and Bouncy plants both springs.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "bouncy",
+          "Bouncy",
           "berries",
           "basket"
         ],
@@ -2445,7 +5478,8 @@ export const storyQuests = [
               ]
             }
           ]
-        }
+        },
+        "motion": "berries"
       },
       {
         "id": "p08_berry_mess_ending",
@@ -2465,9 +5499,9 @@ export const storyQuests = [
         "imageAlt": "Bouncy gathers the spilled berries, Chompy rinses them beside the rock, and Sunny protects the other picnic food.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "chompy",
-          "sunny",
-          "bouncy",
+          "Chompy",
+          "Sunny",
+          "Bouncy",
           "berries",
           "picnic",
           "food"
@@ -2491,8 +5525,8 @@ export const storyQuests = [
         "imageAlt": "Sunny folds a broad green serving bowl while Chompy fills it with the washed berries.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "chompy",
-          "sunny",
+          "Chompy",
+          "Sunny",
           "berries",
           "leaf",
           "bowl"
@@ -2516,8 +5550,8 @@ export const storyQuests = [
         "imageAlt": "Grumpy arrives with leaves; Bouncy sets four leaf plates on the rock beside Sunny’s fruit and Chompy’s berry bowl.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
-          "bouncy",
+          "Grumpy",
+          "Bouncy",
           "leaf",
           "leaves",
           "picnic",
@@ -2527,9 +5561,9 @@ export const storyQuests = [
       {
         "id": "p08_leaf_hat_ending",
         "imageUrl": "/images/story-quests/dino-pals/chompy-lunch-hunt/p08_leaf_hat_ending.webp?v=045ab52a5e58",
-        "audioUrl": "/audio/production/en-US/story_page/chompy-passes-the-bowl-round-the-rock-four-friends-tuck-into-lunch-75f5d20f66.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/chompy-passes-the-bowl-around-the-rock-four-friends-tuck-into-lunch-eabc109943.mp3",
         "text": [
-          "Chompy passes the bowl round the rock.",
+          "Chompy passes the bowl around the rock.",
           "Four friends tuck into lunch."
         ],
         "choices": [
@@ -2546,19 +5580,292 @@ export const storyQuests = [
         "imageAlt": "Chompy passes the berry bowl; Sunny, Grumpy and Bouncy eat different foods from four leaf plates.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "chompy",
+          "Chompy",
           "bowl",
           "rock",
           "four"
         ],
         "replayPrompt": "Can you set the table with Grumpy?",
         "endingTitle": "The Berries Bounce Back"
+      },
+      {
+        "id": "melon_hunt",
+        "imageUrl": "/images/story-quests/expanded/dino/picnic/melon_hunt.webp?v=c31d5aba99c8",
+        "imageAlt": "Chompy carries the leaf basket to Sunny by a ripe striped melon on a vine.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "melon_roll"
+          }
+        ],
+        "text": [
+          "Chompy finds Sunny by a melon vine.",
+          "“One for Grumpy, please!”"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/chompy-finds-sunny-by-a-melon-vine-one-for-grumpy-please-02e6771427.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Chompy",
+          "Sunny",
+          "Grumpy",
+          "melon"
+        ]
+      },
+      {
+        "id": "melon_roll",
+        "imageUrl": "/images/story-quests/expanded/dino/picnic/melon_roll.webp?v=0dba3e4e5623",
+        "imageAlt": "A striped melon rolls down the slope with Chompy chasing and Sunny behind. The basket stays by the vines.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "melon_stop"
+          }
+        ],
+        "text": [
+          "Sunny nudges the melon. It rolls away!",
+          "Chompy races after it."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/sunny-nudges-the-melon-it-rolls-away-chompy-races-after-it-a4f76a7ac2.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Chompy",
+          "Sunny",
+          "melon"
+        ],
+        "play": {
+          "prompt": "Help stop the melon.",
+          "actions": [
+            {
+              "label": "Watch it roll",
+              "reveal": "The round melon rolls down the hill.",
+              "icon": "move",
+              "target": [
+                78,
+                77
+              ]
+            },
+            {
+              "label": "Call for help",
+              "reveal": "Chompy needs a friend at the bottom!",
+              "icon": "help",
+              "target": [
+                43,
+                48
+              ]
+            }
+          ]
+        },
+        "motion": "melon"
+      },
+      {
+        "id": "melon_stop",
+        "imageUrl": "/images/story-quests/expanded/dino/picnic/melon_stop.webp?v=4ff297813dea",
+        "imageAlt": "Grumpy catches the rolling melon against his club tail on a bed of broad leaves. Chompy watches.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "melon_split"
+          }
+        ],
+        "text": [
+          "Grumpy blocks it with his tail.",
+          "Plop! Right on his leaves."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/grumpy-blocks-it-with-his-tail-plop-right-on-his-leaves-a3294b2672.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Grumpy",
+          "leaves"
+        ]
+      },
+      {
+        "id": "melon_split",
+        "imageUrl": "/images/story-quests/expanded/dino/picnic/melon_split.webp?v=e829c4946732",
+        "imageAlt": "Bouncy brings a basket of berries to Chompy and Grumpy. Two red melon halves lie on the pile of leaves.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "melon_feast"
+          }
+        ],
+        "text": [
+          "The melon splits down the middle.",
+          "Bouncy brings the berry basket."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/the-melon-splits-down-the-middle-bouncy-brings-the-berry-basket-5c10ffb9dc.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Bouncy",
+          "berry",
+          "basket",
+          "melon"
+        ]
+      },
+      {
+        "id": "melon_feast",
+        "imageUrl": "/images/story-quests/expanded/dino/picnic/melon_feast.webp?v=1e416f6ded37",
+        "imageAlt": "Grumpy eats melon from a split half resting on green leaves. Chompy, Sunny and Bouncy share the berries from their leaf basket.",
+        "choicePrompt": "Read again or finish?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "Grumpy munches melon and leaves.",
+          "Three friends share the berries."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/grumpy-munches-melon-and-leaves-three-friends-share-the-berries-bfe82d5104.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Grumpy",
+          "berries",
+          "melon",
+          "leaves"
+        ],
+        "endingTitle": "The melon catcher",
+        "replayPrompt": "What fruit might Sunny bring to the picnic?"
+      },
+      {
+        "id": "rinsing_line",
+        "imageUrl": "/images/story-quests/expanded/dino/picnic/rinsing_line.webp?v=e2e3a019ce70",
+        "imageAlt": "Bouncy offers purple berries. Chompy dips red berries into the stream beside the picnic rock.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "pass_berries"
+          }
+        ],
+        "text": [
+          "Bouncy passes berries to Chompy.",
+          "Chompy rinses them in the stream."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/bouncy-passes-berries-to-chompy-chompy-rinses-them-in-the-stream-e3e0e252a2.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Chompy",
+          "Bouncy",
+          "berries"
+        ],
+        "play": {
+          "prompt": "Pass the berries.",
+          "actions": [
+            {
+              "label": "Pick one up",
+              "reveal": "Bouncy can hand it to Chompy.",
+              "icon": "touch",
+              "target": [
+                42,
+                58
+              ]
+            },
+            {
+              "label": "Rinse a berry",
+              "reveal": "The stream washes off the dirt.",
+              "icon": "move",
+              "target": [
+                69,
+                79
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "pass_berries",
+        "imageUrl": "/images/story-quests/expanded/dino/picnic/pass_berries.webp?v=eb3f33d299aa",
+        "imageAlt": "Chompy hands berries to Sunny over the picnic rock. Grumpy carries four big leaves in his mouth. Melon slices rest on the rock.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "leaf_slide"
+          }
+        ],
+        "text": [
+          "Sunny takes the clean berries.",
+          "Grumpy brings four big leaves."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/sunny-takes-the-clean-berries-grumpy-brings-four-big-leaves-457e544b56.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Sunny",
+          "Grumpy",
+          "berries",
+          "leaves",
+          "four"
+        ]
+      },
+      {
+        "id": "berry_line_ending",
+        "imageUrl": "/images/story-quests/expanded/dino/picnic/berry_line_ending.webp?v=566eac9ef929",
+        "imageAlt": "Bouncy holds up a leaf slide and Chompy reaches for the last red berry. Grumpy munches leaves and Sunny sits beside the melon.",
+        "choicePrompt": "Read again or finish?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "Bouncy slides fruit down the leaf.",
+          "Four friends munch. One berry to go!"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/bouncy-slides-fruit-down-the-leaf-four-friends-munch-one-berry-to-go-b74fd46052.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Bouncy",
+          "berry",
+          "leaf",
+          "fruit",
+          "four"
+        ],
+        "endingTitle": "The berry slide",
+        "replayPrompt": "What happens if Grumpy gets the first berry?"
+      },
+      {
+        "id": "leaf_slide",
+        "imageUrl": "/images/story-quests/expanded/dino/picnic/leaf_slide.webp?v=c9238fa45b71",
+        "imageAlt": "Bouncy angles one big clean leaf from the rock toward a second clean leaf below. A single red berry rolls onto the slide.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "berry_line_ending"
+          }
+        ],
+        "text": [
+          "A berry rolls off the rock.",
+          "Bouncy makes a slide with a leaf."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/a-berry-rolls-off-the-rock-bouncy-makes-a-slide-with-a-leaf-92ac5eec23.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Bouncy",
+          "berry",
+          "leaf",
+          "rock"
+        ]
       }
     ],
     "shortTitle": "Chompy’s Picnic",
-    "childSynopsis": "Will everyone find a favourite picnic food?",
-    "hook": "Will everyone find a favourite picnic food?",
-    "contentRevision": "2026-12-12-story-choices"
+    "childSynopsis": "Will everyone find a favorite picnic food?",
+    "hook": "Will everyone find a favorite picnic food?",
+    "contentRevision": "2026-12-12-branching-1"
   },
   {
     "id": "dp_ra_b_02_sunnys_rainy_day_rescue",
@@ -2643,9 +5950,9 @@ export const storyQuests = [
         "imageAlt": "Sunny stands beside wet Grumpy and Dozy in the rain; Dozy hugs his blue star-pattern pillow.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "sunny",
-          "grumpy",
-          "dozy",
+          "Sunny",
+          "Grumpy",
+          "Dozy",
           "rain",
           "pillow"
         ],
@@ -2691,6 +5998,7 @@ export const storyQuests = [
         "imageAlt": "Rain drips from Grumpy’s back and club tail as he stands by Sunny.",
         "narrationNeedsRebuild": false,
         "skillTags": [
+          "Grumpy",
           "rain",
           "wet"
         ]
@@ -2713,7 +6021,7 @@ export const storyQuests = [
         "imageAlt": "Sunny and Grumpy look around an exposed wet rock; Dozy follows with his pillow.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "sunny",
+          "Sunny",
           "rain",
           "rock"
         ]
@@ -2728,19 +6036,15 @@ export const storyQuests = [
         ],
         "choices": [
           {
-            "label": "Wring out the pillow",
-            "nextPageId": "p03_cozy_cave"
-          },
-          {
-            "label": "Huddle in the cave",
-            "nextPageId": "p04_cave_grumpy"
+            "label": "Next",
+            "nextPageId": "rock_leak"
           }
         ],
-        "choicePrompt": "How can Sunny get them dry?",
+        "choicePrompt": "",
         "imageAlt": "Sunny, Grumpy and Dozy look at a broad leaf on the wet ground; it is too small to cover all three.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "sunny",
+          "Sunny",
           "leaf"
         ]
       },
@@ -2762,7 +6066,7 @@ export const storyQuests = [
         "imageAlt": "Dozy hugs his soaked star-pattern pillow; drops fall from the pillow and his chin.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "dozy",
+          "Dozy",
           "pillow"
         ]
       },
@@ -2784,7 +6088,7 @@ export const storyQuests = [
         "imageAlt": "Sunny squeezes Dozy’s wet pillow in Cozy Cave; Dozy and Grumpy watch water drip onto the cave floor.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "sunny",
+          "Sunny",
           "pillow"
         ]
       },
@@ -2799,14 +6103,15 @@ export const storyQuests = [
         "choices": [
           {
             "label": "Next",
-            "nextPageId": "p05_leaf_roof"
+            "nextPageId": "catch_drip"
           }
         ],
         "choicePrompt": "",
         "imageAlt": "Sunny, Grumpy and Dozy shelter in the cave; a roof crack drips onto their resting spot.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "rain",
+          "Dozy",
+          "pillow",
           "cave",
           "drip"
         ],
@@ -2852,7 +6157,7 @@ export const storyQuests = [
         "imageAlt": "At the low cave roof Sunny overlaps broad leaves over the crack; the others watch from the entrance.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "sunny",
+          "Sunny",
           "leaves"
         ]
       },
@@ -2871,10 +6176,10 @@ export const storyQuests = [
           }
         ],
         "choicePrompt": "",
-        "imageAlt": "Grumpy presses down the last roof leaf with a front foot; the cave below is no longer dripping.",
+        "imageAlt": "Grumpy presses a leaf into place on the cave roof. Inside, Sunny and Dozy smile beside the damp pillow.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
+          "Grumpy",
           "leaf"
         ]
       },
@@ -2896,8 +6201,8 @@ export const storyQuests = [
         "imageAlt": "Sunny spreads the damp blue pillow on moss in the dry cave; Dozy curls beside it and Grumpy rests nearby.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "sunny",
-          "dozy",
+          "Sunny",
+          "Dozy",
           "dry",
           "pillow"
         ]
@@ -2924,6 +6229,7 @@ export const storyQuests = [
         "imageAlt": "Sunlight reaches the repaired dry cave; the blue pillow dries on moss beside Dozy while Sunny and Grumpy rest.",
         "narrationNeedsRebuild": false,
         "skillTags": [
+          "Dozy",
           "rain",
           "pillow",
           "cave",
@@ -2975,13 +6281,13 @@ export const storyQuests = [
         "imageAlt": "All three friends rest in the dry leaf-roofed cave; Dozy sleeps on his blue pillow.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "sunny",
-          "grumpy",
-          "dozy",
+          "Sunny",
+          "Grumpy",
+          "Dozy",
           "dry",
           "pillow"
         ],
-        "replayPrompt": "What can Sunny do with a leaf outside?",
+        "replayPrompt": "What if Sunny tries the big rock first?",
         "endingTitle": "Three in the Dry"
       },
       {
@@ -3002,9 +6308,9 @@ export const storyQuests = [
         "imageAlt": "Outside the cave Sunny and Grumpy float a green leaf boat; Dozy naps inside on his dry pillow.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "sunny",
-          "grumpy",
-          "dozy",
+          "Sunny",
+          "Grumpy",
+          "Dozy",
           "leaf",
           "boat"
         ]
@@ -3031,16 +6337,310 @@ export const storyQuests = [
         "imageAlt": "The leaf boat nudges Grumpy’s foot; he gently pushes it back towards Sunny while Dozy remains asleep in the cave.",
         "narrationNeedsRebuild": false,
         "skillTags": [
+          "Grumpy",
           "boat"
         ],
-        "replayPrompt": "Stay inside for a quiet nap next time.",
+        "replayPrompt": "Can a rock keep the rain off Dozy?",
         "endingTitle": "A Boat for Grumpy"
+      },
+      {
+        "id": "catch_drip",
+        "imageUrl": "/images/story-quests/expanded/dino/rain/catch_drip.webp?v=a1c414bee6b0",
+        "imageAlt": "Sunny holds up a curled leaf just below a big drip. Grumpy watches. Dozy clutches his wet blue pillow.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "full_cup"
+          }
+        ],
+        "text": [
+          "Sunny curls a leaf into a cup.",
+          "Plip! One drop lands inside."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/sunny-curls-a-leaf-into-a-cup-plip-one-drop-lands-inside-69e385cde9.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Sunny",
+          "leaf"
+        ],
+        "play": {
+          "prompt": "Watch the leaf cup.",
+          "actions": [
+            {
+              "label": "Catch a drop",
+              "reveal": "Plip! The leaf can hold a little water.",
+              "icon": "touch",
+              "target": [
+                43,
+                57
+              ]
+            },
+            {
+              "label": "Look up",
+              "reveal": "More drops are on the way.",
+              "icon": "look",
+              "target": [
+                42,
+                22
+              ]
+            }
+          ]
+        },
+        "motion": "rain"
+      },
+      {
+        "id": "full_cup",
+        "imageUrl": "/images/story-quests/expanded/dino/rain/full_cup.webp?v=cfef9bd844ee",
+        "imageAlt": "Drops splash into the leaf cup and water spills over its sides. Grumpy looks up at the leak. Dozy hugs his blue pillow.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p05_leaf_roof"
+          }
+        ],
+        "text": [
+          "Plip! Plip! The cup spills over.",
+          "“Try the roof!” says Grumpy."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/plip-plip-the-cup-spills-over-try-the-roof-says-grumpy-6ce9ca4f67.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Grumpy"
+        ]
+      },
+      {
+        "id": "rock_leak",
+        "imageUrl": "/images/story-quests/expanded/dino/rain/rock_leak.webp?v=b4e908b0144f",
+        "imageAlt": "Sunny holds up a long green leaf in her mouth. Water drips onto it. Grumpy looks up and Dozy sits with his wet pillow.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "rock_slide"
+          }
+        ],
+        "text": [
+          "They take the leaf to Cozy Cave.",
+          "Drip! The roof leaks here, too."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/they-take-the-leaf-to-cozy-cave-drip-the-roof-leaks-here-too-cc1137a960.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "leaf",
+          "cave",
+          "drip"
+        ],
+        "play": {
+          "prompt": "Try the leaf.",
+          "actions": [
+            {
+              "label": "Tilt the leaf",
+              "reveal": "Water runs off the low end.",
+              "icon": "move",
+              "target": [
+                48,
+                34
+              ]
+            },
+            {
+              "label": "Trace the crack",
+              "reveal": "The drops come through the roof.",
+              "icon": "look",
+              "target": [
+                50,
+                13
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "rock_slide",
+        "imageUrl": "/images/story-quests/expanded/dino/rain/rock_slide.webp?v=fe3ac11c6dae",
+        "imageAlt": "Sunny angles the broad leaf like a slide under the leak. Water runs off its tip toward the cave entrance.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "rock_patch"
+          }
+        ],
+        "text": [
+          "Sunny tilts the leaf under the drip.",
+          "Water runs down to the door."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/sunny-tilts-the-leaf-under-the-drip-water-runs-down-to-the-door-16126f345e.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Sunny",
+          "leaf",
+          "drip"
+        ]
+      },
+      {
+        "id": "rock_patch",
+        "imageUrl": "/images/story-quests/expanded/dino/rain/rock_patch.webp?v=124e29b21855",
+        "imageAlt": "Sunny lays leaves over the cave roof. Below, Dozy holds the leaf slide under the drip. Grumpy watches beside the wet pillow.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "rock_seal"
+          }
+        ],
+        "text": [
+          "Dozy holds the slide.",
+          "Sunny lays leaves over the crack."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/dozy-holds-the-slide-sunny-lays-leaves-over-the-crack-3385db45cc.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Sunny",
+          "Dozy",
+          "leaves"
+        ]
+      },
+      {
+        "id": "rock_seal",
+        "imageUrl": "/images/story-quests/expanded/dino/rain/rock_seal.webp?v=f5c93ec3497d",
+        "imageAlt": "Grumpy plants his feet on the leaves covering the roof. Inside, Sunny smiles at Dozy. The pillow is still wet but no drops fall.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "rock_dry"
+          }
+        ],
+        "text": [
+          "Grumpy stamps the last leaf flat.",
+          "The drip stops."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/grumpy-stamps-the-last-leaf-flat-the-drip-stops-8941b20adf.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Grumpy",
+          "leaf",
+          "drip"
+        ]
+      },
+      {
+        "id": "rock_dry",
+        "imageUrl": "/images/story-quests/expanded/dino/rain/rock_dry.webp?v=2e4c4fd6d743",
+        "imageAlt": "After the rain, sunlight reaches the pillow and broad leaf inside the cave. Sunny and Dozy spread them to dry.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "rock_sun"
+          }
+        ],
+        "text": [
+          "Sunny sets the pillow in the sun.",
+          "Dozy spreads the wet leaf beside it."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/sunny-sets-the-pillow-in-the-sun-dozy-spreads-the-wet-leaf-beside-it-d29f9884fd.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Sunny",
+          "Dozy",
+          "wet",
+          "pillow",
+          "leaf",
+          "sun"
+        ]
+      },
+      {
+        "id": "rock_sun",
+        "imageUrl": "/images/story-quests/expanded/dino/rain/rock_sun.webp?v=c629183f2917",
+        "imageAlt": "A sunbeam shines across Dozy’s face in the dry cave next to his dry blue pillow and large leaf. Sunny stands nearby.",
+        "choicePrompt": "How can they block the sun?",
+        "choices": [
+          {
+            "label": "Prop up the leaf",
+            "nextPageId": "rock_shade"
+          },
+          {
+            "label": "Cover his eyes",
+            "nextPageId": "rock_mask"
+          }
+        ],
+        "text": [
+          "Dozy’s pillow dries. The leaf dries, too.",
+          "Sun shines in his eyes."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/dozy-s-pillow-dries-the-leaf-dries-too-sun-shines-in-his-eyes-1bb8c8453d.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Dozy",
+          "pillow",
+          "leaf",
+          "sun"
+        ]
+      },
+      {
+        "id": "rock_shade",
+        "imageUrl": "/images/story-quests/expanded/dino/rain/rock_shade.webp?v=df712ca7d2bb",
+        "imageAlt": "Sunny stands a big leaf on end in a beam of sunlight. Dozy sleeps in its shadow with his head on the blue star pillow.",
+        "choicePrompt": "Read again or finish?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "Sunny props up the leaf.",
+          "One cool shadow covers Dozy’s eyes."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/sunny-props-up-the-leaf-one-cool-shadow-covers-dozy-s-eyes-bd2d9a2b71.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Sunny",
+          "Dozy",
+          "leaf"
+        ],
+        "endingTitle": "A roof for one",
+        "replayPrompt": "Could Sunny start at the cave instead?"
+      },
+      {
+        "id": "rock_mask",
+        "imageUrl": "/images/story-quests/expanded/dino/rain/rock_mask.webp?v=e4c1e7799ca9",
+        "imageAlt": "A green leaf covers Dozy’s eyes as he smiles on his star pillow. Grumpy winks beside Sunny in the sunny opening.",
+        "choicePrompt": "Read again or finish?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "Dozy tucks the leaf over his eyes.",
+          "“Night,” he says at noon."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/dozy-tucks-the-leaf-over-his-eyes-night-he-says-at-noon-2c62834839.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Dozy",
+          "leaf"
+        ],
+        "endingTitle": "Night at noon",
+        "replayPrompt": "What if the friends go straight to the cave?"
       }
     ],
     "shortTitle": "Sunny’s Rainy Rescue",
     "childSynopsis": "Help Sunny find shelter from the rain.",
     "hook": "Dozy's pillow is getting soaked. Can Sunny find a dry place?",
-    "contentRevision": "2026-12-12-story-choices"
+    "contentRevision": "2026-12-12-branching-1"
   },
   {
     "id": "dp_ra_b_03_grumpy_almost_good_day",
@@ -3127,14 +6727,14 @@ export const storyQuests = [
           },
           {
             "label": "Try the stream",
-            "nextPageId": "p02_stream"
+            "nextPageId": "dry_patch"
           }
         ],
         "choicePrompt": "How can Grumpy get comfy?",
         "imageAlt": "A single twig pokes Grumpy’s side under a shady berry bush.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
+          "Grumpy",
           "nap",
           "twig",
           "quiet"
@@ -3161,7 +6761,8 @@ export const storyQuests = [
               ]
             }
           ]
-        }
+        },
+        "motion": "twig"
       },
       {
         "id": "p02_bush",
@@ -3181,7 +6782,7 @@ export const storyQuests = [
         "imageAlt": "Grumpy shifts under the bush, but the same twig still presses against his side.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
+          "Grumpy",
           "twig"
         ]
       },
@@ -3203,7 +6804,7 @@ export const storyQuests = [
         "imageAlt": "Grumpy nudges the twig; its far end is wedged beneath a visible bush root.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
+          "Grumpy",
           "twig"
         ]
       },
@@ -3217,20 +6818,16 @@ export const storyQuests = [
         ],
         "choices": [
           {
-            "label": "Pull with Sunny",
-            "nextPageId": "p05_sunny_helps"
-          },
-          {
-            "label": "Find another spot",
-            "nextPageId": "p07_one_thing_done"
+            "label": "Next",
+            "nextPageId": "twig_test"
           }
         ],
-        "choicePrompt": "What can Grumpy try now?",
+        "choicePrompt": "",
         "imageAlt": "Sunny arrives by the path; Grumpy points his nose towards the stuck twig.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
-          "sunny",
+          "Grumpy",
+          "Sunny",
           "twig",
           "path"
         ],
@@ -3276,8 +6873,8 @@ export const storyQuests = [
         "imageAlt": "Sunny lifts one end of the twig with a forefoot; Grumpy slides it out from under the root.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
-          "sunny",
+          "Grumpy",
+          "Sunny",
           "twig"
         ]
       },
@@ -3303,7 +6900,7 @@ export const storyQuests = [
         "imageAlt": "The twig lies safely beside the path; Grumpy sleeps in his cleared shaded spot as Sunny walks away.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
+          "Grumpy",
           "twig",
           "shade",
           "path"
@@ -3329,8 +6926,8 @@ export const storyQuests = [
         "imageAlt": "Grumpy walks to a nearby shaded moss patch indicated by Sunny.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
-          "sunny"
+          "Grumpy",
+          "Sunny"
         ]
       },
       {
@@ -3355,11 +6952,11 @@ export const storyQuests = [
         "imageAlt": "Grumpy sleeps alone on shaded moss; Sunny rests comfortably farther down the path.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
-          "sunny",
+          "Grumpy",
+          "Sunny",
           "path"
         ],
-        "replayPrompt": "Can Sunny and Grumpy shift the twig together?",
+        "replayPrompt": "Is the stream a better place to nap?",
         "endingTitle": "A Moss Bed"
       },
       {
@@ -3384,6 +6981,7 @@ export const storyQuests = [
         "imageAlt": "Grumpy stands in the shallow stream as water splashes his feet; a grassy bank is close by.",
         "narrationNeedsRebuild": false,
         "skillTags": [
+          "Grumpy",
           "nap",
           "stream"
         ]
@@ -3410,7 +7008,7 @@ export const storyQuests = [
         "imageAlt": "Chompy wades towards Grumpy in shallow water and offers to play.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "chompy",
+          "Chompy",
           "stream"
         ],
         "play": {
@@ -3455,8 +7053,8 @@ export const storyQuests = [
         "imageAlt": "Grumpy asks for quiet and Chompy gives him space by stepping onto the bank.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
-          "chompy",
+          "Grumpy",
+          "Chompy",
           "nap"
         ]
       },
@@ -3478,7 +7076,7 @@ export const storyQuests = [
         "imageAlt": "Chompy sits quietly on the bank; a small fish leaps near Grumpy.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "chompy",
+          "Chompy",
           "fish"
         ]
       },
@@ -3504,11 +7102,11 @@ export const storyQuests = [
         "imageAlt": "Grumpy sleeps in bank shade while Chompy quietly watches the fish at a comfortable distance.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
-          "chompy",
+          "Grumpy",
+          "Chompy",
           "fish"
         ],
-        "replayPrompt": "What if Grumpy tries one splash with Chompy?",
+        "replayPrompt": "Can Grumpy move the twig by the bush?",
         "endingTitle": "Fish Watch"
       },
       {
@@ -3529,7 +7127,8 @@ export const storyQuests = [
         "imageAlt": "Grumpy uses his club tail to splash Chompy in a shared game.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
+          "Grumpy",
+          "Chompy",
           "tail"
         ]
       },
@@ -3551,7 +7150,7 @@ export const storyQuests = [
         "imageAlt": "Wiggly joins Grumpy and Chompy; his long tail pushes up a wave.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "wiggly",
+          "Wiggly",
           "tail",
           "wave"
         ]
@@ -3574,6 +7173,7 @@ export const storyQuests = [
         "imageAlt": "Wiggly’s wave reaches the previously dry bank and soaks Grumpy and Chompy.",
         "narrationNeedsRebuild": false,
         "skillTags": [
+          "Grumpy",
           "wave"
         ]
       },
@@ -3599,9 +7199,9 @@ export const storyQuests = [
         "imageAlt": "Grumpy sleeps on dry warm sand with Chompy and Wiggly resting quietly beside him.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy"
+          "Grumpy"
         ],
-        "replayPrompt": "What if Grumpy asks Chompy for quiet?",
+        "replayPrompt": "Could Grumpy stay dry by moving the twig?",
         "endingTitle": "Snooze in the Sun"
       },
       {
@@ -3622,7 +7222,8 @@ export const storyQuests = [
         "imageAlt": "Grumpy steps onto the bank and accidentally knocks Fancy’s stacked stones with his tail.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
+          "Grumpy",
+          "Fancy",
           "tail",
           "stone",
           "tower"
@@ -3639,15 +7240,15 @@ export const storyQuests = [
         "choices": [
           {
             "label": "Next",
-            "nextPageId": "p06_rebuild_stones"
+            "nextPageId": "base_stone"
           }
         ],
         "choicePrompt": "",
         "imageAlt": "Grumpy tells Fancy what happened beside the fallen tower.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
-          "fancy",
+          "Grumpy",
+          "Fancy",
           "tail",
           "stones"
         ]
@@ -3663,24 +7264,24 @@ export const storyQuests = [
         "choices": [
           {
             "label": "Next",
-            "nextPageId": "p07_tower_rebuilt"
+            "nextPageId": "test_stack"
           }
         ],
         "choicePrompt": "",
         "imageAlt": "Grumpy and Fancy rebuild the tower beside a shady tree on the stream bank.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
-          "fancy",
+          "Grumpy",
+          "Fancy",
           "stones"
         ]
       },
       {
         "id": "p07_tower_rebuilt",
         "imageUrl": "/images/story-quests/dino-pals/grumpy-almost-good-day/p07_tower_rebuilt.webp?v=8c31d074d414",
-        "audioUrl": "/audio/production/en-US/story_page/fancy-pats-the-last-flat-stone-grumpy-naps-under-the-tree-45a6d65e52.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/fancy-pats-the-top-stone-grumpy-naps-under-the-tree-d225b19425.mp3",
         "text": [
-          "Fancy pats the last flat stone.",
+          "Fancy pats the top stone.",
           "Grumpy naps under the tree."
         ],
         "choices": [
@@ -3697,18 +7298,237 @@ export const storyQuests = [
         "imageAlt": "Fancy completes the repaired stone tower; Grumpy sleeps in the nearby tree’s shade.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
-          "fancy",
+          "Grumpy",
+          "Fancy",
           "stone"
         ],
         "replayPrompt": "Where can Grumpy nap near the berry bush?",
         "endingTitle": "The Stone Tower Stands"
+      },
+      {
+        "id": "twig_test",
+        "imageUrl": "/images/story-quests/expanded/dino/nap/twig_test.webp?v=07ebd3d63815",
+        "imageAlt": "Grumpy presses the twig flat with one front foot by the berry bush. Sunny watches from the path.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "twig_pop"
+          }
+        ],
+        "text": [
+          "Grumpy puts one foot on the twig.",
+          "Down it goes."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/grumpy-puts-one-foot-on-the-twig-down-it-goes-f209e9afaa.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Grumpy",
+          "twig"
+        ]
+      },
+      {
+        "id": "twig_pop",
+        "imageUrl": "/images/story-quests/expanded/dino/nap/twig_pop.webp?v=bcc65c38788b",
+        "imageAlt": "Grumpy lifts his foot. The twig springs up under his chin. Sunny looks surprised.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "twig_plan"
+          }
+        ],
+        "text": [
+          "Up comes his foot.",
+          "Up comes the twig. Poke!"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/up-comes-his-foot-up-comes-the-twig-poke-9202dc18be.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "twig"
+        ]
+      },
+      {
+        "id": "twig_plan",
+        "imageUrl": "/images/story-quests/expanded/dino/nap/twig_plan.webp?v=19dea7a2a723",
+        "imageAlt": "Sunny presses the twig beside the root with one front foot. She and Grumpy look at each other.",
+        "choicePrompt": "What can Grumpy try now?",
+        "choices": [
+          {
+            "label": "Pull with Sunny",
+            "nextPageId": "p05_sunny_helps"
+          },
+          {
+            "label": "Find another spot",
+            "nextPageId": "p07_one_thing_done"
+          }
+        ],
+        "text": [
+          "Sunny puts her foot by the root.",
+          "“Shall I help?”"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/sunny-puts-her-foot-by-the-root-shall-i-help-f2112680d7.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Sunny"
+        ]
+      },
+      {
+        "id": "dry_patch",
+        "imageUrl": "/images/story-quests/expanded/dino/nap/dry_patch.webp?v=e943efc4d769",
+        "imageAlt": "Grumpy tests a patch of grass on the dry bank with one front foot beside the shallow stream.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "dry_chin"
+          }
+        ],
+        "text": [
+          "Grumpy pats a patch of grass.",
+          "Dry on top."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/grumpy-pats-a-patch-of-grass-dry-on-top-d192008462.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Grumpy"
+        ],
+        "play": {
+          "prompt": "Check the bank.",
+          "actions": [
+            {
+              "label": "Pat the grass",
+              "reveal": "Nothing splashes here. This grass is dry.",
+              "icon": "touch",
+              "target": [
+                57,
+                66
+              ]
+            },
+            {
+              "label": "Find the water",
+              "reveal": "The stream runs right beside the grass.",
+              "icon": "look",
+              "target": [
+                81,
+                66
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "dry_chin",
+        "imageUrl": "/images/story-quests/expanded/dino/nap/dry_chin.webp?v=c76240c56e55",
+        "imageAlt": "Grumpy rests his chin on the grass beside the stream. His tail curls up behind him.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "stream_foot"
+          }
+        ],
+        "text": [
+          "He tests it with his chin.",
+          "Dry underneath, too."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/he-tests-it-with-his-chin-dry-underneath-too-bbf109781d.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": []
+      },
+      {
+        "id": "stream_foot",
+        "imageUrl": "/images/story-quests/expanded/dino/nap/stream_foot.webp?v=309c84777461",
+        "imageAlt": "A low close view of Grumpy with one hind foot just in the shallow water and the grassy patch behind him.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p02_stream"
+          }
+        ],
+        "text": [
+          "One back foot slips into the stream.",
+          "“Cold!”"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/one-back-foot-slips-into-the-stream-cold-b2a486a040.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "stream"
+        ]
+      },
+      {
+        "id": "base_stone",
+        "imageUrl": "/images/story-quests/expanded/dino/nap/base_stone.webp?v=ee333e6241c1",
+        "imageAlt": "Fancy indicates the widest fallen stone with a front foot beside Grumpy. Loose flat stones lie on the bank.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p06_rebuild_stones"
+          }
+        ],
+        "text": [
+          "Fancy taps a wide, flat stone.",
+          "“This one goes first.”"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/fancy-taps-a-wide-flat-stone-this-one-goes-first-745648af07.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Fancy",
+          "stone"
+        ],
+        "play": {
+          "prompt": "Help Fancy start again.",
+          "actions": [
+            {
+              "label": "Pick the wide stone",
+              "reveal": "The wide stone has room for another stone.",
+              "icon": "touch",
+              "target": [
+                52,
+                83
+              ]
+            },
+            {
+              "label": "Check the tail",
+              "reveal": "Grumpy keeps his club tail away from the stones.",
+              "icon": "look",
+              "target": [
+                11,
+                50
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "test_stack",
+        "imageUrl": "/images/story-quests/expanded/dino/nap/test_stack.webp?v=11217c95fc69",
+        "imageAlt": "Fancy lifts her foot clear of the rebuilt tower. Grumpy holds still, his tail away from the stack.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p07_tower_rebuilt"
+          }
+        ],
+        "text": [
+          "Fancy takes her foot away.",
+          "Grumpy holds his breath. It stands!"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/fancy-takes-her-foot-away-grumpy-holds-his-breath-it-stands-42f80d0c85.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Grumpy",
+          "Fancy"
+        ]
       }
     ],
     "shortTitle": "Grumpy Needs a Nap",
     "childSynopsis": "Can Grumpy find one quiet, comfy spot?",
     "hook": "Can Grumpy find one quiet, comfy spot?",
-    "contentRevision": "2026-09-29-story-quests-v2"
+    "contentRevision": "2026-12-12-branching-1"
   },
   {
     "id": "dp_ra_b_04_bouncy_big_bounce",
@@ -3795,8 +7615,8 @@ export const storyQuests = [
         "imageAlt": "Bouncy carries an empty brown woven basket towards Chompy at the berry bush.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "bouncy",
-          "chompy",
+          "Bouncy",
+          "Chompy",
           "basket",
           "berry"
         ]
@@ -3819,7 +7639,7 @@ export const storyQuests = [
         "imageAlt": "Chompy points to the high berry branch; Bouncy holds the empty basket.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "chompy",
+          "Chompy",
           "berries",
           "branch",
           "picnic"
@@ -3847,8 +7667,8 @@ export const storyQuests = [
         "imageAlt": "Chompy holds the empty basket beneath the branch; Bouncy crouches on his spring legs.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "bouncy",
-          "chompy",
+          "Bouncy",
+          "Chompy",
           "basket"
         ],
         "play": {
@@ -3917,11 +7737,12 @@ export const storyQuests = [
         "imageAlt": "Chompy chases the scattered berries with the basket while Bouncy begins another bounce.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "bouncy",
-          "chompy",
+          "Bouncy",
+          "Chompy",
           "berries",
           "bounce"
-        ]
+        ],
+        "motion": "berries"
       },
       {
         "id": "p05_legs_give_up",
@@ -3933,15 +7754,20 @@ export const storyQuests = [
         ],
         "choices": [
           {
-            "label": "Next",
-            "nextPageId": "p06_everyone_sticky"
+            "label": "Roll into the basket",
+            "nextPageId": "basket_sweep"
+          },
+          {
+            "label": "Try a leaf ramp",
+            "nextPageId": "leaf_ramp"
           }
         ],
-        "choicePrompt": "",
+        "choicePrompt": "How can they gather the berries?",
         "imageAlt": "Bouncy sprawls on soft ferns with slack folded springs; Chompy sits beside him; scattered berries remain on the ground.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "chompy"
+          "Bouncy",
+          "Chompy"
         ],
         "play": {
           "prompt": "See where Bouncy lands.",
@@ -3970,10 +7796,10 @@ export const storyQuests = [
       {
         "id": "p06_everyone_sticky",
         "imageUrl": "/images/story-quests/dino-pals/bouncy-big-bounce/p06_everyone_sticky.webp?v=fe18f0783a06",
-        "audioUrl": "/audio/production/en-US/story_page/they-pick-up-the-berries-chompy-rinses-them-in-the-stream-b9ec29f88f.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/chompy-rinses-each-berry-in-the-stream-bouncy-finds-one-more-a78ffc9c87.mp3",
         "text": [
-          "They pick up the berries.",
-          "Chompy rinses them in the stream."
+          "Chompy rinses each berry in the stream.",
+          "Bouncy finds one more!"
         ],
         "choices": [
           {
@@ -3985,8 +7811,9 @@ export const storyQuests = [
         "imageAlt": "Bouncy gathers spilled berries and Chompy rinses them in a shallow stream beside the berry bush.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "chompy",
-          "berries"
+          "Bouncy",
+          "Chompy",
+          "berry"
         ]
       },
       {
@@ -4007,8 +7834,8 @@ export const storyQuests = [
         "imageAlt": "Chompy carries the full clean basket to Big Flat Rock; Bouncy walks beside him on relaxed springs.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "bouncy",
-          "chompy",
+          "Bouncy",
+          "Chompy",
           "basket",
           "rock"
         ]
@@ -4035,8 +7862,8 @@ export const storyQuests = [
         "imageAlt": "Bouncy and Chompy eat berries at the picnic rock; one berry playfully drops from Chompy’s chin.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "bouncy",
-          "chompy",
+          "Bouncy",
+          "Chompy",
           "berries",
           "berry",
           "bounces"
@@ -4085,7 +7912,7 @@ export const storyQuests = [
         "imageAlt": "Grumpy joins Chompy and Bouncy and uses a low angled broad leaf to funnel berries into their basket.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "grumpy",
+          "Grumpy",
           "basket",
           "berries",
           "leaf"
@@ -4094,10 +7921,10 @@ export const storyQuests = [
       {
         "id": "p02_cozy_cave",
         "imageUrl": "/images/story-quests/dino-pals/bouncy-big-bounce/p02_cozy_cave.webp?v=0853e11d5648",
-        "audioUrl": "/audio/production/en-US/story_page/bouncy-takes-the-basket-through-the-cave-his-friends-walk-round-the-hill-e479ca8603.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/bouncy-takes-the-basket-through-the-cave-his-friends-walk-around-the-hil-fd987a71e6.mp3",
         "text": [
           "Bouncy takes the basket through the cave.",
-          "His friends walk round the hill."
+          "His friends walk around the hill."
         ],
         "choices": [
           {
@@ -4109,7 +7936,7 @@ export const storyQuests = [
         "imageAlt": "At the cave entrance Chompy passes the full basket to Bouncy; Grumpy waits on the outside path round the hill.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "bouncy",
+          "Bouncy",
           "basket",
           "cave"
         ]
@@ -4136,7 +7963,7 @@ export const storyQuests = [
         "imageAlt": "Bouncy pauses with the basket before one pebble beside sleeping Dozy and his blue pillow.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "dozy",
+          "Dozy",
           "pebble"
         ],
         "play": {
@@ -4166,23 +7993,23 @@ export const storyQuests = [
       {
         "id": "p04_quiet_exit",
         "imageUrl": "/images/story-quests/dino-pals/bouncy-big-bounce/p04_quiet_exit.webp?v=35d7e252b979",
-        "audioUrl": "/audio/production/en-US/story_page/bouncy-steps-round-the-pebble-dozy-sleeps-on-affe51cc54.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/bouncy-steps-around-the-pebble-dozy-sleeps-on-9c57ef9871.mp3",
         "text": [
-          "Bouncy steps round the pebble.",
+          "Bouncy steps around the pebble.",
           "Dozy sleeps on."
         ],
         "choices": [
           {
             "label": "Next",
-            "nextPageId": "p08_quiet_rock_ending"
+            "nextPageId": "quiet_load"
           }
         ],
         "choicePrompt": "",
         "imageAlt": "Bouncy steps around the pebble towards the cave exit; Dozy remains asleep.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "bouncy",
-          "dozy",
+          "Bouncy",
+          "Dozy",
           "pebble"
         ]
       },
@@ -4205,14 +8032,14 @@ export const storyQuests = [
           }
         ],
         "choicePrompt": "Read again or finish?",
-        "imageAlt": "Bouncy, Chompy and Grumpy share berries at Big Flat Rock; Dozy remains asleep back in the cave.",
+        "imageAlt": "At the picnic rock Bouncy and Chompy hold purple berries. Grumpy leans down to eat beside them.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "bouncy",
+          "Bouncy",
           "berries",
           "rock"
         ],
-        "replayPrompt": "What if Bouncy hops over the pebble?",
+        "replayPrompt": "How many berries will one big bounce shake loose?",
         "endingTitle": "The Quiet Picnic"
       },
       {
@@ -4233,7 +8060,7 @@ export const storyQuests = [
         "imageAlt": "Bouncy’s spring taps the pebble against another stone and Dozy opens one eye.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "dozy",
+          "Dozy",
           "pebble"
         ]
       },
@@ -4252,21 +8079,21 @@ export const storyQuests = [
           }
         ],
         "choicePrompt": "",
-        "imageAlt": "Bouncy quietly sets the full basket on moss beside Dozy and apologises.",
+        "imageAlt": "Bouncy sets the basket down beside Dozy. Dozy lifts his head from the blue pillow and smiles.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "bouncy",
-          "dozy",
+          "Bouncy",
+          "Dozy",
           "basket"
         ]
       },
       {
         "id": "p07_dozy_advice",
         "imageUrl": "/images/story-quests/dino-pals/bouncy-big-bounce/p07_dozy_advice.webp?v=2a6a09e74591",
-        "audioUrl": "/audio/production/en-US/story_page/a-berry-says-dozy-bouncy-leads-him-to-the-picnic-59fc62d411.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/join-us-says-bouncy-dozy-follows-him-to-the-picnic-1c64329c88.mp3",
         "text": [
-          "“A berry?” says Dozy.",
-          "Bouncy leads him to the picnic."
+          "“Join us!” says Bouncy.",
+          "Dozy follows him to the picnic."
         ],
         "choices": [
           {
@@ -4275,12 +8102,11 @@ export const storyQuests = [
           }
         ],
         "choicePrompt": "",
-        "imageAlt": "Dozy asks for a berry and follows Bouncy towards the picnic; Bouncy carries the basket, and Dozy leaves his pillow in the cave.",
+        "imageAlt": "Bouncy waves Dozy toward the picnic rock as they leave the cave. Bouncy has the basket and the blue pillow stays behind.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "bouncy",
-          "dozy",
-          "berry",
+          "Bouncy",
+          "Dozy",
           "picnic"
         ]
       },
@@ -4306,19 +8132,287 @@ export const storyQuests = [
         "imageAlt": "Chompy and Grumpy make space for Bouncy and Dozy at the picnic rock; all four eat berries.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "chompy",
-          "grumpy",
-          "dozy",
+          "Chompy",
+          "Grumpy",
+          "Dozy",
           "berries"
         ],
-        "replayPrompt": "Can Bouncy pass Dozy without a sound?",
+        "replayPrompt": "What if Bouncy tries one big bounce?",
         "endingTitle": "Room for Dozy"
+      },
+      {
+        "id": "basket_sweep",
+        "imageUrl": "/images/story-quests/expanded/dino/berries/basket_sweep.webp?v=d0c4a884c08e",
+        "imageAlt": "Chompy tips the woven basket on its side. Bouncy rolls fruit over the grass into the opening near the ferns.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p06_everyone_sticky"
+          }
+        ],
+        "text": [
+          "Chompy tips the basket on its side.",
+          "Bouncy rolls the berries in."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/chompy-tips-the-basket-on-its-side-bouncy-rolls-the-berries-in-f661569eab.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Bouncy",
+          "Chompy",
+          "basket",
+          "berries"
+        ]
+      },
+      {
+        "id": "leaf_ramp",
+        "imageUrl": "/images/story-quests/expanded/dino/berries/leaf_ramp.webp?v=a790d96c0240",
+        "imageAlt": "A leaf leans against the basket. Two red berries roll back down it onto the grass. Chompy and Bouncy look surprised.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "ramp_rinse"
+          }
+        ],
+        "text": [
+          "Bouncy props a leaf against the basket.",
+          "The berries roll right back down!"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/bouncy-props-a-leaf-against-the-basket-the-berries-roll-right-back-down-bd187b0d57.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Bouncy",
+          "basket",
+          "berries",
+          "leaf"
+        ],
+        "play": {
+          "prompt": "Try the ramp.",
+          "actions": [
+            {
+              "label": "Roll a berry",
+              "reveal": "It rolls down, away from the basket.",
+              "icon": "move",
+              "target": [
+                55,
+                71
+              ]
+            },
+            {
+              "label": "Point to the stream",
+              "reveal": "A leaf can carry the berries into the water.",
+              "icon": "look",
+              "target": [
+                41,
+                52
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "ramp_rinse",
+        "imageUrl": "/images/story-quests/expanded/dino/berries/ramp_rinse.webp?v=49340027bb3d",
+        "imageAlt": "Chompy dips the end of a leaf in the stream. Bouncy splashes water over red and purple berries on the leaf.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "ramp_picnic"
+          }
+        ],
+        "text": [
+          "Chompy dips the leaf in the stream.",
+          "Bouncy rinses the berries on it."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/chompy-dips-the-leaf-in-the-stream-bouncy-rinses-the-berries-on-it-ccb6c345a9.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Bouncy",
+          "Chompy",
+          "berries",
+          "leaf"
+        ]
+      },
+      {
+        "id": "ramp_picnic",
+        "imageUrl": "/images/story-quests/expanded/dino/berries/ramp_picnic.webp?v=d418ce285109",
+        "imageAlt": "Bouncy and Chompy tilt the leaf down onto the picnic rock. One clean red berry rolls near the edge. The basket is beside them.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "ramp_ending"
+          }
+        ],
+        "text": [
+          "They tip clean berries onto the rock.",
+          "One rolls toward the edge."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/they-tip-clean-berries-onto-the-rock-one-rolls-toward-the-edge-ee732a296b.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "berries",
+          "rock"
+        ]
+      },
+      {
+        "id": "ramp_ending",
+        "imageUrl": "/images/story-quests/expanded/dino/berries/ramp_ending.webp?v=d2953212a707",
+        "imageAlt": "A red berry bounces off the picnic rock toward Chompy’s open mouth. Bouncy watches from behind the rock.",
+        "choicePrompt": "Read again or finish?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "Chompy catches it in his mouth.",
+          "Bouncy takes the next turn."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/chompy-catches-it-in-his-mouth-bouncy-takes-the-next-turn-212119a162.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Bouncy",
+          "Chompy"
+        ],
+        "endingTitle": "A rolling lunch",
+        "replayPrompt": "Can three little bounces stop a spill?"
+      },
+      {
+        "id": "quiet_load",
+        "imageUrl": "/images/story-quests/expanded/dino/berries/quiet_load.webp?v=1794b4318354",
+        "imageAlt": "A red berry wobbles on top of the basket handle. Bouncy holds still by the cave exit. Dozy sleeps behind him.",
+        "choicePrompt": "How can Bouncy keep it still?",
+        "choices": [
+          {
+            "label": "Tuck the berry in",
+            "nextPageId": "quiet_save"
+          },
+          {
+            "label": "Pass the basket",
+            "nextPageId": "quiet_pass"
+          }
+        ],
+        "text": [
+          "One berry wobbles on top.",
+          "Bouncy stands still at the cave mouth."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/one-berry-wobbles-on-top-bouncy-stands-still-at-the-cave-mouth-96f7dc3f17.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Bouncy",
+          "berry",
+          "cave"
+        ],
+        "play": {
+          "prompt": "Balance the basket.",
+          "actions": [
+            {
+              "label": "Spot the loose berry",
+              "reveal": "The top berry can roll right off.",
+              "icon": "look",
+              "target": [
+                71,
+                43
+              ]
+            },
+            {
+              "label": "Find a safe spot",
+              "reveal": "The handle can hold a berry in place.",
+              "icon": "help",
+              "target": [
+                75,
+                53
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "quiet_save",
+        "imageUrl": "/images/story-quests/expanded/dino/berries/quiet_save.webp?v=701af88811c7",
+        "imageAlt": "Bouncy steadies the basket. The red berry sits snugly under the handle.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p08_quiet_rock_ending"
+          }
+        ],
+        "text": [
+          "Bouncy tucks it under the handle.",
+          "The berry stays put."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/bouncy-tucks-it-under-the-handle-the-berry-stays-put-bbcfaa93c2.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Bouncy",
+          "berry"
+        ]
+      },
+      {
+        "id": "quiet_pass",
+        "imageUrl": "/images/story-quests/expanded/dino/berries/quiet_pass.webp?v=70cb97431e3e",
+        "imageAlt": "At the entrance Bouncy hands the basket to Chompy. Grumpy stands behind Chompy. Dozy is out of view inside.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "quiet_pass_end"
+          }
+        ],
+        "text": [
+          "Chompy meets him at the cave mouth.",
+          "Bouncy hands him the full basket."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/chompy-meets-him-at-the-cave-mouth-bouncy-hands-him-the-full-basket-6ed3adb1d3.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Bouncy",
+          "Chompy",
+          "basket",
+          "cave"
+        ]
+      },
+      {
+        "id": "quiet_pass_end",
+        "imageUrl": "/images/story-quests/expanded/dino/berries/quiet_pass_end.webp?v=fd4008509c64",
+        "imageAlt": "Chompy and Bouncy eat quietly beside the basket. Grumpy nibbles a red berry on the grass. Dozy sleeps inside the cave.",
+        "choicePrompt": "Read again or finish?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "Three friends sit by the cave.",
+          "They eat in whispers. Crunch!"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/three-friends-sit-by-the-cave-they-eat-in-whispers-crunch-ab6fb7a1a9.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "cave"
+        ],
+        "endingTitle": "A whisper picnic",
+        "replayPrompt": "Could one big bounce fill the basket?"
       }
     ],
     "shortTitle": "Bouncy and the Berries",
     "childSynopsis": "One big bounce—or three little ones?",
     "hook": "One big bounce—or three little ones?",
-    "contentRevision": "2026-09-29-story-quests-v2"
+    "contentRevision": "2026-12-12-branching-1"
   },
   {
     "id": "dp_ra_b_05_shys_snail_shade",
@@ -4377,10 +8471,10 @@ export const storyQuests = [
       {
         "id": "p01_start",
         "imageUrl": "/images/story-quests/dino-pals/shy-snail-shade/p01_start.webp?v=9e59e57d219b",
-        "audioUrl": "/audio/production/en-US/story_page/a-snail-stops-on-the-hot-sand-shy-looks-towards-the-cool-shade-bef07b354a.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/a-snail-stops-on-the-hot-sand-shy-looks-toward-the-cool-shade-d90452a248.mp3",
         "text": [
           "A snail stops on the hot sand.",
-          "Shy looks towards the cool shade."
+          "Shy looks toward the cool shade."
         ],
         "choices": [
           {
@@ -4396,7 +8490,7 @@ export const storyQuests = [
         "imageAlt": "Shy watches a small snail on sunlit sand beside the deep shade of Fernwood.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "shy",
+          "Shy",
           "snail",
           "sand",
           "shade"
@@ -4435,15 +8529,11 @@ export const storyQuests = [
         ],
         "choices": [
           {
-            "label": "Lay flat bark",
-            "nextPageId": "p03_bark"
-          },
-          {
-            "label": "Lay damp moss",
-            "nextPageId": "p03_moss"
+            "label": "Next",
+            "nextPageId": "leaf_hide"
           }
         ],
-        "choicePrompt": "The leaf tips. What can stay flat?",
+        "choicePrompt": "",
         "imageAlt": "Shy’s leaf tips and the snail slides gently back onto the sand.",
         "narrationNeedsRebuild": false,
         "skillTags": [
@@ -4462,15 +8552,11 @@ export const storyQuests = [
         ],
         "choices": [
           {
-            "label": "Lay flat bark",
+            "label": "Next",
             "nextPageId": "p03_bark"
-          },
-          {
-            "label": "Lay damp moss",
-            "nextPageId": "p03_moss"
           }
         ],
-        "choicePrompt": "The twig rolls. What can stay still?",
+        "choicePrompt": "",
         "imageAlt": "A rounded twig rolls and the snail withdraws into its shell; Shy pauses to give it space.",
         "narrationNeedsRebuild": false,
         "skillTags": [
@@ -4490,14 +8576,14 @@ export const storyQuests = [
         "choices": [
           {
             "label": "Next",
-            "nextPageId": "p04_bark_steps"
+            "nextPageId": "twig_edge"
           }
         ],
         "choicePrompt": "",
         "imageAlt": "The snail crawls onto flat bark beside Shy.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "shy",
+          "Shy",
           "snail",
           "sand",
           "bark"
@@ -4518,10 +8604,10 @@ export const storyQuests = [
           }
         ],
         "choicePrompt": "",
-        "imageAlt": "Shy moves an empty bark piece from behind the snail to the front of a three-piece path.",
+        "imageAlt": "The snail crawls onto the middle piece of bark. One empty piece lies in front of it and one behind.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "shy",
+          "Shy",
           "snail"
         ],
         "play": {
@@ -4546,7 +8632,8 @@ export const storyQuests = [
               ]
             }
           ]
-        }
+        },
+        "motion": "snail"
       },
       {
         "id": "p05_bark",
@@ -4558,11 +8645,15 @@ export const storyQuests = [
         ],
         "choices": [
           {
-            "label": "Next",
-            "nextPageId": "p06_log_ending"
+            "label": "Give it room",
+            "nextPageId": "log_wait"
+          },
+          {
+            "label": "Make a ramp",
+            "nextPageId": "log_door"
           }
         ],
-        "choicePrompt": "",
+        "choicePrompt": "How can the snail reach the log?",
         "imageAlt": "Three reused bark pieces reach the shaded entrance of a hollow log; Shy and the snail arrive there.",
         "narrationNeedsRebuild": false,
         "skillTags": [
@@ -4596,7 +8687,7 @@ export const storyQuests = [
           "log",
           "trail"
         ],
-        "replayPrompt": "Where would a moss path take the snail?",
+        "replayPrompt": "Can a leaf help the snail reach shade?",
         "endingTitle": "The Silver Trail"
       },
       {
@@ -4617,7 +8708,7 @@ export const storyQuests = [
         "imageAlt": "The snail crawls onto a damp moss patch beside Shy.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "shy",
+          "Shy",
           "snail",
           "sand",
           "moss",
@@ -4688,7 +8779,7 @@ export const storyQuests = [
         "imageAlt": "Shy gently fills the gap with damp moss; the snail extends its feelers and starts forward.",
         "narrationNeedsRebuild": false,
         "skillTags": [
-          "shy",
+          "Shy",
           "moss",
           "gap",
           "feelers",
@@ -4698,18 +8789,22 @@ export const storyQuests = [
       {
         "id": "p05_moss",
         "imageUrl": "/images/story-quests/dino-pals/shy-snail-shade/p05_moss.webp?v=a9559545fe1c",
-        "audioUrl": "/audio/production/en-US/story_page/the-moss-path-reaches-the-cool-shade-the-snail-heads-under-a-fern-ce5e01672a.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/the-moss-path-reaches-the-cool-shade-the-snail-stops-beside-a-fern-b65e88a407.mp3",
         "text": [
           "The moss path reaches the cool shade.",
-          "The snail heads under a fern."
+          "The snail stops beside a fern."
         ],
         "choices": [
           {
-            "label": "Next",
-            "nextPageId": "p06_fern_ending"
+            "label": "Bend down low",
+            "nextPageId": "fern_low"
+          },
+          {
+            "label": "Lift a fern",
+            "nextPageId": "fern_high"
           }
         ],
-        "choicePrompt": "",
+        "choicePrompt": "How can Shy greet the snail?",
         "imageAlt": "The snail follows the damp moss into fern shade with Shy beside it.",
         "narrationNeedsRebuild": false,
         "skillTags": [
@@ -4718,7 +8813,8 @@ export const storyQuests = [
           "moss",
           "path",
           "fern"
-        ]
+        ],
+        "motion": "snail"
       },
       {
         "id": "p06_fern_ending",
@@ -4742,17 +8838,348 @@ export const storyQuests = [
         "imageAlt": "The snail shelters under the fern beside Shy’s foot; one feeler peeks out.",
         "narrationNeedsRebuild": false,
         "skillTags": [
+          "Shy",
           "snail",
           "fern"
         ],
-        "replayPrompt": "What shelter can you find with bark?",
+        "replayPrompt": "Where could a twig take the snail?",
         "endingTitle": "One Little Feeler"
+      },
+      {
+        "id": "twig_edge",
+        "imageUrl": "/images/story-quests/expanded/dino/snail/twig_edge.webp?v=b9a42dd06881",
+        "imageAlt": "The middle piece of bark tilts up. Shy and the snail look at the gap. A round twig lies in the sand.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "twig_wedge"
+          }
+        ],
+        "text": [
+          "One piece of bark rocks.",
+          "The snail stops short."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/one-piece-of-bark-rocks-the-snail-stops-short-9087a17d05.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "snail",
+          "bark"
+        ],
+        "play": {
+          "prompt": "Steady the path.",
+          "actions": [
+            {
+              "label": "Test the edge",
+              "reveal": "That end lifts off the sand.",
+              "icon": "touch",
+              "target": [
+                66,
+                66
+              ]
+            },
+            {
+              "label": "Find a prop",
+              "reveal": "The round twig can fit under the bark.",
+              "icon": "help",
+              "target": [
+                37,
+                83
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "twig_wedge",
+        "imageUrl": "/images/story-quests/expanded/dino/snail/twig_wedge.webp?v=ae9a1777ed2e",
+        "imageAlt": "Shy nudges the round twig against the edge of the tilted bark with her nose. The snail waits on the first piece.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "twig_wait"
+          }
+        ],
+        "text": [
+          "Shy nudges the twig under the edge.",
+          "The bark stays still."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/shy-nudges-the-twig-under-the-edge-the-bark-stays-still-ff8f15d28d.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Shy",
+          "twig",
+          "bark"
+        ]
+      },
+      {
+        "id": "twig_wait",
+        "imageUrl": "/images/story-quests/expanded/dino/snail/twig_wait.webp?v=0946687181df",
+        "imageAlt": "Both feelers stretch out as the snail moves onto the next piece of bark. Shy looks closely.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p04_bark_steps"
+          }
+        ],
+        "text": [
+          "The snail tests the bark.",
+          "One feeler comes out. Then two!"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/the-snail-tests-the-bark-one-feeler-comes-out-then-two-d4ffe59d10.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "snail",
+          "bark"
+        ]
+      },
+      {
+        "id": "log_wait",
+        "imageUrl": "/images/story-quests/expanded/dino/snail/log_wait.webp?v=dac078418064",
+        "imageAlt": "Shy backs away as the snail eases into the hollow log from the last bark piece. The steady board stays behind.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p06_log_ending"
+          }
+        ],
+        "text": [
+          "Shy steps back from the log.",
+          "The snail slips inside."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/shy-steps-back-from-the-log-the-snail-slips-inside-7bfb2d68ca.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Shy",
+          "snail",
+          "log"
+        ]
+      },
+      {
+        "id": "log_door",
+        "imageUrl": "/images/story-quests/expanded/dino/snail/log_door.webp?v=ef25944b024a",
+        "imageAlt": "Shy lifts the last piece of bark. The snail is on the sloping bark just outside the hollow log.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "log_roof"
+          }
+        ],
+        "text": [
+          "Shy tilts the last piece of bark.",
+          "It makes a little ramp."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/shy-tilts-the-last-piece-of-bark-it-makes-a-little-ramp-e00b1dbb6b.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Shy",
+          "bark"
+        ]
+      },
+      {
+        "id": "log_roof",
+        "imageUrl": "/images/story-quests/expanded/dino/snail/log_roof.webp?v=1df6012533e4",
+        "imageAlt": "The snail reaches the top of the bark ramp. A silver trail shines behind it.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "log_window_end"
+          }
+        ],
+        "text": [
+          "The snail climbs to the top.",
+          "Its silver trail shines on the ramp."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/the-snail-climbs-to-the-top-its-silver-trail-shines-on-the-ramp-85eb265a95.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "snail",
+          "trail"
+        ]
+      },
+      {
+        "id": "log_window_end",
+        "imageUrl": "/images/story-quests/expanded/dino/snail/log_window_end.webp?v=e0a575b56779",
+        "imageAlt": "From the mouth of the log the snail waves both feelers at Shy. Its silver trail shines down the ramp.",
+        "choicePrompt": "Read again or finish?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "The snail rests at the log door.",
+          "Two feelers wave at Shy."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/the-snail-rests-at-the-log-door-two-feelers-wave-at-shy-a27c924ed7.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Shy",
+          "snail",
+          "log",
+          "feelers"
+        ],
+        "endingTitle": "Two tiny waves",
+        "replayPrompt": "What if Shy offers a leaf first?"
+      },
+      {
+        "id": "leaf_hide",
+        "imageUrl": "/images/story-quests/expanded/dino/snail/leaf_hide.webp?v=0c1a477df157",
+        "imageAlt": "The snail hides its head in its shell on the sandy path. Shy looks down at the overturned green leaf.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "leaf_shadow"
+          }
+        ],
+        "text": [
+          "The snail tucks its head away.",
+          "The hot sun beats down."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/the-snail-tucks-its-head-away-the-hot-sun-beats-down-593bfeaff3.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "snail"
+        ]
+      },
+      {
+        "id": "leaf_shadow",
+        "imageUrl": "/images/story-quests/expanded/dino/snail/leaf_shadow.webp?v=798af4d18b0d",
+        "imageAlt": "Shy holds a big leaf over the snail. Two feelers poke up in the leaf’s shadow.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p03_moss"
+          }
+        ],
+        "text": [
+          "Shy lifts the leaf over the snail.",
+          "Two feelers reach into the shade."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/shy-lifts-the-leaf-over-the-snail-two-feelers-reach-into-the-shade-f3f4bde4a7.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Shy",
+          "snail",
+          "shade",
+          "leaf",
+          "feelers"
+        ],
+        "play": {
+          "prompt": "Watch the shadow.",
+          "actions": [
+            {
+              "label": "Point to the leaf",
+              "reveal": "The sun shines on the leaf.",
+              "icon": "look",
+              "target": [
+                64,
+                54
+              ]
+            },
+            {
+              "label": "Find the feelers",
+              "reveal": "The snail peeks out in the shade.",
+              "icon": "wait",
+              "target": [
+                64,
+                73
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "fern_low",
+        "imageUrl": "/images/story-quests/expanded/dino/snail/fern_low.webp?v=2a217f6bab6a",
+        "imageAlt": "Shy lowers her head beside the fern on the damp moss path. The snail inches toward her forefoot.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p06_fern_ending"
+          }
+        ],
+        "text": [
+          "Shy lowers her head beside the fern.",
+          "The snail comes closer."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/shy-lowers-her-head-beside-the-fern-the-snail-comes-closer-cf825a0a2b.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Shy",
+          "snail",
+          "fern"
+        ]
+      },
+      {
+        "id": "fern_high",
+        "imageUrl": "/images/story-quests/expanded/dino/snail/fern_high.webp?v=c099b10c3c55",
+        "imageAlt": "Shy lifts a low fern frond with her snout. The snail finds a green tunnel at the end of the moss path.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "fern_tunnel_end"
+          }
+        ],
+        "text": [
+          "Shy lifts a low fern frond.",
+          "A little tunnel opens up."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/shy-lifts-a-low-fern-frond-a-little-tunnel-opens-up-7601664eb4.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Shy",
+          "fern"
+        ]
+      },
+      {
+        "id": "fern_tunnel_end",
+        "imageUrl": "/images/story-quests/expanded/dino/snail/fern_tunnel_end.webp?v=3dd587937a93",
+        "imageAlt": "A spiral shell rests on the damp moss under a tunnel of fern leaves. Shy peeks in at the other end.",
+        "choicePrompt": "Read again or finish?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "text": [
+          "The snail curls up under the fern.",
+          "Shy peeks in from the other end."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/the-snail-curls-up-under-the-fern-shy-peeks-in-from-the-other-end-ab027c9b14.mp3",
+        "narrationNeedsRebuild": false,
+        "skillTags": [
+          "Shy",
+          "snail",
+          "fern"
+        ],
+        "endingTitle": "The green tunnel",
+        "replayPrompt": "Could a twig help the snail cross the sand?"
       }
     ],
     "shortTitle": "Shy’s Snail Trail",
     "childSynopsis": "Help one tiny snail reach the cool shade.",
     "hook": "Help one tiny snail reach the cool shade.",
-    "contentRevision": "2026-12-12-story-choices"
+    "contentRevision": "2026-12-12-branching-1"
   },
   {
     "id": "story_quest_short_a_sam_pam_01",
@@ -4760,7 +9187,7 @@ export const storyQuests = [
     "level": "Early",
     "ageRange": "Ages 4-5",
     "adventureType": "Decodable Story",
-    "skillFocus": "Read short-a CVC words in a connected story; track how a problem is solved.",
+    "skillFocus": "Read short-a CVC words in the map and mat contrast. Track which action helps the cat move.",
     "cycleFocus": "short a CVC + HFW 1-25",
     "characters": [
       "Sam",
@@ -4802,7 +9229,7 @@ export const storyQuests = [
     ],
     "mediaFolder": "sam-pam",
     "sentenceFrame": "___ has the ___.",
-    "genuineFailurePageId": "page-05",
+    "genuineFailurePageId": "page-nap",
     "coverImageUrl": "/images/story-quests/covers/sam-pam.webp?v=0eeb3b3aac93",
     "wordCards": [
       {
@@ -4842,7 +9269,7 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "dad",
+          "Dad",
           "van"
         ],
         "choices": [
@@ -4864,9 +9291,9 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "pam",
+          "Sam",
+          "Pam",
           "bag",
-          "sam",
           "map"
         ],
         "choices": [
@@ -4910,8 +9337,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "jam",
-          "bag"
+          "bag",
+          "jam"
         ],
         "choices": [
           {
@@ -4929,19 +9356,15 @@ export const storyQuests = [
         "imageUrl": "/images/story-quests/sam-pam/page-05.webp?v=481929926ad2",
         "audioUrl": "/audio/production/en-US/story_page/the-cat-is-on-the-map-2cc34d3474.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "How can they get the map?",
+        "choicePrompt": "",
         "skillTags": [
           "cat",
           "map"
         ],
         "choices": [
           {
-            "label": "Pat the cat",
-            "nextPageId": "page-03"
-          },
-          {
-            "label": "Tap the mat",
-            "nextPageId": "page-06"
+            "label": "Next",
+            "nextPageId": "page-nap"
           }
         ],
         "imageAlt": "The ginger cat sits across the open map on the red mat while Sam and Pam look at the covered route.",
@@ -4967,6 +9390,58 @@ export const storyQuests = [
               ]
             }
           ]
+        },
+        "motion": "paws"
+      },
+      {
+        "id": "page-nap",
+        "skillTags": [
+          "Sam",
+          "cat",
+          "can",
+          "tap",
+          "nap"
+        ],
+        "text": [
+          "Sam can tap. The cat can nap!"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/sam-can-tap-the-cat-can-nap-fd9fdec1fd.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/sam-pam/page-nap.webp?v=782fd32408ba",
+        "imageAlt": "Sam taps the edge of the map. The ginger cat curls up on the map and shuts its eyes as Pam watches.",
+        "choicePrompt": "How can they get the map?",
+        "choices": [
+          {
+            "label": "Pat the cat",
+            "nextPageId": "page-03"
+          },
+          {
+            "label": "Tap the mat",
+            "nextPageId": "page-06"
+          }
+        ],
+        "play": {
+          "prompt": "Did Sam wake the cat?",
+          "actions": [
+            {
+              "label": "Look at the cat",
+              "reveal": "Its eyes are shut. Tap, tap, snore!",
+              "icon": "look",
+              "target": [
+                47,
+                76
+              ]
+            },
+            {
+              "label": "Trace the river",
+              "reveal": "Can you see the blue river by the cat?",
+              "icon": "touch",
+              "target": [
+                53,
+                85
+              ]
+            }
+          ]
         }
       },
       {
@@ -4979,18 +9454,45 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "pam",
+          "Pam",
+          "cat",
           "can",
-          "pat",
-          "cat"
+          "pat"
         ],
         "choices": [
           {
             "label": "Next",
-            "nextPageId": "page-07"
+            "nextPageId": "page-07-bag"
           }
         ],
         "imageAlt": "Pam pats the cat on the red mat beside the uncovered map; Sam reaches toward the map."
+      },
+      {
+        "id": "page-07-bag",
+        "skillTags": [
+          "Sam",
+          "Pam",
+          "bag",
+          "map"
+        ],
+        "text": [
+          "Sam has the map. Pam has the bag."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/sam-has-the-map-pam-has-the-bag-eaea179bdf.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/sam-pam/page-07-bag.webp?v=02fa754cb105",
+        "imageAlt": "Sam holds up the recovered map. The ginger cat rubs against the outside of the closed yellow bag in Pam’s hand.",
+        "choicePrompt": "Will they go or stay?",
+        "choices": [
+          {
+            "label": "Go by van",
+            "nextPageId": "page-10"
+          },
+          {
+            "label": "Stay for jam",
+            "nextPageId": "page-jam"
+          }
+        ]
       },
       {
         "id": "page-06",
@@ -5002,18 +9504,39 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "sam",
+          "Sam",
+          "mat",
           "can",
-          "tap",
+          "tap"
+        ],
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "page-mat"
+          }
+        ],
+        "imageAlt": "Sam taps a clear place on the red mat; the cat stands there beside the uncovered map."
+      },
+      {
+        "id": "page-mat",
+        "skillTags": [
+          "cat",
           "mat"
         ],
+        "text": [
+          "The cat is on the mat."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/the-cat-is-on-the-mat-714b29f39b.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/sam-pam/page-mat.webp?v=ddef7e4f8edc",
+        "imageAlt": "The ginger cat settles on the red mat, leaving the paper clear. Sam lifts one corner of the map.",
+        "choicePrompt": "",
         "choices": [
           {
             "label": "Next",
             "nextPageId": "page-07"
           }
-        ],
-        "imageAlt": "Sam taps a clear place on the red mat; the cat stands there beside the uncovered map."
+        ]
       },
       {
         "id": "page-07",
@@ -5026,10 +9549,10 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "Will they go or stay?",
         "skillTags": [
-          "sam",
-          "map",
-          "pam",
-          "bag"
+          "Sam",
+          "Pam",
+          "bag",
+          "map"
         ],
         "choices": [
           {
@@ -5074,12 +9597,12 @@ export const storyQuests = [
         "imageUrl": "/images/story-quests/sam-pam/page-10.webp?v=39534a748314",
         "audioUrl": "/audio/production/en-US/story_page/the-cat-can-nap-in-the-van-ae0877ef0f.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "Could the cat nap at home?",
+        "choicePrompt": "How else can the cat get off the map?",
         "skillTags": [
           "cat",
+          "van",
           "can",
-          "nap",
-          "van"
+          "nap"
         ],
         "choices": [
           {
@@ -5092,7 +9615,7 @@ export const storyQuests = [
           }
         ],
         "imageAlt": "The ginger cat rests in its carrier between the belted children in the van, with the yellow bag secured below and Dad driving.",
-        "replayPrompt": "Could the cat nap at home?",
+        "replayPrompt": "How else can the cat get off the map?",
         "endingTitle": "A nap on wheels"
       },
       {
@@ -5103,12 +9626,12 @@ export const storyQuests = [
         "imageUrl": "/images/story-quests/sam-pam/page-09.webp?v=29e32d4963f4",
         "audioUrl": "/audio/production/en-US/story_page/the-cat-can-nap-on-the-mat-6b0ffa3ccc.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "Can the cat nap in the van?",
+        "choicePrompt": "What if Pam pats the cat?",
         "skillTags": [
           "cat",
+          "mat",
           "can",
-          "nap",
-          "mat"
+          "nap"
         ],
         "choices": [
           {
@@ -5121,8 +9644,36 @@ export const storyQuests = [
           }
         ],
         "imageAlt": "The cat curls up on the red mat in the home garden while Sam and Pam sit beside the packed yellow bag and their recovered map.",
-        "replayPrompt": "Can the cat nap in the van?",
+        "replayPrompt": "What if Pam pats the cat?",
         "endingTitle": "A nap on the mat"
+      },
+      {
+        "id": "page-jam",
+        "skillTags": [
+          "Sam",
+          "Pam",
+          "jam"
+        ],
+        "text": [
+          "Sam has jam. Pam has jam."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/sam-has-jam-pam-has-jam-2f276e5e6e.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/sam-pam/page-jam.webp?v=2aef36b47b4f",
+        "imageAlt": "Dad, Sam and Pam share jam on bread at the picnic table. The cat naps on the red mat beside them.",
+        "endingTitle": "Jam for two",
+        "replayPrompt": "What if Sam taps the mat?",
+        "choicePrompt": "What if Sam taps the mat?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "page-01"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ]
       }
     ],
     "shortTitle": "Sam and Pam",
@@ -5191,27 +9742,33 @@ export const storyQuests = [
       "spokenSupportWordsOutsideStoryCode": [
         "again",
         "by",
+        "else",
         "finish",
         "for",
         "get",
         "go",
         "how",
+        "if",
         "it",
         "just",
         "next",
+        "off",
         "or",
+        "pats",
         "read",
         "sits",
         "stay",
+        "taps",
         "their",
         "they",
         "time",
         "to",
+        "what",
         "when",
         "will"
       ]
     },
-    "contentRevision": "2026-09-29-story-quests-v2"
+    "contentRevision": "2026-12-12-branching-1"
   },
   {
     "id": "mp_ra_a_01_muddy_splashy_missing_hat",
@@ -5219,7 +9776,7 @@ export const storyQuests = [
     "level": "A",
     "ageRange": "Ages 4-5",
     "adventureType": "Reading Adventure",
-    "skillFocus": "Read a repeated search sentence; connect a find with cleaning and returning an object.",
+    "skillFocus": "Use a false find to solve the next problem. Track a wet hat through drying and return.",
     "cycleFocus": "guided_reading_level_a_story_choice",
     "characters": [
       "Muddy",
@@ -5309,7 +9866,8 @@ export const storyQuests = [
               ]
             }
           ]
-        }
+        },
+        "motion": "hat"
       },
       {
         "id": "p02_muddy",
@@ -5321,8 +9879,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "muddy",
-          "mud"
+          "mud",
+          "muddy"
         ],
         "choices": [
           {
@@ -5342,8 +9900,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "stick",
-          "hat"
+          "hat",
+          "stick"
         ],
         "choices": [
           {
@@ -5363,8 +9921,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "muddy",
-          "hat"
+          "hat",
+          "muddy"
         ],
         "choices": [
           {
@@ -5384,17 +9942,160 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "washes",
+          "hat",
           "mud",
-          "hat"
+          "washes"
         ],
         "choices": [
           {
             "label": "Next",
-            "nextPageId": "p07_dry_hat"
+            "nextPageId": "p06_clean_stick"
           }
         ],
         "imageAlt": "Splashy rinses Clucky's hat in the pond while Muddy holds it steady; the mud washes away."
+      },
+      {
+        "id": "p06_clean_stick",
+        "skillTags": [
+          "muddy",
+          "stick"
+        ],
+        "text": [
+          "Muddy rinses the stick."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/muddy-rinses-the-stick-c6871cc35c.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/hat/p06_clean_stick.webp?v=646c5e274f17",
+        "imageAlt": "Muddy dips the forked red-brown stick into the clear pond. Splashy holds the clean wet hat on the grassy bank.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p07_stick_hat"
+          }
+        ]
+      },
+      {
+        "id": "p07_stick_hat",
+        "skillTags": [
+          "hat",
+          "wet",
+          "stick"
+        ],
+        "text": [
+          "The stick holds the wet hat."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/the-stick-holds-the-wet-hat-8ed79946c2.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/hat/p07_stick_hat.webp?v=baade07b6c60",
+        "imageAlt": "The clean red hat drips on the upright forked stick beside the pond. Muddy and Splashy watch a falling drop.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p07_clucky_muddy_hat"
+          }
+        ]
+      },
+      {
+        "id": "p07_clucky_muddy_hat",
+        "text": [
+          "Clucky takes the dry hat."
+        ],
+        "imageUrl": "/images/story-quests/meadow-pals/muddy-splashy-hat/p07_clucky_muddy_hat.webp?v=f25cea556fcd",
+        "audioUrl": "/audio/production/en-US/story_page/clucky-takes-the-dry-hat-00b9592674.mp3",
+        "narrationNeedsRebuild": false,
+        "choicePrompt": "What can Clucky do?",
+        "skillTags": [
+          "hat"
+        ],
+        "choices": [
+          {
+            "label": "Hang up the hat",
+            "nextPageId": "p09_hat_stand"
+          },
+          {
+            "label": "Let Muddy try",
+            "nextPageId": "p09_fancy_muddy_ending"
+          }
+        ],
+        "imageAlt": "Clucky receives the clean dry hat from Muddy and Splashy beside the barn.",
+        "play": {
+          "prompt": "Look at the hat now.",
+          "actions": [
+            {
+              "label": "Check for drops",
+              "reveal": "No more drops. The hat is ready to wear.",
+              "icon": "look",
+              "target": [
+                40,
+                57
+              ]
+            },
+            {
+              "label": "Check Muddy's ears",
+              "reveal": "That big red brim might cover Muddy's ears!",
+              "icon": "look",
+              "target": [
+                24,
+                43
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "p09_hat_stand",
+        "skillTags": [
+          "hat"
+        ],
+        "text": [
+          "Clucky has a hat stand!"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/clucky-has-a-hat-stand-a875db3920.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/hat/p09_hat_stand.webp?v=4dae488e4918",
+        "imageAlt": "Clucky hangs the dry red hat on the clean forked stick in the grass beside the barn as Muddy and Splashy watch.",
+        "endingTitle": "A stand for the hat",
+        "replayPrompt": "What is floating in the pond?",
+        "choicePrompt": "What is floating in the pond?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ]
+      },
+      {
+        "id": "p09_fancy_muddy_ending",
+        "text": [
+          "Clucky lets Muddy wear the hat."
+        ],
+        "imageUrl": "/images/story-quests/meadow-pals/muddy-splashy-hat/p09_fancy_muddy_ending.webp?v=6a0ee2431e1c",
+        "audioUrl": "/audio/production/en-US/story_page/clucky-lets-muddy-wear-the-hat-cc5a8d1986.mp3",
+        "narrationNeedsRebuild": false,
+        "choicePrompt": "What could Splashy find in the pond?",
+        "skillTags": [
+          "hat",
+          "muddy"
+        ],
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ],
+        "imageAlt": "Muddy wears the clean hat with Clucky's welcoming wing gesture while Splashy watches.",
+        "replayPrompt": "What could Splashy find in the pond?",
+        "endingTitle": "Muddy tries it on"
       },
       {
         "id": "p02_splashy",
@@ -5426,8 +10127,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "leaf",
-          "hat"
+          "hat",
+          "leaf"
         ],
         "choices": [
           {
@@ -5447,8 +10148,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "wet",
-          "hat"
+          "hat",
+          "wet"
         ],
         "choices": [
           {
@@ -5468,14 +10169,14 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "fans",
+          "hat",
           "wet",
-          "hat"
+          "fans"
         ],
         "choices": [
           {
             "label": "Next",
-            "nextPageId": "p07_clucky_muddy_hat"
+            "nextPageId": "p06_brim"
           }
         ],
         "imageAlt": "Splashy fans the clean wet hat with spread wings while Muddy watches.",
@@ -5504,51 +10205,93 @@ export const storyQuests = [
         }
       },
       {
-        "id": "p07_clucky_muddy_hat",
-        "text": [
-          "Clucky takes the dry hat."
-        ],
-        "imageUrl": "/images/story-quests/meadow-pals/muddy-splashy-hat/p07_clucky_muddy_hat.webp?v=f25cea556fcd",
-        "audioUrl": "/audio/production/en-US/story_page/clucky-takes-the-dry-hat-00b9592674.mp3",
-        "narrationNeedsRebuild": false,
-        "choicePrompt": "Who gets to wear the hat?",
+        "id": "p06_brim",
         "skillTags": [
-          "hat"
+          "brim",
+          "drips"
         ],
+        "text": [
+          "Drip! Drip! The brim still drips."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/drip-drip-the-brim-still-drips-ccf50a22e5.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/hat/p06_brim.webp?v=c936d25bf46e",
+        "imageAlt": "Water drips from each side of the red hat on the stool. Splashy spots the red leaf floating by the bank.",
+        "choicePrompt": "",
         "choices": [
           {
-            "label": "Clucky wears the hat",
-            "nextPageId": "p09_pond_ending"
-          },
-          {
-            "label": "Muddy wears the hat",
-            "nextPageId": "p09_fancy_muddy_ending"
+            "label": "Next",
+            "nextPageId": "p07_fan_leaf"
           }
         ],
-        "imageAlt": "Clucky receives the clean dry hat from Muddy and Splashy beside the barn.",
         "play": {
-          "prompt": "Look at the hat now.",
+          "prompt": "What could help the hat dry?",
           "actions": [
             {
-              "label": "Check for drops",
-              "reveal": "No more drops. The hat is ready to wear.",
+              "label": "Count the drips",
+              "reveal": "Both sides of the brim are dripping.",
               "icon": "look",
               "target": [
-                40,
-                57
+                60,
+                72
               ]
             },
             {
-              "label": "Check Muddy's ears",
-              "reveal": "That big red brim might cover Muddy's ears!",
-              "icon": "look",
+              "label": "Find the leaf",
+              "reveal": "That wide leaf could make a fan!",
+              "icon": "help",
               "target": [
-                24,
-                43
+                74,
+                84
               ]
             }
           ]
         }
+      },
+      {
+        "id": "p07_fan_leaf",
+        "skillTags": [
+          "leaf",
+          "fans"
+        ],
+        "text": [
+          "Splashy fans it with the leaf."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/splashy-fans-it-with-the-leaf-9ed12f0877.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/hat/p07_fan_leaf.webp?v=f660ccc3a7f6",
+        "imageAlt": "Splashy sweeps the red leaf like a fan beside the hat on its stool as the last droplets fly away.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p08_clucky_leaf"
+          }
+        ]
+      },
+      {
+        "id": "p08_clucky_leaf",
+        "skillTags": [
+          "hat"
+        ],
+        "text": [
+          "Clucky takes the dry hat."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/clucky-takes-the-dry-hat-00b9592674.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/hat/p08_clucky_leaf.webp?v=7b2c0dfb0598",
+        "imageAlt": "Clucky takes the dry hat from the stool beside the pond. Splashy holds the red leaf as Muddy looks on.",
+        "choicePrompt": "What can Splashy do?",
+        "choices": [
+          {
+            "label": "Jump in the pond",
+            "nextPageId": "p09_pond_ending"
+          },
+          {
+            "label": "Wear the leaf",
+            "nextPageId": "p09_leaf_hat"
+          }
+        ]
       },
       {
         "id": "p09_pond_ending",
@@ -5558,7 +10301,7 @@ export const storyQuests = [
         "imageUrl": "/images/story-quests/meadow-pals/muddy-splashy-hat/p09_pond_ending.webp?v=cec401ebdd46",
         "audioUrl": "/audio/production/en-US/story_page/clucky-wears-it-splashy-splashes-d0d413b886.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "How would the hat look on Muddy?",
+        "choicePrompt": "What is hiding in the mud?",
         "skillTags": [
           "wears",
           "splashes"
@@ -5574,22 +10317,25 @@ export const storyQuests = [
           }
         ],
         "imageAlt": "Clucky wears her clean red hat while Splashy splashes in the pond and Muddy watches.",
-        "replayPrompt": "How would the hat look on Muddy?",
+        "replayPrompt": "What is hiding in the mud?",
         "endingTitle": "A hat and a splash"
       },
       {
-        "id": "p09_fancy_muddy_ending",
-        "text": [
-          "Clucky lets Muddy wear the hat."
-        ],
-        "imageUrl": "/images/story-quests/meadow-pals/muddy-splashy-hat/p09_fancy_muddy_ending.webp?v=6a0ee2431e1c",
-        "audioUrl": "/audio/production/en-US/story_page/clucky-lets-muddy-wear-the-hat-cc5a8d1986.mp3",
-        "narrationNeedsRebuild": false,
-        "choicePrompt": "What if Clucky wears it?",
+        "id": "p09_leaf_hat",
         "skillTags": [
-          "muddy",
-          "hat"
+          "leaf",
+          "wears"
         ],
+        "text": [
+          "Splashy wears the leaf!"
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/splashy-wears-the-leaf-fd439d4ee0.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/hat/p09_leaf_hat.webp?v=8617b54e598d",
+        "imageAlt": "Splashy balances the broad red leaf like a hat. Clucky wears the real dry red hat beside the pond. Muddy watches.",
+        "endingTitle": "A hat for Splashy",
+        "replayPrompt": "What could Muddy make with a stick?",
+        "choicePrompt": "What could Muddy make with a stick?",
         "choices": [
           {
             "label": "Read again",
@@ -5599,16 +10345,13 @@ export const storyQuests = [
             "label": "Finish",
             "nextPageId": "end"
           }
-        ],
-        "imageAlt": "Muddy wears the clean hat with Clucky's welcoming wing gesture while Splashy watches.",
-        "replayPrompt": "What if Clucky wears it?",
-        "endingTitle": "Muddy tries it on"
+        ]
       }
     ],
     "shortTitle": "The Missing Hat",
     "childSynopsis": "Where did Clucky’s red hat go?",
     "hook": "Clucky's red hat blows away. Where should Muddy and Splashy look?",
-    "contentRevision": "2026-12-12-story-choices"
+    "contentRevision": "2026-12-12-branching-1"
   },
   {
     "id": "mp_ra_a_02_shy_cuddly_quiet_adventure",
@@ -5616,7 +10359,7 @@ export const storyQuests = [
     "level": "A",
     "ageRange": "Ages 4-5",
     "adventureType": "Reading Adventure",
-    "skillFocus": "Read concrete actions and track how giving space changes a meeting.",
+    "skillFocus": "Follow Shy’s lead. Notice matched gestures and how Cuddly leaves room.",
     "cycleFocus": "guided_reading_level_a_story_choice",
     "characters": [
       "Shy",
@@ -5699,7 +10442,7 @@ export const storyQuests = [
               "icon": "look",
               "target": [
                 31,
-                73
+                66
               ]
             },
             {
@@ -5785,19 +10528,19 @@ export const storyQuests = [
         "imageUrl": "/images/story-quests/meadow-pals/shy-cuddly-quiet/p07_tree_under.webp?v=8c7e7b498a4b",
         "audioUrl": "/audio/production/en-US/story_page/shy-sits-and-cuddly-waits-nearby-e1b2440aad.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "How does Shy say hello?",
+        "choicePrompt": "How will Shy say hello?",
         "skillTags": [
           "sits",
           "nearby"
         ],
         "choices": [
           {
-            "label": "Lean in and hug",
-            "nextPageId": "p08_tree_hug"
+            "label": "Take one step",
+            "nextPageId": "p06_step"
           },
           {
-            "label": "Sit a little apart",
-            "nextPageId": "p08_tree_purr"
+            "label": "Wave from here",
+            "nextPageId": "p06_wave"
           }
         ],
         "imageAlt": "Shy and Cuddly sit on the grass with a clear gap between them.",
@@ -5826,6 +10569,52 @@ export const storyQuests = [
         }
       },
       {
+        "id": "p06_step",
+        "skillTags": [
+          "one",
+          "step"
+        ],
+        "text": [
+          "Shy takes one small step."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/shy-takes-one-small-step-166933f23a.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/quiet/p06_step.webp?v=5f976f3e998a",
+        "imageAlt": "Shy takes one small step toward Cuddly under the tree. Cuddly stays seated with paws down.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p07_wait"
+          }
+        ]
+      },
+      {
+        "id": "p07_wait",
+        "skillTags": [
+          "stops",
+          "waits"
+        ],
+        "text": [
+          "Shy stops. Cuddly waits."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/shy-stops-cuddly-waits-3ff980ccf6.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/quiet/p07_wait.webp?v=331b42fb292e",
+        "imageAlt": "Shy pauses with a little space still between them. Cuddly waits with both front paws on the grass.",
+        "choicePrompt": "What would Shy like?",
+        "choices": [
+          {
+            "label": "Lean in and hug",
+            "nextPageId": "p08_tree_hug"
+          },
+          {
+            "label": "Sit a little apart",
+            "nextPageId": "p08_tree_purr"
+          }
+        ]
+      },
+      {
         "id": "p08_tree_hug",
         "text": [
           "Shy leans in for a hug."
@@ -5833,7 +10622,7 @@ export const storyQuests = [
         "imageUrl": "/images/story-quests/meadow-pals/shy-cuddly-quiet/p08_tree_hug.webp?v=dd7b6ff81f27",
         "audioUrl": "/audio/production/en-US/story_page/shy-leans-in-for-a-hug-501e09770a.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "Could they sit a little apart?",
+        "choicePrompt": "Could Shy wave instead?",
         "skillTags": [
           "hug"
         ],
@@ -5848,7 +10637,7 @@ export const storyQuests = [
           }
         ],
         "imageAlt": "Shy leans willingly into a gentle hug with Cuddly beneath the tree.",
-        "replayPrompt": "Could they sit a little apart?",
+        "replayPrompt": "Could Shy wave instead?",
         "endingTitle": "A hug from Shy"
       },
       {
@@ -5859,7 +10648,7 @@ export const storyQuests = [
         "imageUrl": "/images/story-quests/meadow-pals/shy-cuddly-quiet/p08_tree_purr.webp?v=016e6ab615b8",
         "audioUrl": "/audio/production/en-US/story_page/shy-rests-cuddly-rests-nearby-4f91372ee9.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "Could Shy lean in for a hug?",
+        "choicePrompt": "Could Shy wave instead?",
         "skillTags": [
           "rests",
           "nearby"
@@ -5875,14 +10664,107 @@ export const storyQuests = [
           }
         ],
         "imageAlt": "Shy sits comfortably apart from the curled-up Cuddly on the grass, with open space between them.",
-        "replayPrompt": "Could Shy lean in for a hug?",
+        "replayPrompt": "Could Shy wave instead?",
         "endingTitle": "Room under the tree"
+      },
+      {
+        "id": "p06_wave",
+        "skillTags": [
+          "lifts",
+          "paw"
+        ],
+        "text": [
+          "Shy lifts one paw."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/shy-lifts-one-paw-9dedadd134.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/quiet/p06_wave.webp?v=941f2d04e007",
+        "imageAlt": "Shy lifts one pink paw toward Cuddly from across a patch of yellow sunlight. Cuddly sits still.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p07_wave"
+          }
+        ],
+        "play": {
+          "prompt": "Whose turn is it now?",
+          "actions": [
+            {
+              "label": "Wave with Shy",
+              "reveal": "One small wave can say hello.",
+              "icon": "move",
+              "target": [
+                28,
+                63
+              ]
+            },
+            {
+              "label": "Wait for Cuddly",
+              "reveal": "Shy has waved. Will Cuddly wave back?",
+              "icon": "wait",
+              "target": [
+                70,
+                75
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "p07_wave",
+        "skillTags": [
+          "paw",
+          "too"
+        ],
+        "text": [
+          "Cuddly lifts one paw too."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/cuddly-lifts-one-paw-too-6048c21b19.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/quiet/p07_wave.webp?v=d86459a6a233",
+        "imageAlt": "From the far side of the patch of sunlight, Cuddly raises a paw to match Shy. Both stay in place.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p08_wave"
+          }
+        ],
+        "motion": "wave"
+      },
+      {
+        "id": "p08_wave",
+        "skillTags": [
+          "two",
+          "waves"
+        ],
+        "text": [
+          "Two waves. Not a sound."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/two-waves-not-a-sound-a75d251eed.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/quiet/p08_wave.webp?v=973fb58dcbe3",
+        "imageAlt": "Shy and Cuddly wave at one another across a sunlit patch of grass under the oak, a wide space between them.",
+        "endingTitle": "A quiet wave",
+        "replayPrompt": "What if Shy takes one small step?",
+        "choicePrompt": "What if Shy takes one small step?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ]
       }
     ],
     "shortTitle": "A Quiet Hello",
     "childSynopsis": "Help Shy find a quiet way to meet.",
     "hook": "Cuddly's big hello is too loud, so Shy chooses a quieter way to meet.",
-    "contentRevision": "2026-09-29-story-quests-v2"
+    "contentRevision": "2026-12-12-branching-1"
   },
   {
     "id": "mp_ra_a_03_bouncy_speedy_fast_map",
@@ -5890,7 +10772,7 @@ export const storyQuests = [
     "level": "A",
     "ageRange": "Ages 4-5",
     "adventureType": "Reading Adventure",
-    "skillFocus": "Connect a map with visible landmarks; compare two ways to solve one problem.",
+    "skillFocus": "Compare landmarks from above and below. Connect a clue to an action on the map.",
     "cycleFocus": "guided_reading_level_a_story_choice",
     "characters": [
       "Bouncy",
@@ -5966,8 +10848,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "runs",
-          "map"
+          "map",
+          "runs"
         ],
         "choices": [
           {
@@ -5987,8 +10869,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "wind",
-          "map"
+          "map",
+          "wind"
         ],
         "choices": [
           {
@@ -6008,8 +10890,8 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "How can they catch it?",
         "skillTags": [
-          "jumps",
           "map",
+          "jumps",
           "higher"
         ],
         "choices": [
@@ -6045,7 +10927,8 @@ export const storyQuests = [
               ]
             }
           ]
-        }
+        },
+        "motion": "map"
       },
       {
         "id": "p02_bouncy",
@@ -6063,31 +10946,30 @@ export const storyQuests = [
         "choices": [
           {
             "label": "Next",
-            "nextPageId": "p05_speedy_waits"
+            "nextPageId": "p06_treetop"
           }
         ],
         "imageAlt": "Bouncy stretches both spring legs in a high jump and catches the map while Speedy waits below."
       },
       {
-        "id": "p04_map_caught",
-        "text": [
-          "Speedy runs. Snap! He catches it!"
-        ],
-        "imageUrl": "/images/story-quests/meadow-pals/bouncy-speedy-map/p04_map_caught.webp?v=d33b135395e0",
-        "audioUrl": "/audio/production/en-US/story_page/speedy-runs-snap-he-catches-it-8caeecf1ff.mp3",
-        "narrationNeedsRebuild": false,
-        "choicePrompt": "",
+        "id": "p06_treetop",
         "skillTags": [
-          "runs",
-          "catches"
+          "tree"
         ],
+        "text": [
+          "Bouncy spots the big tree."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/bouncy-spots-the-big-tree-e51ef7e5d1.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/map/p06_treetop.webp?v=9d4a0b5ab6f0",
+        "imageAlt": "Holding the recovered map high above the path, Bouncy looks across the pond toward the tall oak. Speedy looks up from below.",
+        "choicePrompt": "",
         "choices": [
           {
             "label": "Next",
             "nextPageId": "p05_speedy_waits"
           }
-        ],
-        "imageAlt": "Speedy catches the falling map in his mouth farther along the path as Bouncy arrives behind."
+        ]
       },
       {
         "id": "p05_speedy_waits",
@@ -6207,7 +11089,7 @@ export const storyQuests = [
         "imageUrl": "/images/story-quests/meadow-pals/bouncy-speedy-map/p09_tiny_snack_ending.webp?v=c05def4849c0",
         "audioUrl": "/audio/production/en-US/story_page/tiny-shares-red-berries-with-them-3e267ba477.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "What if they take the map home?",
+        "choicePrompt": "Can Speedy run faster than the wind?",
         "skillTags": [
           "berries"
         ],
@@ -6222,7 +11104,7 @@ export const storyQuests = [
           }
         ],
         "imageAlt": "Tiny offers the red berries to Bouncy and Speedy under the oak, with the recovered map open beside them.",
-        "replayPrompt": "What if they take the map home?",
+        "replayPrompt": "Can Speedy run faster than the wind?",
         "endingTitle": "Berries at the big tree"
       },
       {
@@ -6233,7 +11115,7 @@ export const storyQuests = [
         "imageUrl": "/images/story-quests/meadow-pals/bouncy-speedy-map/p09_home_ending.webp?v=b64dd25db26d",
         "audioUrl": "/audio/production/en-US/story_page/the-map-leads-them-home-e4bc0ba3c3.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "What if they stop for berries?",
+        "choicePrompt": "What if Speedy runs ahead?",
         "skillTags": [
           "map",
           "home"
@@ -6249,14 +11131,195 @@ export const storyQuests = [
           }
         ],
         "imageAlt": "Bouncy and Speedy arrive back at the same barn gate using their recovered map.",
-        "replayPrompt": "What if they stop for berries?",
+        "replayPrompt": "What if Speedy runs ahead?",
         "endingTitle": "Home with the map"
+      },
+      {
+        "id": "p04_map_caught",
+        "text": [
+          "Speedy runs. Snap! He catches it!"
+        ],
+        "imageUrl": "/images/story-quests/meadow-pals/bouncy-speedy-map/p04_map_caught.webp?v=d33b135395e0",
+        "audioUrl": "/audio/production/en-US/story_page/speedy-runs-snap-he-catches-it-8caeecf1ff.mp3",
+        "narrationNeedsRebuild": false,
+        "choicePrompt": "",
+        "skillTags": [
+          "runs",
+          "catches"
+        ],
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p06_gap"
+          }
+        ],
+        "imageAlt": "Speedy catches the falling map in his mouth farther along the path as Bouncy arrives behind."
+      },
+      {
+        "id": "p06_gap",
+        "skillTags": [
+          "gap"
+        ],
+        "text": [
+          "Speedy spots a gap."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/speedy-spots-a-gap-77a0578869.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/map/p06_gap.webp?v=6fab9c33239a",
+        "imageAlt": "Speedy holds the recovered map in his mouth beside an opening in the fence by the red barn. The oak is visible through the gap.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p07_gap_map"
+          }
+        ]
+      },
+      {
+        "id": "p07_gap_map",
+        "skillTags": [
+          "map"
+        ],
+        "text": [
+          "They spread out the map."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/they-spread-out-the-map-c22edd7ec7.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/map/p07_gap_map.webp?v=ebda63777f55",
+        "imageAlt": "Speedy and Bouncy spread the recovered map on the path beside the gap in the fence. The barn, pond and oak appear on the map.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p08_gap_barn"
+          }
+        ],
+        "play": {
+          "prompt": "What is missing from the map?",
+          "actions": [
+            {
+              "label": "Find the barn",
+              "reveal": "There is the barn. Where is the gap?",
+              "icon": "look",
+              "target": [
+                37,
+                80
+              ]
+            },
+            {
+              "label": "Trace a shortcut",
+              "reveal": "The gap could save them a long walk.",
+              "icon": "move",
+              "target": [
+                52,
+                43
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "p08_gap_barn",
+        "skillTags": [
+          "gap"
+        ],
+        "text": [
+          "They slip through the gap."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/they-slip-through-the-gap-f1cf3441a4.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/map/p08_gap_barn.webp?v=485ec07eb89b",
+        "imageAlt": "Speedy trots through the gap in the fence. Bouncy follows with the map. The red barn is behind them.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p09_gap_tree"
+          }
+        ]
+      },
+      {
+        "id": "p09_gap_tree",
+        "skillTags": [
+          "tree"
+        ],
+        "text": [
+          "Tiny waves from the tree."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/tiny-waves-from-the-tree-1663dd58c3.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/map/p09_gap_tree.webp?v=2a0678c3e867",
+        "imageAlt": "Tiny waves at Speedy and Bouncy beside the oak. They have the map, and the opening in the fence is visible behind them.",
+        "choicePrompt": "How can Tiny help?",
+        "choices": [
+          {
+            "label": "Mark the gap",
+            "nextPageId": "p10_mark"
+          },
+          {
+            "label": "Lead them home",
+            "nextPageId": "p10_tiny_ride"
+          }
+        ]
+      },
+      {
+        "id": "p10_mark",
+        "skillTags": [
+          "marks",
+          "gap"
+        ],
+        "text": [
+          "Tiny marks the gap."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/tiny-marks-the-gap-ba3e13d186.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/map/p10_mark.webp?v=920c86d250f1",
+        "imageAlt": "Tiny draws a small route mark beside the barn on the spread map. Bouncy and Speedy look down at the new shortcut.",
+        "endingTitle": "A new shortcut",
+        "replayPrompt": "What could Bouncy see from up high?",
+        "choicePrompt": "What could Bouncy see from up high?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ]
+      },
+      {
+        "id": "p10_tiny_ride",
+        "skillTags": [
+          "home"
+        ],
+        "text": [
+          "Tiny rides home on Speedy."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/tiny-rides-home-on-speedy-c619e080f4.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/map/p10_tiny_ride.webp?v=b7e69aef6c87",
+        "imageAlt": "Tiny rides on Speedy’s back and points through the gap toward the red barn. Bouncy follows with the map.",
+        "endingTitle": "A ride home",
+        "replayPrompt": "How high can Bouncy jump?",
+        "choicePrompt": "How high can Bouncy jump?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ]
       }
     ],
     "shortTitle": "The Flying Map",
     "childSynopsis": "Their map blows away. Where is Tiny?",
     "hook": "Their map blows away before they can find Tiny at the big tree.",
-    "contentRevision": "2026-12-12-story-choices"
+    "contentRevision": "2026-12-12-branching-1"
   },
   {
     "id": "mp_ra_a_04_brave_tiny_big_little_rescue",
@@ -6264,7 +11327,7 @@ export const storyQuests = [
     "level": "A",
     "ageRange": "Ages 4-5",
     "adventureType": "Reading Adventure",
-    "skillFocus": "Follow a goal, a failed attempt and a practical rescue using in, out and up.",
+    "skillFocus": "Follow the hat and its owner. Use the thread again to lift the hat or roll it to a friend.",
     "cycleFocus": "guided_reading_level_a_story_choice",
     "characters": [
       "Brave",
@@ -6290,7 +11353,6 @@ export const storyQuests = [
       "and",
       "in",
       "up",
-      "with",
       "to"
     ],
     "hfw": [
@@ -6299,7 +11361,6 @@ export const storyQuests = [
       "and",
       "in",
       "up",
-      "with",
       "to"
     ],
     "mediaFolder": "brave-tiny-rescue",
@@ -6451,7 +11512,11 @@ export const storyQuests = [
             {
               "label": "Check the rope",
               "reveal": "Tiny can lower the rope right down to Brave.",
-              "icon": "help"
+              "icon": "help",
+              "target": [
+                69,
+                53
+              ]
             }
           ]
         }
@@ -6466,8 +11531,7 @@ export const storyQuests = [
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
-          "tips",
-          "pot"
+          "tips"
         ],
         "choices": [
           {
@@ -6478,53 +11542,12 @@ export const storyQuests = [
         "imageAlt": "Woolly gently tips the pot onto the hay while Brave walks out carrying the red hat, with Tiny beside them."
       },
       {
-        "id": "p06_tiny_helps",
-        "text": [
-          "Tiny drops a rope to Brave."
-        ],
-        "imageUrl": "/images/story-quests/meadow-pals/brave-tiny-rescue/p06_tiny_helps.webp?v=ce5500d7ba79",
-        "audioUrl": "/audio/production/en-US/story_page/tiny-drops-a-rope-to-brave-d9b4ae15e6.mp3",
-        "narrationNeedsRebuild": false,
-        "choicePrompt": "",
-        "skillTags": [
-          "rope"
-        ],
-        "choices": [
-          {
-            "label": "Next",
-            "nextPageId": "p04_tiny_in_pot"
-          }
-        ],
-        "imageAlt": "Tiny lowers a tan rope into the pot to Brave; the other end is securely tied around the nearby fence post."
-      },
-      {
-        "id": "p04_tiny_in_pot",
-        "text": [
-          "Brave climbs up with the hat."
-        ],
-        "imageUrl": "/images/story-quests/meadow-pals/brave-tiny-rescue/p04_tiny_in_pot.webp?v=6ded594a9e5f",
-        "audioUrl": "/audio/production/en-US/story_page/brave-climbs-up-with-the-hat-4e1889791c.mp3",
-        "narrationNeedsRebuild": false,
-        "choicePrompt": "",
-        "skillTags": [
-          "climbs",
-          "hat"
-        ],
-        "choices": [
-          {
-            "label": "Next",
-            "nextPageId": "p05_hat_found"
-          }
-        ],
-        "imageAlt": "Brave climbs the anchored rope out of the pot while holding the red hat, and Tiny guides the rope from outside."
-      },
-      {
         "id": "p05_hat_found",
         "text": [
-          "Brave gives Tiny the hat."
+          "Brave rolls the hat to Tiny."
         ],
-        "imageUrl": "/images/story-quests/meadow-pals/brave-tiny-rescue/p05_hat_found.webp?v=cc4495c75a9d",
-        "audioUrl": "/audio/production/en-US/story_page/brave-gives-tiny-the-hat-307ba91b4f.mp3",
+        "imageUrl": "/images/story-quests/expanded/meadow/rescue/p05_hat_found.webp?v=9d31fa63dccf",
+        "audioUrl": "/audio/production/en-US/story_page/brave-rolls-the-hat-to-tiny-031151186d.mp3",
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
@@ -6536,7 +11559,7 @@ export const storyQuests = [
             "nextPageId": "p07_clucky_happy"
           }
         ],
-        "imageAlt": "Brave passes the recovered red hat to Tiny in the open grass beside Clucky."
+        "imageAlt": "Brave rolls the recovered red hat on its brim across the hay. Tiny catches it beside the tipped pot."
       },
       {
         "id": "p07_clucky_happy",
@@ -6589,7 +11612,7 @@ export const storyQuests = [
         "imageUrl": "/images/story-quests/meadow-pals/brave-tiny-rescue/p09_fancy_brave_ending.webp?v=79a54a24a6ef",
         "audioUrl": "/audio/production/en-US/story_page/two-red-feathers-for-two-friends-abd866235f.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "What if Brave tries on the hat?",
+        "choicePrompt": "Could Brave climb out on a rope?",
         "skillTags": [
           "feathers"
         ],
@@ -6604,7 +11627,7 @@ export const storyQuests = [
           }
         ],
         "imageAlt": "Clucky wears her returned hat and offers one red feather to Brave and one to Tiny.",
-        "replayPrompt": "What if Brave tries on the hat?",
+        "replayPrompt": "Could Brave climb out on a rope?",
         "endingTitle": "A pair of feathers"
       },
       {
@@ -6615,7 +11638,7 @@ export const storyQuests = [
         "imageUrl": "/images/story-quests/meadow-pals/brave-tiny-rescue/p06_hat_on_brave.webp?v=d627fa12dfeb",
         "audioUrl": "/audio/production/en-US/story_page/clucky-lets-brave-try-the-hat-76a7bf1e74.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "What if Clucky shares two feathers?",
+        "choicePrompt": "What could Tiny do with the rope?",
         "skillTags": [
           "hat"
         ],
@@ -6630,14 +11653,176 @@ export const storyQuests = [
           }
         ],
         "imageAlt": "Brave wears Clucky's oversized hat with permission while Clucky and Tiny enjoy the playful try-on.",
-        "replayPrompt": "What if Clucky shares two feathers?",
+        "replayPrompt": "What could Tiny do with the rope?",
         "endingTitle": "Brave in a big hat"
+      },
+      {
+        "id": "p06_tiny_helps",
+        "text": [
+          "Tiny drops a rope to Brave."
+        ],
+        "imageUrl": "/images/story-quests/meadow-pals/brave-tiny-rescue/p06_tiny_helps.webp?v=ce5500d7ba79",
+        "audioUrl": "/audio/production/en-US/story_page/tiny-drops-a-rope-to-brave-d9b4ae15e6.mp3",
+        "narrationNeedsRebuild": false,
+        "choicePrompt": "",
+        "skillTags": [
+          "rope"
+        ],
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p07_hat_up"
+          }
+        ],
+        "imageAlt": "Tiny lowers a tan rope into the pot to Brave; the other end is securely tied around the nearby fence post.",
+        "motion": "rope"
+      },
+      {
+        "id": "p07_hat_up",
+        "skillTags": [
+          "hat"
+        ],
+        "text": [
+          "Tiny pulls up the hat."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/tiny-pulls-up-the-hat-d156022057.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/rescue/p07_hat_up.webp?v=8e0419d5ddad",
+        "imageAlt": "From the crate Tiny pulls on the thin red thread tied to the hat. Brave is still in the pot beside the thick rope tied to the fence.",
+        "choicePrompt": "",
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p04_tiny_in_pot"
+          }
+        ],
+        "play": {
+          "prompt": "Which line is for Brave?",
+          "actions": [
+            {
+              "label": "Follow the thread",
+              "reveal": "The red thread lifts the hat.",
+              "icon": "touch",
+              "target": [
+                62,
+                39
+              ]
+            },
+            {
+              "label": "Follow the rope",
+              "reveal": "The thick rope goes to the fence.",
+              "icon": "look",
+              "target": [
+                83,
+                35
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "p04_tiny_in_pot",
+        "text": [
+          "Brave climbs up the rope."
+        ],
+        "imageUrl": "/images/story-quests/expanded/meadow/rescue/p04_tiny_in_pot.webp?v=198f92185a95",
+        "audioUrl": "/audio/production/en-US/story_page/brave-climbs-up-the-rope-2501cd801b.mp3",
+        "narrationNeedsRebuild": false,
+        "choicePrompt": "",
+        "skillTags": [
+          "rope",
+          "climbs"
+        ],
+        "choices": [
+          {
+            "label": "Next",
+            "nextPageId": "p09_rope_return"
+          }
+        ],
+        "imageAlt": "Brave grips the thick tan rope partway up the side of the pot. Tiny watches from the crate beside the red hat."
+      },
+      {
+        "id": "p09_rope_return",
+        "skillTags": [
+          "hat"
+        ],
+        "text": [
+          "Tiny gives Clucky the hat."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/tiny-gives-clucky-the-hat-e2206d123c.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/rescue/p09_rope_return.webp?v=c05b631c855f",
+        "imageAlt": "Tiny hands the red hat to Clucky from the crate. Brave stands free beside the upright pot and its rope.",
+        "choicePrompt": "What can Clucky share?",
+        "choices": [
+          {
+            "label": "Give two feathers",
+            "nextPageId": "p10_rope_feathers"
+          },
+          {
+            "label": "Lend the hat",
+            "nextPageId": "p10_share"
+          }
+        ]
+      },
+      {
+        "id": "p10_rope_feathers",
+        "skillTags": [
+          "pot",
+          "feathers"
+        ],
+        "text": [
+          "Two feathers mark the pot."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/two-feathers-mark-the-pot-a46842c08d.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/rescue/p10_rope_feathers.webp?v=a6a308037c2d",
+        "imageAlt": "Clucky wears her hat. Brave and Tiny tuck two red feathers into the rope at the rim of the upright pot.",
+        "endingTitle": "A feathery flag",
+        "replayPrompt": "What if Woolly tips the pot?",
+        "choicePrompt": "What if Woolly tips the pot?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ]
+      },
+      {
+        "id": "p10_share",
+        "skillTags": [
+          "hat"
+        ],
+        "text": [
+          "Brave and Tiny share the hat."
+        ],
+        "audioUrl": "/audio/production/en-US/story_page/brave-and-tiny-share-the-hat-ba5493a18c.mp3",
+        "narrationNeedsRebuild": false,
+        "imageUrl": "/images/story-quests/expanded/meadow/rescue/p10_share.webp?v=07374dc389d7",
+        "imageAlt": "Brave and Tiny peek out together beneath the oversized red hat beside the upright pot. Clucky looks down at them.",
+        "endingTitle": "Two under one hat",
+        "replayPrompt": "What if Woolly tips the pot?",
+        "choicePrompt": "What if Woolly tips the pot?",
+        "choices": [
+          {
+            "label": "Read again",
+            "nextPageId": "p01_start"
+          },
+          {
+            "label": "Finish",
+            "nextPageId": "end"
+          }
+        ]
       }
     ],
     "shortTitle": "The Little Rescue",
     "childSynopsis": "Brave falls into a flowerpot. Who can help?",
     "hook": "Brave falls into a flowerpot while helping Clucky find her hat.",
-    "contentRevision": "2026-12-12-story-choices"
+    "contentRevision": "2026-12-12-branching-1"
   }
 ];
 

@@ -6,6 +6,7 @@ import { LEARNING_PACE } from "../../../../utils/learningPace.js";
 import { speakWord } from "../../../../utils/learnGamesAudio.js";
 import { gameRandom } from "../../../../utils/gameReplay.js";
 import { useRecordedPracticeCue } from "../shared/useRecordedPracticeCue.js";
+import { buildingPicture } from "./phonicsBuildingPictures.js";
 import { WordPicture } from "./PhonicsPlayShared.jsx";
 import { useStageSnapshot, useResumeTransition } from "./phonicsSession.js";
 import { practiceEvidence } from "./phonicsPlayModel.js";
@@ -63,7 +64,7 @@ export function BlendWorkshopStage({ state, round, setRound, correct, setCorrect
   return <BuildingScene kind="family" difficulty={difficulty} prompt={heldTarget ? `${heldTarget} built!` : "Build the word"} instruction={`Tap a beginning. Keep the ${mission.rime} ending.`} target={target} paused={paused} progress={correct} total={state.total} canHear={canHear} replay={replay} feedback={wrong || (heldTarget ? `${onset} + ${mission.rime} = ${heldTarget}!` : `Which beginning joins ${mission.rime} to match the picture?`)} collection={discovered} solved={Boolean(heldTarget)} mistakes={hintMistakes}>
     {wrong && family.includes(onset + mission.rime) && <div className="pb-family-display">
       <div className="pb-family-object is-built">
-        <WordPicture word={onset + mission.rime} />
+        <WordPicture resolvePicture={buildingPicture} word={onset + mission.rime} />
         <strong>{onset + mission.rime}</strong>
       </div>
     </div>}

@@ -224,7 +224,7 @@ export function StudentStoryQuestsPage({
                         lastPlayed.current = card.id;
                         narration.stop();
                         setPlayingId(card.id);
-                      }} aria-label={`${card.state === "carry-on" ? "Continue" : "Open"} ${card.fullTitle}`}>
+                      }} aria-description={card.returnNote || undefined} aria-label={`${card.state === "carry-on" ? "Continue" : "Open"} ${card.fullTitle}`}>
                       <span className="kg-quest-art">
                         <img
                           src={card.art}
@@ -241,7 +241,7 @@ export function StudentStoryQuestsPage({
                       </span>
                       <span className="kg-quest-foot">
                         <strong className="kg-quest-title">{card.title}</strong>
-                        <small className="kg-quest-note">{card.state === "carry-on" ? card.note : quests.find(quest => quest.id === card.id)?.childSynopsis || card.note}</small>
+                        <small className="kg-quest-note">{card.state === "carry-on" ? card.note : card.returnNote || quests.find(quest => quest.id === card.id)?.childSynopsis || card.note}</small>
                         {card.readingNote && <small className="kg-quest-reading-note">{card.readingNote}</small>}
                         {index === 0 && (
                           <small className="kg-quest-action" data-child-emphasis-cue="">
@@ -250,7 +250,7 @@ export function StudentStoryQuestsPage({
                         )}
                       </span>
                       </button>
-                      <button className="kg-quest-listen" type="button" aria-label={`Hear about ${card.fullTitle}`} onClick={() => narration.play(storyQuestInvitation(quests.find(quest => quest.id === card.id)))}><StoryQuestSpeaker /> <span className="kg-quest-synopsis-label">Hear this story</span></button>
+                      <button className="kg-quest-listen" type="button" aria-label={`Hear about ${card.fullTitle}`} onClick={() => narration.play(card.returnNote || storyQuestInvitation(quests.find(quest => quest.id === card.id)))}><StoryQuestSpeaker /> <span className="kg-quest-synopsis-label">Hear this story</span></button>
                     </article>
                   ))}
                 </div>

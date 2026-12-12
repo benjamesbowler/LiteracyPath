@@ -6,7 +6,7 @@ export const appVisualAssetReview = {
   "reviewedBy": "codex-direct-visual-audit",
   "status": "complete",
   "scope": {
-    "imageCount": 12862,
+    "imageCount": 13056,
     "sources": [
       "runtime-media-registry",
       "source-literals",
@@ -14,7 +14,7 @@ export const appVisualAssetReview = {
     ],
     "method": "Every displayable inventory path inspected in indexed full-aspect sheets; all book pages and covers compared in ordered sequences; flagged images opened natively. All repaired bytes checked against final visual receipts, all shared card derivatives independently re-reviewed. Retained held sources have separately verified current non-display purposes; no pixel approval.",
     "heldSourceCount": 458,
-    "directlyReviewedImageCount": 12404
+    "directlyReviewedImageCount": 12598
   },
   "assets": [
     {
@@ -44572,6 +44572,60 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-01"
     },
     {
+      "path": "/images/child-mode/reviewed/letter-garden/brand.webp",
+      "sha256": "82f679a1b23dd70887e6c854dcd7e0196f9f5c07e27aa784d2f0546d44a39e57",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/child-mode/reviewed/letter-garden/cars.webp",
+      "sha256": "574fe39d4faed06a47d6fd5c9ca1341d406b9b87ee7913b46f408655b2eb7286",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/child-mode/reviewed/letter-garden/damp.webp",
+      "sha256": "a4039fb28df98143b1fd68264ac37b5a2cc78871bb58fd83795a62c9e6514830",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/child-mode/reviewed/letter-garden/hide.webp",
+      "sha256": "bac86a3068d0972751cedff6b58c203e3918e869788250f8ae7006c473583d9e",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/child-mode/reviewed/letter-garden/hike.webp",
+      "sha256": "4b7fc9ccc0ad0a743bbe244426f3c83647ef6948f3c09f1d79448486ff2d2d49",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/child-mode/reviewed/letter-garden/hole.webp",
+      "sha256": "f88a92ce3f2423112cda984882446ee6c52e7ac242379ecf6d9cf77196645eaf",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/child-mode/reviewed/letter-garden/sharp.webp",
+      "sha256": "7fdaf975cfe777c6e77994c39f76acaaf47d72b08c693611f4e3c8c11ec2cca3",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/child-mode/reviewed/letter-garden/story.webp",
+      "sha256": "3f9b19b279678d961ebaf8264bffac89ab60c8bd629988836c4362bbe2f62e3c",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/child-mode/reviewed/letter-garden/strong.webp",
+      "sha256": "dc141d8be643dcb08f7bf4c039f6be0dcd2e132412dfa445d13fdf272d8e24d0",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/images/child-mode/reviewed/letter-leap/stump.webp",
       "sha256": "9678b7380fd8b85681c68293f9872eb9abe6cd465ff208d750b35f831c2b26fa",
       "status": "approved",
@@ -45320,6 +45374,12 @@ export const appVisualAssetReview = {
       "sha256": "82602e87b7d50fbf1bc4d3e84578d94b1be451655662b3fdffab7eaab7953344",
       "status": "approved",
       "reviewedAt": "2026-11-01"
+    },
+    {
+      "path": "/images/child-mode/vowel-teams/cake.png",
+      "sha256": "f21ab4909dddd021f1f3b43ec965b95c9dc9c0251cbf1375b5216844a7b128a7",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/images/child-mode/vowel-teams/home.webp",
@@ -67352,6 +67412,1164 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-01"
     },
     {
+      "path": "/images/story-quests/expanded/dino/berries/basket_sweep.webp",
+      "sha256": "d0c4a884c08e00dc21788776f9607da07a42f59dccb4a42a824755bc4b5a1dc3",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/berries/leaf_ramp.webp",
+      "sha256": "a790d96c02401b2911a3b103415d26ef71b6553359685d24533d1d34d4859aea",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/berries/quiet_load.webp",
+      "sha256": "1794b43183549acf8aeff8cda3085cff4fc119dc1043958233c38e087c07fca2",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/berries/quiet_pass_end.webp",
+      "sha256": "fd4008509c647ecf860badc0521b454258a82dd0b0fe258c8ee4d859633112f9",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/berries/quiet_pass.webp",
+      "sha256": "70cb97431e3e9aa25ac9e2ec8b5c5b9886adb2705ac52296f8d3d19f7dc7f1fa",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/berries/quiet_save.webp",
+      "sha256": "701af88811c74b65524839b46e1a86d72381b11d267f55681a06978a6de8c8ff",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/berries/ramp_ending.webp",
+      "sha256": "d2953212a7075344be87a9aaacb51b55c540ea00b188902266337a6760a12179",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/berries/ramp_picnic.webp",
+      "sha256": "d418ce285109156a75795f4f80b406bf6ae90938582585856a222b6dec6cd13b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/berries/ramp_rinse.webp",
+      "sha256": "49340027bb3dce8b1cf1a9fd616dec0675c4972e95262fcf3c405665069fdba1",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/nap/base_stone.webp",
+      "sha256": "ee333e6241c1b2032ce6bea820cb39da557c662bafb02b351d9497974b25471e",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/nap/dry_chin.webp",
+      "sha256": "c76240c56e559416b06439d11689559073ff58ce6bcfce2f1f030d33a6af3ba4",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/nap/dry_patch.webp",
+      "sha256": "e943efc4d76968652d12750e81302be40a87901080c50326488fe18a1f6e933f",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/nap/stream_foot.webp",
+      "sha256": "309c84777461f84a6ec7035384a9c80e56c5b6f2fe439fb696b2881e8d94ead6",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/nap/test_stack.webp",
+      "sha256": "11217c95fc69a39baec6df688a5880207dc33c4a6710483c59bbcc15e81ee952",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/nap/twig_plan.webp",
+      "sha256": "19dea7a2a723d38bc4669069857994b32a240138c651433c9cf520a9d6c4e29b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/nap/twig_pop.webp",
+      "sha256": "bcc65c38788b875dfbd02c0e1ea3c34264d72e747c204b1a5b9e2da6729f7e0b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/nap/twig_test.webp",
+      "sha256": "07ebd3d63815bf3d6d79838b87a48076b5af270a005783a70bc1d8e91d1093c3",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/picnic/berry_line_ending.webp",
+      "sha256": "566eac9ef9292e43692fd94d26ae20ec0827a76b665797ce388577827049cd7c",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/picnic/leaf_slide.webp",
+      "sha256": "c9238fa45b7173309a408d9846e5821ed30e78704b5bac0c74a0a1a453db5165",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/picnic/melon_feast.webp",
+      "sha256": "1e416f6ded3754076ee7ac046945ba9f4ed2075058ebc9cdc292de5ea809027a",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/picnic/melon_hunt.webp",
+      "sha256": "c31d5aba99c8bff63aff341c228974902646a6c6b4d4a754b07e12f1600a4e1e",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/picnic/melon_roll.webp",
+      "sha256": "0dba3e4e5623e74fdb4ce776c0adba78200b3097c3909c08d8ce2c2fd7fadc0b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/picnic/melon_split.webp",
+      "sha256": "e829c4946732442c8953f149fb6d19814eac8716e29940863a320e429b76f8a6",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/picnic/melon_stop.webp",
+      "sha256": "4ff297813deada21e7d70c3256ea8639b7b33139ace695a7fbe2c3e548e4a65b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/picnic/pass_berries.webp",
+      "sha256": "eb3f33d299aa6de67841bf1ddcc6109b59b38520504b9d13b64dabf9e57aaae8",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/picnic/rinsing_line.webp",
+      "sha256": "e2e3a019ce702a6cfc8b6b3c97969d71d0b5f9acd969aaef720284b413aef4d3",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/rain/catch_drip.webp",
+      "sha256": "a1c414bee6b00e9ecbb428900a47fd34147736cb7c7012d62ca2b4866e578f38",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/rain/full_cup.webp",
+      "sha256": "cfef9bd844ee683dd1e41af69422831830b9752c1b60da8f912819957a740884",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/rain/rock_dry.webp",
+      "sha256": "2e4c4fd6d7435a5dcf71df8eaa42840448717bff30d647980b9aa7914e28bf74",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/rain/rock_leak.webp",
+      "sha256": "b4e908b0144f825856ee3be0c7cdadfc6dd86551f748a4f27807e26678f0a52e",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/rain/rock_mask.webp",
+      "sha256": "e4c1e7799ca9a3d5b2995e43c562b8241c6cdaffbf9e6d748a965b602d30ec56",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/rain/rock_patch.webp",
+      "sha256": "124e29b21855a783bccd61b1c0ddcd39e496c5d9df0aa34c65c5a71087b7c403",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/rain/rock_seal.webp",
+      "sha256": "f5c93ec3497d64ec11fdf453b42600f42f415c3c9b47614fdaacf25da87aa959",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/rain/rock_shade.webp",
+      "sha256": "df712ca7d2bb6dbde836365a53b199d81d178a4d9dad21ed499dfa1aff0ad943",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/rain/rock_slide.webp",
+      "sha256": "fe3ac11c6daea66aec8cf2ac0ac4ffe7472c64ef5db485bdf11d273e03147a91",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/rain/rock_sun.webp",
+      "sha256": "c629183f2917b873d56329e1894911d0d7106639b9e98bb157ec99e9352ba27b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/snail/fern_high.webp",
+      "sha256": "c099b10c3c557d6b89c74549b5e8d0594d695a728efbd7aee8e3ac42de97b067",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/snail/fern_low.webp",
+      "sha256": "2a217f6bab6a109dabcb83467a206c5043af491c54a097d00b0372ed414e7114",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/snail/fern_tunnel_end.webp",
+      "sha256": "3dd587937a936ef9d8565ea2c8f6f25649d30470d4125116bd50a66510ab116b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/snail/leaf_hide.webp",
+      "sha256": "0c1a477df157c8918ae14150e1a41cc8df0de6df4757ddf8431da98a39af58a6",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/snail/leaf_shadow.webp",
+      "sha256": "798af4d18b0d69648ec17650f12d243afae1f52d5e69c457f794b5e64e40e21f",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/snail/log_door.webp",
+      "sha256": "ef25944b024a75a52ed0a21a6016b6e7e439ddb48cc9b2a90d1e2de2fd6ddf53",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/snail/log_roof.webp",
+      "sha256": "1df6012533e43651bee23fb2e978a0603774b389fddda174da1994d73292bb50",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/snail/log_wait.webp",
+      "sha256": "dac0784180643e0949d05f03678bc4abe8a38b26d90ce182ac3c35bdabbfccc6",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/snail/log_window_end.webp",
+      "sha256": "e0a575b567794e61885c2bdcc35b67cc6390a7386d48efa3b8f3553981896d18",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/snail/twig_edge.webp",
+      "sha256": "b9a42dd068814a4a68c743c6a54eb60c27a5ed157b8f51aee375b21d13b57c6b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/snail/twig_wait.webp",
+      "sha256": "0946687181dff9deaa5bf44312862d173554b3b99f4dbaabac14733a0f385537",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/dino/snail/twig_wedge.webp",
+      "sha256": "ae9a1777ed2eda70e509d786d5b90094b94b42ab6b9026b1376eb3f7a3d6bbc1",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/hat/p06_brim.webp",
+      "sha256": "c936d25bf46e64caf4a0b1b1ef558f3e1e34ae368cd6fd4e3d45e14d03c0a31a",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/hat/p06_clean_stick.webp",
+      "sha256": "646c5e274f17353f46e6064ccdbc60e231c3bb693e9c611bf84afa700737c017",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/hat/p07_fan_leaf.webp",
+      "sha256": "f660ccc3a7f648a74acfaf0a7909a6a5d006ce979549255483d82501ba237312",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/hat/p07_stick_hat.webp",
+      "sha256": "baade07b6c604989e57c1fdab5aa334c1dddeb7515fb95b6d5ce65a5e3046c5e",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/hat/p08_clucky_leaf.webp",
+      "sha256": "7b2c0dfb0598b1f0ff903a9b044f7deba672fb94651790621567eb041676a2c8",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/hat/p09_hat_stand.webp",
+      "sha256": "4dae488e49180f016c863190c55bfe2bcd4e0dd240c6e073b3050dd6b26d2856",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/hat/p09_leaf_hat.webp",
+      "sha256": "8617b54e598d9fb4c45e2de80831614e562c97f915a277e098d078f3db9806b3",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/map/p06_gap.webp",
+      "sha256": "6fab9c33239ac15f07b2d7bf4dc6dd94a4f1524d8158a80644c0fb85b417cd74",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/map/p06_treetop.webp",
+      "sha256": "9d4a0b5ab6f078f208eee8a6a74e441e49bea4b041969e9427dde1f6a0cac26a",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/map/p07_gap_map.webp",
+      "sha256": "ebda63777f553e720d25146d840357ff6b4f34c35ae86f8a71b59d95412fb9f3",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/map/p08_gap_barn.webp",
+      "sha256": "485ec07eb89be06feaebe4a0bb5b98217e6573b8e78b003063c323f259274899",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/map/p09_gap_tree.webp",
+      "sha256": "2a0678c3e8671b013a93c0257665de1ea15c17d6987b1161781eef46d6b3b6f0",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/map/p10_mark.webp",
+      "sha256": "920c86d250f11d738ad1fa6d00e7351c517c8e232fd63931756d58acdd0b0b6a",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/map/p10_tiny_ride.webp",
+      "sha256": "b7e69aef6c876525c96d5446b1d7a424704b85f9d69f95216be6d4823ea445d7",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/quiet/p06_step.webp",
+      "sha256": "5f976f3e998a7fbb3d8fbbb6d6dc3fafad5c9bccbd4808d32d489319b4acf186",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/quiet/p06_wave.webp",
+      "sha256": "941f2d04e0078f9c20f729d5729a119fe45acd8afc7ceb267490cdf14b94c62f",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/quiet/p07_wait.webp",
+      "sha256": "331b42fb292e03ea9ce2f0ff524ca70aa1cfa7a7d0c87c65d6ea726c79587d8c",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/quiet/p07_wave.webp",
+      "sha256": "d86459a6a233e8c238d27bb33b572022b3fa413c3d80706a4b13fe24dcfa3003",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/quiet/p08_wave.webp",
+      "sha256": "973fb58dcbe3fdea906eb1e67508120016d574999f1e9679161f03e029d9044c",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/rescue/p04_tiny_in_pot.webp",
+      "sha256": "198f92185a957ac53cfd8743dcb5c1e91e480276c228de9398f810962f1e44b5",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/rescue/p05_hat_found.webp",
+      "sha256": "9d31fa63dccf274436473fc9ef0b282edea6f32148cced2cf4d375079d2b2c41",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/rescue/p07_hat_up.webp",
+      "sha256": "8e0419d5ddad5b56c294ff501c557ec47aa4f05116d9b93fb7e70eb937b636c6",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/rescue/p09_rope_return.webp",
+      "sha256": "c05b631c855f9d2dc9fa07e9137574e4b197801c9b4279ae68a96e05b573677d",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/rescue/p10_rope_feathers.webp",
+      "sha256": "a6a308037c2dd8cfc1495bcdb7f79d4d77c83f73e6d3e49a2ef8755d51dbc456",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/rescue/p10_share.webp",
+      "sha256": "07374dc389d7b49dd9b25213882cece211b5b8da2c75aa106a874574adfea422",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/sam-pam/page-07-bag.webp",
+      "sha256": "02fa754cb10566b6a7c58d952000704af1d80e0ad585b995052ad54961a9a06c",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/sam-pam/page-jam.webp",
+      "sha256": "2aef36b47b4fae863dfdcac401f6544e5ebd8cfdbaa1f7c178890baaf62831bb",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/sam-pam/page-mat.webp",
+      "sha256": "ddef7e4f8edc338724abcd06d2af881c773672bb35eb32454c2f78c7f59162a3",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/meadow/sam-pam/page-nap.webp",
+      "sha256": "782fd32408bad32b324cbc9db9c1f9512fbd5b4ee7b3988c39fdb369ce3e78a1",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/awake.webp",
+      "sha256": "6fa1a3bc8980fff7d4c48a2353833f63bf4771a178d2a8260cbe2bd7bd441064",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/brace.webp",
+      "sha256": "4949310f78c195a83b3cb6f6cfac56eef3e7819006f02b6c0285bef7928d7707",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/bridge.webp",
+      "sha256": "d73839a8c4fae7ac569a413e23f060c6c8f05c7483b16add4fa0751943286ab7",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/buzz.webp",
+      "sha256": "dcfa6aba91c89f76be16e1ec64069c8f77c9644bf907d01dc06628f11244534a",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/carry.webp",
+      "sha256": "9c6ec7c90b7a37ce1eef12dec5c035c338f1c683aa2a71103882b00d1424a094",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/channel.webp",
+      "sha256": "400d793240cd0b658e27253244312382261eb8b2874afeb3579daf47859e41ff",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/clang.webp",
+      "sha256": "fd8db00217c5aa1afe1d1d72eedb45f93614a8fcbaff32a7012c382e606ae316",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/collect.webp",
+      "sha256": "7f63547e0ad65d5f47859ea845165655fbd9c43df1503860a491994f32b5a994",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/cover.webp",
+      "sha256": "2ac57eaa872a344dbbdf791dfa57ada42b4b7b547ccf021988b5cf4e9331d179",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/crack.webp",
+      "sha256": "d2c99698809e51bf74097066c30c6de7dec29e4fec38de864e453ed7acd6a273",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/den.webp",
+      "sha256": "1212d583df3002508a750046183aaa16d0ae51587dc5d36ad45de03341d9d976",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/dust.webp",
+      "sha256": "edb18c0846c8e604f1cdae4200dd273ac86b69d7e55ced194458089c36657d02",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E0-12.webp",
+      "sha256": "044bac5e13c77d77c26308a51a73ee736b86433c6c88a90d4c3eb8b37f686e6f",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E0-13.webp",
+      "sha256": "8756cfcd7b19aef2c7f5f6551463c50c31220f7ef75f6315cd2a584822a29e1d",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E0-14.webp",
+      "sha256": "b4cb0d556c0633b228d1085d6394f07e2c4f36e42ab3657d8e92eb9817c29166",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E1-12.webp",
+      "sha256": "bcd000d74739b4461f21340cf70f5f761785fdb218be0903db3add1319f4c840",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E1-13.webp",
+      "sha256": "776c9175777a19b0572ed986264ff35580f1206a4bc184800e3450ec861eca41",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E1-14.webp",
+      "sha256": "eeb004f035f181f163598d9ec495b49456ff748564735f73f3c96d658bc38ab5",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E2-12.webp",
+      "sha256": "89ca3da587425961d72d7a89e88b7942c08becf189595407318ecfbba0cdb5d0",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E2-13.webp",
+      "sha256": "519baeb7c8bca939ea7860a3a4e12e121c3b0e89e5d5b4796bc91b6640e59b0f",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E2-14.webp",
+      "sha256": "0d19912fb8797427194aff38a34d0a791efba87ee4bd3635e82f03f773ebc451",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E3-12.webp",
+      "sha256": "b0730efb03aca764574cbd40c0f63e32ab8c0baff2ae727721c431610aee99c6",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E3-13.webp",
+      "sha256": "d8b503f333a62c7c12a0f01e7453a9bc5bf0e1c9ee57c4473e2c73f4ec107229",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E3-14.webp",
+      "sha256": "c9f37f130c937a7f258f79679ae821097fb6409b4a00e1c95f7fed5c85cae87c",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E4-12.webp",
+      "sha256": "7d437a403b096e219cb06f0a7a5d44d7a78386914b88b0270b924c7deb80c355",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E4-13.webp",
+      "sha256": "6f5d429c62ff49d08f07f094820071593ea53d47c8960ff9274489477a0c1437",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E4-14.webp",
+      "sha256": "5ea53140bc78ec1fa30159dbf1461e59ef395e55ee5110970450ecb547951f39",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E5-12.webp",
+      "sha256": "bf7cdb76d38c5aa44f8abcd0abe1961c77eaadc893e896b3ea3390104580faca",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E5-13.webp",
+      "sha256": "0a4876a83befcc10d85281f7aafff085abf4003c23c175cd860669572961f220",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E5-14.webp",
+      "sha256": "d1f874badb9f81874e7c55666589caf109545da2ff27c4a299499bd1fea50606",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E6-12.webp",
+      "sha256": "7c2abaf15a8e53ddc9b72d4f65eba37f5f10fe5bb30796c7f4e952e173eaf58a",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E6-13.webp",
+      "sha256": "bea62fff18337b9d794af6ec8e46aab74b97f03ff26dad6ba093ed4e87375fcd",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E6-14.webp",
+      "sha256": "857182a4d4b3ce45f1d3226465f61cd085337bab16f49f89462ad6e87cb39c55",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E7-12.webp",
+      "sha256": "83707db53120d18142a072fec2acbcf015cb761630ee2aee8fa441f6b5c6d260",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E7-13.webp",
+      "sha256": "38251b9e5ed2806863ab24b0400892dd27d605a493af4437e24a3cb106e3e115",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/E7-14.webp",
+      "sha256": "8a2d62110ca0301ae599d58bd5ea2da8f1a2f291c7f4156bacc250c3f1591791",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/ears.webp",
+      "sha256": "c24e416a488bf25495c60b2c18b1b0db8b116ffaaf4f42e394a05cff17b6f20b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/feet.webp",
+      "sha256": "82618401c1cc872c56f85ec8d2fc29cf385906a5af41071887488e0d4cb7748f",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/find_gap.webp",
+      "sha256": "1edfb9ae4493854f454c19a5e506eff6898cbf8af3b145bb9a65c43c725d0df0",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/firm_end.webp",
+      "sha256": "f7fd97efb30cfc176b5aaab5fe741d7f1207d25be46147ab004846371e2cb008",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/firm.webp",
+      "sha256": "c9d82b86ad9b572c81bfe0befa3995c847d95ca856022a19cf5f360d351b2872",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/fit.webp",
+      "sha256": "24d0e38b8a1fc83193f211cdc111a5135e25fff2b0a398ebbda8e77d06543795",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/fly.webp",
+      "sha256": "30d7b0ac3d7e885a5b18a4784cb821a3fa0026df4ad95a3c4b11db27b2af0b03",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/follow_rings.webp",
+      "sha256": "acb36b730d475d2c39fb5499293ca7cc54b7ad5d5cdb99e582adea9e66d3db50",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/fork_end.webp",
+      "sha256": "37d27c2193b228be638af8ddfca694cf84578f0cd7688f5eae443e5f7c27f05f",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/fronds_end.webp",
+      "sha256": "a6cc2c5754155838a9c8749d544125ede706d56b730ebafac373d4381192abdb",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/fronds.webp",
+      "sha256": "eac998dee0ca0d6912e6c771a35a48b61745cd54cac9219b00a201912080c9fe",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/gust.webp",
+      "sha256": "fa28edbb87409bf643163b0c846b2ebc07267b0a065b6cc7157d5d677579b810",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/knock_feet.webp",
+      "sha256": "a1a1ca54d4365ac5dcc68553cac843d0f10ae9cff42fb0ec995384eb59c99d11",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/knock_start.webp",
+      "sha256": "7745c8280dc4b8dabbcafb107b633856b71df8548683903fa900c24b7f3c0632",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/leaf.webp",
+      "sha256": "ca95622dd4dce8079f3f5c9e26bd4eb0e1b43164bece1626a23a6be9bbc97a70",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/lever.webp",
+      "sha256": "5d8a5dfd0fa9d9d364cbf20f0f150dc5fb91f39daee10a3e784966cf3c1a7ef7",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/log_cave.webp",
+      "sha256": "0e450d67810db00ae6c7c27a29705f5c5ba14307d143a1b7a2d801ab529a824e",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/log_end.webp",
+      "sha256": "f208514eeafb2748805705613b0c839b6aab3fc55d00b7cf13fb2753aaf50c1b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/log_hush.webp",
+      "sha256": "106c357e0a4f74872655aabf75674ac6e5e5518de7aa944343fa9d265d689b17",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/log_listen.webp",
+      "sha256": "3b3256dc4508c1403dd3060d3e15e918bab5b04632e2d73c16d7996e56d7ab2b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/log_lost.webp",
+      "sha256": "3b9e713d20a9b3a8f393504fc546d25c6081864a82bef08957a4ab73f21a912a",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/log_loud.webp",
+      "sha256": "645efe170defcd16ac94ee81fbf346ab02c980561ee616530e9bec7b93f6059c",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/log_plan.webp",
+      "sha256": "d2506dc153fbeb7f70f8901c7fec90cb59f01cf0e7a5d074f9d7506fbf37674f",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/log_rest.webp",
+      "sha256": "f22775de7fd9c1cf6ae6087bca65795f75632bc943d1e26e02284b95ce286476",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/log_roll.webp",
+      "sha256": "c0f7e0d784801d88191ab1f5d398a41faae80647b6d25cff2fc1b15823a7fc8d",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/log_watch.webp",
+      "sha256": "03cc76a55ab54317adec45d939346a96d88389d75947817213827a1608a09869",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/loose.webp",
+      "sha256": "3e413fe1a26954c94ad248d9d8637d1e79746d609f6ce43b12a9ccdba19ff3ad",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/M0-10.webp",
+      "sha256": "2d540b46172afec0ec4b88bf4e8a8864d8edb17be6e839de8adcc564e764e872",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/M0-11.webp",
+      "sha256": "287e90b619971f2a22414dc3301e38929fe0dfe4bcaf2a323d4fd15c3e722a46",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/M0-8.webp",
+      "sha256": "6f1e358262a3f9bf0e9736698673cb999203eb795ad7d879a46a576fc260bf00",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/M0-9.webp",
+      "sha256": "1ac416e85ef0487095ea1854d78f7c899bdd77726cd328e6ea1f0b2985d0f5fc",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/M1-10.webp",
+      "sha256": "83e54a3b695e6c9aa1802b996144a7119babbb18e911c358121bddb1561215a3",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/M1-11.webp",
+      "sha256": "59cff580a2ee3f02cc412473e4f997bcb4371e93c76e71533edf5b2545c6a3b0",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/M1-8.webp",
+      "sha256": "d4d76f32148ba03110c00f78e6f00ba811b183d1fb58c2d67d10b1620f59efa7",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/M1-9.webp",
+      "sha256": "de6230123d06f5ed5eaa0ef2719447582efc26cadee75585c695f9098ae5b8a2",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/M2-10.webp",
+      "sha256": "68baf85d57f7d2804a74846e7529c792cecfa34c12088d1f78b374b73ae1eed0",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/M2-11.webp",
+      "sha256": "a85243eb89f582ce44c9c601359b18bd92bc256425c80e3c1c6bcdcce338a2f3",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/M2-9.webp",
+      "sha256": "7854a56f45e7347c4abb16658a335c83c2cf271cbf71408cbcfa5379414a6b54",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/M3-10.webp",
+      "sha256": "3bbafe76deaff42e6f11558377776b22aeb59ef5c12d9435fae250bf164ac31e",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/M3-11.webp",
+      "sha256": "ad37bb63b598c73bc77b6479a06a3cbe2b4ba1892cca04e423e073b7f0d5d846",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/M3-8.webp",
+      "sha256": "babcc4ce7b7868683898e080d801eea04a2459b153a0c9ff08cad94134088960",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/M3-9.webp",
+      "sha256": "b7999880d34b94a34f5107c38a7e48b9449baf79940a95d7bc01de39249d8886",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/match.webp",
+      "sha256": "c7b1631c765c3f4c677b2ade66a2e638336c82e874713cc66ed9982942a6fa16",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/mirror.webp",
+      "sha256": "ec9420c9b4cc226459ef132f5e71203ba30dda34d0a1d837419600a196781b2f",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/moss.webp",
+      "sha256": "a8e1e8ea617ee777720087e4423926ad95e8cda35d682ab75af29e5272783858",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/moth.webp",
+      "sha256": "6ddbcc87cb203391065061c83d1aa81d39bfee9db910a24254d26c3882f2d69b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/nest.webp",
+      "sha256": "a6517c926faaa123314e5aceb33ad25a61f8fdf82cebff59587f077405ac0e13",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/notch.webp",
+      "sha256": "c47c2042c265aecd6fd47ff2787177ff1eed2bad8d74b8d2a031fec62060dd6c",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/orbit.webp",
+      "sha256": "3bafb58096c8153931c73f348b88c407782bb47165c1dec2d5ba42bdbd8f2719",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/pad.webp",
+      "sha256": "47f22b2bf99f666b75f46755d8a9f8f5fdbda35a45af1eb711d963f99f9b8314",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/palm.webp",
+      "sha256": "6f787dedb90aa971edd12baa41bb3fcbdd78ba5ac8527edc1f8ee876beb8ad4a",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/pry.webp",
+      "sha256": "bc3dbe48ed0683f9621197b1aec0eb88d64f4da024234bfd860dc7f4d14547cd",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/push.webp",
+      "sha256": "a131832b924a68c89e3e7d27b1d5e86a8a6d444d1499211177892ca9fcd4b139",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/raft.webp",
+      "sha256": "c9da44be1be9a5a044dd0ca744693470d225ac7424bb91a32260ea177e64716e",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/rattle.webp",
+      "sha256": "ea3d98cba50cfae1fe367e6d2b3f904e6da1889ea4b1c237496bfbcd65ad3055",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/rock_end.webp",
+      "sha256": "278a3977894dbcd429433ec894892f7663257bfb2dbfb3956b87aed5f53f4b93",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/rush.webp",
+      "sha256": "0f9bd116d93acad26c49902e7dc41c0cb174cad26d4b96f37726ce8128007332",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/seat.webp",
+      "sha256": "9b3e969e138443799fd020b5012ed2126adeee6b741e78777230c539bb6391d5",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/shade.webp",
+      "sha256": "6dba836ff19b0e6a748f994b86a3e6af5819700d233e9dba48f4e1350f8c88e3",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/sky_end.webp",
+      "sha256": "95296bf1e8741f64fd1920796edb372e45a1497719dbb8804858360f78d55e69",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/sky.webp",
+      "sha256": "75377bf353ce3372fc84be51b159e92b64ef332142e93f140a14576273804f8d",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/snap.webp",
+      "sha256": "2486d7cd14741f9b7899feac99288edb07cc06cc735841f2af41c66d3af5f602",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/soft_bank.webp",
+      "sha256": "4cdcbacf220c1cd3a786852505a0c2ed6ad37d62d3cb7f597ab7bd320de10ff9",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/soft_end.webp",
+      "sha256": "dca71ea4391afb4fac23abd0abcb941efb18e8298fb8ac45e617168c27b9d672",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/soft.webp",
+      "sha256": "25ef5d7a867b331601f82c25b1e12734c00708aa392b3b3fea4736b58092e3ee",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/sound.webp",
+      "sha256": "e7c9055d6b3b92922ac3a3ac3bc8fd7d76c12e1fc782fa62d9a4cb968b097540",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/splash.webp",
+      "sha256": "24910d638adddab3c338d79aae010cd876679562dff21203b9269cad50325267",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/startle.webp",
+      "sha256": "9de8ab993df5e68343048ef30c58b8be9f08a3b24e8bfe2450fedef2f1d0246a",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/T1-7.webp",
+      "sha256": "31b2c619fee361a4196ac0b03e44669c11bb75f597f44b2fef618c732dcb8c2a",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/tent_end.webp",
+      "sha256": "fd0c7da8ad66a83b7a0f8d9c9a4f3b7c7f1b6e36e5fd09f2073e41976526be3e",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/tent.webp",
+      "sha256": "2b8fc97a324232f07c6ecde98b905f4fa887784ad3aefd12131e20b50a0ff6de",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/trails.webp",
+      "sha256": "2f421ce6fe8abe3e90ff99d7c6e81018d67d6264e8a1974a8db90bfbf3e60a05",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/turn_claw.webp",
+      "sha256": "4f07dc3a06f239a1b865c4413579cb1b5d0554bf4c91d5cda60ce56d2cb986a4",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/turn_owl.webp",
+      "sha256": "235a968f4b980071c28e8ebfcd1f332a28d40f0e19dc1c1228fef8dfd81b689d",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/two.webp",
+      "sha256": "d4798e21129657037c542808e66031b3ab1ec85c9a32fb3262ff123f0e418ef2",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/under_end.webp",
+      "sha256": "6a929944c74186285cc1b965f1d14029a64f5dfaeeb45d2ef12ceb55e6152132",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/under_table.webp",
+      "sha256": "3cca01dd68a896658ca6d00c98735498b773f633bbe233ddd8c1cfeae61c0306",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/under.webp",
+      "sha256": "1fe4425e225a28292752f37eccdac60994c9bb4c4b6f8d53ce76b015068ffe23",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/wedge.webp",
+      "sha256": "002a4a2edac8ce8ae205aaf413dd86d974dfaf9bf260dca0e1287ea6df50f26f",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/story-quests/expanded/moonwood/wet_edge.webp",
+      "sha256": "cec8e52a21ba3d00edcf46a19b2a505e79c86fa92d176c4c83fa545251deb036",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/images/story-quests/meadow-pals/bouncy-speedy-map/p01_start.webp",
       "sha256": "918b04ccf6034e0a0504b1fc629f8f76510c0f9a500aed571fcca4394f0e583f",
       "status": "approved",
@@ -67442,20 +68660,8 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-01"
     },
     {
-      "path": "/images/story-quests/meadow-pals/brave-tiny-rescue/p04_tiny_in_pot.webp",
-      "sha256": "6ded594a9e5f5729c406b4aa7a399e1f37f4a65b69cc9e2aee8b3e63420adfa8",
-      "status": "approved",
-      "reviewedAt": "2026-11-01"
-    },
-    {
       "path": "/images/story-quests/meadow-pals/brave-tiny-rescue/p05_brave_stuck.webp",
       "sha256": "f59bd9d8d75d4c5193974db38e5553353ff29baa8af45d2c5bfa9f641291587c",
-      "status": "approved",
-      "reviewedAt": "2026-11-01"
-    },
-    {
-      "path": "/images/story-quests/meadow-pals/brave-tiny-rescue/p05_hat_found.webp",
-      "sha256": "cc4495c75a9d6550a2e54d95feaa02a50478339477eda45925d0ed199c208562",
       "status": "approved",
       "reviewedAt": "2026-11-01"
     },
@@ -67682,12 +68888,6 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-01"
     },
     {
-      "path": "/images/story-quests/moonwood/dewdrop-flint-lost-glow/p09_glow_chooses.webp",
-      "sha256": "50594949cd5c69076d1791a26df98f14204c877d3b879619df802398660229c0",
-      "status": "approved",
-      "reviewedAt": "2026-11-01"
-    },
-    {
       "path": "/images/story-quests/moonwood/dewdrop-flint-lost-glow/p10_gentle_ending.webp",
       "sha256": "2cde0a267dc4f7c781a04103e045d8a13e51619bc9a1d9c644ef0128114698ee",
       "status": "approved",
@@ -67742,44 +68942,8 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-01"
     },
     {
-      "path": "/images/story-quests/moonwood/fern-wren-walking-garden/p08_almost_fixed.webp",
-      "sha256": "143691d6a3d1a67afae5ba15da60fbb5ba4bccd89f8cfd2c5e439bd4debe78e5",
-      "status": "approved",
-      "reviewedAt": "2026-11-01"
-    },
-    {
-      "path": "/images/story-quests/moonwood/fern-wren-walking-garden/p08_return_home.webp",
-      "sha256": "f7b276c7a5b29c64b4308a5dae7cb4ff0fe77caf91c0f43d9fbfd18b93dec0fd",
-      "status": "approved",
-      "reviewedAt": "2026-11-01"
-    },
-    {
       "path": "/images/story-quests/moonwood/fern-wren-walking-garden/p08_tiny_dance.webp",
       "sha256": "4d875b7f417c41f83b5913d5f1edf88cf3fdd1e15611cf19f694a5f7499b3a27",
-      "status": "approved",
-      "reviewedAt": "2026-11-01"
-    },
-    {
-      "path": "/images/story-quests/moonwood/fern-wren-walking-garden/p09_plants_settle.webp",
-      "sha256": "53dac74006fa54b3e0f44213488671c5b2991e5172977b4dd408cf0d40765068",
-      "status": "approved",
-      "reviewedAt": "2026-11-01"
-    },
-    {
-      "path": "/images/story-quests/moonwood/fern-wren-walking-garden/p09_silly_garden.webp",
-      "sha256": "877f83d6852a1056963d92c6dc2d10e4040e3b71c499e96e7670ddcbe8c2260c",
-      "status": "approved",
-      "reviewedAt": "2026-11-01"
-    },
-    {
-      "path": "/images/story-quests/moonwood/fern-wren-walking-garden/p10_garden_safe.webp",
-      "sha256": "635886b5a25a03fee5ce26ac0bd81fb8f4ae99181bdc72b02ad9b14c2975e55c",
-      "status": "approved",
-      "reviewedAt": "2026-11-01"
-    },
-    {
-      "path": "/images/story-quests/moonwood/fern-wren-walking-garden/p12_ending_calm.webp",
-      "sha256": "e1f0f321ab8d2f717a897686837bab1b131513f7c51c71d81b0769ebb5c32c90",
       "status": "approved",
       "reviewedAt": "2026-11-01"
     },

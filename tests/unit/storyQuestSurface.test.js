@@ -9,7 +9,7 @@ import { computeHydratedValue } from "../../src/utils/progressMerge.js";
 import { configureProgressSync, hydrateCloudProgress } from "../../src/utils/progressSync.js";
 import { readProgressQueueRecords } from "../../src/utils/progressQueue.js";
 import { buildQuestCard } from "../../src/policy/childLibraryPolicy.js";
-import { encodeStoryQuestCheckpoint, readStoryQuestCheckpoint, storyQuestEndingIds, storyQuestPrintedTargets, storyQuestReplayFork, storyQuestReplayOption } from "../../src/utils/storyQuestRoutes.js";
+import { encodeStoryQuestCheckpoint, encodeStoryQuestPath, isStoryQuestEnding, readStoryQuestCheckpoint, storyQuestPathLibrary, storyQuestNextEpisodeStart, storyQuestRetell, storyQuestEndingIds, storyQuestPrintedTargets, storyQuestReplayFork, storyQuestReplayOption, storyQuestReplayQuestion } from "../../src/utils/storyQuestRoutes.js";
 import {
   buildStoryQuestResumeHistory,
   isStoryQuestTeacherPreviewScope,
@@ -53,7 +53,7 @@ test("all fourteen shelf synopses stay short without changing recorded invitatio
   assert.deepEqual(storyQuestSpokenItems(storyQuests), storyQuestSpokenItems(withoutVisualSynopses));
   const shelfSource = readFileSync("src/components/StudentStoryQuestsPage.jsx", "utf8");
   assert.match(shelfSource, /card\.state === "carry-on" \? card\.note[\s\S]*?\.childSynopsis/);
-  assert.match(shelfSource, /narration\.play\(storyQuestInvitation\(/);
+  assert.match(shelfSource, /narration\.play\(card\.returnNote \|\| storyQuestInvitation\(/);
 });
 
 function channel(hex) {
@@ -296,7 +296,7 @@ test("rewritten or invalid routes restart instead of dropping readers beyond req
 
 test("a synced replay resumes the new branch and preserves endings found on both devices", () => {
   const quest = storyQuests.find(quest => quest.id === "mp_ra_a_02_shy_cuddly_quiet_adventure");
-  const prefix = ["p01_start", "p04_call_shy", "p02_cuddly", "p06_go_to_tree", "p07_tree_under"];
+  const prefix = ["p01_start", "p04_call_shy", "p02_cuddly", "p06_go_to_tree", "p07_tree_under", "p06_step", "p07_wait"];
   const finished = [...prefix, "p08_tree_hug"];
   const replay = [...prefix, "p08_tree_purr"];
   const checkpoint = (visitedPageIds, routeFinished) => encodeStoryQuestCheckpoint({
@@ -339,6 +339,8 @@ test("replay prioritises a new ending, then a different scene on a path to a kno
 
 test("every declared Story Quest target word can be encountered on at least one page", () => {
   for (const quest of storyQuests) {
+    const printed = storyQuestPrintedTargets(quest, new Set(quest.pages.map(page => page.id)));
+    assert.deepEqual(printed.toSorted(), quest.targetWords.map(word => word.toLowerCase()).toSorted());
     const pageTags = new Set(
       (quest.pages || [])
         .flatMap(page => page.skillTags || [])
@@ -367,6 +369,11 @@ test("every first route credits precisely its printed targets and offers a recor
         return;
       }
       routes += 1;
+      const { moments, ending } = storyQuestRetell(route, pages);
+      assert.equal(moments.length, 3, route.join(" "));
+      assert.equal(ending, scene);
+      assert.ok(moments.every((page, i) => !i || route.indexOf(page.id) > route.indexOf(moments[i - 1].id)));
+      assert.equal(storyQuestReplayOption(route, [...pages.values()].filter(isStoryQuestEnding).map(page => page.id), pages.keys(), pages), null);
       const words = route.flatMap(key => pages.get(key).text).join(" ").toLowerCase().split(/[^a-z’']+/);
       const expected = quest.targetWords.map(word => word.toLowerCase()).filter(word => words.includes(word));
       assert.deepEqual(storyQuestPrintedTargets(quest, new Set(route)).sort(), expected.sort(), route.join(" "));
@@ -376,8 +383,12 @@ test("every first route credits precisely its printed targets and offers a recor
       assert.ok(storyQuestSpokenItems([quest]).some(item => item.text === replay.label));
     }
     visit(quest.startPageId, []);
+    if (quest.episode) {
+      visit(quest.episode.startPageId, []);
+      visit(quest.episode.alternateStartPageId, []);
+    }
   }
-  assert.equal(routes, 57);
+  assert.equal(routes, 79);
 });
 
 test("a scene without a skill tag can still print a target and a tag alone never awards it", () => {
@@ -389,4 +400,124 @@ test("a scene without a skill tag can still print a target and a tag alone never
     ]
   };
   assert.deepEqual(storyQuestPrintedTargets(quest, new Set(["here"]), ["Nap", "nap", "mat"]), ["nap", "tap"]);
+});
+
+test("a guaranteed new middle beats a closer fork, then more endings win before distance", () => {
+  const pages = new Map();
+  function step(id, ...branches) {
+    pages.set(id, { id, choices: branches.map(nextPageId => ({ label: nextPageId, nextPageId })) });
+  }
+  step("start", "near", "step1");
+  step("near", "done", "short");
+  step("step1", "step2");
+  step("step2", "new", "other");
+  step("short", "new");
+  step("done", "end");
+  step("new", "end");
+  step("other", "end");
+  const route = ["start", "near", "done"];
+  assert.deepEqual(storyQuestReplayOption(route, ["done"], route, pages), { index: 0, label: "step1" });
+  pages.get("done").replayPrompt = "What if the pot keeps walking?";
+  pages.get("near").choicePrompt = "Where can it rest?";
+  assert.equal(storyQuestReplayQuestion(route, pages, { index: 0, label: "step1" }), "What if the pot keeps walking?");
+  assert.equal(storyQuestReplayQuestion(route, pages, { index: 1, label: "short" }), "Where can it rest?");
+  assert.equal(storyQuestReplayQuestion(route, pages, null), "");
+  assert.equal(storyQuestReplayFork(route, ["done"], ["step1"], pages), 0);
+  assert.equal(storyQuestReplayFork(route, ["done", "other"], ["step1"], pages), 1);
+  step("step1", "step2", "other");
+  assert.equal(storyQuestReplayFork(route, ["done"], ["step1"], pages), 1);
+});
+
+test("each finished path survives local and cloud merges, a different revision and damaged entries stay hidden", () => {
+  const quest = { id: "garden", contentRevision: "v2", startPageId: "start",
+    episode: { startPageId: "tap", alternateStartPageId: "foot" },
+    pages: [
+      { id: "start", choices: [{ nextPageId: "clue" }] },
+      { id: "clue", choices: [{ nextPageId: "feet" }, { nextPageId: "wash" }] },
+      { id: "feet", keptFeet: true, choices: [{ nextPageId: "end" }, { nextPageId: "start" }] },
+      { id: "wash", keptFeet: false, choices: [{ nextPageId: "end" }] },
+      { id: "tap", episode: 2, choices: [{ nextPageId: "end2" }] },
+      { id: "foot", episode: 2, choices: [{ nextPageId: "end2" }] },
+      { id: "end2", episode: 2, choices: [{ nextPageId: "end" }, { nextPageId: "tap" }] }
+    ]
+  };
+  const feet = ["start", "clue", "feet"], wash = ["start", "clue", "wash"];
+  const first = encodeStoryQuestPath(quest, feet);
+  const second = encodeStoryQuestPath(quest, wash);
+  const older = {
+    updatedAt: "2026-11-01T00:00:00Z", lastCompletedPath: first, exploredSceneKeys: ["v2:feet", "v1:tap"],
+    completedPaths: [first, "invalid", encodeStoryQuestPath({ contentRevision: "v1" }, ["tap", "end2"]),
+      ...[["start", "feet"], ["start", "clue"], [...feet, "start"], [...feet, "end2"], ["end2"]]
+        .map(path => encodeStoryQuestPath(quest, path))]
+  };
+  const newer = { updatedAt: "2026-11-02T00:00:00Z", lastCompletedPath: second, exploredSceneKeys: ["v2:foot"], completedPaths: [second] };
+  const merged = mergeStoryQuestProgressRow(older, newer);
+  const cloud = computeHydratedValue("story_quests", quest.id, { garden: older }, newer).garden;
+  for (const row of [merged, cloud]) {
+    const { paths, explored } = storyQuestPathLibrary(quest, row);
+    assert.deepEqual(paths, [wash, feet]);
+    assert.deepEqual(explored, new Set(["start", "clue", "wash", "feet", "foot"]));
+    assert.equal(storyQuestNextEpisodeStart(quest), "tap");
+    assert.equal(storyQuestNextEpisodeStart(quest, quest.pages[2]), "foot");
+    assert.equal(storyQuestNextEpisodeStart(quest, quest.pages[3]), "tap");
+    assert.equal(storyQuestNextEpisodeStart(quest, quest.pages.at(-1)), "start");
+  }
+  for (const start of ["tap", "foot"]) {
+    const checkpoint = { ...merged, contentRevision: "v2", routeFinished: false, visitedPageIds: [start, "end2"] };
+    assert.deepEqual(resolveStoryQuestResume(quest, checkpoint, "end2"), { pageId: "end2", history: [start] });
+    const finished = { ...checkpoint, routeCheckpoint: encodeStoryQuestCheckpoint({ ...checkpoint, routeFinished: true }) };
+    assert.deepEqual(resolveStoryQuestResume(quest, finished), { pageId: start, history: [] });
+    assert.deepEqual(resolveStoryQuestResume(quest, { ...checkpoint, routeFinished: true }), { pageId: "start", history: [] });
+    for (const visitedPageIds of [["start", "end2"], ["tap", "missing", "end2"], ["foot", "foot", "end2"], ["foot", "end2", "tap"]]) {
+      assert.deepEqual(resolveStoryQuestResume(quest, { ...checkpoint, visitedPageIds }, visitedPageIds.at(-1)), { pageId: "start", history: [] });
+    }
+    assert.deepEqual(resolveStoryQuestResume(quest, { ...checkpoint, routeCheckpoint: "{" }, "end2"), { pageId: "start", history: [] });
+  }
+});
+
+test("Garden hands eight real endings to four follow-up stories without mixing their openings or progress", () => {
+  const quest = storyQuests.find(quest => quest.shortTitle === "The Walking Garden");
+  const pages = new Map(quest.pages.map(page => [page.id, page]));
+  const { startPageId, alternateStartPageId } = quest.episode;
+  function collect(key, prefix = []) {
+    const page = pages.get(key);
+    const route = [...prefix, key];
+    if (isStoryQuestEnding(page)) return [route];
+    return page.choices.flatMap(choice => collect(choice.nextPageId, route));
+  }
+  const first = collect(quest.startPageId);
+  const second = collect(startPageId);
+  const alternate = collect(alternateStartPageId);
+  assert.equal(first.length, 8);
+  assert.equal(second.length, 4);
+  assert.deepEqual(alternate.map(route => route.slice(1)), second.map(route => route.slice(1)));
+  assert.equal(new Set([...first, ...second].map(route => route.at(-1))).size, 12);
+  let journeys = 0;
+  for (const garden of first) {
+    const ending = pages.get(garden.at(-1));
+    assert.equal(typeof ending.keptFeet, "boolean");
+    assert.equal(garden.length, 14);
+    assert.equal(storyQuestReplayOption(garden, [ending.id], garden, pages).index, 4);
+    const start = storyQuestNextEpisodeStart(quest, ending);
+    assert.equal(start, ending.keptFeet ? alternateStartPageId : startPageId);
+    for (const route of collect(start)) {
+      journeys += 1;
+      assert.ok([11, 12].includes(route.length));
+      assert.equal(storyQuestReplayOption(route, [route.at(-1)], route, pages).index, 2);
+      assert.equal(storyQuestNextEpisodeStart(quest, pages.get(route.at(-1))), quest.startPageId);
+      const progress = {
+        opened: true, completed: true, completedPaths: [encodeStoryQuestPath(quest, garden), encodeStoryQuestPath(quest, route)],
+        routeCheckpoint: encodeStoryQuestCheckpoint({ contentRevision: quest.contentRevision, routeFinished: true, visitedPageIds: route })
+      };
+      assert.equal(resolveStoryQuestResume(quest, progress).pageId, start);
+      assert.equal(buildQuestCard({ quest, row: progress }).returnNote, pages.get(route.at(-1)).replayPrompt);
+      const resumed = { ...progress, routeCheckpoint: encodeStoryQuestCheckpoint({
+        contentRevision: quest.contentRevision, routeFinished: false, visitedPageIds: route.slice(0, 3)
+      }) };
+      assert.equal(buildQuestCard({ quest, row: resumed }).state, "carry-on");
+      assert.equal(buildQuestCard({ quest, row: resumed }).returnNote, "");
+      assert.deepEqual(resolveStoryQuestResume(quest, resumed, route[2]).history, route.slice(0, 2));
+    }
+  }
+  assert.equal(journeys, 32);
 });

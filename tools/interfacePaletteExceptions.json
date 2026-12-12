@@ -2128,5 +2128,10 @@
     "file": "src/components/learn/games/games/starGalleryScenery.js",
     "fingerprint": "a6f732a71b7443f1625e7867c9702443d4add0c2b767ec9dfa6ec979a962e03c",
     "reason": "Soft grass under the Sentence Grove path"
+  },
+  {
+    "file": "src/components/StoryQuestPlayer.jsx",
+    "fingerprint": "3215d60268607e1e6ddce5572582bafd05586e8017961f716a692360e4ca9dc7",
+    "reason": "Illustrated leaves on Fern’s plant in the picture recipe"
   }
 ]

@@ -1,6 +1,6 @@
 import { AdventureGame } from "./AdventureGame.jsx";
 import { useMemo, useState } from "react";
-import { getChildWordAsset } from "../../../../data/childAssets.js";
+import { buildingPicture } from "./phonicsBuildingPictures.js";
 import { CAST } from "../../../../features/soundSeekers/v3/content/cast.js";
 import { WordPicture, PhonicsTargetHint } from "./PhonicsPlayShared.jsx";
 import { useRecordedPracticeCue } from "../shared/useRecordedPracticeCue.js";
@@ -73,10 +73,10 @@ function GardenBed({ rounds, state, isSoundEnabled }) {
       <div className={`pb-garden-pictures${comparison && !solved ? " has-comparison" : ""}`}>
         {comparison && !solved && <div className="pb-garden-choice">
           <span>You made</span>
-          {getChildWordAsset(comparison)?.image ? <WordPicture key={comparison} word={comparison} /> : <small>{gardenClue(comparison)}</small>}
+          {buildingPicture(comparison)?.image ? <WordPicture resolvePicture={buildingPicture} key={comparison} word={comparison} /> : <small>{gardenClue(comparison)}</small>}
           <strong>{comparison}</strong>
         </div>}
-        <div className="pb-garden-goal"><span>{!solved ? gardenClue(round.word) : "Grown"}</span><WordPicture key={round.word} word={round.word} answerNeutral={!solved} />{solved && <strong>{round.word}</strong>}<PhonicsTargetHint word={round.word} mistakes={mistakes} solved={solved} /></div>
+        <div className="pb-garden-goal"><span>{!solved ? gardenClue(round.word) : "Grown"}</span><WordPicture resolvePicture={buildingPicture} key={round.word} word={round.word} answerNeutral={!solved} />{solved && <strong>{round.word}</strong>}<PhonicsTargetHint word={round.word} mistakes={mistakes} solved={solved} /></div>
       </div>
       <div className="pb-word-bed">
         <div className="pb-garden-row" role="group" aria-label="Word garden"><div className="pb-garden-letters">{letters.map((letter, index) => <span className={`pb-garden-letter${index === round.changeIndex ? " is-changing" : ""}${solved ? " is-solved" : ""}`} key={index} aria-label={`${index === round.changeIndex ? "Change " : ""}letter ${index + 1}: ${letter}`}>{letter}<span className="pb-letter-marker" aria-hidden="true">{index === round.changeIndex ? solved ? "✓" : "↓" : ""}</span></span>)}</div><Flower grown={solved} kind={round.flower} /></div>

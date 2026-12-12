@@ -6,8 +6,8 @@ import { phonicsTargetHint } from '../../../../utils/phonicsTargetPresentation.j
 import './phonics-play.css';
 
 
-export function WordPicture({ word, label, className = '', secret = false, answerNeutral = false }) {
-  const asset = getChildWordAsset(word);
+export function WordPicture({ word, label, className = '', secret = false, answerNeutral = false, resolvePicture = getChildWordAsset }) {
+  const asset = resolvePicture(word);
   const [failed, setFailed] = useState([]);
   const src = [asset?.image, asset?.fallbackImage].find(candidate => candidate && !failed.includes(candidate));
   if (!src) return secret ? null : <span className={`pp-picture-fallback ${className}`}>{answerNeutral ? 'Picture unavailable. Tap Hear.' : word}</span>;

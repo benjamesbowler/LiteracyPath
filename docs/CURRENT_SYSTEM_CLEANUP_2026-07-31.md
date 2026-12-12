@@ -1,5 +1,15 @@
 # Current system cleanup — 31 July 2026
 
+## 12 December 2026 · Story Quest routes
+
+The [production contract](content/STORY_QUEST_PRODUCTION.md) covers all 14
+revised stories, completed paths, the linked second episode and optional
+motion. The catalogue, exact narration lookup, visual records and Media QA
+rows track the same scenes. Retired nine superseded illustrations and 166
+unreferenced recordings after checking their identities and consumers. Git
+retains the previous files. Keep the remaining shared recordings and all
+unrelated review history.
+
 ## 12 December 2026 · Adaptive test and reading revisions
 
 [New adaptive sessions](product/LITERACY_MOCK_SESSIONS.md) use the V17

@@ -9,6 +9,11 @@ establish that a learner heard a cue or answered independently.
   forty-one retained word pictures for Sound Beat and Spell & Skate. It includes
   the reviewed lamp for "light", the sun scene for "bright" and the isolated
   smiling face. The shared child-word resolver selects these pictures.
+- `letter-garden/manifest.json` records the nine new and five existing
+  illustrations for Letter Garden and Blend and Build. The shared assessment
+  resolver and the historical QA pictures stay unchanged. The runtime and
+  the finite image audit use `buildingPicture` for the same spelling choices,
+  including pictures that appear only after a miss.
 - `letter-leap/manifest.json` records an isolated stump and eight sentence
   scenes. Letter Leap marks those scenes as sentence context, preserving the
   distinction between a scene illustration and an independently recognisable

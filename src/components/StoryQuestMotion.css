@@ -1,0 +1,54 @@
+.story-quest-reader .quest-motion-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fcf9ef;
+  pointer-events: none;
+  z-index: 2;
+}
+.story-quest-reader .quest-motion-launch {
+  position: absolute;
+  z-index: 3;
+  right: 4px;
+  bottom: 4px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: #103a68;
+  background: #fff;
+  border: 2px solid #214f86;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px #182d4733;
+  cursor: pointer;
+}
+.story-quest-reader .quest-motion-launch:focus-visible { outline: 3px solid #123d7a; outline-offset: -6px; }
+.story-quest-reader .quest-motion-launch:disabled { opacity: .66; cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  .story-quest-reader .quest-motion-launch, .story-quest-reader .quest-motion-film { display: none; }
+}
+
+.story-quest-reader .story-quest-play-reveal > .quest-experiment {
+  display: block;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 40px;
+  animation: none;
+}
+.quest-feet-hide { transform: translateY(-16px); }
+@media (prefers-reduced-motion: no-preference) {
+  .quest-feet-grow { animation: quest-grow .46s ease-out; }
+  .quest-feet-hide { animation: quest-grow .46s ease-out reverse; }
+  .quest-tink { animation: quest-tink .28s ease-out; }
+}
+@keyframes quest-grow {
+  0% { transform: translateY(-16px); }
+  75% { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
+@keyframes quest-tink {
+  0% { transform: translateY(9px); }
+  100% { transform: translateY(0); }
+}

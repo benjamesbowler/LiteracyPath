@@ -1,0 +1,104 @@
+{
+  "scope": "Letter Garden endpoints, spelling contrasts and Blend and Build comparisons. Preserve all historical QA sources and audio.",
+  "style": "Draw one original square 1:1 preschool picture cue for an English word game. A single strong focal concept must be obvious even at 88 pixels. Professional bold and clean flat 2D cartoon with dark continuous ink outlines, chunky rounded shapes, saturated clean flat fills, minimal shadow, simple clear background. No grain, texture or painterly rendering. Everyday neutral setting. Absolutely no printed text, alphabet, numbers, logos, borders, writing or watermarks anywhere. Use the full image, with a little breathing room around all essential features. ",
+  "encoding": "Sharp, 640 px wide WebP, quality 92",
+  "pictures": [
+    {
+      "word": "brand",
+      "delivery": "/images/child-mode/reviewed/letter-garden/brand.webp",
+      "prompt": "Two identical plain bright orange juice cartons of the same brand together, each with exactly the same large original purple smiling plum symbol in a white circle on the front. A third contrasting green juice carton is separate at right, bearing a large orange sunshine symbol instead. Emphasis on matching brand symbols. Only simple imaginary pictorial marks on the cartons. Pale blue background.",
+      "source": "source-art/arcade/cue-images/letter-garden/brand.png",
+      "sourceSha256": "bc4c7d7be584288001fa88484beb4a51f81f62f28ff164e50d986b239a71a2a8",
+      "deliverySha256": "82f679a1b23dd70887e6c854dcd7e0196f9f5c07e27aa784d2f0546d44a39e57"
+    },
+    {
+      "word": "cars",
+      "delivery": "/images/child-mode/reviewed/letter-garden/cars.webp",
+      "prompt": "Three cars only: a shiny red compact car, a blue small hatchback and a yellow taxi without a sign. Show all three parked in a staggered group on a grey road, seen from a slightly elevated front three-quarter view. No other objects. Make all clearly recognizable as cars.",
+      "source": "source-art/arcade/cue-images/letter-garden/cars.png",
+      "sourceSha256": "950408a6df76ac6b45849095e5d51a2f9269202a9054883d8f073c76832458cc",
+      "deliverySha256": "574fe39d4faed06a47d6fd5c9ca1341d406b9b87ee7913b46f408655b2eb7286"
+    },
+    {
+      "word": "damp",
+      "delivery": "/images/child-mode/reviewed/letter-garden/damp.webp",
+      "prompt": "A closeup of a bright yellow T-shirt hanging from a washing line by two pegs. Illustrated on one side of the shirt is a darker irregular patch of wet fabric and there is a single water droplet falling from the bottom edge. Clear blue sky backdrop. The shirt has no motif, writing or design. The idea is damp, slightly wet.",
+      "source": "source-art/arcade/cue-images/letter-garden/damp.png",
+      "sourceSha256": "ac7fef1121d57db1020a9522e06d2e78f624499fe3865c38c286acb3c558368c",
+      "deliverySha256": "a4039fb28df98143b1fd68264ac37b5a2cc78871bb58fd83795a62c9e6514830"
+    },
+    {
+      "word": "game",
+      "delivery": "/images/assessment/release-support/targets/game-cda051.webp",
+      "deliverySha256": "d7e4072996c1f6a09b6ac768449258b58239af4e81ed3a8fe6aa1f9c7c4b45c0"
+    },
+    {
+      "word": "glow",
+      "delivery": "/images/child-mode/reviewed/arcade/glow.webp",
+      "deliverySha256": "4fe76dfb18743fd3bf34d7e2b229e55de95038054dc8c482bbb48228bf28b5cf"
+    },
+    {
+      "word": "hide",
+      "delivery": "/images/child-mode/reviewed/letter-garden/hide.webp",
+      "prompt": "Hide and seek. A small smiling dark-haired child in a coral shirt crouches almost completely hidden behind a huge leafy green bush, in the foreground, peeking out quietly, finger to lips. In the small background another child faces away and covers their eyes to count beside a tree. Make the peeking child the focal point.",
+      "source": "source-art/arcade/cue-images/letter-garden/hide.png",
+      "sourceSha256": "51517f3e317ca88a6a7377c25b3a7c40ab1505a5d562e320eac40987e85de9ab",
+      "deliverySha256": "bac86a3068d0972751cedff6b58c203e3918e869788250f8ae7006c473583d9e"
+    },
+    {
+      "word": "hike",
+      "delivery": "/images/child-mode/reviewed/letter-garden/hike.webp",
+      "prompt": "Two happy school children with backpacks hiking up a winding mountain trail. Sturdy boots in mid-step, one walking stick, big friendly silhouettes and a few clear pine trees and mountain in distance. Keep their feet and backpacks highly visible.",
+      "source": "source-art/arcade/cue-images/letter-garden/hike.png",
+      "sourceSha256": "958592099cf70edf321591824e862e9704a704aae06714c40f97181e913c7ef5",
+      "deliverySha256": "4b7fc9ccc0ad0a743bbe244426f3c83647ef6948f3c09f1d79448486ff2d2d49"
+    },
+    {
+      "word": "hole",
+      "delivery": "/images/child-mode/reviewed/letter-garden/hole.webp",
+      "prompt": "One large clearly defined dark hollow hole dug in a sunny lawn. Close up tilted view downwards into the deep round hole, a distinct brown dirt rim, a small pile of soil beside the hole. One tiny sprout beside it. No person, no tools. The empty dark hole dominates.",
+      "source": "source-art/arcade/cue-images/letter-garden/hole.png",
+      "sourceSha256": "3568e38c4488ec16d381f26c6d52798bbf8578de36a98837d0cbd29578e7b16f",
+      "deliverySha256": "f88a92ce3f2423112cda984882446ee6c52e7ac242379ecf6d9cf77196645eaf"
+    },
+    {
+      "word": "hope",
+      "delivery": "/images/assessment/release-support/targets/hope-495574.webp",
+      "deliverySha256": "7729d88e554a69febc95ea4b7df18829a9b773792db6fdcb440ec09100b1c72c"
+    },
+    {
+      "word": "print",
+      "delivery": "/images/assessment/release-support/targets/print-6d0d58.webp",
+      "deliverySha256": "b0d13dcc45b993ee6a1f2332a5ee9db6ac9844e338a85817654748ea2c83d65e"
+    },
+    {
+      "word": "rest",
+      "delivery": "/images/assessment/rhyming/variants/ap/nap-02.webp",
+      "deliverySha256": "e8b67e57f7928d949b46bd21eb877053b91216389158e3e07e0df5757a5b53be"
+    },
+    {
+      "word": "sharp",
+      "delivery": "/images/child-mode/reviewed/letter-garden/sharp.webp",
+      "prompt": "An extremely sharp yellow pencil in striking closeup against very pale sky blue. Dominant clearly pointed pencil tip pointing diagonally up, the newly sharpened wood and long dark graphite point visible in full, with just two little glint rays beside that point and one curl of pencil shaving below. No writing.",
+      "source": "source-art/arcade/cue-images/letter-garden/sharp.png",
+      "sourceSha256": "511084451103d023cd6d5e25860ba0da37d70298e15d89f0712316b60db1a3b9",
+      "deliverySha256": "7fdaf975cfe777c6e77994c39f76acaaf47d72b08c693611f4e3c8c11ec2cca3"
+    },
+    {
+      "word": "story",
+      "delivery": "/images/child-mode/reviewed/letter-garden/story.webp",
+      "prompt": "A friendly smiling adult teacher in a plain purple shirt is telling a story to two delighted listening small children, showing them an open picture book with a clear little cartoon green dragon looking out of the pages. Close crop with the adult, open book and children's eager faces large in frame. Featureless sunny yellow backdrop. No letters or symbols in book.",
+      "source": "source-art/arcade/cue-images/letter-garden/story.png",
+      "sourceSha256": "69f9321dc7dcf05a696f8d539ea5adab18307928ae60de3ee030f0b2d324c47e",
+      "deliverySha256": "3f9b19b279678d961ebaf8264bffac89ab60c8bd629988836c4362bbe2f62e3c"
+    },
+    {
+      "word": "strong",
+      "delivery": "/images/child-mode/reviewed/letter-garden/strong.webp",
+      "prompt": "An original happy, very strong cartoon elephant lifting a huge plain purple dumbbell with its curled trunk high over its head. Make the trunk grip the middle of the dumbbell firmly. The huge weights are plain completely unmarked spheres. The significance is great strength. Dominant elephant and weight, mint background.",
+      "source": "source-art/arcade/cue-images/letter-garden/strong.png",
+      "sourceSha256": "24c5bca207c81d8eb09c6863ab28512cb6e0ea62ff42c8aa20f380271b8a7a4a",
+      "deliverySha256": "dc141d8be643dcb08f7bf4c039f6be0dcd2e132412dfa445d13fdf272d8e24d0"
+    }
+  ]
+}

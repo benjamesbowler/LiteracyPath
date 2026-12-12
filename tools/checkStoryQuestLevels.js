@@ -112,10 +112,14 @@ for (const quest of storyQuests) {
     seen.add(id);
     const choices = byId.get(id)?.choices || [];
     if (!choices.length) longest = Math.max(longest, depth);
-    for (const c of choices) walk(c.nextPageId, depth + 1, seen);
+    for (const c of choices) if (c.label !== "Read again") walk(c.nextPageId, depth + 1, seen);
     seen.delete(id);
   };
   walk(quest.startPageId || quest.pages[0]?.id, 0, new Set());
+  if (quest.episode) {
+    walk(quest.episode.startPageId, 0, new Set());
+    walk(quest.episode.alternateStartPageId, 0, new Set());
+  }
   if (longest > band.maxPath) {
     add(quest.id, null, `longest route is ${longest} scenes; level ${quest.level} allows at most ${band.maxPath}`);
   }

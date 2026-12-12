@@ -15,6 +15,7 @@ import {fingerprintFiniteImageBindings} from './lib/inactiveImageRetirement.mjs'
 const require=createRequire(root+'/package.json'),espree=require('espree');
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const hooks=new Set([
+'src/components/learn/games/games/phonicsBuildingRounds.js',
 'src/utils/rallyPalsRules.js','src/utils/towerTumbleRules.js','src/utils/burrowBuildersRules.js',
 'src/utils/buildingGrowingRounds.js','src/utils/adventureRounds.js','src/utils/starGalleryRounds.js',
 'src/utils/grammarGrindLevels.js','src/utils/reelReadLevels.js','src/utils/rhymePopLevels.js',
@@ -52,7 +53,13 @@ const grow=await imp('src/utils/buildingGrowingRounds.js');wordBound(['easy','me
 wordBound(strings(grow.__auditLocals.FAMILY_OBJECTS).concat(grow.__auditLocals.BLEND_TARGETS.map(x=>x[1])),'Legacy Arcade Practice family root and every FAMILY_OBJECTS candidate rendered by PhonicsPlayConstruction');
 wordBound(grow.buildGrowingGardenRounds().map(x=>x.word),'Growing Garden all forward/reverse targets');
 const pb=await imp('src/components/learn/games/games/phonicsBuildingRounds.js');wordBound(Object.values(pb.BUILDING_FAMILIES).flatMap(rows=>rows.flatMap(x=>x.slice(1))),'Current Blend and Build all authored family members');
-wordBound(strings(pb.GARDEN_LETTER_CONTRASTS),'Current Letter Garden all contrast endpoints');
+const { buildingPicture } = await imp('src/components/learn/games/games/phonicsBuildingPictures.js');
+// Include the pictures shown after incorrect attempts, even if they never
+// occur as a target in a successful playthrough.
+wordBound(strings(pb.GARDEN_LETTER_CONTRASTS),'Current Letter Garden all contrast endpoints',buildingPicture);
+wordBound(strings(pb.__auditLocals.GARDEN_BEDS),'Letter Garden all targets and third spellings',buildingPicture);
+const blendOptions=Object.values(pb.BUILDING_FAMILIES).flatMap(rows=>rows.flatMap(([rime,...familyWords])=>pb.blendFamilyChoices({rime,familyWords})));
+wordBound(blendOptions,'Blend and Build all possible joins after a miss',buildingPicture);
 const adv=await imp('src/utils/adventureRounds.js'),al=adv.__auditLocals;
 wordBound([...new Set(Object.values(al.SORT_PAIRS).flat(2))].flatMap(k=>(al.LETTER_EXAMPLES[k]||[]).filter(w=>/^[a-z]{2,6}$/.test(w)&&w.startsWith(k)&&al.hasWordAudio(w))),'Sound Sort Factory all possible eligible LETTER_EXAMPLES before random slicing');
 wordBound(['cat','bat','fan','hat','tree','flag','frog','lamp','fish','train'],'Recognition Match collection fixed ten objects (not HFW card text)');

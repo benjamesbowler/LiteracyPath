@@ -60,8 +60,9 @@ for (const profile of [...STUDENT_DEVICE_PROFILES, { id: "reported-browser", wid
       await expectInPane(explore);
       await explore.click();
     }
-    const purple = reader.getByRole("button", { name: "Test a purple drop" });
-    const water = reader.getByRole("button", { name: "Test a water drop" });
+    const exploration = reader.getByRole("region", { name: "Explore the scene" });
+    const purple = exploration.getByRole("button", { name: "Test a purple drop", exact: true });
+    const water = exploration.getByRole("button", { name: "Test a water drop", exact: true });
     await expectInPane(purple);
     await expectInPane(water);
     await purple.click();
@@ -84,14 +85,14 @@ for (const profile of [...STUDENT_DEVICE_PROFILES, { id: "reported-browser", wid
     await help.getByRole("button", { name: "Close word help" }).click();
     await expectSceneFixed(reader);
     if (await explore.isVisible()) await explore.click();
-    await reader.getByRole("button", { name: "Hum with Fern" }).click();
+    await exploration.getByRole("button", { name: "Watch Fern", exact: true }).click();
     await expectInPane(reader.getByRole("button", { name: "Hear what you found" }));
     if (await choose.isVisible()) {
       await expectInPane(choose);
       await choose.click();
     }
-    for (const label of ["Follow the small pot", "Sing to the pots"]) {
-      await expectInPane(reader.getByRole("button", { name: label, exact: true }));
+    for (const label of ["Follow the little pot", "Hum with Fern"]) {
+      await expectInPane(reader.locator(".story-quest-decision").getByRole("button", { name: label, exact: true }));
     }
     await expectSceneFixed(reader);
   });

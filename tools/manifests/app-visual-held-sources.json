@@ -14525,8 +14525,8 @@
       }
     ],
     "graph": {
-      "count": 1671,
-      "sha256": "a69c461dd67acf8e2eeb7a1c78d1683cd66cc0d1fc1ffd4d3e598434b084bb66",
+      "count": 1690,
+      "sha256": "83961aa57ca80eef8bade7e5102e88ff9a48bd90363b1b3f15139751cf8e8842",
       "modules": [
         "demos/sound-seekers/assets/audio/brook-complete.mp3",
         "demos/sound-seekers/assets/audio/brook.mp3",
@@ -14835,6 +14835,10 @@
         "src/components/RouteLoadingFallback.jsx",
         "src/components/SchoolNameInput.jsx",
         "src/components/Sidebar.jsx",
+        "src/components/StoryQuestMotion.css",
+        "src/components/StoryQuestMotion.jsx",
+        "src/components/StoryQuestPaths.css",
+        "src/components/StoryQuestPaths.jsx",
         "src/components/StoryQuestPlayer.css",
         "src/components/StoryQuestPlayer.jsx",
         "src/components/StoryQuestSpeaker.jsx",
@@ -14938,6 +14942,7 @@
         "src/components/guided-reading/readingSessionUi.js",
         "src/components/learn/games/GameArcadeHub.jsx",
         "src/components/learn/games/GamePlayer.jsx",
+        "src/components/learn/games/PicnicTrip.jsx",
         "src/components/learn/games/arcadeLearningContext.js",
         "src/components/learn/games/arcadeRecommendation.js",
         "src/components/learn/games/games/AdventureGame.jsx",
@@ -14968,6 +14973,7 @@
         "src/components/learn/games/games/ReelReadGame.jsx",
         "src/components/learn/games/games/RhymePopArcadeGame.jsx",
         "src/components/learn/games/games/RhymePopGame.css",
+        "src/components/learn/games/games/RocketFlight.css",
         "src/components/learn/games/games/RocketRunGame.jsx",
         "src/components/learn/games/games/SentenceExpressArcade.jsx",
         "src/components/learn/games/games/SentenceExpressAuthoredView.jsx",
@@ -14980,6 +14986,7 @@
         "src/components/learn/games/games/SoundKeysGame.css",
         "src/components/learn/games/games/SoundKeysGame.jsx",
         "src/components/learn/games/games/SoundRacerGame.jsx",
+        "src/components/learn/games/games/SoundRacerSigns.css",
         "src/components/learn/games/games/SoundSafariArcadeGame.jsx",
         "src/components/learn/games/games/SoundSafariGame.jsx",
         "src/components/learn/games/games/SoundSortFactory.jsx",
@@ -15015,6 +15022,7 @@
         "src/components/learn/games/games/phonics-play.css",
         "src/components/learn/games/games/phonics-recognition-overhaul.css",
         "src/components/learn/games/games/phonics-sentence-worlds.css",
+        "src/components/learn/games/games/phonicsBuildingPictures.js",
         "src/components/learn/games/games/phonicsBuildingRounds.js",
         "src/components/learn/games/games/phonicsPlayModel.js",
         "src/components/learn/games/games/phonicsSession.js",
@@ -15024,7 +15032,9 @@
         "src/components/learn/games/games/racerSamplingDiagnostic.js",
         "src/components/learn/games/games/rallyPalsFrameBudget.js",
         "src/components/learn/games/games/rallyPalsRenderMotion.js",
+        "src/components/learn/games/games/recognitionContrasts.js",
         "src/components/learn/games/games/reelReadArtData.js",
+        "src/components/learn/games/games/reelReadClues.js",
         "src/components/learn/games/games/reelReadEngine.js",
         "src/components/learn/games/games/reelReadPresentation.jsx",
         "src/components/learn/games/games/reelReadRenderMotion.js",
@@ -15034,8 +15044,10 @@
         "src/components/learn/games/games/rhymePopPresentation.jsx",
         "src/components/learn/games/games/rhymePopWorld.js",
         "src/components/learn/games/games/rocketCourierAsset.js",
+        "src/components/learn/games/games/rocketFlightView.js",
         "src/components/learn/games/games/sentenceExpressArt.generated.js",
         "src/components/learn/games/games/sentenceExpressConductorPose.js",
+        "src/components/learn/games/games/sentenceExpressFeedback.js",
         "src/components/learn/games/games/sentenceExpressInstructions.js",
         "src/components/learn/games/games/sentenceExpressJourney.js",
         "src/components/learn/games/games/sentenceExpressLearning.js",
@@ -15046,15 +15058,18 @@
         "src/components/learn/games/games/sentenceExpressSession.js",
         "src/components/learn/games/games/sentenceGroveContact.js",
         "src/components/learn/games/games/sentenceGroveLayout.js",
+        "src/components/learn/games/games/sentencePhrasing.js",
         "src/components/learn/games/games/sentenceWorkshopModel.js",
         "src/components/learn/games/games/soundBeatArtData.js",
         "src/components/learn/games/games/soundBeatPerformanceArt.js",
         "src/components/learn/games/games/soundBeatWorld.js",
         "src/components/learn/games/games/soundKeysArtData.js",
+        "src/components/learn/games/games/soundKeysOctave.js",
         "src/components/learn/games/games/soundKeysWorld.js",
         "src/components/learn/games/games/soundRacerAuthoredWorld.js",
         "src/components/learn/games/games/soundRacerKartAsset.js",
         "src/components/learn/games/games/soundRacerScenery.js",
+        "src/components/learn/games/games/soundRacerSigns.js",
         "src/components/learn/games/games/soundSafariArt.generated.js",
         "src/components/learn/games/games/soundSafariAuthoredView.js",
         "src/components/learn/games/games/soundSafariCaptureMotion.js",
@@ -15120,6 +15135,7 @@
         "src/components/learn/games/games/wordClimbCanvasBark.js",
         "src/components/learn/games/games/wordClimbCanvasWorld.js",
         "src/components/learn/games/games/wordClimbCue.js",
+        "src/components/learn/games/games/wordClimbHollow.js",
         "src/components/learn/games/games/wordClimbInput.js",
         "src/components/learn/games/games/wordClimbJourney.js",
         "src/components/learn/games/games/wordClimbLearning.js",
@@ -15138,6 +15154,8 @@
         "src/components/learn/games/games/wordClimbVine.js",
         "src/components/learn/games/games/wordClimbWorld.js",
         "src/components/learn/games/games/wordMatchExamples.js",
+        "src/components/learn/games/picnicTrip.css",
+        "src/components/learn/games/picnicTrip.js",
         "src/components/learn/games/shared/ArcadeGuideDemo.jsx",
         "src/components/learn/games/shared/BlenderGardenBackdrop.jsx",
         "src/components/learn/games/shared/BlenderWorldVignette.jsx",
@@ -16147,6 +16165,7 @@
         "src/utils/soundBeatSession.js",
         "src/utils/soundBeatTracks.js",
         "src/utils/soundKeysSession.js",
+        "src/utils/soundRacerIntent.js",
         "src/utils/soundRacerPhysics.js",
         "src/utils/soundRacerPractice.js",
         "src/utils/soundRacerRace.js",
@@ -16201,8 +16220,8 @@
         "src/utils/workshopObjects.js"
       ],
       "edges": {
-        "count": 4058,
-        "sha256": "eb245ea401a7f13b3ceea838d6b6c2b459f3d33d1e551609289df578bb5957a6"
+        "count": 4113,
+        "sha256": "3121839c3e23d200da1e092a945735b247970903edfd844d90d3d1b2eddbe1fc"
       },
       "issues": [],
       "dynamic": []
@@ -16516,21 +16535,22 @@
     },
     "finite": {
       "allBindings": {
-        "count": 130764,
-        "sha256": "40788bee5545aa718d9796bdde73b067cfd4f74a0230d9820d466b30d34d4398"
+        "count": 131296,
+        "sha256": "de2cbdf0a8d1e5597b8d7db3677985c44d09e261b70d9f146f4d2293b32f8a66"
       },
       "positiveBindings": {
-        "count": 112349,
-        "sha256": "04f610859a4116ee04122bf29a730ac4f3961db14d0257e21ea4e088b77402ec"
+        "count": 112533,
+        "sha256": "1f14f0a604f7aec16ad302c9a1e11b72f88bf8e2e665a115764f43fbb35fcd33"
       },
       "coverage": {
-        "count": 65,
-        "sha256": "5b66b89179deca913759cf17e79c31e7ff8598d25580c81d672dc9c9aa893c21",
+        "count": 67,
+        "sha256": "7c831b62632ab69679dd2f5744d60b331c0ecaed22be01af2e6d2da78a5a5f96",
         "surfaces": [
           "Admin Media QA historical and current review thumbnails",
           "Adventure exact picture pools/foils/compounds; LETTER_EXAMPLES sound-only and HFW matching text-only",
           "Assessment media-evidence actual preview selectors",
           "Assessment style-decision and rejected-pixel authorities",
+          "Blend and Build all possible joins after a miss",
           "Burrow complete WORD_BLUEPRINTS",
           "Current and retained question selection identity domains",
           "Current Blend and Build all authored family members",
@@ -16546,6 +16566,7 @@
           "Grammar Grind complete exact audioWord across all three journey chapters/difficulties",
           "Growing Garden all forward/reverse targets",
           "Legacy Arcade Practice family root and every FAMILY_OBJECTS candidate rendered by PhonicsPlayConstruction",
+          "Letter Garden all targets and third spellings",
           "Letter Leap all shared finite CVC_WORDS",
           "MAP all accepted historical/current resume",
           "Phonics Alphabet",
@@ -16802,14 +16823,14 @@
       },
       "evaluator": {
         "path": "tools/auditFiniteImageBindings.mjs",
-        "sha256": "efbfaaa98a339d53ca11411911694f55e946d19f31ecdf01bb827c4cd7c8ebb5",
+        "sha256": "3ac566f2be3a995926799bfbddb9d573824e81a6b6ca1ab9a42518b850afcf42",
         "validatorPath": "tools/lib/inactiveImageRetirement.mjs",
         "validatorSha256": "2036e5ece62b6a5305adf252e34124fb9d821f83ea2ead95348ed8710b59406e"
       }
     },
     "historicalAdministrativeSources": {
       "cohort": "tools/manifests/app-visual-historical-review-sources.json",
-      "cohortSha256": "c209905bdadc7fdae92471c55cc780f659a36f7ee311d4c056539af05832156f",
+      "cohortSha256": "ffa1d6ec6a316a496641034fed60df4fb8d7972d0b958b818973b5e7f0aa72d3",
       "sourcePins": [
         {
           "path": "src/components/admin/MediaQaReviewPage.jsx",
@@ -16857,7 +16878,7 @@
         },
         {
           "path": "src/data/generated/mediaQaReviewItems.generated.js",
-          "sha256": "692dd7c01f427e0c483e12927c06597d9eb6916f6789c7d977fbfe9fe12f1d47"
+          "sha256": "34d7e8a3fbf5366cf0a819941f96970d18abe06f54ca10ec4cb4799d5431cc47"
         },
         {
           "path": "src/data/generated/vocabularyRuntime.generated.js",
@@ -16884,7 +16905,7 @@
         "count": 88,
         "sha256": "adb4cfdb791ed8c18c4647c0fb11207cb9a2616fde41faee1181bfa4cc7adb7a"
       },
-      "mergedQaRows": 14557,
+      "mergedQaRows": 14741,
       "errors": [],
       "exactRetainedPurposeBindings": {
         "count": 1020,
@@ -16892,8 +16913,8 @@
       }
     },
     "runtimeSources": {
-      "count": 1847,
-      "sha256": "699871ac08b348dda504808c3ec27ea1ae415e30e70c37bc8d106ebaf66a3043",
+      "count": 1866,
+      "sha256": "1119bc3a2b302ed000a21c5546878b51f8a05a3a798f1ab445ae3ceb2c101f0d",
       "files": [
         {
           "path": "demos/sound-seekers/chapter.config.mjs",
@@ -17541,11 +17562,11 @@
         },
         {
           "path": "src/components/elQuest/elQuestEngine.js",
-          "sha256": "fff0584539af49f3855503a4a2a75220722f5cec0f455dc0da20524b639cdc6c"
+          "sha256": "0b6ac663747a9a54844f688a8c4538c02353288ca96415abfe4735f351a8c180"
         },
         {
           "path": "src/components/elQuest/ElSkillsQuest.jsx",
-          "sha256": "8fc59e7db918a9ef63eb4b6422b9af972be4c933ba3b2ca4733b486b349e6729"
+          "sha256": "898989533937b634731aaa53b8541fe2a9fa43efbd52c3dee95968976a60d8a7"
         },
         {
           "path": "src/components/elQuest/mechanics/AdventureMechanicRenderer.jsx",
@@ -17673,15 +17694,15 @@
         },
         {
           "path": "src/components/learn/games/GameArcadeHub.jsx",
-          "sha256": "0c1f91440446020df160be5df9c1028a93496b34605032c42ef814e92cc19aee"
+          "sha256": "20c39020fb209f8c62889c2c43f6f4bc8773b599a77c459d3f7068f81734c952"
         },
         {
           "path": "src/components/learn/games/GamePlayer.jsx",
-          "sha256": "20f931e1d582bf8974143a4ac65df155f4886040e3887e84ebbd4c21172c0dff"
+          "sha256": "c8589a663cc0d1fb46b52b805611b77552b06086bde684f4935ee324e1e22f55"
         },
         {
           "path": "src/components/learn/games/games/AdventureGame.jsx",
-          "sha256": "b0fdd54caa48e16a206b357827c16c7452ca2850a38cc15698bfeac930cc1c1b"
+          "sha256": "e2b5ac98384ef6ec6588148bd61adc80d3557027b0496d0b30af4fe05edf9385"
         },
         {
           "path": "src/components/learn/games/games/adventureSceneGeometry.js",
@@ -17709,15 +17730,15 @@
         },
         {
           "path": "src/components/learn/games/games/ArcadePracticeGame.jsx",
-          "sha256": "af327c7ea8a08b40947d92949f37826c577b0595993f514e549cf79bb3d1915c"
+          "sha256": "144172e3b645938dc5fcd4c105105c308dbfe3ada60ecdf123c432c5eac71016"
         },
         {
           "path": "src/components/learn/games/games/BlendAndBuild.jsx",
-          "sha256": "c4f4412c8fbd332aa52e1779b984fef581dc858ae9d40a09bec391ea51027af6"
+          "sha256": "415a3e995129403c03bb8ac02c28a08683f59b503db7e1cd54a3b6e347740bfd"
         },
         {
           "path": "src/components/learn/games/games/burrowBuildersCanvasWorld.js",
-          "sha256": "a66daae2ba8e3844d094886d2c84ff3dad58ade473db3a7a02c42c3fb474cb7c"
+          "sha256": "6cdbac3e56566eb2067d2eae64b2938a0c31dbef93e4216bdf756b4feff5604f"
         },
         {
           "path": "src/components/learn/games/games/BurrowBuildersGame.css",
@@ -17725,7 +17746,7 @@
         },
         {
           "path": "src/components/learn/games/games/BurrowBuildersGame.jsx",
-          "sha256": "339c4a59882156d1cafe52803435275312cfd3142e1e97d4aa099e2ec3ce74ea"
+          "sha256": "9ed71c17f95f73951c9037f03a51704a9e94e58250c5c020016a9439112b30f9"
         },
         {
           "path": "src/components/learn/games/games/burrowPartMeshes.js",
@@ -17741,7 +17762,7 @@
         },
         {
           "path": "src/components/learn/games/games/CVCWordBuilder.jsx",
-          "sha256": "63299d8b669aac062d83526186b136c409c318c1d164dfe361cf89120e9827cb"
+          "sha256": "345bc96c89083699e4e1184121b536eb75417f6edb2a5a74cd5f3bf2b0e37c22"
         },
         {
           "path": "src/components/learn/games/games/DrumTrailGame.css",
@@ -17749,7 +17770,7 @@
         },
         {
           "path": "src/components/learn/games/games/DrumTrailGame.jsx",
-          "sha256": "98889c433b5e553bd9fad5fa1ff8a31c8a5e7539c9d4f5d4dc4730c7acb2aed0"
+          "sha256": "60d82855d3313f8e43b2f64d1c7f49ca2160b6ebddc5303d9c3b95bf91fcfc0c"
         },
         {
           "path": "src/components/learn/games/games/factoryParcelDelivery.js",
@@ -17757,7 +17778,7 @@
         },
         {
           "path": "src/components/learn/games/games/GrammarGrindGame.jsx",
-          "sha256": "bfed10190866236bbc333b4bc14573351a595e644c3ffc66bd873cb1ff364136"
+          "sha256": "b39b40143fa22a5ac6950b19d73964bcfba4c976a34637f2984e542c35a22734"
         },
         {
           "path": "src/components/learn/games/games/index.js",
@@ -17765,15 +17786,15 @@
         },
         {
           "path": "src/components/learn/games/games/LanternLagoonGame.css",
-          "sha256": "581839aeb3529d3d654872998bd4bc7211c2e7c8e9cc7b040be8738260f30f78"
+          "sha256": "5584439e5848b3cc22aabe790d2554fca2b6100fe1d739686e4dbc94b0ca9e5b"
         },
         {
           "path": "src/components/learn/games/games/LanternLagoonGame.jsx",
-          "sha256": "e90065eddc29e7908df59c6fe1eed7cc44bd9f8d71e6beb2af9bae250562dee6"
+          "sha256": "e51778d3343ef5a47dfd669431cd0c0abab383c123f8f3b9231ad74e8e34fd7f"
         },
         {
           "path": "src/components/learn/games/games/LetterGarden.jsx",
-          "sha256": "09434a54244fd72b191518b43e99ccb3f700a1eb00895d7dfceef3431da45c36"
+          "sha256": "bfaedf7f0715984c89afcc85f71df54fec68384ca9582051f4b833f7a77c0fab"
         },
         {
           "path": "src/components/learn/games/games/letterLeapArt.generated.js",
@@ -17789,11 +17810,11 @@
         },
         {
           "path": "src/components/learn/games/games/LetterLeapGame.css",
-          "sha256": "c8b3b8c1751a646b7e856504657da04006cd55ce4c160a8629600e98bd925ee1"
+          "sha256": "d1ec97d6b8e02a49c37a6556196682a57109760399d920b04ae9a699ee50cd03"
         },
         {
           "path": "src/components/learn/games/games/LetterLeapGame.jsx",
-          "sha256": "3eddecda018f0b305da6fcb3c3d2c62068abbd209b97f236382fd95a66b8008d"
+          "sha256": "c012093eeeb0cd19ba7bc3f77e42262e120df0761d0bfe2af6d978f85480fd85"
         },
         {
           "path": "src/components/learn/games/games/letterLeapLearning.js",
@@ -17821,7 +17842,7 @@
         },
         {
           "path": "src/components/learn/games/games/phonics-building.css",
-          "sha256": "1730ad70059a9b22450a4a9fb2f4f3b031a6a58ec5a63b2347436fd072c13963"
+          "sha256": "7a1af205307d14bc82065010b05977a570f86178895ef11430e84b0ab8f959a1"
         },
         {
           "path": "src/components/learn/games/games/phonics-play.css",
@@ -17829,15 +17850,19 @@
         },
         {
           "path": "src/components/learn/games/games/phonics-recognition-overhaul.css",
-          "sha256": "6fb6c2a35b9dc6b3086ec5e83f4c820dcc602de088f4254e10bd34d54ebf035f"
+          "sha256": "c513211a971ab3063c5fe78c0b87f86669e9c8caf50686d5a7dc89dd7e4710a3"
         },
         {
           "path": "src/components/learn/games/games/phonics-sentence-worlds.css",
-          "sha256": "0e2672a6647270cfef009da66c12a35c493221783d3fe0da2e1c394651dde572"
+          "sha256": "b91441b6db3c9c9496d01aa983d939f0eea968076338700f22ffc264ffd3cb7a"
+        },
+        {
+          "path": "src/components/learn/games/games/phonicsBuildingPictures.js",
+          "sha256": "1030e34bd63cd5a3ac1db9865aca3f7ea7fb0ecce527531c9debf9b0d057fbf0"
         },
         {
           "path": "src/components/learn/games/games/phonicsBuildingRounds.js",
-          "sha256": "13888726cbbdb9141fb2bd53ebaaacf509697fd888252bc84c5cb4c57ce0ea08"
+          "sha256": "b9d727d99dcc9589ace8dc70fffab3764919956d300dbfc06a573aaf09235f2f"
         },
         {
           "path": "src/components/learn/games/games/PhonicsPlayConstruction.jsx",
@@ -17849,7 +17874,7 @@
         },
         {
           "path": "src/components/learn/games/games/PhonicsPlayShared.jsx",
-          "sha256": "78a1c04f083f52c0e5664fe5dd8a677f6d72c540b3d1fc6aeb35b2060f6c03ec"
+          "sha256": "57797c96719a5c8812102c9918c28dedd56df1bb854377f3ebffe21d83164f5c"
         },
         {
           "path": "src/components/learn/games/games/phonicsSession.js",
@@ -17861,11 +17886,11 @@
         },
         {
           "path": "src/components/learn/games/games/PopTheWord.jsx",
-          "sha256": "fe4a44498e2fbca2ee5134dc2e745d6e2954b4be7d435ee28cdaea9ae6242735"
+          "sha256": "1244e00f70347e9e1826abdf75816a2399e0d0eb7d8d726cd77c9d3bd8ca7065"
         },
         {
           "path": "src/components/learn/games/games/Ps1ArcadeGame.jsx",
-          "sha256": "cc8367d8c3a310955cc82a0da087f1f8f71e16b18d4dda5a0f9b34133e9f32bc"
+          "sha256": "9a2add6d16f1b00071114a247992e436b2bb0f4005ec1dce9c78ee707c98003c"
         },
         {
           "path": "src/components/learn/games/games/racerCanvasWorldArt.js",
@@ -17889,11 +17914,11 @@
         },
         {
           "path": "src/components/learn/games/games/RallyPalsGame.css",
-          "sha256": "75e11027bb0f0a8cf4b43719b4e4b1fbce110afae74767b5a0270af392771724"
+          "sha256": "d6bff2742081f872fa3de6dde8918dba6c6dda201051f79fd91c38a23ecbc407"
         },
         {
           "path": "src/components/learn/games/games/RallyPalsGame.jsx",
-          "sha256": "36539aae74378366bc19c95796010cc8c24dd9ed7755688e576e40ff76bb5d1d"
+          "sha256": "f73339484284ff5357b82179c54f4011e6e544e2738b1a369f01b0018b93c938"
         },
         {
           "path": "src/components/learn/games/games/rallyPalsRenderMotion.js",
@@ -17901,7 +17926,11 @@
         },
         {
           "path": "src/components/learn/games/games/ReadingRace.jsx",
-          "sha256": "b5c743d29ad0ce951e621b05bfb153e24b7e9dce8c5b4005ea6db7756d428363"
+          "sha256": "903d7a31d9bbe2918ef723b65c3e883e2d0751c12521596b40727b50ffb24541"
+        },
+        {
+          "path": "src/components/learn/games/games/recognitionContrasts.js",
+          "sha256": "5f32ff65309f596828c89a7b029ff5ce282dd839cd4f4b666c78be493bc6d622"
         },
         {
           "path": "src/components/learn/games/games/RecognitionGameStages.jsx",
@@ -17912,12 +17941,16 @@
           "sha256": "ae65a95ade6d1394f201d14813e4e39cfbe64504bc80f88d208b5f859f2738ff"
         },
         {
+          "path": "src/components/learn/games/games/reelReadClues.js",
+          "sha256": "82f9822f01403934ae9fa4a91b9f559ee7d5f8c8fe6131088a065a8a847b49fb"
+        },
+        {
           "path": "src/components/learn/games/games/reelReadEngine.js",
-          "sha256": "5b5b1c2545d9921b6ae6df1c19a0b93b882c1dd97200e4d974a6179102a84bd9"
+          "sha256": "0eafdf2a2bc66abf900f0b83b1f3926dbc36535ac1d8b3c7c2d0336135f52b66"
         },
         {
           "path": "src/components/learn/games/games/ReelReadGame.css",
-          "sha256": "bcf9bd3d18bcff793bbfa4ec2c814bad507e9829a944309aed55ccadafc17a17"
+          "sha256": "0e2734d0821f0f5e5ef4d94d6158765d6ee4e0ea429daf7e5f5c54edc6b6bda2"
         },
         {
           "path": "src/components/learn/games/games/ReelReadGame.jsx",
@@ -17925,7 +17958,7 @@
         },
         {
           "path": "src/components/learn/games/games/reelReadPresentation.jsx",
-          "sha256": "da6b2ce15c1fc69b5a64aeba18493c794e18b6b0688878dcc9a7f7bc5fb20c03"
+          "sha256": "c95923ad69751a6b51b007f4cbc4840e01592c9260db567ea550791bb8187762"
         },
         {
           "path": "src/components/learn/games/games/reelReadRenderMotion.js",
@@ -17933,7 +17966,7 @@
         },
         {
           "path": "src/components/learn/games/games/reelReadWorld.js",
-          "sha256": "9258eac2142056825801b3690563fe13c4eda54685692505a10f375d162e7885"
+          "sha256": "687e6c34c15e2d0440571b8e19ec2969df41a3d6b346b01f5143ceb4cd47da39"
         },
         {
           "path": "src/components/learn/games/games/RhymePopArcadeGame.jsx",
@@ -17945,15 +17978,15 @@
         },
         {
           "path": "src/components/learn/games/games/rhymePopEngine.js",
-          "sha256": "696720958f3cd25d35e95f7f6f22fc9f57ca925ab101df78c1892af19747128e"
+          "sha256": "85dc6dc53044f176bb138a0277348a33033692618facdd01a36698615a667133"
         },
         {
           "path": "src/components/learn/games/games/RhymePopGame.css",
-          "sha256": "4e1b02df086c2f9fb934ad7d05261c9c752174d566110dce64dc291285321c65"
+          "sha256": "22c37e9d97692a81d4867efc6cc1f337672856d4cca25f88acb79a98802898a7"
         },
         {
           "path": "src/components/learn/games/games/rhymePopPresentation.jsx",
-          "sha256": "adeef75d0eaed659d8b013e41bd97cb3a3f19e8629b412f0273ab3579863bc7e"
+          "sha256": "9bc74ee945c0038a073296a0b8117563feb40c1c9c08f5472c7581ffc50c9fc0"
         },
         {
           "path": "src/components/learn/games/games/rhymePopWorld.js",
@@ -17962,6 +17995,14 @@
         {
           "path": "src/components/learn/games/games/rocketCourierAsset.js",
           "sha256": "8f7ffe34dadc0867dcb0035952dd20b9e44813c87d9590fa23849e0eaf94c529"
+        },
+        {
+          "path": "src/components/learn/games/games/RocketFlight.css",
+          "sha256": "b823825a45e8b4855ead0f4395f36d365adc31466d793e7c1a5ab77e9b2be1d3"
+        },
+        {
+          "path": "src/components/learn/games/games/rocketFlightView.js",
+          "sha256": "d2c46de9b23a51100dcf415e24dedfae348674906291b36953b510f9024bff7c"
         },
         {
           "path": "src/components/learn/games/games/rocketRunCraftAnatomy.js",
@@ -17997,7 +18038,7 @@
         },
         {
           "path": "src/components/learn/games/games/RocketRunGame.jsx",
-          "sha256": "9f3f5a11bc99c4d86bbb2d70b5eb46cd0d233d4baa47253312766a94fb44c369"
+          "sha256": "96f119f13c23ca9a1407a0552fb7d417f4533819c7f66bd41dda017b5919be70"
         },
         {
           "path": "src/components/learn/games/games/rocketRunPresentation.jsx",
@@ -18033,7 +18074,7 @@
         },
         {
           "path": "src/components/learn/games/games/SentenceExpressArcade.jsx",
-          "sha256": "455e71a6bc2862d84bfd9af4f252115087219899f2e2a25ca4e74b47a2434efd"
+          "sha256": "b44520c5d58f0b33e61d332d89913cfba1782ab9e81bf3134d96b85b4f784aab"
         },
         {
           "path": "src/components/learn/games/games/sentenceExpressArt.generated.js",
@@ -18041,15 +18082,19 @@
         },
         {
           "path": "src/components/learn/games/games/SentenceExpressAuthoredView.jsx",
-          "sha256": "a88812d46e3b24c578c4587134193cd0bdcb4549cde25317720379aca10fe09b"
+          "sha256": "c727c314191e2de650174f81d7a777e0ec3cdfd15ff8054372f593abfd1bac7b"
         },
         {
           "path": "src/components/learn/games/games/sentenceExpressConductorPose.js",
           "sha256": "974e0a3420072d6be08eb0ca8c4da587c1959c4ca23afc2b8c391efa9ce0336d"
         },
         {
+          "path": "src/components/learn/games/games/sentenceExpressFeedback.js",
+          "sha256": "b3defefa8fa34920a89d0bf12734dd525b905316659e43d20d03eed5a3e8d9e8"
+        },
+        {
           "path": "src/components/learn/games/games/SentenceExpressGame.jsx",
-          "sha256": "021165e442dc1adb1b2725d59dd3f5330095d2692f1814b65a9b4b575e9eb3ba"
+          "sha256": "a26d9b1904d09cbdf414106c1e70a797d3ad0ceaf1d7be2c070e137c8f457dfe"
         },
         {
           "path": "src/components/learn/games/games/sentenceExpressInstructions.js",
@@ -18097,15 +18142,19 @@
         },
         {
           "path": "src/components/learn/games/games/SentenceGroveWorld.css",
-          "sha256": "433cade81f87c4fd194d2baaa148720b144031d362c29e7e955d742119a8803a"
+          "sha256": "3a6b04aab6c2777ad7a173423de59cf75810e35080c3011bfe7022db7495c51f"
+        },
+        {
+          "path": "src/components/learn/games/games/sentencePhrasing.js",
+          "sha256": "45d84ca482d97bd296758b3966ea0dfaa6e0e1da73215aa2a0f3c1e43a8e6f36"
         },
         {
           "path": "src/components/learn/games/games/sentenceWorkshopModel.js",
-          "sha256": "a2187403c4ba1356d2b6f8c9271bcc3e44281f9b9de66a5dbbb3666152756eef"
+          "sha256": "03f005ff3d5ef9e9d389b30e83de6aa30d26b9c93416a6d062853a689d890feb"
         },
         {
           "path": "src/components/learn/games/games/SightWordMemory.jsx",
-          "sha256": "9cfec2802567eb4b7498ba69968c4e76db25abe7b1cbae25dbc4ee984224056b"
+          "sha256": "3ae34092e532c29f7f26dcb6d260c98fe51413e5d8ae7ec5b22b25541a1171c2"
         },
         {
           "path": "src/components/learn/games/games/skaterArtCandidate.js",
@@ -18117,7 +18166,7 @@
         },
         {
           "path": "src/components/learn/games/games/SoundBeatGame.css",
-          "sha256": "24580a87074b96b7e8cafef6f56bba2f7d009e8907b0424b43da84153e89d15c"
+          "sha256": "9f95c7c4829b33a11c41730165bf12ca951937088a855f5977c7f5f875709c06"
         },
         {
           "path": "src/components/learn/games/games/SoundBeatGame.jsx",
@@ -18141,7 +18190,11 @@
         },
         {
           "path": "src/components/learn/games/games/SoundKeysGame.jsx",
-          "sha256": "146bbcee9c6403f182de123ebdad494647247fb6021936e1e1a849dc1957b198"
+          "sha256": "d4560e9d809a737af0ca2b37796fd709d3e40e094dd73457d85a856bbf14b9b4"
+        },
+        {
+          "path": "src/components/learn/games/games/soundKeysOctave.js",
+          "sha256": "e7a0c8960f99d7684affe590371ecc810bebccb6aa84d893b958643b96c31e2e"
         },
         {
           "path": "src/components/learn/games/games/soundKeysWorld.js",
@@ -18153,7 +18206,7 @@
         },
         {
           "path": "src/components/learn/games/games/SoundRacerGame.jsx",
-          "sha256": "f5a8fd2844e9905c48d427bab0bb353e874f88db3062b25464e3861843496d4f"
+          "sha256": "0353cca30c37357ddbdb27e9161c2d9ba79b554c189f346dbdb077008ed802e8"
         },
         {
           "path": "src/components/learn/games/games/soundRacerKartAsset.js",
@@ -18164,8 +18217,16 @@
           "sha256": "e6d21078d3ca9f507b2d4ab134a542a024b18cfaa94b73eed7e4cf33c500fed7"
         },
         {
+          "path": "src/components/learn/games/games/SoundRacerSigns.css",
+          "sha256": "293f556e0604b93f9d8280a7d4869d32e39bf84855c504a9b4c9b7f2e7f38199"
+        },
+        {
+          "path": "src/components/learn/games/games/soundRacerSigns.js",
+          "sha256": "1856fd695e77b1a96e388eed61a2627a433a2945119f543da233cbbe08bab201"
+        },
+        {
           "path": "src/components/learn/games/games/SoundSafariArcadeGame.jsx",
-          "sha256": "2107547529644ddb7397cf639f04b9112ca6a88ff746b43bfe201dccd52762b9"
+          "sha256": "f4ca4239f7e62e9beb9b4373cb98ed1f5a28bf1410d25185b79bd105d0ac90c5"
         },
         {
           "path": "src/components/learn/games/games/soundSafariArt.generated.js",
@@ -18177,11 +18238,11 @@
         },
         {
           "path": "src/components/learn/games/games/soundSafariCaptureMotion.js",
-          "sha256": "2611c33baafd0ce4b268c46f5639f42ae0e3bde6470d9d6f07b6abd62e662144"
+          "sha256": "d65796303aef59a9af24ead1798ce27643a4169670bb7d603bdef1fa987d34f4"
         },
         {
           "path": "src/components/learn/games/games/soundSafariCritters.js",
-          "sha256": "6157fc49e4ac68b7a287a116ba3241a03d1726f0874b08a0d7d8e1d074e7a8f5"
+          "sha256": "27b9f51fb9075c2dab3a7e97c8c4ee80a5993e61779728d6576b8ee0a3711b08"
         },
         {
           "path": "src/components/learn/games/games/soundSafariCue.js",
@@ -18209,7 +18270,7 @@
         },
         {
           "path": "src/components/learn/games/games/soundSafariSimulation.js",
-          "sha256": "a238502600ce516d69d101ebb101db25127c4f5b8ebc569a512c8fae26764110"
+          "sha256": "30fb2e2378dcfa32bde8f7aca4ee1948b108d87b82e796ac944a1a7df0082a4f"
         },
         {
           "path": "src/components/learn/games/games/soundSafariToolGeometry.js",
@@ -18217,7 +18278,7 @@
         },
         {
           "path": "src/components/learn/games/games/SoundSortFactory.jsx",
-          "sha256": "0cefa58c96cf6c02f69c2adee2d70f9a8356502863eeaf193d44fcc45c5d1955"
+          "sha256": "4e4319f577012d7f70e93a73edc11f4a027c01193a8a1f048019e00cf8fb7c0b"
         },
         {
           "path": "src/components/learn/games/games/spellSkateAuthoredWorld.js",
@@ -18237,11 +18298,11 @@
         },
         {
           "path": "src/components/learn/games/games/SpellSkateWorld.css",
-          "sha256": "7da3d30db788e72e44a6fa9404e95a4ed9b6c70d79ff6330eef6488774878e51"
+          "sha256": "db5c122eb40d81489860e66720aa8eeedce6b1432d37019d9db4d3e46fc2544f"
         },
         {
           "path": "src/components/learn/games/games/sportsCanvasRenderer.js",
-          "sha256": "388f27f29e40056c7ca8074a84d7695fdb8265c7b653462f0fca164275e120e1"
+          "sha256": "164fdb69cdcbab8a5ace811d3fc4b193d1be36c49961c3fc337a3867050f549d"
         },
         {
           "path": "src/components/learn/games/games/sportsDirectionalArt.js",
@@ -18285,7 +18346,7 @@
         },
         {
           "path": "src/components/learn/games/games/StarGalleryArcadeGame.jsx",
-          "sha256": "04f0c3c89878cbdbdd60231a80dc1dd2c8370c6498e777ff871eddba7b54146c"
+          "sha256": "e2390f19e2be348723bd3bc3dce4ae6c7eb0611adf719edad89edae71b012d94"
         },
         {
           "path": "src/components/learn/games/games/starGalleryArt.generated.js",
@@ -18349,7 +18410,7 @@
         },
         {
           "path": "src/components/learn/games/games/starGalleryScenery.js",
-          "sha256": "77d3f14d176af2de295b6feeb374df612a0f34eff380920e1a34e13a42df9cd4"
+          "sha256": "c5e053ba561503874422bfb3a2425832c589ee62fa026eadaadaa26a4873d867"
         },
         {
           "path": "src/components/learn/games/games/starGallerySceneryData.js",
@@ -18365,15 +18426,15 @@
         },
         {
           "path": "src/components/learn/games/games/TowerTumbleGame.css",
-          "sha256": "42747971d43865cbb6ecd4c769071551661b6970f44bc4080aa221bdd36400d3"
+          "sha256": "724a36c5a76a47e6fae8726d6831d2c653cb5f0d25c3a7ca99fee396a837ce97"
         },
         {
           "path": "src/components/learn/games/games/TowerTumbleGame.jsx",
-          "sha256": "5a52b28500b38537c019ca11f1b18d845ba5748635595f7ba5f190c44a51f0fc"
+          "sha256": "a853c4360ab28cfa1fa15bd4bd30915681841ec246ad21b75b096a4dac53ad0b"
         },
         {
           "path": "src/components/learn/games/games/towerTumbleRenderMotion.js",
-          "sha256": "c2873fa2607f7755ca6bd64e64d7c2caceda120e4f854be20e3e01c582a1a0ec"
+          "sha256": "fed239cf85e711b42feaef69cc864d1fe322d44aed67b6aceb9a0f205ec29d2f"
         },
         {
           "path": "src/components/learn/games/games/towerTumbleSceneKit.js",
@@ -18381,7 +18442,7 @@
         },
         {
           "path": "src/components/learn/games/games/towerTumbleWorld.js",
-          "sha256": "40f12eba936e3ef8fd7b70d3a4afa7256ec870215d3e990e0fd71499554d4852"
+          "sha256": "d1dcb05e6e60276f7aca9f8121e4a6d7d0beaf5695db63a87e1dbd4e30f877ae"
         },
         {
           "path": "src/components/learn/games/games/usePhonicsMotion.js",
@@ -18413,11 +18474,11 @@
         },
         {
           "path": "src/components/learn/games/games/WordBridgeGame.css",
-          "sha256": "fa2d3759fc8b5daf1806b2798c1efbfeb4cceead6d38a85ea2e256095dbba29f"
+          "sha256": "4c7fb83c3f986c7a925250ac3e39c24f6c02665e892586c5af6b240e4c383a48"
         },
         {
           "path": "src/components/learn/games/games/WordBridgeGame.jsx",
-          "sha256": "599369edf92d98724d96b45e9e45db4a55acf21bca15cec190c9893757e4d0ac"
+          "sha256": "914a0680d04275d1e9b1dd74b9525211f7effcc59782f6d33387a2ab2fbadea5"
         },
         {
           "path": "src/components/learn/games/games/wordBridgeLearning.js",
@@ -18461,7 +18522,7 @@
         },
         {
           "path": "src/components/learn/games/games/wordClimbCanvasWorld.js",
-          "sha256": "16efee1ea763e63a0759758bcfcff466af26d145a9487ee1db229c04abb231e7"
+          "sha256": "f675ab7a5857a47a9f3cb400266680fc04251b80f2eb888be6d7f478d499087f"
         },
         {
           "path": "src/components/learn/games/games/wordClimbCue.js",
@@ -18469,11 +18530,15 @@
         },
         {
           "path": "src/components/learn/games/games/WordClimbGame.css",
-          "sha256": "1f946c844c6d446126e8691e2ac2e2961ede80953a1749532df7fb4867deb533"
+          "sha256": "4dd2682cbfd31e5424ea65ee10cb91a88ce13ea8b4758b939d5ab0a617c23f5c"
         },
         {
           "path": "src/components/learn/games/games/WordClimbGame.jsx",
-          "sha256": "199856975fdf23426c33b79628d8270dd33a40717c4a888a04ed6b9381928b61"
+          "sha256": "1b740151e706096bf84a85fd8a177ec6a13e8bf3da0aa317d2197dafb106f541"
+        },
+        {
+          "path": "src/components/learn/games/games/wordClimbHollow.js",
+          "sha256": "dddccc65f932940d0c74d235d3d07b8dd8a9f2d35536cd2c11b47b329252d834"
         },
         {
           "path": "src/components/learn/games/games/wordClimbInput.js",
@@ -18517,7 +18582,7 @@
         },
         {
           "path": "src/components/learn/games/games/wordClimbSceneKit.js",
-          "sha256": "497db6b130bba17a5e7931935cf0c7aed451c57848d8a3d4de6aa5bddc8f14f6"
+          "sha256": "418fec49ef7c9ba3db608a24b673d5e6b96716ea76a8780bbb41e825c8546e40"
         },
         {
           "path": "src/components/learn/games/games/wordClimbScenery.generated.js",
@@ -18549,15 +18614,27 @@
         },
         {
           "path": "src/components/learn/games/games/WordHopscotch.jsx",
-          "sha256": "c1a6a089a4ca72ab017906b776df17645374e433774c90f2b4135a9c36b30ffb"
+          "sha256": "a7631ac494821c402232262e662e6368142dd393c0317a29a526a9d42d0fcb23"
         },
         {
           "path": "src/components/learn/games/games/wordMatchExamples.js",
-          "sha256": "426bad2745477431a0c99c67a2ca4ac2c3ee6065639b0b968a7ea09ae30687a6"
+          "sha256": "3e234f6f183418ddd26a9d71e28ea53c1e0319191882d3548d144affc14a96ca"
         },
         {
           "path": "src/components/learn/games/games/WordRescue.jsx",
-          "sha256": "a6faee27e149b581d59c4b00ec5742f8e086bff7ac24a8e14b867fae4a1935b0"
+          "sha256": "e9d4805212dd68e2223ede37d40237783c562bacdfed0d9667c590cabc75369b"
+        },
+        {
+          "path": "src/components/learn/games/picnicTrip.css",
+          "sha256": "fa9448def5d1740f713ade3126aadfaa3f7e405b2d0e86c81cc188088eaa54b4"
+        },
+        {
+          "path": "src/components/learn/games/picnicTrip.js",
+          "sha256": "ddadc93de7ae274689eb08cefafa5a0d4b4a46b34378b0749eb0c87b18a7dda6"
+        },
+        {
+          "path": "src/components/learn/games/PicnicTrip.jsx",
+          "sha256": "bea24578488536f0fcda6e386dbce3b1fe60c8cddc9e5f90173d81b7646cba1b"
         },
         {
           "path": "src/components/learn/games/shared/arcadeBlenderLandmarks.js",
@@ -19120,12 +19197,28 @@
           "sha256": "5b6cc6a0acf43ab57c234c93430e06e19163bff317a72d845aa1eb9124a404a6"
         },
         {
+          "path": "src/components/StoryQuestMotion.css",
+          "sha256": "76fad6add3a7ae956b721582356a06a813e17b5cf36e177600dc25261133e5dc"
+        },
+        {
+          "path": "src/components/StoryQuestMotion.jsx",
+          "sha256": "c7f869b47beeaaa03593760e60985e24e43757f8e7201df6caa690941dfad36c"
+        },
+        {
+          "path": "src/components/StoryQuestPaths.css",
+          "sha256": "4eb759e49315612b4d49364dc2f4c6c0298fe72dabaa9911ae5cf0fec4c10308"
+        },
+        {
+          "path": "src/components/StoryQuestPaths.jsx",
+          "sha256": "5e1273da4d10e6894b51abec867c85cd195c33092eabef4350989ab72e52f710"
+        },
+        {
           "path": "src/components/StoryQuestPlayer.css",
-          "sha256": "2ded288934c9c79d05c43f1cf8efbf1929777b325b729ca54ecb6a879577ae00"
+          "sha256": "694f64d2dd5641166748c8b58164f1edfdbb38ded374964813aa1505ab8815cb"
         },
         {
           "path": "src/components/StoryQuestPlayer.jsx",
-          "sha256": "cb47dcc05aeefe754808b09d7c4f4dc0f433226bf333e377789749e6f298ca49"
+          "sha256": "04542c3a248743f989ce8c1e36a5ad60c95dbd36d79545e017f84ec9ee2ed20e"
         },
         {
           "path": "src/components/StoryQuestSpeaker.jsx",
@@ -19201,7 +19294,7 @@
         },
         {
           "path": "src/components/StudentStoryQuestsPage.jsx",
-          "sha256": "2b103075d5cc129117692708aa24627b82b89d59d5c0a07041399726f58efd44"
+          "sha256": "3573d17e1029a4d085df672ef86c940f9f489b949f542e2042fed20ad10151c3"
         },
         {
           "path": "src/components/StudentWelcomeGuide.jsx",
@@ -19409,7 +19502,7 @@
         },
         {
           "path": "src/content/appVisualAssetReviews.generated.js",
-          "sha256": "69520080fc1f370f7cc99d3d50d2ddd65d07311c3da36e3f002c24bb178abbb9"
+          "sha256": "152ffaf77cace44219758dd98a884c2f9b769d19d98719e9de6799f52ce0b2b1"
         },
         {
           "path": "src/content/assessments/curriculumReleaseBoard.generated.js",
@@ -19633,11 +19726,11 @@
         },
         {
           "path": "src/content/storyContentReviews.js",
-          "sha256": "a62f729a27945b8df9680535caae6dc10d15b299fefda9332a6b8f0ff8fd28b3"
+          "sha256": "7e276361d542aed0fd7591cdd7f7caed172f0f5ed1983352db72a54228cbfaba"
         },
         {
           "path": "src/content/storyQuestNarrationManifest.generated.json",
-          "sha256": "1c5a0dfc816558c2130e64a6a550d44a7c649683d6cbc65c89deca574ecf7b4e"
+          "sha256": "799dcca1206c8ab2858cf50db01d8db988ea836b38c8115f0bc2d7a268c8912f"
         },
         {
           "path": "src/content/transfer/transferContextPolicy.js",
@@ -19865,7 +19958,7 @@
         },
         {
           "path": "src/data/arcadeContentVersions.js",
-          "sha256": "577e5c1afb8baa94871960389364758b3edf85615d596aa4b416123c05041021"
+          "sha256": "470909ae2dfeb7dea142ebb86ea1a99866571b70d66dd916becf0c669a19e5d4"
         },
         {
           "path": "src/data/arcadeCuePictures.js",
@@ -20061,7 +20154,7 @@
         },
         {
           "path": "src/data/drumTrailContent.js",
-          "sha256": "c7b71d04a8173d6e1e9dcef0895f56a5dba708825a0f65637a1880ee884d4dbe"
+          "sha256": "f0a406076f3848cd22f040d061060c72c0eecace3d7bed014744aff16d2bfd7b"
         },
         {
           "path": "src/data/earlyPhonicsValidation.js",
@@ -20181,7 +20274,7 @@
         },
         {
           "path": "src/data/generated/audioFilePaths.generated.js",
-          "sha256": "6bc37c90d2fd161c2893785880db8fb980b894d40718a2feb8b5776f65c91d8a"
+          "sha256": "bfba2bb1813409fe20e9f9b222c77c9c58af58813f670db4228edf477aeae448"
         },
         {
           "path": "src/data/generated/audioGuidedReadingPaths.generated.js",
@@ -20193,7 +20286,7 @@
         },
         {
           "path": "src/data/generated/audioQuestPaths.generated.js",
-          "sha256": "5e32028ec10030ef74f8e983bfb164554998ded4654342dd3449e3faff1762b8"
+          "sha256": "a0425b50daf99da946f7dc241933cf35bca31d7cacc847581abcc4ad1ab85bab"
         },
         {
           "path": "src/data/generated/cyclePracticeInstructionAudio.generated.js",
@@ -20337,7 +20430,7 @@
         },
         {
           "path": "src/data/generated/mediaQaReviewItems.generated.js",
-          "sha256": "692dd7c01f427e0c483e12927c06597d9eb6916f6789c7d977fbfe9fe12f1d47"
+          "sha256": "34d7e8a3fbf5366cf0a819941f96970d18abe06f54ca10ec4cb4799d5431cc47"
         },
         {
           "path": "src/data/generated/presentNarration.generated.js",
@@ -20357,7 +20450,7 @@
         },
         {
           "path": "src/data/generated/repairedImageRevisions.generated.js",
-          "sha256": "5d5fe96d1b8466bf47d70effb192213e05d6181e56f8d8c849694192a11ca67e"
+          "sha256": "580cbebd4cc91f8d91b3d34f47ac593d3f875e4aeee1acf1224f77534bf9472e"
         },
         {
           "path": "src/data/generated/shellArtwork.generated.js",
@@ -20369,7 +20462,7 @@
         },
         {
           "path": "src/data/generated/storyQuestLedaAudio.generated.js",
-          "sha256": "49d679d0a41ec1dbc68cded3cbd3c74154fdb976f8287d736d946270ca6d8e3c"
+          "sha256": "cd8c47a2676c6d6e6fd3e568bfc75fc18bd73c8d26cfd34abe544ebb29daad1e"
         },
         {
           "path": "src/data/generated/studentBookTitleAudio.generated.js",
@@ -21217,11 +21310,11 @@
         },
         {
           "path": "src/data/storyQuestReaderCopy.js",
-          "sha256": "bd9e4c731d7b70f628728011391561ee665b55c88d7a9a9d2ecb8dccd9a89bf3"
+          "sha256": "213292162564f93a304dca3e8edd69d8841e2836803677a814c9354410f3a538"
         },
         {
           "path": "src/data/storyQuests.js",
-          "sha256": "b3d118603fa74e13ba05a060de15d4a1df34b0210e67f5e5f541545ca0315a8e"
+          "sha256": "256e1953e4b859f31d32e8cf27cd06979dd48787eafb354a8a944ad8a3e0c4bf"
         },
         {
           "path": "src/data/studentDetailedReportBuilder.js",
@@ -21793,7 +21886,7 @@
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignController.js",
-          "sha256": "c53b342190953bca5872542cab8dd3fc165537977d423c58a9690bd2413ded1c"
+          "sha256": "9e521a7ad362f0f1be627806d97c0dd1cb62e8baf6a5b279e4e9c79f5f7a347a"
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignFeedback.js",
@@ -21833,7 +21926,7 @@
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignRestorations.js",
-          "sha256": "1894ed3e97565a24bb1489e2dc98c45ae6333e2aa0f288aa2fb2688595f2138d"
+          "sha256": "b081f25ab977d8be75e1cf0ccf22798cef908c37170dbe57e28f8d6afdda9f9e"
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignSceneArt.generated.json",
@@ -21849,7 +21942,7 @@
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignWorld.js",
-          "sha256": "bb5430c411f7c5667e4d17195668df8e37fa100298b9954475c78e2cd48a1ce2"
+          "sha256": "cffe987b452e70b1cc7a0ff8fd36d9e54f28eabcd0b621446277cf96aefbdbef"
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignWorldLayouts.js",
@@ -21861,7 +21954,7 @@
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignWorldTrails.js",
-          "sha256": "1281c82487f0ba0a6003bc8e32ebb1689b4512e94f19c5b664e53358b654486f"
+          "sha256": "f211edd00acddf119c4876e9e86fca1eb370c249d2a3a96bf9d99465af5ce4a7"
         },
         {
           "path": "src/features/soundSeekers/rounded/rounded-campaign.css",
@@ -22349,7 +22442,7 @@
         },
         {
           "path": "src/policy/childLibraryPolicy.js",
-          "sha256": "e8b8eccc1796d508ad4ada9fa064563ec46ff538b957b99e7d39820a72d5baf3"
+          "sha256": "a781718df961c2b7d8f667d868612ef27b5b944af83998e27109e002afac49c3"
         },
         {
           "path": "src/policy/childMediaCapturePolicy.js",
@@ -22369,7 +22462,7 @@
         },
         {
           "path": "src/policy/elPlacementPolicy.js",
-          "sha256": "4f812016152ffaf225727b20b49f105cbb188e364dd4ecd73bd38f4c75837e95"
+          "sha256": "7e6e6f6ff360714bb867244c1a434d2cf24e412b601607150e1e381734721ea1"
         },
         {
           "path": "src/policy/entitlementPolicy.js",
@@ -22685,7 +22778,7 @@
         },
         {
           "path": "src/styles/child-browse.css",
-          "sha256": "308a1f67df25f9a780e051af5906a11b1c4282d9c857826f182199e0e205e878"
+          "sha256": "1512e4d1ecb0b7779db87a59aada4a3f5b28b6e6e0b97c627d34a80117db13a3"
         },
         {
           "path": "src/styles/child-hub-shell.css",
@@ -22849,7 +22942,7 @@
         },
         {
           "path": "src/styles/sentence-express.css",
-          "sha256": "2578f5e289e0ba736c7605cd291d9b78781e549333643bae6326cc67319b1ff5"
+          "sha256": "2774509068876423f8bafc596059de5d3d62076aaebb20d5a777379b1565d3f0"
         },
         {
           "path": "src/styles/skills-block-quest.css",
@@ -23097,7 +23190,7 @@
         },
         {
           "path": "src/utils/burrowBuildersRules.js",
-          "sha256": "336ef7af0d7c0aea3c390c28e10b4bc186c7210fbd7053f8d097ce386ffeebf5"
+          "sha256": "d112e727812e5fc3a5f31d808cfcb192078f008458c5b400699c7a66074e51af"
         },
         {
           "path": "src/utils/burrowBuildersSession.js",
@@ -23465,7 +23558,7 @@
         },
         {
           "path": "src/utils/lanternLagoonModel.js",
-          "sha256": "0bb4a8600706867f404cdf9792885e7c2e0f7254f09f214f13b18de644b62b4e"
+          "sha256": "a78e38fefaddc43973581479782686130ac9dfa4843baa836660890a0f10a978"
         },
         {
           "path": "src/utils/lanternLagoonVoice.js",
@@ -23481,7 +23574,7 @@
         },
         {
           "path": "src/utils/learnGamesProgress.js",
-          "sha256": "a84cb0bfd3f40768bd715cb9ebecd14b1ec3202c99e1df26cc3026203587df2e"
+          "sha256": "d04b042738497efde77d3d7b2de941129dbb47fb85d11712cd5f028105056886"
         },
         {
           "path": "src/utils/learnGamesProgressContract.js",
@@ -23885,7 +23978,7 @@
         },
         {
           "path": "src/utils/recognitionPractice.js",
-          "sha256": "6531e4607084274fd31a1838a76b085babb2b4202588dbb217a66dcacb9d72b7"
+          "sha256": "b7cfb219906ad941b71aca1b70dc1c0581fa0850aaaf3dbaf11ec6b5ba44b71f"
         },
         {
           "path": "src/utils/reelReadCastAim.js",
@@ -24052,8 +24145,12 @@
           "sha256": "de87be5fed2063c0364e2b421252350523ec9a942a1f3bf762133c1929f47845"
         },
         {
+          "path": "src/utils/soundRacerIntent.js",
+          "sha256": "a7921074c3ac266fb3df4a967fc8c3fc61a8059e3977b583a15649e72d6f6417"
+        },
+        {
           "path": "src/utils/soundRacerPhysics.js",
-          "sha256": "210c2f3071d608fe07d36c33e5cb6ad85e6e3e9fc5559108353993f562d3dd7d"
+          "sha256": "0c6427f49c3d666185fd4dff9379e8dc02a322fa9b02f6fe77225a03d9a31abb"
         },
         {
           "path": "src/utils/soundRacerPractice.js",
@@ -24061,7 +24158,7 @@
         },
         {
           "path": "src/utils/soundRacerRace.js",
-          "sha256": "0edd306e4184424e17fda84015b5e0af6871a9b38308dbac56ec4b3bd34a34fe"
+          "sha256": "e8951ce43b8549409f6beea1260a80dd05f203ca271d8e2ca3766d82cd752ff5"
         },
         {
           "path": "src/utils/soundRacerReadability.js",
@@ -24069,7 +24166,7 @@
         },
         {
           "path": "src/utils/soundRacerSession.js",
-          "sha256": "41311560020b5c101872fb6604c9414df74716a475e1c97ab209dca299c0fd12"
+          "sha256": "b1b30d4346d25709d438e4182e561797350a2806f331b81e10ff05f3131583e0"
         },
         {
           "path": "src/utils/soundRacerTracks.js",
@@ -24109,11 +24206,11 @@
         },
         {
           "path": "src/utils/storyQuestProgress.js",
-          "sha256": "217e587ce5867c3cbd056f3e891a32fb93a71eeff42fee8813a335c1421e1a73"
+          "sha256": "45d3e59b0844d75de811852c2cb1d60d6341d61e69055c6d07398a1d629119d4"
         },
         {
           "path": "src/utils/storyQuestRoutes.js",
-          "sha256": "ed91cbc6e553ffb335cbed5047d2cbde463f8f5732224c680816c0ce5ff82f33"
+          "sha256": "21b191c7a7e37fba15438db05b27d0411670c7371645daa2d732bdde11f50443"
         },
         {
           "path": "src/utils/studentProfile.js",
@@ -24308,7 +24405,7 @@
       },
       {
         "path": "tools/auditFiniteImageBindings.mjs",
-        "sha256": "efbfaaa98a339d53ca11411911694f55e946d19f31ecdf01bb827c4cd7c8ebb5"
+        "sha256": "3ac566f2be3a995926799bfbddb9d573824e81a6b6ca1ab9a42518b850afcf42"
       },
       {
         "path": "tools/lib/inactiveImageRetirement.mjs",
@@ -24320,7 +24417,7 @@
       },
       {
         "path": "tools/manifests/app-visual-historical-review-sources.json",
-        "sha256": "c209905bdadc7fdae92471c55cc780f659a36f7ee311d4c056539af05832156f"
+        "sha256": "ffa1d6ec6a316a496641034fed60df4fb8d7972d0b958b818973b5e7f0aa72d3"
       }
     ],
     "policies": [

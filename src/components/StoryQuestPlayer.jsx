@@ -1,9 +1,10 @@
 /* eslint-disable react-hooks/set-state-in-effect -- LEGACY-LINT: pre-strict-rules file; new code must not add violations. */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowBendDownRight, BookOpen, Ear, Eye, Footprints, HandHeart, HandTap, Hourglass, Signpost, Sparkle } from "@phosphor-icons/react";
+import { ArrowBendDownRight, ArrowRight, BookOpen, BookmarkSimple, Ear, Eye, Flower, Footprints, HandHeart, HandTap, Hourglass, MoonStars, Sparkle, TreePalm } from "@phosphor-icons/react";
+import { questWorldId } from "../policy/childLibraryPolicy.js";
 import { preloadMediaSet } from "../utils/preloadMedia.js";
 import { resolveStoryQuestResume } from "../utils/storyQuestProgress.js";
-import { encodeStoryQuestCheckpoint, isStoryQuestEnding, storyQuestEndingIds, storyQuestPrintedTargets, storyQuestReplayOption } from "../utils/storyQuestRoutes.js";
+import { encodeStoryQuestCheckpoint, encodeStoryQuestPath, isStoryQuestEnding, readStoryQuestCheckpoint, storyQuestNextEpisodeStart, storyQuestPathLibrary, storyQuestPrintedTargets, storyQuestReplayOption, storyQuestReplayQuestion } from "../utils/storyQuestRoutes.js";
 import { getLedaInstructionAudioPath } from "../data/ledaProductionAudio.js";
 import { getStoryQuestLedaAudioPath, getStoryQuestPageAudioUrl } from "../data/storyQuestLedaAudio.js";
 import {
@@ -15,6 +16,8 @@ import {
 import { STOP_CHILD_AUDIO_EVENT } from "../utils/audio/childAudioLifecycle.js";
 import { spellingAudioPaths, wordSrc } from "../utils/questAudio.js";
 import { storyQuestDecisionText, storyQuestEndingCountText, storyQuestEndingText, storyQuestPlayText } from "../data/storyQuestReaderCopy.js";
+import { StoryQuestMotion } from "./StoryQuestMotion.jsx";
+import { StoryQuestPaths } from "./StoryQuestPaths.jsx";
 import { StoryQuestSpeaker } from "./StoryQuestSpeaker.jsx";
 import { ImmersiveReader } from "./guided-reading/ImmersiveReader.jsx";
 import "./StoryQuestPlayer.css";
@@ -126,8 +129,38 @@ function speechPath(text) {
 
 const ACTION_ICONS = { look: Eye, listen: Ear, help: HandHeart, move: Footprints, wait: Hourglass, touch: HandTap };
 
+// The recipe is a reversible illustration in Fern’s book. The rhythm has
+// no clock or wrong answer. Neither interaction writes to story progress.
+function ExperimentDetail({ recipe, first, waiting }) {
+  return (
+    <svg className="quest-experiment" aria-hidden="true" viewBox="0 0 70 58"
+      stroke="#241f48" strokeWidth="3" strokeLinejoin="round">
+      {recipe ? <>
+        <g className={first ? "quest-feet-grow" : "quest-feet-hide"}>
+          <path fill="#c584fc" d="M21 33v10q-15 1-11 11h21V33M50 33v10q15 1 11 11H40V33" />
+        </g>
+        <path fill="#67c875" d="M35 18Q11 18 10 3Q33 3 35 18Q38 2 57 3Q58 16 35 18Z" />
+        <path fill="#e47846" d="M13 20h44l-5 20H18Z"/>
+        <rect fill="#ffbb66" x="8" y="16" width="54" height="9" rx="3"/>
+      </> : <>
+        <path fill="#565989" d="M16 25C-15 65 85 65 54 25Z"/>
+        <ellipse fill="#242344" stroke="#8688bb" cx="35" cy="25" rx="22" ry="6"/>
+        <circle className="quest-tink" cx="24" cy="10" r="7" fill="#ffbf39"/>
+        <circle className={waiting ? "" : "quest-tink"} cx="47" cy="10" r="7" fill={waiting ? "white" : "#ffbf39"}/>
+      </>}
+    </svg>
+  );
+}
+
 function SceneActions({ play, active, imageUrl, onHear, onAct }) {
   const instructions = storyQuestPlayText(play);
+  const [waiting, setWaiting] = useState(false);
+  const first = active === play.actions[0];
+  const reveal = waiting ? "Tink! Tap once more." : active?.reveal;
+  function tryAction(action) {
+    setWaiting(play.experiment === "rhythm" && action === play.actions[0] && !waiting);
+    onAct(action);
+  }
 
   return (
     <section className="story-quest-play" aria-label="Explore the scene">
@@ -143,7 +176,7 @@ function SceneActions({ play, active, imageUrl, onHear, onAct }) {
           return (
             <button className="story-quest-play-action" key={action.label} type="button"
               aria-pressed={action === active}
-              onClick={() => onAct(action)}>
+              onClick={() => tryAction(action)}>
               <Icon size={22} weight="duotone" aria-hidden="true" />
               {action.label}
             </button>
@@ -152,16 +185,18 @@ function SceneActions({ play, active, imageUrl, onHear, onAct }) {
       </div>
       <div className="story-quest-play-feedback" aria-live="polite">
         {active && (
-          <div className="story-quest-play-reveal" key={active.label}>
-            <Sparkle size={20} weight="fill" aria-hidden="true" />
-            {active.target && (
+          <div className="story-quest-play-reveal" key={active.label + String(waiting)}>
+            {play.experiment ? (
+              <ExperimentDetail recipe={play.experiment === "recipe"} first={first} waiting={waiting} />
+            ) : <Sparkle size={20} weight="fill" aria-hidden="true" />}
+            {!play.experiment && active.target && (
               <span className="story-quest-play-detail" aria-hidden="true">
                 <img src={imageUrl} alt="" style={{ transform: `translate(-${active.target[0]}%, -${active.target[1]}%)` }} />
               </span>
             )}
-            <p>{active.reveal}</p>
+            <p>{reveal}</p>
             <button className="story-quest-hear" type="button" aria-label="Hear what you found"
-              onClick={() => onHear(active.reveal)} disabled={!speechPath(active.reveal)}><StoryQuestSpeaker /></button>
+              onClick={() => onHear(reveal)} disabled={!speechPath(reveal)}><StoryQuestSpeaker /></button>
           </div>
         )}
       </div>
@@ -174,13 +209,34 @@ function closeMoreMenuAndRun(event, action) {
   action();
 }
 
-function StoryQuestMoreMenu({ isFullscreen, onRestart, onPrevious, onToggleFullscreen }) {
+function StoryQuestMoreMenu({ isFullscreen, onRestart, onPrevious, onToggleFullscreen, onPaths, episodeTitle, onEpisode }) {
+  const menu = useRef(null);
+  useEffect(() => {
+    function dismiss(event) {
+      if (menu.current?.open && !menu.current.contains(event.target)) menu.current.open = false;
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, []);
   return (
-    <details className="story-quest-more-menu">
+    <details className="story-quest-more-menu" ref={menu} onKeyDown={event => {
+      if (event.key !== "Escape" || !menu.current.open) return;
+      event.stopPropagation();
+      menu.current.open = false;
+      menu.current.querySelector("summary")?.focus();
+    }}>
       <summary className="lp-button lp-button-secondary" aria-label="More story controls">
         More
       </summary>
       <div className="story-quest-more-actions" aria-label="More story controls" role="group">
+        {onPaths && <button className="lp-button lp-button-secondary story-quest-menu-paths" type="button"
+          onClick={event => closeMoreMenuAndRun(event, () => onPaths(event))}>My paths</button>}
+        {episodeTitle && <button className="lp-button lp-button-secondary story-quest-menu-chapter" type="button"
+          onClick={event => closeMoreMenuAndRun(event, onEpisode)}>{episodeTitle}</button>}
         {onPrevious && <button className="lp-button lp-button-secondary" type="button"
           onClick={event => closeMoreMenuAndRun(event, onPrevious)}>Previous scene</button>}
         <button
@@ -216,17 +272,26 @@ export function StoryQuestPlayer({
     return new Map((quest?.pages || []).map(page => [page.id, page]));
   }, [quest]);
 
-  const [{ pageId: currentPageId, history }, setRoute] = useState(() => resolveStoryQuestResume(quest, initialProgress, initialPageId));
+  const [{ paths: savedPaths, explored: savedScenes }] = useState(() => storyQuestPathLibrary(quest, initialProgress, pageById));
+  const [paths, setPaths] = useState(savedPaths);
+  const [showPaths, setShowPaths] = useState(false);
+  const [{ pageId: currentPageId, history, guidedPath }, setRoute] = useState(() => {
+    const resume = resolveStoryQuestResume(quest, initialProgress, initialPageId);
+    const guide = readStoryQuestCheckpoint(initialProgress).guidedPath;
+    const path = initialPageId && savedPaths.find(path => JSON.stringify(path) === JSON.stringify(guide)
+      && [...resume.history, resume.pageId].every((id, index) => path[index] === id));
+    return { ...resume, guidedPath: path || null };
+  });
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [audioError, setAudioError] = useState("");
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [viewportFullscreen, setViewportFullscreen] = useState(false);
   const [isComplete, setIsComplete] = useState(false);
-  const [sessionEndings, setSessionEndings] = useState([]);
   const [sessionScenes, setSessionScenes] = useState([]);
   const [activeWordSupport, setActiveWordSupport] = useState(null);
   const [pane, setPane] = useState("read");
   const [sceneAction, setSceneAction] = useState(null);
+  const pathsTriggerRef = useRef(null);
   const audioRef = useRef(null);
   const playerRef = useRef(null);
   const wordHelpRef = useRef(null);
@@ -240,16 +305,20 @@ export function StoryQuestPlayer({
   const currentAudioUrl = getStoryQuestPageAudioUrl(currentPage);
   const currentSceneNumber = history.length + 1;
   const endingPages = useMemo(() => [...pageById.values()].filter(isStoryQuestEnding), [pageById]);
-  const foundEndingIds = useMemo(() => {
-    const saved = new Set([...storyQuestEndingIds(initialProgress), ...sessionEndings]);
-    return endingPages.filter(page => saved.has(page.id)).map(page => page.id);
-  }, [endingPages, initialProgress, sessionEndings]);
-  const savedScenes = Array.isArray(initialProgress.exploredPageIds) ? initialProgress.exploredPageIds : [];
+  const foundEndingIds = [...new Set(paths.map(path => path.at(-1)))];
+  const route = useMemo(() => [...history, currentPageId].filter(Boolean), [currentPageId, history]);
+  const visitedPageIds = useMemo(() => new Set(route), [route]);
   const replayOption = isComplete
-    ? storyQuestReplayOption([...history, currentPageId], foundEndingIds, [...savedScenes, ...sessionScenes], pageById)
+    ? storyQuestReplayOption(route, foundEndingIds, [...savedScenes, ...sessionScenes], pageById)
     : null;
   const replayFork = replayOption?.index ?? -1;
-  const visitedPageIds = useMemo(() => new Set([...history, currentPageId].filter(Boolean)), [currentPageId, history]);
+  const replayQuestion = storyQuestReplayQuestion(route, pageById, replayOption);
+  const firstTitle = quest?.shortTitle || quest?.title;
+  const inSequel = currentPage?.episode === 2;
+  const episodeTitle = inSequel ? firstTitle : quest?.episode?.title;
+  const world = questWorldId(quest);
+  const WorldMark = { meadow: Flower, dino: TreePalm, moonwood: MoonStars }[world];
+  const title = inSequel ? quest.episode.title : firstTitle;
   const initialWordSignature = (Array.isArray(initialProgress?.wordsFound)
     ? initialProgress.wordsFound
     : [])
@@ -273,9 +342,11 @@ export function StoryQuestPlayer({
       visitedPageCount: visitedPageIds.size,
       wordsFound: foundWords,
       wordsFoundCount: foundWords.length,
-      routeCheckpoint: encodeStoryQuestCheckpoint(checkpoint)
+      exploredSceneKeys: [...new Set([...savedScenes, ...route])].map(id => checkpoint.contentRevision + ":" + id),
+      completedPaths: savedPaths.map(path => encodeStoryQuestPath(quest, path)),
+      routeCheckpoint: encodeStoryQuestCheckpoint({ ...checkpoint, guidedPath })
     };
-  }, [currentPageId, foundWords, quest?.targetWords, quest?.contentRevision, visitedPageIds]);
+  }, [currentPageId, foundWords, guidedPath, quest, route, savedPaths, savedScenes, visitedPageIds]);
 
   useEffect(() => {
     if (!currentPageId || isComplete) return;
@@ -332,13 +403,13 @@ export function StoryQuestPlayer({
 
   useEffect(() => {
     if (!isComplete) return;
-    const startPage = pageById.get(quest?.startPageId) || quest?.pages?.[0] || null;
+    const startPage = pageById.get(route[0]);
     if (!startPage) return;
     void preloadMediaSet({
       images: [startPage.imageUrl],
       audio: [getStoryQuestPageAudioUrl(startPage)]
     });
-  }, [isComplete, pageById, quest]);
+  }, [isComplete, pageById, route]);
 
   useEffect(() => {
     if (typeof document === "undefined") return undefined;
@@ -359,14 +430,14 @@ export function StoryQuestPlayer({
   useEffect(() => {
     if (!viewportFullscreen) return undefined;
     const closeOnEscape = event => {
-      if (event.key !== "Escape" || wordHelpRef.current?.open) return;
+      if (event.key !== "Escape" || wordHelpRef.current?.open || showPaths) return;
       setViewportFullscreen(false);
       setIsFullscreen(false);
       requestAnimationFrame(() => playerRef.current?.querySelector(".story-quest-more-menu > summary")?.focus({ preventScroll: true }));
     };
     document.addEventListener("keydown", closeOnEscape);
     return () => document.removeEventListener("keydown", closeOnEscape);
-  }, [viewportFullscreen]);
+  }, [viewportFullscreen, showPaths]);
 
   function stopAudio() {
     wordSupportPlaybackTokenRef.current += 1;
@@ -423,11 +494,44 @@ export function StoryQuestPlayer({
     if (currentAudioUrl) void playWordSupportSequence([currentAudioUrl]);
   }
 
+  function openPaths(event) {
+    stopAudio();
+    pathsTriggerRef.current = event.currentTarget.closest("details")?.querySelector("summary")
+      || event.currentTarget;
+    setShowPaths(true);
+  }
+
+  function closePaths() {
+    stopAudio();
+    setAudioError("");
+    setShowPaths(false);
+    requestAnimationFrame(() => pathsTriggerRef.current?.focus({ preventScroll: true }));
+  }
+
+  function revisit(path, step, guide = false) {
+    stopAudio();
+    setPane("read");
+    setSceneAction(null);
+    setActiveWordSupport(null);
+    setShowPaths(false);
+    setIsComplete(false);
+    setRoute({ pageId: path[step], history: path.slice(0, step), guidedPath: guide ? path : null });
+    if (path[step] === currentPageId) requestAnimationFrame(() => headingRef.current?.focus({ preventScroll: true }));
+  }
+
+  function restart() {
+    revisit(route, 0);
+  }
+
+  function launchEpisode(ending) {
+    const start = storyQuestNextEpisodeStart(quest, ending);
+    if (pageById.has(start)) revisit([start], 0);
+  }
+
   function goToPage(choice) {
+    if (isComplete) return;
     const nextPageId = choice?.nextPageId;
-    const isReplayChoice = nextPageId === (quest?.startPageId || quest?.pages?.[0]?.id)
-      && String(choice?.label || "").trim().toLowerCase() === "read again";
-    if (isReplayChoice) {
+    if (isStoryQuestEnding(currentPage) && choice?.label === "Read again") {
       restart();
       return;
     }
@@ -435,49 +539,28 @@ export function StoryQuestPlayer({
       stopAudio();
       setPane("choices");
       setIsComplete(true);
-      const endingPageIds = [...new Set([...foundEndingIds, currentPageId])];
-      setSessionEndings(endingPageIds);
+      const lastCompletedPath = encodeStoryQuestPath(quest, route);
+      const completed = [route, ...paths.filter(path => encodeStoryQuestPath(quest, path) !== lastCompletedPath)];
+      setPaths(completed);
       onComplete?.({
         ...progressSnapshot,
         routeFinished: true,
         routeCheckpoint: encodeStoryQuestCheckpoint({ ...progressSnapshot, routeFinished: true }),
         endingPageId: currentPageId,
-        endingPageIds
+        endingPageIds: [...new Set([...foundEndingIds, currentPageId])],
+        completedPaths: completed.map(path => encodeStoryQuestPath(quest, path)),
+        lastCompletedPath
       });
       return;
     }
     if (!pageById.has(nextPageId)) return;
-    stopAudio();
-    setPane("read");
-    setSceneAction(null);
     setSessionScenes(previous => previous.includes(nextPageId) ? previous : [...previous, nextPageId]);
-    setRoute({ pageId: nextPageId, history: [...history, currentPageId] });
+    const following = guidedPath?.[route.length] === nextPageId;
+    revisit(following ? guidedPath : [...route, nextPageId], route.length, following);
   }
 
   function goBack() {
-    if (!history.length) return;
-    stopAudio();
-    setPane("read");
-    setSceneAction(null);
-    setRoute({ pageId: history.at(-1), history: history.slice(0, -1) });
-  }
-
-  function restart() {
-    stopAudio();
-    setPane("read");
-    setSceneAction(null);
-    setActiveWordSupport(null);
-    setRoute({ pageId: quest?.startPageId || quest?.pages?.[0]?.id || "", history: [] });
-    setIsComplete(false);
-  }
-
-  function tryAnotherPath() {
-    if (replayFork < 0) return;
-    stopAudio();
-    setPane("read");
-    setSceneAction(null);
-    setRoute({ pageId: history[replayFork], history: history.slice(0, replayFork) });
-    setIsComplete(false);
+    if (history.length) revisit(guidedPath || route, history.length - 1, Boolean(guidedPath));
   }
 
   async function toggleFullscreen() {
@@ -539,13 +622,18 @@ export function StoryQuestPlayer({
   const decisionAudio = speechPath(decisionText);
   const endingCountText = storyQuestEndingCountText(foundEndingIds.length, endingPages.length);
   const endingAudio = isComplete ? [
-    storyQuestEndingText(currentPage),
+    ...(replayQuestion && replayQuestion === currentPage.replayPrompt
+      ? [storyQuestEndingText(currentPage)] : [currentPage.endingTitle, replayQuestion]),
     replayFork >= 0 && "Try another path",
     replayOption?.label,
     "Read again",
     onExit && "Choose a story",
-    endingCountText
+    endingCountText, "My paths", episodeTitle
   ].map(speechPath).filter(Boolean) : [];
+  const endingSpeaker = isComplete && (
+    <button className="story-quest-hear" type="button" aria-label="Hear the ending options"
+      onClick={() => playWordSupportSequence(endingAudio)} disabled={!endingAudio.length}><StoryQuestSpeaker /></button>
+  );
   const narrationButton = (
     <button
       className={`lp-button lp-button-secondary story-quest-audio-button${isAudioPlaying ? " audio-feedback-playing" : ""}`}
@@ -566,27 +654,43 @@ export function StoryQuestPlayer({
     <section
       className={["story-quest-player story-quest-reader", previewMode ? "story-quest-preview-reader" : "", isFullscreen ? "fullscreen" : "", isComplete ? "story-quest-reader-complete" : ""].filter(Boolean).join(" ")}
       ref={playerRef}
-      aria-label={`${quest.title} ${isComplete ? "complete" : "Story Quest"}`}
+      aria-label={`${inSequel ? title : quest.title} ${isComplete ? "complete" : "Story Quest"}`}
+      data-quest-world={world}
       data-page-id={currentPage.id}
       data-pane={pane}
     >
       <header className="story-quest-header">
         {onExit && <button className="lp-button lp-button-secondary" onClick={exitReader} type="button" aria-label="Back to Story Quests">Back</button>}
+        <span className="story-quest-world-mark" aria-hidden="true"><WorldMark weight="duotone" size={32} /></span>
         <div className="story-quest-heading">
-          <h1 ref={headingRef} tabIndex={-1}>{quest.shortTitle || quest.title}</h1>
+          <h1 ref={headingRef} tabIndex={-1}>{title}</h1>
           <span className="story-quest-position" role="status">{isComplete ? "The end" : `Scene ${currentSceneNumber}`}</span>
+          <span className="story-quest-header-hint">Tap a word to hear it.</span>
           {previewMode && <span className="story-quest-preview-badge">Read-only preview</span>}
           {unsaved && <span className="story-quest-preview-badge" role="status">Reading without saving</span>}
         </div>
+        {!history.length && !isComplete && episodeTitle && (
+          <button className="lp-button story-quest-open-chapter" type="button" onClick={() => launchEpisode(inSequel ? currentPage : null)}>
+            <BookOpen size={21} weight="duotone" aria-hidden="true" />{episodeTitle}
+          </button>
+        )}
+        {!isComplete && paths.length > 0 && (
+          <button className="lp-button story-quest-open-paths" type="button" onClick={openPaths}>
+            <BookmarkSimple weight="duotone" size={20} aria-hidden="true" />My paths
+          </button>
+        )}
         <div className="story-quest-header-audio">{narrationButton}</div>
         <StoryQuestMoreMenu isFullscreen={isFullscreen} onRestart={restart}
+          onPaths={paths.length ? openPaths : null} episodeTitle={episodeTitle}
+          onEpisode={() => launchEpisode(inSequel || isComplete ? currentPage : null)}
           onPrevious={history.length && !isComplete ? goBack : null} onToggleFullscreen={toggleFullscreen} />
       </header>
 
       <div className="story-quest-spread">
         <div className="story-quest-art-column">
           <div className="story-quest-image-stage" key={`image-${currentPage.id}`}>
-            <StoryQuestImage src={currentPage.imageUrl} title={quest.title} alt={currentPage.imageAlt} action={sceneAction} />
+            <StoryQuestImage src={currentPage.imageUrl} title={title} alt={currentPage.imageAlt} action={sceneAction} />
+            <StoryQuestMotion page={currentPage} action={sceneAction} suspended={Boolean(activeWordSupport) || isAudioPlaying || showPaths} />
           </div>
 
           {currentPage.play && !isComplete && (
@@ -595,15 +699,17 @@ export function StoryQuestPlayer({
           )}
           {isComplete && (
             <section className="story-quest-endings" aria-label="Endings found">
-              <p>{endingCountText}</p>
-              <ul>
-                {endingPages.filter(page => foundEndingIds.includes(page.id)).map(page => (
-                  <li key={page.id} aria-current={page.id === currentPageId ? "true" : undefined}>
-                    <img src={page.imageUrl} alt="" loading="lazy" decoding="async" />
-                    <span>{page.endingTitle || "The end"}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="story-quest-endings-summary">
+                <p>{endingCountText}</p>
+                <button type="button" className="lp-button" onClick={openPaths}>
+                  <BookmarkSimple size={20} weight="duotone" aria-hidden="true" />My paths
+                </button>
+              </div>
+              {episodeTitle && (
+                <button type="button" className="story-quest-choice-button" onClick={() => launchEpisode(currentPage)}>
+                  {episodeTitle}<ArrowBendDownRight size={20} aria-hidden="true" />
+                </button>
+              )}
             </section>
           )}
         </div>
@@ -620,15 +726,18 @@ export function StoryQuestPlayer({
                 <div className="story-quest-ending-label">
                   <BookOpen size={24} weight="duotone" aria-hidden="true" />
                   <h2 ref={endingHeadingRef} tabIndex={-1}>{currentPage.endingTitle || "The end"}</h2>
+                  {!replayOption && endingSpeaker}
                 </div>
-                <div className="story-quest-decision-heading">
-                  <p className="story-quest-choice-prompt">{currentPage.replayPrompt || "Try a different path."}</p>
-                  <button className="story-quest-hear" type="button" aria-label="Hear the ending options"
-                    onClick={() => playWordSupportSequence(endingAudio)} disabled={!endingAudio.length}><StoryQuestSpeaker /></button>
-                </div>
+                {replayOption && (
+                  <div className="story-quest-decision-heading">
+                    <p className="story-quest-choice-prompt">{replayQuestion}</p>
+                    {endingSpeaker}
+                  </div>
+                )}
                 {replayFork >= 0 && (
-                  <button className="story-quest-choice-button story-quest-replay" type="button" onClick={tryAnotherPath}>
-                    <Signpost size={24} weight="duotone" aria-hidden="true" /> Try another path · {replayOption.label}
+                  <button className="story-quest-choice-button story-quest-replay" type="button" onClick={() => revisit(route, replayFork)}>
+                    <img src={pageById.get(route[replayFork]).imageUrl} alt="" />
+                    <span>Try another path · {replayOption.label}</span>
                   </button>
                 )}
                 <div className="story-quest-choice-grid">
@@ -647,8 +756,16 @@ export function StoryQuestPlayer({
                 <div className={`story-quest-choice-grid${currentPage.choices?.length === 1 ? " single" : ""}`}>
                   {(currentPage.choices || []).map(choice => (
                     <div className="story-quest-choice" key={`${currentPage.id}-${choice.label}`}>
-                      <button className="story-quest-choice-button" disabled={choice.nextPageId !== "end" && !pageById.has(choice.nextPageId)} onClick={() => goToPage(choice)} type="button">
-                        {choice.label}{currentPage.play && choice.label === "Next" && <ArrowBendDownRight size={20} aria-hidden="true" />}
+                      <button className="story-quest-choice-button"
+                        aria-description={guidedPath?.[route.length] === choice.nextPageId && currentPage.choices.length > 1 ? "My paths" : undefined}
+                        disabled={choice.nextPageId !== "end" && !pageById.has(choice.nextPageId)} onClick={() => goToPage(choice)} type="button">
+                        {guidedPath?.[route.length] === choice.nextPageId && currentPage.choices.length > 1 && (
+                          <span className="story-quest-guide" aria-hidden="true"><BookmarkSimple weight="fill" size={20} />My paths</span>
+                        )}
+                        {choice.label}
+                        {(choice.label === "Next" || currentPage.choices.length > 1) && (
+                          <ArrowRight size={20} weight="bold" aria-hidden="true" />
+                        )}
                       </button>
                       <button className="story-quest-hear" type="button" aria-label={`Hear choice: ${choice.label}`} onClick={() => hearText(choice.label)} disabled={!speechPath(choice.label)}><StoryQuestSpeaker /></button>
                     </div>
@@ -677,8 +794,14 @@ export function StoryQuestPlayer({
         )}
       </nav>
 
-      {audioError && <p className="story-quest-audio-error" role="status">{audioError}</p>}
-      <dialog className="story-quest-word-dialog" aria-label="Word help" ref={wordHelpRef} onClose={() => setActiveWordSupport(null)}>
+      {showPaths && (
+        <StoryQuestPaths paths={paths} pages={pageById} episode={quest.episode} firstTitle={firstTitle}
+          onClose={closePaths} onRevisit={revisit} onEpisode={launchEpisode}
+          speechPath={speechPath} playAudio={playWordSupportSequence}
+          playing={isAudioPlaying} audioError={audioError} stopAudio={stopAudio} />
+      )}
+      {!showPaths && audioError && <p className="story-quest-audio-error" role="status">{audioError}</p>}
+      <dialog className="story-quest-word-dialog" aria-label="Word help" ref={wordHelpRef} onClose={() => { stopAudio(); setActiveWordSupport(null); }}>
         {activeWordSupport && (
           <div className="story-quest-word-support" role="group" aria-label={`Word help for ${activeWordSupport.word}`}>
             {activeWordCard && <img className="story-quest-word-picture" src={activeWordCard.imageUrl} alt={`Illustration of ${activeWordCard.word}`} />}

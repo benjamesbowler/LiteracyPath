@@ -68,6 +68,42 @@ previous exposure/completion remains history, not a mastery claim.
   reader can open a story without saving. The shelf can retry the same scoped
   save and use the authenticated learner's cached copy for read-only recovery.
 
+## Returning to a story
+
+The route guides record the writing decisions for [Early and Meadow](references/story-quests/meadow-branching.md),
+[Dino](references/story-quests/dino-branching.md) and [Moonwood](references/story-quests/moonwood-branching.md).
+Across the 14 shelf entries, 374 scenes form 79 complete paths to 64 endings.
+Count both openings of The Midnight Knock when walking the graph. They share
+four endings. The first episode has eight endings of its own.
+
+- Keep the ordered checkpoint separate from accumulated discoveries. Validate
+  every edge and the content revision before restoring a route. Start a revised
+  book at its opening if an earlier checkpoint no longer fits.
+- **My paths** can replay a finished route, jump back to a choice, show three
+  moments to retell or compare two discovered endings. Looking at a spread
+  leaves the active bookmark alone. Keep unseen outcomes private.
+- Offer a new investigation before an unseen variation of the same one.
+  Hearing a choice, trying the recipe or tapping the cauldron never commits
+  the child to a branch. The cauldron also accepts one press for both taps.
+- Carry the little pot’s feet into the next episode only from a compatible
+  finished Walking Garden route. A standalone opening starts with a finger
+  knock. Preserve the chosen opening through a save, resume and reread.
+
+## Optional animation
+
+A scene or an action can name a silent close-up in `public/story-motion`.
+The 21 short films are drawn by `tools/renderStoryQuestMotion.mjs`.
+Keep the illustration and the written account usable without a video request.
+Only **Play scene** requests the clip. Stop playback on exit, interruption or
+loss of visibility. Respect reduced motion on entry and when it changes.
+No timing or playback result can affect a story choice.
+
+Use `npm run check:story-quests-release` with FFmpeg available to verify the
+references, full decodes, moving frames, 720p H.264 delivery at 24 fps, silence
+and per-file size alongside the text, narration and QA checks. Exercise
+`tests/release/story-quest-motion.spec.js` and the route, one-screen and device
+matrix tests after changes. Check the build’s generated audio paths too.
+
 ## Media and verification
 
 Settle the manuscript and route-state ledger before final art and audio. Resolve
@@ -82,6 +118,12 @@ words, hooks, prompts and choices. Its current-text catalogue is the reader’s
 first selection path. Changed wording cannot retain a stale recording. Validate
 speech signal, decoding, replay/interruption and actual requested asset paths.
 Record listening evidence separately from machine checks.
+
+Use `node tools/generateStoryQuestLedaAudio.mjs --estimate` to count missing
+recordings before a paid run. For an authorised run with a character cap, set
+`STORY_QUEST_TTS_BUDGET` to the cumulative maximum for this checkout. Run one
+generator at a time. Each attempt reserves its text in
+`.artifacts/story-quests/tts-count.txt` before submission, including retries.
 
 `tools/syncStoryQuestMediaQa.mjs` rebuilds only the Admin Media QA Story Quest
 rows from the current manuscript and exact narration manifest. Run it after

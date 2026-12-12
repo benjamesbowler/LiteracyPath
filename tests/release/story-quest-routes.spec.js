@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { storyQuests } from "../../src/data/storyQuests.js";
-import { encodeStoryQuestCheckpoint } from "../../src/utils/storyQuestRoutes.js";
+import { encodeStoryQuestCheckpoint, storyQuestReplayOption, storyQuestReplayQuestion, storyQuestRetell } from "../../src/utils/storyQuestRoutes.js";
 import { showStoryQuestCard } from "./helpers/storyQuestShelf.js";
 
 test.describe.configure({ timeout: 90_000 });
@@ -50,7 +50,7 @@ test("the real child app returns from Story Quests to its Home or Books doorway"
   await expect(find).toBeFocused();
 });
 
-function routesFor(quest) {
+function routesFor(quest, start = quest.startPageId) {
   const pages = new Map(quest.pages.map(page => [page.id, page]));
   const routes = [];
   function visit(id, route, choices) {
@@ -63,20 +63,28 @@ function routesFor(quest) {
     }
     for (const choice of scene.choices) visit(choice.nextPageId, nextRoute, [...choices, choice.label]);
   }
-  visit(quest.startPageId, [], []);
+  visit(start, [], []);
   return routes;
 }
 
 for (const quest of storyQuests) {
   test(`${quest.shortTitle}: every route loads its prose, picture and earned ending`, async ({ page }) => {
-    test.setTimeout(180_000);
+    test.setTimeout(quest.episode ? 540_000 : 180_000);
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.goto("/preview/child-surfaces.html?surface=story-quests", { waitUntil: "domcontentloaded" });
     const world = quest.id.startsWith("mw_") ? "Moonwood" : quest.id.startsWith("dp_") ? "Dino" : "Meadow";
     await page.getByRole("button", { name: world, exact: true }).click();
     const reader = await openStory(page, quest.shortTitle);
-    for (const route of routesFor(quest)) {
+    const explored = new Set();
+    const endings = new Set();
+    const pages = new Map(quest.pages.map(scene => [scene.id, scene]));
+    const routes = routesFor(quest);
+    if (quest.episode) routes.push(...routesFor(quest, quest.episode.startPageId));
+    for (const route of routes) {
+      if (route.pages[0] === quest.episode?.startPageId && await reader.getAttribute("data-page-id") === quest.startPageId) {
+        await reader.getByRole("button", { name: quest.episode.title, exact: true }).click();
+      }
       for (const [index, id] of route.pages.entries()) {
         const scene = quest.pages.find(candidate => candidate.id === id);
         await expect(reader).toHaveAttribute("data-page-id", id);
@@ -95,7 +103,16 @@ for (const quest of storyQuests) {
       await expect(reader.locator(".story-quest-position")).toHaveText("The end");
       await expect(reader.locator(".story-quest-image")).toHaveAttribute("src", source);
       const endingScene = quest.pages.find(scene => scene.id === ending);
-      await expect(reader.locator(".story-quest-choice-prompt")).toHaveText(endingScene.replayPrompt);
+      endings.add(ending);
+      for (const id of route.pages) explored.add(id);
+      const invitation = storyQuestReplayOption(route.pages, endings, explored, pages);
+      if (invitation) {
+        await expect(reader.locator(".story-quest-choice-prompt")).toHaveText(storyQuestReplayQuestion(route.pages, pages, invitation));
+        await expect(reader.locator(".story-quest-replay")).toContainText(invitation.label);
+      } else {
+        await expect(reader.locator(".story-quest-choice-prompt, .story-quest-replay")).toHaveCount(0);
+      }
+      await expect(reader.locator(".story-quest-endings-summary p")).toContainText(endings.size + " of ");
       await expect(reader.getByRole("heading", { name: endingScene.endingTitle })).toBeFocused();
       await reader.getByRole("button", { name: "Read again", exact: true }).click();
     }
@@ -118,7 +135,7 @@ test("leaving an unfinished story resumes the actual route and stops narration",
   await page.getByRole("button", { name: "Dino", exact: true }).click();
   const reader = await openStory(page, "Shy’s Snail Trail");
   await choose(reader, "Lay a twig");
-  await choose(reader, "Lay flat bark");
+  await choose(reader, "Next");
   const savedScene = await reader.getAttribute("data-page-id");
   await reader.getByRole("button", { name: "Hear the story", exact: true }).click();
   await expect(reader.getByRole("button", { name: "Stop audio", exact: true })).toBeVisible();
@@ -218,26 +235,81 @@ test("scene actions reveal different clues and replay keeps discoveries across v
   for (let step = 0; step < 3; step += 1) {
     await reader.getByRole("button", { name: "Next", exact: true }).click();
   }
+  await choose(reader, "Take one step");
+  await choose(reader, "Next");
   await choose(reader, "Lean in and hug");
   await choose(reader, "Finish");
-  await reader.getByRole("button", { name: "Endings", exact: true }).click();
-  await expect(reader.getByText("1 of 2 endings found")).toBeVisible();
-  await reader.getByRole("button", { name: "Replay", exact: true }).click();
+  const button = name => reader.getByRole("button", { name, exact: true });
+  await button("Endings").click();
+  await expect(reader.getByText("1 of 3 endings found")).toBeVisible();
+  await button("My paths").click();
+  const dialog = reader.getByRole("dialog");
+  await expect(dialog.getByRole("button", { name: /Scene / })).toHaveCount(2);
+  await expect(dialog.getByText("Take one step")).toBeVisible();
+  await expect(dialog.getByText("Lean in and hug")).toBeVisible();
+  await expect(dialog.getByText("A quiet wave")).toHaveCount(0);
+  await button("Tell the story").click();
+  const quest = storyQuests.find(quest => quest.shortTitle === "A Quiet Hello");
+  const pages = new Map(quest.pages.map(scene => [scene.id, scene]));
+  const firstRoute = routesFor(quest).find(route => route.pages.at(-1) === "p08_tree_hug").pages;
+  const retell = storyQuestRetell(firstRoute, pages);
+  await expect(dialog.locator("img")).toHaveCount(3);
+  for (const [i, scene] of retell.moments.entries()) {
+    await expect(dialog.locator("img").nth(i)).toHaveAttribute("src", scene.imageUrl);
+  }
+  await dialog.locator(".quest-path-pictures button").first().click();
+  await expect(dialog.getByRole("button", { name: "Stop audio" })).toBeVisible();
+  await dialog.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(button("My paths")).toBeFocused();
+  await button("Replay").click();
   await reader.getByRole("button", { name: "Try another path" }).click();
   await expect(reader).toHaveAttribute("data-page-id", "p07_tree_under");
   await expect(reader.locator(".story-quest-position")).toHaveText("Scene 5");
-  await choose(reader, "Sit a little apart");
-  await reader.getByRole("button", { name: "Back to Story Quests" }).click();
+  await choose(reader, "Wave from here");
+  await choose(reader, "Next");
+  await choose(reader, "Next");
+  await button("Back to Story Quests").click();
   await showStoryQuestCard(page, card);
   await expect(card).toContainText("Continue");
   await card.click();
-  await expect(reader).toHaveAttribute("data-page-id", "p08_tree_purr");
+  await expect(reader).toHaveAttribute("data-page-id", "p08_wave");
+  await choose(reader, "Finish");
+  await button("Endings").click();
+  await expect(reader.getByText("2 of 3 endings found")).toBeVisible();
+  await button("My paths").click();
+  await expect(dialog.getByText("A quiet wave")).toBeVisible();
+  await button("What changed?").click();
+  await expect(dialog.locator(".quest-path-pictures img")).toHaveCount(2);
+  await expect(dialog.getByText("A hug from Shy").last()).toBeVisible();
+  await dialog.getByRole("button", { name: "My paths", exact: true }).click();
+  await button("Next path").click();
+  await expect(dialog.getByText("A hug from Shy")).toBeVisible();
+  await button("Read my path").click();
+  for (let step = 0; step < 4; step += 1) await choose(reader, "Next");
+  await button("Choose").click();
+  await expect(button("Take one step")).toHaveAttribute("aria-description", "My paths");
+  await expect(button("Wave from here")).toBeEnabled();
+  await choose(reader, "Take one step");
+  await button("Back to Story Quests").click();
+  await showStoryQuestCard(page, card);
+  await card.click();
+  await choose(reader, "Next");
+  await button("Choose").click();
+  await expect(button("Lean in and hug")).toHaveAttribute("aria-description", "My paths");
+  await choose(reader, "Sit a little apart");
   await choose(reader, "Finish");
   await expect(reader.getByRole("button", { name: "Try another path" })).toHaveCount(0);
-  await reader.getByRole("button", { name: "Endings", exact: true }).click();
-  await expect(reader.getByText("2 of 2 endings found")).toBeVisible();
-  await expect(reader.getByRole("region", { name: "Endings found" }).getByRole("listitem"))
-    .toHaveText(["A hug from Shy", "Room under the tree"]);
+  await button("Endings").click();
+  await expect(reader.getByText("3 of 3 endings found")).toBeVisible();
+  await button("My paths").click();
+  await button("Last choice").click();
+  await expect(reader).toHaveAttribute("data-page-id", "p07_wait");
+  await choose(reader, "Sit a little apart");
+  await choose(reader, "Finish");
+  await button("Choose a story").click();
+  await showStoryQuestCard(page, card);
+  await expect(card).toContainText("Room under the tree");
 });
 
 test("Early word help shows the matching meaning picture without choosing a story path", async ({ page }) => {
@@ -266,4 +338,74 @@ test("Early word help shows the matching meaning picture without choosing a stor
   const helpTargets = await reader.locator(".story-quest-word-support button").evaluateAll(buttons => buttons.map(button => ({ width: button.getBoundingClientRect().width, height: button.getBoundingClientRect().height })));
   expect(helpTargets.every(target => target.width >= 44 && target.height >= 44)).toBe(true);
   expect(await page.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("The Midnight Knock opens directly and remembers only the chosen Garden ending, even after a replay or resume", async ({ page }) => {
+  test.setTimeout(180_000);
+  const quest = storyQuests.find(quest => quest.shortTitle === "The Walking Garden");
+  const pages = new Map(quest.pages.map(scene => [scene.id, scene]));
+  const chapter = quest.episode;
+  await page.goto("/preview/child-surfaces.html?surface=story-quests");
+  await page.getByRole("button", { name: "Moonwood", exact: true }).click();
+  const reader = await openStory(page, quest.shortTitle);
+  const button = name => reader.getByRole("button", { name, exact: true });
+  const more = async title => {
+    if (!await button(title).isVisible()) await reader.locator(".story-quest-more-menu summary").click();
+    await button(title).click();
+  };
+  const checkChapter = async id => {
+    await expect(reader).toHaveAttribute("data-page-id", id);
+    await expect(reader.getByRole("heading", { level: 1 })).toHaveText(pages.get(id).episode === 2 ? chapter.title : quest.shortTitle);
+    await expect(reader.locator(".story-quest-position")).toHaveText("Scene 1");
+  };
+
+  await more(chapter.title);
+  await checkChapter(chapter.startPageId);
+  await more(quest.shortTitle);
+  await checkChapter(quest.startPageId);
+  for (const keep of [true, false]) {
+    const route = routesFor(quest).find(route => pages.get(route.pages.at(-1)).keptFeet === keep);
+    for (const label of route.choices) await choose(reader, label);
+    await choose(reader, "Finish");
+    await button(chapter.title).click();
+    const start = keep ? chapter.alternateStartPageId : chapter.startPageId;
+    await checkChapter(start);
+    const follow = routesFor(quest, start)[0];
+    await choose(reader, follow.choices[0]);
+    await button("Back to Story Quests").click();
+    await openStory(page, quest.shortTitle);
+    await expect(reader).toHaveAttribute("data-page-id", follow.pages[1]);
+    await more("Previous scene");
+    await checkChapter(start);
+    for (const label of follow.choices) await choose(reader, label);
+    await choose(reader, "Read again");
+    await checkChapter(start);
+    await more(quest.shortTitle);
+    await checkChapter(quest.startPageId);
+  }
+  await more("My paths");
+  const dialog = reader.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Next path" }).click();
+  await dialog.getByRole("button", { name: chapter.title, exact: true }).click();
+  await checkChapter(chapter.alternateStartPageId);
+
+  const replay = routesFor(quest, chapter.alternateStartPageId)[0];
+  for (const label of replay.choices) await choose(reader, label);
+  await choose(reader, "Finish");
+  await expect(reader.locator(".story-quest-replay")).toContainText("Watch the shadow");
+  await reader.locator(".story-quest-replay").click();
+  await expect(reader).toHaveAttribute("data-page-id", "rattle");
+  await expect(button("Follow the sound")).toBeEnabled();
+  await expect(button("Watch the shadow")).toBeEnabled();
+  for (const label of replay.choices.slice(2)) await choose(reader, label);
+  await choose(reader, "Finish");
+  await expect(reader.locator(".story-quest-endings-summary p")).toHaveText("3 of 12 endings found");
+  await button("Choose a story").click();
+  const card = page.locator(".kg-quest-open").filter({ hasText: quest.shortTitle });
+  await showStoryQuestCard(page, card);
+  await expect(card).toContainText(pages.get(replay.pages.at(-1)).replayPrompt);
+  await card.click();
+  await checkChapter(chapter.alternateStartPageId);
+  await button(quest.shortTitle).click();
+  await checkChapter(quest.startPageId);
 });
