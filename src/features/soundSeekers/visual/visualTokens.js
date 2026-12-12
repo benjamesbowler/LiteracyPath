@@ -619,6 +619,8 @@ export const SOUND_SEEKERS_ROUNDED_PALETTE = deepFreeze({
   // Interface roles are separate from the retained world/prop materials.
   "ui-ink": "#18263E",
   "ui-muted": "#5C677A",
+  "note-gold": "#ffdc39",
+  "note-amber": "#ce6209",
   "ui-paper": COLOR_WHITE,
   "ui-selected": "#E9EDF9",
   "ui-edge": "#DFE3EB",
@@ -788,3 +790,22 @@ export const SOUND_SEEKERS_ROUNDED_PALETTE = deepFreeze({
 export function soundSeekersRoundedCssVariables() {
   return Object.freeze(Object.fromEntries(Object.entries(SOUND_SEEKERS_ROUNDED_PALETTE).map(([name,color]) => [`--rounded-${name}`,color])));
 }
+
+// Natural scenery only. The controls keep the shared app colours.
+export const CAMPAIGN_GARDENS = Object.freeze({
+  meadow: {
+    sky:'#91d7f7', fog:'#bfe9ef', ridge:'#4da999', soil:'#3c935c', grass:'#b9df53', road:'#ffc874',
+    petals:['#fff9de','#ff6c4e','#ffc23d','#ff94b4'], blades:['#559b36','#9dca32','#418b53','#bcd644'], pollen:'#fff096',
+    light:'#ffedc4', fill:'#cfecff', ambient:'#91ba91', rim:'#ffe79c',
+  },
+  dino: {
+    sky:'#ffd29a', fog:'#ffd4a7', ridge:'#bc5841', soil:'#c26939', grass:'#edac45', road:'#ffdfa0',
+    petals:['#ff7036','#ee4538','#ffdb51'], blades:['#649343','#e1b545','#adac3e','#498956'], pollen:'#ffed87',
+    light:'#ffdaa1', fill:'#fbf2e7', ambient:'#dbb694', rim:'#ffcd75',
+  },
+  moonwood: {
+    sky:'#464788', fog:'#877cc6', ridge:'#272960', soil:'#233e6d', grass:'#378d86', road:'#b1a1d6',
+    petals:['#ff9be8','#89eaf8','#b8a2ff'], blades:['#478ea1','#57b7ad','#437496','#8b88d9'], pollen:'#fff28a',
+    light:'#dee4ff', fill:'#b8c7ff', ambient:'#9987c6', rim:'#a0f9ff',
+  },
+});

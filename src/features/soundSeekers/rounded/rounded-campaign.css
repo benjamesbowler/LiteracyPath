@@ -567,3 +567,133 @@
 @media (prefers-reduced-motion: reduce) {
   .rc-game button { transition: none; }
 }
+
+/* One compact goal above the playfield. Keep a clear corridor between the
+   thumb controls and the protected area for a jumping or landing player. */
+.rc-game[data-mode=explore] {
+  --rc-raised: 0 3px 0 var(--rounded-ui-edge), 0 7px 14px var(--rounded-ui-shadow);
+}
+.rc-game[data-mode=explore] .rc-header button,
+.rc-objective .rc-listen,
+.rc-explore-footer > .rc-jump {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 18px;
+  padding: 5px 9px;
+  font: 700 12px/1.1 var(--rc-display);
+  box-shadow: var(--rc-raised);
+}
+.rc-game[data-mode=explore] :is(.rc-header,.rc-listen,.rc-explore-footer) svg {
+  font-size: 25px;
+  color: var(--rounded-ui-cobalt);
+  pointer-events: none;
+}
+.rc-game[data-mode=explore] .rc-header .rc-song {
+  flex-direction: row;
+  gap: 8px;
+  padding-inline: 14px;
+  text-align: left;
+}
+.rc-song svg { font-size: 32px; }
+.rc-song strong { display: block; font-weight: 650; font-size: 15px; }
+.rc-song span[role] { color: var(--lp-ink-soft); font: 900 13px/1.25 var(--lp-font, sans-serif); }
+.rc-game .rc-objective {
+  width: min(316px, calc(100% - var(--rc-safe-left) - var(--rc-safe-right)));
+  padding: 10px;
+  border-radius: 22px;
+}
+.rc-objective-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 10px;
+  padding: 0 5px 6px;
+}
+.rc-objective-heading .rc-location { display: none; }
+.rc-objective-heading h1 { font-size: clamp(18px, 2.4vw, 23px); margin: 0 auto 2px 0; }
+.rc-repair-progress { gap: 6px; }
+.rc-repair-slots > i { width: 9px; height: 9px; border-radius: 50%; }
+.rc-objective-goal { grid-template-columns: 50px minmax(0,1fr) auto; padding-top: 5px; }
+.rc-objective-goal > img { width: 50px; height: 55px; }
+.rc-objective-goal > p { font-size: 1rem; }
+.rc-objective .rc-listen { box-shadow: none; }
+.rc-objective-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--rounded-ui-selected);
+  color: var(--rounded-ui-cobalt);
+  border-color: transparent;
+  border-radius: 15px;
+}
+.rc-objective-actions svg { flex: 0 0 auto; font-size: 22px; }
+.rc-game .rc-world-marker:not(.rc-discovery-marker) {
+  border-radius: 50%;
+  box-shadow: 0 3px 0 var(--rounded-ui-cobalt), var(--rc-ui-shadow);
+}
+.rc-movement button,
+.rc-explore-footer > .rc-jump {
+  border-radius: 50%;
+  box-shadow: var(--rc-raised);
+}
+.rc-movement button svg { width: 46%; height: 46%; }
+.rc-movement [data-direction=left] svg { transform: rotate(-90deg); }
+.rc-movement [data-direction=right] svg { transform: rotate(90deg); }
+.rc-movement [data-direction=down] svg { transform: rotate(180deg); }
+.rc-explore-footer > .rc-jump,
+.rc-game .rc-explore-footer > .rc-jump:hover {
+  background: var(--rounded-ui-cobalt);
+  color: var(--rounded-ui-paper);
+  border-color: var(--rounded-ui-paper);
+  border-width: 3px;
+  box-shadow: 0 3px 0 var(--rounded-234b73),var(--rc-ui-shadow);
+}
+.rc-game[data-mode=explore] .rc-jump svg { color: inherit; }
+.rc-explore-footer > .rc-trail-guide {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 650 16px/1.1 var(--rc-display);
+  text-align: left;
+  padding-inline: 16px;
+  border-radius: 30px;
+  box-shadow: var(--rc-raised);
+}
+.rc-trail-guide small { display: block; margin-top: 3px; font: 800 12px/1.2 var(--lp-font, sans-serif); color: var(--lp-ink-soft); }
+.rc-explore-footer:not(:has(.rc-primary)) > .rc-trail-guide { bottom: 0; }
+.rc-mission-rail {
+  display: flex;
+  position: absolute;
+  inset: 65px 0 auto;
+  height: 6px;
+  gap: 3px;
+  pointer-events: none;
+}
+.rc-mission-rail i { flex: 1; background: var(--rounded-ui-edge); }
+.rc-mission-rail [data-state=current] { background: var(--rounded-f3c052); }
+.rc-mission-rail [data-state=done] { background: var(--rounded-ui-cobalt); }
+@media (max-width: 680px), (max-height: 500px) {
+  .rc-game[data-mode=explore] .rc-header .rc-song { padding-inline: 8px; gap: 4px; }
+  .rc-game[data-mode=explore] .rc-header button { padding: 4px; }
+  .rc-objective-goal > p { font-size: .86rem; }
+  .rc-objective-actions button { padding-inline: 4px; }
+  .rc-objective-actions svg { display: none; }
+  .rc-game .rc-objective { padding: 7px; }
+  .rc-objective-heading { padding-bottom: 4px; }
+  .rc-explore-footer > .rc-trail-guide { padding-inline: 10px; gap: 6px; font-size: 14px; }
+}
+@media (max-width: 600px) and (min-height: 501px) {
+  .rc-game[data-mode=explore] .rc-header { left: var(--rc-safe-left); }
+  .rc-game[data-mode=explore] .rc-header .rc-song { margin-right: auto; }
+  .rc-game .rc-objective { width: auto; right: var(--rc-safe-right); }
+  .rc-explore-footer:not(:has(.rc-primary)) > .rc-trail-guide { bottom: var(--rc-step); }
+}
+@media (max-height: 500px) {
+  .rc-game .rc-objective { width: min(308px, 46%); }
+  .rc-explore-footer:not(:has(.rc-primary)) > .rc-trail-guide { bottom: calc(2 * var(--rc-step)); }
+  .rc-mission-rail { display: none; }
+}

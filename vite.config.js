@@ -218,7 +218,10 @@ export default defineConfig({
           groups: [
             {
               name: 'shell-support',
-              test: id => shellSupportModules.has(id.split('/src/').at(-1)),
+              // With three offline-test HTML entries this group imports main
+              // before its own React bindings initialise. Let the preview split
+              // shared helpers naturally. The shipped app has a single entry.
+              test: id => !releaseQuestPreview && shellSupportModules.has(id.split('/src/').at(-1)),
               priority: 1,
               includeDependenciesRecursively: false
             },

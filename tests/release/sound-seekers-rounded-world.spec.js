@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { CAMPAIGN_STAGES } from '../../src/features/soundSeekers/v3/content/campaign.js';
 import { getCampaignWorldLayout, campaignRoute } from '../../src/features/soundSeekers/rounded/campaignWorldLayouts.js';
+import { isSongNote } from '../../src/features/soundSeekers/rounded/campaignSong.js';
 import { campaignCollisionLayout } from '../../src/features/soundSeekers/rounded/campaignWorld.js';
 
 // Run real WebGL in headless Chromium on macOS. The shell's CPU rasterizer
@@ -21,6 +22,11 @@ async function ready(page,stage) {
 }
 async function metrics(page) {
   return page.locator(CANVAS).evaluate(canvas=>({...canvas.dataset,tabIndex:canvas.tabIndex,width:canvas.width,height:canvas.height}));
+}
+async function objectDiscoveries(page) {
+  // Passing road notes on a delivery records a separate narrative receipt.
+  const ids = (await page.locator(HOST).getAttribute('data-discovered')).split(',').filter(Boolean);
+  return ids.filter(id => !isSongNote(id));
 }
 async function redraw(page,action) {
   const before=Number((await metrics(page)).renderedFrames);
@@ -92,13 +98,13 @@ for(const stageId of ['meadow-01','dino-14','moonwood-25'])test(`continuous keyb
   await page.getByRole('button',{name:'Walk to lookout',exact:true}).click();
   await expect(page.locator(HOST)).toHaveAttribute('data-interaction','operate',{timeout:operateDeadline});
   await page.getByRole('button',{name:'Use nearby object',exact:true}).click();
-  await expect(page.locator(HOST)).toHaveAttribute('data-discovered','operate');
+  await expect.poll(() => objectDiscoveries(page)).toEqual(['operate']);
   await expect(page.locator(HOST)).toHaveAttribute('data-carrying','carry');
   const returnDeadline=await travelDeadline(page,stageId,carry.destination);
   await page.getByRole('button',{name:'Walk to carry object',exact:true}).click();
   await expect(page.locator(HOST)).toHaveAttribute('data-interaction','place',{timeout:returnDeadline});
   await page.getByRole('button',{name:'Use nearby object',exact:true}).click();
-  await expect(page.locator(HOST)).toHaveAttribute('data-discovered','operate,carry');
+  await expect.poll(() => objectDiscoveries(page)).toEqual(['operate','carry']);
   await expect(page.locator(HOST)).toHaveAttribute('data-carrying','');
   await expect(page.locator(HOST)).toHaveAttribute('data-completed-parts','0');
   await page.getByRole('button',{name:'Pause',exact:true}).click();
@@ -152,7 +158,9 @@ test('Fern Steps resident notices arrival, reacts to one real repair state and f
   await expect(page.locator(CANVAS)).toHaveAttribute('data-resident-states',/woolly:greet:.*:Idle/);
   // The setting invalidates one frame. Sample that rendered state before
   // checking that the scene stays still.
-  await redraw(page,()=>page.getByLabel('Reduced motion',{exact:true}).check());
+  await expect(page.locator(CANVAS)).toHaveAttribute('data-reduced-motion','false');
+  await page.getByLabel('Reduced motion',{exact:true}).check();
+  await expect(page.locator(CANVAS)).toHaveAttribute('data-reduced-motion','true');
   const settled=await metrics(page);
   await page.waitForTimeout(200);
   expect((await metrics(page)).renderedFrames).toBe(settled.renderedFrames);

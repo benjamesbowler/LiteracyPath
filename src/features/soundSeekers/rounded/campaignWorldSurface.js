@@ -3,7 +3,8 @@ import { campaignCanWalk, campaignRoadSamples, campaignTerrainHeight, segmentDis
 
 export function campaignGroundColour(theme, x, z) {
   const patch = (Math.sin(x * .32) + Math.cos(z * .23 + x * .12) + 2) / 4;
-  return new THREE.Color(theme.soil).lerp(new THREE.Color(theme.grass), .28 + patch * .6);
+  const light = .07*Math.sin(x*1.26+z*.82) + .05*Math.cos(z*1.49-x*.94);
+  return new THREE.Color(theme.soil).lerp(new THREE.Color(theme.grass), .15 + patch * .72 + light);
 }
 
 export function sampleCampaignRoads(layout) {

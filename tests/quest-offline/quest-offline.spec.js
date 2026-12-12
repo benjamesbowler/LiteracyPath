@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { QUEST_PIXEL_SFX_URLS } from "../../src/utils/questActionAudio.js";
+import { appVisualAssetReview } from "../../src/content/appVisualAssetReviews.generated.js";
 import { readSoundSeekersV2AssetManifest } from "../../tools/lib/soundSeekersV2AssetManifest.mjs";
 
 const QUEST_URL = "/preview/quest.html?view=world&stop=s36&done=35&display=pixel&active=0&adapt=0";
@@ -13,9 +14,13 @@ function jsonFence(filePath) {
   return JSON.parse(match[1]);
 }
 
+// The sealed generation manifest predates the reviewed canyon and forest repaints.
+const approvedArtwork = new Map(appVisualAssetReview.assets
+  .filter(item => item.status === "approved")
+  .map(item => [item.path, item.sha256]));
 const V2_BACKGROUNDS = readSoundSeekersV2AssetManifest().assets.map(asset => ({
   path: asset.path,
-  sha256: asset.final.sha256
+  sha256: approvedArtwork.get(asset.path) ?? asset.final.sha256
 }));
 const INSTRUCTION_AUDIO = jsonFence("public/audio/quest-v2/instructions/SOURCE.md").assets[0];
 const SCENE_AUDIO = jsonFence("public/audio/quest-v2/SOURCE.md").assets;
@@ -168,6 +173,10 @@ test("streaming audio range requests bypass cache writes and remain playable", a
 });
 
 test("the production shell cold-starts the saved chapter, accessible task, Den, and map offline", async ({ page, context }) => {
+  // Like a child arriving from Home, enter the chapter with an installed
+  // worker. Its lazy pixel renderer is cached on first use.
+  await page.goto("/");
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   await page.goto(QUEST_URL);
   await expect(page.locator(".qp-root[data-ready='true']")).toBeVisible({ timeout: 20_000 });
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
@@ -192,6 +201,8 @@ test("the production shell cold-starts the saved chapter, accessible task, Den, 
     const shellEntries = shell ? await (await caches.open(shell)).keys() : [];
     const mediaEntries = await (await caches.open("lp-quest-media-v1")).keys();
     return {
+      // QuestRoot is statically bundled into this preview entry.
+      entry: new URL(document.querySelector('script[type="module"][src]').src).pathname,
       shellCount: names.filter(name => name.startsWith("lp-shell-")).length,
       shellEntries: shellEntries.map(request => new URL(request.url).pathname),
       mediaEntries: mediaEntries.map(request => new URL(request.url).pathname)
@@ -199,7 +210,8 @@ test("the production shell cold-starts the saved chapter, accessible task, Den, 
   });
   expect(cacheEvidence.shellCount).toBe(1);
   expect(cacheEvidence.shellEntries).toContain("/preview/quest.html");
-  expect(cacheEvidence.shellEntries.some(path => path.includes("QuestRoot"))).toBe(true);
+  expect(cacheEvidence.entry).toMatch(/^\/assets\/quest-[\w-]+\.js$/);
+  expect(cacheEvidence.shellEntries).toContain(cacheEvidence.entry);
   expect(cacheEvidence.shellEntries.some(path => path.includes("QuestPixelWorld"))).toBe(true);
   expect(cacheEvidence.mediaEntries.length).toBeGreaterThanOrEqual(warmResult.completed);
   expect(cacheEvidence.mediaEntries).toEqual(expect.arrayContaining(QUEST_PIXEL_SFX_URLS));

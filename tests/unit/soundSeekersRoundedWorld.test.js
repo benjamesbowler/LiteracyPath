@@ -2,9 +2,23 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { CAMPAIGN_STAGES } from '../../src/features/soundSeekers/v3/content/campaign.js';
-import { CAMPAIGN_WORLD_LAYOUTS, CAMPAIGN_WORLD_THEMES, campaignCanWalk, campaignRoute, campaignSegmentWalkable, campaignTerrainHeight, campaignRoadSamples } from '../../src/features/soundSeekers/rounded/campaignWorldLayouts.js';
+import { CAMPAIGN_WORLD_LAYOUTS, CAMPAIGN_WORLD_THEMES, getCampaignWorldLayout, campaignCanWalk, campaignRoute, campaignSegmentWalkable, campaignTerrainHeight, campaignRoadSamples } from '../../src/features/soundSeekers/rounded/campaignWorldLayouts.js';
 import { CAMPAIGN_ROUNDED_RESTORATIONS, getRoundedCampaignRestoration } from '../../src/features/soundSeekers/rounded/campaignRestorations.js';
 import { ROUNDED_CAMPAIGN_PROP_KINDS, campaignCollisionLayout, campaignStepPlayer, campaignFrameSteps, campaignNearMission, campaignUseWorldObject, campaignNearbyWorldInteraction, campaignRestoreWorldInventory, campaignEncounterProps, campaignWalkHeight, campaignSpringSteps, requestCampaignJump, stepCampaignJump, campaignRepairLookout } from '../../src/features/soundSeekers/rounded/campaignWorld.js';
+
+test('releasing a direction fully stops the player when the walk settles', () => {
+  const layout = getCampaignWorldLayout('meadow-01');
+  for (const run of [false, true]) {
+    const player = { ...layout.spawn, vx: 0, vz: 0, lift: 0, liftSpeed: 0 };
+    for (let step = 0; step < 6; step++) campaignStepPlayer(layout, player, { x: 1, z: -1, run }, 1 / 60);
+    assert.ok(player.vx > 0 && player.vz < 0);
+    for (let step = 0; step < 15; step++) campaignStepPlayer(layout, player, { x: 0, z: 0 }, 1 / 60);
+    assert.equal(Math.hypot(player.vx, player.vz), 0);
+    const settled = { ...player };
+    for (let step = 0; step < 60; step++) campaignStepPlayer(layout, player, { x: 0, z: 0 }, 1 / 60);
+    assert.deepEqual(player, settled);
+  }
+});
 
 test('slow rendering retains the same collision-stepped walking time without unbounded catch-up',()=>{
   const layout={bounds:{minX:-100,maxX:100,minZ:-100,maxZ:100},obstacles:[],water:null};

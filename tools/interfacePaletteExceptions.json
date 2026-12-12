@@ -2128,5 +2128,35 @@
     "file": "src/components/learn/games/games/starGalleryScenery.js",
     "fingerprint": "a6f732a71b7443f1625e7867c9702443d4add0c2b767ec9dfa6ec979a962e03c",
     "reason": "Soft grass under the Sentence Grove path"
+  },
+  {
+    "file": "src/features/soundSeekers/visual/visualTokens.js",
+    "fingerprint": "9fb1199f94a4b00fec55006ae87e68fbe686efeb8e4ad5d763acc28294303cf4",
+    "reason": "Meadow hills and grassy ground in the Sound Seekers 3D landscape"
+  },
+  {
+    "file": "src/features/soundSeekers/visual/visualTokens.js",
+    "fingerprint": "6d691209c85a6b020dbb55267161e394c469705c0a31de83b43f914bed88a976",
+    "reason": "Meadow grass blades in the Sound Seekers 3D landscape"
+  },
+  {
+    "file": "src/features/soundSeekers/visual/visualTokens.js",
+    "fingerprint": "38ca48ad457fd6139e707e636d8147f42f0e0c195525c9386dd95ea95ddbcb0f",
+    "reason": "Meadow light reflected from grass in the Sound Seekers 3D landscape"
+  },
+  {
+    "file": "src/features/soundSeekers/visual/visualTokens.js",
+    "fingerprint": "98955c0a5a3f4b4011a0a1262bad0c12ada6c53a61f9bc5da391116a803e1969",
+    "reason": "Canyon grass blades in the Sound Seekers 3D landscape"
+  },
+  {
+    "file": "src/features/soundSeekers/visual/visualTokens.js",
+    "fingerprint": "4bbd722b3c5c3ec333233d8b666d608e53266e43e26420159068119baeb567e3",
+    "reason": "Moonwood grassy ground in the Sound Seekers 3D landscape"
+  },
+  {
+    "file": "src/features/soundSeekers/visual/visualTokens.js",
+    "fingerprint": "a1f03b9f8bd9eccdf2203570d7f3d6a6248eb9e36c4d3b68785a2cc4931af9a5",
+    "reason": "Moonwood grass blades in the Sound Seekers 3D landscape"
   }
 ]
