@@ -87,7 +87,9 @@
 @keyframes lantern-crossing { from { left: 4%; } to { left: 89%; } }
 .lantern-stepping-route { position: absolute; inset: auto 14% 5%; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; }
 .lantern-stepping-route i { width: 8%; max-width: 48px; aspect-ratio: 2 / 1; border-radius: 50%; background: #929DAF; border-bottom: 4px solid #3c595f; }
-.lantern-stepping-route i.is-open { background: #e6d29d; border-color: #947d53; }
+.lantern-stepping-route i.is-open { position:relative; background: #ffe1a6; border-color: #947d53; box-shadow:0 0 12px #ffdc6bae; }
+.lantern-stepping-route .is-open :is(img,svg) { position:absolute; width:100%; height:auto; max-height:210%; object-fit:contain; left:0; bottom:10%; filter:drop-shadow(0 1px 1px #1236); }
+@media(max-height:450px){.lantern-stepping-route .is-open :is(img,svg){max-height:130%}}
 .lantern-feedback { display: flex; align-items: center; gap: 12px; justify-content: space-between; min-height: 44px; padding: 8px 16px; background: #f8f4e9; font-size: .9rem; line-height: 1.35; }
 .lantern-feedback p { margin: 0; }
 .lantern-feedback > span { flex-shrink: 0; font-size: .7rem; color: #596878; }

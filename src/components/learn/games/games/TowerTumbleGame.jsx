@@ -1,4 +1,4 @@
-import { createTowerTumbleRenderMotion } from './towerTumbleRenderMotion.js';
+import { createTowerTumbleRenderMotion, towerCargoProgress } from './towerTumbleRenderMotion.js';
 import { physicalPalArtDelivery } from '../shared/physicalPalArt.js';
 import { createArcadeRenderGate } from '../shared/arcadeFramePolicy.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -24,7 +24,7 @@ const MOVEMENT_KEYS = {arrowleft:'left',a:'left',arrowright:'right',d:'right',ar
 const initial = (rounds, difficulty, seed, cursor, scope, journeyIndex, resumed) => {
   const index = Math.max(0,Math.min(Number.isInteger(cursor)?cursor:0,rounds.length-1));
   const restored = loadTowerTumbleSession(scope,difficulty,seed,index,rounds,journeyIndex);
-  return restored ? {...restored,saveError:false,actor:{...SPAWN,...restored.actor},feedback:restored.phase==='retry'?'Your sounds are saved. Retry the route.':restored.phase==='rescue'?'Lift ready! The cargo is safe.':'Carry on. Hear the word, then smash its sounds.'}
+  return restored ? {...restored,saveError:false,actor:{...SPAWN,...restored.actor},feedback:restored.phase==='retry'?'Your sounds are saved. Retry the route.':restored.phase==='rescue'?'Lift ready! The cargo is safe.':'Carry on. Smash the sounds in order.'}
     : {seed,journeyIndex,index,roundId:rounds[index].roundId,unitIndex:0,phase:'playing',mistakes:0,hintUsed:false,delivery:'pending',score:0,
       lives:TOWER_TUMBLE_LIVES,immunity:0,supportReasons:resumed || index ? ['resume_without_support_record'] : [],evidence:newTowerTumbleEvidence(),actor:{...SPAWN},broken:[],collected:[],assist:true,access:false,saveError:false,
       feedback:'Move beside a brick.'};
@@ -106,9 +106,9 @@ export default function TowerTumbleGame({difficulty='easy',sessionSeed=0,journey
       }else if(nearby){
         const result=commitTowerTumbleStrike(state.evidence,round(),state.unitIndex,nearby.chunk,{delivery:state.delivery,pictureDelivery:pictureDelivery.current,supportReasons:state.supportReasons});
         if(!result)return;state.evidence=result.evidence;
-        if(result.correct){effect(playCorrectChime);state.unitIndex++;struck=nearby.index;shaken=-1;impactAge=0;state.feedback='Sound added. Find the next sound.';
+        if(result.correct){effect(playCorrectChime);state.unitIndex++;struck=nearby.index;shaken=-1;impactAge=0;state.feedback=`${nearby.chunk} lifted the cage! Find the next sound.`;
           if(result.finished){state.score=state.evidence.completions.length*30;state.phase='rescue';rescueTime=0;barrels=[];input.clear();movement.clear();state.feedback='Lift ready! The cargo is safe.';handlers.current.onScoreUpdate?.(state.score);handlers.current.onProgressUpdate?.(state.evidence.completions.length,rounds.length);}
-        }else{effect(playSoftBuzz);state.mistakes++;shaken=nearby.index;struck=-1;state.supportReasons=[...new Set([...state.supportReasons,'contrast-after-wrong-response'])];state.feedback='That spelling part does not fit here. Listen and try again.';}
+        }else{effect(playSoftBuzz);state.mistakes++;shaken=nearby.index;struck=-1;state.supportReasons=[...new Set([...state.supportReasons,'contrast-after-wrong-response'])];state.feedback=`${nearby.chunk} does not fit here. ${sound && state.delivery==='delivered'?'Listen again.':'Name the picture.'}`;}
         persist();publish();if(!result.correct&&sound)void replay({retry:true});
       }else{
         const barrel=barrels.find(item=>Math.abs(item.x-state.actor.x)<1.8&&Math.abs(item.y-state.actor.y)<.9);
@@ -131,12 +131,12 @@ export default function TowerTumbleGame({difficulty='easy',sessionSeed=0,journey
       if(!persist())return;
       if(state.index===rounds.length-1){finish();return;}
       const nextTower=rounds[state.index+1].tower,sameTower=nextTower===round().tower;
-      state={...state,index:state.index+1,unitIndex:0,phase:'playing',mistakes:0,hintUsed:false,delivery:'pending',supportReasons:[],broken:[],collected:[],actor:{...SPAWN},feedback:sameTower?'A fresh route! Hear the next word and explore.':'A new tower! Hear the word and explore its routes.'};
+      state={...state,index:state.index+1,unitIndex:0,phase:'playing',mistakes:0,hintUsed:false,delivery:'pending',supportReasons:[],broken:[],collected:[],actor:{...SPAWN},feedback:sameTower?'A fresh route! Find the first sound.':'A new tower! Find the first sound.'};
       state.roundId=round().roundId;geometry=towerTumbleGeometry(round().tower,journey?.index||0,difficulty,state.index);rescueTime=0;barrels=[];struck=-1;shaken=-1;impactAge=1;autoRoute=null;lastBarrel=elapsed;input.clear();movement.clear();
       pictureDelivery.current='pending';setPictureFailed(false);world?.rebuild?.(round(),geometry,state);persist(true);publish();void replay();
     };
     const pauseUpdate=()=>{renderMotion.reset();enginePaused=playerPaused||hidden;input.clear();movement.clear();pendingInputAt=null;nudgeAt=0;autoRoute=null;simulationRemainder=0;motorVelocity=0;last=performance.now();setPaused(enginePaused);if(enginePaused){voice.pause();cancelGameSfx();persist();}else{voice.resume();const playArea=field.current?.closest('.lg-game-player-main')||field.current;if(!playArea?.contains(document.activeElement))field.current?.focus({preventScroll:true});}};
-    const snapshot=()=>({game:'tower-tumble',world:theme.id,hero:theme.hero,index:state.index,unitIndex:state.unitIndex,phase:state.phase,position:{x:state.actor.x,y:state.actor.y},choices:[...round().choices],bricks:round().bricks.map(b=>({...b})),geometry:structuredClone(geometry),scenery:{openedShortcuts:[...state.broken],collected:[...state.collected]},paused:enginePaused,score:state.score,mistakes:state.mistakes,delivery:state.delivery,hintUsed:state.hintUsed,supportReasons:[...state.supportReasons],evidence:structuredClone(state.evidence),elapsed,rescueTime,renderer:renderMode,lives:state.lives,immunity:state.immunity,barrels:barrels.map(b=>({...b})),hazardsResting:state.access&&!autoRoute,assist:state.assist,access:state.access,animation:{strikeSecondsRemaining:smash,impactAge,struckBrick:round().bricks[struck]?.id||null},simulation:{kind:'fixed-step',stepSeconds:SIMULATION_STEP,remainderSeconds:simulationRemainder},
+    const snapshot=()=>({game:'tower-tumble',world:theme.id,hero:theme.hero,index:state.index,unitIndex:state.unitIndex,phase:state.phase,position:{x:state.actor.x,y:state.actor.y},choices:[...round().choices],bricks:round().bricks.map(b=>({...b})),geometry:structuredClone(geometry),scenery:{openedShortcuts:[...state.broken],collected:[...state.collected]},paused:enginePaused,score:state.score,mistakes:state.mistakes,delivery:state.delivery,hintUsed:state.hintUsed,supportReasons:[...state.supportReasons],evidence:structuredClone(state.evidence),elapsed,rescueTime,renderer:renderMode,lives:state.lives,immunity:state.immunity,barrels:barrels.map(b=>({...b})),hazardsResting:state.access&&!autoRoute,assist:state.assist,access:state.access,animation:{liftProgress:towerCargoProgress(state,round().chunks.length,impactAge,rescueTime,reduced),strikeSecondsRemaining:smash,impactAge,struckBrick:round().bricks[struck]?.id||null},simulation:{kind:'fixed-step',stepSeconds:SIMULATION_STEP,remainderSeconds:simulationRemainder},
       motion:{grounded:state.actor.grounded,verticalVelocity:state.actor.vy,...movement.inspect()},
       performance:{...metrics,qualityChanges:[...metrics.qualityChanges],frameWindows:[...metrics.frameWindows],steadyState:steadyProfile(),averageFrameMs:metrics.frames?metrics.frameMsTotal/metrics.frames:null,averageInputMs:metrics.inputSamples?metrics.inputMsTotal/metrics.inputSamples:null,current:world?.profile?.()||null}});
     const api={pause(){playerPaused=true;pauseUpdate();},resume(){playerPaused=false;pauseUpdate();},markSupported,
@@ -169,7 +169,7 @@ export default function TowerTumbleGame({difficulty='easy',sessionSeed=0,journey
     const fallback=()=>{if(disposed)return;world?.dispose();world=canvasWorld(mount.current,theme,sceneKit);frameBudget=createArcadeFrameBudgetState('2d');renderMode='drawing';beginSteadySegment();setRendererMode('drawing');};
     const renderGate=createArcadeRenderGate();
     const renderMotion=createTowerTumbleRenderMotion();
-    const motionData=()=>({state,barrels,elapsed,smash,impactAge,rescueProgress:Math.min(1,rescueTime/2)});
+    const motionData=()=>({state,barrels,elapsed,smash,impactAge,rescueProgress:towerCargoProgress(state,round().chunks.length,impactAge,rescueTime,reduced)});
     const resize=()=>{world?.resize();renderGate.invalidate();};const observer=new ResizeObserver(resize);observer.observe(mount.current);
     const loop=now=>{
       if(disposed)return;raf=requestAnimationFrame(loop);const frameMs=Math.max(0,now-last);last=Math.max(last,now);
@@ -255,10 +255,10 @@ export default function TowerTumbleGame({difficulty='easy',sessionSeed=0,journey
   const hintButton=game.mistakes>=2&&!game.hintUsed?<button type="button" onClick={()=>controller.current?.hint()} disabled={blocked}>Partial hint</button>:null;
   return <section ref={field} className="tower-tumble" tabIndex={0} aria-label="Tower Tumble platform world" data-child-surface="tower-tumble" data-pal-world={theme.id} data-hero={theme.hero} data-phase={game.phase} data-paused={paused} data-round={game.index} data-renderer={rendererMode} data-lives={game.lives}>
     <header className="tower-tumble__hud">
-      <div className="tower-tumble__cue">{!pictureFailed?<img key={item.roundId} src={item.image} alt="Word picture. Hear its name."
+      <div className="tower-tumble__cue">{!pictureFailed?<img key={item.roundId} src={item.image} alt="Word picture"
         onLoad={()=>{pictureDelivery.current='delivered';}} onError={()=>{pictureDelivery.current='unavailable';setPictureFailed(true);}}/>
         :<button type="button" className="tower-tumble__picture-retry" aria-label="Retry the word picture" disabled={paused} onClick={()=>{pictureDelivery.current='pending';setPictureFailed(false);}}><ArrowClockwise size={24}/><span>Retry picture</span></button>}
-        <button type="button" aria-label="Hear the whole word again" disabled={paused||game.phase==='complete'} onClick={()=>controller.current?.replay()}><SpeakerHigh size={26}/><span>Hear</span></button>
+        <button type="button" aria-label={isSoundEnabled?'Hear the whole word again':'Sound off'} disabled={!isSoundEnabled||paused||game.phase==='complete'} onClick={()=>controller.current?.replay()}><SpeakerHigh size={26}/><span>{isSoundEnabled?'Hear':'Off'}</span></button>
       </div>
       <div className="tower-tumble__mission"><strong>{shortScreen ? game.unitIndex ? 'Find the next sound' : 'Find the first sound' : towerTumbleGeometry(item.tower,journey?.index||0,difficulty,game.index).name}</strong><span data-child-instruction>{game.unitIndex ? 'Find the next sound.' : 'Find the first sound.'}</span>
         <div className="tower-tumble__slots" aria-label={`${game.unitIndex} of ${item.chunks.length} sounds built`}>{item.chunks.map((chunk,index)=><span key={index} className={index<game.unitIndex?'is-built':''}>{index<game.unitIndex?chunk:'·'}</span>)}</div>

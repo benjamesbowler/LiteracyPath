@@ -17,6 +17,9 @@ import {
   rocketRunStars,
   rocketRunLadder
 } from "../../../../utils/rocketRunRounds.js";
+import { createCanvasPremiumBridge, createSportsRendererHost } from "./sportsCanvasRenderer.js";
+import { createRocketFlightView, leadingRocketWord } from "./rocketFlightView.js";
+import "./RocketFlight.css";
 import { attachRocketCourier } from "./rocketCourierAsset.js";
 import { ARCADE_BACKING_PIXEL_BUDGET } from '../shared/arcadeRenderBudget.js';
 import { starRubric } from "../../../../utils/starRubric.js";
@@ -104,7 +107,7 @@ function attachRocketPressControl(element, onActivate) {
     element.setPointerCapture?.(event.pointerId);
     onActivate();
     repeatDelay = window.setTimeout(() => {
-      repeatTimer = window.setInterval(onActivate, 220);
+      repeatTimer = window.setInterval(() => onActivate(true), 220);
     }, 360);
   };
   const onClick = event => {
@@ -173,7 +176,7 @@ function startGame(THREE, mount, opts) {
   const laneX = lane => LANES[lane] * laneSpread();
   const count = difficultyCount(opts.difficulty);
   // Ramped, no-repeat sound targets for this difficulty (framework ladder).
-  const random = gameRandom(opts.sessionSeed || 0);
+  let random;
   const ladder = replayWithinBands(rocketRunLadder(opts.difficulty), opts.sessionSeed, target => target.length);
   const targets = ladder.length ? ladder : rocketRunTargets();
   const sfx = fn => { if (opts.getSound ? opts.getSound() : opts.isSoundEnabled) { try { fn(); } catch { /* audio optional */ } } };
@@ -307,11 +310,7 @@ function startGame(THREE, mount, opts) {
     return tex;
   }
 
-  // ── Three.js scene + renderer FIRST. WebGLRenderer creation is the one step
-  //    that can throw (WebGL unavailable / GPU context lost / antialias rejected
-  //    on a constrained GPU). Doing it before the HUD means a failure produces a
-  //    clean error instead of an orphaned HUD sitting behind the fallback text,
-  //    and we retry once without antialias before giving up. ─────────────────
+  // Both presentations run this exact flight plan and physical clock.
   const scene = createScene(THREE, new THREE.FogExp2(0x070b1e, 0.055));
   const camera = createPerspectiveCamera(THREE, {
     fov: CAMERA_FOV,
@@ -321,14 +320,18 @@ function startGame(THREE, mount, opts) {
     position: [0, 2.65, 8.35],
     lookAt: [0, 1.1, -6]
   });
-  const renderer = createRenderer(THREE, {
+  const host = createSportsRendererHost(() => createRenderer(THREE, {
     antialias: true,
     powerPreference: "default",
     pixelRatioCap: QUALITY_TIERS[renderTier].pixelRatioCap,
     srgbOutput: true,
     toneMappingExposure: 1.12,
     shadowMap: shadowMapForTier(qualityTier, "pcf")
-  });
+  }));
+  const renderer = host.renderer;
+  const canvasFlight = host.mode==="canvas";
+  renderer.domElement.dataset.rocketRenderer=host.mode;
+  if (canvasFlight) qualityTier=renderTier="low";
   applyQualityTier(renderer, renderTier);
   renderer.setSize(width(), height());
   renderer.domElement.style.display = "block";
@@ -350,7 +353,7 @@ function startGame(THREE, mount, opts) {
     '<div data-rr="copy" style="font-size:.95rem;font-weight:800;line-height:1.1;max-width:190px"></div>' +
     '</div>' +
     '<div data-rr="combo" style="display:none;align-self:center;padding:8px 12px;font-size:1.2rem;font-weight:900;color:#071033;background:linear-gradient(160deg,#8ff6ff,#55d4ff);clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);text-shadow:none;transition:transform .12s cubic-bezier(.2,.9,.3,1)">x2</div></div>' +
-    '<div style="position:absolute;top:13px;right:14px;text-align:right;display:grid;gap:6px;justify-items:end">' +
+    '<div data-rr="flight-status" style="position:absolute;top:13px;right:14px;text-align:right;display:grid;gap:6px;justify-items:end">' +
     '<div style="padding:7px 14px;background:linear-gradient(90deg,rgba(7,12,32,.75),rgba(22,41,74,.9));border:1px solid rgba(126,232,255,.36);clip-path:polygon(8% 0,100% 0,100% 100%,0 100%)">' +
     '<div style="font-size:.62rem;font-weight:900;letter-spacing:.16em;color:#7ff0ff;text-transform:uppercase">Shield</div>' +
     '<div data-rr="hearts" style="font-size:1.12rem;letter-spacing:2px">❤❤❤</div></div>' +
@@ -361,7 +364,6 @@ function startGame(THREE, mount, opts) {
     '<div data-rr="right-zone" aria-hidden="true" style="position:absolute;right:0;top:80px;bottom:0;width:42%;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none"></div>' +
     '<button type="button" data-rr="left-control" data-rr-steer-control aria-label="Steer left" style="position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:68px;height:68px;display:grid;place-items:center;padding:0;border:2px solid rgba(127,240,255,.82);border-radius:18px;background:linear-gradient(160deg,rgba(13,40,72,.96),rgba(5,18,38,.94));box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.42);color:#fff;font:900 2rem/1 var(--kid-font-display,Fredoka,sans-serif);pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;transition:transform .08s ease,filter .08s ease">&#8592;</button>' +
     '<button type="button" data-rr="right-control" data-rr-steer-control aria-label="Steer right" style="position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:68px;height:68px;display:grid;place-items:center;padding:0;border:2px solid rgba(127,240,255,.82);border-radius:18px;background:linear-gradient(160deg,rgba(13,40,72,.96),rgba(5,18,38,.94));box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.42);color:#fff;font:900 2rem/1 var(--kid-font-display,Fredoka,sans-serif);pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;transition:transform .08s ease,filter .08s ease">&#8594;</button>' +
-    '<div data-rr="reticle" style="position:absolute;left:50%;top:58%;width:72px;height:28px;transform:translate(-50%,-50%);opacity:.38;border-left:2px solid #7ff0ff;border-right:2px solid #7ff0ff;border-radius:50%;box-shadow:0 0 18px rgba(127,240,255,.42)"></div>' +
     '<div data-rr="banner" style="position:absolute;top:80px;left:14px;max-width:calc(100% - 28px);padding:6px 10px;border-radius:9px;background:rgba(4,14,32,.82);text-align:left;pointer-events:none;font-weight:700;font-size:clamp(14px,2vw,18px);line-height:1.3;color:#eaf2ff;text-shadow:0 2px 8px rgba(0,0,0,.5);opacity:0;transition:opacity .3s ease,transform .3s ease;transform:translateX(-40px)"></div>' +
     '<div data-rr="countdown" style="position:absolute;inset:0;display:none;place-items:center;text-align:center;pointer-events:none;background:radial-gradient(120% 90% at 50% 42%,rgba(10,16,40,.6),rgba(6,9,24,.25))"></div>' +
     '<div data-rr="overlay" style="position:absolute;inset:0;display:none;place-items:center;text-align:center;background:radial-gradient(120% 90% at 50% 25%,rgba(30,44,96,.72),rgba(6,9,24,.94));pointer-events:auto;overflow:auto;padding:8px;box-sizing:border-box"></div>';
@@ -396,7 +398,7 @@ function startGame(THREE, mount, opts) {
   rim.position.set(-5, 4.5, -8);
   scene.add(rim);
 
-  const premiumRender = createArcadePremiumRenderPipeline({
+  const premiumRender = canvasFlight ? createCanvasPremiumBridge() : createArcadePremiumRenderPipeline({
     THREE,
     renderer,
     scene,
@@ -422,7 +424,7 @@ function startGame(THREE, mount, opts) {
   premiumRender.resize(width(), height());
 
   function reassessQualityTier() {
-    qualityTier = detectQualityTier();
+    qualityTier = canvasFlight ? "low" : detectQualityTier();
     const nextRenderTier = rocketRenderTierForViewport(
       qualityTier,
       width(),
@@ -643,6 +645,7 @@ function startGame(THREE, mount, opts) {
   const setpieceWrap = Math.max(1, setpieceBudget.setpieceCopies) * 5.8;
   const yieldSceneryFrame = () => new Promise(resolve => window.requestAnimationFrame(() => resolve()));
   const sceneryReady = (async () => {
+    if (canvasFlight) return;
     // Loading every cached clone in one Promise microtask burst blocks steering
     // and looks like a frozen game. Stream one decorative clone per frame; the
     // complete procedural route stays visible throughout the load.
@@ -719,6 +722,7 @@ function startGame(THREE, mount, opts) {
   planetRing.rotation.y = 0.24;
   planetGroup.add(planetRing);
   planetGroup.position.set(14, 10, -49);
+  farPlanet.material.transparent=planetRing.material.transparent=true;
   scene.add(planetGroup);
 
   // ── Per-theme backdrop glow (a distant "sun"/nebula core) — recoloured each
@@ -744,7 +748,7 @@ function startGame(THREE, mount, opts) {
   const planets = [];
   for (let i = 0; i < 3; i += 1) {
     const hue = Math.floor(Math.random() * 360);
-    const mesh = new THREE.Mesh(new THREE.SphereGeometry(2.2, 24, 24), new THREE.MeshBasicMaterial({ map: planetTexture(hue) }));
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(2.2, 24, 24), new THREE.MeshBasicMaterial({ map: planetTexture(hue),transparent:true }));
     mesh.position.set((Math.random() - 0.5) * 34, 4 + Math.random() * 10, -70 - i * 8);
     scene.add(mesh); planets.push(mesh);
   }
@@ -841,7 +845,7 @@ function startGame(THREE, mount, opts) {
   nozzle.position.z = 1.16;
   ship.add(nozzle);
   const fallbackHull = [...ship.children];
-  const courier = attachRocketCourier(ship, {
+  const courier = canvasFlight ? {ready:Promise.resolve(),dispose(){}} : attachRocketCourier(ship, {
     isCurrent: () => !disposed && !sceneryClosed,
     onReady: model => {
       renderGate.invalidate();
@@ -964,15 +968,12 @@ function startGame(THREE, mount, opts) {
       new THREE.MeshBasicMaterial({ color: 0x2b5fd0, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false })
     );
     group.add(glowIn);
-    const sprite = labelSprite(word);
-    group.add(sprite);
     group.position.set(laneX(lane), 1.05, -46);
     group.userData = {
       word, correct, lane, orb, cage, halo, alive: true, tries: tries || 0,
       approachCueSpoken: false,
       setFade: a => {
         mat.uniforms.uFade.value = a;
-        sprite.material.opacity = a;
         glowIn.material.opacity = 0.18 * a;
         cage.material.opacity = 0.36 * a;
         halo.material.opacity = 0.36 * a;
@@ -1063,6 +1064,31 @@ function startGame(THREE, mount, opts) {
   }
 
   // ── State ────────────────────────────────────────────────────────────────
+  let readable = null, selected = null, pressedCarrier = null;
+  const flight = createRocketFlightView(hud,renderer,opts.difficulty,chooseCarrier);
+  function clearChoice() {
+    selected=readable=pressedCarrier=null;
+    flight.reset();
+  }
+  function chooseCarrier(carrier) {
+    if (!carrier || carrier!==readable || !running || paused || document.hidden || !carrier.userData.alive) return;
+    moveLane(carrier.userData.lane-laneIx);
+  }
+  function presentFlight() {
+    const noseZ=ship.position.z-1.9;
+    const active = running && !paused && !document.hidden;
+    readable=active ? leadingRocketWord(bubbles,noseZ) : null;
+    if (selected!==readable) selected=null;
+    // The native face takes over from its incoming orb. Keep the next
+    // approach in depth so a single word always owns the visible ring.
+    for (const bubble of bubbles) if (bubble.userData.word) bubble.visible=bubble!==readable;
+    const contrast = readable ? .18 : 1;
+    farPlanet.material.opacity=contrast;
+    planetRing.material.opacity=contrast*.6;
+    for (const planet of planets) planet.material.opacity=contrast;
+    flight.render({w:width(),h:height(),shipX:ship.position.x/laneX(2),bank:ship.rotation.z,noseZ,
+      word:readable,selected,bubbles,elapsed,reducedMotion:reduceMotion,theme,active});
+  }
   let laneIx = 1;
   hud.dataset.rocketLane = String(laneIx);
   let bubbles = [];
@@ -1170,14 +1196,13 @@ function startGame(THREE, mount, opts) {
     sfx(playPopSound);
   }
   function requeueMissed(data) {
-    // Catch-up: a correct word that slipped past comes back. After 2 tries it
-    // returns in the ship's OWN lane (a guaranteed catch) — a word is never lost.
+    // A missed target returns on a fresh pass. Even the late same-lane
+    // assist still needs a new press on this word.
     const tries = (data.tries || 0) + 1;
-    resetCombo(); // a correct word slipping past breaks the streak
     missCue();
     if (approachCueCarrier?.userData?.word === data.word) clearApproachCue();
     if (tries <= 2) queue.splice(Math.min(3, queue.length), 0, { word: data.word, correct: true, tries });
-    else queue.splice(Math.min(1, queue.length), 0, { word: data.word, correct: true, tries, guaranteed: true });
+    else queue.splice(Math.min(1, queue.length), 0, { word: data.word, correct: true, tries, sameLane: true });
   }
   function updateHearts() { el("hearts").textContent = "❤".repeat(Math.max(0, hearts)) + "♡".repeat(Math.max(0, 3 - hearts)); }
   function loseHeart() {
@@ -1187,6 +1212,11 @@ function startGame(THREE, mount, opts) {
   }
 
   function startRound() {
+    clearChoice();
+    elapsed = 0;
+    // A saved planet owns its random stream. Decorative particles and
+    // frame rate never consume the words, obstacles or lane sequence.
+    random = gameRandom(String(opts.sessionSeed || 0)+":"+roundIx);
     clearApproachCue();
     theme = ROUND_THEMES[(roundIx + (opts.journey?.route || 0)) % ROUND_THEMES.length];       // themed sector
     fogTarget.set(theme.fog); ambientTarget.set(theme.ambient); // tweened in tick
@@ -1257,8 +1287,8 @@ function startGame(THREE, mount, opts) {
     const meteorCount = isEasy
       ? (roundIx === 0 ? 0 : Math.min(3, 1 + Math.floor(roundIx / 3)))
       : Math.min(10, Math.round((2 + roundIx * 0.6) * (theme.meteorMul || 1)));
-    for (let i = 0; i < meteorCount; i += 1) seq.splice(Math.floor(Math.random() * (seq.length + 1)), 0, { meteor: true });
-    seq.splice(Math.floor(Math.random() * (seq.length + 1)), 0, { heart: true }); // a life to win back
+    for (let i = 0; i < meteorCount; i += 1) seq.splice(Math.floor(random() * (seq.length + 1)), 0, { meteor: true });
+    seq.splice(Math.floor(random() * (seq.length + 1)), 0, { heart: true }); // a life to win back
     queue = seq;
     needed = round.needed;
     caught = 0;
@@ -1270,7 +1300,7 @@ function startGame(THREE, mount, opts) {
     resetCombo();
     setFuel();
     updateHearts();
-    showBanner("Round " + (roundIx + 1) + " — " + theme.name);
+    showBanner(roundIx===0 ? "Tap a word or steer to it" : "Round " + (roundIx + 1) + " — " + theme.name);
     if (paused || document.hidden) pendingRoundCue = target;
     else sfx(() => speakPhoneme(target));
     if (roundIx === ROUNDS_PER_GAME - 1 && !finaleComet) spawnFinaleComet(); // Comet Chase finale
@@ -1278,15 +1308,16 @@ function startGame(THREE, mount, opts) {
     if (opts.onCheckpoint) opts.onCheckpoint(roundIx, ROUNDS_PER_GAME);
   }
 
-  function moveLane(dir) {
+  function moveLane(dir,carrier=readable) {
     const canSteer = !paused && !introActive && (running || countdownT > 0);
-    if (!canSteer) return;
+    if (!canSteer || document.hidden) return;
     const next = Math.max(0, Math.min(2, laneIx + dir));
+    selected = carrier && carrier===readable && carrier.userData.lane===next ? carrier : null;
     if (next !== laneIx) {
       laneIx = next;
       hud.dataset.rocketLane = String(laneIx);
       rollT = 0.38;
-      rollDir = dir;
+      rollDir = Math.sign(dir);
       sfx(playTapSound);
     }
   }
@@ -1308,7 +1339,8 @@ function startGame(THREE, mount, opts) {
   function resolveBubble(bubble) {
     if (approachCueCarrier === bubble) clearApproachCue();
     bubble.userData.alive = false;
-    const hit = bubble.userData.lane === laneIx;
+    const hit = bubble.userData.lane===laneIx && (!bubble.userData.word || (bubble===readable && bubble===selected));
+    if (bubble === readable) clearChoice();
     if (bubble.userData.ring) {
       // Boost ring: fly through in the right lane for a Wipeout speed burst. Never
       // a penalty in the wrong lane — it just passes.
@@ -1370,6 +1402,7 @@ function startGame(THREE, mount, opts) {
   }
 
   function clearField() {
+    clearChoice();
     // Remove every in-flight bubble/meteor from the SCENE, not just the array —
     // this is what used to leave frozen "ghost" words behind between rounds.
     for (const b of bubbles) { b.userData.alive = false; scene.remove(b); disposeGroup(b); }
@@ -1399,7 +1432,7 @@ function startGame(THREE, mount, opts) {
     // (plus a heart) — the round loops until they've caught enough or run out of hearts.
     const round = buildRocketRunRound(roundTarget, { count, difficulty: opts.difficulty, random });
     for (const item of round.sequence) queue.push({ word: item.word, correct: item.correct });
-    queue.splice(Math.floor(Math.random() * (queue.length + 1)), 0, { heart: true });
+    queue.splice(Math.floor(random() * (queue.length + 1)), 0, { heart: true });
   }
 
   function retryRound() {
@@ -1507,22 +1540,38 @@ function startGame(THREE, mount, opts) {
   }
 
   // ── Controls ─────────────────────────────────────────────────────────────
-  const onLeft = () => moveLane(-1);
-  const onRight = () => moveLane(1);
+  // An auto-repeat may finish the original lane change. It can never
+  // become a fresh answer on a carrier spawned under a held finger.
+  const rememberPress = () => { pressedCarrier=readable; };
+  const cancelPress = () => { pressedCarrier=selected=null; };
+  hud.addEventListener("pointerdown", rememberPress,true);
+  hud.addEventListener("pointercancel",cancelPress,true);
+  window.addEventListener("blur",clearChoice);
+  document.addEventListener("visibilitychange",clearChoice);
+  const onLeft = () => moveLane(-1,pressedCarrier);
+  const onRight = () => moveLane(1,pressedCarrier);
   const detachSteerZones = attachSteerZones({ left: el("left-zone"), right: el("right-zone"), onLeft, onRight });
-  const detachLeftControl = attachRocketPressControl(el("left-control"), onLeft);
-  const detachRightControl = attachRocketPressControl(el("right-control"), onRight);
+  const detachLeftControl = attachRocketPressControl(el("left-control"), repeat=>moveLane(-1,repeat ? selected : readable));
+  const detachRightControl = attachRocketPressControl(el("right-control"), repeat=>moveLane(1,repeat ? selected : readable));
   const onKey = event => {
+    if(event.repeat && ["Enter"," "].includes(event.key) && event.target?.matches?.("[data-rr-steer-control]")) {
+      event.preventDefault();
+      return;
+    }
     const steeringControlOwnsFocus = event.target?.matches?.('[data-rr="left-control"],[data-rr="right-control"]');
     if (isInteractiveKeyTarget(event.target, event.key) && !steeringControlOwnsFocus) return;
     const direction = laneDirectionForKey(event.key);
     if (direction) {
       event.preventDefault();
-      moveLane(direction);
+      moveLane(direction,event.repeat ? selected : readable);
+    } else if (event.key === "ArrowUp" && !event.repeat) {
+      event.preventDefault();
+      chooseCarrier(readable);
     }
   };
   window.addEventListener("keydown", onKey);
-  const detachSwipeSteer = attachSwipeSteer(renderer.domElement, { threshold: 40, onSteer: dir => moveLane(dir) });
+  renderer.domElement.addEventListener("pointerdown",rememberPress);
+  const detachSwipeSteer = attachSwipeSteer(renderer.domElement, { threshold: 40, onSteer: dir => moveLane(dir,pressedCarrier) });
 
   const detachResize = attachResize({
     mount,
@@ -1538,7 +1587,10 @@ function startGame(THREE, mount, opts) {
     if (graphicsLoading) { last = now; return; }
     if (paused || document.hidden) {
       last = now;
-      if (renderGate.shouldRender(true)) premiumRender.render(0);
+      if (renderGate.shouldRender(true)) {
+        if (canvasFlight) presentFlight();
+        premiumRender.render(0);
+      }
       return;
     }
     renderGate.shouldRender(false);
@@ -1669,7 +1721,7 @@ function startGame(THREE, mount, opts) {
       spawnTimer -= dt;
       if (spawnTimer <= 0 && queue.length && spawnClear) {
         const item = queue.shift();
-        const lane = item.guaranteed ? laneIx : Math.floor(Math.random() * 3);
+        const lane = item.sameLane ? laneIx : Math.floor(random() * 3);
         bubbles.push(item.ring ? makeRing(lane) : item.heart ? makeHeart(lane) : item.meteor ? makeMeteor(lane) : makeBubble(item.word, item.correct, lane, item.tries));
         // Simultaneous word pairs cannot both receive an intelligible approach
         // cue. Separate encounters also preserve a readable steering window.
@@ -1731,6 +1783,7 @@ function startGame(THREE, mount, opts) {
     for (let i = bursts.length - 1; i >= 0; i -= 1) if (bursts[i].life <= 0) bursts.splice(i, 1);
 
     if (!reduceMotion && shakeV > 0) { camera.position.x = Math.sin(now * 0.08) * shakeV; shakeV = Math.max(0, shakeV - dt * 1.2); } else { camera.position.x *= Math.pow(0.8, dt * 60); }
+    presentFlight();
     const renderedTier = premiumRender.render(dt);
     if (renderedTier !== renderTier) {
       renderTier = renderedTier;
@@ -1743,6 +1796,7 @@ function startGame(THREE, mount, opts) {
 
   let paused = false, savedRunning = false, introActive = false;
   function pause() {
+    clearChoice();
     if (paused) return;
     paused = true;
     savedRunning = running;
@@ -1768,6 +1822,12 @@ function startGame(THREE, mount, opts) {
     clearApproachCue();
     loop.stop();
     detachContextGuard();
+    document.removeEventListener("visibilitychange",clearChoice);
+    window.removeEventListener("blur",clearChoice);
+    hud.removeEventListener("pointerdown",rememberPress,true);
+    hud.removeEventListener("pointercancel",cancelPress,true);
+    renderer.domElement.removeEventListener("pointerdown",rememberPress);
+    flight.dispose();
     detachSteerZones();
     detachLeftControl();
     detachRightControl();
@@ -1820,7 +1880,8 @@ function startGame(THREE, mount, opts) {
     clearTimeout(sceneryTimeout);
     if (disposed) return;
     premiumRender.prepareObject(scene);
-    const prepare = () => warmArcadeScene({ renderer, scene, camera, isCurrent: () => !disposed,
+    const prepare = () => renderer.domElement?.dataset.rocketRenderer==="canvas"
+      ? {status:"canvas-ready"} : warmArcadeScene({ renderer, scene, camera, isCurrent: () => !disposed,
       renderFrame: () => premiumRender.render(0) });
     let warmup = await prepare();
     if (!disposed && warmup.status === 'partial') {
@@ -1847,7 +1908,8 @@ function startGame(THREE, mount, opts) {
     if (paused) { savedRunning = running; running = false; }
   })();
   return { teardown, pause, resume, ready, ...(import.meta.env.DEV ? { debugSnapshot: () => ({ paused, graphicsLoading, warmup: graphicsWarmup, elapsedSeconds: elapsed, lane: laneIx, shipX: ship.position.x, round: roundIx, countdown: countdownT, boost: boostT,
-    caught, wrongHits, target:roundTarget,
+    caught, needed, wrongHits, target:roundTarget,renderer:host.mode,
+    readableWord:readable?.userData.word || null,selectedWord:selected?.userData.word||null,
     queued:queue.filter(row=>row.word).map(({word,correct,tries})=>({word,correct,tries})),
     carriers:bubbles.filter(row=>row.userData.word).map(({userData,position})=>({
       word:userData.word, correct:userData.correct, tries:userData.tries,
@@ -1897,13 +1959,13 @@ export default function RocketRunGame({ difficulty = "easy", sessionSeed = 0, jo
     <div
       className="rocket-run"
       ref={mountRef}
-      style={{ position: "relative", width: "100%", height: "100%", minHeight: "420px", borderRadius: "20px", overflow: "hidden", background: "#070b1e" }}
+      style={{ position: "relative", width: "100%", height: "100%", minHeight: "min(420px, 100dvh)", borderRadius: "20px", overflow: "hidden", background: "#070b1e" }}
     >
       {status === "loading" && (
         <div className="rocket-run-status" style={statusStyle}>Loading the launchpad…</div>
       )}
       {status === "error" && (
-        <div className="rocket-run-status" style={statusStyle}>This game needs 3D graphics. Try refreshing the page, or pick another game!</div>
+        <div className="rocket-run-status" style={statusStyle}>Could not open the launchpad. Try refreshing the page.</div>
       )}
     </div>
   );

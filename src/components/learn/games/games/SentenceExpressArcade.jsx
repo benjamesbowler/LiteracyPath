@@ -23,6 +23,7 @@ import { SENTENCE_EXPRESS_ATLASES, SENTENCE_EXPRESS_YARDS } from "./sentenceExpr
 export default function SentenceExpressArcade({
   difficulty,
   sessionSeed = 0,
+  timetable, picnicTrip,
   journey = null,
   startLevel,
   onScoreUpdate,
@@ -45,6 +46,8 @@ export default function SentenceExpressArcade({
   return (
     <SentenceExpressGame
       difficulty={difficulty}
+      timetable={timetable}
+      picnicTrip={picnicTrip}
       sessionSeed={sessionSeed}
       journey={journey}
       progressScopeKey={progressScopeKey}

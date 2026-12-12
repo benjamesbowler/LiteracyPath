@@ -424,7 +424,7 @@ function startGame(mount, opts) {
 
   const rampZones = [];
   const rampAccents = [];
-  const railZones = [];
+  const railZones = [], railLights = [];
   const platformZones = [];
 
   function addRamp(x, z, rot, width, depth, height) {
@@ -447,7 +447,10 @@ function startGame(mount, opts) {
     const group = new THREE.Group();
     group.position.set(x, 1.14, z);
     group.rotation.y = rot;
-    const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, length, 10), shared.rail);
+    const light = shared.rail.clone();
+    light.userData.sportsMutable = true;
+    railLights.push(light);
+    const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, length, 10), light);
     rail.rotation.z = Math.PI / 2;
     rail.castShadow = true;
     group.add(rail);
@@ -1052,18 +1055,18 @@ function startGame(mount, opts) {
       const direction=['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(bearing/(Math.PI/4))+8)%8];
       item.button.dataset.direction=direction;
       item.button.dataset.offscreen=String(offscreen);
-      fitChoice(item,offscreen);
+      fitChoice(item);
       item.button.style.left=`${offscreen?(choices.indexOf(item)+.5)*width/choices.length:clamp(x,75,width-75)}px`;
       item.button.style.top=`${offscreen?choiceRowY:clamp(y,choiceRowY,height-132)}px`;
       if(short){item.button.style.left=`${width-248+(choices.indexOf(item)+.5)*80}px`;item.button.style.top="112px";}
       item.button.dataset.worldX=item.group.position.x.toFixed(2);item.button.dataset.worldZ=item.group.position.z.toFixed(2);
     }
-    function fitChoice(item,offscreen) {
+    function fitChoice(item) {
       const length=item.label.length;
       const available=short?72:width/choices.length-12;
-      const fitted=Math.min(Math.max(64,length*17+32+(offscreen?24:0)),150,available);
+      const fitted=Math.min(Math.max(64,length*17+32),150,available);
       item.button.style.width=`${fitted}px`;
-      item.button.style.fontSize=`${short?18:Math.max(18,Math.min(28,(fitted-28-(offscreen?22:0))/(length*.65)))}px`;
+      item.button.style.fontSize=`${short?18:Math.max(18,Math.min(28,(fitted-20)/(length*.65)))}px`;
     }
     // Near-collinear destinations must never produce overlapping touch targets.
     const overlap=choices.some((a,i)=>choices.slice(i+1).some(b=>
@@ -1071,7 +1074,7 @@ function startGame(mount, opts) {
       Math.abs(parseFloat(a.button.style.top)-parseFloat(b.button.style.top))<66));
     if(overlap&&!short) choices.forEach((item,index)=>{
       item.button.dataset.offscreen="true";
-      fitChoice(item,true);
+      fitChoice(item);
       item.button.style.left=`${(index+.5)*width/choices.length}px`;
       item.button.style.top=`${choiceRowY}px`;
     });
@@ -1112,7 +1115,7 @@ function startGame(mount, opts) {
         safeLearningPosition(index, lineStep + levelIndex + (opts.journey?.route || 0)),
         lineStep === level.segments.length - 1
           ? `${expected} completes ${level.audioWord}. Word built!`
-          : "Good. Listen for the next part.",
+          : getSound() ? "Good. Listen for the next part." : "Good. Find the next part.",
         expected
       );
     });
@@ -1180,6 +1183,16 @@ function startGame(mount, opts) {
   }
   function updateHud() {
     const canHearLevel = getSound() && levelSpeechParts().some(part => hasRecordedSpeech(part));
+    // A part is banked by arriving at its ramp. Steering, tricks and grinding
+    // never light a rail on their own. Both renderers use the same progress.
+    const charge = lineStep / level.segments.length;
+    railLights.forEach((light, index) => {
+      const intensity = clamp(charge * railLights.length - index, 0, 1);
+      if (railZones[index].charge === intensity) return;
+      railZones[index].charge = intensity;
+      light.emissive.set('#ffbf28');
+      light.emissiveIntensity = intensity * .9;
+    });
     el.hear.style.display = "";
     el.hear.disabled = !canHearLevel;
     setHudText(el.level, `Word ${levelIndex + 1} of ${ladder.length}`);

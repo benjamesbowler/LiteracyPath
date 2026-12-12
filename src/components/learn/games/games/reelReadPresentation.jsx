@@ -40,10 +40,14 @@ export default function ReelReadPresentation({ difficulty='easy', sessionSeed=0,
   useEffect(()=>{
     const map=choices.current;
     const current=createReelReadEngine(mount.current,{difficulty,sessionSeed,journey,startLevel,progressScopeKey,
-      getSound:()=>sound.current,onHud:setHud,onDelivery:setDelivery,onChoicePositions:rows=>{
+      getSound:()=>sound.current,onHud:setHud,onDelivery:setDelivery,onChoicePositions:(rows,width)=>{
         for(const row of rows){const button=map.get(row.id);if(!button)continue;
+          // Keep a fully visible target centred on the word while it swims
+          // through the channel. The stationary rail stays available throughout.
+          const faceWidth = Math.min(112, 2*row.labelX, 2*(width-row.labelX));
+          button.style.width=`${Math.max(56,faceWidth)}px`;
           button.style.transform=`translate(${row.labelX}px,${row.labelY}px) translate(-50%, -50%)`;
-          button.style.visibility=row.visible?'visible':'hidden';}
+          button.style.visibility=row.visible&&faceWidth>=56?'visible':'hidden';}
       },onScoreUpdate:score=>callbacks.current.onScoreUpdate?.(score),
       onProgressUpdate:(done,total)=>callbacks.current.onProgressUpdate?.(done,total),
       onCheckpoint:(index,total)=>callbacks.current.onCheckpoint?.(index,total),
@@ -61,10 +65,10 @@ export default function ReelReadPresentation({ difficulty='easy', sessionSeed=0,
         <button type="button" className="rr-hear"
           aria-label={isSoundEnabled ? 'Hear fishing clue again' : 'Fishing clue unavailable while sound is off'} disabled={!isSoundEnabled}
           onClick={()=>{engine.current?.replay();focusPlay();}}>
-          {hud.picture.image&&<img src={hud.picture.image} alt={hud.picture.kind==='meaning-context'?'Meaning scene. Hear the clue.':'Clue picture. Hear its name.'}/>}
-          <span>{isSoundEnabled?'Hear':'Sound off'}</span>
+          {hud.picture.image&&<img src={hud.picture.image} alt={hud.silentClue}/>}
+          <span>{isSoundEnabled?'Hear':'Off'}</span>
         </button>
-        <div className="rr-cue-copy"><div className="rr-progress" data-child-progress><b>{hud.stage+1} / {hud.totalStages}</b><span>{hud.landedWords.length} / {hud.totalParts} caught</span></div>
+        <div className="rr-cue-copy"><div className="rr-progress" data-child-progress><b>{hud.stage+1} / {hud.totalStages}</b><span>{!isSoundEnabled && !hud.celebrating ? hud.silentClue : `${hud.landedWords.length} / ${hud.totalParts} caught`}</span></div>
           <h2>{hud.celebrating?hud.target:<><span className="rr-full-instruction">{hud.instruction}</span><span className="rr-compact-instruction">{hud.compactInstruction}</span></>}</h2>
           <div className={`rr-catch-slots${hud.taskMode==='meaning'?' is-meaning':''}`} aria-label={`${hud.acceptedWords.length} parts accepted; ${hud.landedWords.length} landed`}>
             {Array.from({length:hud.totalParts},(_,index)=><span key={index}
@@ -89,7 +93,7 @@ export default function ReelReadPresentation({ difficulty='easy', sessionSeed=0,
           }}>{row.word}</button>)}
         </div>}
       </>}
-      <div className="rr-feedback" role="status">{hud.coach||'Steer. Cast. Hold Reel; let go to ease.'}</div>
+      <div className="rr-feedback" role="status" data-active={Boolean(hud.coach)}>{hud.coach||'Steer. Cast. Hold Reel; let go to ease.'}</div>
       <div className="rr-steer" role="group" aria-label="Boat steering">
         <FishingControl action="left" label="Steer boat left" onHold={onHold} onTap={onTap} onRelease={focusPlay}>‹</FishingControl>
         <FishingControl action="right" label="Steer boat right" onHold={onHold} onTap={onTap} onRelease={focusPlay}>›</FishingControl>

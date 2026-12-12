@@ -59,3 +59,9 @@
   .tower-tumble__hud>button {position:absolute;left:-100px;top:64px}
   .tower-tumble__control-guide .tower-tumble__status {top:75px;left:134px;max-width:calc(100% - 334px)}
 }
+
+/* Use the space between the title and pause controls on landscape tablets. */
+@media (min-width:960px) and (max-width:1100px) and (min-height:651px) {
+  .tower-tumble__hud { top:12px; width:min(480px,calc(100% - 552px)) }
+  .tower-tumble__tools { top:112px }
+}

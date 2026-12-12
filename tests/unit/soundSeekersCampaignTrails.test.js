@@ -6,7 +6,7 @@ import { createCampaignStorage } from '../../src/features/soundSeekers/v3/campai
 import { ROUND_CAMPAIGN, recordRoundedDiscovery, recordRoundedInventory } from '../../src/features/soundSeekers/rounded/campaignController.js';
 import { getCampaignWorldLayout, campaignSegmentWalkable, segmentDistance } from '../../src/features/soundSeekers/rounded/campaignWorldLayouts.js';
 import { campaignCollisionLayout, campaignSpringSteps, campaignStepPlayer } from '../../src/features/soundSeekers/rounded/campaignWorld.js';
-import { advanceCampaignTrail, campaignTrailTarget, getCampaignTrail } from '../../src/features/soundSeekers/rounded/campaignWorldTrails.js';
+import { advanceCampaignTrail, campaignTrailTarget, campaignTrailProgress, getCampaignTrail } from '../../src/features/soundSeekers/rounded/campaignWorldTrails.js';
 
 test('all thirty trails can be walked in both qualities before, during and after restoration', () => {
   for (const stage of CAMPAIGN_STAGES) {
@@ -43,6 +43,22 @@ test('all thirty trails can be walked in both qualities before, during and after
       }
     }
   }
+});
+
+test('leaving partway remembers only contiguous authored markers in this place',()=>{
+  const initial=normalizeCampaignProgress(null, ROUND_CAMPAIGN);
+  const trail=getCampaignTrail(getCampaignWorldLayout('meadow-01'));
+  const step=(progress,n)=>recordRoundedDiscovery(progress,{stageId:trail.stageId,id:'trail-'+n,kind:'trail'},n);
+  assert.equal(step(initial,2),initial);
+  const first=step(initial,1), second=step(first,2);
+  assert.equal(step(second,3),second);
+  const ids=p=>Object.values(p.campaign.gameDiscoveries).map(d=>d.id);
+  assert.equal(campaignTrailProgress(trail,ids(first)),1);
+  assert.equal(campaignTrailProgress(trail,ids(second)),2);
+  assert.equal(campaignTrailProgress(trail,['trail-2']),0);
+  assert.equal(campaignTrailProgress(trail,['trail']),3);
+  assert.deepEqual(second.evidence,initial.evidence);
+  assert.deepEqual(second.campaign.completedMissions,initial.campaign.completedMissions);
 });
 
 test('visiting a lookout early cannot skip a trail mark', () => {

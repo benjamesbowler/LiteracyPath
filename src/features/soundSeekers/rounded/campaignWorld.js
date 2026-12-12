@@ -12,7 +12,7 @@ import { campaignGroundColour, campaignRoadGeometry, campaignSpringStoneGeometry
 import { getCampaignStage, getCampaignMission } from '../v3/content/campaign.js';
 import { getCampaignWorldLayout, CAMPAIGN_WORLD_THEMES, campaignTerrainHeight, campaignCanWalk, campaignRoute, campaignSegmentWalkable, segmentDistance } from './campaignWorldLayouts.js';
 import { CAMPAIGN_ROUNDED_RESTORATIONS, getRoundedCampaignRestoration } from './campaignRestorations.js';
-import { advanceCampaignTrail, campaignTrailTarget, getCampaignTrail } from './campaignWorldTrails.js';
+import { advanceCampaignTrail, campaignTrailTarget, campaignTrailProgress, getCampaignTrail } from './campaignWorldTrails.js';
 import { createCampaignTrailView } from './campaignTrailView.js';
 
 const V = THREE.Vector3;
@@ -314,7 +314,21 @@ function makeFurniture(theme,resources) {
     // Each noun has its own readable construction. Residents are exclusively
     // the approved character assets, never any of this scenery geometry.
     switch(kind) {
-      case 'tree': {const tree=assets.tree.scene.clone(true);tree.scale.setScalar(.38);g.add(tree);break;}
+      case 'tree': {
+        const tree=assets.tree.scene.clone(true); tree.scale.setScalar(.38); g.add(tree);
+        // A string of blossoms grows on the actual Hollow Tree, one flower
+        // per installed repair. No change to its trunk collider or path.
+        if (desc.blossoms) {
+          curve(g,[[-.68,.97,.42],[-.38,.73,.68],[0,.63,.76],[.38,.73,.68],[.68,.97,.42]],.017,'sage');
+          for (let i=0;i<desc.blossoms;i++) {
+            const anchor = new THREE.Group(), side = i-2;
+            anchor.position.set(side*.313,.63+side*side*.072,.8-side*side*.073);
+            anchor.rotation.x = 1.12; anchor.scale.setScalar(.7);
+            flower(anchor); g.add(anchor);
+          }
+        }
+        break;
+      }
       case 'rock': case 'stone': case 'ledge': case 'bank': oval(g,0,kind==='ledge'?.28:.17,0,.65,kind==='ledge'?.3:.24,.55,'rock');break;
       case 'pond': oval(g,0,.035,0,.95,.025,.5,'water');break;
       case 'bucket': case 'paint': case 'pot': case 'cup': container(g,kind==='cup'?.33:.5,kind==='pot'?.58:.68,kind==='bucket'?'sage':kind==='paint'?'rose':'cream');if(kind==='bucket'){curve(g,[[-.44,.58,0],[-.32,1,0],[.32,1,0],[.44,.58,0]],.035,'wood');if(desc.filled)oval(g,0,.55,0,.35,.025,.35,'water');}if(kind==='cup')curve(g,[[.25,.58,0],[.54,.54,0],[.54,.25,0],[.25,.25,0]],.045,'wood');break;
@@ -503,7 +517,7 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
     if (navigation?.kind === 'trail') stopped();
     const complete = next === trail.checkpoints.length;
     callbacks.trailStep?.(complete);
-    if (complete) callbacks.discovery?.({ stageId: layout.stageId, id: trail.id, kind: 'trail' });
+    callbacks.discovery?.({ stageId: layout.stageId, id: complete ? trail.id : trail.id+'-'+next, kind: 'trail' });
     dirty = true;
     return true;
   }
@@ -732,8 +746,9 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
       focusMissionId=state.focusMissionId===undefined?focusMissionId:state.focusMissionId;
       const oldDiscoveries=discoveryState.discoveredIds.join('|'),oldCarrying=discoveryState.carrying;
       discoveryState=campaignRestoreWorldInventory(layout,discoveryState,state);
-      if (state.discoveredIds?.includes(trail.id) && trailIndex !== trail.checkpoints.length) {
-        trailIndex = trail.checkpoints.length;
+      const restored = campaignTrailProgress(trail,state.discoveredIds);
+      if (restored > trailIndex) {
+        trailIndex = restored;
         dirty = true;
       }
       if(before===JSON.stringify([phase,paused,reduced,low,completed,available,focusMissionId,discoveryState.discoveredIds,discoveryState.carrying]))return;

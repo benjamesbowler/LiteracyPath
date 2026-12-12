@@ -95,6 +95,7 @@ class GameErrorBoundary extends Component {
 export function GamePlayer({
   game,
   difficulty: initialDifficulty,
+  picnicTrip = false,
   soundEnabled,
   taughtCycle = null,
   progressScopeKey,
@@ -104,6 +105,7 @@ export function GamePlayer({
   onEngineReady: onGameEngineReady
 }) {
   const [musicEnabled, onMusicEnabledChange] = useActivityMusic(`${progressScopeKey}:${game.id}`);
+  const [timetable, setTimetable] = useState(false);
   const [difficulty, setDifficulty] = useState(initialDifficulty);
   const [runIndex, setRunIndex] = useState(0);
   const [chapterIndex, setChapterIndex] = useState(() => {
@@ -614,13 +616,15 @@ export function GamePlayer({
           )}
           <SoundToggle enabled={soundEnabled} onToggle={() => onSoundEnabledChange(!soundEnabled)} />
           <MusicToggle className="lg-sound-toggle" enabled={musicEnabled} onToggle={() => onMusicEnabledChange?.(!musicEnabled)} />
+          {authoredPhysicalArt && game.id === "sentence-express" && <button type="button" className="sx-timetable"
+            aria-pressed={timetable} onClick={()=>setTimetable(value=>!value)}>Timetable {timetable?"on":"off"}</button>}
           {authoredPhysicalArt && game.id === "rally-pals" && <div ref={setGameToolsHost} className="rally-tools-host" />}
           </div>}
           <button
             type="button"
             className="lg-game-close"
             onClick={() => { setShowTools(false); requestClose(); }}
-            aria-label={closeFullscreenSurfaceName(activeGameSurfaceName)}
+            aria-label={picnicTrip ? "Return to my trip" : closeFullscreenSurfaceName(activeGameSurfaceName)}
           >
             <CloseIcon />
           </button>
@@ -648,6 +652,8 @@ export function GamePlayer({
                 checkpointContentVersion={game.id === 'word-bridge' ? checkpointContentVersion : undefined}
                 memoryStartBoard={memoryStartBoard}
                 gameToolsHost={gameToolsHost}
+                picnicTrip={picnicTrip}
+                timetable={timetable}
                 progressScopeKey={progressScopeKey}
                 onScoreUpdate={setScore}
                 onProgressUpdate={handleProgressUpdate}
@@ -745,7 +751,7 @@ export function GamePlayer({
           aria-label={quitFullscreenSurfaceName(activeGameSurfaceName)}
         >
           <div>
-            <h2>Leave this game?</h2>
+            <h2>{picnicTrip ? "Back to the picnic train?" : "Leave this game?"}</h2>
             <p>Your saved progress will be kept.</p>
             <div>
               <button type="button" ref={keepPlayingRef} onClick={() => setShowQuit(false)}>Keep playing</button>
@@ -809,7 +815,7 @@ export function GamePlayer({
             <div className="lg-completion-actions">
               <button type="button" className="primary" ref={completionActionRef} onClick={() => startAnotherRun(true)}>{finishedJourney ? "Explore again" : journey ? `Next ${journey.label.toLowerCase()}` : "Next level"}</button>
               <button type="button" onClick={() => startAnotherRun(false)}>{journey ? "Play this again" : "Replay level"}</button>
-              <button type="button" onClick={closePlayer}>Back to Arcade</button>
+              <button type="button" onClick={closePlayer}>{picnicTrip ? "My trip" : "Back to Arcade"}</button>
             </div>
           </div>
         </div>

@@ -40,7 +40,10 @@ export function buildFactoryOuting(difficulty = "easy", random = Math.random) {
     : difficulty === "medium" ? [...complex.slice(0, 2), ...simple.slice(0, 4)] : simple.slice(0, 4);
   const items = shuffled(selected, random).flatMap((shiftItems, shift) => {
     const { binA, binB } = shiftItems[0];
-    return shuffled([binA, binB].flatMap(bin => shuffled(shiftItems.filter(item => item.bin === bin), random).slice(0, 2)), random).map(item => ({ ...item, shift }));
+    // Give each sound a second pictured example, separated by the other
+    // chute. Keep the opening side fresh from one set to the next.
+    const [a, b] = shuffled([binA, binB], random).map(bin => shuffled(shiftItems.filter(item => item.bin === bin), random));
+    return [a[0], b[0], ...shuffled([a[1], b[1]], random)].map(item => ({ ...item, shift }));
   });
   return { binA: items[0].binA, binB: items[0].binB, items, shifts: selected.length };
 }

@@ -135,3 +135,18 @@ test('the existing auto-route jump request uses the same accepted impulse event'
   assert.equal(result.jumped, true);
   assert.ok(result.actor.y > 0);
 });
+
+test('each accepted part powers one lift segment and a miss cannot change floors', async () => {
+  const { towerCargoProgress } = await import('../../src/components/learn/games/games/towerTumbleRenderMotion.js');
+  const read = (unitIndex, age, reduced = false) => towerCargoProgress(
+    { unitIndex, phase: unitIndex === 3 ? 'rescue' : 'playing' }, 3, age, age, reduced);
+  assert.equal(read(0, 5), 0);
+  assert.equal(read(1, 0), 0);
+  assert.equal(read(1, .48), 1 / 3);
+  assert.equal(read(1, 5), 1 / 3);
+  assert.equal(read(2, 0), 1 / 3);
+  assert.equal(read(2, .24), .5);
+  assert.equal(read(2, 0, true), 2 / 3);
+  assert.equal(read(3, 0), 2 / 3);
+  assert.equal(read(3, 2), 1);
+});

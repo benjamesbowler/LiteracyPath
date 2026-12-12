@@ -2078,5 +2078,55 @@
     "file": "src/utils/present/presentationBuilder.js",
     "fingerprint": "3f2652017975b093f7d5938cf413a334febe51937ac9f23d167e4d6d05fb3de8",
     "reason": "18 October 2026 owner request: semantic green correct/revealed Present feedback with tick and text; exact outcome selectors only. See docs/PRESENT_REDESIGN_2026-07-28.md."
+  },
+  {
+    "file": "src/components/learn/games/PicnicTrip.jsx",
+    "fingerprint": "1cb4545d3879b629fe39c5a158dd809661f770a33baeeb62d8af7e3300622a81",
+    "reason": "Burrow island miniature terrain and tree canopy"
+  },
+  {
+    "file": "src/components/learn/games/PicnicTrip.jsx",
+    "fingerprint": "7abb70e098f6ec7ae5d946edffd0b55beac74be3e0614c421e340134467e4c14",
+    "reason": "Picnic train rolling pasture behind the viaduct"
+  },
+  {
+    "file": "src/components/learn/games/PicnicTrip.jsx",
+    "fingerprint": "d8cb19764f6330a2886c7c678e80e19890e6f1923b928c90a3ee1153d12b4f53",
+    "reason": "Flower shadow on the grass"
+  },
+  {
+    "file": "src/components/learn/games/PicnicTrip.jsx",
+    "fingerprint": "4ce910eaf4ef22ddbdb63246b201b464498b8f77a28ffde74e5a3056313ff910",
+    "reason": "Flower stem and leaves"
+  },
+  {
+    "file": "src/components/learn/games/games/SentenceExpressAuthoredView.jsx",
+    "fingerprint": "5884531df7095b3c16ec2b2b0392fcaabb8fde46290c5b22751240df8be890e5",
+    "reason": "Passing riverbank grass beside the railway"
+  },
+  {
+    "file": "src/components/learn/games/games/StarGalleryArcadeGame.jsx",
+    "fingerprint": "c25d0dafe11581c5fdc05644a497e2df856e974fe3ed1fab4212b4f01cec40c3",
+    "reason": "Restored picnic apple stalk"
+  },
+  {
+    "file": "src/components/learn/games/games/StarGalleryArcadeGame.jsx",
+    "fingerprint": "2bda3e84c99411f3d8cadaa1207c1158ce03c0da84fa6eaf812440376d61c3e7",
+    "reason": "Restored picnic flower stems"
+  },
+  {
+    "file": "src/components/learn/games/games/burrowBuildersCanvasWorld.js",
+    "fingerprint": "ce92b07e99e6945d50390d527dacf6fbffa910a321220efc29be1d56cae4e699",
+    "reason": "Watered seedling stem"
+  },
+  {
+    "file": "src/components/learn/games/games/burrowBuildersCanvasWorld.js",
+    "fingerprint": "f21586af4cdb23780d05bd457abbb7d295425a59d563526e9a7d345e631acc4f",
+    "reason": "Watered seedling leaves"
+  },
+  {
+    "file": "src/components/learn/games/games/starGalleryScenery.js",
+    "fingerprint": "a6f732a71b7443f1625e7867c9702443d4add0c2b767ec9dfa6ec979a962e03c",
+    "reason": "Soft grass under the Sentence Grove path"
   }
 ]

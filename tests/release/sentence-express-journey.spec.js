@@ -145,6 +145,10 @@ test('wrong coupling recovers; uncoupling and reload retain the exact partial tr
  await expect(page.getByRole('button',{name:'couple can',exact:true})).toBeVisible();
  await page.reload();await continueSavedRailway(page);
  await expect(page.locator('.sx-train .sx-ghostbox')).toHaveCount(2);
+ await expect(page.locator('.sx-clock')).toContainText('Keep building');
+ await page.getByRole('button',{name:'Open game controls'}).click();
+ await page.getByRole('button',{name:'Timetable off'}).click();
+ await page.getByRole('button',{name:'Back to the game',exact:true}).click();
  await expect(page.locator('.sx-clock')).toContainText('+1 min');
  await page.getByRole('button',{name:'couple can',exact:true}).click();
  await page.getByRole('button',{name:'couple run',exact:true}).click();

@@ -42,7 +42,7 @@ export const DRUM_TRAIL_WORDS = Object.freeze(authored.map(([word, segmentation,
   const audio = getLedaWordAudioPath(word);
   const parts = Object.freeze(segmentation.split('|'));
   return Object.freeze({ id: `drum-${word}`, word, parts, syllables: parts.length,
-    image: getChildWordAsset(word)?.image || fallback || '',
+    image: word === 'cake' ? '/images/child-mode/vowel-teams/cake.png' : getChildWordAsset(word)?.image || fallback || '',
     audio: !hasKnownBadWordAudio(word) && !isKnownBadAudioPath(audio) ? audio : '',
     contentVersion: DRUM_TRAIL_CONTENT_VERSION,
     construct: 'oral-whole-word-syllable-count', accentPolicy: 'stable-common-English-count' });

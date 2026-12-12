@@ -1,6 +1,6 @@
 import "../../../styles/child-browse.css";
 import { ARCADE_JOURNEYS, completedArcadeChapters } from "../../../utils/arcadeJourneys.js";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useChildPages } from "../../../hooks/useChildPages.js";
 import { useChildBrowseMedia, useCompactChildBrowse } from "../../../hooks/useCompactChildBrowse.js";
 import ChildPageControls from "../../ChildPageControls.jsx";
@@ -22,6 +22,7 @@ import { confirmedArcadeTaughtCycle } from "./arcadeLearningContext.js";
 import "../../../styles/learn-games.css";
 import "../../../styles/arcade-dark.css";
 
+const PicnicTrip = lazy(() => import("./PicnicTrip.jsx"));
 const DIFFICULTIES = ["easy", "medium", "hard"];
 const COMPACT_GALLERY = "(max-width: 650px), (max-height: 620px)";
 const THREE_CARD_GALLERY = "(min-width: 550px) and (max-height: 430px) and (orientation: landscape)";
@@ -68,6 +69,9 @@ function GameArcadeContent({
     return null;
   });
   useEffect(() => () => stopCueAudio(), [activeGame]);
+  const [hasBridge, setHasBridge] = useState(false);
+  const [trip, setTrip] = useState(false);
+  const tripTrigger = useRef(null);
   const [showProgress, setShowProgress] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const settingsCloseRef = useRef(null);
@@ -78,6 +82,7 @@ function GameArcadeContent({
   const progressPanelRef = useRef(null);
   const catalogueRef = useRef(null);
   const returnToGame = useRef(null);
+  const [recentGame, setRecentGame] = useState(null);
   function closeProgress() {
     setShowProgress(false);
     window.requestAnimationFrame(() => progressTriggerRef.current?.focus());
@@ -138,6 +143,8 @@ function GameArcadeContent({
   const displayedActiveGame = exactGameLock
     ? activeGame?.id === lockedGame?.id ? lockedGame : null
     : activeGame;
+  const tripAvailable = !exactGameLock && ["letter-garden", "burrow-builders", "sentence-express", "lantern-lagoon"]
+    .every(id => allGames.some(game => game.id === id));
   const personalRecords = allGames.map(game => ({ game, record: getLearnGameProgress(progress, game.id) }))
     .filter(({ record }) => record.plays > 0 || record.stars > 0 || record.highScore > 0 || record.checkpoints?.[progress.difficulty])
     .sort((a, b) => String(b.record.lastPlayedAt || "").localeCompare(String(a.record.lastPlayedAt || "")));
@@ -150,11 +157,12 @@ function GameArcadeContent({
 
   useEffect(() => {
     if (displayedActiveGame || !returnToGame.current) return;
+    if (trip) { returnToGame.current = null; return; }
     const gameId = returnToGame.current;
     returnToGame.current = null;
     (catalogueRef.current?.querySelector(`[data-game-id="${CSS.escape(gameId)}"]`) || settingsTriggerRef.current)
       ?.focus({ preventScroll: true });
-  }, [displayedActiveGame]);
+  }, [displayedActiveGame, trip]);
 
   function closeGame() {
     const gameId = displayedActiveGame.id;
@@ -164,6 +172,7 @@ function GameArcadeContent({
     const index = nextOrder.findIndex(game => game.id === gameId);
     if (index >= 0 && compactGallery) gallery.setPageIndex(Math.floor(index / pageSize));
     returnToGame.current = gameId;
+    setRecentGame({scope:progressScopeKey,gameId});
     setProgress(nextProgress);
     setActiveGame(null);
   }
@@ -209,6 +218,9 @@ function GameArcadeContent({
         <div className="lg-arcade-topband">
           <div><h1 id="lg-arcade-title" className="lg-arcade-8bit" data-child-title="">{exactGameLock ? "Your game" : "Games"}</h1>
             <p className="lg-arcade-instruction" data-child-instruction="">{exactGameLock ? "Play the game your teacher chose." : "Choose any game to play."}</p></div>
+          {tripAvailable && <button type="button" className="lg-menu-secondary lg-picnic-link" ref={tripTrigger}
+              aria-haspopup="dialog" onClick={() => { setShowSettings(false); setShowProgress(false); setTrip(true); }}>
+              <img src="/game-assets/sound-seekers/question-art/props/basket.webp" alt="" width="31" height="31" />My trip</button>}
           <div className="lg-arcade-utilities">
             {!exactGameLock && <button ref={progressTriggerRef} type="button" className="lg-menu-secondary lg-arcade-personal-progress" aria-expanded={showProgress} aria-controls="lg-personal-progress" onClick={() => { setShowSettings(false); showProgress ? closeProgress() : setShowProgress(true); }}>My progress</button>}
           <button ref={settingsTriggerRef} type="button" className="lg-menu-secondary" aria-expanded={showSettings} aria-controls="lg-game-settings" onClick={() => { setShowProgress(false); showSettings ? closeSettings() : setShowSettings(true); }}>Game settings</button></div>
@@ -270,9 +282,17 @@ function GameArcadeContent({
         </li>)}</ul>}
         <ChildPageControls label="Game progress pages" pageIndex={records.pageIndex} pageCount={records.pageCount} onPageChange={records.setPageIndex} />
       </section>}
+      {tripAvailable && trip && !displayedActiveGame && <Suspense fallback={<span role="status">Opening the picnic…</span>}>
+        <PicnicTrip games={allGames} progress={progress} scope={progressScopeKey}
+          recent={recentGame?.scope===progressScopeKey ? recentGame.gameId : null}
+          taughtCycle={confirmedArcadeTaughtCycle(confirmedPlacement)}
+          onPlay={(game,crossing) => { if (allGames.some(item => item.id === game.id)) { setHasBridge(crossing); setActiveGame(game); } }}
+          onClose={() => { setTrip(false); requestAnimationFrame(() => tripTrigger.current?.focus()); }} />
+      </Suspense>}
       {displayedActiveGame && (
         <GamePlayer
           game={displayedActiveGame}
+          picnicTrip={tripAvailable && trip && (hasBridge ? "bridge" : "picnic")}
           difficulty={progress.difficulty}
           soundEnabled={progress.soundEnabled}
           taughtCycle={confirmedArcadeTaughtCycle(confirmedPlacement)}

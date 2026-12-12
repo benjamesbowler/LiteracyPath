@@ -22,3 +22,14 @@ export function createTowerTumbleRenderMotion() {
     }
   };
 }
+
+/** Drive the rescue lift from accepted graphemes. A repeated impact, motor
+ * fall or ordinary climb cannot earn an extra floor. Only the final fraction
+ * uses the rescue clock. Resumed play starts at the last banked floor. */
+export function towerCargoProgress({unitIndex, phase}, count, impactAge, rescueTime, reduced = false) {
+  if (!unitIndex || count < 1) return 0;
+  const duration = phase === 'rescue' ? 2 : .48;
+  const elapsed = phase === 'rescue' ? rescueTime : impactAge;
+  const t = reduced ? 1 : Math.max(0, Math.min(1, elapsed / duration));
+  return Math.min(1, (unitIndex - 1 + t * t * (3 - 2 * t)) / count);
+}

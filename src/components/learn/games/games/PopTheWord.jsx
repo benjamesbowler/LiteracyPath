@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import LearningPracticeTask from "../../phonics/LearningPracticeTask.jsx";
 import { ArcadePracticeGame } from "./ArcadePracticeGame.jsx";
 import { CAST } from "../../../../features/soundSeekers/v3/content/cast.js";
+import { gameRandom } from "../../../../utils/gameReplay.js";
 import { hfwOptions } from "../../../../utils/recognitionPractice.js";
 import { hasRecordedSpeech, speakWord } from "../../../../utils/learnGamesAudio.js";
 import { selectFreshLearningTransfer } from "../../../../utils/learningResponseState.js";
@@ -13,16 +14,24 @@ import { practiceEvidence } from "./phonicsPlayModel.js";
 import { useResumeTransition, useStageSnapshot } from "./phonicsSession.js";
 import "./phonics-recognition-overhaul.css";
 
+const wordForm = word => word === "i" ? "I" : word;
+
 export function FestivalWordStage({ state, round, setRound, correct, miss,
   finish, isSoundEnabled, totalRounds, schedule, recordFirstResponse, paused, resume, onSnapshot, onAcceptStage, discovered = [], modelFirst = false }) {
   const { begin: holdResult, waitFor: ownReplay } = useLearningResult(paused);
-  const target = state.words[round];
-  const options = useMemo(() => resume?.options || hfwOptions(target, state.pool), [target, state.pool, resume]);
+  const target = wordForm(state.words[round]);
+  const pool = useMemo(() => [...new Set(state.pool.map(wordForm))], [state.pool]);
+  const seed = `${state.sessionSeed}:${state.rerollKey}:${round}:${target}`;
+  const options = useMemo(() => {
+    const saved = resume?.options?.map(wordForm);
+    if (saved?.includes(target) && new Set(saved).size === saved.length) return saved;
+    return hfwOptions(target, pool, gameRandom(seed));
+  }, [target, pool, seed, resume]);
   // correct counts accepted curriculum slots, including modeled closures. At
   // zero-based slot r it is r before acceptance and r + 1 after acceptance.
   // Older saves could write a popped stage before the host's batched credit.
   // A credited counter or unique ticket proves that acceptance already ran.
-  const [uncreditedAcceptance] = useState(() => Boolean((resume?.popped || resume?.pendingAccept === target)
+  const [uncreditedAcceptance] = useState(() => Boolean((resume?.popped || wordForm(resume?.pendingAccept) === target)
     && correct <= round && !discovered.some(item => item.id === `word-${round}`)));
   const recoverEpisode = uncreditedAcceptance && resume?.learningEpisode?.phase === "complete" ? resume.learningEpisode : null;
   const recoverNative = uncreditedAcceptance && !recoverEpisode;
@@ -52,9 +61,12 @@ export function FestivalWordStage({ state, round, setRound, correct, miss,
     const questionFor = (word, id, answers) => ({ id, formatType: "word_recognition", construct: "high_frequency_word_recognition", word, display: word,
       hideStimulusModel: isSoundEnabled && hasRecordedSpeech(word), prompt: "Find the word.", answerOptions: answers.map(label => ({ id: label, label })) });
     const question = questionFor(target, `pop:${round}:${target}`, options);
-    const candidates = state.pool.filter(word => !state.words.includes(word)).map(word => questionFor(word, `pop:transfer:${word}`, hfwOptions(word, state.pool)));
+    const planned = new Set(state.words.map(wordForm));
+    const candidates = pool.filter(word => !planned.has(word))
+      .sort((a, b) => Number(options.includes(b)) - Number(options.includes(a)))
+      .map(word => questionFor(word, `pop:transfer:${word}`, hfwOptions(word, pool, gameRandom(`${seed}:transfer:${word}`))));
     return { question, transfer: selectFreshLearningTransfer(question, candidates) };
-  }, [target, round, options, state.pool, state.words, isSoundEnabled]);
+  }, [target, round, options, seed, pool, state.words, isSoundEnabled]);
   const snapshot = extra => ({ options, still, popped, wrong, attempts: attempts.current, recovery, learningEpisode,
     pendingAccept: acceptingNative ? target : null, ...extra });
 
@@ -87,7 +99,8 @@ export function FestivalWordStage({ state, round, setRound, correct, miss,
     if (paused || solved.current) return;
     const support = spokenCueAvailable ? delivered ? "recorded_word_cue" : "word_cue_pending" : "printed_target";
     recordFirstResponse({ ...practiceEvidence("high_frequency_word_recognition", [support]),
-      game: "pop-the-word", round, target, response: word, correct: word === target });
+      game: "pop-the-word", round, target, response: word, correct: word === target,
+      audioDelivery: !spokenCueAvailable ? "unavailable" : delivered ? "delivered" : "requested" });
     if (word !== target) {
       solved.current = true;
       attempts.current += 1;
@@ -106,7 +119,7 @@ export function FestivalWordStage({ state, round, setRound, correct, miss,
 
   return <section className={`pr-game pr-pop pp-play${recovery ? " is-learning" : ""}${paused || still || keyboardFocus ? " pr-paused" : ""}`} data-engine-paused={Boolean(paused)} data-phonics-mode="target" aria-label="Pop the Word balloon festival">
     <header className="pr-objective">
-      <div><strong>{recovery ? freshTurn ? "Try a new word" : "Learn with Chompy" : spokenCueAvailable ? "Pop the word you hear" : <>Pop <b>{target}</b></>}</strong><span>{recovery ? freshTurn ? "Listen or read, then choose." : lessonPhase === "finish_teaching" ? "Match this word to finish together." : "Match the example, then try a fresh word." : "Tap a balloon to help Chompy’s festival."}</span></div>
+      <div><strong>{recovery ? freshTurn ? "Try a new word" : "Learn with Chompy" : spokenCueAvailable ? "Pop the word you hear" : <>Match <b>{target}</b></>}</strong><span>{recovery ? freshTurn ? "Listen or read, then choose." : lessonPhase === "finish_teaching" ? "Match this word to finish together." : "Match the example, then try a fresh word." : "Tap a balloon to help Chompy’s festival."}</span></div>
       <span className="pr-count">{correct}/{totalRounds}<small>balloons popped</small></span>
       {!recovery && <><button type="button" className="pr-replay" disabled={!canHear || paused} aria-label="Hear target" onClick={() => ownReplay(replay())}>♪<small>Hear</small></button>
         <button type="button" className="pr-motion" aria-pressed={still} disabled={paused} onClick={() => setStill(value => !value)}>{still ? "Move" : "Still"}</button></>}

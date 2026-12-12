@@ -53,13 +53,13 @@ export function stepKart(path, kart, input, dt) {
   const next={...kart};
   const steer=Math.max(-1,Math.min(1,input.steer || 0));
   next.steering+=(steer-next.steering)*Math.min(1,dt*9);
-  const wanted=input.brake ? 3.2 : (input.speed || 9);
+  const wanted=input.brake ? Math.min(3.2,input.speed ?? 9) : (input.speed ?? 9);
   next.speed+=(wanted-next.speed)*Math.min(1,dt*3);
   if (input.roadAssist) {
     // A released wheel follows the bend while preserving the player's lateral
     // position. Steering still turns a physical heading; it never selects words.
     next.aimLateral = Math.max(-RACER_ROAD_WIDTH / 2 + .8, Math.min(RACER_ROAD_WIDTH / 2 - .8,
-      (next.aimLateral ?? next.lateral) + steer * 6.2 * dt));
+      input.aim ?? ((next.aimLateral ?? next.lateral) + steer * 6.2 * dt)));
     const road = sampleCircuitPath(path, next.progress + 5.5);
     const aim = offsetCircuitPoint(road, next.aimLateral);
     const heading = Math.atan2(aim.x - next.x, -(aim.z - next.z));
@@ -133,7 +133,7 @@ export function racerDriveSpeed({ difficulty = 'easy', wordDistance = Infinity, 
   return Math.max(7, cruise + (boosted && !reading ? 3 : 0) - (slowed ? 2 : 0));
 }
 // Automatic road following never expresses a literacy choice. A deliberate
-// steering command owns the retained lane aim until a new track/recovery.
+// steering action must still own the exact readable gate on this pass.
 export function classifyRacerContact({ hit, correct, kind, hasLaneIntent }) {
   if (kind === 'obstacle') return hit ? 'obstacle' : 'none';
   if (kind !== 'word') return 'none';

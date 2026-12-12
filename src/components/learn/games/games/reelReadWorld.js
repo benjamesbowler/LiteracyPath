@@ -80,6 +80,21 @@ export function createReelReadWorld(canvas, { difficulty, onDelivery = () => {} 
     ctx.fill(); ctx.stroke(); ctx.fillStyle = '#172b4d'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = `900 ${layout.fishFontSize}px Nunito,system-ui,sans-serif`; ctx.fillText(fish.word, 0, 0); ctx.restore();
   }
+  function drawCatch(state, hull) {
+    if (!state.landedWords?.length || state.level.mode === 'meaning') return;
+    // Only landed pieces go on the hull. The HUD keeps accepted pieces,
+    // including escaped ones, in their original order.
+    const pieces = state.acceptedWords.map(word => state.landedWords.includes(word) ? word.replace(/^-|-$/g, '') : '…');
+    const label = pieces.join('') + (pieces.length < state.level.correctWords.length ? '…' : '');
+    const w = Math.min(hull.width * .62, 136), h = Math.min(30, hull.height * .38);
+    ctx.save();
+    ctx.translate(hull.x + hull.width * .48, hull.y + hull.height * .72);
+    ctx.fillStyle = '#17334f'; ctx.strokeStyle = '#ffdd84'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff9db'; ctx.font = '900 18px Nunito,system-ui,sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, 0, w - 6);
+    ctx.restore();
+  }
   function draw(state, at) {
     const view = geometry(state), { layout, hull, pose, placement, rod } = view;
     const venue = selected(`${world}-fishing-venue-v1`), kit = selected(`${world}-fishing-kit-v1`);
@@ -121,6 +136,7 @@ export function createReelReadWorld(canvas, { difficulty, onDelivery = () => {} 
     } else if(rod) {
       ctx.strokeStyle='#a26a2f';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(rod.origin.x,rod.origin.y);ctx.lineTo(rod.tip.x,rod.tip.y);ctx.stroke();
     }
+    drawCatch(state, hull);
     for (const fish of state.fish) if (fish.visible && fish.id !== state.fight?.fishId)
       drawFish(kit, fish, layout, fish.slot);
     if (state.hook && rod) {

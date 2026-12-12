@@ -6,7 +6,7 @@ import { applyCheckpoint, removeCheckpoint, readCheckpoint, validWordBridgeConte
 import { normalizeAudioPreferences } from "./audio/audioPreferences.js";
 import { hasSentenceDepartureEvidence, mergePracticeProgressRecords } from "./practiceCompletionRecords.js";
 import { sanitizeCloudProgressPayload } from "./progressMerge.js";
-import { DRUM_TRAIL_CONTENT_VERSION, LANTERN_LAGOON_VERSION, TOWER_TUMBLE_CONTENT_VERSION, RALLY_PALS_CONTENT_VERSION, BURROW_BUILDERS_CONTENT_VERSION, SOUND_BEAT_CONTENT_VERSION, LETTER_LEAP_CONTENT_VERSION, SOUND_RACER_CONTENT_VERSION, SPELL_SKATE_CONTENT_VERSION, SOUNDKEYS_CONTENT_VERSION, RHYME_POP_CONTENT_VERSION, REEL_READ_CONTENT_VERSION, WORD_CLIMB_CONTENT_VERSION, SENTENCE_EXPRESS_CONTENT_VERSION, WORD_BRIDGE_CONTENT_VERSION, ROCKET_RUN_CONTENT_VERSION, SOUND_SAFARI_CONTENT_VERSION, SENTENCE_GROVE_CONTENT_VERSION } from "../data/arcadeContentVersions.js";
+import { DRUM_TRAIL_CONTENT_VERSION, LANTERN_LAGOON_VERSION, TOWER_TUMBLE_CONTENT_VERSION, RALLY_PALS_CONTENT_VERSION, BURROW_BUILDERS_CONTENT_VERSION, SOUND_BEAT_CONTENT_VERSION, LETTER_LEAP_CONTENT_VERSION, SOUND_RACER_CONTENT_VERSION, SOUND_RACER_LEGACY_CONTENT_VERSION, SPELL_SKATE_CONTENT_VERSION, SOUNDKEYS_CONTENT_VERSION, RHYME_POP_CONTENT_VERSION, REEL_READ_CONTENT_VERSION, WORD_CLIMB_CONTENT_VERSION, SENTENCE_EXPRESS_CONTENT_VERSION, WORD_BRIDGE_CONTENT_VERSION, ROCKET_RUN_CONTENT_VERSION, SOUND_SAFARI_CONTENT_VERSION, SENTENCE_GROVE_CONTENT_VERSION } from "../data/arcadeContentVersions.js";
 import { elSkillsBlockCycles } from "../data/elSkillsBlockCycles.js";
 
 // The engine has already reconstructed responses against its seeded bank.
@@ -83,6 +83,7 @@ function authoredCompletionContext(gameId, evidence, chapter, difficulty) {
   }[gameId];
   const actualVersion = evidence?.contentVersion || evidence?.version;
   const version = gameId === "word-bridge" && validWordBridgeContentVersion(actualVersion) ? actualVersion
+    : gameId === "sound-racer" && actualVersion === SOUND_RACER_LEGACY_CONTENT_VERSION ? actualVersion
     : gameId === "drum-trail" ? DRUM_TRAIL_CONTENT_VERSION
     : gameId === "lantern-lagoon" ? LANTERN_LAGOON_VERSION
       : upgraded?.version || physicalVersion || null;

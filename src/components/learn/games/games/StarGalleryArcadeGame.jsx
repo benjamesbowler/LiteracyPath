@@ -1014,6 +1014,8 @@ function makeTrailParticle(theme) {
   return mesh;
 }
 
+const CLEARINGS = ['Apple Hill','Birch Bend','Bee Meadow','Fern Glen','Rock Pool','Palm Walk','Moss Hill','Star Pond','Moon Field','Owl Wood'];
+
 function createHud() {
   const overlay = document.createElement("div");
   overlay.style.cssText = [
@@ -1047,7 +1049,17 @@ function createHud() {
       <div style="position:absolute;left:0;bottom:0;width:40%;height:10px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:99px;overflow:hidden;">
         <div data-role="progress" style="height:100%;width:0%;background:#CCD5F4;"></div>
       </div>
-      <div data-role="status" style="position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font-size:14px;font-weight:900;"></div>
+      <div class="sg-clearing">
+        <svg viewBox="0 0 100 46" aria-hidden="true">
+          <path d="M15 18H85L99 44H1Z" fill="#fff3d5" stroke="#a53646" stroke-width="2"/>
+          <path d="M12 23H87M9 31H91M5 39H95M31 18L25 44M50 18V44M70 18L75 44" stroke="#e65e60" stroke-width="4" opacity=".68"/>
+          <g data-role="basket"><path d="M9 22Q24-12 39 22" fill="none" stroke="#ffdb84" stroke-width="4"/><path d="M5 19H42L37 35H10Z" fill="#d6963c" stroke="#80411c" stroke-width="2"/><path d="M10 23H38M12 29H36" stroke="#ffd291" stroke-width="3"/></g>
+          <g data-role="apple"><path d="M51 20Q48 12 58 11" stroke="#76bd45" stroke-width="5"/><circle cx="51" cy="26" r="8" fill="#bd243d"/><circle cx="48" cy="23" r="2" fill="white"/></g>
+          <g data-role="jug"><path d="M79 17Q97 13 83 27H79" fill="none" stroke="#f0fcff" stroke-width="4"/><path d="M63 9H82L79 14Q92 38 65 31Q59 27 67 14Z" fill="#3387bc" stroke="#e8fbff" stroke-width="2"/></g>
+          <g data-role="flowers"><path d="M70 11L64 4M73 11L81 3" stroke="#72ba46" stroke-width="4"/><circle cx="63" cy="5" r="5" fill="#ffe55e"/><circle cx="81" cy="5" r="5" fill="#ff8195"/></g>
+        </svg>
+        <span data-role="status"></span>
+      </div>
       <div style="position:absolute;right:0;bottom:0;width:24%;height:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);border-radius:99px;overflow:hidden;">
         <div data-role="focus" style="height:100%;width:0%;background:#ffffff;"></div>
       </div>
@@ -1601,7 +1613,7 @@ function createStarGalleryEngine(mount, options) {
     state.stage += 1;
     state.level = ladder[state.stage];
     state.itemIndex = 0;
-    setFeedback("NEXT GROVE", `${state.level.focusSkill} trees hidden`, "good", 1.05);
+    setFeedback(CLEARINGS[state.stage], `${state.level.focusSkill} trees hidden`, "good", 1.05);
     beginSceneWarmup();
     options.onCheckpoint?.(state.stage, ladder.length);
     buildItemTokens({ feedback: true });
@@ -2014,7 +2026,7 @@ function createStarGalleryEngine(mount, options) {
       renderer.domElement.dataset.frameX = state.frameGroup.position.x.toFixed(2);
       renderer.domElement.dataset.frameZ = state.frameGroup.position.z.toFixed(2);
     }
-    nodes.room.textContent = `${theme.name} ${state.stage + 1} of 10`;
+    nodes.room.textContent = `${theme.name} · ${CLEARINGS[state.stage]}`;
     nodes.prompt.textContent = currentPrompt();
     const picture = starGalleryPicture(repair);
     nodes.picture.hidden = !picture;
@@ -2039,11 +2051,16 @@ function createStarGalleryEngine(mount, options) {
     nodes.replay.setAttribute("aria-label", canReplay ? state.gateLocked?"Hear your repaired sentence":"Hear the sentence again" : "Sentence shown; sound is off");
     nodes.score.textContent = `${state.score} pts`;
     nodes.streak.textContent = `Streak x${Math.max(1, state.combo)}`;
-    nodes.progress.style.width = `${Math.round(state.progress * 100)}%`;
+    const localCount = Math.min(state.level.items.length, state.itemIndex + Number(state.gateLocked));
+    if (nodes.status.dataset.progress !== String(localCount)) {
+      nodes.status.dataset.progress = String(localCount);
+      [nodes.basket,nodes.apple,nodes.jug,nodes.flowers].forEach((node,i)=>{node.style.visibility = i < localCount ? "visible" : "hidden";});
+    }
+    nodes.progress.style.width = `${Math.round(localCount / state.level.items.length * 100)}%`;
     nodes.progress.style.background = "#3454C8";
     nodes.focus.style.width = `${Math.round((state.rush > 0 ? 1 : state.focus / 100) * 100)}%`;
     nodes.focus.style.background = state.rush > 0 ? theme.accent2 : "#ffffff";
-    nodes.status.textContent = state.nearTreeLabel ? `Cut ${state.nearTreeLabel}?` : `Fixed ${originRepairSlot+state.correct}/${total}`;
+    nodes.status.textContent = state.nearTreeLabel ? `Cut ${state.nearTreeLabel}?` : `${CLEARINGS[state.stage]} · ${localCount}/${state.level.items.length}`;
     nodes.cut.style.opacity = state.nearTreeLabel ? "1" : "0.55";
 
     nodes.feedback.style.opacity = resultDwell?.active ? "1" : state.feedback.life > 0 ? String(easeOut(state.feedback.life / state.feedback.maxLife)) : "0";

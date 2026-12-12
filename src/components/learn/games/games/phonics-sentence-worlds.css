@@ -248,3 +248,13 @@
   .psw-hop .psw-learning-clearing {padding:4px}
   .psw-hop .psw-learning-world[data-muted="true"] .learning-teaching-card h2 {padding:0;min-height:0}
 }
+
+.psw-phrase { text-decoration: underline solid #2c58ac .12em; text-underline-offset: .16em; }
+.psw-phrase + .psw-phrase { text-decoration-color: #405f9f; text-decoration-style: double; }
+.psw-repair-gap.is-filled, .psw-example mark {
+  color: var(--psw-ink);
+  background: #fff1a4;
+  box-shadow: 0 0 0 3px #dca636;
+}
+.psw-example { text-align: center; background: var(--psw-paper); font-size: clamp(20px, 2.4vw, 30px); line-height: 1.5; font-weight: 750; }
+.psw-example mark { margin-inline: 4px; border-radius: 6px; }

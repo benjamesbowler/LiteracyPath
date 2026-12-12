@@ -90,4 +90,6 @@
 .lg-game-player[data-authored-art] .lg-physical-tools .rally-pals-menu button[aria-pressed=true] { background:#dbeafe; border-color:#334e9e; }
 @container (max-height:420px) and (min-width:521px) {
   .rally-pals-game .rally-pals-court-label { max-height:56px; }
+  .rally-pals-court-label > span { display:none; }
+  .rally-pals-court-label select { width:clamp(130px,25cqw,156px); }
 }

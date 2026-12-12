@@ -1,22 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AdventureGame } from "./AdventureGame.jsx";
 import { CAST } from "../../../../features/soundSeekers/v3/content/cast.js";
-import { hfwOptions, shuffled } from "../../../../utils/recognitionPractice.js";
+import { rescueChoices, plankContrast } from "./recognitionContrasts.js";
 import { useRecordedPracticeCue } from "../shared/useRecordedPracticeCue.js";
 import "./phonics-recognition-overhaul.css";
 
-// A bare spoken cue cannot distinguish homophones. The existing HFW option
-// filter removes those foils without changing the reviewed target sequence.
-function rescueChoices(round, rounds) {
-  const safe = hfwOptions(round.word, [...new Set(rounds.flatMap(item => item.choices))]);
-  const existing = round.choices.filter(word => word !== round.word && safe.includes(word));
-  const replacements = safe.filter(word => word !== round.word && !existing.includes(word));
-  return shuffled([round.word, ...[...existing, ...replacements].slice(0, 2)]);
-}
-
 export function RiversideRescueStage({ rounds, state, isSoundEnabled }) {
   const task = rounds[state.index] || rounds.at(-1);
-  const choices = useMemo(() => rescueChoices(task, rounds), [task, rounds]);
+  const choices = useMemo(() => rescueChoices(task, rounds, state.index), [task, rounds, state.index]);
   const [carried, setCarried] = useState("");
   const [walkX, setWalkX] = useState(() => state.worldSnapshot?.prIndex === state.index ? state.worldSnapshot.prWalkX ?? 16 : 16);
   const [lastWrong, setLastWrong] = useState(() => state.worldSnapshot?.prIndex === state.index ? state.worldSnapshot.prWrong || "" : "");
@@ -24,7 +15,7 @@ export function RiversideRescueStage({ rounds, state, isSoundEnabled }) {
   const answeredRef = useRef(false);
   const startedRef = useRef(state.index);
   const finishRef = useRef(false);
-  const { canHear, replay, unavailable } = useRecordedPracticeCue(task.word, isSoundEnabled && !state.paused, true, state.ownReplay);
+  const { canHear, replay, unavailable, delivered } = useRecordedPracticeCue(task.word, isSoundEnabled && !state.paused, true, state.ownReplay);
   const spokenCueAvailable = canHear && !unavailable;
   const solved = state.planks > state.index;
   const bridge = Math.floor(state.index / 6);
@@ -79,7 +70,7 @@ export function RiversideRescueStage({ rounds, state, isSoundEnabled }) {
     answeredRef.current = word === task.word;
     setLastWrong(word === task.word ? "" : word);
     setCarried(word === task.word ? word : "");
-    state.choose(word, spokenCueAvailable);
+    state.choose(word, spokenCueAvailable, !spokenCueAvailable ? "unavailable" : delivered ? "delivered" : "requested");
   }
   function move(direction) {
     if (!state.paused && !solved) motion.current = direction;
@@ -95,7 +86,7 @@ export function RiversideRescueStage({ rounds, state, isSoundEnabled }) {
       }
     }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) motion.current = 0; }}>
     <header className="pr-objective">
-      <div><strong>{spokenCueAvailable ? "Find the spoken word plank" : `Match “${task.word}”`}</strong><span>Read a plank. Speedy will carry the matching word.</span></div>
+      <div><strong>{spokenCueAvailable ? "Find the spoken word plank" : `Match “${task.word}”`}</strong><span>Tap a word plank. Walking is optional.</span></div>
       <span className="pr-count">{state.planks}/{rounds.length}<small>bridge planks</small></span>
       <button type="button" className="pr-replay" disabled={!canHear || state.paused} aria-label="Hear target word" onClick={() => state.ownReplay?.(replay())}>♪<small>Hear</small></button>
     </header>
@@ -123,8 +114,8 @@ export function RiversideRescueStage({ rounds, state, isSoundEnabled }) {
         onPointerUp={() => move(0)} onPointerCancel={() => move(0)} onLostPointerCapture={() => move(0)}
         onClick={() => { if (!state.paused && !solved) setWalkX(x => Math.max(7, x - 5)); }}>←</button>
       <p className="pr-feedback" role="status" data-aw="feedback">{solved ? `${task.word}! The word matches and the bridge grows.`
-        : wrong ? `That says ${wrong}. ${spokenCueAvailable ? "Hear the word again and read all the letters." : `Match “${task.word}”. Check every letter.`}`
-          : "Choose the matching word to build a safe path for Splashy."}</p>
+        : wrong ? `That says ${wrong}. ${spokenCueAvailable ? "Hear the word again and read all the letters." : `Match “${task.word}”. ${plankContrast(task.word, wrong)}`}`
+          : "Tap a word plank to help Splashy."}</p>
       <button type="button" className="pr-walk" aria-label="Walk right" disabled={state.paused || solved}
         onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); move(1); }}
         onPointerUp={() => move(0)} onPointerCancel={() => move(0)} onLostPointerCapture={() => move(0)}

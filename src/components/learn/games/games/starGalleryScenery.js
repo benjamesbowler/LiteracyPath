@@ -13,6 +13,21 @@ export function groveSceneryPlan(world) {
     ])) };
 }
 
+// Soften the high-frequency blades once per world. Canvas and Three use
+// the same reduced-contrast tile, including at the seam between paths.
+function groveGrass(image,world) {
+  if (typeof document === 'undefined') return image;
+  const tile = document.createElement('canvas');
+  tile.width = image.width; tile.height = image.height;
+  const ctx = tile.getContext('2d');
+  if (!ctx) return image;
+  ctx.fillStyle = world === 'moonwood' ? '#64709a' : world === 'dino' ? '#92aa63' : '#88bd75';
+  ctx.fillRect(0,0,tile.width,tile.height);
+  ctx.globalAlpha = .29;
+  ctx.drawImage(image,0,0);
+  return tile;
+}
+
 // One engine owns its texture instances and decoded-image references. These
 // surfaces decorate the existing world; answer placement/collision are external.
 export function createGroveSceneryDetails(THREE, { world, root, ground, paths, atlases }) {
@@ -37,7 +52,7 @@ export function createGroveSceneryDetails(THREE, { world, root, ground, paths, a
   const ready = bank.preload().then(decoded => {
     if (disposed) return false;
     ['grass','soil','horizon','kit'].forEach((name,index) => { if(decoded[index]) images[name] = decoded[index]; });
-    if (images.grass) { const map=texture(images.grass,[(236 + 20) / plan.groundTileWorldSize,(176 + 20) / plan.groundTileWorldSize]);map.offset.y=(1-map.repeat.y%1)%1;replaceMap(ground,map); }
+    if (images.grass) { images.grass=groveGrass(images.grass,world); const map=texture(images.grass,[(236 + 20) / plan.groundTileWorldSize,(176 + 20) / plan.groundTileWorldSize]);map.offset.y=(1-map.repeat.y%1)%1;replaceMap(ground,map); }
     if (images.soil) { const map=texture(images.soil,[1,24]); paths.traverse(mesh => { if(mesh.isMesh)replaceMap(mesh,map); }); }
     if (images.horizon) {
       const map=texture(images.horizon),material=new THREE.MeshBasicMaterial({map,transparent:true,alphaTest:.025,depthWrite:false,side:THREE.FrontSide,toneMapped:false,fog:false});materials.add(material);

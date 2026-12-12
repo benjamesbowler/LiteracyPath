@@ -91,6 +91,9 @@ station and example. When the child confuses b and w, Sound Match offers
 the pair if both have been taught and Picture Sounds prioritises a matching
 initial sound when available. The check and its stars remain separate from
 these practice opportunities. A child can choose another game at any time.
+On an unlocked Letter Match finish, an optional shortcut uses a matched
+letter in a taught Missing Letters word or a Picture Sounds example.
+Held visits, the normal next station and Stop for now remain available.
 
 Home uses the same map continuation. Daily book and Arcade choices stay
 with the learner for the day while still eligible. An interrupted book

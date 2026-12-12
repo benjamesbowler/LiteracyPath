@@ -14,6 +14,16 @@ const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four'];
 const DRUM_TAP_AUDIO = '/audio/ui/tap.mp3';
 const IDLE = { x: 10, y: 85, frame: 0, facing: 1 };
 
+// A private rehearsal pad. Only a route choice can submit an answer.
+function BeatPad({ready}) {
+  const [taps, setTaps] = useState(0);
+  return <button type="button" className="drum-trail__hear" disabled={!ready}
+    aria-label={`Tap a beat. ${taps} ${taps === 1 ? 'tap' : 'taps'}. After four, start again.`}
+    onClick={() => setTaps(value => value % 4 + 1)}>
+    <HandPalm size={22}/><b aria-live="polite">{taps || 'Tap'}</b>
+  </button>;
+}
+
 function initialState(rounds, difficulty, seed, startLevel, scope, resumedCheckpoint) {
   const restored = loadDrumTrailSession(scope, difficulty, seed, startLevel, rounds);
   if (restored) return { ...restored, phase: restored.phase === 'correct' ? 'correct' : 'ready',
@@ -308,7 +318,7 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
   const correctShown = game.phase === 'correct' || game.phase === 'complete';
   const model = game.modelUsed || correctShown;
   const hintAvailable = game.evidence.firstResponses.some(row => row.roundId === item.roundId && !row.correct) && game.evidence.assistedRetries.some(row => row.roundId === item.roundId && !row.correct);
-  const feedback = game.selected == null ? (game.modelUsed ? drumTrailFeedback(item, 0, { modelUsed: true, supported }) : supported ? 'Say it together. Clap each part.' : 'Hear the word. Choose its drum path.')
+  const feedback = game.selected == null ? (game.modelUsed ? drumTrailFeedback(item, 0, { modelUsed: true, supported }) : supported ? 'Say it together. Tap each part.' : 'Hear the word. Choose its drum path.')
     : drumTrailFeedback(item, game.selected, { correct: correctShown, modelUsed: game.modelUsed, supported });
   const keyboard = (event, index) => {
     if (event.repeat && ['Enter',' '].includes(event.key)) { event.preventDefault(); return; }
@@ -329,7 +339,8 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
         {supported && !correctShown && <small>{canReplace ? 'No picture or sound. Try a new word.' : isSoundEnabled ? 'Tap Hear to try the voice again.' : 'Ask a grown-up to name it, or turn sound on.'}</small>}</div>
       {canReplace ? <button type="button" className="drum-trail__hear" disabled={paused || game.phase!=='ready' || game.saveError}
         onClick={() => controllerRef.current?.anotherWord()}>New word</button> :
-        <button type="button" className="drum-trail__hear" aria-label={isSoundEnabled ? "Hear the whole word again" : "Sound off"} disabled={!isSoundEnabled || paused || game.phase === 'complete'} onClick={() => controllerRef.current?.replay()}><SpeakerHigh size={26} /><span>{isSoundEnabled ? 'Hear' : 'Off'}</span></button>}
+        !isSoundEnabled ? <BeatPad key={item.roundId} ready={ready}/> :
+        <button type="button" className="drum-trail__hear" aria-label="Hear the whole word again" disabled={paused || game.phase === 'complete'} onClick={() => controllerRef.current?.replay()}><SpeakerHigh size={26} /><span>Hear</span></button>}
       <button type="button" className="drum-trail__landscape-model" aria-label="Show the word parts — supported practice" disabled={!ready || !hintAvailable} onClick={() => controllerRef.current?.showModel()}><HandPalm size={24} /><span>Show parts</span></button>
     </div>
     <div className="drum-trail__scene">

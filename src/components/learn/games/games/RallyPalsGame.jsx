@@ -57,7 +57,7 @@ function makeRacket(THREE, color = 0xe89468) {
 function makeCourtZoneTexture(THREE,text) {
   const canvas=document.createElement('canvas');canvas.width=512;canvas.height=384;
   const ctx=canvas.getContext('2d');
-  if(ctx){ctx.clearRect(0,0,512,384);ctx.fillStyle='rgba(102,173,215,.37)';ctx.fillRect(9,9,494,366);ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=6;ctx.strokeRect(12,12,488,360);ctx.fillStyle='#fffdf0';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`bold ${text.length>2?128:170}px Fredoka,Nunito,sans-serif`;ctx.fillText(text,256,198,444);}
+  if(ctx){ctx.clearRect(0,0,512,384);ctx.fillStyle='rgba(23,61,90,.89)';ctx.fillRect(9,9,494,366);ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=6;ctx.strokeRect(12,12,488,360);ctx.fillStyle='#fffdf0';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`bold ${text.length>2?158:215}px Fredoka,Nunito,sans-serif`;ctx.fillText(text,256,198,444);}
   const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;return texture;
 }
 function makeCourt(THREE,mount,courtId,reduced,onLost,difficulty,budget,onQualityDrop) {
@@ -134,7 +134,7 @@ function makeCourt(THREE,mount,courtId,reduced,onLost,difficulty,budget,onQualit
   const bunting=new THREE.Group();scene.add(bunting);
   const points=Array.from({length:25},(_,i)=>new THREE.Vector3(-12+i,3.8-Math.sin(i/24*Math.PI)*.45,-12.8));bunting.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:'#cdb98e'})));
   for(let i=0;i<24;i++){const shape=new THREE.Shape();shape.moveTo(-.23,0);shape.lineTo(.23,0);shape.lineTo(0,-.57);shape.closePath();const flag=new THREE.Mesh(new THREE.ShapeGeometry(shape),new THREE.MeshStandardMaterial({color:['#f1d270','#d6e4ca','#609883'][i%3],side:THREE.DoubleSide,roughness:1}));flag.position.copy(points[i]);bunting.add(flag);}
-  const lanes=[];for(let lane=0;lane<3;lane++){const panel=new THREE.Mesh(new THREE.PlaneGeometry(3.05,2.8),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide}));panel.rotation.x=-Math.PI/2;panel.position.set(rallyLaneX(lane),-.047,-6.6);scene.add(panel);lanes.push(panel);}
+  const lanes=[];for(let lane=0;lane<3;lane++){const panel=new THREE.Mesh(new THREE.PlaneGeometry(3.05,2.8),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide}));panel.rotation.x=-Math.PI/2;panel.position.set(rallyLaneX(lane),-.047,-5.2);scene.add(panel);lanes.push(panel);}
   const player=createPalFigure(THREE,{world:theme.id,scale:RALLY_PALS_NEAR_SCALE,artActions:['tennis','tools']}),opponent=createPalFigure(THREE,{world:theme.id,scale:RALLY_PALS_FAR_SCALE,artActions:['tennis','tools']});player.rotation.y=Math.PI;player.userData.artDirection='back';opponent.userData.artDirection='front';scene.add(player,opponent);
   const racket=makeRacket(THREE,0x3677bc),rivalRacket=makeRacket(THREE,0x548dc8);
   const racketSocket=player.userData.artHands?.right,rivalSocket=opponent.userData.artHands?.right;
@@ -223,7 +223,7 @@ function makeCanvasCourt(mount,difficulty,courtId='meadow',reduced=false) {
     card('club',w*.78,h*.31,h*.29);if(courtId==='rooftop')card('club',w*.22,h*.26,h*.20);
     const corners=[project(-5.5,-10),project(5.5,-10),project(5.5,10),project(-5.5,10)];ctx.beginPath();corners.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=night?'#526e70':'#92a769';ctx.fill();if(delivery.grass==='delivered'){ctx.save();ctx.clip();const lawn=ctx.createPattern(pictures.grass,'repeat');lawn?.setTransform(new DOMMatrix([.14,0,0,.14,0,0]));ctx.globalAlpha=night?.17:.30;ctx.fillStyle=lawn;ctx.fillRect(0,0,w,h);ctx.restore();}ctx.lineWidth=3;ctx.strokeStyle='#fff5da';ctx.stroke();
     const line=(ax,az,bx,bz)=>{const a=project(ax,az),b=project(bx,bz);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();};line(-5.5,-3.7,5.5,-3.7);line(-5.5,3.7,5.5,3.7);line(0,-3.7,0,3.7);
-    choices.forEach((choice,lane)=>{const p=project(rallyLaneX(lane),-7);ctx.fillStyle='rgba(160,194,225,.45)';ctx.fillRect(p.x-w*.05,p.y-h*.016,w*.10,h*.027);ctx.strokeRect(p.x-w*.05,p.y-h*.016,w*.10,h*.027);ctx.fillStyle='#fffbea';ctx.font=`bold ${Math.max(13,h*.024)}px Fredoka,sans-serif`;ctx.textAlign='center';ctx.fillText(choice,p.x,p.y+h*.005);});
+    choices.forEach((choice,lane)=>{const p=project(rallyLaneX(lane),-5.2);const bh=Math.max(22,h*.042),bw=Math.max(30,w*.094);ctx.fillStyle='#173d5a';ctx.fillRect(p.x-bw/2,p.y-bh/2,bw,bh);ctx.strokeRect(p.x-bw/2,p.y-bh/2,bw,bh);ctx.fillStyle='#fffbea';ctx.font=`bold ${Math.max(15,h*.029)}px Fredoka,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(choice,p.x,p.y,bw-4);ctx.textBaseline='alphabetic';});
     const netL=project(-5.5,0),netR=project(5.5,0),netHeight=h*.065;ctx.strokeStyle='#294039';ctx.lineWidth=1;for(let x=netL.x;x<=netR.x;x+=8){ctx.beginPath();ctx.moveTo(x,netL.y-netHeight);ctx.lineTo(x,netL.y);ctx.stroke();}for(let y=netL.y-netHeight;y<=netL.y;y+=7){ctx.beginPath();ctx.moveTo(netL.x,y);ctx.lineTo(netR.x,y);ctx.stroke();}ctx.strokeStyle='#fff5da';ctx.lineWidth=3;line(-5.5,0,5.5,0);ctx.beginPath();ctx.moveTo(netL.x,netL.y-netHeight);ctx.lineTo(netR.x,netL.y-netHeight);ctx.stroke();
     const ballVisible=!['point','complete'].includes(engine.mode==='targets'?engine.targetPhase:engine.phase),b=engine.ball||contactPoint(engine.player,'back','ready',0,0);
     const ballPoint=point=>{const p=project(point.x,point.z);return{x:p.x,y:p.y-point.y*h*(.045+p.t*.06)};};
@@ -300,7 +300,7 @@ export default function RallyPalsGame({ gameToolsHost, difficulty='easy',session
     };
     const markSupported=(reason='mission-help')=>{publish({...state,supportReasons:[...new Set([...state.supportReasons,reason])]});persist();};
     const refreshPause=()=>{renderMotion.reset();simulationRemainder=0;const next=userPaused||hidden||graphicsLoading;if(next===enginePaused)return;enginePaused=next;held.clear();last=performance.now();if(next){voice.pause();cancelGameSfx();persist();}else voice.resume();if(!disposed)setView(v=>({...v,paused:next}));};
-    const visualModel=()=>{publish({...state,visualModel:true,delivery:'unavailable',supportReasons:[...new Set([...state.supportReasons,'visual-matching-model'])],message:'Match the sound shown. You can try Hear again.'});persist();};
+    const visualModel=()=>{publish({...state,visualModel:true,delivery:'unavailable',supportReasons:[...new Set([...state.supportReasons,'visual-matching-model'])],message:sound?'Match the sound shown. You can try Hear again.':'Match the letters shown, then serve.'});persist();};
     const prompt=async()=>{
       const ticket=++serveGeneration;
       if(state.mode==='targets')return;
@@ -365,7 +365,7 @@ export default function RallyPalsGame({ gameToolsHost, difficulty='easy',session
         if(result.ignored)return;
         publish({...state,evidence:result.evidence,score:state.score+result.awarded,wrong:state.wrong+(result.correct?0:1),
           phase:result.correct?'rally':'serve',supportReasons:result.correct?state.supportReasons:[...new Set([...state.supportReasons,'sound-contrast',...(state.wrong+1>=2?['partial-hint']:[])])],
-          message:result.correct?'Sound matched! Keep the rally going.':`That lane is ${selected}. Listen again and try a different sound.`});
+          message:result.correct?'Sound matched! Keep the rally going.':state.visualModel ? `You chose ${selected}. Match ${item().expected}.` : `That lane is ${selected}. Listen again and try a different sound.`});
         handlers.current.onScoreUpdate?.(state.score);handlers.current.onProgressUpdate?.(state.evidence.completions.length,rounds.length);
         if(!persist(true))return;
         if(result.correct){physics.rally=0;physics.flightCount=0;physics.soft=false;physics.ball=strike(true,{x:physics.aimX??rallyLaneX(state.aim),z:physics.aimZ??-7.1},{lob});}
@@ -451,7 +451,7 @@ export default function RallyPalsGame({ gameToolsHost, difficulty='easy',session
             if(state.mode==='targets'){const hit=Math.abs(physics.ball.x-physics.targetX)<1.25;publish({...state,targetShots:Math.min(10000,state.targetShots+1),targetHits:Math.min(10000,state.targetHits+(hit?1:0)),message:hit?'Target hit!':'Try aiming closer to the golden ring.'});physics.targetX=chooseOpponentReturn(sessionSeed,state.index,state.targetShots).x;persist();}
             const goal=state.mode==='coop'?6:state.mode==='targets'?5:item().returnsGoal;
             if(physics.rally>=goal||(state.mode==='match'&&Math.abs(physics.opponent.x-physics.ball.x)>1.8)){point('player');}
-            else {physics.rivalSwing=10/3;const destination=state.mode==='coop'?{x:physics.player.x,z:7.7}:chooseOpponentReturn(sessionSeed,state.index,physics.flightCount);const lob=state.mode==='coop'||item().opponentStyle==='lob'&&physics.flightCount%2===1;physics.rivalStyle=lob?'lob':'forehand';physics.ball=strike(false,destination,{lob});}
+            else {physics.rivalSwing=10/3;const destination=state.mode==='coop'?{x:Math.max(-4.2,Math.min(4.2,physics.player.x+(physics.flightCount%2?-.65:.65))),z:7.7}:chooseOpponentReturn(sessionSeed,state.index,physics.flightCount);const lob=state.mode==='coop'||item().opponentStyle==='lob'&&physics.flightCount%2===1;physics.rivalStyle=lob?'lob':'forehand';physics.ball=strike(false,destination,{lob});}
           }else if(!physics.soft&&near){
             // Assistance widens contact and holds a caught ball; Swing still
             // belongs to the child and aiming never chooses the expected lane.
@@ -537,7 +537,7 @@ export default function RallyPalsGame({ gameToolsHost, difficulty='easy',session
         {game.mode!=='targets'&&game.visualModel&&<span className="rally-pals-visual-model" aria-label="Supported visual sound model">Match: <b>{round.expected}</b></span>}
         {game.mode!=='targets'&&hint&&<span className="rally-pals-hint">Hint: <b>{hint}</b></span>}
       </div>
-      <button type="button" className="rally-pals-hear" aria-label={game.mode==='targets'?'Start a new target rally':'Hear the picture cue'} onClick={()=>game.mode==='targets'?controllerRef.current?.resetTarget():controllerRef.current?.replay()}>{game.mode==='targets'?<ArrowClockwise size={25}/>:<SpeakerHigh size={25}/>}<span>{game.mode==='targets'?'Reset':'Hear'}</span></button>
+      <button type="button" className="rally-pals-hear" aria-label={game.mode==='targets'?'Start a new target rally':isSoundEnabled?'Hear the picture cue':'Sound off'} disabled={game.mode!=='targets'&&!isSoundEnabled} onClick={()=>game.mode==='targets'?controllerRef.current?.resetTarget():controllerRef.current?.replay()}>{game.mode==='targets'?<ArrowClockwise size={25}/>:<SpeakerHigh size={25}/>}<span>{game.mode==='targets'?'Reset':isSoundEnabled?'Hear':'Off'}</span></button>
     </div>
     <div className="rally-pals-lanes" role="group" aria-label="Choose your shot direction">
       {(game.mode==='targets'?['left','middle','right']:round.choices).map((choice,index)=><button type="button" key={`${round.roundId}:${index}`} aria-label={`Aim at ${choice}`} aria-pressed={game.aim===index} className={game.aim===index?'is-aimed':''} onClick={()=>controllerRef.current?.aim(index)}><span>{game.mode==='targets'?['←','•','→'][index]:choice}</span><small>{index+1}</small></button>)}

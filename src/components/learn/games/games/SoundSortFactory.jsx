@@ -12,7 +12,7 @@ function SoundFactoryStage({ sort, state, isSoundEnabled }) {
   const bins = [item.binA || sort.binA, item.binB || sort.binB];
   const [retry, setRetry] = useState(() => ({ index: state.worldSnapshot?.factoryRetryIndex, bin: state.worldSnapshot?.factoryRetryBin || "" }));
   const [mistakes, setMistakes] = useState(() => state.worldSnapshot?.factoryRetryIndex === state.index ? state.worldSnapshot?.factoryHintMistakes || 0 : 0);
-  const { canHear, replay, unavailable } = useRecordedPracticeCue(item.word, isSoundEnabled && !state.paused, true, state.ownReplay);
+  const { canHear, replay, unavailable, delivered } = useRecordedPracticeCue(item.word, isSoundEnabled && !state.paused, true, state.ownReplay);
   const busy = state.motion.phase !== "idle";
   const correct = state.motion.phase === "correct";
   const parcelAnchor = useRef(null), parcelRef = useRef(null), chutes = useRef({});
@@ -40,7 +40,7 @@ function SoundFactoryStage({ sort, state, isSoundEnabled }) {
   const wrongBin = retry.index === state.index ? retry.bin : "";
   const feedback = correct ? `${item.word} starts with ${item.bin}. Parcel sorted!` : wrongBin ? factoryRetryFeedback(item.word, item.bin, wrongBin) : factoryChoiceRule(bins);
   function choose(bin) {
-    state.sortItem(bin);
+    state.sortItem(bin, !canHear || unavailable ? "unavailable" : delivered ? "delivered" : "requested");
     if (bin !== item.bin) {
       setRetry({ index: state.index, bin });
       const count = (retry.index === state.index ? mistakes : 0) + 1;
@@ -49,7 +49,7 @@ function SoundFactoryStage({ sort, state, isSoundEnabled }) {
     }
   }
   return <section className={`psw-game psw-factory${state.paused ? " is-paused" : ""}`} data-aw-mode="sort" data-aw-index={state.index} data-belt-phase={state.motion.phase} aria-label="Sound Sort Factory">
-    <header className="psw-hud"><div><strong>Find the first letters</strong><span>{canHear && !unavailable ? "Listen, then choose a chute." : "Name the picture. Choose a chute."}</span></div><span className="psw-progress">Parcel {state.index + 1}/{sort.items.length}</span><button type="button" className="psw-replay" aria-label="Hear the word" disabled={!canHear || state.paused} onClick={() => state.ownReplay(replay())}>♪<span>Hear</span></button></header>
+    <header className="psw-hud"><div><strong>Find the first letters</strong><span>{canHear && !unavailable ? "Listen, then choose a chute." : "Name the picture. How does it start?"}</span></div><span className="psw-progress">Parcel {state.index + 1}/{sort.items.length}</span><button type="button" className="psw-replay" aria-label="Hear the word" disabled={!canHear || state.paused} onClick={() => state.ownReplay(replay())}>♪<span>Hear</span></button></header>
     <div className="psw-factory-floor">
       <img className="psw-factory-guide" src={CAST.chompy.sprite} alt="Chompy" draggable="false" />
       <div className="psw-parcel-belt" aria-hidden="true"><span /><span /><span /><span /><span /></div>

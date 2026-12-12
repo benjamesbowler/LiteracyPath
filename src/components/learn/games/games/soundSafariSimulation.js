@@ -14,7 +14,10 @@ export function releaseSoundSafariNetInput(state) {
 // Existing Safari motion equations, separated from rendering/curriculum.
 // Capture selection stays in soundSafariRounds; this never awards learning.
 export function advanceSoundSafariWorld(state, dt, { height, reducedMotion = false }) {
-  const motionDt = reducedMotion ? dt * .35 : dt;
+  // Steady the next set, including its decorative wobble, during transfer.
+  // Net, capture, coaching and animations remain responsive in real time.
+  const motionDt = state.perchT > 0 ? 0 : reducedMotion ? dt * .35 : dt;
+  if (state.perchT > 0) state.perchT = Math.max(0, state.perchT - dt);
   state.time += motionDt;
   state.pulse = Math.max(0, state.pulse - dt * 2.7);
   state.judgementT = Math.max(0, state.judgementT - dt);

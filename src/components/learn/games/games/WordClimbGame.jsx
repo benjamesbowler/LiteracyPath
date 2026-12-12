@@ -98,6 +98,8 @@ export default function WordClimbGame({ difficulty = "easy", startLevel = 0, onS
   const nextWords = world.platforms.filter(p => p.row === world.step + 1 && p.kind === "word").sort((a, b) => a.x - b.x);
   const route = isPacedClimb(world.journey) ? pacedClimbSection(world.journey,world.step) : null;
   const crossing = world.journey.crossing;
+  const previousWord = practice.evidence.acceptedResponses.at(-1)?.selected;
+  const preview = <div className="wc-ledge-preview">{nextWords.map(p => <strong key={p.id}>{p.word}</strong>)}</div>;
   const projectY = y => 100 - (y - paintedWorld.camera-viewport.cameraOffset) / viewport.viewHeight * 100;
   const pacedProfiles=isPacedClimb(world.journey)?pacedClimbSurfaces(world.journey,paintedWorld.camera+viewport.cameraOffset,paintedWorld.camera+viewport.cameraOffset+viewport.viewHeight,viewport.viewHeight/24):null;
   const routeProfile=Array.from({length:25},(_,i)=>{const y=paintedWorld.camera+viewport.cameraOffset+i*viewport.viewHeight/24;return{center:climbRouteCenter(world.journey,y,world.journey.branchStartX),radius:climbRouteRadius(world.journey,y),screen:viewport.viewHeight-i*viewport.viewHeight/24};});
@@ -218,7 +220,8 @@ export default function WordClimbGame({ difficulty = "easy", startLevel = 0, onS
             completionDwell.current.waitFor(readback);
           }
         } else if (event.type === "wrong") {
-          const onset = onsetGrapheme(event.platform.word) || event.platform.word[0];
+          const start = onsetGrapheme(event.platform.word) || event.platform.word[0];
+          const onset = start === 'c' ? 'k' : start;
           announce(`${event.platform.word} starts with /${onset}/. Try a /${session.target}/ word.`);
           safeSfx(audio, playSoftBuzz);
           if (audio) void cue.playFeedback(event.platform.word);
@@ -226,7 +229,7 @@ export default function WordClimbGame({ difficulty = "easy", startLevel = 0, onS
           guideClimb(false);
           announce(event.reason==="branch"?"Climb around the branch. Your last hold is safe.":"The safety vine caught you. Try that move again.");
         } else if(event.type==="bough"){
-          announce(event.phase==="out"?"Choose a bough. Cross left or right.":"Cross back to the canopy.");
+          announce(event.phase==="out"?"At the hollow, cross left or right.":"Compare the first sounds. Cross back when ready.");
         } else if(event.type==="crossed"){
           announce(event.phase==="out"?"Across the bough. Climb this tree.":"Back in the canopy. Climb to the word ledges.");
         } else if(event.type==="station"){
@@ -418,9 +421,11 @@ export default function WordClimbGame({ difficulty = "easy", startLevel = 0, onS
       <WordClimbScene world={paintedWorld} difficulty={difficulty} renderMetrics={renderMetrics} />
       {world.journey.phase === "climb" && <div className="wc-next-words" aria-label={crossing ? "Choose a physical bough" : "Words on the next ledges"}>
         {crossing ? <>
-          <span>{route.place} · {crossing.phase==="out"?"Pick a bough":"Cross back"}</span>
+          <span>{crossing.phase === 'out' ? `${route.place} · Go around the hollow`
+            : previousWord ? `Which starts like ${previousWord}?` : `Compare the first sounds. Find /${session.target}/.`}</span>
+          {crossing.phase === 'back' && preview}
           <div className="wc-cross-controls">{crossing.phase==="out"?<><button type="button" onClick={()=>crossTo(-1)} aria-label="Cross left bough">← Left bough</button><button type="button" onClick={()=>crossTo(1)} aria-label="Cross right bough">Right bough →</button></>:<button type="button" onClick={()=>crossTo(crossing.side)}>Cross to the canopy</button>}</div>
-        </>:<><span>Words on the next ledges</span><div className="wc-ledge-preview">{nextWords.map(p => <strong key={p.id}>{p.word}</strong>)}</div>
+        </>:<><span>Words on the next ledges</span>{preview}
           {route&&<progress className="wc-route-progress" aria-label="Climb to the next word ledges" max={route.top-route.start} value={Math.max(0,world.y-route.start)}/>}
         </>}
       </div>}

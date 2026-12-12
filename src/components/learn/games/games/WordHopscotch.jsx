@@ -4,6 +4,7 @@ import LearningPracticeTask from "../../phonics/LearningPracticeTask.jsx";
 import { PlayHero } from "./PhonicsPlayShared.jsx";
 import { useLearningResult } from "../../../../hooks/useLearningResult.js";
 import { LEARNING_PACE } from "../../../../utils/learningPace.js";
+import { hopPhrases } from "./sentencePhrasing.js";
 import { sentenceTiles } from "../../../../utils/recognitionPractice.js";
 import { buildRecordedHopOuting, hopLearningTask, needsLegacySentenceCredit, nextHopWords } from "./sentenceWorkshopModel.js";
 import { hasRecordedSpeech, speak } from "../../../../utils/learnGamesAudio.js";
@@ -45,7 +46,8 @@ function HopscotchStage({ state, round, setRound, correct, miss, finish, isSound
   const [showModel, setShowModel] = useState(Boolean(resume?.showModel));
   const fade = round > 0 && delivered && !unavailable && !showModel && !recovery && index < tiles.length;
   const punctuation = sentence.match(/[.?!]$/)?.[0] || "";
-  const model = fade ? tiles.map((tile, position) => position < index || position > index + 1 ? tile.word : "___").join(" ") + punctuation : sentence;
+  const phrases = hopPhrases(sentence, index, fade);
+  const phrased = index === tiles.length && phrases.length > 1;
   // Identical repeated words are one choice, never competing physical copies.
   const options = useMemo(() => nextHopWords(sentence, index, `${state.sessionSeed}:${state.rerollKey}`), [index, sentence, state.rerollKey, state.sessionSeed]);
   function advance(nextCorrect) {
@@ -70,7 +72,7 @@ function HopscotchStage({ state, round, setRound, correct, miss, finish, isSound
   function choose(word) {
     if (paused || locked.current || !tiles[index]) return;
     const accepted = word === tiles[index].word;
-    recordFirstResponse({ ...practiceEvidence("sentence_word_order", [fade ? "recorded_sentence_with_gap" : "printed_sentence_model"]), game: "word-hopscotch", round: `${round}:${index}`, sentence, target: tiles[index].word, response: word, correct: accepted });
+    recordFirstResponse({ ...practiceEvidence("sentence_word_order", [fade && phrases.length > 1 ? "recorded_sentence_with_gap" : "printed_sentence_model", ...(showModel ? ["requested_sentence_model"] : [])]), game: "word-hopscotch", round: `${round}:${index}`, sentence, target: tiles[index].word, response: word, correct: accepted });
     locked.current = true;
     if (!accepted) {
       attempts.current += 1; miss();
@@ -127,7 +129,8 @@ function HopscotchStage({ state, round, setRound, correct, miss, finish, isSound
             holdResult(() => advance(round + 1), LEARNING_PACE.sentence, () => isSoundEnabled && hasRecordedSpeech(sentence) ? speak(sentence) : undefined);
           }} />
       </div> : <>
-      <div className="psw-sentence-model">{fade ? <button type="button" className="psw-show-sentence" disabled={paused} onClick={() => setShowModel(true)}>Show sentence</button> : <small>Build this sentence</small>}<p>{model}</p></div>
+      <div className="psw-sentence-model">{fade ? <button type="button" className="psw-show-sentence" disabled={paused} onClick={() => setShowModel(true)}>Show sentence</button> : <small>{phrased ? "Read in two parts" : "Build this sentence"}</small>}
+        <p>{phrased ? <><span className="psw-phrase">{phrases[0]}</span>{" "}<span className="psw-phrase">{phrases[1]}</span></> : phrases.join(" ")}</p></div>
       <div className="psw-hop-trail" aria-label="Your sentence so far">
         <div className="psw-trail-line" aria-hidden="true" />
         <span className="psw-start-stone">Start{index === 0 && <PlayHero difficulty={difficulty} className="psw-hop-hero" />}</span>

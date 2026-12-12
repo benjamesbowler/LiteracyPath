@@ -162,6 +162,51 @@ export function placeBurrowPart(world, { type = world.selectedPart, x = world.se
   return { world: next, changed: true, block };
 }
 
+// A clear deck over a flowing stream, including both approaches. The upstream
+// starter bridge at row 3 cannot complete the child's crossing. Undo and a
+// blocking wall or dam take effect without maintaining a second copy of the island.
+export function picnicCrossing(world) {
+  if (!world) return false;
+  return [5, 4, 9, 6, 7, 8, 2, 1].some(z => {
+    if (!effectiveBurrowTerrain(world,5,z)?.water) return false;
+    if (!world.blocks.some(p => p.x === 5 && p.z === z && p.type === "bridge" && p.y === 0)) return false;
+    const widths = z >= 6 && z <= 8 ? [3,4,5,6,7] : [4,5,6];
+    return widths.every(x => {
+      const height = walkingHeight(world,x,z);
+      return height !== null && height <= .5 && !world.blocks.some(p => p.x === x && p.z === z && !["bridge","channel"].includes(p.type));
+    });
+  });
+}
+
+// A seed bed grows on a low bank beside each player-dug channel. Derive it
+// from the same connectivity as the waterfall so a dam, undo and a reload
+// always agree. Decoration never occupies a block or consumes materials.
+export function burrowSeedBeds(world) {
+  const water = burrowWaterCells(world);
+  const occupied = new Set(world.blocks.map(b => b.x + ':' + b.z));
+  for (const pile of BUILD_SUPPLY_PILES) occupied.add(pile.x + ':' + pile.z);
+  const beds = [];
+  // A free seed patch by the shallow bank is only scenery. It is displaced
+  // by anything the child builds here, even in a pre-existing island.
+  if (!occupied.has('3:5') && !occupied.has('4:5')) {
+    beds.push({x:3,z:5,wet:false});
+    occupied.add('3:5');
+  }
+  for (const cut of world.blocks) {
+    if (cut.type !== 'channel' || terrainAt(cut.x,cut.z)?.water) continue;
+    const side = cut.x < 5 ? -1 : 1;
+    for (const [dx,dz] of [[side,0],[0,1],[0,-1],[-side,0]]) {
+      const x = cut.x+dx, z = cut.z+dz, key = x + ':' + z;
+      const tile = terrainAt(x,z,world.islandId);
+      if (tile?.height !== 0 || tile.scenery || occupied.has(key)) continue;
+      occupied.add(key);
+      beds.push({x,z,wet:water.has(cut.x + ':' + cut.z)});
+      break;
+    }
+  }
+  return beds;
+}
+
 export function pickupBurrowPart(world) {
   const { x, z } = world.selection;
   const cell = world.blocks.filter(block => block.x === x && block.z === z).sort((a, b) => b.y - a.y);

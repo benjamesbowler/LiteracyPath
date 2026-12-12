@@ -1,5 +1,5 @@
 import {loadLearnGamesProgress,saveLearnGamesProgress} from './learnGamesProgress.js';
-import {SOUND_RACER_CONTENT_VERSION} from '../data/arcadeContentVersions.js';
+import {SOUND_RACER_CONTENT_VERSION, SOUND_RACER_LEGACY_CONTENT_VERSION} from '../data/arcadeContentVersions.js';
 import {SOUND_RACER_CONSTRUCT} from './soundRacerPractice.js';
 import {validArcadeChapter} from './arcadeJourneys.js';
 
@@ -21,8 +21,11 @@ export function saveSoundRacerSession(scope,difficulty,state) {
 
 export function validateSoundRacerSession(raw,{sessionSeed,journeyIndex,difficulty,index,races}) {
   const race=races[index];
+  const version=race?.version || SOUND_RACER_CONTENT_VERSION;
+  const paired=version===SOUND_RACER_CONTENT_VERSION;
+  if (!paired && version!==SOUND_RACER_LEGACY_CONTENT_VERSION) return null;
   try{if(JSON.stringify(raw).length>500000)return null;}catch{return null;}
-  if(!raw||!race||raw.version!==SOUND_RACER_CONTENT_VERSION||raw.checkpointSemantics!=='active-track-index'
+  if(!raw||!race||raw.version!==version||raw.checkpointSemantics!=='active-track-index'
     ||raw.sessionSeed!==sessionSeed||raw.journeyIndex!==journeyIndex||raw.difficulty!==difficulty||raw.index!==index
     ||raw.signature!==soundRacerSignature(race)||!Number.isSafeInteger(raw.sessionSeed)||raw.sessionSeed<0
     ||!validArcadeChapter(raw.journeyIndex)
@@ -42,17 +45,39 @@ export function validateSoundRacerSession(raw,{sessionSeed,journeyIndex,difficul
     ||!finite(kart.progress,0,race.raceLength+30000)||!finite(kart.safeProgress,0,race.raceLength+30000)
     ||!finite(kart.lateral,-8,8)||!finite(kart.aimLateral,-8,8)||!finite(kart.steering,-1,1)||!finite(kart.bank,-Math.PI,Math.PI)
     ||!finite(kart.speed,0,100)||!finite(kart.recoveries,0,10000))return null;
+  const accounted = new Set(raw.caughtCorrectWords);
   for(let i=0;i<raw.gates.length;i++){
     const gate=raw.gates[i],original=race.gates[i];
-    if(!gate||!['word','obstacle'].includes(gate.kind)||!Number.isInteger(gate.lane)||gate.lane<0||gate.lane>2
+    if(!gate||!['word','obstacle','boost'].includes(gate.kind)||!Number.isInteger(gate.lane)||gate.lane<0||gate.lane>2
       ||!finite(gate.z,0,race.raceLength+30000)||typeof gate.resolved!=='boolean'||typeof gate.hintShown!=='boolean'
       ||!Number.isInteger(gate.tries)||gate.tries<0||gate.tries>10000)return null;
+    if (paired && gate.correct && !gate.resolved) {
+      if (accounted.has(gate.word)) return null;
+      accounted.add(gate.word);
+    }
     if(original){
+      if (gate.catchup || gate.tries!==0) return null;
+      if (paired && original.word && original.lane===0 && raw.gates[i+1]?.resolved!==gate.resolved) return null;
       if(gate.kind!==original.kind||gate.word!==original.word||gate.correct!==original.correct||gate.lane!==original.lane||gate.z!==original.z)return null;
-    } else if(gate.kind!=='word'||!gate.correct||!gate.catchup||!correctWords.has(gate.word))return null;
+    } else {
+      if (gate.kind!=='word'||!gate.catchup||gate.tries<1) return null;
+      if (paired) {
+        const model=race.gates.find(row=>row.word===gate.word);
+        const neighbour=raw.gates[(i-race.gates.length)%2===0?i+1:i-1];
+        const first=(i-race.gates.length)%2===0;
+        if (!model || model.correct!==gate.correct || model.lane!==gate.lane || gate.resolved
+          || gate.lane!==(first?0:2) || (first && gate.z<=raw.gates[i-1].z)
+          || gate.z<kart.progress || !raw.gates[race.gates.indexOf(model)].resolved
+          || !neighbour || neighbour.z!==gate.z || neighbour.lane===gate.lane || neighbour.tries!==gate.tries
+          || !race.gates.some(row=>row.word===neighbour.word&&row.z===model.z)) return null;
+      } else if (!gate.correct||!correctWords.has(gate.word)) return null;
+    }
   }
+  // A pair is saved in one operation. Every original goal must either be
+  // caught once or appear exactly once among the approaches still ahead.
+  if (paired && accounted.size!==correctWords.size) return null;
   const evidence=raw.evidence;
-  if(!evidence||evidence.contentVersion!==SOUND_RACER_CONTENT_VERSION||evidence.sessionSeed!==sessionSeed
+  if(!evidence||evidence.contentVersion!==version||evidence.sessionSeed!==sessionSeed
     ||evidence.journeyIndex!==journeyIndex||evidence.difficulty!==difficulty||evidence.construct!==SOUND_RACER_CONSTRUCT||evidence.practiceOnly!==true
     ||!Array.isArray(evidence.firstResponses)||evidence.firstResponses.length>600||!Array.isArray(evidence.assistedRetries)||evidence.assistedRetries.length>1000
     ||!Array.isArray(evidence.completions)||evidence.completions.length>400)return null;

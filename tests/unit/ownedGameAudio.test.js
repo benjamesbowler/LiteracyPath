@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parse } from '@babel/parser';
+import { SOUND_RACER_CONTENT_VERSION, SOUND_RACER_LEGACY_CONTENT_VERSION } from '../../src/data/arcadeContentVersions.js';
 import { playOwnedClip } from '../../src/utils/audio/playOwnedClip.js';
 import { rocketWordSpeed, rocketCueLead, rocketWordSpacing } from '../../src/components/learn/games/shared/rocketApproach.js';
 
@@ -130,7 +131,7 @@ test('actual shared default and caller-signalled cues retain separate cancellati
   assert.deepEqual(dog.stopped, [7]);
 });
 
-function actualRacerCueHost(shared, gate) {
+function actualRacerCueHost(shared, gate, version = SOUND_RACER_CONTENT_VERSION) {
   const source = readFileSync(new URL('../../src/components/learn/games/games/SoundRacerGame.jsx', import.meta.url), 'utf8');
   const between = (start, end) => {
     const from = source.indexOf(start), to = source.indexOf(end, from);
@@ -138,7 +139,7 @@ function actualRacerCueHost(shared, gate) {
     return source.slice(from, to);
   };
   const clear = between('const clearControls = () => {', 'window.addEventListener("keydown", onKey);');
-  const approach = between('if (obj.kind === "word" && !obj.spoken', 'if (distance <= CATCH_WINDOW)');
+  const approach = between('const cueReady = !paired', 'if (distance <= CATCH_WINDOW)');
   const tree = parse(source,{sourceType:'module',plugins:['jsx']});
   function actualFunction(name) {
     function find(node) {
@@ -150,7 +151,10 @@ function actualRacerCueHost(shared, gate) {
     const node=find(tree);assert.ok(node, `actual racer ${name} exists`);return source.slice(node.start,node.end);
   }
   const pause = actualFunction('pause'), resume = actualFunction('resume');
-  return new Function('speakWord', 'hasRecordedSpeech', 'gate', `
+  return new Function('speakWord', 'hasRecordedSpeech', 'gate', 'paired', `
+    let readingPace=false, visibleSigns=[], intent=null, previousKart=null, visualKart=null;
+    const signs = new Map();
+    ${actualFunction('clearSigns')}
     let disposed=false,targetDelivery='delivered',pendingOpeningCue=false,targetVoice=null;
     const frameTelemetry={reset(){}},saveCurrentRace=()=>{};
     let gateVoice = null, gateVoiceCarrier = null, paused = false, savedRunning = false, running = true, pausedFrameRendered = false, introActive = false, last = 0, steeringPulseT = 0;
@@ -159,13 +163,30 @@ function actualRacerCueHost(shared, gate) {
     // own physics tests; newer racer pause/resume still requires its owner.
     const physicsClock = { reset() {} };
     ${clear}\n${pause}\n${resume}
-    return { pause, resume, approach() { const obj = gate, distance = 1; ${approach} }, snapshot() { return { paused, carrier: gateVoiceCarrier, active: Boolean(gateVoice && !gateVoice.signal.aborted) }; } };
-  `)(shared.speakWord, () => true, gate);
+    return { pause, resume, approach(obj = gate, distance = 1) { ${approach} }, snapshot() { return { paused, carrier: gateVoiceCarrier, active: Boolean(gateVoice && !gateVoice.signal.aborted) }; } };
+  `)(shared.speakWord, () => true, gate, version === SOUND_RACER_CONTENT_VERSION);
 }
 
-test('actual racer pause aborts its pending gate cue and only replays an interrupted unresolved word', async t => {
-  const shared = sharedSpeech(), gate = { kind: 'word', word: 'cat', spoken: false, resolved: false };
-  const racer = actualRacerCueHost(shared, gate);
+test('a paired sign waits for its neighbour’s recording to finish', async t => {
+  const shared = sharedSpeech();
+  const left = { kind:'word', word:'cat', lane:0 }, right = { kind:'word', word:'dog', lane:1 };
+  const racer = actualRacerCueHost(shared, left);
+  t.after(() => { racer.pause(); shared.cancelSpeech(); });
+  racer.approach(left,19);
+  const howl = ScopedHowl.instances.at(-1); howl.emit('play');
+  racer.approach(right,12);
+  assert.equal(racer.snapshot().carrier,left);
+  assert.equal(right.spoken,undefined);
+  howl.emit('end');
+  for (let i = 0; i < 6; i++) await Promise.resolve();
+  racer.approach(right,10);
+  assert.equal(racer.snapshot().carrier,right);
+});
+
+for (const version of [SOUND_RACER_CONTENT_VERSION,SOUND_RACER_LEGACY_CONTENT_VERSION])
+test('actual racer pause aborts its pending gate cue and only replays an interrupted unresolved word '+version, async t => {
+  const shared = sharedSpeech(), gate = { kind: 'word', word: 'cat', lane:0, spoken: false, resolved: false };
+  const racer = actualRacerCueHost(shared, gate, version);
   t.after(() => { racer.pause(); shared.cancelSpeech(); });
   racer.approach(); const howl = ScopedHowl.instances.at(-1); howl.emit('play');
   assert.equal(racer.snapshot().active, true);

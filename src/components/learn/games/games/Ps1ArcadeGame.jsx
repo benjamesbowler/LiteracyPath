@@ -648,7 +648,20 @@ function startPs1ArcadeGame(mount, options) {
   buildPanel.hidden=true;
   mount.appendChild(buildPanel);
 
-  function showAssembly(retry = false) {
+  function echoAssembly(item, built) {
+    if (!soundAllowed()) return;
+    // The accepted parts, in the child's order, produce the performed phrase.
+    // Reserve the next downbeat before the asynchronous voice queue starts.
+    const word = built.prefix.join(item.unit === 'words' ? ' ' : '');
+    const duration = word.split(/\s+/).reduce((sum, part) => sum + wordAudioDuration(part), 0);
+    voiceUntil = rhythmClock.now() + duration + LEARNING_PACE.settle / 1000;
+    cueQueue.request({
+      stage: state.stage, task: state.taskIndex, beat: state.beatIndex, kind: 'blend', note: 'blend',
+      item: { ...item, word, beats: [...built.prefix] }
+    }, { manual: true });
+  }
+
+  function showAssembly(retry = "") {
     const build = state.assembly, { item, picture } = state.currentTask;
     const word = item.unit === 'words' ? 'sentence' : 'word';
     buildPanel.hidden=false;
@@ -656,11 +669,20 @@ function startPs1ArcadeGame(mount, options) {
     replayButton.hidden=true;
     buildPanel.replaceChildren();
     const title = document.createElement('strong');
-    title.textContent=`Build the ${word}. Take your time.`;
+    const lastMiss = retry || build.first[build.prefix.length]?.selected;
+    title.textContent = lastMiss
+      ? `“${lastMiss}” does not fit part ${build.prefix.length + 1}. Try another.`
+      : `Build the ${word}. Take your time.`;
     const chosen = document.createElement('div');
     chosen.setAttribute('role','status');
-    chosen.textContent = (retry ? 'Try that part again. ' : '') +
-      item.beats.map((_, i) => build.prefix[i] || '＿').join(' ');
+    chosen.className = 'lg-sound-beat-assembly';
+    chosen.setAttribute('aria-label', `Part ${build.prefix.length + 1} of ${item.beats.length}`);
+    item.beats.forEach((_, index) => {
+      const slot = document.createElement('span');
+      if (index === build.prefix.length) slot.setAttribute('aria-current', 'step');
+      slot.textContent = build.prefix[index] || (index === build.prefix.length ? '?' : '·');
+      chosen.append(slot);
+    });
     const parts=document.createElement('div');
     parts.className='lg-sound-beat-parts';
     const choices = build.order.slice();
@@ -678,13 +700,13 @@ function startPs1ArcadeGame(mount, options) {
           (state.evidence.assemblies ||= []).push(next);
           state.assembly=null; state.wordCompleteAt=null;
           buildPanel.hidden=true; buildPanel.replaceChildren(); padGroup.inert=false;
-          sfx(playCorrectChime);
+          echoAssembly(item, next);
           endCurrentWord(state.currentWordClean ? 180 : 0);
           padButtons[0]?.focus({preventScroll:true});
           return;
         }
-        persist(); showAssembly(wrong);
-        if(wrong && soundAllowed()) speakActiveNote({ blendAction:true });
+        persist(); showAssembly(wrong ? part : "");
+        if(wrong && soundAllowed()) speakActiveNote({ manual:true, blendAction:true });
       };
       parts.appendChild(button);
     }
@@ -692,6 +714,7 @@ function startPs1ArcadeGame(mount, options) {
     help.type='button'; help.textContent='Hear again'; help.disabled=!soundAllowed();
     help.onclick=()=>{ if(!state.paused) speakActiveNote({manual:true, blendAction:true}); };
     const heading=document.createElement('div');
+    heading.setAttribute('aria-live', 'polite');
     if(picture?.naturalWidth) { picture.alt='Picture clue'; heading.appendChild(picture); }
     heading.append(title,help);
     buildPanel.append(heading,chosen,parts);

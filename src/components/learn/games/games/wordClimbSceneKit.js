@@ -1,3 +1,4 @@
+import { climbHollowPoint, hollowRings } from "./wordClimbHollow.js";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { climbRouteCenter, climbRouteRadius, CLIMB_ROUTE_HALF_WIDTH } from "./wordClimbJourney.js";
@@ -28,6 +29,31 @@ function tube(points, radii, mat, name, sides = 10) {
   const geometry = new THREE.BufferGeometry(); geometry.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3)); geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));geometry.setIndex(indices); geometry.computeVertexNormals();
   return mesh(geometry, mat, name);
 }
+// A recessed mouth with a rolled bark lip. Follow the cylindrical surface
+// exactly, inside the actor's six-unit contact clearance.
+export function climbHollowGeometry(section, width) {
+  const positions = [], colours = [], indices = [], sides = 48;
+  for (const [ring, [radius, depth, colour]] of hollowRings.entries()) {
+    const tint = new THREE.Color(colour);
+    for (let i = 0; i < sides; i++) {
+      const { x, y } = climbHollowPoint(section, i * 2 * Math.PI / sides, radius);
+      const z = -65 + Math.sqrt(140 * 140 - x * x) * width / 1000 + depth;
+      positions.push(x * width / 1000, y, z);
+      colours.push(tint.r, tint.g, tint.b);
+      if (ring) {
+        const a = i + (ring - 1) * sides, b = (i + 1) % sides + (ring - 1) * sides;
+        indices.push(a, b, a + sides);
+        if (radius) indices.push(b, b + sides, a + sides);
+      }
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colours, 3));
+  geometry.setIndex(indices); geometry.computeVertexNormals();
+  return geometry;
+}
+
 function leaf(length, width, mat) {
   const vertices = [], indices = [];
   for (let j = 0; j <= 10; j++) {
@@ -184,7 +210,13 @@ export function createClimbSceneKit(platforms,summit,viewWidth,shelfHeight,journ
     batchSurfaces(station);root.add(station);
   }
   if(isPacedClimb(journey)){
+    const hollowWood = material(0xffffff, { vertexColors:true, side:THREE.DoubleSide });
     for(const crossing of pacedClimbCrossings(journey)){
+      if (crossing.phase === 'out' && crossing.side === 1) {
+        const hollow = mesh(climbHollowGeometry(crossing.section, viewWidth), hollowWood, 'hollow-trunk-fork');
+        hollow.position.y = crossing.y;
+        root.add(hollow);
+      }
       const bridge=new THREE.Group();bridge.name=crossing.id;
       const x1=(crossing.fromX-500)*viewWidth/1000,x2=(crossing.toX-500)*viewWidth/1000,y=crossing.y;
       const radius=Math.max(8,viewWidth*.014);
@@ -196,7 +228,14 @@ export function createClimbSceneKit(platforms,summit,viewWidth,shelfHeight,journ
         const nest=tube(Array.from({length:17},(_,i)=>[propX+Math.cos(i/16*Math.PI*2)*14,y+15+Math.sin(i/16*Math.PI*2)*4,45+Math.sin(i/16*Math.PI*2)*9]),Array(17).fill(2),mats.bark[2],"woven-rest-nest",8);bridge.add(nest);
         for(let i=0;i<3;i++){const egg=mesh(new THREE.SphereGeometry(1,8,6),mats.stone[i],"nest-pebble-or-egg");egg.scale.set(3,5,3);egg.position.set(propX+(i-1)*5,y+17,45);bridge.add(egg);}
       }else{
-        const lantern=mesh(new THREE.SphereGeometry(7,10,7),glow,"canopy-lookout-lantern");lantern.position.set(propX,y+48,45);bridge.add(lantern);
+        const x = x2 + side * 26, z = Math.max(45, -65 + viewWidth * .14 + 8);
+        const lantern=mesh(new THREE.SphereGeometry(7,10,7),glow,"canopy-lookout-lantern");
+        lantern.position.set(x,y+48,z);lantern.scale.y=1.45;bridge.add(lantern);
+        bridge.add(tube([[x,y+108,70],[x,y+82,z],[x,y+58,z]],[1,1,1],mats.bark[1],"lantern-cord",6));
+        for (const offset of [-10,10]) {
+          const cap = mesh(new THREE.CylinderGeometry(6,7,4,10),mats.bark[1],"lantern-cap");
+          cap.position.set(x,y+48+offset,z);bridge.add(cap);
+        }
       }
       batchSurfaces(bridge);root.add(bridge);
     }

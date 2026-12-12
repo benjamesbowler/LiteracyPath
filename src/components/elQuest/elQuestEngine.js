@@ -819,6 +819,24 @@ export function starsForAccuracy(correct, total, wrongs) {
 // transfer. A child visits a bounded sample of it, keeping the exact saved
 // boards on resume. Replays prefer other examples of already taught code.
 export const ADVENTURE_VISIT_LIMIT = 8;
+// An optional second use of a just-matched letter. Never replace the first
+// board of a held visit, a teacher assignment or a check. Keep the complete
+// eligible board and its existing audio, choices and evidence identity.
+export function adventureLetterApplication(cycle, completed, progress, seed) {
+  const letters = new Set(completed.filter(item=>item.mechanicId==="letterPair").map(item=>item.targetGrapheme));
+  if (!letters.size) return null;
+  for (const id of ["build","hunt"]) {
+    if (!stationsForCycle(cycle).some(station=>station.id===id)) continue;
+    const visit = buildStationVisit(cycle,id,{progress,seed});
+    const first = visit.findIndex(item=>letters.has(item.targetGrapheme)
+      && (item.mechanicId==="missingLetter" || item.construct==="initial_phoneme_discrimination"));
+    if (first<0) continue;
+    const item = visit[first];
+    return {id, seed, letter:item.targetGrapheme, rounds:[item,...visit.slice(0,first),...visit.slice(first+1)]};
+  }
+  return null;
+}
+
 export function buildStationVisit(cycle, stationId, { progress, ...options } = {}) {
   const inventory = buildStationRounds(cycle, stationId, options);
   if (stationId === "check") return inventory;

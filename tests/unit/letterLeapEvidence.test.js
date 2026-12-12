@@ -396,3 +396,20 @@ test('the picture never pits plausible rival names against one another at slot o
     }
   }
 });
+
+test('return trails fork between banks without moving the next choice', () => {
+  for (const world of ['meadow', 'dino', 'moonwood']) {
+    for (let stage = 0; stage < 10; stage++) {
+      const first = buildLetterLeapTrail(0, 320, stage, 0, world);
+      const fork = buildLetterLeapTrail(0, 320, stage, 0, world, true);
+      assert.equal(first.sections[0].splitPath, undefined);
+      assert.equal(fork.length, first.length);
+      assert.equal(fork.sections[0].splitPath, true);
+      assert.equal(fork.pits.length, 0);
+      assert.equal(fork.springs.length, 1);
+      assert.ok(fork.plats.every(p => p.x > fork.springs[0].x && p.x + p.w < fork.length));
+      assert.equal(fork.plats.filter(p => 320 - p.y < 100).length, 3);
+      assert.equal(fork.plats.filter(p => 320 - p.y > 150).length, 2);
+    }
+  }
+});

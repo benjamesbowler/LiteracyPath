@@ -13,7 +13,10 @@ for (const [name, width, height] of [['phone',320,568], ['phone-landscape',568,3
   test(`Drum Trail ${name}: equal drum targets, no overlaps, complete keyboard/tap layout`, async ({ page }, testInfo) => {
     await page.setViewportSize({width,height}); await open(page,'hard');
     await expect(page.locator('.drum-trail__supported-word')).toHaveText('Say it together');
-    await expect(page.locator('.drum-trail__hear')).toBeDisabled();
+    const pad = page.getByRole('button', {name:/Tap a beat/});
+    await pad.click(); await pad.click();
+    await expect(pad).toHaveText('2');
+    expect((await snapshot(page)).evidence.firstResponses).toHaveLength(0);
     await expect(page.locator('.drum-trail__prompt')).toContainText('Ask a grown-up');
     await expect(page.getByRole('img', { name: 'Word picture. Say its name together.', exact: true })).toBeVisible();
     expect(await page.getByRole('img', { name: 'Word picture. Say its name together.', exact: true }).evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);

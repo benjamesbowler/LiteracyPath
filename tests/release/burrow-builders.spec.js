@@ -57,7 +57,8 @@ for (const [name, width, height] of [['phone',320,568], ['short',568,320], ['tab
     expect(initial.evidence.firstResponses).toHaveLength(0); expect(initial.evidence.completions).toHaveLength(0);
     await expect(page.getByRole('button', { name: 'Choose building piece', exact: true })).toBeVisible();
     expect(await page.locator('.burrow-builders__cue').innerText()).not.toContain(mission.word);
-    await expect(page.getByRole('img', { name: 'Building picture. Hear its word.', exact: true })).toBeVisible();
+    await expect(page.getByRole('img', { name: 'Building picture. Say its name.', exact: true })).toBeVisible();
+    await expect(page.getByRole('button',{name:'Hear the building word again'})).toBeDisabled();
     await expect(page.locator('.burrow-builders__slots span')).toHaveCount(3);
     const rects = await page.locator('.burrow-builders__controls button:visible,.burrow-builders__utility button:visible,.burrow-builders__rack button:visible').evaluateAll(buttons => buttons.map(button => {
       const rect = button.getBoundingClientRect(), rack = button.closest('.burrow-builders__rack'), clip = rack?.getBoundingClientRect();
@@ -295,6 +296,19 @@ test('Free Build is immediately available, preserves the unfinished blueprint an
   expect(state.cursor).toBe(0); expect(state.seed).toBe(initial.seed);
 });
 
+test('Water the seeds offers one channel placement that survives return and can be undone', async ({ page }) => {
+  await open(page, 'easy', false, {build:true});
+  await page.getByRole('button', { name:'Open island tools' }).click();
+  await page.getByRole('button', { name:'Water the seeds' }).click();
+  expect((await snapshot(page)).seedBeds).toContainEqual({x:3,z:5,wet:false});
+  await place(page);
+  expect((await snapshot(page)).seedBeds).toContainEqual({x:3,z:5,wet:true});
+  await open(page, 'easy', false, {build:true});
+  expect((await snapshot(page)).seedBeds).toContainEqual({x:3,z:5,wet:true});
+  await undo(page);
+  expect((await snapshot(page)).seedBeds).toContainEqual({x:3,z:5,wet:false});
+});
+
 test('free building has growing gardens, roof-protected beds and editable water dams/channels with undo', async ({ page }, testInfo) => {
   await open(page); const initialBeds = (await snapshot(page)).shelteredBeds; await page.getByRole('button', { name: 'Free build', exact: true }).click();
   await grid(page, 3, 5); await part(page, 'Garden'); await place(page);
@@ -304,9 +318,12 @@ test('free building has growing gardens, roof-protected beds and editable water 
   expect((await snapshot(page)).shelteredBeds).toBe(initialBeds + 1);
   const originalWater = (await snapshot(page)).wetCells; await grid(page, 4, 5); await part(page, 'Channel'); await place(page);
   const channelWater = (await snapshot(page)).wetCells; expect(channelWater).toBeGreaterThan(originalWater);
+  expect((await snapshot(page)).seedBeds.some(b=>b.wet)).toBe(true);
   await grid(page, 5, 2); await part(page, 'Dam'); await place(page);
   const damWater = (await snapshot(page)).wetCells; expect(damWater).toBeLessThan(originalWater);
+  expect((await snapshot(page)).seedBeds.some(b=>b.wet)).toBe(false);
   await undo(page); const restored = await snapshot(page); expect(restored.wetCells).toBeGreaterThan(originalWater);
+  expect(restored.seedBeds.some(b=>b.wet)).toBe(true);
   expect((await snapshot(page)).evidence.completions).toHaveLength(0); expect((await snapshot(page)).score).toBe(0);
   await page.getByRole('button', { name: 'Return to world view', exact: true }).click(); await page.screenshot({ path: testInfo.outputPath('garden-roof-water-world.png') });
   const proofPath = testInfo.outputPath('garden-shelter-water-undo.json'); await fs.writeFile(proofPath, JSON.stringify({ originalWater, channelWater, damWater, restoredWater: restored.wetCells, shelteredBeds: restored.shelteredBeds, gardenGrowth: restored.world.blocks.find(block => block.type === 'garden' && block.x === 3 && block.z === 5).growth, world: restored.world, score: restored.score, completions: restored.evidence.completions }, null, 2));

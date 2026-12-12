@@ -2,12 +2,23 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   STATIONS,
-  buildStationRounds,
+  buildStationRounds, adventureLetterApplication, buildStationVisit,
   graphemeAudioPath,
   onsetGrapheme,
   starsForAccuracy,
   shuffleItems
 } from "../../src/components/elQuest/elQuestEngine.js";
+test("Applying a matched letter keeps the complete taught visit, picture and answer",()=>{
+  for (const cycle of elSkillsBlockCycles.filter(c=>c.cycleNumber>=1 && c.cycleNumber<=4)) {
+    const letters=buildStationVisit(cycle,"letters",{seed:92});
+    const path=adventureLetterApplication(cycle,letters,{},353);
+    assert.ok(path);
+    if (cycle.cycleNumber===1) assert.equal(path.id,'hunt');
+    assert.ok(letters.some(l=>l.targetGrapheme===path.rounds[0].targetGrapheme));
+    const sort=items=>[...items].sort((a,b)=>a.roundKey.localeCompare(b.roundKey));
+    assert.deepEqual(sort(path.rounds),sort(buildStationVisit(cycle,path.id,{progress:{},seed:353})));
+  }
+});
 import { elSkillsBlockCycles } from "../../src/data/elSkillsBlockCycles.js";
 import { isKnownBadAudioPath, KNOWN_BAD_AUDIO_PATHS } from "../../src/data/knownBadWordAudio.js";
 import { DEFERRED_ATOMIC_SOUND_KEYS } from "../../src/data/phonemeAudioBank.js";

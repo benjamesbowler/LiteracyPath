@@ -220,7 +220,8 @@ export function getRoundedCampaignRestoration(stageId,completed=[]) {
   // visible through partial progress, but the finale needs all five receipts.
   done[4]=done.every(Boolean);
   return {stageId,completedCount:done.filter(Boolean).length,fullyRestored:done.every(Boolean),
-    props:[...plan.base.map(prop=>({...prop,installed:true})),
+    props:[...plan.base.map(prop=>({...prop,installed:true,
+      ...(stageId === 'meadow-01' && prop.kind === 'tree' ? {blossoms:done.filter(Boolean).length} : {})})),
       ...plan.jobs.flatMap((job,i)=>(done[i]?job.after:job.before).map(prop=>({...prop,missionId:job.missionId,installed:done[i]})))
     ].filter(prop=>!(done[4]&&prop.supersededOnFinal))};
 }

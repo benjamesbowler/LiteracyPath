@@ -211,7 +211,7 @@ export function createSkateCanvasPresentation({world,renderer,camera,sceneData,r
     }
    }
   }
-  for(const rail of rails){const a=projected({x:rail.ax,y:1.14,z:rail.az},width,height),b=projected({x:rail.bx,y:1.14,z:rail.bz},width,height);if(a&&b){ctx.lineCap='round';ctx.lineWidth=Math.max(2,70/a.depth);ctx.strokeStyle=colors.accent;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();for(const p of [a,b]){ctx.strokeStyle=colors.edge;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x,p.y+90/p.depth);ctx.stroke();}calls++;}}
+  for(const rail of rails){const a=projected({x:rail.ax,y:1.14,z:rail.az},width,height),b=projected({x:rail.bx,y:1.14,z:rail.bz},width,height);if(a&&b){ctx.lineCap='round';ctx.lineWidth=Math.max(2,70/a.depth)+(rail.charge||0)*2;ctx.strokeStyle=rail.charge?'#ffcc42':colors.accent;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();for(const p of [a,b]){ctx.strokeStyle=colors.edge;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x,p.y+90/p.depth);ctx.stroke();}calls++;}}
   for(const target of [...choices,...pickups]){const p=projected(target,width,height);if(!p)continue;const r=Math.min(28,160/p.depth);ctx.strokeStyle='#edf3ff';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(p.x,p.y,r,r*.45,0,0,Math.PI*2);ctx.stroke();calls++;}
   renderer.info.render.calls=calls;renderer.info.render.triangles=0;renderer.info.memory.textures=0;renderCount++;
   if(trackPose&&lastHeroDraw){

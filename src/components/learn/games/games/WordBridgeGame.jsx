@@ -357,7 +357,7 @@ function startGame(mount, opts) {
   hud.style.cssText = "position:absolute;inset:0;pointer-events:none;font-family:var(--kid-font-display,Fredoka,sans-serif);color:#fff;z-index:4";
   hud.innerHTML =
     '<div data-wb-panel="target" style="position:absolute;top:14px;left:16px;display:flex;align-items:center;gap:12px;background:rgba(7,10,22,.72);border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 26px rgba(0,0,0,.26);padding:9px 16px 10px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 15px) 100%,0 100%)">' +
-      '<img data-wb="picture" alt="Word picture. Tap Hear for its name." style="width:56px;height:56px;object-fit:contain;border-radius:10px;background:#fffaf0;display:none" />' +
+      '<img data-wb="picture" alt="Word picture" style="width:56px;height:56px;object-fit:contain;border-radius:10px;background:#fffaf0;display:none" />' +
       '<div data-wb="level" style="min-width:54px;height:54px;display:grid;place-items:center;font-size:1.35rem;font-weight:950;color:#071033;background:#ffd34e;box-shadow:inset 0 -6px 0 rgba(0,0,0,.24)">1</div>' +
       '<div style="display:grid;gap:4px"><div data-wb="lab" style="font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.78">Build the word</div>' +
       '<div data-wb="target" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"></div></div>' +
@@ -378,6 +378,7 @@ function startGame(mount, opts) {
   const elPatience = hud.querySelector('[data-wb="patience"]');
   const elBanner = hud.querySelector('[data-wb="banner"]');
   const elHear = hud.querySelector('[data-wb="hear"]');
+  const pictureCue = hud.querySelector('[data-wb="picture"]');
   if (reduceMotion) elBanner.style.transition = "none";
 
   function targetSpeechText() {
@@ -396,6 +397,11 @@ function startGame(mount, opts) {
     const available = canHearTarget();
     elHear.style.display = available ? "grid" : "none";
     elHear.disabled = !available;
+    if (currentLevel && !Array.isArray(currentLevel.target) && !phonicsTargetHint(currentLevel.target, levelMistakes)) {
+      const hasPicture = pictureCue.style.display === "block";
+      const prompt = available ? "Build the word you hear" : hasPicture ? "Build the picture word" : "Picture missing. Turn on sound in Tools.";
+      if (elLab.textContent !== prompt) elLab.textContent = prompt;
+    }
   }
 
   // "Hear the word" is exposed only when this exact target has a recording.
@@ -1171,7 +1177,7 @@ function startGame(mount, opts) {
         wobbleT = 0.48;
         levelMistakes += 1;
         sfx(playSoftBuzz);
-        setBanner(levelMistakes >= 2 ? mismatchFeedback(carried.glyph, slot.needed, true) : "Keep your built parts. Try another piece.", 1.8);
+        setBanner(levelMistakes >= 2 ? mismatchFeedback(carried.glyph, slot.needed, true) : `${carried.glyph} fits another space. Keep your built parts.`, 1.8);
         renderTargetHUD();
         if (levelMistakes >= 2) addFloat(slot.x + slot.w / 2, slot.y - 10, `needs ${slot.needed}`, "#fff4bf");
       } else {
@@ -1179,7 +1185,7 @@ function startGame(mount, opts) {
         wobbleSlot = slot.order;
         wobbleT = 0.48;
         sfx(playSoftBuzz);
-        setBanner(levelMistakes >= 2 ? mismatchFeedback(carried.glyph, slot.needed) : "Try another piece.", 1.9);
+        setBanner(levelMistakes >= 2 ? mismatchFeedback(carried.glyph, slot.needed) : `${carried.glyph} does not fit here. Try another piece.`, 1.9);
         renderTargetHUD();
         const returnedTile = returnCarriedTileToBank();
         if (returnedTile) {
@@ -1201,6 +1207,7 @@ function startGame(mount, opts) {
         constructionMotion=newWordBridgeConstructionMotion('pickup',tiles[idx].physicalId);constructionPiece=null;constructionSlot=null;
         sfx(playTapSound);
         emitBurst(tiles[idx].x, tiles[idx].y, theme.tile, 6, 0.55);
+        setBanner(`Carrying ${tiles[idx].glyph}. Choose a space.`, 1.4);
       }
     }
   }
@@ -2149,7 +2156,7 @@ function startGame(mount, opts) {
     ctx.ellipse(x, GROUND_Y - 4, 12, 4, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    const palAsset = sceneAssets.pals[index % sceneAssets.pals.length];
+    const palAsset = sceneAssets.pals[(index + journeyIndex + stageIdx + Number(Boolean(opts.journey?.returnJourney))) % sceneAssets.pals.length];
     if (imageReady(palAsset)) {
       const img = palAsset.image;
       const frameW = img.naturalWidth || img.width;

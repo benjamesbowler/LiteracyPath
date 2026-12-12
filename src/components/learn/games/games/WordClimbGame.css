@@ -90,3 +90,11 @@
 
 .wc-next-words .wc-ledge-preview { gap: 8px; }
 .wc-ledge-preview strong { flex: 1; padding: 3px 6px; text-align: center; border-radius: 8px; box-shadow: inset 0 -3px #c8a775; background: #fff4d9; }
+
+.word-climb[data-crossing="back"] .wc-ledge-preview { margin-bottom:8px; }
+.word-climb[data-crossing="back"] .wc-next-words > span { font-size:14px; }
+.word-climb[data-crossing="out"] .wc-next-words > span { font-size:14px; }
+@media(max-height:420px){
+  .word-climb[data-crossing="back"] .wc-next-words { display:flex; align-items:center; gap:8px; }
+  .word-climb[data-crossing="back"] .wc-ledge-preview { margin:0; }
+}

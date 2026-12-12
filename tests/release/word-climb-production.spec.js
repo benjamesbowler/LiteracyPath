@@ -138,6 +138,11 @@ test("auto climb follows the tree, waits at both boughs, and leaves the word cho
   await expect(game).toHaveAttribute("data-world-x",forkX);
   await page.getByRole("button",{name:"Cross right bough",exact:true}).click();
   await expect(game).toHaveAttribute("data-crossing","back",{timeout:40_000});
+  const perch = game.locator(".wc-ledge-preview strong");
+  await expect(perch).toHaveCount(3);
+  const comparison = await perch.allTextContents();
+  await page.waitForTimeout(250);
+  expect(await perch.allTextContents()).toEqual(comparison);
   await page.getByRole("button",{name:"Cross to the canopy",exact:true}).click();
   await expect(game).toHaveAttribute("data-journey-phase","word",{timeout:30_000});
   await expect(game).toHaveAttribute("data-wc-progress","0");

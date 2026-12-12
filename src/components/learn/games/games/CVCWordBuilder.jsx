@@ -1,9 +1,10 @@
 import { ArcadePracticeGame } from "./ArcadePracticeGame.jsx";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLearningResult } from "../../../../hooks/useLearningResult.js";
 import { LEARNING_PACE } from "../../../../utils/learningPace.js";
 import { gameRandom } from "../../../../utils/gameReplay.js";
-import { speakPhoneme, speakWord } from "../../../../utils/learnGamesAudio.js";
+import { stopCueAudio } from "../../../../utils/audio/cuePlayer.js";
+import { cancelSpeech, speakPhoneme, speakWord } from "../../../../utils/learnGamesAudio.js";
 import { useRecordedPracticeCue } from "../shared/useRecordedPracticeCue.js";
 import { WorkshopObjectAction } from "../shared/WorkshopObjectAction.jsx";
 import { PlayHero, WordPicture, PhonicsTargetHint } from "./PhonicsPlayShared.jsx";
@@ -51,14 +52,28 @@ export function CvcWorkshopStage({ state, round, setRound, correct, setCorrect, 
     return shuffle([expected, ...decoys]);
   }, [target, state, bankSeed, nextSlot]);
   const { canHear, replay } = useRecordedPracticeCue(target.word, isSoundEnabled && !paused, true, ownReplay);
+  const modelling = useRef(null);
+  useEffect(() => () => modelling.current?.abort(), [paused, isSoundEnabled, target]);
+  async function contrastSounds(selected, needed, model) {
+    cancelSpeech();
+    const controller = new AbortController();
+    modelling.current = controller;
+    const { signal } = controller;
+    const selectedUnit = state.rounds.flatMap(item => item.units).find(unit => unit.grapheme === selected);
+    await speakPhoneme(selectedUnit?.phoneme || selected, { signal });
+    if (model && !signal.aborted) await speakPhoneme(needed.phoneme || needed.grapheme, { signal });
+    if (!signal.aborted) await speakWord(target.word, { signal });
+  }
   function place(grapheme) {
     const index = placedRef.current.findIndex(piece => !piece);
     if (paused || solvedRef.current || index < 0) return;
+    modelling.current?.abort();
+    stopCueAudio();
     const unit = target.units[index], accepted = grapheme === unit.grapheme;
     recordFirstResponse({ ...practiceEvidence("ordered_grapheme_construction", ["picture_cue", canHear ? "recorded_word_cue" : "picture_only", "movable_graphemes"]), game: "building-workshop", round: `${round}:${index}`, target: unit.grapheme, word: target.word, response: grapheme, correct: accepted, soundEnabled: isSoundEnabled });
     if (!accepted) {
       attempts.current += 1; setHintMistakes(attempts.current); miss(); setWrong({ index, grapheme });
-      if (isSoundEnabled) void speakWord(target.word);
+      if (isSoundEnabled) void contrastSounds(grapheme, unit, attempts.current >= 2);
       return;
     }
     const next = [...placedRef.current]; next[index] = { ...unit };
@@ -72,12 +87,13 @@ export function CvcWorkshopStage({ state, round, setRound, correct, setCorrect, 
   function removeLast() {
     const index = placedRef.current.findLastIndex(Boolean);
     if (paused || solvedRef.current || index < 0) return;
+    modelling.current?.abort();
     const next = [...placedRef.current]; next[index] = null; placedRef.current = next; setPlaced(next); setWrong(null);
   }
   useStageSnapshot(() => ({ placed, wrong, done, usedObject: done, tiles, bankSeed, attempts: attempts.current }), onSnapshot);
   useResumeTransition(resume?.done, () => round + 1 >= totalRounds ? finish(correct) : setRound(round + 1), schedule, LEARNING_PACE.word);
   const feedback = done ? `${target.word}! ${target.useResult}` : wrong ? `${wrong.grapheme} does not match the next sound. Try another tile for sound ${wrong.index + 1}.` : `Tap a tile for sound ${nextSlot + 1}. Undo puts your last tile back.`;
-  return <BuildingScene kind="workshop" difficulty={difficulty} prompt={done ? `${target.word} built!` : "Build the word"} instruction={done ? "You put the sounds in order." : nextSlot === 0 ? "Pick just the first sound." : `Pick just sound ${nextSlot + 1}.`} target={target.word} paused={paused} progress={correct} total={totalRounds} canHear={canHear} replay={replay} feedback={feedback} collection={discovered} solved={done} mistakes={hintMistakes}>
+  return <BuildingScene kind="workshop" difficulty={difficulty} prompt={done ? `${target.word} built!` : "Build the word"} instruction={done ? "You put the sounds in order." : nextSlot === 0 ? "Pick just the first sound." : `Pick just sound ${nextSlot + 1}.`} target={target.word} paused={paused} progress={correct} total={totalRounds} canHear={canHear} replay={() => { modelling.current?.abort(); replay(); }} feedback={feedback} collection={discovered} solved={done} mistakes={hintMistakes}>
     <div className={`pb-workbench${done ? " is-complete" : ""}`}>
       <div className="pb-slot-row" role="group" aria-label="Word assembly slots">{target.units.map((unit, index) => <span key={unit.id} className={`pb-slot${placed[index] ? " is-filled" : ""}${index === nextSlot ? " is-next" : ""}`} data-slot-index={index} aria-label={placed[index] ? `${placed[index].grapheme} in position ${index + 1}` : `Sound space ${index + 1}`}>{placed[index]?.grapheme || <span aria-hidden="true">{index === nextSlot ? "?" : "·"}</span>}</span>)}</div>
       {done && <div className="pb-object-result"><WorkshopObjectAction target={target} active /></div>}

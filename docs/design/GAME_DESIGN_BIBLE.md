@@ -12,6 +12,10 @@ This document separates **research-backed requirements** from **LiteracyPath pro
 
 The product owner restored the continuous Arcade engines on 2026-09-10. Preserve each game's movement, aiming, catching, steering and real-time play. Fix learning validity and accessibility inside that gameplay; do not replace it with staged select/confirm rounds or a shared practice shell without an explicit request to change the game.
 
+## My trip and free choice
+
+The optional picnic connects Letter Garden, Burrow Builders, Sentence Express and Lantern Lagoon. It reads existing progress and the current island. A player-built crossing must span flowing water with open landings. Undoing it restores the story state too. Free building, picnic placement, sound practice and card recall grant no extra stars, learning evidence or placement. Keep the complete catalogue available and respect teacher-selected games. Show a card again only after its Word Match board is completed.
+
 ## Automatic completion and input continuity
 
 Completing the literacy task completes its game task. After a short readable feedback beat, advance automatically: no bell, whistle, GO tap, duplicate built-word gate, or finish-flag walk may be required after the answer is settled. Replay, next outing and exit remain explicit choices at natural stopping points. Preserve the existing save/recovery transaction before changing outings.

@@ -1,6 +1,6 @@
 import { ArcadePracticeGame } from "./ArcadePracticeGame.jsx";
 import { useMemo, useRef, useState } from "react";
-import { buildPhonicsBlendMissions, shuffleBuildingChoices as shuffle } from "./phonicsBuildingRounds.js";
+import { blendFamilyChoices, buildPhonicsBlendMissions, shuffleBuildingChoices as shuffle } from "./phonicsBuildingRounds.js";
 import { useLearningResult } from "../../../../hooks/useLearningResult.js";
 import { LEARNING_PACE } from "../../../../utils/learningPace.js";
 import { speakWord } from "../../../../utils/learnGamesAudio.js";
@@ -13,7 +13,8 @@ import { BuildingScene } from "./CVCWordBuilder.jsx";
 import "./phonics-building.css";
 
 export function BlendWorkshopStage({ state, round, setRound, correct, setCorrect, addScore, miss, finish, isSoundEnabled, schedule, recordFirstResponse, recordAssistedRetry, paused, discovered, onDiscover, difficulty, resume, onSnapshot }) {
-  const mission = state.missions[round], targets = mission.targets || [mission.word];
+  const mission = state.missions[round];
+  const targets = useMemo(() => mission.targets || [mission.word], [mission]);
   const { begin: holdResult, waitFor: ownReplay } = useLearningResult(paused);
   const [built, setBuilt] = useState(resume?.built || []);
   const [onset, setOnset] = useState(resume?.wrong || resume?.finished ? resume?.onset || "" : "");
@@ -23,18 +24,17 @@ export function BlendWorkshopStage({ state, round, setRound, correct, setCorrect
   const [finished, setFinished] = useState(Boolean(resume?.finished));
   const busy = useRef(Boolean(resume?.finished)), attempts = useRef(resume?.attempts || 0), builtRef = useRef(built);
   const target = heldTarget || targets.find(word => !built.includes(word)) || targets.at(-1);
-  const family = useMemo(() => {
-    const extra = { op: "hop", un: "run", ell: "yell", amp: "damp", and: "brand", est: "rest" }[mission.rime];
-    return extra && mission.familyWords.length < 3 ? [...mission.familyWords, extra] : mission.familyWords;
-  }, [mission]);
+  const family = useMemo(() => blendFamilyChoices(mission), [mission]);
   const options = useMemo(() => {
     const existing = resume?.options?.map(item => typeof item === "string" ? item : item.grapheme);
-    if (existing?.length && existing.every(onset => family.includes(onset + mission.rime))) return existing;
+    const savedWord = resume?.optionWord || targets.find(word => !resume?.built?.includes(word));
+    if (savedWord === target && existing?.includes(target.slice(0, -mission.rime.length))
+      && existing.every(onset => family.includes(onset + mission.rime))) return existing;
     const real = [...new Set(family.map(word => word.slice(0, -mission.rime.length)))];
-    const random = state.sessionSeed ? gameRandom(`${state.sessionSeed}:${state.rerollKey || 0}:${round}:onset-bank`) : Math.random;
+    const random = state.sessionSeed ? gameRandom(`${state.sessionSeed}:${state.rerollKey || 0}:${round}:${target}:onset-bank`) : Math.random;
     // Every offered beginning must form an actual word with this rime.
     return shuffle(real, random);
-  }, [family, mission, resume, state.sessionSeed, state.rerollKey, round]);
+  }, [family, target, targets, mission, resume, state.sessionSeed, state.rerollKey, round]);
   const { canHear, replay } = useRecordedPracticeCue(target, isSoundEnabled && !paused, true, ownReplay);
   function join(part) {
     if (paused || busy.current) return;
@@ -58,7 +58,7 @@ export function BlendWorkshopStage({ state, round, setRound, correct, setCorrect
       else { setHeldTarget(""); setOnset(""); busy.current = false; }
     }, LEARNING_PACE.word, () => isSoundEnabled ? speakWord(word) : undefined);
   }
-  useStageSnapshot(() => ({ onset, built, wrong, finished, options, attempts: attempts.current }), onSnapshot);
+  useStageSnapshot(() => ({ onset, built, wrong, finished, options, optionWord: target, attempts: attempts.current }), onSnapshot);
   useResumeTransition(resume?.finished, () => round + 1 >= state.total ? finish(correct) : setRound(round + 1), schedule, LEARNING_PACE.word);
   return <BuildingScene kind="family" difficulty={difficulty} prompt={heldTarget ? `${heldTarget} built!` : "Build the word"} instruction={`Tap a beginning. Keep the ${mission.rime} ending.`} target={target} paused={paused} progress={correct} total={state.total} canHear={canHear} replay={replay} feedback={wrong || (heldTarget ? `${onset} + ${mission.rime} = ${heldTarget}!` : `Which beginning joins ${mission.rime} to match the picture?`)} collection={discovered} solved={Boolean(heldTarget)} mistakes={hintMistakes}>
     {wrong && family.includes(onset + mission.rime) && <div className="pb-family-display">

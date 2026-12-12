@@ -276,12 +276,12 @@ export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders
   if (mode === "rescue") {
     const state = {
       index, planks, resumeSteps, currentSolvedSteps: Math.max(0, planks - resumeSteps), paused: enginePaused, arrivalReady, wrongWord, ownReplay,
-      choose: (word, canReplay) => {
+      choose: (word, canReplay, delivery) => {
         if (busyRef.current || pausedRef.current) return;
         const round = rescue[index];
         if (!round) return;
         if (!responseEvidenceRef.current.firstResponses.some(item => item.round === index)) {
-          recordFirstResponse({ game: "word-rescue", round: index, target: round.word, response: word, correct: word === round.word, practiceOnly: true, independent: false, supportUsed: [canReplay ? "spoken_target" : "word_cue_unavailable"], audioDelivery: canReplay ? "requested" : "not_available", soundEnabled: isSoundEnabled });
+          recordFirstResponse({ game: "word-rescue", round: index, target: round.word, response: word, correct: word === round.word, practiceOnly: true, independent: false, supportUsed: [delivery === "delivered" ? "spoken_target" : canReplay ? "word_cue_pending" : "printed_target"], audioDelivery: delivery || (canReplay ? "requested" : "not_available"), soundEnabled: isSoundEnabled });
         }
         if (word !== round.word) {
           responseAttemptsRef.current.set(index, (responseAttemptsRef.current.get(index) || 0) + 1);
@@ -305,12 +305,12 @@ export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders
   if (mode === "sort") {
     const state = {
       index, wrongBin, motion: sortMotion, paused: enginePaused, arrivalReady, ownReplay,
-      sortItem: bin => {
+      sortItem: (bin, delivery = "not_measured") => {
         if (busyRef.current || sortMotionRef.current || pausedRef.current) return;
         const item = sort.items[index];
         if (!item) return;
         if (!responseEvidenceRef.current.firstResponses.some(entry => entry.round === index)) {
-          recordFirstResponse({ game: "sound-sort-factory", round: index, target: item.word, response: bin, correct: bin === item.bin, practiceOnly: true, independent: false, supportUsed: ["picture_audio_prompt"], audioDelivery: "not_measured", soundEnabled: isSoundEnabled });
+          recordFirstResponse({ game: "sound-sort-factory", round: index, target: item.word, response: bin, correct: bin === item.bin, practiceOnly: true, independent: false, supportUsed: [delivery === "delivered" ? "picture_audio_prompt" : "picture_cue"], audioDelivery: delivery, soundEnabled: isSoundEnabled });
         }
         if (bin !== item.bin) {
           responseAttemptsRef.current.set(index, (responseAttemptsRef.current.get(index) || 0) + 1);
@@ -334,7 +334,7 @@ export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders
       }
     };
     const FactoryStage = stageComponents.sort || FactoryWorldStage;
-    return <FactoryStage sort={sort} state={{ ...state, worldSnapshot: version === 0 ? saved?.worldSnapshot : null, onWorldSnapshot: saveWorldSnapshot, finish: () => { notifyResultReady(total); finish(total); } }} isSoundEnabled={isSoundEnabled} />;
+    return <FactoryStage key={`${version}:${index}`} sort={sort} state={{ ...state, worldSnapshot: version === 0 ? saved?.worldSnapshot : null, onWorldSnapshot: saveWorldSnapshot, finish: () => { notifyResultReady(total); finish(total); } }} isSoundEnabled={isSoundEnabled} />;
   }
 
   const state = {

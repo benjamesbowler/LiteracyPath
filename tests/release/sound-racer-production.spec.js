@@ -62,6 +62,8 @@ test.describe('continuous touch steering and brake',()=>{
   await expect(page.locator('[data-sr=hear-target]')).toBeDisabled();await expect(page.locator('[data-sr=hear-target]')).toHaveAccessibleName(/Sound is off.+Tools/);
   const brake=page.getByRole('button',{name:'Hold to brake',exact:true}),b=await brake.boundingBox(),cdp=await page.context().newCDPSession(page);
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:b.x+b.width/2,y:b.y+b.height/2,id:1}]});await expect(hud).toHaveAttribute('data-sound-racer-braking','true');await page.waitForTimeout(250);await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});await expect(hud).toHaveAttribute('data-sound-racer-braking','false');
+  await page.getByRole('button',{name:'Wait for me'}).tap();
+  await page.waitForFunction(()=>{const s=window.__arcadePreviewSnapshot();return s.readableWords.length===2&&s.speed<.08;});
   const left=page.getByRole('button',{name:'Steer left',exact:true});await left.tap();await page.waitForTimeout(250);expect((await snapshot(page)).hasLaneIntent).toBe(true);await retain(page,info,'touch-controls');
  });
 });

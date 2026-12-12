@@ -40,8 +40,9 @@ Every place also has an optional trail through three or four authored markers.
 Walking through the current marker lights the next one. Find the next trail
 marker offers the same physical route in single legs for motor assistance.
 Reaching the lookout saves one narrative discovery for that place. Partial
-trail progress lasts in the active scene. The lookout and its receipt survive
-re-entry. Trail markers, jumps and landings never record literacy responses or
+trail progress now survives re-entry through ordered narrative discovery
+receipts in the existing learner scope. The final lookout still has its original
+receipt. Each main repair at the Hollow Tree adds a blossom to its garland. Trail markers, jumps and landings never record literacy responses or
 unlock missions. The ground route stays available in both scene qualities.
 
 Space and the on-screen Jump control both launch Bouncy using the same fixed

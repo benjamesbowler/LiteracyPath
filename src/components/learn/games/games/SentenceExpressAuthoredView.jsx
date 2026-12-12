@@ -9,6 +9,49 @@ import { measureSentenceExpressRail } from './sentenceExpressRailGeometry.js';
 const heroes = { meadow: 'bouncy-conductor', dino: 'chompy-conductor', moonwood: 'pip-conductor' };
 const stops = { meadow: 'meadow-stops', dino: 'dino-stops', moonwood: 'moonwood-stops' };
 
+// A new foreground layer continues the station below the wheels on tall
+// screens. The crossing travels with the same paused, reduced-motion-aware
+// journey clock as the stops. No text or interactive elements are painted.
+function paintVerge(ctx,world,width,height,railY,journey,crossing) {
+  const top = railY + 13;
+  if (top >= height) return;
+  const [grass,shade,leaf] = world==='moonwood' ? ['#8268af','#433a73','#382957']
+    : world==='dino' ? ['#e7c674','#af7542','#704027'] : ['#91d930','#549f3b','#266e3c'];
+  ctx.save();
+  ctx.translate(0,top);
+  const h=height-top;
+  const gradient=ctx.createLinearGradient(0,0,0,h);
+  gradient.addColorStop(0,grass); gradient.addColorStop(1,shade);
+  ctx.fillStyle=gradient; ctx.fillRect(0,0,width,h);
+  const offset=journey*width*1.24;
+  for(let i=-16;i<22;i++) {
+    const x=i*104+offset,y=(.18+((i+18)*7%12)/16)*h;
+    ctx.strokeStyle=leaf;ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(x-11,y-6);ctx.quadraticCurveTo(x-2,y-6,x,y);
+    ctx.quadraticCurveTo(x,y-12,x+5,y-12);ctx.moveTo(x+5,y);ctx.quadraticCurveTo(x+9,y-7,x+16,y-7);ctx.stroke();
+    if(i%3===0){
+      for(let j=0;j<5;j++){ctx.fillStyle=i%2?'#ffdae0':'#fff8cf';ctx.beginPath();ctx.arc(x+Math.cos(j*1.257)*5,y-13+Math.sin(j*1.257)*5,4,0,Math.PI*2);ctx.fill();}
+      ctx.fillStyle='#ffa53a';ctx.beginPath();ctx.arc(x,y-13,3,0,Math.PI*2);ctx.fill();
+    }
+  }
+  if(crossing){
+    ctx.translate(width*(.5+(journey-.5)*1.3),0);
+    const span=width*.21;
+    ctx.lineJoin='round';
+    ctx.fillStyle='#51bedc';ctx.strokeStyle='#257c9b';ctx.lineWidth=5;
+    ctx.beginPath();ctx.moveTo(-span,0);ctx.quadraticCurveTo(-span*.85,h*.48,-span*1.55,h+10);
+    ctx.lineTo(span*1.3,h+10);ctx.quadraticCurveTo(span*1.45,h*.45,span,0);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.strokeStyle='#ccf4fa';ctx.lineWidth=4;ctx.lineCap='round';
+    for(let i=0;i<12;i++){const x=span*(-.91+(i*5%14)/8),y=h*(.27+i*.06);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+span*.23,y);ctx.stroke();}
+    ctx.strokeStyle='#5f3524';ctx.lineWidth=4;ctx.fillStyle='#c9894c';
+    ctx.beginPath();ctx.moveTo(-span*1.22,-7);ctx.lineTo(span*1.22,-7);ctx.lineTo(span*1.22,36);
+    ctx.lineTo(span*1.1,36);ctx.lineTo(span*1.1,74);ctx.lineTo(span*.92,74);
+    ctx.bezierCurveTo(span*.68,7,-span*.68,7,-span*.92,74);
+    ctx.lineTo(-span*1.1,74);ctx.lineTo(-span*1.1,36);ctx.lineTo(-span*1.22,36);ctx.closePath();ctx.fill();ctx.stroke();
+  }
+  ctx.restore();
+}
+
 // The train and all choices remain native DOM controls. This view paints the
 // independently owned railway layers and actual conductor/tool contact around
 // that unchanged rail. It never receives an expected sentence or answer.
@@ -58,7 +101,7 @@ export default function SentenceExpressAuthoredView({ stageRef, world, atlases, 
       if (rail?.width && rail.height) {
         resize(rail.width, rail.height);
         const delivery = bank.delivery(), journey = motion.matches ? 0 : Math.max(0, Math.min(1, current.journey || 0));
-        const sceneKey = `${width}:${height}:${rail.railY}:${journey.toFixed(4)}:${current.stopIndex}:${delivery[yardKey]}:${delivery[stop]}`;
+        const sceneKey = `${width}:${height}:${rail.railY}:${current.phase}:${journey.toFixed(4)}:${current.stopIndex}:${delivery[yardKey]}:${delivery[stop]}`;
         if (sceneKey !== backgroundKey) {
           backgroundKey = sceneKey; backContext.clearRect(0, 0, width, height);
           const landscapeHeight = Math.max(120, Math.min(height, rail.railY + 30));
@@ -68,6 +111,9 @@ export default function SentenceExpressAuthoredView({ stageRef, world, atlases, 
             x: -(landscapeWidth - width) * (.28 + journey * .44), y: rail.railY - landscapeScale * yard.height * .79,
             unitScale: landscapeScale
           });
+          if (current.phase === 'depart' && delivery[yardKey] === 'delivered') {
+            paintVerge(backContext,world,width,height,rail.railY,journey,current.crossing);
+          }
           const stopHeight = Math.max(80, Math.min(210, rail.railY - 70));
           const sourceStop = Math.floor(current.stopIndex || 0) % atlases[stop].frames.length;
           bank.draw(backContext, stop, sourceStop, { x: width * .23 - journey * width * 1.05,
@@ -84,7 +130,7 @@ export default function SentenceExpressAuthoredView({ stageRef, world, atlases, 
           ? sentenceExpressCouplingPose(atlases, world, { coupler: rail.contact.rightCoupler,
             railY: rail.railY, mirror: true }) : null;
         const figureHeight = Math.max(78, Math.min(132, rail.railY - 80));
-        const placement = contact?.placement || { x: Math.max(52, Math.min(width - 54, rail.contact?.rightCoupler.x + 52 || width * .82)),
+        const placement = contact?.placement || { x: Math.max(52, Math.min(width - 54, current.phase === "depart" ? width*.87 : rail.contact?.rightCoupler.x + 52 || width * .82)),
           y: rail.railY, height: figureHeight, mirror: true };
         const delivered = selected && bank.draw(actorContext, selected.key, selected.index, placement);
         if (!delivered && delivery[hero] === 'unavailable') drawPhysicalPalFallback(actorContext,

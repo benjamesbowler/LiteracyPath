@@ -42,9 +42,12 @@ export default function RhymePopPresentation({ difficulty = 'easy', sessionSeed 
           <span>{isSoundEnabled ? 'Hear' : hud.target ? 'Named' : 'Name'}</span>
         </button>
         <div><div className="rp-progress" data-child-progress><strong>{hud.stage+1} / {hud.totalStages}</strong><span>Wind {hud.act+1}</span></div>
-          <h2>{hud.celebrating ? hud.target : `Pop every word that rhymes with ${hud.target || 'this'}.`}</h2>
+          <h2>{hud.contrast ? `${hud.contrast.join(' and ')} rhyme!` : hud.celebrating ? hud.target
+            : hud.wrongWord && hud.target ? hud.coach : `Pop every word that rhymes with ${hud.target || 'this'}.`}</h2>
           <div className="rp-family-progress" aria-label={`${hud.accepted} rhymes found of ${hud.totalRhymes}`}>
-            {Array.from({ length: hud.totalRhymes }, (_, index) => <span key={index} className={index < hud.accepted ? 'is-found' : ''} aria-hidden="true" />)}
+            {hud.family.length ? <div className="rp-bunting" aria-label={hud.family.join(', ')}>
+              {hud.family.map(word => <strong key={word}>{word}</strong>)}
+            </div> : Array.from({ length: hud.totalRhymes }, (_, index) => <span key={index} aria-hidden="true" />)}
             <b>{hud.accepted} / {hud.totalRhymes}</b>
           </div>
           {!hud.celebrating && hud.hintMistakes >= 2 && <small role="status" data-rhyme-hint>Say the endings.</small>}

@@ -43,7 +43,7 @@ import {
   stationsForCycle,
   normalizeAdventureStationId,
   buildStationRounds,
-  buildStationVisit,
+  buildStationVisit, adventureLetterApplication,
   wordAudioPath
 } from "./elQuestEngine.js";
 import { resolveAdventureRoundAudio, withAdventureAudioEvidence } from "./adventureRoundAudio.js";
@@ -522,7 +522,7 @@ function ElSkillsQuestSession({
     setCorrectionModel(null);
   }
 
-  const startStation = useCallback((cycle, id) => {
+  const startStation = useCallback((cycle, id, application = null) => {
     if (progressWritesBlockedRef.current) return;
     id = normalizeAdventureStationId(id);
     cancelPendingTransition();
@@ -536,8 +536,9 @@ function ElSkillsQuestSession({
       setProgressReadIssue(resume.responseConflict ? "response_conflict" : "unsupported_version");
       return;
     }
-    const nextSeed = resume?.runSeed || createRunSeed(cycle.id, id);
-    const nextRounds = resume?.rounds || buildStationVisit(cycle, id, { progress: current, seed: nextSeed, ...(!cycleLock.locked ? adventureWordMatchOptions(progressRef.current) : {}) });
+    const apply = !resume && !cycleLock.locked && application?.id === id ? application : null;
+    const nextSeed = resume?.runSeed || apply?.seed || createRunSeed(cycle.id, id);
+    const nextRounds = resume?.rounds || apply?.rounds || buildStationVisit(cycle, id, { progress: current, seed: nextSeed, ...(!cycleLock.locked ? adventureWordMatchOptions(progressRef.current) : {}) });
     const freshRun = resume?.runState || createAdventureRun(nextRounds.length);
     setStationId(id);
     setRounds(nextRounds);
@@ -653,7 +654,10 @@ function ElSkillsQuestSession({
       const nextStation = rounds.at(-1)?.wordMatchNextBoard ? cycleStations.find(st => st.id === "spell")
         : adventureStationContinuation(cycleStations, withStations.cycles[activeCycle.id], doneNow,
           adventureReviewTarget(currentProgress, activeCycle.id)).nextStation;
-      setCelebration({ kind: "station", total, nextStationId: nextStation?.id || null });
+      const application = stationId === 'letters' && !cycleLock.locked
+        ? adventureLetterApplication(activeCycle,rounds,withStations,createRunSeed(activeCycle.id,'apply')) : null;
+      setCelebration({ kind: "station", total, nextStationId: nextStation?.id || null,
+        application: application && !unfinishedAdventureVisit(withStations.learningCheckpoint,activeCycle.id,application.id) ? application : null });
     }
     setStationId(null);
   }
@@ -1342,6 +1346,13 @@ function ElSkillsQuestSession({
               <button className="sbq-ghost-button" type="button" onClick={() => setCelebration(null)}>
                 Stop for now
               </button>
+            )}
+            {!isCycle && celebration.application && (
+              <button className="sbq-ghost-button" type="button" onClick={()=>{
+                const application = celebration.application;
+                setCelebration(null);
+                startStation(activeCycle,application.id,application);
+              }}>Use {celebration.application.letter} in a word</button>
             )}
             {isCycle && celebration.stars === 3 && (
               <button

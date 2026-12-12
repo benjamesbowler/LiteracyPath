@@ -33,7 +33,8 @@ test('SoundKeys keeps prefix on error, free play, key hold, pause, and resume',a
   await page.getByRole('button',{name:'Free play',exact:true}).click();
   await playToken(page,'a'); await playToken(page,'s');
   await expect(page.locator('.soundkeys-token-row .is-filled')).toHaveCount(1);
-  await page.getByRole('button',{name:'Build words',exact:true}).click();
+  await page.getByRole('button',{name:'Words',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Free play',exact:true})).toHaveAttribute('aria-pressed','false');
   await page.keyboard.press('Escape');
   await page.getByRole('button',{name:'Keep playing',exact:true}).click();
   await expect(page.locator('.soundkeys-token-row .is-filled')).toHaveCount(1);
@@ -48,9 +49,18 @@ for(const size of [{width:390,height:844},{width:844,height:390}]) test(`SoundKe
   await page.screenshot({path:info.outputPath('instrument.png')});
 });
 test('SoundKeys resumes the saved final phrase and number keys play digraphs',async({page})=>{
-  await open(page,'hard');
-  await page.evaluate(async()=>{const {saveGameCheckpoint}=await import('/src/utils/learnGamesProgress.js');saveGameCheckpoint('fullscreen-overlay-preview','soundkeys','hard',23,24);});
-  await page.reload();await page.getByRole('button',{name:'Continue',exact:true}).click();
+  // Seed before mounting. A running instrument persists its current phrase
+  // on pagehide and would correctly replace a checkpoint injected mid-play.
+  const fixture = '**/preview/game-overlay.html?keys-fixture=1';
+  await page.route(fixture, route => route.fulfill({ contentType:'text/html', body:'<!doctype html><title>SoundKeys fixture</title>' }));
+  await page.goto('/preview/game-overlay.html?keys-fixture=1');
+  await page.evaluate(async () => {
+    const { saveGameCheckpoint } = await import('/src/utils/learnGamesProgress.js');
+    saveGameCheckpoint('fullscreen-overlay-preview', 'soundkeys', 'hard', 23, 24, 913, 0);
+  });
+  await page.unroute(fixture);
+  await page.goto('/preview/game-overlay.html?game=soundkeys&difficulty=hard&sound=0&music=0');
+  await page.getByRole('button',{name:'Continue',exact:true}).click();
   await expect(page.locator('.sk-stage')).toHaveAttribute('data-round','23');
   const id=await page.locator('.sk-stage').getAttribute('data-target');
   const tokens=await page.evaluate(async id=>(await import('/src/features/soundkeys/content.js')).SOUNDKEY_WORDS.find(w=>w.id===id).tokens,id);

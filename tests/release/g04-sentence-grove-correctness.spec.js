@@ -14,11 +14,17 @@ test('Sentence Grove shows the actual cat and keeps movement live with sound off
   const continueButton=page.getByRole('button',{name:'Continue',exact:true});
   await expect(page.locator('[data-role="picture-image"]').or(continueButton)).toBeVisible();
   if(await continueButton.isVisible())await continueButton.click();
+  // The loading notice is also absent before the scene mounts. Wait for
+  // the actual renderer, including a switch to Canvas during GPU warmup.
+  await expect(page.locator('.sg-clearing')).toContainText('Apple Hill · 0/4');
+  await page.waitForFunction(() => window.__sentenceGroveSnapshot?.()?.graphicsLoading === false, null, {timeout:60000});
+  await expect(page.getByText('Getting your grove ready…',{exact:true})).toBeHidden();
   const picture = page.locator('[data-role="picture-image"]');
   await expect(picture).toHaveAttribute('alt', 'A cat');
   await expect.poll(() => picture.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
   await expect(page.locator('[data-role="display"]')).toHaveText('__ cat sat on the mat.');
   await expect(page.getByText(/Picture cue:/)).toHaveCount(0);
+  await expect.poll(async () => (await snapshot(page)).countdown).toBe(0);
   const before = await snapshot(page);
   await page.keyboard.down('ArrowUp');
   await expect.poll(async () => (await snapshot(page)).player.z).not.toBe(before.player.z);

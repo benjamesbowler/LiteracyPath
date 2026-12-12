@@ -184,7 +184,11 @@ test('wrong spelling contact penalises once, preserves work and guide pauses tra
   await expect(world).toHaveAttribute('data-spelling-step', '1', {
     timeout: 25000
   });
-  const wrong = await page.locator('[data-skate-choice=part]').evaluateAll(ns => ns.find(n => n.dataset.value !== 'a').dataset.value);
+  const flags = page.locator('[data-skate-choice=part]');
+  expect(await flags.evaluateAll(nodes => nodes.every(node => node.textContent.trim() === node.dataset.value))).toBe(true);
+  const lit = (await snapshot(page)).surfaces.rails.map(rail => rail.charge);
+  expect(lit.some(charge => charge > 0)).toBe(true);
+  const wrong = await flags.evaluateAll(ns => ns.find(n => n.dataset.value !== 'a').dataset.value);
   await skate(page, wrong);
   await expect(world).toHaveAttribute('data-language-mistakes', '1', {
     timeout: 25000
@@ -192,6 +196,7 @@ test('wrong spelling contact penalises once, preserves work and guide pauses tra
   await page.waitForTimeout(1700);
   await expect(world).toHaveAttribute('data-language-mistakes', '1');
   await expect(world).toHaveAttribute('data-spelling-step', '1');
+  expect((await snapshot(page)).surfaces.rails.map(rail => rail.charge)).toEqual(lit);
   await skate(page, 'a');
   await page.waitForTimeout(300);
   await openGuide(page);

@@ -50,10 +50,28 @@ async function walkTo(page,x){
   }
   expect(Math.abs((await snapshot(page)).position.x-x)).toBeLessThan(.35);
 }
+// Drive real held keys with a fixed browser clock. Software-rendered frames
+// may take longer to capture than the barrel interval. Keep all hazards live
+// in the simulation, without letting screenshots consume a child's lives.
+async function towerTicks(page, ticks) {
+  for (let frame = 0; frame < ticks; frame++) await page.clock.fastForward(80);
+}
+async function walkScaffold(page, x) {
+  for (let adjustment = 0; adjustment < 6; adjustment++) {
+    const delta = x - (await snapshot(page)).position.x;
+    if (Math.abs(delta) < .35) return;
+    const key = delta > 0 ? 'ArrowRight' : 'ArrowLeft';
+    await page.keyboard.down(key);
+    await towerTicks(page, Math.max(1,Math.round(Math.abs(delta) / (5.2 * .08))));
+    await page.keyboard.up(key);
+  }
+  expect(Math.abs((await snapshot(page)).position.x-x)).toBeLessThan(.35);
+}
 async function climbTo(page,y){
   await page.keyboard.down('ArrowUp');
-  await page.waitForFunction(target=>{const s=window.__arcadePreviewSnapshot?.();return Math.abs(s?.position.y-target)<.005;},y,{timeout:15000});
+  await towerTicks(page,10);
   await page.keyboard.up('ArrowUp');
+  expect((await snapshot(page)).position.y).toBeCloseTo(y,2);
 }
 
 for(const [difficulty,world,hero] of [['easy','meadow','Bouncy'],['medium','dino','Chompy'],['hard','moonwood','Pip']]){
@@ -91,37 +109,39 @@ for(const [name,width,height] of [['phone',390,844],['small-phone',320,568],['sm
 }
 
 test('actual keyboard walking, jumping, scaffold climbing and smashing preserve motor/learning separation',async({page},info)=>{
-  test.setTimeout(70000);await open(page,'easy');
+  test.setTimeout(120000);await open(page,'easy');
+  await page.clock.install({time:new Date('2026-12-12T00:00:00Z')});
+  await page.clock.pauseAt(new Date('2026-12-12T00:01:00Z'));
   await page.screenshot({path:info.outputPath('manual-opening-after-coverage.png')});
   const initial=await snapshot(page);await page.locator('.tower-tumble').focus();
-  await page.keyboard.down('ArrowRight');await page.waitForTimeout(150);await page.keyboard.up('ArrowRight');
+  await page.keyboard.down('ArrowRight');await towerTicks(page,2);await page.keyboard.up('ArrowRight');
   expect((await snapshot(page)).position.x).toBeGreaterThan(initial.position.x+.3);
-  await page.keyboard.press('Space');await expect.poll(async()=>(await snapshot(page)).position.y).toBeGreaterThan(.2);
-  await page.waitForTimeout(1000);
+  await page.keyboard.press('Space');await towerTicks(page,1);expect((await snapshot(page)).position.y).toBeGreaterThan(.2);
+  await towerTicks(page,12);
   // A real ladder, using deliberate movement and E to demolish route walls.
   const ladder=(await snapshot(page)).geometry.ladders[0];
   const wall=(await snapshot(page)).geometry.shortcuts[0];
-  await walkTo(page,wall.x-1);
+  await walkScaffold(page,wall.x-1);
   await page.keyboard.press('e');await expect.poll(async()=>(await snapshot(page)).evidence.motorEvents.shortcuts).toBeGreaterThan(0);
-  await walkTo(page,ladder.x);
+  await walkScaffold(page,ladder.x);
   await climbTo(page,3);
   const before=await snapshot(page);const nearest=before.bricks.filter(b=>Math.abs(b.y-before.position.y)<.9).sort((a,b)=>Math.abs(a.x-before.position.x)-Math.abs(b.x-before.position.x))[0];
   expect(nearest).toBeTruthy();
-  await walkTo(page,nearest.x);
+  await walkScaffold(page,nearest.x);
   await page.keyboard.press('e');await expect.poll(async()=>{const s=await snapshot(page);return s.evidence.firstResponses.length+s.evidence.assistedRetries.length;}).toBeGreaterThan(before.evidence.firstResponses.length+before.evidence.assistedRetries.length);
   expect((await snapshot(page)).evidence.completions.length).toBeLessThanOrEqual(1);
   // A wall between two letter bricks must still be physically demolishable.
   const upperWall=initial.geometry.shortcuts[1],secondLadder=initial.geometry.ladders[1];
-  await walkTo(page,upperWall.x+1);
+  await walkScaffold(page,upperWall.x+1);
   const shortcuts=(await snapshot(page)).evidence.motorEvents.shortcuts;
   await page.keyboard.press('e');await expect.poll(async()=>(await snapshot(page)).evidence.motorEvents.shortcuts).toBeGreaterThan(shortcuts);
-  await walkTo(page,secondLadder.x);
+  await walkScaffold(page,secondLadder.x);
   await climbTo(page,6);
   const thirdLadder=initial.geometry.ladders[2];
-  await walkTo(page,thirdLadder.x);
+  await walkScaffold(page,thirdLadder.x);
   await climbTo(page,9);
   await page.screenshot({path:info.outputPath('manual-upper-scaffold.png')});
-  await page.setViewportSize({width:568,height:320});await page.waitForTimeout(700);
+  await page.setViewportSize({width:568,height:320});await towerTicks(page,9);
   expect((await snapshot(page)).position.y).toBeCloseTo(9,1);
   await page.screenshot({path:info.outputPath('short-landscape-upper-scaffold.png')});
 });
@@ -138,13 +158,14 @@ test('held native movement releases on pointer up and native Jump and Smash rema
 test('two wrong impacts unlock only a partial hint; retries keep geometry, target and shuffled brick order',async({page},info)=>{
   test.setTimeout(50000);await open(page,'medium');await accessible(page);const initial=await snapshot(page),wrong=initial.choices.find(c=>c!==initial.chunks[0]);
   await reach(page,wrong);await expect(page.getByRole('button',{name:'Partial hint',exact:true})).toHaveCount(0);
-  await expect(page.locator('.tower-tumble__status')).toHaveText('That spelling part does not fit here. Listen and try again.');
+  await expect(page.locator('.tower-tumble__status')).toHaveText(`${wrong} does not fit here. Name the picture.`);
   await reach(page,wrong);await page.getByRole('button',{name:'Partial hint',exact:true}).click();
   const current=await snapshot(page);expect(current.mistakes).toBe(2);expect(current.word).toBe(initial.word);expect(current.choices).toEqual(initial.choices);expect(current.geometry).toEqual(initial.geometry);
   await expect(page.locator('.tower-tumble__hint')).not.toHaveText(initial.word);await expect(page.locator('.tower-tumble__hint')).toContainText('*');
   expect(await page.locator('.tower-tumble__hud').innerText()).not.toContain(initial.word);
   await page.screenshot({path:info.outputPath('wrong-response-partial-hint.png')});
   await reach(page,initial.chunks[0]);const repaired=(await snapshot(page)).evidence.assistedRetries.at(-1);expect(repaired.correct).toBe(true);expect(repaired.independentEncodingPractice).toBe(false);expect(repaired.supportReasons).toContain('partial-spelling-hint');
+  await expect.poll(async()=>(await snapshot(page)).animation.liftProgress).toBeCloseTo(1 / initial.chunks.length, 2);
   await page.screenshot({path:info.outputPath('supported-correct-sound.png')});
 });
 

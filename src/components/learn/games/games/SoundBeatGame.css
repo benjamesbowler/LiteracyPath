@@ -52,3 +52,17 @@
 .lg-sound-beat-build button { font:inherit; padding:5px 8px; border:2px solid #3454c8; border-radius:14px;
   background:white; color:#18263e; min-width:56px; min-height:56px; font-weight:800; touch-action:manipulation; }
 @media(min-width:768px) and (min-height:568px){ .lg-sound-beat-build button { min-width:72px; min-height:72px; } }
+
+.lg-sound-beat-assembly { flex-wrap:wrap; }
+.lg-sound-beat-assembly span {
+  background:#deedff; color:#183864; border-bottom:3px solid #4464a2;
+  min-width:1.55em; border-radius:8px; padding:2px 5px; font-weight:800;
+}
+.lg-sound-beat-assembly span[aria-current] { color:#173579; background:#fff2b4; border-color:#ba7124; }
+.lg-sound-beat-assembly span[aria-current] ~ span { background:#e7e9ee; border-color:#8794a8; }
+.lg-sound-beat-build .lg-sound-beat-parts button { box-shadow:0 4px 0 #344d8d; }
+.lg-sound-beat-build button:focus-visible { outline:3px solid #284777; outline-offset:3px; }
+@media(max-height:420px) {
+  .lg-sound-beat-build:not([hidden]) { gap:5px; font-size:16px; }
+  .lg-sound-beat-build img { width:44px; height:44px; }
+}

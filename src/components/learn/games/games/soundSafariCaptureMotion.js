@@ -1,5 +1,6 @@
 const clamp = value => Math.max(0, Math.min(1, value));
-const collectSeconds = .38, releaseSeconds = .62;
+export const SAFARI_CATCH_SECONDS = .38;
+const collectSeconds = SAFARI_CATCH_SECONDS, releaseSeconds = .62;
 const point = value => value && Number.isFinite(value.x) && Number.isFinite(value.y);
 
 export function soundSafariGuideSlot(slot, slotCount, width, height) {
@@ -24,7 +25,7 @@ export function createSoundSafariCaptureMotion() {
         || ![width, height, radius].every(value => Number.isFinite(value) && value > 0)) return false;
       if (flights.size >= 16) return false;
       flights.set(id, { id, roundId, slot, slotCount,
-        critter: { type: critter?.type || 0, phase: critter?.phase || 0, vx: critter?.vx || 0,
+        critter: { label: critter?.label, type: critter?.type || 0, phase: critter?.phase || 0, vx: critter?.vx || 0,
           color: critter?.color || 0, spriteFrame: critter?.spriteFrame || 0 },
         from: { x: centre.x / width, y: centre.y / height }, radius: radius / Math.min(width, height),
         age: 0, releaseAge: null, releaseAt: null, releasing: false });

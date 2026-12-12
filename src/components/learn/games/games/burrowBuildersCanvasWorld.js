@@ -1,7 +1,7 @@
 import { bindBurrowTap } from './burrowPointerInput.js';
 import { createBurrowPreview } from './burrowPresentation.js';
 import { createArcadeRenderGate } from '../shared/arcadeFramePolicy.js';
-import { effectiveBurrowTerrain, terrainAt, walkingHeight, burrowWaterCells, burrowShelteredBeds, BUILD_SUPPLY_PILES } from '../../../../utils/burrowBuildersRules.js';
+import { effectiveBurrowTerrain, terrainAt, walkingHeight, burrowWaterCells, burrowSeedBeds, burrowShelteredBeds, BUILD_SUPPLY_PILES } from '../../../../utils/burrowBuildersRules.js';
 import { physicalThemeForDifficulty } from '../shared/physicalArcadeThemes.js';
 import { drawPhysicalPalArt, physicalPalFrame, preloadPhysicalPalArt, physicalPalArtDelivery } from '../shared/physicalPalArt.js';
 
@@ -148,6 +148,26 @@ export function createBurrowCanvasWorld(mount, { state, api, diagnostics, reduce
         }
       }
     }, { left: 0, top: 0, right: width, bottom: height });
+    for (const bed of burrowSeedBeds(world)) {
+      const x=bed.x-5,z=bed.z-5;
+      add(key+':sprouts:'+x+':'+z+':'+bed.wet,x,z,draw=>{
+        const bank = project(x,.03,z);
+        draw.fillStyle = '#9a5531';
+        draw.beginPath(); draw.ellipse(bank.x,bank.y,p.scale*.33,p.scale*.18,0,0,Math.PI*2); draw.fill();
+        for (const offset of [-.19,0,.19]) {
+          const q=project(x+offset,bed.wet?.31:.07,z);
+          if (bed.wet) {
+            draw.strokeStyle='#33682f'; draw.lineWidth=Math.max(1,p.scale*.05);
+            draw.beginPath(); draw.moveTo(q.x,bank.y); draw.lineTo(q.x,q.y); draw.stroke();
+            for (const side of [-1,1]) {
+              draw.fillStyle='#65a831'; draw.beginPath();
+              draw.ellipse(q.x+side*.052*p.scale,q.y+p.scale*.12,p.scale*.09,p.scale*.04,-side*.65,0,Math.PI*2); draw.fill();
+            }
+          }
+          draw.fillStyle=bed.wet?'#ffb72f':'#f6dda9'; draw.beginPath(); draw.arc(q.x,q.y,p.scale*(bed.wet?.085:.04),0,Math.PI*2); draw.fill();
+        }
+      },boundsFor(p,x,0,z,.46,.58),used);
+    }
     const dry = burrowShelteredBeds(world);
     for (const block of world.blocks) {
       const id = `${key}:part:${block.x}:${block.z}:${block.y}:${block.type}:${block.rotation}:${Math.round((block.growth || 0) * 12)}:${dry.some(b => b.x === block.x && b.z === block.z && b.y === block.y)}`;

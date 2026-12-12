@@ -139,6 +139,7 @@ export function ArcadePracticeGame({
     setDiscoveries(current => [...current, item]);
   }
 
+  const { family: familyBuilder, sentence: sentenceBuilder, quiz: quizBuilder } = roundBuilders;
   const gameState = useMemo(() => {
     if (version === 0 && saved) return saved.gameState;
     // Restart increments version purely to re-roll random word/order choices.
@@ -147,14 +148,15 @@ export function ArcadePracticeGame({
     if (mode === "memory") return withReroll(memoryBoards(difficulty, sessionSeed ? gameRandom(`${sessionSeed}:${version}`) : Math.random, firstMemoryBoard));
 
     if (mode === "family") {
-      const missions = (roundBuilders.family || buildBlendMissions)(difficulty, sessionSeed ? gameRandom(`${sessionSeed}:${version}`) : Math.random);
+      const missions = (familyBuilder || buildBlendMissions)(difficulty, sessionSeed ? gameRandom(`${sessionSeed}:${version}`) : Math.random);
       return withReroll({ missions, total: missions.length });
     }
 
-    if (mode === "sentence") return withReroll((roundBuilders.sentence || sentencePractice)(difficulty, totalRounds, sessionSeed ? gameRandom(`${sessionSeed}:${version}`) : Math.random));
+    if (mode === "sentence") return withReroll((sentenceBuilder || sentencePractice)(difficulty, totalRounds, sessionSeed ? gameRandom(`${sessionSeed}:${version}`) : Math.random));
 
     if (mode === "quiz") {
-      const source = SENTENCE_FIX[difficulty] || SENTENCE_FIX.easy;
+      const authored = SENTENCE_FIX[difficulty] || SENTENCE_FIX.easy;
+      const source = quizBuilder ? quizBuilder(authored) : authored;
       return withReroll({ fixes: shuffle(source, sessionSeed ? gameRandom(`${sessionSeed}:${version}`) : Math.random).slice(0, totalRounds) });
     }
 
@@ -168,7 +170,7 @@ export function ArcadePracticeGame({
     }
 
     return withReroll({ words: pickWords(difficulty, totalRounds) });
-  }, [difficulty, mode, totalRounds, version, saved, sessionSeed, firstMemoryBoard, roundBuilders.family, roundBuilders.sentence]);
+  }, [difficulty, mode, totalRounds, version, saved, sessionSeed, firstMemoryBoard, familyBuilder, sentenceBuilder, quizBuilder]);
 
   useLayoutEffect(() => {
     saveStateRef.current = { gameState, round, score, correct, streak, wrongs: wrongsRef.current, evidence: responseEvidenceRef.current, discoveries, stage: stageSnapshotRef.current, modelNext, acceptedReceipts: acceptedReceiptsRef.current };

@@ -5,7 +5,7 @@ import { beginCampaignMission, restartCampaignMission, updateCampaignCheckpoint,
 import { recordTaught } from '../v3/engine/progress.js';
 import { MECHANICS } from '../v3/engine/challenges.js';
 import { getCampaignWorldLayout } from './campaignWorldLayouts.js';
-import { CAMPAIGN_TRAIL_ID, getCampaignTrail } from './campaignWorldTrails.js';
+import { CAMPAIGN_TRAIL_ID, getCampaignTrail, campaignTrailProgress } from './campaignWorldTrails.js';
 
 export const ROUND_CAMPAIGN = Object.freeze({ version: CAMPAIGN_VERSION, stages: CAMPAIGN_STAGES, missions: CAMPAIGN_MISSIONS });
 export function currentCampaignCheckpoint(progress) {
@@ -27,8 +27,11 @@ export function enterCampaignStage(progress, stageId, now) {
 export function recordRoundedDiscovery(progress, event, now) {
   if (!progress || !isCampaignStageUnlocked(progress, event?.stageId, ROUND_CAMPAIGN)) return progress;
   const layout = getCampaignWorldLayout(event.stageId);
+  const trail = getCampaignTrail(layout);
+  const ids = Object.values(progress.campaign.gameDiscoveries || {}).filter(item=>item.stageId===event.stageId).map(item=>item.id);
+  const nextMark = trail && campaignTrailProgress(trail,ids)+1;
   const authored = event.kind === CAMPAIGN_TRAIL_ID
-    ? getCampaignTrail(layout)?.id === event.id
+    ? trail && (trail.id === event.id || (nextMark < trail.checkpoints.length && event.id === trail.id+'-'+nextMark))
     : layout?.discoveries.some(item => item.id === event.id && item.kind === event.kind);
   if (!authored) return progress;
   const id = `${event.stageId}:${event.id}`;

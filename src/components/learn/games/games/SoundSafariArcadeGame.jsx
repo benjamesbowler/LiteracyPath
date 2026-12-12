@@ -42,7 +42,7 @@ import {
 } from "../shared/canvasUtils.js";
 import { laneDirectionForKey, verticalDirectionForKey } from "../shared/premiumGameStandard.js";
 import { advanceSoundSafariWorld, createSoundSafariStepper, releaseSoundSafariNetInput } from "./soundSafariSimulation.js";
-import { createSoundSafariCaptureMotion, soundSafariGuideSlot } from './soundSafariCaptureMotion.js';
+import { SAFARI_CATCH_SECONDS, createSoundSafariCaptureMotion, soundSafariGuideSlot } from './soundSafariCaptureMotion.js';
 import { SOUND_SAFARI_ATLASES, SOUND_SAFARI_HORIZONS, SOUND_SAFARI_HORIZON_SIZES } from "./soundSafariArt.generated.js";
 import { createSoundSafariAuthoredView } from "./soundSafariAuthoredView.js";
 import { buildSoundSafariRounds, commitSoundSafariCapture, newSoundSafariEvidence, soundSafariChoiceSoundKey, requestSoundSafariWordReplay, SOUND_SAFARI_CONSTRUCT } from "./soundSafariLearning.js";
@@ -698,11 +698,21 @@ function drawSoundSlots(ctx, task, theme, w, h) {
   }
 }
 
-function drawFieldGuide(ctx, task, theme, w, h, showNeeded, coach = "") {
+const safariPictureClues = {
+  big: 'The opposite of small', wet: 'The opposite of dry', red: 'What colour?', run: 'Move fast on foot',
+  crisp: 'Crunchy snack', green: 'What colour?', track: 'A path for racing', bright: 'Full of light',
+  three: 'How many?', ten: 'How many?', prize: 'Win this in a race', float: 'Stay on the surface',
+  sunlight: 'Daylight', meadow: 'A grassy field', river: 'A wide waterway', silver: 'A shiny grey metal',
+  dark: 'The lights are out', glow: 'Give off soft light', thunder: 'A storm makes this noise',
+  glimmer: 'A faint sparkle', sunshine: 'Warm rays', glowing: 'Giving off soft light', shining: 'Giving off bright light'
+};
+
+function drawFieldGuide(ctx, task, theme, w, h, showNeeded, coach = "", muted = false) {
   const box = fieldGuideReplayBox(w, h);
   psxPanel(ctx, box.x, box.y, box.w, box.h, "rgba(255,249,224,.97)", "#929DAF", 14);
   const label = "Build the word";
-  const caption = h < 360 && coach ? coach : showNeeded ? `Hint: ${phonicsTargetHint(task.item.word, task.attempts)}` : "";
+  const clue = muted ? safariPictureClues[task.item.word] || 'Name the picture.' : '';
+  const caption = h < 360 && coach ? coach : showNeeded ? `Hint: ${phonicsTargetHint(task.item.word, task.attempts)}` : clue;
   const picture = task.picture;
   if (picture?.complete && picture.naturalWidth) {
     const size = Math.min(80, box.h + 6);
@@ -1095,6 +1105,10 @@ function drawSafari(ctx, state, config, theme, images, w, h, blenderWorld, reduc
       }
     }
     ctx.restore();
+    if (flight.phase === 'collect' && flight.critter.label) {
+      const width = Math.max(52, 20 + String(flight.critter.label).length * 20);
+      drawSoundPlaque(ctx, flight.critter.label, flight.x - width / 2, flight.y - 21, width, 42, theme, true, state.time);
+    }
   }
   for (const critter of [...state.critters].sort((a, b) => (a.hitY || a.y) - (b.hitY || b.y))) {
     if (critter.hidden) continue;
@@ -1125,7 +1139,7 @@ function drawSafari(ctx, state, config, theme, images, w, h, blenderWorld, reduc
     drawSoundPlaque(ctx, String(critter.label), x, y, width, height, theme, false, state.time);
   }
   drawSoundSlots(ctx, task, theme, w, h);
-  drawFieldGuide(ctx, task, theme, w, h, showHint, state.coachT ? state.coachText : "");
+  drawFieldGuide(ctx, task, theme, w, h, showHint, state.coachT ? state.coachText : "", state.muted);
   if (state.judgementT > 0) {
     const p = clamp(state.judgementT / 0.72, 0, 1);
     const color = state.judgement === "CAUGHT" ? theme.accent : "#ff9aa8";
@@ -1282,6 +1296,12 @@ function startSoundSafariArcadeGame(mount, options) {
 
   function syncNativeChoices() {
     replayButton.disabled = !soundAllowed() || state.paused || state.ended;
+    const replay = soundAllowed() ? 'Hear' : 'Off';
+    if (replayLabel.textContent !== replay) {
+      replayLabel.textContent = replay;
+      replayButton.style.opacity = soundAllowed() ? '1' : '.65';
+      replayButton.setAttribute('aria-label', soundAllowed() ? 'Hear the word' : 'Sound off');
+    }
     for (const [critter, button] of choiceButtons) {
       if (!state.critters.includes(critter)) { button.remove(); choiceButtons.delete(critter); }
     }
@@ -1400,7 +1420,7 @@ function startSoundSafariArcadeGame(mount, options) {
     const task = state.currentTask;
     if (!task || w < 10 || h < 10 || state.pendingAdvance) return;
     const round = learningRounds.find(item => item.stage === state.stage && item.wordSlot === state.taskIndex);
-    state.critters = createSoundSafariCritters(round, { difficulty: options.difficulty,
+    state.critters = createSoundSafariCritters(round, { difficulty: options.difficulty, world: state.level?.world,
       unitSlot: task.index, waveSeed: state.waveSeed, width: w, height: h });
   }
 
@@ -1592,6 +1612,7 @@ function startSoundSafariArcadeGame(mount, options) {
       // Medium/hard: naming the next grapheme here would undo the concealment
       // (attempts resets on each catch), so coach without revealing it.
       setCoach("Caught! Which sound is next?");
+      state.perchT = SAFARI_CATCH_SECONDS;
       state.waveSeed += 1;
       setupCritters();
     }
@@ -1665,6 +1686,7 @@ function startSoundSafariArcadeGame(mount, options) {
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const activeTheme = theme();
+    state.muted = !soundAllowed();
     if (state.currentTask) state.currentTask.picture = cue.picture;
     const bg = images.backgrounds[state.level?.world] || images.backgrounds.meadow;
     state.backgroundReady = authoredView.drawBackground(ctx, state.level?.world || "meadow", w, h)

@@ -147,7 +147,7 @@ function bounceLetterLeapSpring(player, spring, ground, previousFeet) {
   return true;
 }
 
-function buildLetterLeapTrail(x, ground, stage, encounter, world) {
+function buildLetterLeapTrail(x, ground, stage, encounter, world, returnTrip = false) {
   const plats = [], pits = [], springs = [], coins = [], blocks = [];
   const worldOffset = { meadow: 0, dino: 2, moonwood: 4 }[world] || 0;
   const sections = [];
@@ -171,7 +171,14 @@ function buildLetterLeapTrail(x, ground, stage, encounter, world) {
       plats.push(p);
       coins.push({ x: p.x + w / 2, y: p.y - 26, taken: false });
     };
-    if (kind === 0) {
+    if (returnTrip && room === 0 && encounter % 3 === 0) {
+      // Running into the spring reaches the canopy. Jump over it onto the
+      // low steps for a gentler descent. Both routes end before the same bank.
+      sections.at(-1).splitPath = true;
+      springs.push({ x: left + 80, press: 0 });
+      shelf(140, 202, 114); shelf(285, 178, 96);
+      shelf(112, 86, 106); shelf(218, 60, 96); shelf(314, 34, 90);
+    } else if (kind === 0) {
       springs.push({ x: left + 70, press: 0 });
       shelf(138, 150, 128); shelf(296, 222, 110); shelf(392, 104, 64);
     } else if (kind === 1) {
@@ -343,7 +350,12 @@ function startGame(mount, opts) {
     elHear.dataset.cuePosition = shortLandscape ? 'rail' : 'panel';
   };
   layoutCueMedia();
-  function updateCoins() { if (elCoins) elCoins.textContent = "Coins x" + coins + (starTokens ? "  Stars x" + starTokens : ""); }
+  let coinDisplayT = 0;
+  function updateCoins(show = true) {
+    elCoins.textContent = "Coins ×" + coins + (starTokens ? "  Stars ×" + starTokens : "");
+    coinDisplayT = show ? 1.2 : 0;
+    elCoins.hidden = !show;
+  }
 
   const padWrap = document.createElement("div");
   padWrap.style.cssText = "position:absolute;inset:0;z-index:6;pointer-events:none";
@@ -531,7 +543,7 @@ function startGame(mount, opts) {
 
   function shuffleArr(a, random = Math.random) { for (let i = a.length - 1; i > 0; i -= 1) { const j = Math.floor(random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-  function makeLevel(levelWords, worldKey, levelIndex, route = 0, random = Math.random, layoutWidth = W) {
+  function makeLevel(levelWords, worldKey, levelIndex, route = 0, random = Math.random, layoutWidth = W, returnTrip = false) {
     const plats = [], bubbles = [], blocks = [], pickups = [], letterX = [];
     const pits = [], foes = [], trailSprings = [], trailCoins = [], sections = [];
     const bump = { meadow: 0, dino: 2, moonwood: 4 }[worldKey] || 0;
@@ -567,7 +579,7 @@ function startGame(mount, opts) {
           });
         }
         letterX.push(cx, cx + 170); cx += SEG;
-        const trail = buildLetterLeapTrail(cx, groundY(), levelIndex + route, bubbles.length / 2 - 1, worldKey);
+        const trail = buildLetterLeapTrail(cx, groundY(), levelIndex + route, bubbles.length / 2 - 1, worldKey, returnTrip);
         plats.push(...trail.plats); pits.push(...trail.pits); blocks.push(...trail.blocks);
         trailSprings.push(...trail.springs); trailCoins.push(...trail.coins);
         sections.push(...trail.sections);
@@ -672,7 +684,8 @@ function startGame(mount, opts) {
     wIx = held?.index || 0; word = words[wIx] || ""; nextIx = held?.slot || 0;
     wordTransitionT = 0;
     worldLayoutWidth = held?.world?.layoutWidth || W;
-    level = makeLevel(words, world, stageIdx, opts.journey?.route || 0, gameRandom(`${opts.sessionSeed}:stage:${stageIdx}:leg:${legIx}`), worldLayoutWidth);
+    level = makeLevel(words, world, stageIdx, opts.journey?.route || 0, gameRandom(`${opts.sessionSeed}:stage:${stageIdx}:leg:${legIx}`), worldLayoutWidth,
+      opts.journey?.returnJourney && (!held || held.world?.level?.sections?.[0]?.splitPath === true));
     player = { x: 70, y: groundY() - 46, w: 32, h: 46, vx: 0, vy: 0, onGround: true, face: 1, anim: 0, spawnX: 70, squash: 0 };
     hearts = 3; cam = 0; camY = 0; invuln = 0; particles = []; foeImpacts = [];
     const restored = held ? restoreLetterLeapWorld(level, held.world, groundY(), rounds.filter(round => round.stage === stageIdx && round.leg === legIx), evidence) : null;
@@ -694,7 +707,7 @@ function startGame(mount, opts) {
     phase = held?.phase || 'playing';
     running = !paused;
     cue.reset(currentRound());
-    renderWord(); updateHearts(); updateCoins();
+    renderWord(); updateHearts(); updateCoins(false);
     opts.onSessionStart?.();
     opts.onScoreUpdate?.(score);
     opts.onProgressUpdate && opts.onProgressUpdate(wordsDoneGlobal, totalWords);
@@ -736,7 +749,7 @@ function startGame(mount, opts) {
       const sentenceWords = legs?.[legIx] || [];
       elLab.textContent = letterLeapSentenceCue(sentenceWords, wIx) || 'Build the sentence';
     } else {
-      elLab.textContent = "Choose letter " + (nextIx + 1) + " of " + word.length + " · word " + (wIx + 1) + " of " + words.length;
+      elLab.textContent = "Choose letter " + (nextIx + 1) + " of " + word.length;
     }
     syncHearControl();
   }
@@ -815,7 +828,7 @@ function startGame(mount, opts) {
     phase = 'playing';
     wordTransitionT = 0;
     worldLayoutWidth = W;
-    level = makeLevel(words, world, stageIdx, opts.journey?.route || 0, gameRandom(`${opts.sessionSeed}:stage:${stageIdx}:leg:${legIx}`));
+    level = makeLevel(words, world, stageIdx, opts.journey?.route || 0, gameRandom(`${opts.sessionSeed}:stage:${stageIdx}:leg:${legIx}`), W, opts.journey?.returnJourney);
     player.x = 70; player.y = groundY() - 46; player.vx = 0; player.vy = 0; player.spawnX = 70; player.feedbackTime = 0; cam = 0;
     sfx(playTapSound);
     cue.reset(currentRound()); renderWord(); persist(); speakTarget();
@@ -1095,7 +1108,9 @@ function startGame(mount, opts) {
       sp.press = Math.max(0, sp.press - dt);
       if (bounceLetterLeapSpring(p, sp, groundY(), previousFeet)) { coyoteT = 0; evidence.motorEvents.springs++; sfx(playWhoosh); }
     }
+    if (coinDisplayT > 0 && (coinDisplayT -= dt) <= 0) elCoins.hidden = true;
     if (p.onGround && wasAir) {
+      if (coins || starTokens) updateCoins();
       p.squash = 0.35;
       for (let i = 0; i < 6; i += 1) particles.push({ x: p.x + (Math.random() - 0.5) * 20, y: p.y + p.h / 2 - 2, vx: (Math.random() - 0.5) * 4, vy: -Math.random() * 1.5, life: 0.5, c: "#cfc9bd" });
     }
@@ -1127,7 +1142,7 @@ function startGame(mount, opts) {
             ...(wrongCounts[round.roundId] >= 2 ? ['partial-spelling-hint'] : [])])];
           wrongHits += 1; // literacy mistakes — the ONLY mistakes the star rubric sees
           burst(b.x, b.y, "#ff7a66"); sfx(playSoftBuzz);
-          const tip = canHearTarget() ? 'Try again. Tap Hear.' : 'Try another letter.';
+          const tip = canHearTarget() ? `${b.ch}? Tap Hear.` : `${b.ch} does not fit here.`;
           addFloat(b.x, b.y - 26, tip); // teach, don't punish: no heart lost
           renderWord(); persist(); speakTarget();
         }

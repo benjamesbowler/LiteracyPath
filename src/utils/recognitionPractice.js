@@ -42,17 +42,17 @@ export function sightWordPool(difficulty = "easy") {
     .map(word => word === 'i' ? 'I' : word);
 }
 
-export function hfwOptions(target, pool, random = Math.random) {
+export function hfwOptions(target, pool, random = Math.random, foilCount = 5) {
   const normalized = target.toLowerCase();
   const ambiguous = new Set(SAME_SPOKEN_WORD.filter(group => group.includes(normalized)).flat());
   const neighbours = new Set(WORD_NEIGHBOURS.filter(group => group.includes(normalized)).flat());
   const candidates = shuffled([...new Set(pool)], random)
-    .filter(word => word !== target && !ambiguous.has(word.toLowerCase()));
+    .filter(word => word.toLowerCase() !== normalized && !ambiguous.has(word.toLowerCase()));
   candidates.sort((a, b) => {
     const rank = word => neighbours.has(word.toLowerCase()) ? 0 : word[0] === target[0] ? 1 : Math.abs(word.length - target.length) <= 1 ? 2 : 3;
     return rank(a) - rank(b);
   });
-  return shuffled([target, ...candidates.slice(0, 5)], random);
+  return shuffled([target, ...candidates.slice(0, foilCount)], random);
 }
 
 const COLLECTION_OBJECTS = ["cat", "bat", "fan", "hat", "tree", "flag", "frog", "lamp", "fish", "train"];

@@ -152,7 +152,60 @@ for (const example of examples) {
     phrases.get(key).push(example);
   }
 }
-export function wordMatchExample(word, board = 0) {
+// Preserve the curriculum word on its own board. Prefer a full recorded
+// example, then a phrase made of available individual words.
+const extraPhrases = [
+  "It is time", "a big sound", "show me", "make a form", "a small cat", "read a book",
+  "my world", "we begin", "how far", "my family", "what color", "two birds", "in space",
+  "against the wall", "a farm", "wait for me", "a strong wind", "the ocean", "a noun",
+  "six cats", "a heavy bag", "a test", "a simple word", "a sign", "speak up", "solve it",
+  "the result", "a bright star", "a scale", "natural light", "a food fight", "a single tree",
+  "take control", "a stick", "my team", "the cost", "it is mine", "it can fit",
+  "I would rather walk", "blow it", "the wrong way", "the score", "a Greek ship"
+];
+for (const phrase of extraPhrases) for (const word of phrase.split(" ")) {
+  const list=phrases.get(word.toLowerCase());
+  if (list && !list.includes(phrase)) list.push(phrase);
+}
+
+export function wordMatchExample(word, board = 0, canSpeak = null) {
   const options = phrases.get(word.toLowerCase());
-  return options ? options[board % options.length] : "";
+  if (!options) return "";
+  const spoken = canSpeak && options.filter(line => line.split(" ").every(canSpeak));
+  const pool = spoken?.length ? spoken : options.filter(line => line.split(" ").length === 2);
+  return pool[board % pool.length];
+}
+
+// Whole recordings already used by the Phonics games, Meadow Pals stories
+// and guided books. No assessment-only passages or synthetic speech.
+const readAloud = [
+  "Walk, don't run.", "During assembly", "Woolly can't sleep.", "Old in age",
+  "Full of energy", "Trumpets are brass instruments.", "A glass case",
+  "Wrong turns can lead to good discoveries.", "Five pounds", "The pots are broken.",
+  "Blocking trouble can also block friendship.", "Whose tree gives the most fruit?",
+  "He was the captain.", "The history of real aeroplanes", "Send them home.",
+  "In the lost property box", "Secrets keep you company.", "Pieces of cotton",
+  "I am Sam. I am Pam.", "I see a big dog.", "The sun is up.", "Oh! An egg!", "Go and look.",
+  "This is Bob.", "Both of them are happy.", "Go into the cave.", "It had no sleeves.",
+  "It was so loud.", "Do it again.", "My dog can dig.", "We went to the shop.",
+  '"Can I hug you?" said Cuddly.', "He will not stop.", "The museum was free that day.",
+  "Watch me first.", "She is very happy.", "Who are you?", "Sweet as honey.", "Ask for help.",
+  "No eating or drinking.", "Let her finish.", "Bob has his bag.", "Go with Shy.",
+  "We drink water.", "Fruits are good to eat.", "Eat them all.", "They went home.",
+  "Shy and Cuddly find each other.", "Wave a little.", "Shy waves from up high.",
+  "I have two ears.", "Grandad reads about kites.", "Hold it out.", "Put it down.",
+  "Water can be ice.", "Get the map.", "Sit very still.", "What a fun day!",
+  "When does the hamster run?", "Pip goes first.", "Brave fell off.", "Which way now?",
+  "Say thank you.", "A pal walks by.", "Why did the bike get rusty?", "Our senses help us explore.",
+  "The sun helps us grow.", "We sleep at night.", "Can you see the sun?", "I see a red bus.",
+  "The cat sat on the mat.", "The hen is in the pen.", "The pig is in the mud.", "The fox sat in the box.",
+  "Is the bug on the rug?", "We can hop and run.", "Where is my hat?",
+  "The frog can jump high.", "The stars shine at night.", "The king wears a gold ring.",
+  "The ship sails on the sea.", "Can the crab swim fast?", "They went to the park."
+];
+
+export function wordMatchRecording(word, board = 0) {
+  const key = word.toLowerCase();
+  const options = readAloud.filter(line => line.toLowerCase().split(/[^a-z']+/).includes(key));
+  return options.length ? options[board % options.length] : "";
 }
