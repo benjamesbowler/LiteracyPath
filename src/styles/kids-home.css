@@ -268,7 +268,7 @@
 
 /* At enlarged text sizes, let each row grow with its longest label. Keep
    the pictures, replay buttons and navigation separate from the text. */
-.kg-viewport .kg-stage[data-layout="catalogue"]:has(.kg-home[data-large-labels]) { --kg-header-height: 88px; }
+.kg-stage:has(.kg-home[data-large-labels]) > .kg-header { --kg-header-height: 88px; }
 .kg-stage .kg-home[data-large-labels] { overflow-y: auto; }
 .kg-stage .kg-home[data-large-labels] .kg-home-explore { flex: none; }
 .kg-stage .kg-home[data-large-labels] .kg-home-doors {
