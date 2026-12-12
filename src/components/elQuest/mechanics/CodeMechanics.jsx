@@ -1,5 +1,6 @@
 import ActivityButton from '../../ActivityButton.jsx';
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { LetterNameReplay } from "../../learning/letterNameReplay.js";
 import { isAdventureContextSpellingRound, isAdventureEndingSpellingRound } from "../adventureRoundModel.js";
 import { feedbackForOutcome } from "../adventureRunState.js";
 import {
@@ -34,6 +35,7 @@ export function LetterPressMechanic({
   onCommit,
   reducedMotion
 }) {
+  const nameReplay = useContext(LetterNameReplay);
   const [pressState, setPressState] = useRoundState(round, createLetterPressState);
 
   function handlePress(choice) {
@@ -51,6 +53,7 @@ export function LetterPressMechanic({
       aria-label="Letter Press"
     >
       <div className="am-letter-press-signs" aria-label="Letter pair signs">
+        {nameReplay}
         <div
           className="am-code-sign-slot"
           data-slot-state={pressState.paired ? "paired" : "model"}

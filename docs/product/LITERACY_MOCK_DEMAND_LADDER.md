@@ -1,5 +1,14 @@
 # Adaptive Literacy Test: actual task demand
 
+## V18 follow-up
+
+V18 retains the V17 pacing and adds a stop before a fourth consecutive
+independent miss on one operation at the same step above the floor.
+The report keeps the actual observations and describes teacher follow-up.
+It awards no lower-step success, placement or mastery. The writing edits
+test the boundary from the other side by locating the first word of the
+second thought. The child must keep any dependent clause with its main clause.
+
 ## Area returns in V17
 
 The V16 estimate still guides the whole sitting. Two independent misses

@@ -286,7 +286,7 @@ for (const fixture of [
     if (fixture.expectedMode === "assessment") {
       const started = await saved(page);
       expect(started.frozenPracticeSeconds).toBeGreaterThanOrEqual(1800);
-      expect(started.checkSample).toMatchObject({ version: 1, seed: `${seed}:assessment` });
+      expect(started.checkSample).toMatchObject({ version: 2, seed: `${seed}:assessment` });
       expect(started.checkSample.keys).toEqual([...new Set(started.practiceRecords.map(item => item.semanticKey))]);
       const planned = buildCyclePlan(cycle, started.checkSample.seed, 0, true, started).rounds;
       await page.reload();
@@ -607,7 +607,7 @@ createRoot(document.getElementById('root')).render(React.createElement(CyclePrac
   await expect(panel).toBeVisible();
   const repeated = pending.questionRecords.filter(row => row.evidence.practiceComparison === "repeated" && row.responseStatus === "correct");
   expect(repeated.length).toBeGreaterThan(0);
-  await expect(panel).toContainText("Words from practice · " + repeated.length + " of " + repeated.length + " correct");
+  await expect(panel).toContainText("Words or tasks from practice · " + repeated.length + " of " + repeated.length + " correct");
 });
 
 for (const mode of ['practice', 'assessment']) {
@@ -699,5 +699,36 @@ test("a future check sample is preserved byte for byte through pagehide and relo
     await expect(page.getByRole("heading", {name:"Your saved practice needs an update"})).toBeVisible();
     await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
     expect(await page.evaluate(key => localStorage.getItem(key),key)).toBe(original);
+  }
+});
+
+test("whole-class copying and listening replay the sentence, word and full question independently", async ({ page }, info) => {
+  await audioDouble(page);
+  await page.addInitScript(() => Object.defineProperty(crypto, "randomUUID", {value: () => "cycle-clips"}));
+  await page.goto("/preview/teacher-a11y.html?surface=resources");
+  await page.getByRole("button", {name: "Open Cycles practice", exact: true}).click();
+  await page.getByRole("combobox", {name: "Cycle", exact: true}).selectOption(cycle.id);
+  const classPlan = buildCyclePlan(cycle, "class-practice:cycle-clips").rounds;
+  const heard = () => page.evaluate(() => window.__cycleAudio.played.map(({src}) => new URL(src, location.href).pathname));
+  for (const activity of ["letterMatch", "wordBuild"]) {
+    const rounds = classPlan.filter(item => item.mechanicId === activity);
+    const index = rounds.findIndex(item => item.contextText);
+    expect(index).toBeGreaterThanOrEqual(0);
+    const cue = resolveCyclePracticeAudio(rounds[index]);
+    await page.getByRole("combobox", {name: "Activity", exact: true}).selectOption(activity);
+    await page.getByRole("combobox", {name: "Questions", exact: true}).selectOption("all");
+    await page.getByRole("button", {name: "Start class practice", exact: true}).click();
+    for (let i = 0; i < index; i++) await page.getByRole("button", {name: "Next question"}).click();
+    const stage = page.locator(".whole-class-cycle");
+    await expect(stage.getByRole("button", {name: "Hear the sentence", exact: true})).toBeEnabled();
+    await expect.poll(async () => (await heard()).slice(-cue.sequence.length)).toEqual(cue.sequence);
+    await stage.screenshot({path: info.outputPath("teacher-" + activity + ".png")});
+    for (const [label, clips] of [["Hear the sentence", [cue.contentAudio]], ["Hear the word", [rounds[index].audio]], ["Hear question", cue.sequence]]) {
+      const previous = await heard();
+      await stage.getByRole("button", {name: label, exact: true}).click();
+      await expect.poll(heard).toEqual([...previous, ...clips]);
+      await expect(page.locator(".whole-class-feedback")).toHaveCount(0);
+    }
+    await page.getByRole("button", {name: "Change practice", exact: true}).click();
   }
 });

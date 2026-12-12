@@ -2,42 +2,34 @@
   "bookId": "world-discovery-d-23",
   "slot": "page-07",
   "tool": "built-in image_gen",
-  "generatedAt": "2026-11-09T07:20:12.045Z",
-  "source": "/Users/benjaminbowler/.codex/generated_images/01a1be68-5b94-7e41-9503-5126e504d3c3/exec-04194cd9-b50a-43d0-8f40-c73e8c0308e0.png",
-  "sourceSha256": "26585e96d7926ef5bec05edbc0cb38a7f7ea8894f00a448f506b9a6581d9f2b9",
+  "generatedAt": "2026-12-12T12:55:21.107Z",
+  "source": "/Users/benjaminbowler/.codex/generated_images/01a267e5-3fb9-7bd1-bf13-c7a4b4ad0438/exec-ba7aa935-920f-457c-a19e-b00d2c998f38.png",
+  "sourceSha256": "be6f13411503ec1c024401968f5efc7510b6871366e6170588e161307dee4c88",
   "output": "public/guided-reading/world-discovery/d-23/page-07.webp",
-  "outputSha256": "0db1a8014336f6734cd55e66b4aace26587f985fc5705a222584d44b455c17e7",
+  "outputSha256": "ae05280ec48cd3cdfea50c64550f551097eb34a59014de48daeef7ecf219998d",
   "width": 1536,
   "height": 1024,
-  "prompt": "Correct this capillary teaching diagram so it is clearly a through-going blood vessel, not a sealed capsule. Replace the rounded closed LEFT and RIGHT end caps with open elliptical cross-section tube mouths, maintaining the thin pink vessel wall and continuous red interior. The illustration is a clean cutaway model: all red blood cells remain inside; none spill out. Preserve the existing right-pointing internal flow arrows, tiny pale oxygen circles passing downward across the intact lower wall, all four pink muscle cells outside the vessel, composition, safe margins and colors. Add no other symbols, text, organs or objects. Keep clean flat 2D style.",
+  "prompt": "Reillustrate this same nonfiction textbook diagram in the same clean simple outlined style, colors and landscape 3:2 framing for an early reader. Increase legibility on tiny screens. The single open red horizontal blood vessel spans almost the full width in upper third with exactly five red blood cells and three white arrows pointing RIGHT along the flow inside the vessel. Below it are the same four pink muscle cells with dark pink centers, in two rows. Open a wider gap between the vessel and the pink muscle cells. In that gap show TWO very prominent long broad BLACK arrows, both pointing straight DOWN from the bottom of the blood vessel to the muscle cells below. Place a few large black-outlined white circular dots beside both arrows along their length, and the same round white dots inside the blood vessel among the red cells. These arrows and dots must be clearly recognizable when reduced to 220 pixels wide. Only the two thick external black arrows show transfer, both point DOWN. No upward arrows. No words, letters, labelling, borders or other symbols. Clean pale cream background.",
   "references": [
     {
-      "path": "/Users/benjaminbowler/.codex/generated_images/01a1be68-5b94-7e41-9503-5126e504d3c3/exec-2caba4c7-00ce-43a9-b135-21b2bc0ac514.png",
-      "sha256": "f8a0a198091ce0a523f0ffa32d0b65eb4846ff5327969eb3ac3cc47fb9070d1c"
+      "path": "public/guided-reading/world-discovery/d-23/page-07.webp",
+      "sha256": "0db1a8014336f6734cd55e66b4aace26587f985fc5705a222584d44b455c17e7",
+      "priorRevision": "e97f73597"
     }
   ],
-  "manuscriptSource": {
-    "directory": "/Users/benjaminbowler/Projects/LiteracyPath-nonfiction-next-50/src/content/world-discovery/cohorts/21-30",
-    "sha256": "53f321fe6f6525dbc7142913453889b170e4387f03930954a85dc6f67239997e",
-    "isolated": true,
-    "firstNumber": 21,
-    "lastNumber": 30,
-    "topicProfile": "nonfiction-discovery"
-  },
   "visualReview": {
     "method": "codex-direct-image-inspection",
-    "date": "2026-11-09T14:07:15.511Z",
-    "sha256": "0db1a8014336f6734cd55e66b4aace26587f985fc5705a222584d44b455c17e7",
-    "note": "Direct inspection: continuous through-vessel now has open cutaway end mouths, red cells remain inside; oxygen symbols leave across intact wall to four outside muscle cells, correct flow arrows and no bleed/leaking cells.",
-    "reviewer": "/root/gap_taxonomy",
-    "evidence": ".artifacts/nonfiction-next-50/media-de.json",
-    "limits": "Individual image inspection recorded from the exact-hash production inspection; independent sequence, reader, scorecards and audio reviewed separately."
+    "reviewedAt": "2026-12-12",
+    "sha256": "ae05280ec48cd3cdfea50c64550f551097eb34a59014de48daeef7ecf219998d",
+    "note": "The white arrows inside the vessel point right on both pages. Black arrows outside it point down with the oxygen circles on page 7 and up with the carbon dioxide diamonds on page 8. Both gases are distinct from the red blood cells. Page 9 follows the diamonds to the lungs.",
+    "sequenceEvidence": "source-art/world-discovery/remediation/2026-12-12/close-reading-complete-book-review.json",
+    "limits": "Model inspection at native size and in sequence."
   },
   "reviewedManuscriptSource": {
     "path": "src/content/world-discovery/cohorts/21-30/level-d.json",
     "bookId": "world-discovery-d-23",
-    "sha256": "5df232f7f28852b942c14d666afd07638e2d1c1dfdeef3213767d11df27540a3",
-    "reviewedAt": "2026-11-22",
-    "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json"
+    "sha256": "4378e8293d305f0e9821b6cde99a0e8a14efbdca80c07b9bfe40dd04bed64aff",
+    "reviewedAt": "2026-12-12",
+    "evidence": "source-art/world-discovery/remediation/2026-12-12/close-reading-complete-book-review.json"
   }
 }

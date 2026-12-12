@@ -452,8 +452,8 @@
         "pageNumber": 7,
         "text": "Tiny vessels bring blood close to body cells. Oxygen leaves the blood and helps those cells do their work.",
         "imageBrief": "Oxygen symbols cross a tiny vessel wall toward nearby muscle cells. Magnified teaching view; cells remain outside the vessel, oxygen symbols small and consistent.",
-        "imageAlt": "Oxygen symbols cross a tiny vessel wall toward nearby muscle cells.",
-        "pageDescription": "Oxygen symbols cross a tiny vessel wall toward nearby muscle cells.",
+        "imageAlt": "Black arrows point from the blood vessel down to the pink cells. White circles stand for oxygen.",
+        "pageDescription": "Black arrows point from the blood vessel down to the pink cells. White circles stand for oxygen.",
         "state": "Magnified teaching view; cells remain outside the vessel, oxygen symbols small and consistent.",
         "embeddedImageText": "",
         "imageLayout": "integrated-diagram"
@@ -462,8 +462,8 @@
         "pageNumber": 8,
         "text": "Blood also carries carbon dioxide away from the cells. This waste gas will travel back to the lungs.",
         "imageBrief": "Gray gas symbols move from body cells into returning blood. Different shapes distinguish the gases; restrained arrows show return direction; blood remains red.",
-        "imageAlt": "Gray gas symbols move from body cells into returning blood.",
-        "pageDescription": "Gray gas symbols move from body cells into returning blood.",
+        "imageAlt": "Black arrows point from the pink cells up to the blood vessel. Gray diamonds stand for carbon dioxide.",
+        "pageDescription": "Black arrows point from the pink cells up to the blood vessel. Gray diamonds stand for carbon dioxide.",
         "state": "Different shapes distinguish the gases; restrained arrows show return direction; blood remains red.",
         "embeddedImageText": "",
         "imageLayout": "integrated-diagram"

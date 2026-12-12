@@ -1,0 +1,2171 @@
+{
+  "/audio/literacy-mock/v18/adapt-c0.mp3": {
+    "text": "Try turning it a different way.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "a654aadb89b1dc602064e402d4132a44896e41a9219efa8d53b7ac8ebafd18c5"
+  },
+  "/audio/literacy-mock/v18/adapt-c1.mp3": {
+    "text": "Choose a block with a smooth side.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "21faba1e0e0622867e71b18c8c37b99cfd073b4dbc6a7746c7a878387e291da1"
+  },
+  "/audio/literacy-mock/v18/adapt-c2.mp3": {
+    "text": "Push a little harder each time.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "d37a043385ce13f4d211fa016e1a0ae31d537fdbad6805ae78ecc913015adaa8"
+  },
+  "/audio/literacy-mock/v18/adapt-c3.mp3": {
+    "text": "Make the hole wider for the block.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "c43fb6d34a58d20e4dd48b44392da783e96d945f01227ed0331b340cef61f4c3"
+  },
+  "/audio/literacy-mock/v18/ask-about-the-need-c0.mp3": {
+    "text": "Find out what has to fit before you make a holder.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "c9a337fb390565f4873982a21cde5831c656a43a39d679fb533c364680731442"
+  },
+  "/audio/literacy-mock/v18/ask-about-the-need-c1.mp3": {
+    "text": "Leave an opening so a book is easy to take out.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "7dbbf3e330782c7f78a6bc3ed57ea23527b06ac61fd69b66d6c657d757b6adfb"
+  },
+  "/audio/literacy-mock/v18/ask-about-the-need-c2.mp3": {
+    "text": "Make a small pocket for each of your partners.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "a42ffb5bb05537489b2d9c6c7ad56b517187aa5a1ea4eb9941d7208e4f6dce0c"
+  },
+  "/audio/literacy-mock/v18/ask-about-the-need-c3.mp3": {
+    "text": "Choose a strong cover to protect a heavy book.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "e58fc4e566896c77bb68fdc0783cf705ac4fdd606c24a7fe512cee5928f58606"
+  },
+  "/audio/literacy-mock/v18/ask-before-helping-c0.mp3": {
+    "text": "Find out what help the other person wants.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "c3ff2ac5abd1c75b3ecbc0ca9a60492c1b48c197f61956567d3f7cf7500f741e"
+  },
+  "/audio/literacy-mock/v18/ask-before-helping-c1.mp3": {
+    "text": "Fill the empty spaces before adding details.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "f90f1092739e3b9b1f2d1950fdbe129e1a6622232b874d5792e2a40c525a659a"
+  },
+  "/audio/literacy-mock/v18/ask-before-helping-c2.mp3": {
+    "text": "Show a friend how to mix a lighter color.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "110b6bdaedc0ab750b383dfa3c3cbd433ec02e6016d87f5cc7b6a7b22899d495"
+  },
+  "/audio/literacy-mock/v18/ask-before-helping-c3.mp3": {
+    "text": "Take turns doing half of each picture.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "22652104ec5cf7c3c923dccb87b6c522e25ffedcb29eb2761580ecd853c3549d"
+  },
+  "/audio/literacy-mock/v18/cause-c0.mp3": {
+    "text": "Find out what is stuck first.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "c774e84a49aef22a6b385a1f703c402edf37777025b3c0417e8ae0ff6ae5d65b"
+  },
+  "/audio/literacy-mock/v18/cause-c1.mp3": {
+    "text": "Give the car a stronger push.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "57d921ab5f23678bf464cd70b9707549005c14b063774a1a2b1ce2328c5acd1c"
+  },
+  "/audio/literacy-mock/v18/cause-c2.mp3": {
+    "text": "Try a smoother road for the car.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "ffa1b45e2dc825425325989ffc0983668f526679e40c19c495f4e58cd497ccc2"
+  },
+  "/audio/literacy-mock/v18/cause-c3.mp3": {
+    "text": "Choose bigger wheels for rough paths.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "db675eb3013cee3f44f6e9077b798007e1e8d95d170bc4e15d1055506a8d0c45"
+  },
+  "/audio/literacy-mock/v18/change-a-failed-method-c0.mp3": {
+    "text": "Try another way when extra force does not help.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "4f4827bd3c0f96441ccd34fcd6f749d90f13bf781cb3960e747331ae7040b47d"
+  },
+  "/audio/literacy-mock/v18/change-a-failed-method-c1.mp3": {
+    "text": "Save the trickiest piece of a puzzle for last.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "fd6afe2da47c3a5eb036e574a40f5bae49eb04abbb8559dfd07ac9bab77837d2"
+  },
+  "/audio/literacy-mock/v18/change-a-failed-method-c2.mp3": {
+    "text": "Choose a puzzle made from stronger cardboard.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "e23bfbc221251cde51b12cd936244a0ae810b4aa2714853befb163648d60d22c"
+  },
+  "/audio/literacy-mock/v18/change-a-failed-method-c3.mp3": {
+    "text": "Press along the edges to flatten a bent piece.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "ad8e44acd8f995d26459054625b0df72404410fb0bc5e3aad6b42ad2c2c0d618"
+  },
+  "/audio/literacy-mock/v18/check-assumptions-c0.mp3": {
+    "text": "Check before you throw something away.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "09879f3c3a0fbde2e1eef19a6da1a7d2a171647b69625010f290ebb595c9909a"
+  },
+  "/audio/literacy-mock/v18/check-assumptions-c1.mp3": {
+    "text": "Keep small things together in a paper bag.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "52d6b4ccb4b34ae00e141bd6de94e5dcaaa6716dce7e8f89d48e057be6fcc1f9"
+  },
+  "/audio/literacy-mock/v18/check-assumptions-c2.mp3": {
+    "text": "Put a picture on every box you pack.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "c0228f0926f2a65b345ceea91e3062e4ad72406bd0e8ff331fb859517b23a7c1"
+  },
+  "/audio/literacy-mock/v18/check-assumptions-c3.mp3": {
+    "text": "Make a spare set of clothes for a puppet.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "cc173557f8cf9f1c2ee7acb1d2143abcb389c304b8eca9757bb0541a96bb96d2"
+  },
+  "/audio/literacy-mock/v18/check-c0.mp3": {
+    "text": "Measure what you need before cutting.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "721747b0f0ffe8fa11e7d5d2899351710c1f9a505de5b7b5cf858be0658a7886"
+  },
+  "/audio/literacy-mock/v18/check-c1.mp3": {
+    "text": "Keep the pieces you trim off.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "16e704d4e42dc812ba457685028d5690a6f970c3fc349acf9de5a48229dac3a7"
+  },
+  "/audio/literacy-mock/v18/check-c2.mp3": {
+    "text": "Use a stronger kind of string.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "862b02d946ad6e52af4e59ac0de7d4dd87a82acb6cd19c9d7672dc806fe7bd03"
+  },
+  "/audio/literacy-mock/v18/check-c3.mp3": {
+    "text": "Leave the longest piece till last.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "a281a19f2e12be72da782bd018e250608b0c35af095ac2e96f794cc3d8fb7525"
+  },
+  "/audio/literacy-mock/v18/check-each-part-c0.mp3": {
+    "text": "Check each part before you say the whole thing works.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "a17836f22a0b4ee52917336b4502d35274d5e21f7d24c341e9dadf9df4de0c7a"
+  },
+  "/audio/literacy-mock/v18/check-each-part-c1.mp3": {
+    "text": "Try the bus on a longer track before the first trip.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "1c7d996d04aabd98830cfc7b866dd1d7da0e759ffa19650687a8cc80f882f925"
+  },
+  "/audio/literacy-mock/v18/check-each-part-c2.mp3": {
+    "text": "Push a model gently when you first test it.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "8ae8358f6ab22a980c0b5afb07f54dfcd7f6e130d667878b09bb6e1d7bbfbdf0"
+  },
+  "/audio/literacy-mock/v18/check-each-part-c3.mp3": {
+    "text": "Make the front wheels bigger than the ones behind.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "dc926a4e34afe84f23f9dbb02d1d5dd58767a75a8f6aa476a397b1907e4e8889"
+  },
+  "/audio/literacy-mock/v18/check-identity-c0.mp3": {
+    "text": "Look for a name when two things look alike.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "a7b6aefd5cd8010655fc2e69d5746b7fd227b8540274bcf4702e47e9256f56df"
+  },
+  "/audio/literacy-mock/v18/check-identity-c1.mp3": {
+    "text": "Hang up your coat as soon as you come inside.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "0d3d9372ab2cf1073f2571e75f619ecdf263cfb7b8cda25af160ef39d826b51a"
+  },
+  "/audio/literacy-mock/v18/check-identity-c2.mp3": {
+    "text": "Choose a color you can spot across the room.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "a12b654911dfeece44e00049974b5417fd93abd33a117965ebb5aa7f43b06f3b"
+  },
+  "/audio/literacy-mock/v18/check-identity-c3.mp3": {
+    "text": "Look near your friends’ coats for your own.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "9ff8729139ff1ae285c8a10d15c5ab3e2852ee769c9efdb5574d69d69ffbb45b"
+  },
+  "/audio/literacy-mock/v18/check-the-request-c0.mp3": {
+    "text": "Ask which door they mean.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "51cfbfd42bca1e7835c529dbed8a30d7b54f5b1031fbb3477187c43c217cad11"
+  },
+  "/audio/literacy-mock/v18/check-the-request-c1.mp3": {
+    "text": "Leave a package where it is easy to see.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "cb28c1040a607bdcb8f9911958d4775d2ff3f11425787c9e24bd2c2388ca0c23"
+  },
+  "/audio/literacy-mock/v18/check-the-request-c2.mp3": {
+    "text": "Tell the collector how big the parcel is.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "a605bc5ff1e8960849204cc6cedc1f15c67da5fc0d77a59b8874a8636b6acf7e"
+  },
+  "/audio/literacy-mock/v18/check-the-request-c3.mp3": {
+    "text": "Choose the door closest to the playground.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "59530540c4cad2f877251792a090519b98d486594b6522ab14e2e7ac4d523ac8"
+  },
+  "/audio/literacy-mock/v18/choose-by-the-job-c0.mp3": {
+    "text": "Choose a material that can do the job.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "45dadfb6d9012315cff8815468a4d685c0061b60c8c5af916851e835550be3fe"
+  },
+  "/audio/literacy-mock/v18/choose-by-the-job-c1.mp3": {
+    "text": "Match the base to the colors of the model.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "a775cc0543b9b0c07848156a00e981559024b18154f21bee437b188b28602238"
+  },
+  "/audio/literacy-mock/v18/choose-by-the-job-c2.mp3": {
+    "text": "Save the shiny sheet for the part that shows.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "9ab1e06c6d01ed8ded4367201577b39dcfeab78e80d85c6c8cb055b82d942006"
+  },
+  "/audio/literacy-mock/v18/choose-by-the-job-c3.mp3": {
+    "text": "Make the base wider than the rest of the model.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "22841eadb6a7ab0c46b902942fbcf8ce3ed7931e8f8c26cb50799759518ab79b"
+  },
+  "/audio/literacy-mock/v18/choose-fitting-tools-c0.mp3": {
+    "text": "Pick a tool that fits the job.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "2ba804214eb8fd57e4fc6c6dab1c0707d1e37cfc23b9ea6489efc69435249e94"
+  },
+  "/audio/literacy-mock/v18/choose-fitting-tools-c1.mp3": {
+    "text": "Choose a bottle that shows how full it is.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "d05ec6fe1ba007852a1022ebc9d67c29b8ec3b0e6cfbb085ac30b800471fb296"
+  },
+  "/audio/literacy-mock/v18/choose-fitting-tools-c2.mp3": {
+    "text": "Sort the beads before you put them away.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "9320ffaa2f496d4bcb8363dd28f19ca9741dea1ff4057510200191c6ba449338"
+  },
+  "/audio/literacy-mock/v18/choose-fitting-tools-c3.mp3": {
+    "text": "Count what you spill so you can find it all.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "0694562b342eff871e6e6dc268a66dc35bda4e77f5aa09916a4e0a59f3f1e693"
+  },
+  "/audio/literacy-mock/v18/clear-directions-c0.mp3": {
+    "text": "Name something the visitor can look for.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "ac189f22dcc5196a2011927569ff319fcb2420cc9b26273672662b6c25cd4677"
+  },
+  "/audio/literacy-mock/v18/clear-directions-c1.mp3": {
+    "text": "Tell a visitor how long the walk will take.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "d0dc827860d42b02b409ecab94984a4de2b4fa146028fcca8330f76efd482740"
+  },
+  "/audio/literacy-mock/v18/clear-directions-c2.mp3": {
+    "text": "Ask a visitor which way they came in.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "69e2c7622852c3b42d56cadb4e86db297b5e8dfdd132a6610d44d1c10fb1c031"
+  },
+  "/audio/literacy-mock/v18/clear-directions-c3.mp3": {
+    "text": "Write the name of the room on a card.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "8da0d0f6125fa9ad410cc7bf5d47885dc7c0ce5e1d52956bc30a8738a4e76d02"
+  },
+  "/audio/literacy-mock/v18/compare-with-the-original-c0.mp3": {
+    "text": "Check your copy beside the thing you copied.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "1bd482aef4c182bc41fdd7b69bfddc0050fda4accc55e49fcca38db16d8ba244"
+  },
+  "/audio/literacy-mock/v18/compare-with-the-original-c1.mp3": {
+    "text": "Draw the light stripes before the dark ones.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "a583729f0bfa1a0a3832ccdc97c37e5e03f430ff18a4cbdc092c044895ca055d"
+  },
+  "/audio/literacy-mock/v18/compare-with-the-original-c2.mp3": {
+    "text": "Count the colors before you start a design.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "10aa948050457bd41df9eeaf9a88cd23dab2e0cf76cde742989f7fab8303d441"
+  },
+  "/audio/literacy-mock/v18/compare-with-the-original-c3.mp3": {
+    "text": "Use a ruler to keep all the stripes straight.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "dcf751780dc8c747768e808161f49a1c04e7b538fb08982676ae07ea4c75354e"
+  },
+  "/audio/literacy-mock/v18/complete-information-c0.mp3": {
+    "text": "Tell guests both the day and the time.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "4c8f83087d58ff36b70f5414df0398b89c722c8282783fb2e750d5d04954e3d7"
+  },
+  "/audio/literacy-mock/v18/complete-information-c1.mp3": {
+    "text": "Remind your guests again on the morning of the picnic.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "cbcc1b2c6644a238b69cd667a70fc70c9083a44d62c59d21ce4d6ac9f69b3c19"
+  },
+  "/audio/literacy-mock/v18/complete-information-c2.mp3": {
+    "text": "Choose a meeting place that everyone knows.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "fe41fbe484a1a2f56901250f9c9fa57e733259388a124123ea023c181e456ae1"
+  },
+  "/audio/literacy-mock/v18/complete-information-c3.mp3": {
+    "text": "Ask each guest what time they would like to eat.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "1128a9a8c7a72a947b2c0f624f1355af3bf3bb13c439aa74b84d83c40baa6da8"
+  },
+  "/audio/literacy-mock/v18/consider-another-view-c0.mp3": {
+    "text": "Look from the other person’s height to see what they see.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "43a3aeeff97e9e877d27008a0269f148ccf4b4b147f585b20c51e435e9ab648d"
+  },
+  "/audio/literacy-mock/v18/consider-another-view-c1.mp3": {
+    "text": "Hang a list high enough to keep it clean.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "38d9d3585ddf7c12f3613af4dce6957ac644689986562336166131c14790bd02"
+  },
+  "/audio/literacy-mock/v18/consider-another-view-c2.mp3": {
+    "text": "Draw each picture as large as you can.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "1cbfa03acc9ba48930ddb87144f3a549b7baf69c7d8befef920b857ca15107f2"
+  },
+  "/audio/literacy-mock/v18/consider-another-view-c3.mp3": {
+    "text": "Put the things on the shelf in the order on the list.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "170df71215a1e172572f3add858d3dd64bbd1689143f3605940175bf77d420ab"
+  },
+  "/audio/literacy-mock/v18/enough-not-most-c0.mp3": {
+    "text": "Use just enough glue where the pieces meet.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "4c909276bc3c659cfb6af8922618a425978479504a7cf07f5b216e6dd43bc232"
+  },
+  "/audio/literacy-mock/v18/enough-not-most-c1.mp3": {
+    "text": "Spread glue to the very edge of the card.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "b3b459f05907e5cb4f7819b0fa5fc0ea8589d212a98d303314bd988ba9b9e830"
+  },
+  "/audio/literacy-mock/v18/enough-not-most-c2.mp3": {
+    "text": "Use thicker paper when you have a big job.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "7727827a6e2c3ee00a42da1420e9177f98cd40674b42eaed509cdadc26680056"
+  },
+  "/audio/literacy-mock/v18/enough-not-most-c3.mp3": {
+    "text": "Press the card flat before you add the pieces.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "afc1abec33b6533bde09841f846c98ac7a48b28eae9e9a5e40ffca6f8a565609"
+  },
+  "/audio/literacy-mock/v18/fair-comparisons-c0.mp3": {
+    "text": "Give both runners the same start to make it fair.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "8cbda06fefbed184c986c4098e7002238bacf9a0f6a37151f63bed70e3a4c610"
+  },
+  "/audio/literacy-mock/v18/fair-comparisons-c1.mp3": {
+    "text": "Let the slower runner choose a place to start.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "4951f62745ffd8768f062a1d0b1eda57d8205a0a17da3d1430885742b1273261"
+  },
+  "/audio/literacy-mock/v18/fair-comparisons-c2.mp3": {
+    "text": "Choose a shorter race when the runners are tired.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "724e588a068fd923c6ee8dbb770b9e75ef6c576d23b6ad015c2173c0ba7a2cc0"
+  },
+  "/audio/literacy-mock/v18/fair-comparisons-c3.mp3": {
+    "text": "Keep a record of who wins each race.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "3f28d9ac2d16a09bdcd132e3e69d960cbb15a49445c878040bf604694b56bfe8"
+  },
+  "/audio/literacy-mock/v18/fair-materials-c0.mp3": {
+    "text": "Share the supplies so everyone can join in.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "33db1cb124f964870eba97977c88a20c3804989849e7227168283bab6807fa98"
+  },
+  "/audio/literacy-mock/v18/fair-materials-c1.mp3": {
+    "text": "Plan your design before you start to decorate.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "28952691296ed0d8afd4830b79537d27a76d0784948b9466bd05f3b76628c258"
+  },
+  "/audio/literacy-mock/v18/fair-materials-c2.mp3": {
+    "text": "Save the brightest stickers for the front.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "02c46ccdc0949f7135aa5b3a38ad99599254fbcbd7a3e3a6c07ef9340aec537d"
+  },
+  "/audio/literacy-mock/v18/fair-materials-c3.mp3": {
+    "text": "Finish one crown before you start another.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "67d685d811a3666e1dc4485ad4dbb3cf9ba92de35563ebade08007b83e805b2a"
+  },
+  "/audio/literacy-mock/v18/feedback-c0.mp3": {
+    "text": "Ask what was hard to follow.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "de77e095cd64ec20de53a16479b1941263abf1790596b0bf698748f675545b02"
+  },
+  "/audio/literacy-mock/v18/feedback-c1.mp3": {
+    "text": "Draw the whole map again from memory.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "26c9cdbe9487104539ec6b489c649f8e42260d1a335ab1d6e6d7574f36dfc2f2"
+  },
+  "/audio/literacy-mock/v18/feedback-c2.mp3": {
+    "text": "Find a shorter way to get there.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "5b714b8ad34988d330ba1a901494681b12ed05047a61049e9323759f7cd9c05a"
+  },
+  "/audio/literacy-mock/v18/feedback-c3.mp3": {
+    "text": "Walk ahead to show the right way.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "807a3f5e366c73d11d1c46316f8e4a234037ac9331a1db07c2679e2e2f1c5ede"
+  },
+  "/audio/literacy-mock/v18/fix-the-cause-c0.mp3": {
+    "text": "Find and fix what keeps causing the trouble.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "f9f6f80176658e53975c8e515d4012c1e53a0e69956ac4d66d8513c440fb3976"
+  },
+  "/audio/literacy-mock/v18/fix-the-cause-c1.mp3": {
+    "text": "Keep a cloth near the spot that gets wet.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "31142b7ea51d82bcf6031c8a24db3da82d07eda10ad39d33c50fac6df829144d"
+  },
+  "/audio/literacy-mock/v18/fix-the-cause-c2.mp3": {
+    "text": "Use less water each time you water a plant.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "7c8af6f911b0f48b757d181ef49962685b2b105aea32924606173442ca41a4d4"
+  },
+  "/audio/literacy-mock/v18/fix-the-cause-c3.mp3": {
+    "text": "Move the pot to a shelf that is easier to clean.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "16443e6bf1056c9d1444555941525d790fd62dab9889fd54dc13b61b4765e613"
+  },
+  "/audio/literacy-mock/v18/gather-first-c0.mp3": {
+    "text": "Have your tools ready before you start.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "7a808394097e241b3ff73b5ecb9901c5e511711b98a70c33632941d6b70b73e8"
+  },
+  "/audio/literacy-mock/v18/gather-first-c1.mp3": {
+    "text": "Wash your brushes as soon as you finish.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "72ea870ba71d604bbd1d6dbc8468219484e60258d8caef03b939fb2e39bfc55a"
+  },
+  "/audio/literacy-mock/v18/gather-first-c2.mp3": {
+    "text": "Mix just enough paint for one picture.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "9b6213b654c9603ce8046dc9fbeba7326759848e758bcb7fa75c0fb377b8b9c2"
+  },
+  "/audio/literacy-mock/v18/gather-first-c3.mp3": {
+    "text": "Put a little water on the plate before the paint.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "6851dbea030913f0536c4cca849119ecad164ddc7de898e57a532431d5b7eaa7"
+  },
+  "/audio/literacy-mock/v18/help-c0.mp3": {
+    "text": "Ask for help while there is time.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "16e555097e2b7e4477b4090aa9bf3fae43da9528dddc426bc8eb231fc9b6be12"
+  },
+  "/audio/literacy-mock/v18/help-c1.mp3": {
+    "text": "Keep wet paint away from your work.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "d6ed3a4c31552a12e60722b4fee5be1e99b914703c466661992e452dde847a3b"
+  },
+  "/audio/literacy-mock/v18/help-c2.mp3": {
+    "text": "Wait for the paint to dry first.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "4b9d346c9a2f89dc7f201317167c3424c1a3aec47633cd14276490a4a764ab61"
+  },
+  "/audio/literacy-mock/v18/help-c3.mp3": {
+    "text": "Put your model where it can dry.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "6be14809571cd35daf474485c315c00bf9326657580eb0a53f8cb3d3b0fef118"
+  },
+  "/audio/literacy-mock/v18/keep-a-record-c0.mp3": {
+    "text": "Keep score on paper as you play.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "e42a8bb4f5ca4012e5f39522e57c901b4436ef2f71e39d2b4d6ebdee14ea385a"
+  },
+  "/audio/literacy-mock/v18/keep-a-record-c1.mp3": {
+    "text": "Ask both teams for the score after a break.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "e006651263b46bcaa7997a62be362ca8c927bb2490af8013f34dee28c583d57a"
+  },
+  "/audio/literacy-mock/v18/keep-a-record-c2.mp3": {
+    "text": "Choose one player to remember each team’s points.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "ae8fd6f4156ef84f49abc178fa05bd9a19539361dc4b95ae7d0dea1a45191d95"
+  },
+  "/audio/literacy-mock/v18/keep-a-record-c3.mp3": {
+    "text": "Wait for a tie before you stop for a rest.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "1135662b18e7a1d567023165894e4de38cfde9d69401e0937b1291f556ac7093"
+  },
+  "/audio/literacy-mock/v18/keep-a-way-back-c0.mp3": {
+    "text": "Keep a copy of your first pattern.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "33e3adb35c3a0acdd6cdacfdea9a0f2f44955a565cf90b4cd18c441829738557"
+  },
+  "/audio/literacy-mock/v18/keep-a-way-back-c1.mp3": {
+    "text": "Make a new shape each time you try a pattern.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "afbb094da2f42980ea091f1468dc798329db54fe5419ad7cf79d76b870f33298"
+  },
+  "/audio/literacy-mock/v18/keep-a-way-back-c2.mp3": {
+    "text": "Cut slowly around the corners of a new shape.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "7dd0637a02b81b486e1518611d7d35e859922fb823237f3ac4ef43c7301ec911"
+  },
+  "/audio/literacy-mock/v18/keep-a-way-back-c3.mp3": {
+    "text": "Keep the small scraps for another project.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "f3ce6bd41014df4b9ce05a0bd1b4371feb26e8c329c2d3108bdbea0e75dec9c5"
+  },
+  "/audio/literacy-mock/v18/keep-working-parts-free-c0.mp3": {
+    "text": "Keep decorations clear of parts that need to move.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "3320ce382426a6ac2f9d01cf835c099a919f966fa266b16a393c49631c7f62eb"
+  },
+  "/audio/literacy-mock/v18/keep-working-parts-free-c1.mp3": {
+    "text": "Choose bright colors so you can spot a moving toy.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "8f5462e9e69db84b36b655c2591d73304169683c0abf9b4010eb71e7e1be1985"
+  },
+  "/audio/literacy-mock/v18/keep-working-parts-free-c2.mp3": {
+    "text": "Test the toy on a smooth floor before you wrap it.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "faa94208ea0c7a14b3c499987b76dafa2409e315d075a52e20a8326670e71d57"
+  },
+  "/audio/literacy-mock/v18/keep-working-parts-free-c3.mp3": {
+    "text": "Use thicker paper to protect the sides of a cart.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "13dd80d84d433b84e56910e338a25f6b4df54e86e99367c87b41e2dac49ac420"
+  },
+  "/audio/literacy-mock/v18/keeping-promises-c0.mp3": {
+    "text": "Do the job you promised before you go to play.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "29ff9418c0ee1313ed59832394893811eab321c65b08969623a12b78d67c3b4e"
+  },
+  "/audio/literacy-mock/v18/keeping-promises-c1.mp3": {
+    "text": "Find a friend who can share a daily job.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "bf2f9e0f4742005b6e558a17a4e91f59fb09cead843f2dec7388e498940915d1"
+  },
+  "/audio/literacy-mock/v18/keeping-promises-c2.mp3": {
+    "text": "Put up a list of games for the whole class.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "d220b220e47077aa771aa59826b7a10d5e4a658c19d616ab6e4a9613ba3f309e"
+  },
+  "/audio/literacy-mock/v18/keeping-promises-c3.mp3": {
+    "text": "Choose a quiet time to care for a pet.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "e156d2a7b80ff39cb59b35d576ff88206ece9aed23fe0c05d3eae879176c5bc5"
+  },
+  "/audio/literacy-mock/v18/leave-working-space-c0.mp3": {
+    "text": "Leave enough room for each plant to grow.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "49fd0b85926ffe634d34188b5225562547c9a6db81aab4cda555e525d2268dbb"
+  },
+  "/audio/literacy-mock/v18/leave-working-space-c1.mp3": {
+    "text": "Keep the youngest plants close together.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "8b99509e0d071213bb7c7a4dca754f4297b23a7f98e288fd228b86592e67dd39"
+  },
+  "/audio/literacy-mock/v18/leave-working-space-c2.mp3": {
+    "text": "Turn the tray so all the leaves get light.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "d58cd70a0acde9c67cb17362d7514e251afac5b9da8bd1a593853524be75460c"
+  },
+  "/audio/literacy-mock/v18/leave-working-space-c3.mp3": {
+    "text": "Move the tallest plants to the back of the tray.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "fea42ba5b8dffaa1cdc8187bf84e9ca598600d5b84495b1f01ef2fd9a10a5df3"
+  },
+  "/audio/literacy-mock/v18/let-others-learn-c0.mp3": {
+    "text": "Give a clue and leave time to try.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "2a58ab0afbbe4bba8fc65b5d7bfdb7c9f74e712c34d6cba130b6075f6f47d253"
+  },
+  "/audio/literacy-mock/v18/let-others-learn-c1.mp3": {
+    "text": "Finish the hard parts for a beginner.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "2176efbc04dbefc5c2d1076920fb1a97083cd5862a572482b56b406d46bbcc3c"
+  },
+  "/audio/literacy-mock/v18/let-others-learn-c2.mp3": {
+    "text": "Start with a puzzle that has fewer pieces.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "94bf480153cb1512d33e5afe78f2fa2a138ed16f63cd02af55f4cee85e387b1a"
+  },
+  "/audio/literacy-mock/v18/let-others-learn-c3.mp3": {
+    "text": "Show the whole answer before you begin.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "57ec70f40e690ec6acb5c266172055c876ff305ca42e2960c941b0e6ec4658bd"
+  },
+  "/audio/literacy-mock/v18/listen-c0.mp3": {
+    "text": "Hear all the steps before you start.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "70ea727248d5677c9bdd4738918b1098d1b08be0aece9dc9ae9adb37df9de496"
+  },
+  "/audio/literacy-mock/v18/listen-c1.mp3": {
+    "text": "Put the largest blocks at the bottom.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "0e7bc1f22368ba324593878cd6423041a83078395de51f8538225aaf64a86d06"
+  },
+  "/audio/literacy-mock/v18/listen-c2.mp3": {
+    "text": "Tell a friend about your finished tower.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "49dddef2d25c418d329a3984a9753b0b61d1a659e67a84dcc017c475a2150ed3"
+  },
+  "/audio/literacy-mock/v18/listen-c3.mp3": {
+    "text": "Make a small tower before a tall one.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "2c1233f93208ab177a4d73cd99909b81fbcb4c6f8a8522c705c9b24fb8a4b09b"
+  },
+  "/audio/literacy-mock/v18/look-for-evidence-c0.mp3": {
+    "text": "Check for clues before you decide what to do.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "a9bcb1a4fb65828468e84f154b2521163634303d3473e96818adbdb3cb11d44a"
+  },
+  "/audio/literacy-mock/v18/look-for-evidence-c1.mp3": {
+    "text": "Give a drooping plant extra water right away.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "7b4310811fc16cad8b79f68b02c56c2548b18951ac749f9285523f674924a4e8"
+  },
+  "/audio/literacy-mock/v18/look-for-evidence-c2.mp3": {
+    "text": "Keep young plants in the sun all day.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "ec9cf5cac9eae6c35168119516c7c178f3ae576aa7e01d3f01d405e318486d61"
+  },
+  "/audio/literacy-mock/v18/look-for-evidence-c3.mp3": {
+    "text": "Wait for the leaves to fall before moving a pot.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "78121a897348a2821bd8a325350156783c0499afce267ea86b0e7c35c83ea3e2"
+  },
+  "/audio/literacy-mock/v18/losing-well-c0.mp3": {
+    "text": "Be kind to the other player even when you lose.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "58affa510ca8e4e1d22ad31ca853b7552d8cfcc8811cab73b1395b7acb4d6653"
+  },
+  "/audio/literacy-mock/v18/losing-well-c1.mp3": {
+    "text": "Choose a new game if the first one is hard.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "23b8a743546ae00113d3abb439b02ec6d65541cd41579e87b1ae78ad47b70fec"
+  },
+  "/audio/literacy-mock/v18/losing-well-c2.mp3": {
+    "text": "Agree on the rules before you begin a game.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "10d89ad77f807aec89853c716f87d648ff1347d1e400262dbeff053bcb74b536"
+  },
+  "/audio/literacy-mock/v18/losing-well-c3.mp3": {
+    "text": "Play the last turn again if the score is close.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "898540c5ba49b381cff32c2f3693022d6956b26a102cdbfc8e7297cff45ae9fd"
+  },
+  "/audio/literacy-mock/v18/make-a-visible-guide-c0.mp3": {
+    "text": "Draw a plan someone can check as they work.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "4755394403c7fcefcd6b63468be6e7b935901d79b0d27b41d40ffa3c57247d27"
+  },
+  "/audio/literacy-mock/v18/make-a-visible-guide-c1.mp3": {
+    "text": "Ask your friend to repeat each step aloud.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "eee0e8025253322d7347e770837ed0183ff4984eb192c1c714eb28fe89b1abc8"
+  },
+  "/audio/literacy-mock/v18/make-a-visible-guide-c2.mp3": {
+    "text": "Use fewer blocks to make the pattern simpler.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "0191af01ef648a0dfba847c4a2502f39eea3fa73a3b2e4b90d48afd398210126"
+  },
+  "/audio/literacy-mock/v18/make-a-visible-guide-c3.mp3": {
+    "text": "Describe the colors before you explain the shapes.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "54beed058476233fde2cd23e74f2a15479f52b7cf8259a5c28cf4b997fc04078"
+  },
+  "/audio/literacy-mock/v18/manageable-parts-c0.mp3": {
+    "text": "Learn a long piece in short parts, then join them.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "70ad6e4fd1fbe6c5bb9bfd84cbddfb77fa7d0814513effaf572bdcc90b43e271"
+  },
+  "/audio/literacy-mock/v18/manageable-parts-c1.mp3": {
+    "text": "Start again from the beginning after each mistake.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "8d1ff0c2513c3396cd3646c664f598d4ea1528898d934d0d0b13a21a4285f8da"
+  },
+  "/audio/literacy-mock/v18/manageable-parts-c2.mp3": {
+    "text": "Keep the beat by watching a friend play.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "1c5d0ea92854a953d894dec040be28f53eb0a9019ed5cfac10641748d9b780e2"
+  },
+  "/audio/literacy-mock/v18/manageable-parts-c3.mp3": {
+    "text": "Play a whole tune slowly before speeding up.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "24cae657a286e9201f8d97553357cae14216416b544977b83701c5258c86121e"
+  },
+  "/audio/literacy-mock/v18/mark-before-removing-c0.mp3": {
+    "text": "Mark where things belong before you take them apart.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "7844a4190553773dcd79151763a18abc083778276ffa4fbc342aef862103e93f"
+  },
+  "/audio/literacy-mock/v18/mark-before-removing-c1.mp3": {
+    "text": "Clean the smallest shelves before the big ones.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "27d41e190b1a608af86b31f613cc08968422e27a45d5d7f9fe752ddd8bf60fbb"
+  },
+  "/audio/literacy-mock/v18/mark-before-removing-c2.mp3": {
+    "text": "Put the heaviest things on the lowest shelf.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "bdfbf7d199fd13d21dd8ef34af19302120015756f37658088c31c002bb91cd19"
+  },
+  "/audio/literacy-mock/v18/mark-before-removing-c3.mp3": {
+    "text": "Empty one cupboard before you start on another.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "2ccfb58985f3ceb741a262bddfe59612bf8871c78af04ad1512e22518638a7fe"
+  },
+  "/audio/literacy-mock/v18/needs-before-extras-c0.mp3": {
+    "text": "Make sure it works before you decorate it.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "567fe32027f8ee37b9db42346cbb3ba391e4dfca5aca317e207890c12d989395"
+  },
+  "/audio/literacy-mock/v18/needs-before-extras-c1.mp3": {
+    "text": "Choose decorations that match the cart.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "d013831552b29e5bab4aa44950bba663f8a862f6bdc9cd4c430c7a4062fd3c74"
+  },
+  "/audio/literacy-mock/v18/needs-before-extras-c2.mp3": {
+    "text": "Pack the bags before you tie on ribbons.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "b84446276aea338a13923d0807554d1c9b8e06f100d6cf9832eca78fd7662833"
+  },
+  "/audio/literacy-mock/v18/needs-before-extras-c3.mp3": {
+    "text": "Try a lighter load if the cart wobbles.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "3b0a134c3a503bdd91ac62384854a3e1b302d7dadc7322fca07767085e202e9e"
+  },
+  "/audio/literacy-mock/v18/needs-c0.mp3": {
+    "text": "See what each plant needs.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "99e15363290295c38e44e10e6895ff229c0d0fea514d3d71fab82613d8a55042"
+  },
+  "/audio/literacy-mock/v18/needs-c1.mp3": {
+    "text": "Water all the pots at the same time.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "43f920132020aa9e52362a654aa519d273b7ab44fd67013e5daa4743d5978a10"
+  },
+  "/audio/literacy-mock/v18/needs-c2.mp3": {
+    "text": "Give the weakest plant more water.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "43402042a31dd705b363e87d63aca09fc1e9c8c6ebc96b3ae0a5a4411026aa28"
+  },
+  "/audio/literacy-mock/v18/needs-c3.mp3": {
+    "text": "Put the plants in bigger pots.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "46f99247f16c128dcd5338b17ce9a5575516a74cc5d8a46ca7fbae61e35b1986"
+  },
+  "/audio/literacy-mock/v18/owning-errors-c0.mp3": {
+    "text": "Say what you did so you can put it right.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "4ba9e4357f19a43a053f85ce6600aad10b13ecb164646460a660ef32c26202e6"
+  },
+  "/audio/literacy-mock/v18/owning-errors-c1.mp3": {
+    "text": "Find out what happened to the missing cards.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "4465829c19c50b8f7ec7028d8a72cfff790835d62be0f4fe3382d9f19aa1967a"
+  },
+  "/audio/literacy-mock/v18/owning-errors-c2.mp3": {
+    "text": "Close the windows before you start a game.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "13a6818c652f1452394d19d9a438e2c99b548a802e8d936d53600ca652ba4b6f"
+  },
+  "/audio/literacy-mock/v18/owning-errors-c3.mp3": {
+    "text": "Keep the scores in a book as you play.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "41a75b2e05b532f17327cab2388a65229f19ce39c7445b53d8337c54ef277319"
+  },
+  "/audio/literacy-mock/v18/permission-c0.mp3": {
+    "text": "Ask the owner before borrowing something.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "ef04944885d855f3451c64830b170c30b8adae14030c846ab9e0fa220d0221ad"
+  },
+  "/audio/literacy-mock/v18/permission-c1.mp3": {
+    "text": "Bring a spare tool for your own project.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "71a8d81b1349ed3ef848ce96a31df419799b81ba8973547eee10427fec879486"
+  },
+  "/audio/literacy-mock/v18/permission-c2.mp3": {
+    "text": "Finish your work before you lend a tool.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "0cb6e38096581ccf27b864ac37dcc3701d8f2c524f9efdcc3991512481431e4b"
+  },
+  "/audio/literacy-mock/v18/permission-c3.mp3": {
+    "text": "Keep tools in a place everyone can reach.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "bb4248b4ed482562099d59ab5a53ed8a55fe89ad0ca3842cb66bc49d5d52eac4"
+  },
+  "/audio/literacy-mock/v18/prepare-the-earlier-step-c0.mp3": {
+    "text": "Do the steps in the order the job needs.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "64348e06a83fcb6296923fae733135960cfde36d9b33968ab589e758f1f1a9a4"
+  },
+  "/audio/literacy-mock/v18/prepare-the-earlier-step-c1.mp3": {
+    "text": "Tie a loose bow so it is easy to undo.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "2c05b6a2c12f717cfbd047bafb9707e34fcbb7ea931b428a41f1c0ed0f8ff846"
+  },
+  "/audio/literacy-mock/v18/prepare-the-earlier-step-c2.mp3": {
+    "text": "Check that the lid fits before you buy a box.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "a938b6352d0cc711bddb4eabb3a354b81c287eb10db39b91e7769f6f792a8848"
+  },
+  "/audio/literacy-mock/v18/prepare-the-earlier-step-c3.mp3": {
+    "text": "Choose a ribbon that goes around the box twice.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "50e016488462ef00219cc47a73bebd0961714548da9a0ab3231e1972ec6d77b1"
+  },
+  "/audio/literacy-mock/v18/protect-from-conditions-c0.mp3": {
+    "text": "Find a sheltered spot to work with loose pages.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "2be79d1c42234bc5078f827470e6cb3417165becb5329871c302f9a64d71cd5b"
+  },
+  "/audio/literacy-mock/v18/protect-from-conditions-c1.mp3": {
+    "text": "Spread the pages out so you can see them all.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "db418c83355894c2e236c14cd6cd988d1c34f5767e8b242a46d20f4ee5989487"
+  },
+  "/audio/literacy-mock/v18/protect-from-conditions-c2.mp3": {
+    "text": "Keep the pages in order as you read the map.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "dc32c7082c970dcb88c33edae73d538b7d50d90ace7f6faf9999ca618daf956d"
+  },
+  "/audio/literacy-mock/v18/protect-from-conditions-c3.mp3": {
+    "text": "Choose a bench close to the place on the map.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "adefc2b5e3af98c62b430abedc81151e65458855a66f83cfffab9b4fa8421747"
+  },
+  "/audio/literacy-mock/v18/recognise-limits-c0.mp3": {
+    "text": "Share the load when it is too heavy for one.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "543d92a10db3525712b1f9ee8e16d27eb202ad73e0c62dcfb408fb6c7faf4c77"
+  },
+  "/audio/literacy-mock/v18/recognise-limits-c1.mp3": {
+    "text": "Pack the lighter things at the top of a box.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "95acdcb42be30402d705388beef28341115b2a9527755bec92291d4acee94c47"
+  },
+  "/audio/literacy-mock/v18/recognise-limits-c2.mp3": {
+    "text": "Make several trips with a smaller trolley.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "2c3766b3f21584ceaaf68c34ae763efa65ec423155e7055a7067b438a102e8d8"
+  },
+  "/audio/literacy-mock/v18/recognise-limits-c3.mp3": {
+    "text": "Choose the shortest way across the room.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "e5c43da7054aa32bcd7e1953340e8521bb9d4e6a50afb045031bf4f1ed72112c"
+  },
+  "/audio/literacy-mock/v18/record-c0.mp3": {
+    "text": "Mark things so you can tell them apart.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "adbb89bfcc86b631b52b4181d7ff50f2dfdf5733cca7d6e4a8a67b016f89bf3b"
+  },
+  "/audio/literacy-mock/v18/record-c1.mp3": {
+    "text": "Plant all the seeds on the same day.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "03ce6af62091d3390846bbe93bbf8a09af002eae011599e1a75f60e538b4c00b"
+  },
+  "/audio/literacy-mock/v18/record-c2.mp3": {
+    "text": "Keep the empty pots in one place.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "d94b575e6784c6a5d5b7d9ebd7a292fa0cf3a502f2a43fd8906fa8633cc04929"
+  },
+  "/audio/literacy-mock/v18/record-c3.mp3": {
+    "text": "Wait for leaves before you name a plant.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "f48c640a9994ab13f1962ba302b5908955546e507e60545fb43c0f35b21a20b8"
+  },
+  "/audio/literacy-mock/v18/repairing-harm-c0.mp3": {
+    "text": "Help mend something you have damaged.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "564e728f2f7ba1192ef94d1dc3ae4af07ef697aca6228e35ea4b18a5ef1a8c43"
+  },
+  "/audio/literacy-mock/v18/repairing-harm-c1.mp3": {
+    "text": "Put your favorite books on a separate shelf.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "8b72d7dd8a78cabf2a171df8a1fa9865caf6fe1929d64c8bc5dc442add64d9e7"
+  },
+  "/audio/literacy-mock/v18/repairing-harm-c2.mp3": {
+    "text": "Leave a note for the next person who reads it.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "11530256d5aae203002c7797e081f2458eafe1ec2ba8cad63b1473a1381bc720"
+  },
+  "/audio/literacy-mock/v18/repairing-harm-c3.mp3": {
+    "text": "Read a book before deciding where it belongs.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "be66e1515dc41896ed7f31c2799ff9ac7995208484d7cd7d13f52d7a97692ed2"
+  },
+  "/audio/literacy-mock/v18/resolve-disagreement-c0.mp3": {
+    "text": "Agree on where to go before you move it.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "61600601417309ba929b3b09570d0e3ad27cba7e7c80712c71f5b352325c5eaf"
+  },
+  "/audio/literacy-mock/v18/resolve-disagreement-c1.mp3": {
+    "text": "Choose the table nearest to the door.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "8c5e81f1f28fc14e29569ae33442e6a14e63f6a5eb3b7edec4e20a80508c6786"
+  },
+  "/audio/literacy-mock/v18/resolve-disagreement-c2.mp3": {
+    "text": "Make the middle of a bridge stronger.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "2a2de4f9dc33674d13c2b4a65b3896c2a90655b63f7280b120184c0ebc7230ba"
+  },
+  "/audio/literacy-mock/v18/resolve-disagreement-c3.mp3": {
+    "text": "Take a separate piece to each table.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "72cd05cf6fff07055f029dbec79e89c50394d34cea504484c788d6a53de7cc97"
+  },
+  "/audio/literacy-mock/v18/respect-capacity-c0.mp3": {
+    "text": "Leave room at the top so things stay in.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "48bdf1560b13588899f42f717eea1853c8eaa3af9559dab3eec3f79b9feacb78"
+  },
+  "/audio/literacy-mock/v18/respect-capacity-c1.mp3": {
+    "text": "Stack the trays to make a single trip.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "11a5585a5a7b6df880c46f662cd280165317b4f75872714efeb3b1e22e181c2c"
+  },
+  "/audio/literacy-mock/v18/respect-capacity-c2.mp3": {
+    "text": "Start with the biggest beans on the bottom.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "9de4ba5e0414bb2becae20fe815f3557765ab1bedbd6d480e686d6f0c2c37184"
+  },
+  "/audio/literacy-mock/v18/respect-capacity-c3.mp3": {
+    "text": "Put the trays down before you fill them.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "9d50b3c2fd495d85d0bdfd55393c0825cd94af057acb936c49cafe0cda24d57f"
+  },
+  "/audio/literacy-mock/v18/returning-tools-c0.mp3": {
+    "text": "Put things back where others can find them.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "96f97e889cac165b6a0721a5cbc0961cc58818329c8adf6413c97e5d69219a49"
+  },
+  "/audio/literacy-mock/v18/returning-tools-c1.mp3": {
+    "text": "Take your tools along when you go outside.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "b9d5bede90e024950d0718276951a8271c3ab3e13e0afeb29a1f5e3e550bcb65"
+  },
+  "/audio/literacy-mock/v18/returning-tools-c2.mp3": {
+    "text": "Check each tool before you put it away.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "ef8dae2b9bf478c895c421ec9a60cb0f27e13f8fd6ed978bc155787002c8574a"
+  },
+  "/audio/literacy-mock/v18/returning-tools-c3.mp3": {
+    "text": "Write your name on the things you use.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "60a302687691fef3d7e830bf71e134c567176d8019f45da78d51cd47aa8847f3"
+  },
+  "/audio/literacy-mock/v18/search-in-order-c0.mp3": {
+    "text": "Keep track of the places you have searched.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "618cb5101ea5bfe67a6bccd0a09d37588bda0df49dfbf76dcb6d5130ae9875a7"
+  },
+  "/audio/literacy-mock/v18/search-in-order-c1.mp3": {
+    "text": "Look twice in the places you use most.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "612a80c3f83b58459fbbd7b2e70e28f990aa947f9861f11dc48596d958f83f3a"
+  },
+  "/audio/literacy-mock/v18/search-in-order-c2.mp3": {
+    "text": "Ask someone to help you remember what you lost.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "dce497b3e1ce5e08b8d68834f6d3d43243648ddcceb19782c2ec5f83ae3f4e36"
+  },
+  "/audio/literacy-mock/v18/search-in-order-c3.mp3": {
+    "text": "Put small things in the top drawer for next time.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "dd856fa1ee512e00d04cfd8ed89fc7fe6145ed4e30ba4397d4b54b219999f6ab"
+  },
+  "/audio/literacy-mock/v18/second-sentence.mp3": {
+    "text": "Which word needs a capital letter to start the second sentence?",
+    "role": "instruction",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "f1a2af87a212e50ff2f1c4667c2c8f8b39e1acb001d51f94d82eeac58cbf705f"
+  },
+  "/audio/literacy-mock/v18/shared-space-c0.mp3": {
+    "text": "Leave room for people to get through.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "89e0fc149a04ba17d67039e83e1f2a00ded347414bb87f3d62ccc1a153df5ada"
+  },
+  "/audio/literacy-mock/v18/shared-space-c1.mp3": {
+    "text": "Put your best work where people can see it.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "1ce4c056d04a2c1d999e4f17502da7661aca4f140cd84a5a4ee68190e374294c"
+  },
+  "/audio/literacy-mock/v18/shared-space-c2.mp3": {
+    "text": "Make a strong base for a tall model.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "44e1fd8335b07f7ad391b2f3cafa083724eac334f6fd2ddf770d49fde1ee74bb"
+  },
+  "/audio/literacy-mock/v18/shared-space-c3.mp3": {
+    "text": "Take a large model apart before moving it.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "43668c136e60ca9e460772ddf0f4fe7a08127cc1df09bc444642cb15e44ff0d1"
+  },
+  "/audio/literacy-mock/v18/shared-supplies-c0.mp3": {
+    "text": "Turn things off properly to avoid waste.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "ee9719d0a3389e19273967727d6d04d94f230d4e01a6a4a761bd73cf52eed770"
+  },
+  "/audio/literacy-mock/v18/shared-supplies-c1.mp3": {
+    "text": "Use a bigger bowl when you need more water.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "0a0be408651fafe4833c6df3077da7bcd5addc59013afd90a2b7ef44ca7b4148"
+  },
+  "/audio/literacy-mock/v18/shared-supplies-c2.mp3": {
+    "text": "Wipe up the drops before you fill the bowl.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "38b850165a1f44cc0bdac460f927b54b269de15e4df856ad9e67f79b4f38c815"
+  },
+  "/audio/literacy-mock/v18/shared-supplies-c3.mp3": {
+    "text": "Keep a bowl in the sink to catch spills.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "1f2b26d7155e9490aeb246fc66a3d6a92364d9423e58af5ad8542c153388d0a6"
+  },
+  "/audio/literacy-mock/v18/slow-c0.mp3": {
+    "text": "Take your time with each step.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "addff7f18c595c584f0728bf3d0b15e48f56c1fd8d55aa23ce45ddc9ae932b9a"
+  },
+  "/audio/literacy-mock/v18/slow-c1.mp3": {
+    "text": "Start with a bigger piece of paper.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "ed25cb2a46bcfeb9385c6291d431a051e0d8ca2ab15abc5ff0816f72136ea016"
+  },
+  "/audio/literacy-mock/v18/slow-c2.mp3": {
+    "text": "Fold the two wings together.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "3a61bec181ee00ed3941f0256f1246cfba17b38848ea2cf120cb44829bddd522"
+  },
+  "/audio/literacy-mock/v18/slow-c3.mp3": {
+    "text": "Fix a rip before you go on.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "d5cebe973468a1ba75e861946a5eaae4207b98257ff4f4bf718c371ca9fb66d1"
+  },
+  "/audio/literacy-mock/v18/small-contributions-c0.mp3": {
+    "text": "Even a small job can help a team finish.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "15d2b47991eea25da57e8e11fb294e5ed7cf68e22504274f4b83840b77567952"
+  },
+  "/audio/literacy-mock/v18/small-contributions-c1.mp3": {
+    "text": "Practice lifting one heavy box at a time.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "d5df1c8fb42872cc3bbf79a2ac4c18fd176dd29c4057be9bddd9fc4208e88cb0"
+  },
+  "/audio/literacy-mock/v18/small-contributions-c2.mp3": {
+    "text": "Wait for a turn at the biggest job.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "2bea6e9e44b1fbad4eca137d8198ca22e4f714cde709546aacb96dd0ab66871d"
+  },
+  "/audio/literacy-mock/v18/small-contributions-c3.mp3": {
+    "text": "Find a bigger box to hold everything.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "bff669d436ca318518c13760202694967b029515cf3904ec7d5e5242b694c572"
+  },
+  "/audio/literacy-mock/v18/small-trial-c0.mp3": {
+    "text": "Test new materials on a spare piece first.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "ae4ad1c7daa6190af193005dd342634447f4ec308f17b16b529d0e0c457c8bde"
+  },
+  "/audio/literacy-mock/v18/small-trial-c1.mp3": {
+    "text": "Let the flags dry before you hang them.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "acebec4c052b14ccc09cc6ba96dcacef419af50d51c089270c68a03902762513"
+  },
+  "/audio/literacy-mock/v18/small-trial-c2.mp3": {
+    "text": "Use the same color for a whole set of flags.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "0c507537d6632e56bae79ef06e37973969863d6b63a906a603002f786cc9e278"
+  },
+  "/audio/literacy-mock/v18/small-trial-c3.mp3": {
+    "text": "Paint the edges before you fill the middle.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "971e7625c1f286e36d57aa5de7ee7bc1c375fc2e3c0c6e44a2560a8fbd970887"
+  },
+  "/audio/literacy-mock/v18/tell-people-a-change-c0.mp3": {
+    "text": "Let people know when a meeting place changes.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "8513d48fa9d254f08fb31052fd264c01b04012f196b6f7f231dd2d0bb4bd3fbb"
+  },
+  "/audio/literacy-mock/v18/tell-people-a-change-c1.mp3": {
+    "text": "Choose the driest spot before you lay a blanket down.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "a842a9315e60682b1420631f4414a919140bcbf7976cfeed67c94dc6d3204797"
+  },
+  "/audio/literacy-mock/v18/tell-people-a-change-c2.mp3": {
+    "text": "Bring a bag to carry things in the rain.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "8833fb8b8aad0d2750743b5f013ea850b38a5b7c763ed1e29e68a6b82f97cf79"
+  },
+  "/audio/literacy-mock/v18/tell-people-a-change-c3.mp3": {
+    "text": "Stay near a tree while you wait for a friend.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "ff77d7367fe0907291f34f5128402123ba0c26bee509ef680b9e7a8b6b14d5b0"
+  },
+  "/audio/literacy-mock/v18/test-c0.mp3": {
+    "text": "Try a little before you use a lot.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "cb65d07fdc3ee845f7fe99a4c87502e71a245b7a1b2f8f82c4896f1117bef4bd"
+  },
+  "/audio/literacy-mock/v18/test-c1.mp3": {
+    "text": "Save the best paint for the last sign.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "481008f667dcfbc76992d011b5f5a7e58a9244a752b8cf052c55b9bf0fec0c06"
+  },
+  "/audio/literacy-mock/v18/test-c2.mp3": {
+    "text": "Use a larger piece of paper each time.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "823f9e92c960a50266f82ee9fe87aa4244ed92b85fd28c010e83d2c206f9d0f9"
+  },
+  "/audio/literacy-mock/v18/test-c3.mp3": {
+    "text": "Leave space between the words on a sign.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "2174808747988ea791305d138b6db3a2bf38643ccc0a062c719f3d7cd3530432"
+  },
+  "/audio/literacy-mock/v18/try-a-role-c0.mp3": {
+    "text": "Give a new job a try before you turn it down.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "77ba99cfc476d94dd0236024c6a9c8b89787713dd16da9abb71d3fdbe500309a"
+  },
+  "/audio/literacy-mock/v18/try-a-role-c1.mp3": {
+    "text": "Stay with the part you know best for the show.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "f579e70571252d4a4c8ec637d66ed2f661caac781251d6002dea2ead86ea4f00"
+  },
+  "/audio/literacy-mock/v18/try-a-role-c2.mp3": {
+    "text": "Watch the whole play before choosing a job.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "c15313b6f94a0d01908e69b8c7aa1ba184c894530a796ca8dc470b001219cafc"
+  },
+  "/audio/literacy-mock/v18/try-a-role-c3.mp3": {
+    "text": "Learn to move the scenery on your own.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "72b2028e671de83bc6fa009213798b1c6b2c48e834558cea496101ba68f03a2e"
+  },
+  "/audio/literacy-mock/v18/turn-taking-c0.mp3": {
+    "text": "Wait until there is room for your turn.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "b6e591664d6e36f8c7445264534deb5135177d924b5bda59956740c74342cf98"
+  },
+  "/audio/literacy-mock/v18/turn-taking-c1.mp3": {
+    "text": "Go slowly when you try a new slide.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "1639b683c89f0d745f994cf1f72c8a5e19e4e885daeb8aa2de67feb1df83e14f"
+  },
+  "/audio/literacy-mock/v18/turn-taking-c2.mp3": {
+    "text": "Take turns with someone your own size.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "51a89f6844fdd483e32aaafec53cb913114dbe6805eab3f0a71ebdbde70e5068"
+  },
+  "/audio/literacy-mock/v18/turn-taking-c3.mp3": {
+    "text": "Let the youngest children go down first.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "11bef525ddf40a43e216b6d8f0d967c6719eba8bb9dca6c75b81b2e5fee72de8"
+  },
+  "/audio/literacy-mock/v18/use-the-same-start-c0.mp3": {
+    "text": "Line up one end of each strip before comparing them.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "ce1118d73a3cde27fdc2d68d8d3bfe031e7dde3419c5b3a911a18e16e8fc9aa5"
+  },
+  "/audio/literacy-mock/v18/use-the-same-start-c1.mp3": {
+    "text": "Hold both strips up so you can see them in the light.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "48d5a3433e0af8c3d91ed516190b897c835d241bae71366a576043578c3e2550"
+  },
+  "/audio/literacy-mock/v18/use-the-same-start-c2.mp3": {
+    "text": "Mark the middle of each strip before measuring it.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "3690a3915b5c5dd4dc61049b386b2c56b90c9252c33aa9eb7c15b907787bfd99"
+  },
+  "/audio/literacy-mock/v18/use-the-same-start-c3.mp3": {
+    "text": "Choose the strip that looks longer from a distance.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "1d033ab60025b3a0fe7d5da0ca8f315b2312eaadaed1558ead6a28f3c612b09e"
+  },
+  "/audio/literacy-mock/v18/wait-for-the-change-c0.mp3": {
+    "text": "Wait for the glue to set before lifting.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "97cdbcaea4b9344443842bf1c3f13cc7408bf454665eacf042ac48b0471e8f6d"
+  },
+  "/audio/literacy-mock/v18/wait-for-the-change-c1.mp3": {
+    "text": "Choose a handle that is easy to hold.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "9da17ed4ff7398e3e7fc698f254fb2146898672ecd896d7795cbe75b031a4a4d"
+  },
+  "/audio/literacy-mock/v18/wait-for-the-change-c2.mp3": {
+    "text": "Put a light load in a new basket.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "ed74746ffae9f5a85d373568041fa10fdaed3acb254a0c41e74f32fdaa8eb32f"
+  },
+  "/audio/literacy-mock/v18/wait-for-the-change-c3.mp3": {
+    "text": "Use two hands to lift a wide basket.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "efa9edab5ace0a2dcd8311d224dea119fffdba17e1dcde77c2c4d7b351a0eee9"
+  },
+  "/audio/literacy-mock/v18/welcome-newcomers-c0.mp3": {
+    "text": "Show a new player how the game works.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "7b53208225a0aca82f005a90e91935b9639122b1525385445384b0994778bdd8"
+  },
+  "/audio/literacy-mock/v18/welcome-newcomers-c1.mp3": {
+    "text": "Give the fastest player the first turn.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "e67c0ab5e059c38e29a31ac227c2e665f1ff8e7145db38304ce8cc1116a4ec3c"
+  },
+  "/audio/literacy-mock/v18/welcome-newcomers-c2.mp3": {
+    "text": "Choose the teams before you start to run.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "76b669227ec404d5c5471013168ee06bdc5e1f04094f2e483888cb5a49586cf1"
+  },
+  "/audio/literacy-mock/v18/welcome-newcomers-c3.mp3": {
+    "text": "Play a shorter game when time is tight.",
+    "role": "choice",
+    "voice": "en-US-Chirp3-HD-Leda",
+    "provider": "Google Cloud Text-to-Speech",
+    "aiGenerated": true,
+    "humanListening": "unknown",
+    "sha256": "4e61367ee90afcd5cc54dc6c9923ff699a631f07afea66f647f25d5d5e4e0804"
+  }
+}

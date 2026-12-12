@@ -12673,7 +12673,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 3,
-        "text": "The moth is on a jug.\nI sit with Dad.\nThe net is on the mat.",
+        "text": "I sit with Dad.\nThe net is on the mat.\nThe moth is on a jug!",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. The moth now rests on the yellow jug’s rim. Sam sits beside Dad on the green mat. The unused net lies flat on the mat.",
         "imageAlt": "The moth rests on the jug while Sam sits with Dad.",
         "state": {
@@ -12791,8 +12791,8 @@ const MANUSCRIPTS = deepFreeze([
       "fluency": "Read “I lift the jug.” Pause. Give the next line Sam’s inviting voice. Let the child try both lines, then look for the moth on the next page."
     },
     "reviewedAt": "2026-12-12",
-    "reviewedTextFingerprint": "fnv1a64:dec596b33dc8bb3a",
-    "reviewedManuscriptSha256": "fad0ee96a3fcf9c620e23996426ec88d304ca56d95e8f89c98654ed97f0cea13",
+    "reviewedTextFingerprint": "fnv1a64:bea7c6dcc7251509",
+    "reviewedManuscriptSha256": "affdb2c305d736332991891404fdc855187265e4a394e2d75fea86270ddddbcb",
     "type": "fiction",
     "readingBandProfile": "standard",
     "readingMode": "decodable",

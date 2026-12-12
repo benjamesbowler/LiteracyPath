@@ -14,10 +14,14 @@ async function playToken(page, token) {
 }
 for(const difficulty of ['easy','medium','hard']) test(`SoundKeys ${difficulty} complete performance through physical keys`, async({page})=>{
   test.setTimeout(180000); await open(page,difficulty);
+  await expect(page.locator('.sk-instruction-long')).toHaveText('Use the keys to build the word.');
+  await expect(page.getByRole('button', {name:'Word replay unavailable while sound is off'})).toBeDisabled();
   for(let round=0;round<24;round++) {
     await expect(page.locator('.sk-stage')).toHaveAttribute('data-round',String(round));
     const id=await page.locator('.sk-stage').getAttribute('data-target');
     const tokens=await page.evaluate(async id=>(await import('/src/features/soundkeys/content.js')).SOUNDKEY_WORDS.find(w=>w.id===id).tokens,id);
+    const visible = await page.locator('.soundkeys-keyboard [data-token]').evaluateAll(keys => keys.map(k => k.dataset.token));
+    expect(visible).toEqual(expect.arrayContaining(tokens));
     for(const token of tokens) await playToken(page,token);
   }
   await expect(page.getByRole('alertdialog',{name:'SoundKeys complete',exact:true})).toBeVisible({timeout:10000});

@@ -2341,23 +2341,23 @@
   },
   "world-discovery-c-20": {
     "appReadingLevel": "C",
-    "rationale": "Candidate C: A visible discovery leads to a changed practical choice. The short connected explanation adds a clear cause—woodlice’s moisture needs—without a generic conservation slogan.",
-    "reviewedAt": "2026-11-09",
+    "rationale": "A discovery beside a path changes Kit’s plan. The child uses what woodlice need to connect Zoe’s remark about the damp ground with Kit’s decision to lower the log. The direct speech and short logical sequence fit C.",
+    "reviewedAt": "2026-12-12",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:1e611adf3098629a",
+    "reviewedTextFingerprint": "fnv1a64:6535190ede2fca4a",
     "reviewer": "root, independent of author_b_c",
     "dimensionObservations": {
-      "syntax": "8 pages; 11–17 words per page, 116 page words overall. Complete manuscript checked against current C limits.",
+      "syntax": "8 pages with 116 words, ranging from 11 to 17 per page. Brief quoted speech on page 5 uses they for the woodlice on page 4.",
       "vocabulary": "Current oral preparation covers damp, shelter, woodlouse. All prose and glosses reread for literal, contemporary ESL language and picture support.",
       "knowledge": "Woodland Trust evidence supports damp shelter and dead-plant feeding; the small log sits beside an open path, and no standing hazard is retained.",
-      "progression": "Pages 1–4 expose damp cover and feeding; pages 5–6 restore the log; pages 7–8 remove a wrapper while preserving the habitat.",
+      "progression": "The woodlice seek shade and eat dead plants. Zoe calls attention to where they went. Kit lowers the log and both children collect the wrapper.",
       "inference": "The blue wrapper is removed while the moss-up log stays, making the changed judgment visible."
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-12",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:1e611adf3098629a",
+      "reviewedTextFingerprint": "fnv1a64:6535190ede2fca4a",
       "categories": {
         "character": {
           "score": 4,
@@ -2369,7 +2369,7 @@
         },
         "causality": {
           "score": 4,
-          "evidence": "world-discovery-c-20: Pages 1–4 expose damp cover and feeding; pages 5–6 restore the log; pages 7–8 remove a wrapper while preserving the habitat."
+          "evidence": "The woodlice seek shade and eat dead plants. Zoe calls attention to where they went. Kit lowers the log and both children collect the wrapper."
         },
         "obstacle": {
           "score": 3,
@@ -2377,7 +2377,7 @@
         },
         "agency": {
           "score": 4,
-          "evidence": "world-discovery-c-20: Pages 1–4 expose damp cover and feeding; pages 5–6 restore the log; pages 7–8 remove a wrapper while preserving the habitat."
+          "evidence": "Kit protects the feeding site by lowering the log. The children still clear the path by picking up the wrapper."
         },
         "ending": {
           "score": 4,
@@ -2385,11 +2385,11 @@
         },
         "language": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-c-20: complete manuscript, preparation and discussion reread; 5 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "Zoe’s short sentences repeat cool and damp from page 3. The pronoun they refers to the woodlice feeding on page 4."
         },
         "voice": {
           "score": 3,
-          "evidence": "world-discovery-c-20: Full printed manuscript read for speakable phrasing, clear pronouns and meaningful recurrence. This is editorial text review, not human listening or generated-audio approval."
+          "evidence": "On page 5 Zoe invites Kit to look under the log. A second model reviewer read pages 1–8 and confirmed that the spoken turn links damp shade to Kit’s action on page 6."
         },
         "delight": {
           "score": 3,
@@ -2401,11 +2401,11 @@
         },
         "illustration": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-c-20: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-12/close-reading-complete-book-review.json#world-discovery-c-20. The woodlice hurry under the raised end on page 2, then feed on page 4. Zoe points into that gap on page 5. Kit lowers the mossy log and both children remove the blue wrapper. The final view keeps the log beside the path."
         },
         "audio": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/11-20-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-12/11-20-close-reading-narration-review.json. Exact prior role, voice, words and bytes retained where unchanged. Fresh Leda on page 5. Two offline recognizers and direct model listening checked Zoe’s words."
         }
       },
       "manuscriptSubtotal": 36,
@@ -2413,8 +2413,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/11-20-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-12/close-reading-complete-book-review.json#world-discovery-c-20",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-12/11-20-close-reading-narration-review.json",
         "humanListeningObserved": false
       }
     }

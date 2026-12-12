@@ -1,3 +1,9 @@
+export const CYCLE_CHECK_SAMPLE_VERSION = 2;
+
+export function recognizedCheckSample(sample) {
+  return sample?.version === 1 || sample?.version === CYCLE_CHECK_SAMPLE_VERSION;
+}
+
 // Pin the sampling input when the check starts. Unseen inventory and
 // interrupted attempts are not completed practice. A resumed pre-change
 // check has no sample and must keep its original order and targets.
@@ -6,7 +12,7 @@ export function freezeCycleCheckSample(records = [], seed) {
     || (record.presentationRole === "transfer" && record.responseStatus !== "media_failed"));
   const distinct = values => [...new Set(values.filter(Boolean))];
   return {
-    version: 1, seed,
+    version: CYCLE_CHECK_SAMPLE_VERSION, seed,
     keys: distinct(completed.map(record => record.semanticKey || record.evidence?.semanticKey)),
     words: distinct(completed.map(record => record.targetWord)),
     mappings: distinct(completed.filter(record => record.targetWord && record.targetSound)
@@ -15,7 +21,7 @@ export function freezeCycleCheckSample(records = [], seed) {
 }
 
 export function selectCycleCheckExamples(selected, inventory, sample) {
-  if (sample?.version !== 1 || !sample.keys?.length) return selected;
+  if (!recognizedCheckSample(sample) || !sample.keys?.length) return selected;
   const words = new Set(sample.words);
   const seen = new Set(sample.keys);
   const reserved = new Set(selected.map(round => round.semanticKey));
@@ -44,7 +50,7 @@ export function selectCycleCheckExamples(selected, inventory, sample) {
 }
 
 export function checkPracticeComparison(question, sample) {
-  if (sample?.version !== 1 || !question.targetWord) return "";
+  if (!recognizedCheckSample(sample) || !question.targetWord) return "";
   if (sample.keys.includes(question.semanticKey) || sample.words.includes(question.targetWord)) return "repeated";
   return question.targetGrapheme && sample.mappings.includes(`${question.construct}:${question.targetGrapheme}`) ? "another_word" : "";
 }

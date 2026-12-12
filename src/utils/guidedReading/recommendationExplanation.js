@@ -3,7 +3,7 @@ import { appReadingLevelLabel } from "./bookTextAnalysis.js";
 export function readingRecommendationReason(item, matchedFocusLabels = []) {
   const level = appReadingLevelLabel(item.readingLevel);
   const basis = item.readingLevelSource === "saved-reading"
-    ? `${level} is the same text band as the most recent levelled book with saved page progress${item.referenceBookTitle ? `, ${item.referenceBookTitle}` : ""}. Page progress does not establish independent reading ability.`
+    ? `${level} matches the latest finished book with a full page marked correct and no recorded help${item.referenceBookTitle ? `, ${item.referenceBookTitle}` : ""}. One observation does not establish independent reading ability.`
     : item.readingLevelSource === "teacher-selected-text"
       ? `${level} is the text band selected for browsing.`
       : `${level} is the simplest reviewed text band available in this selection. It is a starting suggestion, not a reading assessment.`;

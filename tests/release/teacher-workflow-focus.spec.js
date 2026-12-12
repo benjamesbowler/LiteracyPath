@@ -1,5 +1,8 @@
 import { loadLiteracyMockRuntimeBank } from '../../src/data/literacyMockRuntimeBank.js';
-import { createWholeClassMockSession } from '../../src/components/teacher/wholeClassPracticeModel.js';
+import { LITERACY_MOCK_CONTENT_VERSION as contentVersion } from '../../src/data/literacyMockSessionCore.js';
+import { LITERACY_MOCK_CONTINUOUS_ROUTING as routingPolicy } from '../../src/policy/literacyMockVersions.js';
+import { mockChoices } from '../../src/utils/literacyMockPlanner.js';
+import { createWholeClassMockSession, submitWholeClassMockAnswer } from '../../src/components/teacher/wholeClassPracticeModel.js';
 import { fillMockQuestion } from './support/mockAnswer.js';
 import { expect, test } from "@playwright/test";
 import { readDownloadWorkbook, worksheetText } from "./support/workbookDownload.js";
@@ -211,7 +214,20 @@ test('later class Cycles offer the additional spellings alongside the original a
 
 for(const width of [1920,1024])test(`MAP Mock class practice uses the pupil assessment controls without learner writes at ${width}px`,async({page})=>{
   await page.setViewportSize({width,height:1080});
-  await page.addInitScript(() => Object.defineProperty(crypto,'randomUUID',{value:()=> 'teacher-whole-class-audit'}));
+  await page.addInitScript(() => {
+    Object.defineProperty(crypto,'randomUUID',{value:()=> 'teacher-whole-class-audit'});
+    // Spoken-only options intentionally hide the print. Observe the actual
+    // source fragment on native completion without faking delivery.
+    window.completedMockCues = [];
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function(...args) {
+      const source = this.src.split('#')[1];
+      if (source) this.addEventListener('ended', () => {
+        window.completedMockCues.push(decodeURIComponent(source));
+      }, {once:true});
+      return play.apply(this, args);
+    };
+  });
   await page.goto('/preview/teacher-a11y.html?surface=resources');
   const writes=[];page.on('request',request=>{if(request.method()==='POST'&&/rpc|rest\/v1/.test(request.url()))writes.push(request.url());});
   await page.getByRole('button',{name:'Open Mock MAP class test',exact:true}).click();
@@ -222,9 +238,31 @@ for(const width of [1920,1024])test(`MAP Mock class practice uses the pupil asse
   expect(await page.locator('.literacy-mock-class-screen').evaluate(el=>el.matches(':modal'))).toBe(true);
   const bounds = await page.locator('main.literacy-mock').boundingBox();
   expect(bounds).toEqual({x:0,y:0,width,height:1080});
-  const mockBank = await loadLiteracyMockRuntimeBank({ mixed: true });
-  const session = createWholeClassMockSession(mockBank,{sessionId:'teacher-whole-class-audit',itemCount:25});
-  await fillMockQuestion(page,session.rounds[0],session.seed,true);
+  const mockBank = await loadLiteracyMockRuntimeBank({ mixed: true, contentVersion });
+  const session = createWholeClassMockSession(mockBank,{sessionId:'teacher-whole-class-audit',itemCount:25,routingPolicy});
+  const first = session.rounds[0];
+  const expected = mockChoices(first, session.seed);
+  expect(first.contentVersion).toBe(contentVersion);
+  await expect(page.locator('.literacy-mock-stem [data-child-instruction]')).toHaveText(first.prompt);
+  const buttons = page.locator('.literacy-mock-choice');
+  expect(first.hideWrittenLabels).toBe(true);
+  await expect(buttons).toHaveCount(expected.length);
+  const order = expected.map(choice => choice.audioPath);
+  await expect.poll(() => page.evaluate(paths => window.completedMockCues.filter(path => paths.includes(path)), order),
+    { timeout: 45000 }).toEqual(order);
+  const correct = width === 1920;
+  const selected = await fillMockQuestion(page,first,session.seed,correct);
+  const pressed = page.locator('.literacy-mock-choice[aria-pressed=true]');
+  const key = first.choices.find(choice => choice.id === first.answer);
+  await expect(pressed).toHaveCount(1);
+  const pickedIndex = await buttons.evaluateAll(nodes => nodes.findIndex(node => node.getAttribute('aria-pressed') === 'true'));
+  expect(expected[pickedIndex].id).toBe(selected);
+  expect(order[pickedIndex] === key.audioPath).toBe(correct);
+  const after = submitWholeClassMockAnswer(session, first, {
+    questionId:first.id, responseStatus:'answered', selected, supportUsed:false,
+    audioDelivery:Object.fromEntries(first.requiredAudioPaths.map(path => [path,'completed'])),
+  });
+  expect(after.run.responses[0].isCorrect).toBe(correct);
   const next=page.getByRole('button',{name:'Next question',exact:true});
   await expect(next).toBeEnabled({timeout:60000});
   await expect(page.getByRole('button',{name:/^(Check answer|Show answer|Previous question)$/})).toHaveCount(0);
@@ -232,6 +270,7 @@ for(const width of [1920,1024])test(`MAP Mock class practice uses the pupil asse
   await page.screenshot({path:test.info().outputPath(`map-${width}.png`),fullPage:true});
   await next.click();
   await expect(page.locator('[data-child-progress]')).toHaveText('Question 2 of 25');
+  await expect(page.locator('.literacy-mock-stem [data-child-instruction]')).toHaveText(after.rounds[1].prompt);
   await expect(page.locator('.whole-class-feedback, .whole-class-answer')).toHaveCount(0);
   await page.getByRole('button',{name:'End class test',exact:true}).click();
   await page.getByRole('button',{name:'Back to Teach',exact:true}).click();

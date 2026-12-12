@@ -77,7 +77,7 @@ test('review uses exact lower-band context and does not regrade a harder task or
         `V${version} keeps its historical admission and saved evidence`);
     }
   }
-  const reviewedVersions = ['literacy-mock-v12', 'literacy-mock-v13', 'literacy-mock-v14', 'literacy-mock-v15', 'literacy-mock-v16', 'literacy-mock-v17'];
+  const reviewedVersions = ['literacy-mock-v12', 'literacy-mock-v13', 'literacy-mock-v14', 'literacy-mock-v15', 'literacy-mock-v16', 'literacy-mock-v17','literacy-mock-v18'];
   assert.deepEqual(policy.contentVersions, reviewedVersions);
   for (const contentVersion of reviewedVersions) {
     assert.equal(issue({ ...q, contentVersion })?.code, 'beginner_vocabulary', contentVersion);

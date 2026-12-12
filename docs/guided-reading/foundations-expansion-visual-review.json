@@ -427,10 +427,24 @@
     {
       "bookId": "next-steps-02",
       "status": "pass",
-      "reviewer": "finish_next_middle",
-      "review": "All nine native assets plus both ordered sheets viewed. Crisp bounded foliage/grass/wood shapes, fixed cream mat in sunshine and blue hut with bench right. Hot exertion, ineffective sunny sit, route to hut and relaxed shaded sit clear; one Sam, natural running/seated anatomy and no unexplained cooling prop.",
-      "evidence": ".artifacts/guided-reading-expansion-50-2026-10-28/next-steps-01-15-peer-review-middle.json",
-      "sequences": []
+      "reviewer": "Codex reading reviewer independent of the replacement artist. Native source inspection of page 4 and ordered comparison of the installed cover and all eight pages.",
+      "review": "Sam sits down in full sun. The closer view of the same mat on page 4 brings out the red cheeks, fanning hand and uncomfortable expression. The wide view on page 5 shows why sitting did not help. He runs to the blue hut and sits in its shade.",
+      "evidence": "source-art/guided-reading-remediation/2026-12-12/next-steps-02-review.json",
+      "sequences": [
+        {
+          "path": "source-art/guided-reading-remediation/2026-12-12/next-steps-02-review.json",
+          "sha256": "23006d1c3b2f76eb0dbc208cb5c579269979209b4a706161750dad938e8d92fc"
+        }
+      ],
+      "previousReview": {
+        "bookId": "next-steps-02",
+        "status": "pass",
+        "reviewer": "finish_next_middle",
+        "review": "All nine native assets plus both ordered sheets viewed. Crisp bounded foliage/grass/wood shapes, fixed cream mat in sunshine and blue hut with bench right. Hot exertion, ineffective sunny sit, route to hut and relaxed shaded sit clear; one Sam, natural running/seated anatomy and no unexplained cooling prop.",
+        "evidence": ".artifacts/guided-reading-expansion-50-2026-10-28/next-steps-01-15-peer-review-middle.json",
+        "sequences": []
+      },
+      "reviewedAt": "2026-12-12"
     },
     {
       "bookId": "next-steps-03",
@@ -7470,29 +7484,30 @@
     },
     {
       "path": "/guided-reading/next-steps/book-02/page-04.webp",
-      "imageSha256": "b32e43ab447c7e63d3eb6c5cf5c10b5fc44b33ac8cd91d4618475f7b00182284",
+      "imageSha256": "9222077a75d9a65209caab8db1acfd91f339a2dc05578ed6ea0a46726e7905c2",
       "width": 1536,
       "height": 1024,
-      "sourceImageGenOutput": "exec-d689e809-d350-4534-ae6f-eae5bc7523c6.png",
-      "sourceSha256": "b8ae45b80ad880f4d5a7f4f5d54565d2fd843abb50c55b845268d18cd1c18128",
+      "sourceImageGenOutput": "exec-136ddab9-2c22-4154-9099-0224f614e684.png",
+      "sourceSha256": "a2b7ef5db3b33ff1068d50abf5a2260023f609d1d007bc6fdf2261196c78f51a",
       "sourceHashVerifiedAgainstPriorReceipt": false,
       "status": "approved",
-      "reviewedAt": "2026-10-29",
-      "reviewer": "Codex producer native inspection and independent ordered sequence review",
-      "notes": "Seated Sam fans hot face with empty hand; mat remains sunlit, hut shaded. Gesture and expression show first rest did not solve heat.",
-      "provenanceReceipt": ".artifacts/guided-reading-expansion-50-2026-10-28/art-next-steps-01-15.json",
+      "reviewedAt": "2026-12-12",
+      "reviewer": "Codex reading reviewer independent of the replacement artist. Native source inspection of page 4 and ordered comparison of the installed cover and all eight pages.",
+      "notes": "Sam still sits on the cream mat in sunlight. His flushed cheeks and raised, empty hand show that sitting has not cooled him. The two shoes follow his crossed legs. His gaze leads toward the blue hut.",
+      "provenanceReceipt": "source-art/guided-reading-remediation/2026-12-12/close-reading-repairs.json",
       "bookId": "next-steps-02",
       "title": "In the Sun",
       "pageNumber": 4,
       "displayedText": "I am hot.",
       "textSha256": "af02e5a4e36b3fac9a781b8cb0aa7dafba77c0cdf1674aceabf1148271540a13",
       "visualBriefSha256": "d9758f17cc0a035c50f3757760472f68b098d586bb1dcd4954bd2e0a43c213ef",
-      "sequenceReview": "All nine native assets plus both ordered sheets viewed. Crisp bounded foliage/grass/wood shapes, fixed cream mat in sunshine and blue hut with bench right. Hot exertion, ineffective sunny sit, route to hut and relaxed shaded sit clear; one Sam, natural running/seated anatomy and no unexplained cooling prop.",
-      "independentSequenceEvidence": ".artifacts/guided-reading-expansion-50-2026-10-28/next-steps-01-15-peer-review-middle.json",
+      "sequenceReview": "Sam sits down in full sun. The closer view of the same mat on page 4 brings out the red cheeks, fanning hand and uncomfortable expression. The wide view on page 5 shows why sitting did not help. He runs to the blue hut and sits in its shade.",
+      "independentSequenceEvidence": "source-art/guided-reading-remediation/2026-12-12/next-steps-02-review.json",
       "producerNativeReviewed": true,
       "orderedSequenceReviewed": true,
       "independentOrderedSequenceReviewed": true,
-      "currentStyleAccepted": true
+      "currentStyleAccepted": true,
+      "independentNativeReviewed": true
     },
     {
       "path": "/guided-reading/next-steps/book-02/page-05.webp",
@@ -11801,22 +11816,27 @@
       "sourceSha256": "c1aef327291d64f917631496883ff97014043648f81a1b48c4cc08e9173c1c40",
       "sourceHashVerifiedAgainstPriorReceipt": true,
       "status": "approved",
-      "reviewedAt": "2026-10-29",
+      "reviewedAt": "2026-12-12",
       "reviewer": "Codex producer native inspection and independent ordered sequence review",
       "notes": "Sam full-length overalls and white trainers restored; moth on pitcher rim, net on flat green mat and fixed shed context retained.",
       "provenanceReceipt": ".artifacts/guided-reading-expansion-50-2026-10-28/art-next-steps-16-30.json",
       "bookId": "next-steps-22",
       "title": "A Moth in the Shed",
       "pageNumber": 3,
-      "displayedText": "The moth is on a jug.\nI sit with Dad.\nThe net is on the mat.",
-      "textSha256": "87e31bc5baecb9141afcc01ac27a3788afb9bba8f1c5ced2d5cc12d266e886b6",
+      "displayedText": "I sit with Dad.\nThe net is on the mat.\nThe moth is on a jug!",
+      "textSha256": "818ec87f3fc2223e5c7fd8fb1170f5c46d73420fe7697967b013403ab7fe5a6f",
       "visualBriefSha256": "12f6569bfb28904e87a8e98024d200b2a7b943b516fd7e94e677ebda3cf0e575",
       "sequenceReview": "Native9 plus sequence. Natural brown four-wing moth with fine legs/antennae, no human face; failed net does not crush/trap. Tin/jug/net/mat continuity exact and net stays shed. Same pale bud beyond log receives moth; empty jug returns while moth stays outside. Outlined shrub masses with flat fills and individually defined foreground leaves; no painted texture.",
       "independentSequenceEvidence": ".artifacts/guided-reading-expansion-50-2026-10-28/next-steps-16-30-peer-review-first.json",
       "producerNativeReviewed": true,
       "orderedSequenceReviewed": true,
       "independentOrderedSequenceReviewed": true,
-      "currentStyleAccepted": true
+      "currentStyleAccepted": true,
+      "revisionEvidence": {
+        "date": "2026-12-12",
+        "reviewedManuscriptSha256": "affdb2c305d736332991891404fdc855187265e4a394e2d75fea86270ddddbcb",
+        "review": "The reading editor reviewed the whole sequence and a second model reviewer compared pages 2–4. Sam sits beside Dad. The unused net lies on the mat. The moth rests on the jug and the sentence now ends on that discovery. The very next action is lifting the jug. Taught tokens and case are unchanged."
+      }
     },
     {
       "path": "/guided-reading/next-steps/book-22/page-04.webp",

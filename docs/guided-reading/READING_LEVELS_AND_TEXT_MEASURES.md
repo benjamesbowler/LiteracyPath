@@ -41,8 +41,13 @@ The current distribution is A53, B116, C92, D88, E44, F36, G16 and H2.
 For practice, the compact index also carries the reviewed prerequisite cycle,
 additional blending lessons and practice words found on reading pages. The
 recommendation list checks the relevant word records against published print.
-A first page visit can resume a book without moving the starting band for
-general suggestions. A topic shown after a repeated title distinguishes the
+Bookmarks and listening are separate from practice. Browsing or finishing a
+book alone does not change the suggested text band. A selected app band takes
+precedence. Otherwise a confirmed finish can guide same-band suggestions when
+a teacher marked the words on a full page of the current text correct and the
+record shows no support or narration. Read-together books remain outside that
+inference. With no such observation, cycle practice is still available in the
+simplest eligible band. This is a recommendation rule, never a mastery score. A topic shown after a repeated title distinguishes the
 choices on the shelf and during assignment. The actual title, recording and
 review fingerprint stay the same.
 

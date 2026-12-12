@@ -5,7 +5,7 @@ import { LITERACY_MOCK_AREA_MAX, LITERACY_MOCK_AREA_ORDER } from '../policy/lite
 import { literacyMockBoundaryState, literacyMockBoundarySchedule, literacyMockBoundaryLimits,
   literacyMockBoundaryPlaceholderBand, literacyMockFirstPossibleOrdinal } from '../policy/literacyMockBoundaryPolicy.js';
 import { LITERACY_MOCK_V11_PRINT_LETTER_LIMIT } from '../policy/literacyMockProgressionV11.js';
-import { LITERACY_MOCK_AREA_PACED_VERSION, LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_REVIEWED_VERSION, usesPairedLiteracyMockRouting, LITERACY_MOCK_BALANCED_VERSION, LITERACY_MOCK_CONTINUOUS_ROUTING, isLiteracyMockBoundaryVersion, isLiteracyMockProgressionVersion } from '../policy/literacyMockVersions.js';
+import { usesAreaPacing, LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_REVIEWED_VERSION, usesPairedLiteracyMockRouting, LITERACY_MOCK_BALANCED_VERSION, LITERACY_MOCK_CONTINUOUS_ROUTING, isLiteracyMockBoundaryVersion, isLiteracyMockProgressionVersion } from '../policy/literacyMockVersions.js';
 import { pacedLiteracyMockNextBand } from '../policy/literacyMockPacedRouting.js';
 import { reviewedLiteracyMockNextBand } from '../policy/literacyMockReviewedDemand.js';
 import { continuousLiteracyMockBand, LITERACY_MOCK_CONTINUOUS_EXCLUDED_IDS } from '../policy/literacyMockContinuousRouting.js';
@@ -138,7 +138,7 @@ function balancedOfflinePool(candidates, plan, byId, limit, version, routingPoli
       const branch = reserved.filter(here);
       const pool = shuffleLiteracyMock(fresh(candidates.filter(here), branch), `${plan.seed}:${domain}:${stage}:offline`);
       pool.sort((left, right) =>
-        (version === LITERACY_MOCK_AREA_PACED_VERSION ? Number(isLesson(left)) - Number(isLesson(right)) : 0)
+        (usesAreaPacing(version) ? Number(isLesson(left)) - Number(isLesson(right)) : 0)
         || newAssetCount(left) - newAssetCount(right));
       const target = domain === 'print' && stage <= 1 ? Math.min(reachable, LITERACY_MOCK_V11_PRINT_LETTER_LIMIT) : reachable;
       let amount = Math.max(0, target + 1 - branch.length);
@@ -275,7 +275,7 @@ export function adaptLiteracyMockBoundaryPlan(bank, plan, responses = [], failur
     if (index < prefix.length) continue;
     let demand = firstByArea.get(domain) === index ? states[domain].nextBand : literacyMockBoundaryPlaceholderBand(version, domain, ordinal);
     if (continuous && index === responses.length) {
-      if (version === LITERACY_MOCK_AREA_PACED_VERSION) demand = pacedLiteracyMockNextBand(responses, byId, domain, schedule.slice(index));
+      if (usesAreaPacing(version)) demand = pacedLiteracyMockNextBand(responses, byId, domain, schedule.slice(index));
       else if (version === LITERACY_MOCK_PACED_VERSION) demand = pacedLiteracyMockNextBand(responses, byId, domain);
       else if (version === LITERACY_MOCK_REVIEWED_VERSION) demand = reviewedLiteracyMockNextBand(responses, byId, domain);
       else demand = continuousLiteracyMockBand(lastAnswer, byId.get(lastAnswer?.questionId), domain);
@@ -284,7 +284,7 @@ export function adaptLiteracyMockBoundaryPlan(bank, plan, responses = [], failur
     const pool = shuffleLiteracyMock(candidates.filter(item => item.domainId === domain && band(item) === demand), `${plan.seed}:${index}:${responses.length}:${demand}`);
     // Share the story-shape allowance across listening and print. An exact
     // band with only lesson items left can still serve an independent task.
-    const preferVariety = version === LITERACY_MOCK_AREA_PACED_VERSION && taughtLessonCount >= 2;
+    const preferVariety = usesAreaPacing(version) && taughtLessonCount >= 2;
     pool.sort((left, right) =>
       (preferVariety ? Number(isLesson(left)) - Number(isLesson(right)) : 0)
       || (formatCounts.get(left.format) || 0) - (formatCounts.get(right.format) || 0)

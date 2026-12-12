@@ -1,0 +1,143 @@
+{
+  "reviewedAt": "2026-12-12",
+  "reviewer": "Codex reading editor",
+  "method": "Compared the reference, cover, ordered pages, oral preparation, discussion and text. Inspected both revised gas exchange diagrams at source size. A second model reviewer separately read the log story. No classroom or human review claimed.",
+  "books": [
+    {
+      "bookId": "world-discovery-c-20",
+      "reviewedAt": "2026-12-12",
+      "textFingerprint": "fnv1a64:6535190ede2fca4a",
+      "sourceBookSha256": "7d58ea46ad181114dd20789daa171d71989b7c0aac1b42ff9ad24d913f9727db",
+      "fullTextPrepAndDiscussionReviewed": true,
+      "allReferencesCoversAndPagesReviewed": true,
+      "supportChanged": false,
+      "assets": [
+        {
+          "slot": "reference",
+          "path": "source-art/world-discovery/c-20-reference.webp",
+          "sha256": "494f3a5abe1e805bbee2bcaf8fa4c74cc212d509552450e4ca59cca1f1dde599"
+        },
+        {
+          "slot": "cover",
+          "path": "public/guided-reading/world-discovery/c-20/cover.webp",
+          "sha256": "f6aa3ca68647a90b50b0e81163f7ea3ddadf87506ecdd361723073d1046de5a5"
+        },
+        {
+          "slot": "page-01",
+          "path": "public/guided-reading/world-discovery/c-20/page-01.webp",
+          "sha256": "8a395a336b60dd145da5232e97779ae751d5cec96e0f10c2a08a12bfb4b89808"
+        },
+        {
+          "slot": "page-02",
+          "path": "public/guided-reading/world-discovery/c-20/page-02.webp",
+          "sha256": "93631749b667a99b1720bf55dfc3419a18874b8123cff15c0535ba9d4688f39d"
+        },
+        {
+          "slot": "page-03",
+          "path": "public/guided-reading/world-discovery/c-20/page-03.webp",
+          "sha256": "12048ff4951b10495a2f39d70a01902ca1cbe53f28c38b82ba544a1895b5557d"
+        },
+        {
+          "slot": "page-04",
+          "path": "public/guided-reading/world-discovery/c-20/page-04.webp",
+          "sha256": "5b29b05f503713d6abd798ce0f0d5cde111cb1ecc65db09a7733a26f8476a3cb"
+        },
+        {
+          "slot": "page-05",
+          "path": "public/guided-reading/world-discovery/c-20/page-05.webp",
+          "sha256": "fc796df4efb03b8d2fa4c932e71a6e01851a061ca1a064849581824a8af6d069"
+        },
+        {
+          "slot": "page-06",
+          "path": "public/guided-reading/world-discovery/c-20/page-06.webp",
+          "sha256": "fb591cfed437f018e19ad4277a10f3f5edf1ea79b9c92c86ca7dfcc8392d6d3c"
+        },
+        {
+          "slot": "page-07",
+          "path": "public/guided-reading/world-discovery/c-20/page-07.webp",
+          "sha256": "c112f9315ac6623a0d0045b6b67a00299d90add9692cf5cbf9194723500a6e32"
+        },
+        {
+          "slot": "page-08",
+          "path": "public/guided-reading/world-discovery/c-20/page-08.webp",
+          "sha256": "dd6daaa898c705b4a8103f7ee0296a0c54330310f86b59ff1f30c59b51295150"
+        }
+      ],
+      "openFindings": [],
+      "note": "The woodlice hurry under the raised end on page 2, then feed on page 4. Zoe points into that gap on page 5. Kit lowers the mossy log and both children remove the blue wrapper. The final view keeps the log beside the path."
+    },
+    {
+      "bookId": "world-discovery-d-23",
+      "reviewedAt": "2026-12-12",
+      "textFingerprint": "fnv1a64:036163e3fc91d4f3",
+      "sourceBookSha256": "4378e8293d305f0e9821b6cde99a0e8a14efbdca80c07b9bfe40dd04bed64aff",
+      "fullTextPrepAndDiscussionReviewed": true,
+      "allReferencesCoversAndPagesReviewed": true,
+      "supportChanged": true,
+      "assets": [
+        {
+          "slot": "reference",
+          "path": "source-art/world-discovery/d-23-reference.webp",
+          "sha256": "63b17f6a43b272fc14e12ccf98c3bd9b111c3536428550ac5eaa96127949ac95"
+        },
+        {
+          "slot": "cover",
+          "path": "public/guided-reading/world-discovery/d-23/cover.webp",
+          "sha256": "6f6822f511eb81f908afbe5f7e85b74fef0082fd222a9308508d01bed4483ee3"
+        },
+        {
+          "slot": "page-01",
+          "path": "public/guided-reading/world-discovery/d-23/page-01.webp",
+          "sha256": "da7fc6277d19492204cf3c3ac771a040ca0be2ca1233df7df4adf2f8ee6c99fb"
+        },
+        {
+          "slot": "page-02",
+          "path": "public/guided-reading/world-discovery/d-23/page-02.webp",
+          "sha256": "a3e4ec150b15134d42f812ee19ca3b11c00907161ccba42ae8b9b7d5c15e7198"
+        },
+        {
+          "slot": "page-03",
+          "path": "public/guided-reading/world-discovery/d-23/page-03.webp",
+          "sha256": "06daf7e7cf5ba977fe7fc1f0bd04d76477ea4bb153aa9b5aa607c8bd444a3622"
+        },
+        {
+          "slot": "page-04",
+          "path": "public/guided-reading/world-discovery/d-23/page-04.webp",
+          "sha256": "1fa0fdf245200fed1a3edf4daedd81cbe75811a95587747afc37bc1d741f9529"
+        },
+        {
+          "slot": "page-05",
+          "path": "public/guided-reading/world-discovery/d-23/page-05.webp",
+          "sha256": "1cca6970056c22d7fab998e2d0cda70c36ffcb1f8b66d680e3bf88c3aefdc77d"
+        },
+        {
+          "slot": "page-06",
+          "path": "public/guided-reading/world-discovery/d-23/page-06.webp",
+          "sha256": "ceba2f42bbc27dd1f546db2e341923ece59d5ea5e31397df4a29dccfcfa9a41e"
+        },
+        {
+          "slot": "page-07",
+          "path": "public/guided-reading/world-discovery/d-23/page-07.webp",
+          "sha256": "ae05280ec48cd3cdfea50c64550f551097eb34a59014de48daeef7ecf219998d"
+        },
+        {
+          "slot": "page-08",
+          "path": "public/guided-reading/world-discovery/d-23/page-08.webp",
+          "sha256": "03d5c5a571890049e74de61e891ed6448d2ce5d9c47058379a70145c08be8961"
+        },
+        {
+          "slot": "page-09",
+          "path": "public/guided-reading/world-discovery/d-23/page-09.webp",
+          "sha256": "ba83beefcfddafa44a2b01dcd199d4ef9f008de47cf2ff4143c2632ef856e00f"
+        },
+        {
+          "slot": "page-10",
+          "path": "public/guided-reading/world-discovery/d-23/page-10.webp",
+          "sha256": "9f7e82ab72921d5be11d27e9b442107a4e846d26bb519889e0a7d5156206fa6f"
+        }
+      ],
+      "openFindings": [],
+      "note": "The white arrows inside the vessel point right on both pages. Black arrows outside it point down with the oxygen circles on page 7 and up with the carbon dioxide diamonds on page 8. Both gases are distinct from the red blood cells. Page 9 follows the diamonds to the lungs."
+    }
+  ]
+}

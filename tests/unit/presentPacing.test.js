@@ -20,6 +20,30 @@ test("launcher and daily deck agree on timings derived from every generated slid
     assert.equal(timing.estimatedMinutes, estimate(slides));
     assert.equal(timing.priorityEstimatedMinutes, estimate(slides.filter(item => item.priority === "core")));
     assert.equal(timing.observedMinutes, null);
+    const priority = slides.filter(item => item.priority === "core");
+    const turns = priority.reduce((sum, item) => sum + item.responseTurns, 0);
+    assert.equal(timing.priorityResponseTurns, turns);
+    assert.equal(timing.extraThinkingSeconds, 2);
+    assert.equal(timing.priorityWithWaitSeconds, turns * 14 + priority.length * 20);
+    assert.ok(timing.priorityWithWaitSeconds <= timing.budgetMinutes * 60, cycle.id + " " + day);
+    for (const kind of ["p-syllable", "p-rhyming"]) {
+      const rounds = deck.slideIndex.filter(item => item.cls === kind);
+      if (rounds.length) {
+        assert.equal(rounds.length, 3);
+        assert.equal(rounds[0].priority, "core");
+      }
+    }
+    for (const item of slides.filter(item => ["letter-formation", "grapheme-phoneme", "spelling-extension",
+      "round-up", "supported-reading-comprehension", "cumulative-retrieval"].includes(item.construct))) {
+      assert.equal(item.priority, "core");
+    }
+    assert.ok(priority.some(item => item.block === "blend"));
+    const sort = slides.find(item => item.construct === "initial-phoneme" && item.priority === "extra");
+    if (sort) {
+      assert.equal(day, "tuesday");
+      assert.ok(priority.filter(item => item.construct === "letter-formation").length >= 8);
+      assert.ok(priority.some(item => item.construct === "encoding"));
+    }
 
     const reading = slides.filter(item => item.block === "reading");
     const readingBlock = deck.lessonPlan.blocks.find(item => item.id === "reading");
@@ -32,7 +56,7 @@ test("launcher and daily deck agree on timings derived from every generated slid
     assert.equal(timing.extraSlideCount, slides.filter(item => item.priority === "extra").length);
     if (day !== "friday") {
       for (const extra of slides.filter(item => item.priority === "extra")) {
-        assert.ok(["decoding","rhyme-recognition","supported-sentence-ordering","weekly-retrieval"].includes(extra.construct), extra.construct);
+        assert.ok(["decoding","rhyme-recognition","syllable-counting","initial-phoneme","supported-sentence-ordering","weekly-retrieval"].includes(extra.construct), extra.construct);
       }
       continue;
     }

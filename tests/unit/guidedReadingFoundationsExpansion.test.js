@@ -20,11 +20,12 @@ test('all fifty titles and ordered manuscripts match the current independently f
   assert.equal(new Set(books.map(book => book.id)).size, 50);
   assert.equal(next.reduce((sum, book) => sum + book.pages.length, 0), 220);
   assert.equal(bright.reduce((sum, book) => sum + book.pages.length, 0), 220);
+  assert.equal(next[21].pages[2].text, "I sit with Dad.\nThe net is on the mat.\nThe moth is on a jug!");
   assert.equal(next[21].pages[3].text, "I lift the jug.\n“Go out with me, moth!”");
   const readingText = books.map(book => ({id: book.id, title: book.title, pages: book.pages.map(page => page.text)}));
-  // Independent 2026-12-12 review of Next Steps 22 p4. Restoring its former
-  // wording reproduces the 2026-11-22 digest of all 50 titles and 440 pages.
-  assert.equal(createHash('sha256').update(JSON.stringify(readingText)).digest('hex'), '02591d422ce52255cea2fd7971142caf1aff5a6c47d8ef7f65b0f4ebef258b6f');
+  // Independent 2026-12-12 review of Next Steps 22 p3. Restoring its former
+  // sentence order and punctuation reproduces the prior p4 review digest of all 50 titles and 440 pages.
+  assert.equal(createHash('sha256').update(JSON.stringify(readingText)).digest('hex'), '4c17df7f4f04d80864e1942645eeeaaa7b0b2e5763f869892f68bb40ff612106');
   for (const book of books) {
     assert.equal(fingerprintBookReadingText(book), book.reviewedTextFingerprint, book.id);
     assert.equal(createHash('sha256').update(JSON.stringify(book.pages.map(page => page.text))).digest('hex'), book.reviewedManuscriptSha256, book.id);

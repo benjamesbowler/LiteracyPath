@@ -465,3 +465,115 @@ test("a blocked station completion retries once and keeps all four saved respons
   expect(saved.cycles["cycle-1"].stationVisits.letters).toBe(1);
   expect(saved.learningResponses).toEqual(blocked.learningResponses);
 });
+
+async function expectLettersInView(frame) {
+  const stage = await frame.locator(".adventure-round-frame__stage").boundingBox();
+  for (const button of await frame.locator(".am-letter-press button").all()) {
+    const rect = await button.boundingBox();
+    expect(Math.min(rect.width, rect.height)).toBeGreaterThanOrEqual(55.8);
+    expect(rect.x).toBeGreaterThanOrEqual(stage.x - 1);
+    expect(rect.y).toBeGreaterThanOrEqual(stage.y - 1);
+    expect(rect.x + rect.width).toBeLessThanOrEqual(stage.x + stage.width + 1);
+    expect(rect.y + rect.height).toBeLessThanOrEqual(stage.y + stage.height + 1);
+  }
+}
+
+test.describe("Letter Match replay", () => {
+  test.use({ hasTouch: true });
+  test("all three case choices fit with the name button when rotating a small phone", async ({ page }, info) => {
+    await installAudioRecorder(page);
+    const frame = await openMechanic(page, {
+      cycle: "cycle-4", station: "letters", mechanic: "letterPair",
+      stage: "letter-press", seed: "adventure:cycle-4:letters:initial-v3"
+    });
+    await expect(frame.locator(".am-letter-press-choices button")).toHaveCount(3);
+    for (const [width, height] of [[320, 568], [568, 320], [390, 844], [844, 390], [768, 1024], [1024, 768]]) {
+      await page.setViewportSize({ width, height });
+      await expectLettersInView(frame);
+      await page.screenshot({ path: info.outputPath("three-letters-" + width + ".png") });
+    }
+  });
+  for (const [width, height] of [[320, 568], [390, 844], [568, 320], [1024, 768]]) {
+    test(`directions and the letter name have distinct cues at ${width}x${height}`, async ({page}, info) => {
+      await page.setViewportSize({ width, height });
+      await installAudioRecorder(page);
+      const frame = await openMechanic(page, {
+        cycle: "cycle-1", station: "letters", mechanic: "letterPair",
+        stage: "letter-press", seed: INITIAL_SEED.letterPress, preserve: true
+      });
+      const directions = frame.getByRole("button", { name: "Hear instructions again" });
+      const name = frame.getByRole("button", { name: "Hear the letter name" });
+      const instruction = await directions.getAttribute("data-instruction-audio");
+      const cycle = elSkillsBlockCycles.find(item => item.cycleNumber === 1);
+      const [first] = buildStationVisit(cycle, "letters", { seed: INITIAL_SEED.letterPress });
+      const heard = () => page.evaluate(() => window.__adventurePlayedAudio);
+      await expect.poll(heard).toContain(first.audio);
+      await expect(directions).toHaveAttribute("data-audio-state", "ready");
+      expect(await directions.locator("svg").innerHTML()).not.toBe(await name.locator("svg").innerHTML());
+      await expect(frame.locator(".am-letter-press-signs .am-name-replay button")).toHaveAccessibleName("Hear the letter name");
+      for (const button of [name, directions, ...await frame.locator(".am-letter-press-choices button").all()]) {
+        const box = await button.boundingBox();
+        expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(55.8);
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.y + box.height).toBeLessThanOrEqual(height + 1);
+        expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
+        expect(await button.evaluate(el => {
+          const r = el.getBoundingClientRect();
+          return el.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2));
+        })).toBe(true);
+      }
+      await expectLettersInView(frame);
+      await page.screenshot({ path: info.outputPath("letter-name-" + width + ".png") });
+      async function checkReplay(button, clips, statusOwner = button) {
+        const history = await heard();
+        await button.focus();
+        await button.press("Enter");
+        await expect.poll(heard).toEqual([...history, ...clips]);
+        await expect(statusOwner).toHaveAttribute("data-audio-state","ready");
+        expect(await heard()).toEqual([...history, ...clips]);
+        await expect(button).toBeFocused();
+      }
+      await checkReplay(name, [first.audio]);
+      await checkReplay(directions, [instruction, first.audio]);
+      const beforeTeaching = await heard();
+      await frame.locator(".am-letter-press-choices").getByRole("button", { name:"m", exact:true }).tap();
+      await expect(frame.locator('[data-learning-phase="teaching"]')).toBeVisible();
+      const saved = await readLearningCheckpoint(page);
+      expect(saved.episode.responses).toHaveLength(1);
+      // Name gives the child a model. Keep the observed miss while excluding
+      // this supported turn from independent practice evidence.
+      expect(saved.episode.firstResponse).toMatchObject({
+        selected: "m", expected: "a", observedCorrect: false, isCorrect: null,
+        validity: "valid", evidenceUse: "supported_practice"
+      });
+      await expect(frame.locator(".learning-teaching-example .am-name-replay button")).toHaveAccessibleName("Hear the letter name");
+      await expect.poll(heard).toEqual([...beforeTeaching, instruction, first.audio]);
+      await expect(directions).toHaveAttribute("data-audio-state", "ready");
+      expect(await heard()).toEqual([...beforeTeaching, instruction, first.audio]);
+      const feedback = frame.locator(".adventure-round-frame__feedback");
+      await expect(feedback).toContainText("Find");
+      await checkReplay(frame.getByRole("button", {name: "Hear it again", exact: true}), [instruction, first.audio], directions);
+      await checkReplay(directions, [instruction, first.audio]);
+      await checkReplay(name, [first.audio]);
+      await expect(feedback).toContainText("Find");
+      expect(await readLearningCheckpoint(page)).toEqual(saved);
+      await page.screenshot({ path: info.outputPath("letter-teaching-" + width + ".png") });
+      const card = frame.locator(".learning-teaching-card");
+      await expect(card.getByRole("button")).toHaveCount(4);
+      for (const control of await card.getByRole("button").all()) {
+        expect(await control.evaluate(el => {
+          const rect = el.getBoundingClientRect();
+          const stage = el.closest(".adventure-round-frame__stage").getBoundingClientRect();
+          return rect.width >= 55.8 && rect.height >= 55.8 && rect.bottom <= stage.bottom + 1
+            && rect.top >= stage.top - 1 && rect.right <= stage.right + 1 && rect.left >= stage.left - 1
+            && el.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+        })).toBe(true);
+      }
+      await card.getByRole("button", {name: "Match a", exact: true}).tap();
+      await expect(frame.locator(".am-letter-press-choices")).toBeVisible();
+      const next = await readLearningCheckpoint(page);
+      expect(next.episode.role).toBe("transfer");
+      expect(next.episode.firstResponse).toEqual(saved.episode.firstResponse);
+    });
+  }
+});

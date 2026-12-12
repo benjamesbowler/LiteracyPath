@@ -103,10 +103,19 @@ Monday–Thursday), and four language choices. Short early spelling banks may
 reuse their few taught words; pictures and oral language still vary.
 
 The chooser estimates time from the selected deck's planned response turns and
-transitions. On Friday, Slides marks extra blend, spelling and matching rounds
-and some stand-alone picture rereads. The full lesson plays in order, and the
-teacher can jump to priority activities when time is short. The story, its
-three questions, and each linked picture-language activity are priority slides.
+transitions. Next and Back follow the priority route. Open Slides to revisit
+extra practice. The chooser also shows the time needed on the priority route
+with two additional seconds for every response. The base estimate still uses
+12 seconds per response and 20 seconds per transition. The added time is a
+planning allowance. Children respond at their own pace.
+
+Keep the first round of each oral activity and the individual round-up.
+Where time is tight, save a second same-week example for optional practice
+before deferring the older oral review. The full writing block in Cycle 23
+on Tuesday also makes the earlier sound sort optional. Friday still offers
+the extra blend, spelling, matching and picture rereads through Slides.
+All days finish with the story and its three questions. The complete lesson,
+including all optional activities, remains available for PowerPoint.
 Estimate actual classroom time through observation. Everyone thinks, responds,
 explains and repairs before the teacher advances. Participation is unscored.
 
