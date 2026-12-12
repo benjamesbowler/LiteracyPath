@@ -3,6 +3,54 @@ import {cycleShortFor,cycleShortLearningWords} from '../../content/cycle-shorts/
 import {cycleShortPicture} from '../../content/cycle-shorts/pictures.js';
 import {resolveComprehensionPassageAudio} from '../../content/comprehension/audio.js';
 
+// Let the child tell the sequence before offering a clue. Keep the teacher's
+// follow-up outside the recorded passage and the four answer choices.
+const storyClues = {
+ 'cycle-short-8-q2': {
+  opening: 'Ask what the ant wants and why it has to wait.',
+  likelyError: 'The ant looks sleepy, so a child may think it is already asleep.',
+  correction: 'Reread Muddy’s two short lines. What would happen if the ant lay down now?',
+  support: 'Point to the drops, then to the place where the ant sleeps.',
+  stretch: 'Tell the story as the ant. What changed while you waited?'
+ },
+ 'cycle-short-14-q2': {
+  opening: 'Ask how Muddy knew. Wait for a reason before comparing the two lids.',
+  likelyError: 'A child may name the bigger lid without explaining why the first one failed.',
+  correction: 'Look along the rim in the first picture. What can you still see?',
+  support: 'Reread the line about the edge and follow the rim with a finger.',
+  stretch: 'How could you check a lid on an empty pot?'
+ },
+ 'cycle-short-20-q1': {
+  opening: 'Keep the story open. Let a child find and reread the lines about the last four eggs.',
+  likelyError: 'The picture shows both boxes. The basket appears only in the words.',
+  correction: 'Pause after the first box is full. Where are the four eggs then? Read the last line. Where are they now?',
+  support: 'Move ten counters from a bowl into two groups as you reread.',
+  stretch: 'Which detail can you work out from the words even though the picture leaves it out?'
+ },
+ 'cycle-short-22-q3': {
+  opening: 'Ask “What happened to the water?” Wait to see whether the child tracks both the sink and the cup without a hint.',
+  likelyError: 'A child may think the cup emptied when the sink drained.',
+  correction: 'Follow the pink cup from left to right. Now follow the water in the sink.',
+  support: 'Point to the drain before and after Muddy lifts the leaf. Reread the ending.',
+  stretch: 'What if Muddy had only turned off the tap?'
+ }
+};
+
+function questionGuidance(q, invitation) {
+ const clue = storyClues[q.id];
+ const opening = clue?.opening || 'Ask the question. Give children time to look back at the story before reading the choices.';
+ const discussion = invitation
+  ? ` On a reread, ask before showing the choices. ${invitation.prompt} Look back together. ${invitation.evidence.join(' ')} Accept an idea backed by the story.`
+  : ' Find the words that helped before revealing the answer.';
+ return {
+  model: `${opening}${discussion} No score is recorded.`,
+  likelyError: clue?.likelyError || 'A child may choose a detail from another part of the story.',
+  correction: clue?.correction || `Reread this part together. ${q.evidence.join(' ')}`,
+  support: clue?.support || 'Read one choice at a time. Let the child point to the words that fit.',
+  stretch: clue?.stretch || 'Explain why one of the other choices does not fit this part of the story.'
+ };
+}
+
 export function buildPresentCycleShorts({cycle,world,day,slide,esc,audioButton,shuffle,assetUrl}) {
  const p=cycleShortFor(cycle.cycleNumber);
  if(!p)return [];
@@ -15,11 +63,18 @@ export function buildPresentCycleShorts({cycle,world,day,slide,esc,audioButton,s
  const readTogether=`Read unfamiliar words together. ${note}`;
  const heading=label=>`<div class="p-short-heading"><p class="p-kicker">${label}</p><h2 class="p-short-title">${esc(p.title)}</h2></div>`;
  const common={passageId:p.id,sourcePassageId:p.sourcePassageId,cycleNumber:p.cycleNumber,world:'Sunny Meadow Farm',codeStatus:'adult-supported',construct:'supported-reading-comprehension',requiredAudio:audio?[{src:audio,type:'audio',role:'cycle-short',transcript:`${p.title}\n\n${p.text}`,required:true}]:[]};
- const story=slide(world,`${heading('Cycle Shorts · Sunny Meadow Farm')}${art}<p class="p-short-story">${marked}</p><div class="p-short-story-tools">${audioButton(audio,'Hear story')}<p class="p-short-note">${esc(readTogether)}</p></div>`,{cls:'p-cycle-short',section:'Reading',teacher:`${shortReadingPurpose(p,day)} ${readTogether} This is supported, unscored participation.`,meta:{...common,target:p.title,storyText:p.text,learningWords:[...targets],responseTurns:2}});
+ const storyGuidance={
+  likelyError:'A child may retell just the event in the picture.',
+  correction:'Reread the opening and the last line. What changed?',
+  support:'Read one sentence at a time and pause for a retell.',
+  stretch:'Retell the story from another point of view.'
+ };
+ const story=slide(world,`${heading('Cycle Shorts · Sunny Meadow Farm')}${art}<p class="p-short-story">${marked}</p><div class="p-short-story-tools">${audioButton(audio,'Hear story')}<p class="p-short-note">${esc(readTogether)}</p></div>`,{cls:'p-cycle-short',section:'Reading',teacher:`${shortReadingPurpose(p,day)} ${readTogether} This is supported, unscored participation.`,meta:{...common,teacher:storyGuidance,target:p.title,storyText:p.text,learningWords:[...targets],responseTurns:2}});
  return [story,...p.questions.map((q,i)=>{
   const invitation = day === 'monday' ? null : rereadInvitation(p,i);
+  const teacher = questionGuidance(q, invitation);
   const options=shuffle(q.options,`${p.id}:${i}`);
-  return slide(world,`${heading(`Cycle Shorts · Question ${i+1} of 3`)}${art}<div class="p-short-question-layout"><div><p class="p-short-reread">${marked}</p></div><div><h3 class="p-short-prompt">${esc(q.prompt)}</h3><ol class="p-short-options" type="A">${options.map(value=>`<li>${esc(value)}</li>`).join('')}</ol>${audioButton(audio,'Hear story again')}${'<button class="p-reveal-btn" type="button" data-reveal-toggle><span>Show the answer</span></button>'}<div class="p-answer p-short-evidence is-revealed"><strong>${esc(q.answer)}</strong><p>${esc(q.evidence.join(' '))}</p></div></div></div>`,{cls:'p-cycle-short-question',section:'Reading',reveal:true,teacher:invitation ? `Ask before showing the choices. ${invitation.prompt} Look back together. ${invitation.evidence.join(' ')} Accept an idea backed by the story. No score is recorded.` : 'Read the question and choices aloud. Give everyone time to think. Reveal the answer and find its evidence together. No score is recorded.',meta:{...common,questionId:q.id,target:q.prompt,answer:q.answer,options,evidence:q.evidence,responseTurns:2}});
+  return slide(world,`${heading(`Cycle Shorts · Question ${i+1} of 3`)}${art}<div class="p-short-question-layout"><div><p class="p-short-reread">${marked}</p></div><div><h3 class="p-short-prompt">${esc(q.prompt)}</h3><ol class="p-short-options" type="A">${options.map(value=>`<li>${esc(value)}</li>`).join('')}</ol>${audioButton(audio,'Hear story again')}${'<button class="p-reveal-btn" type="button" data-reveal-toggle><span>Show the answer</span></button>'}<div class="p-answer p-short-evidence is-revealed"><strong>${esc(q.answer)}</strong><p>${esc(q.evidence.join(' '))}</p></div></div></div>`,{cls:'p-cycle-short-question',section:'Reading',reveal:true,teacher:teacher.model,meta:{...common,teacher,questionId:q.id,target:q.prompt,answer:q.answer,options,evidence:q.evidence,responseTurns:2}});
  })];
 }
 

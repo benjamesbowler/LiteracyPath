@@ -716,16 +716,16 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     ]
   }),
   "gr-b-34": nonfictionReview({
-    topicQuestion: "Why do day and night take turns?",
-    progression: "The sequence shows sunlight, Earth's rotation, sunset, darkness and the next sunrise.",
-    synthesis: "Earth's turning creates the repeating day-night cycle.",
+    topicQuestion: "Why does the same town have day and night?",
+    progression: "A red dot marks the town. A playground in daylight and a beach at sunset show the change on the ground.",
+    synthesis: "As Earth turns, the town moves out of sunlight and back into it.",
     pages: [
-      "Sunlight reaches one side of Earth.",
-      "That side has daytime.",
-      "Earth keeps turning.",
-      "Our place turns away from the Sun.",
-      "Now our sky grows dark.",
-      "Earth turns. Our home moves into sunlight again."
+      "See the red dot? It marks our town.",
+      "Our playground is in the sunlight. It’s day!",
+      "Watch the dot as Earth turns.",
+      "Earth turns our town away from the Sun.",
+      "At the beach, the Sun sets. Night begins.",
+      "Where is the dot now? Back in the sunlight!"
     ]
   }),
   "gr-b-35": nonfictionReview({
@@ -1180,17 +1180,17 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     ]
   }),
   "first-facts-a-19-day-and-night": nonfictionReview({
-    topicQuestion: "How does Earth's rotation create day and night?",
-    progression: "Every observational page remains tied to Earth's sunlit and dark sides.",
-    synthesis: "The ending returns to the repeating rotation cycle.",
+    topicQuestion: "Can I tell it’s night just by looking for the Moon?",
+    progression: "A child wakes, plays and sees the house grow dark. The Moon appears in two skies over the same tree.",
+    synthesis: "Sunlight reaches the house again in the morning. The Moon can be visible by day or by night.",
     pages: [
       "The Sun lights one half of Earth.",
-      "The side toward the Sun has day.",
-      "Earth turns all day and all night.",
-      "The side turned from the Sun has night.",
-      "The Moon can appear by day or night.",
-      "Earth turns. Day changes to night.",
-      "Earth keeps turning. Day comes back."
+      "Sunlight fills my room. I stretch and get up.",
+      "Earth turns while I play.",
+      "Earth turns my house away from the Sun. Now it’s night.",
+      "I see the Moon at night. Sometimes I see it by day, too!",
+      "While it’s night here, it’s daytime somewhere else.",
+      "My window fills with light again. Good morning!"
     ]
   }),
   "first-facts-a-20-my-five-senses": nonfictionReview({

@@ -39,9 +39,10 @@ test('eight reused passages retain their exact text, questions and recordings wi
   const original = passagePicture(source);
   const color = cycleShortPicture(passage);
   assert.equal(original.src, `/images/comprehension/passages/${passage.sourcePassageId}.webp`);
-  assert.equal(color.src, `/images/comprehension/cycle-shorts/${passage.id}-color.webp`);
+  assert.equal(color.src, `/images/comprehension/cycle-shorts/${passage.id}-color${passage.cycleNumber === 14 ? '-fit' : ''}.webp`);
   assert.equal(color.sourceText, original.sourceText);
-  assert.equal(color.alt, original.alt);
+  if (passage.cycleNumber === 14) assert.match(color.alt, /Soup shows beside it.*larger lid is on the shelf.*covers all the soup/);
+  else assert.equal(color.alt, original.alt);
   assert.deepEqual(resolveComprehensionPassageAudio(passage), resolveComprehensionPassageAudio(source));
   for (const [index, question] of passage.questions.entries()) {
    assert.deepEqual(resolveComprehensionQuestionAudio(question), resolveComprehensionQuestionAudio(source.questions[index]));
@@ -90,6 +91,11 @@ test('all 135 daily decks end with the matching complete story and its three uns
  for(let i=1;i<=27;i++)for(const day of ['monday','tuesday','wednesday','thursday','friday']){
   const p=cycleShortFor(i),deck=buildCyclePresentation(`cycle-${i}`,{day});
   const ending=deck.manifest.slides.slice(-4);
+  if (i === 20) {
+   assert.match(ending[1].teacher.model,/Keep the story open.*last four eggs/);
+   assert.deepEqual(ending[1].evidence,p.sentences.slice(-3));
+  }
+  if (i === 22) assert.match(ending[3].teacher.model,/both the sink and the cup without a hint/);
   assert.equal(ending[0].storyText,p.text);assert.equal(ending[0].passageId,p.id);
   assert.deepEqual(ending.slice(1).map(s=>s.questionId),p.questions.map(q=>q.id));
   assert.ok(ending.every(s=>s.codeStatus==='adult-supported'));
@@ -106,7 +112,8 @@ test('every cycle resolves only the color picture reviewed against its current s
  for(const p of CYCLE_SHORTS){
   const picture=cycleShortPicture(p);assert.ok(picture,p.id);assert.ok(picture.alt.length>30);
   assert.equal(cycleShortPicture({...p,text:p.text+' Changed.'}),null);
-  assert.equal(picture.src, `/images/comprehension/cycle-shorts/${p.id}${p.sourcePassageId ? '-color' : p.cycleNumber === 24 ? '-branch' : ''}.webp`);
+  const edit = {8:'-nap',14:'-fit',22:'-drain',24:'-branch'}[p.cycleNumber] || '';
+  assert.equal(picture.src, `/images/comprehension/cycle-shorts/${p.id}${p.sourcePassageId ? '-color' : ''}${edit}.webp`);
  }
  assert.equal(cycleShortPicture(null),null);
  assert.equal(cycleShortPicture({id:'constructor',text:'unknown'}),null);
@@ -149,6 +156,32 @@ test('Cycle Shorts retains the exact shared recording when a phrase leaves the c
 
 import { initialPractice, priorReadingCount, readPractice, reducePractice, savePractice } from '../../src/content/comprehension/practice.js';
 import { rereadInvitation, shortReadingPurpose } from '../../src/content/comprehension/rereads.js';
+
+test('the ant has a reason to wait, with a new practice record and both weekly words',()=>{
+ const p=cycleShortFor(8);
+ assert.equal(p.sentences[0],'An ant wants to nap on Muddy’s bag.');
+ assert.equal(p.sentences.at(-1),'The ant naps on top.');
+ assert.deepEqual(p.questions[1].evidence,p.sentences.slice(0,3));
+ assert.equal(p.questions[1].answer,'The bag is wet');
+ assert.match(cycleShortPicture(p).alt,/yawns.*waits.*asleep on top of the dry bag/);
+ const words=day=>cycleShortLearningWords(p,day);
+ assert.ok(words('monday').includes('bag') && !words('monday').includes('wet'));
+ assert.ok(words('tuesday').includes('wet') && !words('tuesday').includes('not'));
+ assert.ok(words('wednesday').includes('not') && !words('wednesday').includes('that'));
+ assert.ok(words('thursday').includes('that'));
+ const data=new Map(),store={getItem:key=>data.get(key),setItem:(key,value)=>data.set(key,value)};
+ const previous={...p,practiceEdition:undefined};
+ const old=reducePractice(previous,initialPractice(previous),{type:'read',index:0});
+ assert.ok(savePractice(store,'child',previous,old));
+ assert.deepEqual(readPractice(store,'child',p).reads,[false,false,false]);
+ assert.deepEqual(readPractice(store,'child',previous),old);
+});
+
+test('the cup stays on the ledge while the sink drains',()=>{
+ const p=cycleShortFor(22);
+ assert.match(cycleShortPicture(p).alt,/leaf covers the drain.*full pink cup rests on the ledge.*sink is empty.*cup is still full/);
+ assert.deepEqual(p.questions[2].evidence,[p.sentences[2],p.sentences[4],p.sentences[5]]);
+});
 
 test('a visit carries between modes in either direction without exposing answers or crossing pupils', () => {
  const reused = CYCLE_SHORTS.filter(p=>p.sourcePassageId);

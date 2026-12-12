@@ -11,6 +11,7 @@ import "./styles/comic-theme.css";
 import "./styles/ui-quality-pass.css";
 import { GAME_LIST } from "./data/learnGamesData.js";
 import { GamePlayer } from "./components/learn/games/GamePlayer.jsx";
+import { ROCKET_RUN_LEVELS } from "./utils/rocketRunRounds.js";
 import { saveGameCheckpoint } from "./utils/learnGamesProgress.js";
 import { confirmedArcadeTaughtCycle } from "./components/learn/games/arcadeLearningContext.js";
 
@@ -31,7 +32,10 @@ if (!game) {
 }
 
 if (params.get("resume") === "1") {
-  const totals = { "drum-trail": 16, "lantern-lagoon": 8, "tower-tumble": 9, "rally-pals": 6, "burrow-builders": 6 };
+  const totals = {
+    "rocket-run": ROCKET_RUN_LEVELS, "sound-safari": 10, "star-gallery": 10,
+    "drum-trail": 16, "lantern-lagoon": 8, "tower-tumble": 9, "rally-pals": 6, "burrow-builders": 6
+  };
   const supportAware = Boolean(totals[game.id]);
   saveGameCheckpoint(PREVIEW_SCOPE, game.id, difficulty, 1, totals[game.id] || 5,
     supportAware ? 913 : undefined, supportAware ? 0 : undefined);

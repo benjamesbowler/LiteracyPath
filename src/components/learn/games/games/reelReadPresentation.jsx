@@ -66,7 +66,7 @@ export default function ReelReadPresentation({ difficulty='easy', sessionSeed=0,
           aria-label={isSoundEnabled ? 'Hear fishing clue again' : 'Fishing clue unavailable while sound is off'} disabled={!isSoundEnabled}
           onClick={()=>{engine.current?.replay();focusPlay();}}>
           {hud.picture.image&&<img src={hud.picture.image} alt={hud.silentClue}/>}
-          <span>{isSoundEnabled?'Hear':'Off'}</span>
+          <span>{isSoundEnabled?'Hear':'Sound off'}</span>
         </button>
         <div className="rr-cue-copy"><div className="rr-progress" data-child-progress><b>{hud.stage+1} / {hud.totalStages}</b><span>{!isSoundEnabled && !hud.celebrating ? hud.silentClue : `${hud.landedWords.length} / ${hud.totalParts} caught`}</span></div>
           <h2>{hud.celebrating?hud.target:<><span className="rr-full-instruction">{hud.instruction}</span><span className="rr-compact-instruction">{hud.compactInstruction}</span></>}</h2>

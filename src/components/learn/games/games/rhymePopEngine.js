@@ -15,6 +15,7 @@ import { createRhymePopWorld, rhymePopStageLayout } from './rhymePopWorld.js';
 
 const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
 const duplicate = value => structuredClone(value);
+const intercepted = 'A balloon crossed your shot. Aim and try again.';
 
 export function createRhymePopEngine(mount, options) {
   const { difficulty, sessionSeed: seed, journey, startLevel = 0, progressScopeKey: scope } = options;
@@ -70,7 +71,7 @@ export function createRhymePopEngine(mount, options) {
       hintMistakes: state.hintMistakes, celebrating: state.celebrating, target: state.celebrating || state.supportReasons.includes('named-picture') ? state.level.targetWord : '',
       wrongWord: state.lastWrongId && state.coach
         ? state.balloons.find(row => row.id === state.lastWrongId)?.word : null,
-      coach: state.coach, saveError: state.saveError, choices: state.balloons.map(({ id, word }) => ({ id, word })),
+      coach: state.coach, intercepted: state.coach === intercepted, saveError: state.saveError, choices: state.balloons.map(({ id, word }) => ({ id, word })),
       focusedWord: state.balloons.find(row => row.id === state.keyboardBubbleId)?.word || '' });
   }
   function formChoices(poppedSlot) {
@@ -135,7 +136,7 @@ export function createRhymePopEngine(mount, options) {
   function resolveHit(shot, balloon) {
     const correct = balloon.kind === 'rhyme';
     if (shot.intendedId && shot.intendedId !== balloon.id) {
-      state.motorInterceptions++; state.coach = 'A balloon crossed your shot. Aim and try again.'; markSupported('motor-interception'); notify(); persist(); return;
+      state.motorInterceptions++; state.coach = intercepted; markSupported('motor-interception'); notify(); persist(); return;
     }
     const receipt = [...state.evidence.audioReceipts].reverse().find(row => row.stage === state.stage && row.word === state.level.targetWord && row.kind === 'target');
     const cueKind = getArcadeCuePicture(state.level.targetWord).kind;

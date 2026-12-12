@@ -4,6 +4,7 @@
 export const GUIDED_READING_IMMUTABLE_DELIVERY_PATHS = Object.freeze([
   "/guided-reading/bright-ideas/book-16/page-04.webp",
   "/guided-reading/bright-ideas/book-16/page-11.webp",
+  "/guided-reading/next-steps/book-02/page-04.webp",
   "/guided-reading/next-steps/book-18/page-01.webp",
   "/guided-reading/next-steps/book-18/page-02.webp",
   "/guided-reading/nonfiction/first-facts-level-a/book-01/cover.webp",
@@ -20,6 +21,7 @@ export const GUIDED_READING_IMMUTABLE_DELIVERY_PATHS = Object.freeze([
   "/guided-reading/series/aiden-and-betty/book-01/page-008.webp",
   "/guided-reading/series/aiden-and-betty/book-05/page-006.webp",
   "/guided-reading/series/dino-pals/book-15/page-007.webp",
+  "/guided-reading/series/dino-pals/book-26/page-008.webp",
   "/guided-reading/series/moonwood-tales/book-10/page-004.webp",
   "/guided-reading/series/moonwood-tales/book-10/page-010.webp",
   "/guided-reading/series/moonwood-tales/book-10/page-011.webp",
@@ -36,5 +38,7 @@ export const GUIDED_READING_IMMUTABLE_DELIVERY_PATHS = Object.freeze([
   "/guided-reading/world-discovery/a-29/page-06.webp",
   "/guided-reading/world-discovery/c-17/page-06.webp",
   "/guided-reading/world-discovery/d-04/page-07.webp",
-  "/guided-reading/world-discovery/d-04/page-08.webp"
+  "/guided-reading/world-discovery/d-04/page-08.webp",
+  "/guided-reading/world-discovery/d-23/page-07.webp",
+  "/guided-reading/world-discovery/d-23/page-08.webp"
 ]);

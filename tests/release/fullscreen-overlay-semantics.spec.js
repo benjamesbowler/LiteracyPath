@@ -93,17 +93,26 @@ for (const game of GAME_LIST) {
 }
 
 test("A2.10 resume prompt also derives its name from the active game", async ({ page }) => {
-  const game = GAME_LIST[0];
+  const game = GAME_LIST.find(item => item.id === "rocket-run");
   await page.goto(`/preview/game-overlay.html?game=${encodeURIComponent(game.id)}&resume=1`);
   await expect(page.getByRole("dialog", { name: game.title, exact: true })).toBeVisible();
-  await expect(page.getByRole("alertdialog", { name: `Resume ${game.title}`, exact: true })).toBeVisible();
+  const prompt = page.getByRole("alertdialog", { name: `Resume ${game.title}`, exact: true });
+  await expect(prompt).toBeVisible();
+  await prompt.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(prompt).toBeHidden();
+  await expect.poll(() => page.evaluate(() => window.__arcadePreviewSnapshot?.()?.round)).toBe(1);
 });
+
+async function openAudioControls(page) {
+  await page.getByRole("button", { name: "Open game controls", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "Game controls", exact: true })).toBeVisible();
+}
 
 test("game music can be muted without disabling spoken audio", async ({ page }) => {
   const game = GAME_LIST.find(candidate => candidate.id === "sound-racer") || GAME_LIST[0];
   await page.goto(`/preview/game-overlay.html?game=${encodeURIComponent(game.id)}&sound=1`);
   await dismissActiveGameOnboarding(page);
-  await holdRenderedSceneForChromeChecks(page);
+  await openAudioControls(page);
   await page.getByRole("button", { name: "Turn music on", exact: true }).click();
 
   const spokenAudio = page.getByRole("button", { name: "Turn spoken audio and game sounds off", exact: true });
@@ -132,7 +141,7 @@ for (const gameId of ["sound-racer", "sound-beat"]) {
     });
     await page.goto(`/preview/game-overlay.html?game=${gameId}&sound=1`);
     await dismissActiveGameOnboarding(page);
-    if (gameId === "sound-racer") await holdRenderedSceneForChromeChecks(page);
+    await openAudioControls(page);
     const speech = page.getByRole("button", { name: "Turn spoken audio and game sounds off", exact: true });
     await expect(page.getByRole("button", { name: "Turn music on", exact: true })).toHaveAttribute("aria-pressed", "false");
     await expect(speech).toHaveAttribute("aria-pressed", "true");

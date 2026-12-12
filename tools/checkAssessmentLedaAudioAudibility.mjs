@@ -11,7 +11,7 @@ import { PROGRESS_CHECK_INSTRUCTIONS } from "../src/data/progressCheckInstructio
 import { progressAudioCues, progressCheckAudioPath } from "../src/utils/progressCheckAudio.js";
 import { loadLiteracyPracticeExtensions } from "../src/data/literacyPracticeExtensions.js";
 import { loadLiteracyMockRuntimeBank } from "../src/data/literacyMockRuntimeBank.js";
-import { LITERACY_MOCK_ADAPTIVE_VERSION, LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_AREA_PACED_VERSION } from "../src/policy/literacyMockVersions.js";
+import { LITERACY_MOCK_ADAPTIVE_VERSION, LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_AREA_PACED_VERSION, LITERACY_MOCK_FOLLOWUP_VERSION } from "../src/policy/literacyMockVersions.js";
 import { loadLiteracyMockBank } from "../src/data/literacyMockBank.js";
 import { loadLiteracyReferenceBank } from "../src/data/literacyReferenceBank.js";
 import { loadLiteracyInteractionBank } from "../src/data/literacyInteractionBank.js";
@@ -23,7 +23,8 @@ import {
 
 const root = path.resolve(import.meta.dirname, "..");
 const peakFloorDb = -40;
-const concurrency = 12;
+const concurrency = 2;
+const batchSize = 32;
 
 function inspectAudio(publicPath) {
   return new Promise(resolve => {
@@ -73,7 +74,7 @@ const progressCues = literacyOnly || mockOnly || interactionOnly ? [] : [...PROG
 const literacyCues = progressOnly || mockOnly || interactionOnly ? [] : literacyPracticeRequiredAudioCues(await loadLiteracyPracticeExtensions());
 const mockCues = progressOnly || literacyOnly || interactionOnly ? [] : (await loadLiteracyMockBank({ includeUnavailable: true })).flatMap(item => item.requiredAudioCues);
 const mixedCues = progressOnly || literacyOnly || interactionOnly ? [] :
-  (await Promise.all([LITERACY_MOCK_ADAPTIVE_VERSION, LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_AREA_PACED_VERSION]
+  (await Promise.all([LITERACY_MOCK_ADAPTIVE_VERSION, LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_AREA_PACED_VERSION, LITERACY_MOCK_FOLLOWUP_VERSION]
     .map(contentVersion => loadLiteracyMockRuntimeBank({ contentVersion, mixed: true }))))
     .flatMap(bank => bank.flatMap(item => item.requiredAudioCues));
 // A single transient can pass the peak gate even when an entire spoken direction is inaudible.
@@ -93,20 +94,57 @@ let cursor = 0;
 let checked = 0;
 const failures = [];
 
+// Each input has a separate labelled filter. Keep the original per-file
+// path for a missing input, an encoder error or incomplete diagnostics.
+async function inspectBatch(paths) {
+  const files = paths.map(name => path.join(root, 'public', name.replace(/^\//, '')));
+  const individually = async () => {
+    const results = [];
+    for (const file of paths) results.push(await inspectAudio(file));
+    return results;
+  };
+  if (paths.length < 2 || !files.every(file => fs.existsSync(file))) return individually();
+  const measurements = await new Promise(resolve => {
+    const child = spawn('ffmpeg', [
+      '-hide_banner', '-nostats', '-nostdin', '-xerror',
+      ...files.flatMap(file => ['-threads', '1', '-i', file]),
+      '-filter_complex_threads', '1', '-filter_complex',
+      files.map((_,i) => `[${i}:a:0]volumedetect@clip${i}[out${i}]`).join(';'),
+      ...files.flatMap((_,i) => ['-map', `[out${i}]`]), '-f', 'null', '-',
+    ]);
+    let log = '';
+    child.stderr.on('data', chunk => { log += chunk; });
+    child.on('error', () => resolve(null));
+    child.on('close', code => {
+      if (code !== 0) return resolve(null);
+      const readings = paths.map(publicPath => ({ publicPath, status:'decoded' }));
+      for (const match of log.matchAll(/\[volumedetect@clip(\d+) @ [^\]]+\] (mean|max)_volume:\s*(-?\d+(?:\.\d+)?) dB/g)) {
+        const [, index, kind, volume] = match;
+        const field = kind === 'max' ? 'peakDb' : 'meanDb';
+        if (!readings[index] || field in readings[index]) return resolve(null);
+        readings[index][field] = Number(volume);
+      }
+      resolve(readings.every(r => Number.isFinite(r.peakDb) && Number.isFinite(r.meanDb)) ? readings : null);
+    });
+  });
+  return measurements || individually();
+}
+
 async function worker() {
   while (cursor < publicPaths.length) {
     const index = cursor;
-    cursor += 1;
-    const result = await inspectAudio(publicPaths[index]);
-    checked += 1;
-    if (result.status === "decoded" && spokenDirections.has(result.publicPath) && !(result.meanDb > -36)) {
-      result.status = "inaudible-direction";
-    }
-    if (result.status !== "decoded" || !Number.isFinite(result.peakDb) || result.peakDb <= peakFloorDb) {
-      failures.push(result);
-    }
-    if (checked % 500 === 0) {
-      console.log(`Checked ${checked}/${publicPaths.length}; failures=${failures.length}`);
+    cursor += batchSize;
+    for (const result of await inspectBatch(publicPaths.slice(index, index + batchSize))) {
+      checked += 1;
+      if (result.status === "decoded" && spokenDirections.has(result.publicPath) && !(result.meanDb > -36)) {
+        result.status = "inaudible-direction";
+      }
+      if (result.status !== "decoded" || !Number.isFinite(result.peakDb) || result.peakDb <= peakFloorDb) {
+        failures.push(result);
+      }
+      if (checked % 500 === 0) {
+        console.log(`Checked ${checked}/${publicPaths.length}; failures=${failures.length}`);
+      }
     }
   }
 }

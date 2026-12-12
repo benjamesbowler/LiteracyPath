@@ -1,4 +1,4 @@
-import { selectCycleCheckExamples } from './cycleCheckSampling.js';
+import { CYCLE_CHECK_SAMPLE_VERSION, selectCycleCheckExamples } from './cycleCheckSampling.js';
 import { getChildWordAsset } from '../../data/childAssets.js';
 import { curatedChildWordImageOverrides } from '../../data/childWordImageOverrides.js';
 import { findAssessmentMediaCandidates } from '../../data/assessmentMediaRegistry.js';
@@ -479,6 +479,29 @@ export function cyclePracticeSemanticKey(round) {
   return [round.mechanicId, round.variant || '', round.targetWord, round.targetGrapheme || '', Array.isArray(round.answer) ? round.answer.join('|') : round.answer].join(':');
 }
 
+// A letter has only two case directions. A new picture and a different
+// taught contrast reduce reliance on a familiar prompt, but the same pair
+// still tests the same task. Keep its ID and semantic key for reporting.
+function varyCaseExamples(cycle, rounds, sample) {
+  const used = new Set([...sample.words, ...rounds.map(round => round.targetWord)]);
+  const coverage = cyclePictureCoverage();
+  const letters = cycleTaughtGraphemes(cycle).filter(g => g.length === 1);
+  return rounds.map(round => {
+    if (round.variant !== 'letterCase' || !sample.keys.includes(round.semanticKey)) return round;
+    const seed = `${sample.seed}:${round.id}`;
+    const alternatives = (coverage[round.targetGrapheme] || []).filter(word => !used.has(word));
+    const word = shuffled(alternatives, seed + ':case-picture')[0];
+    const media = word && picture(word);
+    if (media) used.add(word);
+    const contrast = shuffled(letters.filter(g => g !== round.targetGrapheme), seed + ':case-contrast');
+    const choices = [round.targetGrapheme, ...contrast.slice(0, round.choices.length - 1)].map(letter => {
+      const value = round.answer === round.targetGrapheme ? letter : letter.toUpperCase();
+      return { id: value, value, label: value };
+    });
+    return { ...round, choices, ...(media && { targetWord: word, image: media.image, audio: media.audio }) };
+  });
+}
+
 export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, { includeSpellingTransfer = true, checkSample, checkRevision = defaultCycleCheckRevision(cycle?.cycleNumber) } = {}) {
   if (!cycle?.cycleNumber) return { rounds: [], unavailable: ['Cycle content'] };
   const lesson = longVowelLessonForPlan(cycle.cycleNumber, check, checkRevision);
@@ -666,6 +689,9 @@ export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, { i
     const selectedIds = new Set(first.map(r => r.id));
     const selected = [...first, ...rounds.filter(r => !selectedIds.has(r.id))].slice(0, Math.max(10, first.length));
     rounds = selectCycleCheckExamples(selected, rounds, checkSample);
+    if (checkSample?.version === CYCLE_CHECK_SAMPLE_VERSION) {
+      rounds = varyCaseExamples(cycle, rounds, checkSample);
+    }
   }
   let previousAnswerPosition = -1;
   rounds = rounds.map((round, index) => {

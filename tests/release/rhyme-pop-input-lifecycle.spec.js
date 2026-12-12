@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { rhymeLauncherGeometry } from '../../src/utils/rhymePopMotion.js';
 import { openRhyme, readRhyme, readRhymeFrame, fireRhyme, acceptRhyme, currentRhymeLevel } from './helpers/rhymePopNative.js';
 
 test.use({ trace: 'off', viewport: { width: 1366, height: 768 } });
@@ -169,3 +170,36 @@ for (const [difficulty, asset] of [['easy', 'meadow-festival-v1'], ['medium', 'd
     await test.info().attach('independent-original-art-recovery', { body: JSON.stringify({ before, recovered }), contentType: 'application/json' });
   });
 }
+
+test('a blocked portrait shot asks for another try without recording a literacy answer', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await openRhyme(page, 'hard', { sound: false });
+  // Wait for a back-row choice hidden directly behind another balloon.
+  // Select the rear word through the same keyboard control used in play.
+  const { pivot } = rhymeLauncherGeometry(320, 568);
+  await page.waitForFunction(pivot => {
+    const state = window.__arcadePreviewSnapshot();
+    for (const far of state.bubbles) {
+      if (far.y > 230) continue;
+      const dx = far.x - pivot.x, dy = far.y - pivot.y;
+      const blocked = state.bubbles.some(near => {
+        const t = (near.y - pivot.y) / dy;
+        return t > .25 && t < .75 && Math.abs(near.x - pivot.x - dx * t) < 12;
+      });
+      if (blocked) {
+        const button = document.querySelector('[data-rhyme-balloon="' + far.id + '"]');
+        if (button) { button.focus(); return true; }
+      }
+    }
+    return false;
+  }, pivot, { timeout: 12000 });
+  await page.keyboard.press('Enter');
+  await expect.poll(async () => (await readRhymeFrame(page)).motorInterceptions).toBe(1);
+  await expect(page.locator('.rp-cue h2')).toHaveText('Wait for a gap. Try again.');
+  const result = await readRhyme(page);
+  expect(result.mistakes).toBe(0);
+  expect(result.score).toBe(0);
+  expect(result.evidence.firstResponses).toEqual([]);
+  expect(result.evidence.assistedRetries).toEqual([]);
+  expect(result.evidence.acceptedResponses).toEqual([]);
+});

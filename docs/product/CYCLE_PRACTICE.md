@@ -78,7 +78,16 @@ estimate. Inactive, hidden and paused intervals do not satisfy it.
 ## Instruction and feedback
 
 Activities open ready for input. Every question plays its short recorded instruction and exact target automatically when browser audio permission allows it. The
-persistent speaker replays the same cue. Picture speakers name unfamiliar
+persistent speaker replays the same cue. For a high-frequency word, Sentence
+plays the example in context and Word plays its isolated recording. A replay
+of either part cannot stand in for delivery of the full cue. After the complete
+cue plays, answering during Sentence or Word replay retains that evidence. If a required
+recording fails, a child may still answer. Only a successful full replay before
+answering restores eligibility for independent listening evidence.
+
+Picture choices keep the complete illustration inside a white rounded card.
+The illustration and its surrounding card accept the same touch.
+Picture speakers name unfamiliar
 objects, removing non-target vocabulary barriers. Recorded wording and the
 visible caption come from `cyclePracticeAudioScripts.js` and its generated
 Leda manifest. No device speech synthesis or live generation service is used.
@@ -156,6 +165,10 @@ with the same task, construct, sound position and spelling. Assigned word
 recognition stays intact. Unseen inventory never counts as exposure.
 Guided transfer provides no extra completion toward the 36-task minimum.
 
+Sample version 2 can vary the spoken picture and taught distractors when
+both directions of a case pair have already appeared. Matching the original
+letter again keeps its semantic key and is still reported as a repeat. The
+earlier version retains its original examples and distractors on resume.
 Earlier checks without a snapshot keep their original order. A newer or
 unreadable snapshot is held for recovery. The on-screen teacher view
 separates scored items using words from practice from another word with

@@ -6,12 +6,23 @@ import { guidedReadingBooks } from "../../src/data/guidedReadingBooks.js";
 import { prepareReadingRecommendationCatalogue, recommendBooksForStudent } from "../../src/utils/guidedReading/recommendBooksForStudent.js";
 import { getRuntimeGuidedReadingBooks } from "../../src/utils/guidedReading/runtimeBooks.js";
 import { getBookTextAnalysis, APP_READING_LEVELS } from "../../src/utils/guidedReading/bookTextAnalysis.js";
+import { tokenizeReadingText } from "../../src/utils/guidedReading/textMetrics.js";
 import { readingRecommendationReason, readingRecommendationSummary } from "../../src/utils/guidedReading/recommendationExplanation.js";
 
 const guidedReadingPageSource = readFileSync(
   new URL("../../src/components/guided-reading/GuidedReadingPage.jsx", import.meta.url),
   "utf8"
 );
+
+function observedReading(book, completedAt = "2026-12-01T09:00:00Z") {
+  const wordTexts = tokenizeReadingText(book.pages[0].text);
+  return {
+    completed: true,
+    completedAt,
+    completedPages: book.pages.length,
+    pages: { 0: { wordTexts, wordMarks: Object.fromEntries(wordTexts.map((_, i) => [i, "correct"])), updatedAt: completedAt } }
+  };
+}
 
 test("no saved reading suggests simple reviewed texts without inventing an oral-skill match", () => {
   const recommendations = recommendBooksForStudent({
@@ -27,7 +38,7 @@ test("no saved reading suggests simple reviewed texts without inventing an oral-
   assert.ok(recommendations.every(item => !item.matchedNeeds.includes("initial-sounds")));
 });
 
-test("saved reading history keeps suggestions at the student's latest reading level", () => {
+test("a finished text with teacher marks can guide same-band suggestions", () => {
   const levelCBook = guidedReadingBooks.find(book => book.level === "C");
   assert.ok(levelCBook);
 
@@ -35,11 +46,7 @@ test("saved reading history keeps suggestions at the student's latest reading le
     books: guidedReadingBooks,
     studentProgress: { currentSkillId: "digraphs" },
     readingHistory: {
-      [levelCBook.id]: {
-        completed: true,
-        completedAt: "2026-07-26T12:00:00.000Z",
-        completedPages: levelCBook.pages.length
-      }
+      [levelCBook.id]: observedReading(levelCBook)
     }
   }).slice(0, 5);
 
@@ -116,7 +123,7 @@ test("remapped books use the same reviewed app band in selection, badge and reas
   const books = getRuntimeGuidedReadingBooks();
   const remapped = books.find(book => book.level === "B" && getBookTextAnalysis(book).appReadingLevel === "D");
   assert.ok(remapped);
-  const recommendations = recommendBooksForStudent({ books, readingHistory: { [remapped.id]: { lastReadAt: "2026-10-12T10:00:00Z", completedPages: 2 } } });
+  const recommendations = recommendBooksForStudent({ books, readingHistory: { [remapped.id]: observedReading(remapped) } });
   assert.ok(recommendations.length > 0);
   for (const item of recommendations) {
     assert.equal(item.readingLevel, "D");
@@ -151,7 +158,7 @@ test("a new start or one automatic page visit keeps Continue separate from place
   const earlier = catalogue.find(book => book.title === "A Cat on a Mat");
   const later = catalogue.find(book => book.title === "How a Lock Lifts a Boat");
   const readingHistory = {
-    [earlier.id]: { lastReadAt: "2026-12-01T09:00:00Z", completedPages: 2 },
+    [earlier.id]: observedReading(earlier),
     [later.id]: { firstReadAt: "2026-12-02T09:00:00Z", completedPages: 1 }
   };
   const [first] = recommendBooksForStudent({ catalogue, readingHistory });
@@ -198,4 +205,32 @@ test("a specific digraph only matches a reviewed unit in actual page words", () 
       assert.equal(choices.find(item => item.book.id === book.id).cyclePractice, false);
     }
   }
+});
+
+test("browsing, a narrated Finish and partial marks never replace Cycle 6 practice", () => {
+  const catalogue = prepareReadingRecommendationCatalogue(getRuntimeGuidedReadingBooks());
+  const target = catalogue.find(book => book.id === "small-steps-01");
+  const pip = catalogue.find(book => book.id === "moonwood-tales-c-01");
+  const rank = (readingHistory, studentProgress = { anchorCycle: 6 }) =>
+    recommendBooksForStudent({ catalogue, studentProgress, readingHistory })[0];
+  const visits = { completedPages: 2, readingPagePositions: { 0: 10, 1: 1510 }, lastReadAt: "2026-12-12T00:00:00Z" };
+  const observed = observedReading(target);
+  for (const history of [
+    { [pip.id]: visits }, { [target.id]: visits }, { [pip.id]: observedReading(pip) },
+    { [target.id]: { ...visits, completed: true } },
+    { [target.id]: { ...observed, readPageButtonUses: 1 } },
+    { [target.id]: { ...observed, readWholeBookButtonUses: 1 } },
+    { [target.id]: { ...observed, pages: { 0: { ...observed.pages[0], wordMarks: { 0: "correct" } } } } },
+    { [target.id]: { ...observed, pages: { 0: { ...observed.pages[0], supportUseEvents: [{ stage: "whole_word_audio" }] } } } },
+    { [target.id]: { ...observed, pages: { 0: { ...observed.pages[0], wordTexts: ["stale"] } } } }
+  ]) {
+    const item = rank(history);
+    assert.equal(item.book.id, "next-steps-01");
+    assert.equal(item.cyclePractice, true);
+    assert.equal(item.readingLevel, "A");
+  }
+  const history = { [target.id]: observed, [pip.id]: visits };
+  assert.equal(rank(history).readingLevel, "B");
+  assert.equal(rank(history, { anchorCycle: 6, appReadingLevel: "E" }).readingLevel, "E");
+  assert.equal(rank({}).book.id, "next-steps-01");
 });

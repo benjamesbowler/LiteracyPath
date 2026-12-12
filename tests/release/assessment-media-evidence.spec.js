@@ -14,17 +14,17 @@ function blockingViolations(result) {
     }));
 }
 
-test("printed recognition answers cannot be solved by replaying the options", async ({ page }) => {
-  test.setTimeout(60_000);
-  for (const [skill, format] of [
-    ["hfw_1_25", "HFW_SENTENCE_CLOZE"], ["hfw_26_50", "HFW_AUDIO_FIND_WORD"],
-    ["hfw_51_75", "HFW_SENTENCE_CLOZE"], ["hfw_76_100", "HFW_AUDIO_FIND_WORD"],
-    ["initial_sounds", "FIRST_SOUND"], ["final_sounds", "ENDING_SOUND"],
-    ["cvc_short_vowels", "MISSING_VOWEL_CVC"], ["short_vowel_discrimination", "LISTEN_CHOOSE_VOWEL"],
-    ["blends", "BLEND_COMPLETE_WORD"], ["digraphs", "DIGRAPH_COMPLETE_WORD"],
-    ["long_vowels_silent_e", "SILENT_E_TRANSFORM"], ["vowel_teams", "LISTEN_FIND_WORD"],
-    ["r_controlled_vowels", "PICTURE_AUDIO_TO_PATTERN"]
-  ]) {
+for (const [skill, format] of [
+  ["hfw_1_25", "HFW_SENTENCE_CLOZE"], ["hfw_26_50", "HFW_AUDIO_FIND_WORD"],
+  ["hfw_51_75", "HFW_SENTENCE_CLOZE"], ["hfw_76_100", "HFW_AUDIO_FIND_WORD"],
+  ["initial_sounds", "FIRST_SOUND"], ["final_sounds", "ENDING_SOUND"],
+  ["cvc_short_vowels", "MISSING_VOWEL_CVC"], ["short_vowel_discrimination", "LISTEN_CHOOSE_VOWEL"],
+  ["blends", "BLEND_COMPLETE_WORD"], ["digraphs", "DIGRAPH_COMPLETE_WORD"],
+  ["long_vowels_silent_e", "SILENT_E_TRANSFORM"], ["vowel_teams", "LISTEN_FIND_WORD"],
+  ["r_controlled_vowels", "PICTURE_AUDIO_TO_PATTERN"]
+]) {
+  test(`printed recognition answers cannot be solved by replaying the options for ${skill}`, async ({ page }) => {
+    test.setTimeout(60_000);
     const item = (await importV3Bank(skill)).find(question => question.formatType === format);
     const choiceCount = item.choices.length;
     await page.goto(`/preview/assessment-media-evidence.html?skill=${skill}&item=${item.id}`);
@@ -33,8 +33,8 @@ test("printed recognition answers cannot be solved by replaying the options", as
     await expect(question.locator(".choice-audio, .ixl-answer-card .initial-sound-card-audio")).toHaveCount(0);
     await expect(question.getByRole("button", { name: "Listen to question", exact: true })).toBeVisible();
     await expect(question.locator(".assessment-answer-card, .ixl-answer-button")).toHaveCount(choiceCount);
-  }
-});
+  });
+}
 
 test("repaired cloze replay requests and serves the new recording bytes", async ({ page }) => {
   const id = "lp3.prefixes_suffixes.l2.A.suffix_s_es.v1";

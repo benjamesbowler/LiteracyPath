@@ -69,7 +69,8 @@ test("literacy mock PostgREST parameter keys match the forward migrations exactl
     "20261124120000_literacy_mock_continuous_routing.sql",
     "20261124143000_literacy_mock_reviewed_v15.sql",
     "20261203090000_literacy_mock_paced_v16.sql",
-    "20261212090000_literacy_mock_area_paced_v17.sql"
+    "20261212090000_literacy_mock_area_paced_v17.sql",
+    "20261212140000_literacy_mock_step_back_v18.sql"
   ];
   const sql = files.map(file => readFileSync(new URL(`../../supabase/migrations/${file}`, import.meta.url), "utf8")).join("\n");
   for (const name of [
@@ -102,8 +103,10 @@ test("literacy mock PostgREST parameter keys match the forward migrations exactl
     "teacher_prepare_literacy_mock_session_v15",
     "teacher_literacy_mock_v16_available",
     "teacher_literacy_mock_v17_available",
+    "teacher_literacy_mock_v18_available",
     "teacher_prepare_literacy_mock_session_v16",
     "teacher_prepare_literacy_mock_session_v17",
+    "teacher_prepare_literacy_mock_session_v18",
     "teacher_prepare_literacy_mock_session_v13",
     "teacher_prepare_literacy_mock_session_v14",
     "teacher_prepare_literacy_mock_continuous_session"

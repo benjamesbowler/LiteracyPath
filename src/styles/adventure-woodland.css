@@ -199,3 +199,149 @@
 @media (max-width: 620px) {
   .skills-block-quest .woodland-adventure .am-picture-sounds .am-simple-picture-choice { width: 100%; }
 }
+
+/* The speech bubble repeats the directions. The speaker names the model. */
+.skills-block-quest .woodland-adventure .am-letter-press-signs:has(.am-name-replay) {
+  display: grid;
+  grid-template-columns: auto repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 410px;
+  width: 100%;
+  justify-self: center;
+}
+.skills-block-quest .woodland-adventure .am-name-replay ~ .am-code-sign-slot {
+  min-width: 0;
+  width: 100%;
+  padding-inline: 3px;
+}
+.skills-block-quest .woodland-adventure .am-name-button {
+  flex-direction: column;
+  min-width: max(56px, var(--kg-physical-hit, 56px));
+  padding: 5px 7px;
+  gap: 1px;
+  background: #fff7cf;
+  font-size: 13px;
+  line-height: 1.1;
+  border-radius: 18px;
+}
+@media (max-width: 700px) and (max-height: 430px) and (orientation: landscape) {
+  .skills-block-quest .woodland-adventure .am-letter-press:has(.am-name-replay) {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+}
+
+/* Keep all three letter options on one line, including the first cycles
+   where a second distractor appears. Reserve the full touch area. */
+@media (max-width: 1000px) {
+  .skills-block-quest .woodland-adventure .am-letter-press-choices:has(> :nth-child(3)) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(max(56px, var(--kg-physical-hit, 56px)), 1fr));
+    width: min(100%, 400px);
+    gap: max(8px, calc(var(--kg-physical-hit, 56px) / 7));
+    justify-self: center;
+  }
+  .kg-stage .kg-main > .skills-block-quest .woodland-adventure .am-letter-press-choices:has(> :nth-child(3)) .am-letter-press-button {
+    width: 100%;
+    min-width: max(56px, var(--kg-physical-hit, 56px)) !important;
+  }
+}
+@media (max-height: 640px) and (orientation: portrait) {
+  .skills-block-quest .woodland-adventure .am-letter-press { gap: 16px; }
+  .skills-block-quest .woodland-adventure .am-name-replay ~ .am-code-sign-slot { min-height: 90px; padding-block: 4px; }
+  .kg-stage .kg-main > .skills-block-quest .woodland-adventure .am-letter-press-button {
+    width: 86px;
+    min-width: 86px !important;
+    min-height: 86px !important;
+  }
+}
+
+/* In the short-phone shell, replacing the answer board must leave the
+   worked pair, guidance and touch controls in the visible stage together. */
+@media (max-width: 700px) and (max-height: 750px) {
+  .skills-block-quest [data-adventure-round-frame="letterPair"] .adventure-round-frame__stage:has(.learning-teaching-card) {
+    padding: 0;
+  }
+  [data-adventure-round-frame="letterPair"] .learning-teaching-card[data-learning-phase] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 8px;
+    border-radius: 16px;
+    margin: 0 auto;
+    gap: 8px;
+    align-items: center;
+    max-width: 368px;
+  }
+  [data-adventure-round-frame="letterPair"] .learning-teaching-card :is(.learning-teaching-kicker, .learning-teaching-explanation, .learning-teaching-instruction) {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  [data-adventure-round-frame="letterPair"] .learning-teaching-card h2 {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.15;
+  }
+  [data-adventure-round-frame="letterPair"] .learning-teaching-example {
+    grid-column: 1 / -1;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  [data-adventure-round-frame="letterPair"] .learning-teaching-model { flex-wrap: nowrap; gap: 4px; }
+  [data-adventure-round-frame="letterPair"] .learning-teaching-model span { padding: 4px 6px; font-size: 26px; }
+  [data-adventure-round-frame="letterPair"] .learning-teaching-card button:not(.am-name-button) {
+    margin: 0;
+    padding: 4px 8px;
+    min-width: 56px;
+    min-height: 56px;
+  }
+  [data-adventure-round-frame="letterPair"] :is(.learning-teaching-replay, .learning-teaching-leave) {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+}
+@media (max-width: 700px) and (max-height: 430px) and (orientation: landscape) {
+  .kg-stage .kg-main > .skills-block-quest > [data-adventure-round-frame="letterPair"]:has(.learning-teaching-card) {
+    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    padding-block: 2px;
+  }
+  [data-adventure-round-frame="letterPair"]:has(.learning-teaching-card) .adventure-round-frame__header {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  [data-adventure-round-frame="letterPair"]:has(.learning-teaching-card) .adventure-round-frame__body {
+    grid-template-rows: 60px minmax(0, 1fr) auto;
+    gap: 3px;
+  }
+  [data-adventure-round-frame="letterPair"]:has(.learning-teaching-card) .adventure-round-frame__feedback {
+    font-size: 12px;
+    line-height: 1.2;
+    min-height: 0;
+    padding: 2px;
+  }
+  [data-adventure-round-frame="letterPair"] .learning-teaching-card[data-learning-phase] {
+    grid-template-columns: minmax(0, 1fr) auto 102px;
+    gap: 4px 8px;
+    max-width: 520px;
+    padding: 3px 6px;
+  }
+  [data-adventure-round-frame="letterPair"] .learning-teaching-card h2 { font-size: 16px; }
+  [data-adventure-round-frame="letterPair"] .learning-teaching-example { grid-column: 1; }
+  [data-adventure-round-frame="letterPair"] .learning-teaching-model span { padding-inline: 3px; }
+}
+@media (min-width: 701px) and (max-height: 500px) {
+  [data-adventure-round-frame="letterPair"] { --letter-label: calc(var(--kg-physical-hit, 56px) / 4); }
+  .skills-block-quest [data-adventure-round-frame="letterPair"] :is(.am-name-button, .adventure-round-frame__audio-actions button, .adventure-round-frame__instruction p, .adventure-round-frame__stop, .adventure-round-frame__feedback) {
+    font-size: var(--letter-label);
+  }
+  .skills-block-quest [data-adventure-round-frame="letterPair"] .wa-audio svg {
+    width: calc(var(--kg-physical-hit, 56px) * .4);
+    height: auto;
+  }
+  .skills-block-quest [data-adventure-round-frame="letterPair"] .adventure-round-frame__heading h1 { font-size: calc(var(--letter-label) * 1.35); }
+  .skills-block-quest [data-adventure-round-frame="letterPair"] .am-code-sign-slot span { font-size: calc(var(--letter-label) * .72); }
+  .kg-stage .kg-main > .skills-block-quest [data-adventure-round-frame="letterPair"] .am-letter-press-button { font-size: calc(var(--letter-label) * 2.35) !important; }
+}

@@ -1,16 +1,29 @@
 {
   "cycle-short-14": {
-    "src": "/images/comprehension/cycle-shorts/cycle-short-14-color.webp",
-    "sourcePassageId": "muddy-pot-lid",
+    "src": "/images/comprehension/cycle-shorts/cycle-short-14-color-fit.webp",
+    "sourceSha256": "d619e180d9b10ab7e990c584662a90c4cad207fce6165f5e22cf3f7a8729cda2",
+    "assetSha256": "34929e51eb2043edccd5d8a4c635ab2c5db9c8f15c457eb9af9b4dc6d65b68bc",
     "sourceText": "Steam rose from Muddy's pot of soup. A small lid lay by the sink. Muddy tried it on the pot. Part of the soup still showed around the edge. On the shelf was a bigger lid. That one was a good fit and covered all the soup.",
-    "sourceSha256": "ee950a5803e4fd78bfccd78e9e6e66ca427d1a139c4c1f51bc4bac6bcbf1b77d",
-    "assetSha256": "df5ad8a005fe99851b7e42d826a2b9b52878077b04c62278eb066aa690ede2ed",
-    "referencePath": "/images/comprehension/passages/muddy-pot-lid.webp",
-    "referenceSha256": "c806fa6fd8dad0f234acf1451399c98cf2897f0096ccdb9b7859e10148633afe",
-    "prompt": "Color-in edit only for the existing LiteracyPath Sunny Meadow Farm reading illustration. The FIRST reference is the target line art. Preserve the original black drawing, all line positions, silhouette, anatomy, object count, cropping, reading order, panel borders and aspect ratio as closely as possible. Fill the existing outlined regions with warm, bright, simple clean cartoon color for a school projector. The SECOND reference is only the established palette and character color reference: Muddy is a warm pink pig with dark brown mud patches within existing outlines and charcoal hoof tips. Do not import reference props, redraw scenes, add text, labels, extra panels, padding, watermark or decorations. Keep the white panel gutters. Retain three landscape panels in exactly that order, with the small lid held above the visible soup pot in panel 1, the bigger matching lid taken from the shelf beside the same pot and sink in panel 2, and the lid fitting on the pot in panel 3. Use a blue enamel pot with matching blue lids, warm apricot cabinetry and turquoise window light.",
+    "sourcePassageId": "muddy-pot-lid",
+    "prompt": "Edit the supplied Sunny Meadow Farm picture book illustration. Output ONE wide 3:1 horizontal strip of exactly three equal square panels side-by-side, framed with black outlines, tiny white gutters and no added margins. Match the original bold ink, clean flat colour fills, minimal cel shading, no texture, grain or paint. No text, glyphs, speech bubbles, numbers, labels, arrows or inset images. Preserve daylight, camera, setting and the exact same size and look of MEADOW-MUDDY from the reference in each panel, the only pig, pink with floppy pointed ears, large pink oval snout, dark brown mud patches on both cheeks and belly, dark cloven hoof tips and no clothing. No human fingers, no extra limbs. Keep all eyes, actions and essential props fully in frame with safe margins. Exact story for context only: Steam rose from Muddy's pot of soup. A small lid lay by the sink. Muddy tried it on the pot. Part of the soup still showed around the edge. On the shelf was a bigger lid. That one was a good fit and covered all the soup.\nOnly TWO blue lids exist. Left panel essential edit: worried Muddy has just set the SMALL blue lid directly ON the LEFT HALF of the pot opening, his dark hoof still steadying the knob. It is touching the rim, NOT in midair. Show it from high enough to see the undersized blue lid covering about half the orange soup. Leave a very clear broad crescent of orange soup visible on the right inside the pot beside the lid. Expose a couple of bright vegetable pieces there. A BIGGER lid sits on the kitchen shelf high at back right. Middle panel keep as in reference, the small lid now lying on the counter to left of open pot and Muddy reaching up to get the bigger lid from the shelf. Right panel same scene as reference: Muddy smiling with hoof on large blue lid now fitting perfectly over entire pot, no soup visible, and keep the unused small lid lying on the counter at front left exactly as in middle. Render the full three-panel sequence.",
+    "referencePath": "/images/comprehension/cycle-shorts/cycle-short-14-color.webp",
+    "referenceSha256": "df5ad8a005fe99851b7e42d826a2b9b52878077b04c62278eb066aa690ede2ed",
+    "releasedEdition": {
+      "src": "/images/comprehension/cycle-shorts/cycle-short-14-color.webp",
+      "sourcePassageId": "muddy-pot-lid",
+      "sourceText": "Steam rose from Muddy's pot of soup. A small lid lay by the sink. Muddy tried it on the pot. Part of the soup still showed around the edge. On the shelf was a bigger lid. That one was a good fit and covered all the soup.",
+      "sourceSha256": "ee950a5803e4fd78bfccd78e9e6e66ca427d1a139c4c1f51bc4bac6bcbf1b77d",
+      "assetSha256": "df5ad8a005fe99851b7e42d826a2b9b52878077b04c62278eb066aa690ede2ed",
+      "referencePath": "/images/comprehension/passages/muddy-pot-lid.webp",
+      "referenceSha256": "c806fa6fd8dad0f234acf1451399c98cf2897f0096ccdb9b7859e10148633afe",
+      "prompt": "Color-in edit only for the existing LiteracyPath Sunny Meadow Farm reading illustration. The FIRST reference is the target line art. Preserve the original black drawing, all line positions, silhouette, anatomy, object count, cropping, reading order, panel borders and aspect ratio as closely as possible. Fill the existing outlined regions with warm, bright, simple clean cartoon color for a school projector. The SECOND reference is only the established palette and character color reference: Muddy is a warm pink pig with dark brown mud patches within existing outlines and charcoal hoof tips. Do not import reference props, redraw scenes, add text, labels, extra panels, padding, watermark or decorations. Keep the white panel gutters. Retain three landscape panels in exactly that order, with the small lid held above the visible soup pot in panel 1, the bigger matching lid taken from the shelf beside the same pot and sink in panel 2, and the lid fitting on the pot in panel 3. Use a blue enamel pot with matching blue lids, warm apricot cabinetry and turquoise window light.",
+      "generator": "Built-in image_gen",
+      "generatedAt": "2026-12-08",
+      "visualReview": "The small lid leaves the soup and pot rim visible. The same blue pot stays beside the sink while Muddy gets the larger lid from the shelf and fits it."
+    },
     "generator": "Built-in image_gen",
-    "generatedAt": "2026-12-08",
-    "visualReview": "The small lid leaves the soup and pot rim visible. The same blue pot stays beside the sink while Muddy gets the larger lid from the shelf and fits it."
+    "generatedAt": "2026-12-12",
+    "visualReview": "A crescent of orange soup shows beside the little lid. The large lid moves from the shelf to the pot. The first lid stays on the counter after the swap."
   },
   "cycle-short-16": {
     "src": "/images/comprehension/cycle-shorts/cycle-short-16-color.webp",

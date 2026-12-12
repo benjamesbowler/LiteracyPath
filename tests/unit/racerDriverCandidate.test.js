@@ -51,13 +51,17 @@ test('all three actual metadata/image fingerprints bind decoding and isolated bi
  }finally{Object.assign(globalThis,originals);}
 });
 
-test('cancelled late actual bitmap decode closes its owner without returning an image or registered sheet',async()=>{
- const originals={fetch:globalThis.fetch,createImageBitmap:globalThis.createImageBitmap};let deliver,closed=0;
+test('cancelled late actual bitmap decode closes its owner without returning an image or registered sheet', { timeout: 10000 }, async()=>{
+ const originals={fetch:globalThis.fetch,createImageBitmap:globalThis.createImageBitmap};
+ let closed=0;
+ // Content hashing runs outside the event loop. Wait for the real decode
+ // request before aborting, regardless of how many turns the hash needs.
+ const requested = Promise.withResolvers();
  globalThis.fetch=async url=>{const bytes=fs.readFileSync(new URL('../../public'+url,import.meta.url));return{ok:true,arrayBuffer:async()=>bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)};};
- globalThis.createImageBitmap=()=>new Promise(resolve=>{deliver=()=>resolve({width:1536,height:2304,close(){closed++;}});});
+ globalThis.createImageBitmap=()=>new Promise(resolve=>{requested.resolve(()=>resolve({width:1536,height:2304,close(){closed++;}}));});
  try{
   const controller=new AbortController(),pending=decodeRacer384Candidate({...context,signal:controller.signal});
-  for(let attempt=0;attempt<50&&!deliver;attempt++)await turn();
+  const deliver = await Promise.race([requested.promise, pending]);
   assert.equal(typeof deliver,'function');controller.abort();deliver();await assert.rejects(pending,/cancelled/);assert.equal(closed,1);
  }finally{Object.assign(globalThis,originals);}
 });

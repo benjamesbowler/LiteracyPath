@@ -43,6 +43,7 @@ export default function RhymePopPresentation({ difficulty = 'easy', sessionSeed 
         </button>
         <div><div className="rp-progress" data-child-progress><strong>{hud.stage+1} / {hud.totalStages}</strong><span>Wind {hud.act+1}</span></div>
           <h2>{hud.contrast ? `${hud.contrast.join(' and ')} rhyme!` : hud.celebrating ? hud.target
+            : hud.intercepted ? 'Wait for a gap. Try again.'
             : hud.wrongWord && hud.target ? hud.coach : `Pop every word that rhymes with ${hud.target || 'this'}.`}</h2>
           <div className="rp-family-progress" aria-label={`${hud.accepted} rhymes found of ${hud.totalRhymes}`}>
             {hud.family.length ? <div className="rp-bunting" aria-label={hud.family.join(', ')}>
@@ -50,7 +51,7 @@ export default function RhymePopPresentation({ difficulty = 'easy', sessionSeed 
             </div> : Array.from({ length: hud.totalRhymes }, (_, index) => <span key={index} aria-hidden="true" />)}
             <b>{hud.accepted} / {hud.totalRhymes}</b>
           </div>
-          {!hud.celebrating && hud.hintMistakes >= 2 && <small role="status" data-rhyme-hint>Say the endings.</small>}
+          {!hud.celebrating && hud.hintMistakes >= 2 && <small role="status" data-rhyme-hint>Listen to the ending sound.</small>}
         </div>
       </div>
       <div role="group" aria-label="Drifting word balloons" data-child-choices>{hud.choices.map(row => <button type="button" key={row.id}

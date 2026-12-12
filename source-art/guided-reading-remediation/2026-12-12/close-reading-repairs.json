@@ -1,0 +1,54 @@
+[
+  {
+    "path": "/guided-reading/series/dino-pals/book-26/page-008.webp",
+    "sha256": "c721631f6487529b9a6a37839158e4c193025fa310d43915e1494ba7b663932b",
+    "previousSha256": "070ff0588a73a0cd148e86b13b013bf8fab4d9f035f13a22ab15f1eec437eb80",
+    "sourceImageGenOutput": "exec-1c0a67ee-efd1-4b99-a446-531f36978222.png",
+    "sourceSha256": "2adfbac5225c3c26bfb82de869913d64c1f4631bc171c9363c19ea459e5d3d9c",
+    "method": "built-in image_gen",
+    "generatedAt": "2026-12-12T12:50:58.144Z",
+    "width": 1536,
+    "height": 1024,
+    "prompt": "Edit this original children's reader picture to give a clear final moment to the story. Same wide 3:2 full page, same cast, visual style, colors, landscape, picnic, volcano, forest stream and sharp shadow dividing the rock. Crucial action: at the right, seated orange Chompy wearing his white neckerchief leans to the left and reaches one of his two small arms out to Sunny, palm up with ONE conspicuous bright RED berry offered on that palm. No blue berry in hand. Move his arm and the offering clear of the basket. At center, yellow triceratops Sunny with exactly two rainbow forehead horns, a smaller rainbow nose horn and pink frill edging bends her head down joyfully looking directly at that offered red berry, muzzle close to it, about to accept. Their eye contact and clear offer are the focal point. Sunny remains a four-legged dinosaur, four feet total. Keep gray-brown Grumpy a low four-legged armored ankylosaur on green mat at left in shade, with tan plates and a single club tail. Correct the extra paw in the reference by having Grumpy rest quietly with a content closed mouth, NO fruit or extra hand, only four short legs. Keep purple mat and bowl with colorful berries in sun on the right and the small woven basket behind. Bold smooth outlines, solid flat colors, no letters, no captions or frame. Check the three dinosaurs' feet, anatomy and white neckerchief.",
+    "observation": "Chompy holds out one red berry toward Sunny. Grumpy rests in the shade on the green mat. The bowl stays on the purple mat in the sun, just where Chompy warmed the berries on page 7."
+  },
+  {
+    "path": "/guided-reading/next-steps/book-02/page-04.webp",
+    "sha256": "9222077a75d9a65209caab8db1acfd91f339a2dc05578ed6ea0a46726e7905c2",
+    "previousSha256": "b32e43ab447c7e63d3eb6c5cf5c10b5fc44b33ac8cd91d4618475f7b00182284",
+    "sourceImageGenOutput": "exec-136ddab9-2c22-4154-9099-0224f614e684.png",
+    "sourceSha256": "a2b7ef5db3b33ff1068d50abf5a2260023f609d1d007bc6fdf2261196c78f51a",
+    "method": "built-in image_gen",
+    "generatedAt": "2026-12-12T13:05:53.549Z",
+    "width": 1536,
+    "height": 1024,
+    "prompt": "Please correct a single illustration error in this exact picture. Remove the small third white shoe peeking out beneath the dark blue pant leg at the far LEFT of the image, at x=18%, y=89%. Fill only that little white sliver with tan mat and soft shadow under the knee. The boy has TWO white shoes total: the nearest sneaker in the center foreground at x=30%, and the other white sneaker below the far RIGHT knee at x=45%. Leave those two white sneakers intact, with their laces and soles. Keep his two crossed legs, two arms, one hand fanning his red cheek with motion lines and the other resting on his lap. Preserve Sam, his facial expression, the exact composition, blue hut, sky and sunshine, path, grass and mat. No other design changes or text. Wide 3:2.",
+    "observation": "Sam still sits on the cream mat in sunlight. His flushed cheeks and raised, empty hand show that sitting has not cooled him. The two shoes follow his crossed legs. His gaze leads toward the blue hut."
+  },
+  {
+    "path": "/guided-reading/world-discovery/d-23/page-07.webp",
+    "sha256": "ae05280ec48cd3cdfea50c64550f551097eb34a59014de48daeef7ecf219998d",
+    "previousSha256": "0db1a8014336f6734cd55e66b4aace26587f985fc5705a222584d44b455c17e7",
+    "sourceImageGenOutput": "exec-ba7aa935-920f-457c-a19e-b00d2c998f38.png",
+    "sourceSha256": "be6f13411503ec1c024401968f5efc7510b6871366e6170588e161307dee4c88",
+    "method": "built-in image_gen",
+    "generatedAt": "2026-12-12T12:55:21.107Z",
+    "width": 1536,
+    "height": 1024,
+    "prompt": "Reillustrate this same nonfiction textbook diagram in the same clean simple outlined style, colors and landscape 3:2 framing for an early reader. Increase legibility on tiny screens. The single open red horizontal blood vessel spans almost the full width in upper third with exactly five red blood cells and three white arrows pointing RIGHT along the flow inside the vessel. Below it are the same four pink muscle cells with dark pink centers, in two rows. Open a wider gap between the vessel and the pink muscle cells. In that gap show TWO very prominent long broad BLACK arrows, both pointing straight DOWN from the bottom of the blood vessel to the muscle cells below. Place a few large black-outlined white circular dots beside both arrows along their length, and the same round white dots inside the blood vessel among the red cells. These arrows and dots must be clearly recognizable when reduced to 220 pixels wide. Only the two thick external black arrows show transfer, both point DOWN. No upward arrows. No words, letters, labelling, borders or other symbols. Clean pale cream background.",
+    "observation": "The two black arrows point down from the vessel to the pink cells. White circles mark the oxygen route. Red blood cells and the three white flow arrows remain inside the vessel."
+  },
+  {
+    "path": "/guided-reading/world-discovery/d-23/page-08.webp",
+    "sha256": "03d5c5a571890049e74de61e891ed6448d2ce5d9c47058379a70145c08be8961",
+    "previousSha256": "294644606618920c0e9ed59e633c104be94acf5bca00169d5eeef065c9a50187",
+    "sourceImageGenOutput": "exec-397da385-d212-42be-aa2d-c4b2232fc61e.png",
+    "sourceSha256": "dd3ffb1fa32c572708dfb51a8fcb7447bcc7dabca0a3eeae6df04b3a6d99f92a",
+    "method": "built-in image_gen",
+    "generatedAt": "2026-12-12T12:56:26.669Z",
+    "width": 1536,
+    "height": 1024,
+    "prompt": "Create the matching next page for the SECOND reference scientific diagram in the same landscape 3:2 full-page format. Copy the second reference's exact layout, proportions, open red blood vessel, pink muscle cells, colors and large symbols. Make ONLY these changes to show gas moving UP as in the first reference. Reverse BOTH of the large black vertical arrows to point UP from the top two pink muscle cells to the underside of the vessel. Both black arrowheads must be at the TOP of the arrows touching the underside of the vessel. Replace ALL white circular dots with clearly visible black-outlined GREY DIAMONDS, including those inside the vessel. Add two such grey diamonds inside each of the top two pink muscle cells. Keep all white horizontal arrows inside the vessel pointing RIGHT, and all five red blood cells. No text, no white dots, no down arrows, no other new marks. Pale cream background.",
+    "observation": "The black arrows now point from the cells up to the vessel. Gray diamonds trace the return of carbon dioxide. Blood still moves to the right, as on page 7."
+  }
+]

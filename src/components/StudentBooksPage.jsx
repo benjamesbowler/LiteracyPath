@@ -315,7 +315,7 @@ export function StudentBooksPage({
     publicationStatus
   ]);
 
-  // Suggestions use the reviewed text band of a selected/previous book.
+  // Suggestions use the reviewed band of a selected or teacher-observed text.
   // This is a browsing choice, not a measure of the child's reading ability.
   const recommendationCatalogue = useMemo(() => prepareReadingRecommendationCatalogue(library), [library]);
   const recommended = useMemo(() => recommendBooksForStudent({
@@ -330,15 +330,15 @@ export function StudentBooksPage({
   const availableAppLevels = APP_READING_LEVELS.filter(level => library.some(book => bookAnalyses.get(book.id)?.appReadingLevel === level));
   // A removed/quarantined band must not leave an invisible selected filter.
   if (appReadingLevel !== "all" && !availableAppLevels.includes(appReadingLevel)) setAppReadingLevel("all");
+  const query = normalizeReadingApostrophes(search.trim().toLocaleLowerCase());
   const shownLibrary = useMemo(() => {
-    const query = normalizeReadingApostrophes(search.trim().toLocaleLowerCase());
     let pool = library.filter(book => (appReadingLevel === "all" || bookAnalyses.get(book.id)?.appReadingLevel === appReadingLevel)
       && (collectionId === "all" || bookCollectionId(book) === collectionId)
       && (!query || normalizeReadingApostrophes(discoveryTitle(book).toLocaleLowerCase()).includes(query))
       && (bookType === "all" || String(book.type || "fiction").toLowerCase().replace(/[- ]/g, "") === bookType));
     if (knowledgeJourneyId) pool = knowledgeJourneyBooks(knowledgeJourneyId, pool);
     return pool;
-  }, [library, collectionId, bookType, knowledgeJourneyId, appReadingLevel, bookAnalyses, search]);
+  }, [library, collectionId, bookType, knowledgeJourneyId, appReadingLevel, bookAnalyses, query]);
 
   const continueRow = useMemo(
     () => pickContinueBook({ books: library, records: guidedReadingRecords }),
@@ -350,10 +350,6 @@ export function StudentBooksPage({
   // a book the child has never opened is a lie with a progress bar on it.
   const firstBook = recommended.find(item => item.readingLevel === suggestedLevel)?.book
     || recommended[0]?.book || library[0] || null;
-  const panelBook = continueRow?.book || firstBook;
-  const panelProgress = continueRow?.progress
-    || (panelBook ? bookReadingProgress(panelBook, getCurrentGuidedReadingRecord(panelBook, guidedReadingRecords)) : null);
-  const resuming = Boolean(continueRow);
   const knowledgeJourneys = useMemo(() => KNOWLEDGE_JOURNEYS.filter(journey => knowledgeJourneyBooks(journey.id, library).length), [library]);
 
   function purposeFor(book) {
@@ -361,18 +357,39 @@ export function StudentBooksPage({
       || classifyBookReadingPurpose(book, recommendationEvidenceReady ? studentProgress || {} : {}));
   }
 
-  const panelPurpose = panelBook ? purposeFor(panelBook) : null;
-
   const [shelf] = useMemo(() => buildBookShelves({
     books: shownLibrary, records: guidedReadingRecords, level: suggestedLevel,
     order: recommended.map(item => item.book.id), slots: Math.max(1, shownLibrary.length),
     mode: shelfMode
   }), [shownLibrary, guidedReadingRecords, suggestedLevel, recommended, shelfMode]);
+  // Only feature a title the child can find in the current results. If a
+  // title identifies several editions, let the child pick from their cards.
+  const filtered = query || bookType !== "all" || appReadingLevel !== "all"
+    || collectionId !== "all" || knowledgeJourneyId || shelfMode !== "all";
+  const matches = query && shelf.total > 1
+    ? shelf.books.filter(({ book }) => [book.title, discoveryTitle(book)].some(title =>
+      normalizeReadingApostrophes(title.toLocaleLowerCase()) === query))
+    : shelf.books;
+  const featured = query
+    ? (matches.length === 1 ? matches[0] : null)
+    : filtered
+      ? shelf.books.find(({ book }) => book.id === continueRow?.book.id) || shelf.books[0]
+      : continueRow;
+  const panelBook = featured?.book || (filtered ? null : firstBook);
+  const panelProgress = featured?.progress
+    || (panelBook ? bookReadingProgress(panelBook, getCurrentGuidedReadingRecord(panelBook, guidedReadingRecords)) : null);
+  const resuming = panelProgress?.readingInProgress || (panelProgress?.started && !panelProgress.completed);
+  const panelPurpose = panelBook ? purposeFor(panelBook) : null;
+
+  useEffect(() => stopStudentPrompt, [panelBook?.id]);
+
   const shelfItems = useMemo(() => {
-    if (!sampleLimitCopy || !shelf.books.length) return shelf.books;
+    // The sample notice belongs at the end of the shelf. A title search
+    // should page through matching books only.
+    if (query || !sampleLimitCopy || !shelf.books.length) return shelf.books;
     const remaining = (pageSize - shelf.books.length % pageSize) % pageSize;
     return [...shelf.books, ...Array(remaining).fill(null), { sampleNote: true }];
-  }, [shelf.books, pageSize, sampleLimitCopy]);
+  }, [shelf.books, pageSize, sampleLimitCopy, query]);
   const { visibleItems, pageIndex, pageCount, setPageIndex } = useChildPages(
     shelfItems, pageSize, JSON.stringify([shelfMode, bookType, collectionId, knowledgeJourneyId, appReadingLevel, search])
   );
@@ -394,6 +411,11 @@ export function StudentBooksPage({
       setShelfMode("all"); setBookType("all"); setCollectionId("all");
       setKnowledgeJourneyId(""); setAppReadingLevel("all"); setSearch("");
     });
+  }
+
+  function clearTitle() {
+    changeDiscovery(() => setSearch(""));
+    filterTriggerRef.current?.focus({ preventScroll: true });
   }
 
   function showEveryBook() {
@@ -542,8 +564,7 @@ export function StudentBooksPage({
 
         </div>
 
-        {(panelBook
-          ? (
+        {panelBook && (
             <section
               className="kg-glass kg-glass--strong kg-glass--tinted kg-glass--raised kg-continue"
               aria-labelledby="kg-continue-title"
@@ -608,17 +629,7 @@ export function StudentBooksPage({
                 </button>
               </div>
             </section>
-          )
-          : (
-            <section
-              className="kg-glass kg-glass--strong kg-library-empty"
-              role="status"
-              data-child-progress=""
-            >
-              <h2 className="kg-panel-title">Your books are getting ready</h2>
-              <p className="kg-body">New reading books are on the way. Check back soon.</p>
-            </section>
-          ))}
+        )}
 
         {!focusLocked && <nav className="kg-book-picture-topics" aria-label="Book pictures">
           {!exactBookLock && <button type="button" className="kg-book-picture-topic" onClick={openCycleShorts}><span className="kg-book-topic-cover"><img src="/images/worksheets/muddy-colouring.webp" width="40" height="40" style={{objectFit:"contain"}} alt=""/></span><strong>Cycle Shorts</strong></button>}
@@ -673,10 +684,7 @@ export function StudentBooksPage({
               knowledgeJourneys.find(journey => journey.id === knowledgeJourneyId)?.title
             ].filter(Boolean).join(" · ")}</span>}
             {search && shelf.total > 0 && <button type="button" className="kg-shelf-clear"
-              onClick={() => {
-                changeDiscovery(() => setSearch(""));
-                filterTriggerRef.current?.focus({ preventScroll: true });
-              }}>Clear title</button>}
+              onClick={clearTitle}>Clear title</button>}
           </div>
           <div className="kg-shelf-grid kg-picture-shelf">
             {visibleItems.filter(row => row?.book).map(({ book, progress }) => {
@@ -700,6 +708,10 @@ export function StudentBooksPage({
             )}
             {shelf.total === 0 && <div className="kg-body kg-book-no-results">
               <p role="status">No books match.</p>
+              {query && <button type="button" className="kg-shelf-clear" onClick={clearTitle}>
+                {shelfMode !== "all" || appReadingLevel !== "all" || collectionId !== "all" || knowledgeJourneyId
+                  ? "Clear title" : bookType === "nonfiction" ? "Show all facts" : bookType === "fiction" ? "Show all stories" : "Clear title"}
+              </button>}
               <button type="button" className="kg-shelf-clear" onClick={showEveryBook}>Show all books</button>
             </div>}
           </div>

@@ -1,3 +1,4 @@
+import { recognizedCheckSample } from "./cycleCheckSampling.js";
 import { learningResponseRecoveryIssue } from "../../utils/learningResponseState.js";
 import { defaultCycleCheckRevision, CYCLE_16_ALL_ACTIVITY_REVISION, CYCLE_ACTIVITY_REVISION, CYCLE_SPELLING_SCOPE_ACTIVITY_REVISION, CYCLE_SPELLING_TRANSFER_REVISION, PREVIOUS_CYCLE_16_ACTIVITY_REVISION } from "../../policy/cyclePracticePolicy.js";
 
@@ -15,7 +16,7 @@ export function nextCyclePracticeTurn(state, roundCount, currentRevision) {
 function unsupportedCheckSample(saved, cycleNumber) {
   if (!saved || saved.pendingAttempt || saved.result || saved.checkSample === undefined) return false;
   const sample = saved.checkSample;
-  return sample?.version !== 1 || typeof sample.seed !== "string" || !sample.seed.trim()
+  return !recognizedCheckSample(sample) || typeof sample.seed !== "string" || !sample.seed.trim()
     || !Number.isInteger(saved.checkRevision) || saved.checkRevision < 1
     || saved.checkRevision > defaultCycleCheckRevision(cycleNumber)
     || ["keys", "words", "mappings"].some(key => !Array.isArray(sample[key])
