@@ -45,6 +45,24 @@ receipts in the existing learner scope. The final lookout still has its original
 receipt. Each main repair at the Hollow Tree adds a blossom to its garland. Trail markers, jumps and landings never record literacy responses or
 unlock missions. The ground route stays available in both scene qualities.
 
+Each place has its own optional eight-note tune. Land on the three spring
+stones and explore five stretches of road in any order. A player can steer
+and jump, tap a visible note or use Find a note (N) to walk and jump to one.
+Assisted takeoffs use the same collision and landing rules as manual jumps.
+A press just before landing queues the next jump. A completed tune brings a
+butterfly and can be replayed. Partial and complete collections use narrative
+discoveries in the existing learner scope. Neither notes nor replays change
+lesson evidence, mission availability or repair counts.
+
+The original geometry in campaignCountryside.js and campaignSongView.js supplies
+the layered hills, ground cover, flowers, notes, landing effects and butterfly.
+The three garden palettes live with the visual tokens. Simple scenery keeps
+every collectible and its controls. Sound uses the existing effects channel.
+Each place warms its own Pal portraits and Bouncy for offline return.
+Check all places and both scenery levels with tests/unit/soundSeekersSong.test.js
+and exercise collection, interruption, restoration and the return to a Pal with
+tests/release/sound-seekers-song.spec.js.
+
 Space and the on-screen Jump control both launch Bouncy using the same fixed
 movement steps. Three raised stepping stones at each entrance provide optional
 practice. The camera uses bounded look-ahead during ordinary movement and a

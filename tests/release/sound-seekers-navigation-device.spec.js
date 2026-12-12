@@ -130,7 +130,7 @@ test('a repaired place keeps its extra adventure and next-place actions clear of
   await page.addInitScript(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), { key: campaignStorageKey(scope), value: progress });
   await page.setViewportSize({ width: profile.width, height: profile.height });
   await page.goto('/preview/rounded-campaign.html?stage=meadow-01&scope=navigation-repaired-place&resume=1&simple=1');
-  await page.getByRole('button', { name: 'Start exploring', exact: true }).click();
+  await page.getByRole('button', { name: 'Back to Hollow Tree', exact: true }).click();
   await expect(page.locator(GAME)).toHaveAttribute('data-scene-ready', 'true');
   await walkToSeed(page);
   await expect(page.locator('.rc-objective').getByRole('button', { name: /^Walk to / })).toBeVisible();
@@ -153,7 +153,7 @@ test('long repaired-place text and its actions stay reachable without covering n
   await page.addInitScript(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), { key: campaignStorageKey(scope), value: progress });
   await page.setViewportSize({ width: profile.width, height: profile.height });
   await page.goto('/preview/rounded-campaign.html?stage=moonwood-28&scope=navigation-long-repaired-place&resume=1&simple=1');
-  await page.getByRole('button', { name: 'Start exploring', exact: true }).click();
+  await page.getByRole('button', { name: 'Back to Sleeping Observatory', exact: true }).click();
   await expect(page.locator(GAME)).toHaveAttribute('data-scene-ready', 'true');
   await page.getByRole('button', { name: 'Places', exact: true }).click();
   await page.getByText('Explore objects', { exact: true }).click();

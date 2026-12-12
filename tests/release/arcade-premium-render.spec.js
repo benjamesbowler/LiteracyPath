@@ -18,28 +18,48 @@ test("Rocket Run delivers its authored flight through its current adaptive rende
   test.setTimeout(90_000);
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
-  for (const difficulty of ["easy", "medium", "hard"]) {
+  async function verifyFlight(difficulty, reduced = false) {
     await page.goto(`/preview/game-overlay.html?game=rocket-run&difficulty=${difficulty}&sound=0&music=0`);
     await expect(page.getByRole("dialog", { name: "Rocket Run", exact: true })).toBeVisible();
+    const startOver = page.getByRole("button", { name: "Start over", exact: true });
+    if (await startOver.isVisible()) await startOver.click();
     try {
-      await page.waitForFunction(() => window.__arcadePreviewSnapshot?.({ history: false })?.scene?.playable, null, { timeout: 20_000 });
+      await page.waitForFunction(() => window.__arcadePreviewSnapshot?.()?.readableWord, null, { timeout: 20_000 });
     } catch (error) {
-      await test.info().attach(`Rocket ${difficulty} readiness`, { body: JSON.stringify(await page.evaluate(() => ({ hidden: document.hidden, visibility: document.visibilityState, focused: document.hasFocus(), state: window.__arcadePreviewSnapshot?.({ history: false }) })), null, 2), contentType: "application/json" });
+      await test.info().attach(`Rocket ${difficulty} readiness`, { body: JSON.stringify(await page.evaluate(() => ({ hidden: document.hidden, visibility: document.visibilityState, focused: document.hasFocus(), state: window.__arcadePreviewSnapshot?.() })), null, 2), contentType: "application/json" });
       throw error;
     }
-    const scene = await page.evaluate(() => window.__arcadePreviewSnapshot({ history: false }).scene);
-    expect(["three", "canvas"]).toContain(scene.mode);
-    expect(["rich", "balanced", "low", "2d"]).toContain(scene.quality);
-    expect(scene.completeActor).toBe(true);
-    expect(scene.delivered).toBe(true);
-    await expect(page.locator(".rocket-v2 canvas").first()).toBeVisible();
+    const state = await page.evaluate(() => window.__arcadePreviewSnapshot());
+    const canvas = page.locator(".rocket-run canvas[data-rocket-renderer]");
+    await expect(canvas).toBeVisible();
+    await expect(canvas).toHaveAttribute("data-rocket-renderer", state.renderer);
+    await expect(canvas).toHaveAttribute("data-arcade-scene-quality-tier", reduced ? "low" : /^(high|medium|low)$/);
+    await expect(page.getByRole("button", { name: /^Steer to / }).first()).toBeVisible();
+    expect(state.graphicsLoading).toBe(false);
+    if (state.renderer === "webgl") {
+      expect(state.warmup.status).toBe("ready");
+      await expect(canvas).toHaveAttribute("data-arcade-hero-asset", "blender");
+    } else {
+      expect(state.renderer).toBe("canvas");
+      expect(state.warmup.status).toBe("canvas-ready");
+      // The fallback paints the courier on the canvas. Check its wing and cockpit colours.
+      const painted = await canvas.evaluate(node => {
+        const pixels = node.getContext("2d").getImageData(0, 0, node.width, node.height).data;
+        let wing = false, cockpit = false;
+        for (let i = 0; i < pixels.length; i += 4) {
+          const rgb = pixels[i] * 65536 + pixels[i + 1] * 256 + pixels[i + 2];
+          if (rgb === 0xe85b40) wing = true;
+          if (rgb === 0x173860) cockpit = true;
+          if (wing && cockpit) return true;
+        }
+        return false;
+      });
+      expect(painted).toBe(true);
+    }
   }
+  for (const difficulty of ["easy", "medium", "hard"]) await verifyFlight(difficulty);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/preview/game-overlay.html?game=rocket-run&sound=0&music=0");
-  const startOver = page.getByRole("button", { name: "Start over", exact: true });
-  if (await startOver.isVisible()) await startOver.click();
-  await page.waitForFunction(() => window.__arcadePreviewSnapshot?.({ history: false })?.scene?.playable, null, { timeout: 20_000 });
-  expect(["low", "2d"]).toContain(await page.evaluate(() => window.__arcadePreviewSnapshot({ history: false }).scene.quality));
+  await verifyFlight("easy", true);
   expect(errors).toEqual([]);
 });
 

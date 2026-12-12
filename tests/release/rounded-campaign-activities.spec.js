@@ -9,6 +9,9 @@ import { localProgressStorageKeyForRow } from '../../src/utils/progressKeys.js';
 import { campaignLiveKey, applyCampaignLiveJournal, campaignBaseSignature } from '../../src/utils/campaignLiveJournal.js';
 import { prepareCampaignLearningRecovery } from '../../src/features/soundSeekers/rounded/campaignLearningResponse.js';
 
+// Repaired artwork has a version query. Match the same canonical path for both deliveries.
+const questionArt = url => /^\/images\/sound-seekers\/questions\/[^/]+\.webp$/.test(url.pathname);
+
 function seedMission(mission) {
   let progress = createCampaignPreviewProgress(mission.stageId);
   for (const earlier of CAMPAIGN_MISSIONS) {
@@ -162,7 +165,7 @@ test('integrated muted teaching supports exposure and moves automatically', asyn
 
 test('integrated failed canonical destinations recover using exact supported text', async ({ page }) => {
   await page.setViewportSize({ width: 568, height: 320 });
-  await page.route('**/images/sound-seekers/questions/*.webp', route => route.abort());
+  await page.route(questionArt, route => route.abort());
   const mission = CAMPAIGN_MISSIONS.find(item => item.id === 'moonwood-21-4');
   const progress = seedMission(mission), cp = currentCampaignCheckpoint(progress), index = 7;
   const beat = cp.challenges[index];
@@ -176,7 +179,7 @@ test('integrated failed canonical destinations recover using exact supported tex
   const saved=await savedCheckpoint(page,key);
   expect(saved.beatState.done).toBe(false);
   expect(saved.beatState.learningRecovery.question.answerOptions.map(option=>option.label)).toEqual(["to Wren's landing","to Burrow's landing",'to the new camp']);
-  await page.unroute('**/images/sound-seekers/questions/*.webp');
+  await page.unroute(questionArt);
   await page.getByRole('button',{name:'Try pictures again',exact:true}).click();
   await expect.poll(()=>page.locator('.is-modelled img.rounded-prop-art').evaluate(img=>img.complete&&img.naturalWidth===480)).toBe(true);
 });
@@ -416,7 +419,7 @@ test('integrated independent letter-to-sound round shows an answer anchor only a
 
 test('painted question-image failure blocks guessing and recovers the same choices after retry', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
-  const pattern = '**/images/sound-seekers/questions/*.webp';
+  const pattern = questionArt;
   await page.route(pattern, route => route.fulfill({ status: 404, body: '' }));
   const sample = [...samples.values()].find(item => item.beat.view.phase === 'delivery');
   await openSample(page, sample, '-painted-image-recovery');
@@ -472,7 +475,7 @@ for(const viewport of [{name:'phone',width:320,height:568},{name:'short',width:5
   await page.screenshot({path:testInfo.outputPath('painted-transfer.png')});
   if (viewport.name === 'phone') {
     const sources = await page.locator('.rounded-physical-choice img.rounded-prop-art').evaluateAll(images => images.map(image => image.getAttribute('src')));
-    const pattern = '**/images/sound-seekers/questions/*.webp';
+    const pattern = questionArt;
     await page.route(pattern, route => route.fulfill({status:404,body:''}));
     await page.reload();
     await page.getByRole('button',{name:'Carry on',exact:true}).click();

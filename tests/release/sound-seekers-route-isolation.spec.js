@@ -175,7 +175,7 @@ test("route traps forward and reverse Tab while nested sheets retain their own f
   await settingsOpener.focus();
   await settingsOpener.click();
   const dialog = page.getByRole("dialog", { name: "Paused", exact: true });
-  const resume = page.getByRole("button", { name: "Resume", exact: true });
+  const resume = dialog.getByRole("button", { name: "Keep playing", exact: true });
   const close = page.getByRole("button", { name: "Close Paused", exact: true });
   const save = page.getByRole("button", { name: "Leave for Home", exact: true });
   await expect(dialog).toBeVisible();

@@ -1,3 +1,4 @@
+import { ArrowFatUp, Butterfly, MapTrifold, MusicNotes, Path, Pause, SpeakerHigh, SneakerMove } from '@phosphor-icons/react';
 import { campaignActionSound, campaignPlayfieldLandscape } from './campaignPlayfield.js';
 import { withRepairedImageVersion } from '../../../utils/repairedImageVersion.js';
 import LearningPracticeTask from '../../../components/learn/phonics/LearningPracticeTask.jsx';
@@ -27,7 +28,7 @@ import { campaignQuestionImage } from './campaignQuestionArt.js';
 import { createCampaignWorld } from './campaignWorld.js';
 import CampaignActivity, { CampaignPropArt, CampaignPracticeChoice } from './CampaignActivity.jsx';
 import { campaignSceneDescriptor, campaignDisplayChoices } from './campaignPresentation.js';
-import { collectCampaignQuestionArt } from './campaignQuestionArtOffline.js';
+import { collectCampaignPortraits, collectCampaignQuestionArt } from './campaignQuestionArtOffline.js';
 import { registerCampaignAudio, collectCampaignOfflineAudio } from './campaignAudioCatalog.js';
 import { campaignFeedbackSources } from './campaignFeedback.js';
 import { warmQuestOfflineAssets } from '../../../utils/offlineShell.js';
@@ -107,7 +108,13 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
     world.current?.move(...vector, { tapStep });
     world.current?.run(motorKeys.current.has('Shift'));
   }, []);
-  const releaseMotorPointer = event => { motorPointers.current.delete(event.pointerId); moveMotor(); };
+  const releaseMotorPointer = event => {
+    if (!motorPointers.current.delete(event.pointerId)) return;
+    moveMotor();
+    if (event.type === 'pointercancel' && !motorPointers.current.size && !motorKeys.current.size) {
+      world.current?.stopTravel();
+    }
+  };
   const jump = useCallback(() => world.current?.jump(), []);
   const guideTrail = () => {
     if (!modal && mode === 'explore') {
@@ -140,7 +147,14 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
   const woodlandFirst = mode === 'title' && shouldLeadWithWoodland(campaignEntry, woodlandEntry);
   const primaryEntry = woodlandFirst ? woodlandEntry : campaignEntry;
   const secondaryEntry = woodlandFirst ? campaignEntry : woodlandEntry;
-  useEffect(() => { const pack = { stageId: stage.id, missionId: checkpoint?.missionId, challenges: checkpoint?.challenges || [] }; void warmQuestOfflineAssets([...collectCampaignOfflineAudio(pack), ...collectCampaignQuestionArt(pack)], { chapterId: checkpoint?.missionId || stage.id }); }, [stage.id, checkpoint?.missionId, checkpoint?.attemptId, checkpoint?.challenges]);
+  useEffect(() => {
+    const pack = { stageId: stage.id, missionId: checkpoint?.missionId, challenges: checkpoint?.challenges || [] };
+    void warmQuestOfflineAssets([
+      ...collectCampaignPortraits(stage.id),
+      ...collectCampaignOfflineAudio(pack),
+      ...collectCampaignQuestionArt(pack)
+    ], { chapterId: checkpoint?.missionId || stage.id });
+  }, [stage.id, checkpoint?.missionId, checkpoint?.attemptId, checkpoint?.challenges]);
 
   const save = useCallback((candidate, options) => {
     const result = adapter.saveCampaignProgress(progressScopeKey, candidate, options);
@@ -181,6 +195,8 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
       } },
       interaction: event => { if (active) { const next = recordRoundedInventory(progressRef.current, event, Date.now()); if (next !== progressRef.current) save(next); } },
       discovery: event => { if (active) save(recordRoundedDiscovery(progressRef.current, event, Date.now())); },
+      song: pitches => { if (active) audio.current?.sfx('song', pitches); },
+      spring: () => { if (active) audio.current?.sfx('spring'); },
       trailStep: complete => { if (active) audio.current?.sfx(complete ? 'complete' : 'seed'); },
     }, { stageId: stage.id, reduced: settings.reduced, low: settings.low, paintedEntrance: true, signal: controller.signal, assetUrl: path => woodlandAssetUrl(`/assets/${path}`) }).then(value => {
       created = value;
@@ -438,6 +454,10 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
         event.preventDefault();
         if (!event.repeat) jump();
       }
+      if (name === 'n' && !event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        world.current?.seekNote();
+      }
       if (name === 'e' && !event.repeat) { event.preventDefault(); if (nearMission.current) begin(nearMission.current); else world.current?.interact(); }
     };
     const release = event => { motorKeys.current.delete(event.key.length === 1 ? event.key.toLowerCase() : event.key); moveMotor(); };
@@ -456,7 +476,7 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
   const selectedWorldInteraction = travel?.kind === 'discovery' && snapshot.worldInteraction?.id === travel.id;
   const travelMission = travel?.kind === 'mission' ? getCampaignMission(travel.id) : null;
   const travelResident = travelMission && CAST[travelMission.residentId];
-  const travelLabel = travelResident ? (travel.arrived ? `${travelResident.name} is here. Choose Help.` : `Walking to ${travelResident.name}`) : travel?.kind === 'discovery' ? (travel.arrived ? ({ pickup: 'You found it. Pick it up.', place: 'You are here. Put it here.', operate: 'You found it. Choose Use it.' })[travel.action] : travel.label) : travel?.kind === 'trail' ? `Walking to ${travel.label}` : travel?.kind === 'repair' ? (travel.arrived ? 'Here’s what you fixed.' : 'Walking to your repair') : travel?.arrived ? 'You are here.' : 'Following the path';
+  const travelLabel = travel?.kind === 'song' ? travel.label : travelResident ? (travel.arrived ? `${travelResident.name} is here. Choose Help.` : `Walking to ${travelResident.name}`) : travel?.kind === 'discovery' ? (travel.arrived ? ({ pickup: 'You found it. Pick it up.', place: 'You are here. Put it here.', operate: 'You found it. Choose Use it.' })[travel.action] : travel.label) : travel?.kind === 'trail' ? `Walking to ${travel.label}` : travel?.kind === 'repair' ? (travel.arrived ? 'Here’s what you fixed.' : 'Walking to your repair') : travel?.arrived ? 'You are here.' : 'Following the path';
   const objectImage = kind => campaignQuestionImage({ kind });
   const replayMissions = CAMPAIGN_MISSIONS.filter(item => item.stageId === stage.id && progress?.campaign?.completedMissions[item.id]);
   const worldName = CAMPAIGN_WORLDS.find(item => item.id === stage.worldId)?.name;
@@ -469,6 +489,8 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
   const hasContextAction = helpNearbyPal || snapshot.worldInteraction;
   const objectiveLine = stageRepaired ? (totalMain === 150 ? 'All three worlds are ready.' : 'Try an extra adventure, or explore the next place.')
     : (nearbyMission || focusedMission)?.title || stage.problem;
+  const song = sceneReady && snapshot.song;
+  const fullSong = song && song.count === song.total;
   const trailLine = snapshot.trail && (snapshot.trail.complete ? 'Trail complete' : `Trail markers ${snapshot.trail.index} of ${snapshot.trail.total}`);
   const fieldMessage = (!saveState.ok && statusLine) || sceneError || (!sceneReady ? 'Opening the landscape…' : snapshot.worldInteraction?.prompt
     || (snapshot.carrying ? `Carrying ${snapshot.carrying.title}. Bring it to the entrance.` : null));
@@ -476,9 +498,16 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
     <div className="rc-landscape" ref={host} aria-hidden={mode !== 'explore'} />
     <header className="rc-header">
       {mode === 'activity' && <><span className="rc-brand">Sound Seekers{checkpoint && <small aria-label="Mission steps">{checkpoint.beatIndex + 1} of {checkpoint.challenges.length}</small>}</span><span>{mission?.title}</span></>}
-      <button onClick={() => setModal('places')}>Places</button>
-      <button onClick={() => setModal('pause')}>Pause</button>
+      {mode === 'explore' && song && <button className="rc-song" aria-label={fullSong ? 'Play the tune again' : 'Find a music note'} aria-keyshortcuts="N" onClick={() => world.current?.seekNote()}>
+        {fullSong ? <Butterfly weight="fill" aria-hidden="true" /> : <MusicNotes weight="fill" aria-hidden="true" />}
+        <span><strong>{fullSong ? 'Play tune' : 'Find a note'}</strong><span role="status" aria-label="Music notes">{song.count} / {song.total}</span></span>
+      </button>}
+      <button onClick={() => setModal('places')}>{mode === 'explore' && <MapTrifold weight="duotone" aria-hidden="true" />}Places</button>
+      <button onClick={() => setModal('pause')}>{mode === 'explore' && <Pause weight="fill" aria-hidden="true" />}Pause</button>
     </header>
+    {mode === 'activity' && checkpoint && <div className="rc-mission-rail" aria-hidden="true">
+      {checkpoint.challenges.map((step,index) => <i key={step.id} data-state={index < checkpoint.beatIndex || (index === checkpoint.beatIndex && checkpoint.beatState.done) ? 'done' : index === checkpoint.beatIndex ? 'current' : 'next'} />)}
+    </div>}
     {mode === 'title' && <section className="rc-title">
       <img className="rc-title-landscape" src={withRepairedImageVersion(campaignPlayfieldLandscape({ stageId: stage.id }))} alt="" />
       <img className="rc-title-hero" src={withRepairedImageVersion(CAST.bouncy.sprite)} alt="Bouncy" />
@@ -509,10 +538,10 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
         <div className="rc-objective-goal">
           <img src={withRepairedImageVersion(objectiveResident?.sprite)} alt={objectiveResident?.name || ''} />
           <p data-child-instruction="">{objectiveLine}</p>
-          {(!stageRepaired || focusedMission) && <button className="rc-listen" aria-label="Hear the current Pal's problem" onClick={hearProblem}>Listen</button>}
+          {(!stageRepaired || focusedMission) && <button className="rc-listen" aria-label="Hear the current Pal's problem" onClick={hearProblem}><SpeakerHigh weight="fill" aria-hidden="true" />Listen</button>}
         </div>
         {(canWalkToPal || nextPlaceOpen) && <div className="rc-objective-actions">
-          {canWalkToPal && <button className={!sceneReady && !nextPlaceOpen ? 'rc-primary' : undefined} onClick={() => sceneReady ? world.current?.walkToMission(focusedMission.id) : begin(focusedMission.id)}>{sceneReady ? 'Walk to' : 'Help'} {CAST[focusedMission.residentId]?.name || 'your Pal'}</button>}
+          {canWalkToPal && <button className={!hasContextAction && !nextPlaceOpen ? 'rc-primary' : undefined} data-child-primary={!hasContextAction && !nextPlaceOpen ? '' : undefined} onClick={() => sceneReady ? world.current?.walkToMission(focusedMission.id) : begin(focusedMission.id)}><SneakerMove weight="fill" aria-hidden="true" />{sceneReady ? 'Walk to' : 'Help'} {CAST[focusedMission.residentId]?.name || 'your Pal'}</button>}
           {nextPlaceOpen && <button className={!hasContextAction ? 'rc-primary' : undefined} data-child-primary={!hasContextAction ? '' : undefined} onClick={() => visitPlace(nextStage)}>Explore {nextStage.name}</button>}
         </div>}
         {recentRepair && <div className="rc-repair-receipt">
@@ -536,13 +565,13 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
           <span>{travelLabel}</span>
           {!travel.arrived && <button aria-label="Stop walking" onClick={() => world.current?.stopTravel()}>×</button>}
         </p> : fieldMessage ? <p className="rc-field-message" role="status">{fieldMessage}</p> : null}
-        <div className="rc-movement" role="group" aria-label="Move Bouncy">{MOVE_BUTTONS.map(([x,z,label]) => <button key={label} data-direction={label.toLowerCase()} aria-label={`Move ${label.toLowerCase()}`} onPointerDown={event => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); motorPointers.current.set(event.pointerId, [x, z]); moveMotor(true); }} onPointerUp={releaseMotorPointer} onPointerCancel={releaseMotorPointer} onLostPointerCapture={releaseMotorPointer} onClick={event => { if (event.detail === 0) world.current?.move(x, z, { tapStep: true, tapOnly: true }); }}>{({Up:'↑',Left:'←',Down:'↓',Right:'→'})[label]}</button>)}</div>
-        <button className="rc-jump" onClick={jump} aria-keyshortcuts="Space" aria-label="Jump" disabled={!sceneReady}>Jump</button>
+        <div className="rc-movement" role="group" aria-label="Move Bouncy">{MOVE_BUTTONS.map(([x,z,label]) => <button key={label} data-direction={label.toLowerCase()} aria-label={`Move ${label.toLowerCase()}`} onPointerDown={event => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); motorPointers.current.set(event.pointerId, [x, z]); moveMotor(true); }} onPointerUp={releaseMotorPointer} onPointerCancel={releaseMotorPointer} onLostPointerCapture={releaseMotorPointer} onClick={event => { if (event.detail === 0) world.current?.move(x, z, { tapStep: true, tapOnly: true }); }}><ArrowFatUp weight="fill" aria-hidden="true" /></button>)}</div>
+        <button className="rc-jump" onClick={jump} aria-keyshortcuts="Space" aria-label="Jump" disabled={!sceneReady}><SneakerMove weight="fill" aria-hidden="true" />Jump</button>
         {helpNearbyPal ? <button className="rc-primary" data-child-primary="" onClick={() => begin(nearbyMission.id)}>Help {objectiveResident.name}</button> : snapshot.worldInteraction && <button className="rc-primary" data-child-primary="" onClick={() => world.current?.interact()}>{({pickup:'Pick it up',place:'Put it here',operate:'Use it'})[snapshot.worldInteraction.action]}</button>}
         {trailLine && !fieldMessage && !travel && (snapshot.trail.complete
           ? <p className="rc-trail-progress" role="status">{trailLine}</p>
           : <button className="rc-trail-guide" onClick={guideTrail} aria-label="Find the next trail marker">
-            <span>Find the next trail marker</span><small>{trailLine}</small>
+            <Path weight="bold" aria-hidden="true" /><span>{snapshot.trail.label}<small>{trailLine}</small></span>
           </button>)}
         <p className="rc-key-hint"><kbd>↑↓←→</kbd> Move <kbd>Space</kbd> Jump</p>
       </footer>
@@ -579,6 +608,10 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
         <summary>Trail markers</summary>
         <p>{snapshot.trail.label} · {trailLine}</p>
         {!snapshot.trail.complete && <button onClick={guideTrail}>Find the next trail marker</button>}
+      </details>}
+      {mode !== 'activity' && song && <details className="rc-journey">
+        <summary>Music notes · {song.count} of {song.total}</summary>
+        <p>Jump onto the three stones and find five notes along the paths. Tap a note to go to it, or press N for help. Find them all for a butterfly friend.</p>
       </details>}
       {replayMissions.length > 0 && <details className="rc-journey"><summary>Play here again</summary>{missionChoices(replayMissions, true)}</details>}
       {nextStage && isCampaignStageUnlocked(progress, nextStage.id, ROUND_CAMPAIGN) && <button className="rc-primary" onClick={() => visitPlace(nextStage)}>Explore {nextStage.name}</button>}

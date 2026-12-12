@@ -239,9 +239,13 @@ export function createAudio({
     } catch (error) { report('effect-unavailable', path, error); return false; }
   }
 
-  function sfx(kind = 'tap') {
+  function sfx(kind = 'tap', pitches = []) {
     if (disposed || muted || !context || context.state !== 'running' || globalThis.document?.hidden) return;
+    if (kind === 'song' && pitches.length > 1) stopEffects();
     const phrases = {
+      // Optional exploration tones share mute, cancellation and voice ducking.
+      song: pitches.slice(0, 8).map((pitch, index) => [pitch, index * .2, index === pitches.length - 1 ? .54 : .29]),
+      spring: [[294, 0, .08], [440, .055, .12]],
       tap: [[660, 0, 0.07]],
       seed: [[780, 0, 0.1], [1040, 0.06, 0.13]],
       correct: [[660, 0, 0.14], [880, 0.09, 0.18], [1100, 0.18, 0.22]],

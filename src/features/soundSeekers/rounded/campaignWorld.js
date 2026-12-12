@@ -15,6 +15,10 @@ import { CAMPAIGN_ROUNDED_RESTORATIONS, getRoundedCampaignRestoration } from './
 import { advanceCampaignTrail, campaignTrailTarget, campaignTrailProgress, getCampaignTrail } from './campaignWorldTrails.js';
 import { createCampaignTrailView } from './campaignTrailView.js';
 
+import { campaignSong, isSongNote, songRoute, touchedNote } from './campaignSong.js';
+import { createSongView } from './campaignSongView.js';
+import { createCountryside } from './campaignCountryside.js';
+
 const V = THREE.Vector3;
 export const ROUNDED_CAMPAIGN_PROP_KINDS = Object.freeze('apple bag bank basket beam bed bench blanket boat book bread bridge brush bucket camp card cart cloth cover crate cup cushion dock dome egg feather fern flag flower frame garden gate gem handle hedge ladder lantern ledge letter lever lily mat nest paint parcel path pillow plank plate pond post pot raft rail ramp reed reflector rock roof room root rope scroll seat seed shelf shell sign soap stair stick stone tool towel tray tree wheel window'.split(' '));
 const solidKinds = new Set('basket bed bench boat bucket camp cart crate dome egg frame garden gate hedge ladder lantern ledge nest parcel post pot reflector rock roof room seat shelf stone tree wheel'.split(' '));
@@ -42,6 +46,7 @@ export function campaignFrameSteps(elapsed, remainder = 0) {
   return { steps, remainder: Math.max(0, total - steps / 60) };
 }
 
+const IDLE_SPEED = .15;
 export function campaignStepPlayer(layout,player,input,dt) {
   const spring = campaignSpringAt(layout, player.x, player.z);
   const springHeight = spring ? spring.top - campaignTerrainHeight(layout, player.x, player.z) : 0;
@@ -49,6 +54,9 @@ export function campaignStepPlayer(layout,player,input,dt) {
   const dx=length?input.x/Math.max(1,length)*speed:0,dz=length?input.z/Math.max(1,length)*speed:0;
   const damping=1-Math.exp(-dt*18);
   player.vx+=(dx-player.vx)*damping;player.vz+=(dz-player.vz)*damping;
+  // Damping approaches zero forever. Settle on the frame that switches to
+  // Idle so a released key cannot keep creeping or cross a pickup boundary.
+  if (!length && Math.hypot(player.vx, player.vz) <= IDLE_SPEED) player.vx = player.vz = 0;
   const steps=Math.max(1,Math.ceil(Math.hypot(player.vx,player.vz)*dt/.12));
   for(let i=0;i<steps;i++) {
     const nx=player.x+player.vx*dt/steps,nz=player.z+player.vz*dt/steps;
@@ -227,7 +235,7 @@ export function campaignSpringSteps(layout) {
 
 // Motor-assisted paths use the ground route around the optional raised pads.
 // A player who requested help from the top can always step back down.
-function campaignGroundRoute(layout, start, goal) {
+export function campaignGroundRoute(layout, start, goal) {
   const springObstacles = layout.springSteps.filter(step => Math.hypot(start.x - step.x, start.z - step.z) >= step.radius + .48)
     .map(step => ({ x: step.x, z: step.z, r: step.radius }));
   const ground = { ...layout, obstacles: [...layout.obstacles, ...springObstacles] };
@@ -424,9 +432,23 @@ function contactShadowTexture(resources) {
   const texture=new THREE.DataTexture(data,size,size);texture.magFilter=THREE.LinearFilter;texture.needsUpdate=true;resources.rememberTexture(texture);return texture;
 }
 
+// Cut away scenery between the lens and the player. Use view depth rather
+// than the layer order so distant trees, real colliders and shadows stay put.
+// A narrow, fixed screen-door transition leaves the central sightline clear.
+function clearForeground(shader) {
+  shader.fragmentShader = shader.fragmentShader.replace('#include <clipping_planes_fragment>', `
+    #include <clipping_planes_fragment>
+    float depth = vViewPosition.z;
+    float clearance = max(0., length(vViewPosition.xy) - 1.6) * 1.28;
+    float edge = smoothstep(9.4, 10.9, depth + clearance);
+    float grain = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(0.06711, 0.00583))));
+    if (edge < grain) discard;
+  `);
+}
+
 function instanceAsset(asset,placements,scene,resources,theme,tint=false,shadows=true) {
   asset.scene.updateMatrixWorld(true);const result=new THREE.Group(),matrix=new THREE.Matrix4(),pose=new THREE.Object3D();
-  asset.scene.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh)return;let material=o.material;if(tint){const source=material;material=resources.tints.get(source);if(!material){material=source.clone();material.color.multiply(new THREE.Color(theme.worldId==='dino'?SOUND_SEEKERS_ROUNDED_PALETTE['eddbb7']:theme.worldId==='moonwood'?SOUND_SEEKERS_ROUNDED_PALETTE['bfd6e6']:SOUND_SEEKERS_ROUNDED_PALETTE['ffffff']));resources.tints.set(source,material);resources.materials.add(material);}}const mesh=new THREE.InstancedMesh(o.geometry,material,placements.length);placements.forEach((p,i)=>{pose.position.set(p.x,sceneryHeight(theme.layout,p.x,p.z),p.z);pose.scale.setScalar(p.scale||1);pose.rotation.set(0,p.rotation||0,0);pose.updateMatrix();matrix.multiplyMatrices(pose.matrix,o.matrixWorld);mesh.setMatrixAt(i,matrix);});mesh.castShadow=shadows;mesh.receiveShadow=shadows;mesh.computeBoundingSphere();result.add(mesh);});scene.add(result);return result;
+  asset.scene.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh)return;let material=o.material;if(tint){const source=material;material=resources.tints.get(source);if(!material){material=source.clone();material.onBeforeCompile=clearForeground;material.color.multiply(new THREE.Color(theme.worldId==='dino'?SOUND_SEEKERS_ROUNDED_PALETTE['eddbb7']:theme.worldId==='moonwood'?SOUND_SEEKERS_ROUNDED_PALETTE['bfd6e6']:SOUND_SEEKERS_ROUNDED_PALETTE['ffffff']));resources.tints.set(source,material);resources.materials.add(material);}}const mesh=new THREE.InstancedMesh(o.geometry,material,placements.length);placements.forEach((p,i)=>{pose.position.set(p.x,sceneryHeight(theme.layout,p.x,p.z),p.z);pose.scale.setScalar(p.scale||1);pose.rotation.set(0,p.rotation||0,0);pose.updateMatrix();matrix.multiplyMatrices(pose.matrix,o.matrixWorld);mesh.setMatrixAt(i,matrix);});mesh.castShadow=shadows;mesh.receiveShadow=shadows;mesh.computeBoundingSphere();result.add(mesh);});scene.add(result);return result;
 }
 
 function instanceCampaignTrees(asset, placements, group, resources, theme, shadows) {
@@ -451,14 +473,17 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
   const loadingController=new AbortController();
   const resources=ownsResources(),scene=new THREE.Scene(),theme=CAMPAIGN_WORLD_THEMES[layout.worldId],camera=new THREE.PerspectiveCamera(43,1,.1,140);
   camera.position.set(27,35,38);camera.lookAt(0,1,-3);
-  scene.background=new THREE.Color(theme.sky);scene.fog=new THREE.Fog(theme.fog,35,95);
+  scene.background=new THREE.Color(theme.sky);scene.fog=new THREE.Fog(theme.fog,21,87);
   let renderer;
   try {renderer=createRenderer(THREE,{pixelRatioCap:low?1:1.5,toneMappingExposure:1.13,shadowMap:!low,powerPreference:'high-performance'});}catch(error){callbacks.failure?.(error);throw error;}
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = true;
   const canvas=renderer.domElement;canvas.tabIndex=-1;canvas.setAttribute('aria-label',`Explore ${stage.name}. Arrow keys move, Space jumps and E uses a nearby object or helps a Pal.`);host.append(canvas);
-  const sun=new THREE.DirectionalLight(theme.light,2.2);sun.position.set(-16,29,13);sun.castShadow=!low;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-37;sun.shadow.camera.right=37;sun.shadow.camera.top=37;sun.shadow.camera.bottom=-37;sun.shadow.camera.far=90;sun.shadow.normalBias=.07;scene.add(sun);
-  scene.add(new THREE.HemisphereLight(theme.fill,theme.ambient,2.1));
+  const sun=new THREE.DirectionalLight(theme.light,2.42);sun.position.set(-16,29,13);sun.castShadow=!low;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-37;sun.shadow.camera.right=37;sun.shadow.camera.top=37;sun.shadow.camera.bottom=-37;sun.shadow.camera.far=90;sun.shadow.normalBias=.07;scene.add(sun);
+  scene.add(new THREE.HemisphereLight(theme.fill,theme.ambient,1.84));
+  const rim=new THREE.DirectionalLight(theme.rim,.94);
+  rim.position.set(8,9,-22);
+  scene.add(rim);
   const surfaceTexture=groundTexture(resources);
   const terrainMat=new THREE.MeshStandardMaterial({vertexColors:true,map:surfaceTexture,roughness:1}),roadMat=new THREE.MeshStandardMaterial({vertexColors:true,map:surfaceTexture,roughness:1}),waterMat=new THREE.MeshStandardMaterial({color:theme.water,roughness:.48,metalness:.06});
   [terrainMat,roadMat,waterMat].forEach(m=>resources.materials.add(m));
@@ -469,6 +494,11 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
   if(w){const geometry=w.circle?new THREE.CircleGeometry(w.circle[2],40):new THREE.PlaneGeometry(w.width,w.to-w.from,1,24);geometry.rotateX(-Math.PI/2);const mesh=new THREE.Mesh(geometry,waterMat),x=w.circle?.[0]??(w.axis==='x'?w.at:(w.from+w.to)/2),z=w.circle?.[1]??(w.axis==='x'?(w.from+w.to)/2:w.at);if(w.axis==='z')geometry.rotateY(Math.PI/2);const p=geometry.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,campaignTerrainHeight(layout,x+p.getX(i),z+p.getZ(i))-(layout.kind==='canyon'?1.95:.05));geometry.computeVertexNormals();mesh.position.set(x,0,z);scene.add(mesh);resources.geometries.add(geometry);}
   const furniture=makeFurniture(theme,resources),markerGroup=new THREE.Group(),markerMeshes=new Map();scene.add(markerGroup);
   const springSteps = campaignSpringSteps(layout);
+  const notes = campaignSong(layout, springSteps);
+  const found = new Set();
+  const song = createSongView(scene, resources, notes, layout);
+  const shadeMap=contactShadowTexture(resources);
+  const countryside = createCountryside(scene, resources, layout, springSteps, shadeMap);
   const springGeometry = campaignSpringStoneGeometry(theme);
   const springMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .9 });
   resources.geometries.add(springGeometry);
@@ -495,7 +525,7 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
   // camera is easing out of the opening view or looking ahead on a trail.
   const forward = new V(-5.8, 0, -12.3).normalize();
   const right = new V().crossVectors(forward, new V(0, 1, 0)).normalize();
-  let landTime = 0;
+  let landTime = 0, firstView = true, jumpBuffer = 0;
   const trail = getCampaignTrail(layout);
   let trailIndex = 0, trailTime = 0;
   look.set(0,1,-3);
@@ -507,9 +537,34 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
   const trailView = createCampaignTrailView(scene, trail, { getHeight: (x, z) => campaignWalkHeight(collisionLayout, x, z) });
   const contactPose=new THREE.Object3D();
   function clearInstances(group){group?.traverse(o=>{if(o.isInstancedMesh)o.dispose();});}
-  function cleanup(){if(disposed)return;disposed=true;loadingController.abort();cancelAnimationFrame(frame);observer.disconnect();canvas.removeEventListener('pointerdown',onGround);canvas.removeEventListener('webglcontextlost',lost);settings.signal?.removeEventListener('abort',cleanup);mixer?.stopAllAction();residents.forEach(r=>r.mixer.stopAllAction());clearInstances(treesGroup);clearInstances(decorGroup);contactShadows?.dispose();breadcrumbs.dispose();springs.dispose();trailView.dispose();resources.dispose();scene.clear();disposeRenderer(renderer,{forceContextLoss:true});}
+  function cleanup(){if(disposed)return;disposed=true;loadingController.abort();cancelAnimationFrame(frame);observer.disconnect();canvas.removeEventListener('pointerdown',onGround);canvas.removeEventListener('webglcontextlost',lost);settings.signal?.removeEventListener('abort',cleanup);mixer?.stopAllAction();residents.forEach(r=>r.mixer.stopAllAction());clearInstances(treesGroup);clearInstances(decorGroup);contactShadows?.dispose();breadcrumbs.dispose();springs.dispose();song.dispose();countryside.dispose();trailView.dispose();resources.dispose();scene.clear();disposeRenderer(renderer,{forceContextLoss:true});}
   function clearNavigation(){navigation=null;clickRing.visible=false;breadcrumbs.count=0;breadcrumbs.visible=false;}
-  function stopped(){input.x=input.z=0;input.run=false;player.vx=player.vz=0;destination=null;routeQueue=[];acc=0;clearNavigation();}
+  function stopped(){jumpBuffer=0;input.x=input.z=0;input.run=false;player.vx=player.vz=0;destination=null;routeQueue=[];acc=0;clearNavigation();}
+  function collectNote() {
+    if (found.size === notes.length) return;
+    const note = touchedNote(notes, found, player);
+    if (!note) return;
+    found.add(note.id);
+    if (navigation?.id === note.id) stopped();
+    song.burst(note, reduced);
+    callbacks.discovery?.({ stageId: layout.stageId, id: note.id, kind: 'song' });
+    callbacks.song?.(found.size === notes.length ? notes.map(n => n.pitch) : [note.pitch]);
+    dirty = true;
+  }
+  function seekNote(selected) {
+    if (disposed || failed || paused || phase !== 'explore' || player.lift || player.liftSpeed) return false;
+    if (found.size === notes.length) {
+      callbacks.song?.(notes.map(n => n.pitch));
+      song.burst({ ...player, top: campaignWalkHeight(collisionLayout, player.x, player.z) + .6 }, reduced);
+      return true;
+    }
+    const note = selected || notes.find(n => !found.has(n.id));
+    if (!note || found.has(note.id)) return false;
+    const route = songRoute(collisionLayout, player, note, campaignGroundRoute);
+    if (!route.length) return false;
+    followRoute(route, { kind: 'song', id: note.id, point: note, label: note.raised ? 'Hop onto the stone' : 'Catch the note' });
+    return true;
+  }
   function reachTrailMark() {
     const next = advanceCampaignTrail(trail, trailIndex, player);
     if (next === trailIndex) return false;
@@ -528,7 +583,10 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
   function syncPixelRatio(){const ratio=arcadePixelRatio(low?1:1.5,host.clientWidth,host.clientHeight);if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio);}
   function resize(){if(disposed)return;const {width,height}=host.getBoundingClientRect();syncPixelRatio();renderer.setSize(Math.max(1,width),Math.max(1,height));camera.aspect=Math.max(1,width)/Math.max(1,height);camera.updateProjectionMatrix();dirty=true;}
   const observer=new ResizeObserver(resize);observer.observe(host);resize();
-  function onGround(event){if(disposed||failed||paused||phase!=='explore'||event.button>0)return;const box=canvas.getBoundingClientRect();pointer.set((event.clientX-box.left)/box.width*2-1,-(event.clientY-box.top)/box.height*2+1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObject(ground,false)[0];if(!hit||!campaignCanWalk(collisionLayout,hit.point.x,hit.point.z)||campaignSpringAt(collisionLayout,hit.point.x,hit.point.z))return;destinationHit.copy(hit.point);const route=campaignGroundRoute(collisionLayout,player,destinationHit);if(!route.length)return;followRoute(route,{kind:'ground',label:'Along the path',point:{x:hit.point.x,z:hit.point.z}});}
+  function onGround(event){if(disposed||failed||paused||phase!=='explore'||event.button>0)return;const box=canvas.getBoundingClientRect();pointer.set((event.clientX-box.left)/box.width*2-1,-(event.clientY-box.top)/box.height*2+1);ray.setFromCamera(pointer,camera);
+    const note = song.pick(pointer, camera, box, found);
+    if (note) { seekNote(note); return; }
+    const hit=ray.intersectObject(ground,false)[0];if(!hit||!campaignCanWalk(collisionLayout,hit.point.x,hit.point.z)||campaignSpringAt(collisionLayout,hit.point.x,hit.point.z))return;destinationHit.copy(hit.point);const route=campaignGroundRoute(collisionLayout,player,destinationHit);if(!route.length)return;followRoute(route,{kind:'ground',label:'Along the path',point:{x:hit.point.x,z:hit.point.z}});}
   function lost(event){event.preventDefault();fail(new Error('The 3D view is unavailable. Continue on the illustrated trail; your reading progress is saved.'));}
   canvas.addEventListener('pointerdown',onGround);canvas.addEventListener('webglcontextlost',lost);
   settings.signal?.addEventListener('abort',cleanup,{once:true});
@@ -573,7 +631,7 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
       residents.push({model,mixer:rm,id,home,clips,actionName:'Idle',behavior:null});
     }
     const contactGeometry=new THREE.CircleGeometry(1,24);contactGeometry.rotateX(-Math.PI/2);resources.geometries.add(contactGeometry);
-    const contactMaterial=new THREE.MeshBasicMaterial({color:SOUND_SEEKERS_ROUNDED_PALETTE['615f5b'],map:contactShadowTexture(resources),transparent:true,opacity:.32,depthWrite:false});resources.materials.add(contactMaterial);
+    const contactMaterial=new THREE.MeshBasicMaterial({color:SOUND_SEEKERS_ROUNDED_PALETTE['615f5b'],map:shadeMap,transparent:true,opacity:.84,depthWrite:false});resources.materials.add(contactMaterial);
     contactShadows=new THREE.InstancedMesh(contactGeometry,contactMaterial,residents.length+1);contactShadows.frustumCulled=false;scene.add(contactShadows);
     function plant() {
       if (treesGroup) { clearInstances(treesGroup); scene.remove(treesGroup); }
@@ -640,7 +698,7 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
     label: trail.label, index: trailIndex, total: trail.checkpoints.length,
     complete: trailIndex === trail.checkpoints.length,
   });
-  function snapshot(){const width=host.clientWidth,height=host.clientHeight;callbacks.snapshot?.({stageId:layout.stageId,x:player.x,z:player.z,trail:trailStatus(),nearMissionId:campaignNearMission(layout,player,available,completed),worldInteraction:campaignNearbyWorldInteraction(layout,player,discoveryState),navigation:navigationSnapshot(),discoveryTargets:campaignDiscoveryTargets(layout,discoveryState).map(target=>{projected.set(target.point.x,campaignTerrainHeight(layout,target.point.x,target.point.z)+1.25,target.point.z).project(camera);return {...target,x:(projected.x+1)/2*width,y:(1-projected.y)/2*height,visible:phase==='explore'&&!paused&&projected.z>-1&&projected.z<1&&Math.abs(projected.x)<.94&&Math.abs(projected.y)<.9&&Math.hypot(player.x-target.point.x,player.z-target.point.z)>2.6};}),carrying:discoveryState.carrying?{id:discoveryState.carrying,kind:layout.discoveries[0].itemKind,title:layout.discoveries[0].itemTitle}:null,markers:layout.missions.map(p=>{projected.set(p.x,campaignTerrainHeight(layout,p.x,p.z)+1.5,p.z).project(camera);const job=CAMPAIGN_ROUNDED_RESTORATIONS[layout.stageId].jobs.find(j=>j.missionId===p.missionId);return {missionId:p.missionId,objectKind:job?.before[0]?.kind||job?.after[0]?.kind||'lantern',x:(projected.x+1)/2*width,y:(1-projected.y)/2*height,visible:phase==='explore'&&available.includes(p.missionId)&&!completed.includes(p.missionId)&&projected.z>-1&&projected.z<1&&Math.abs(projected.x)<.94&&Math.abs(projected.y)<.9&&Math.hypot(player.x-p.x,player.z-p.z)>2.6};}),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,renderedFrames,frameMs:frameAverage});}
+  function snapshot(){const width=host.clientWidth,height=host.clientHeight;callbacks.snapshot?.({stageId:layout.stageId,x:player.x,z:player.z,trail:trailStatus(),nearMissionId:campaignNearMission(layout,player,available,completed),worldInteraction:campaignNearbyWorldInteraction(layout,player,discoveryState),song:{ count:found.size, total:notes.length },navigation:navigationSnapshot(),discoveryTargets:campaignDiscoveryTargets(layout,discoveryState).map(target=>{projected.set(target.point.x,campaignTerrainHeight(layout,target.point.x,target.point.z)+1.25,target.point.z).project(camera);return {...target,x:(projected.x+1)/2*width,y:(1-projected.y)/2*height,visible:phase==='explore'&&!paused&&projected.z>-1&&projected.z<1&&Math.abs(projected.x)<.94&&Math.abs(projected.y)<.9&&Math.hypot(player.x-target.point.x,player.z-target.point.z)>2.6&&Math.hypot(player.x-target.point.x,player.z-target.point.z)<22};}),carrying:discoveryState.carrying?{id:discoveryState.carrying,kind:layout.discoveries[0].itemKind,title:layout.discoveries[0].itemTitle}:null,markers:layout.missions.map(p=>{projected.set(p.x,campaignTerrainHeight(layout,p.x,p.z)+1.5,p.z).project(camera);const job=CAMPAIGN_ROUNDED_RESTORATIONS[layout.stageId].jobs.find(j=>j.missionId===p.missionId);return {missionId:p.missionId,objectKind:job?.before[0]?.kind||job?.after[0]?.kind||'lantern',x:(projected.x+1)/2*width,y:(1-projected.y)/2*height,visible:phase==='explore'&&available.includes(p.missionId)&&!completed.includes(p.missionId)&&projected.z>-1&&projected.z<1&&Math.abs(projected.x)<.94&&Math.abs(projected.y)<.9&&Math.hypot(player.x-p.x,player.z-p.z)>2.6&&Math.hypot(player.x-p.x,player.z-p.z)<29};}),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,renderedFrames,frameMs:frameAverage});}
   function update(now){
     if(disposed||failed)return;frame=requestAnimationFrame(update);
     if (phase === 'title' && settings.paintedEntrance) {
@@ -653,7 +711,7 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
       last = now;
       return;
     }
-    const moving=!paused&&phase==='explore'&&(destination||input.x||input.z||player.lift||player.liftSpeed||Math.hypot(player.vx,player.vz)>.025||(!reduced&&landTime>0));
+    const moving=!paused&&phase==='explore'&&(destination||input.x||input.z||player.lift||player.liftSpeed||Math.hypot(player.vx,player.vz)>0||(!reduced&&landTime>0));
     if(!dirty&&!moving&&(reduced||paused||phase!=='explore')){last=now;return;}
     // Cap idle animations; a reduced idle scene never submits identical pixels.
     if(!dirty&&!moving&&!reduced&&now-drawTime<1000/30)return;
@@ -668,14 +726,32 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
         // Re-evaluate every waypoint per collision step so a slow rendered
         // frame cannot overshoot a corner and oscillate around its endpoint.
         if(following){
-          while(destination&&Math.hypot(destination.x-player.x,destination.z-player.z)<.18){destination=routeQueue.shift()||null;if(!destination){player.vx=player.vz=0;}}
+          while (destination && Math.hypot(destination.x - player.x, destination.z - player.z) < .18) {
+            if (destination.launch) {
+              player.vx = player.vz = 0;
+              if (!requestCampaignJump(player)) break;
+              callbacks.spring?.();
+            }
+            destination = routeQueue.shift() || null;
+            if (!destination) player.vx = player.vz = 0;
+          }
           const distance=destination?Math.hypot(destination.x-player.x,destination.z-player.z):0;
           dx=distance?(destination.x-player.x)/distance:0;dz=distance?(destination.z-player.z)/distance:0;
         }
         const x = player.x, z = player.z;
         campaignStepPlayer(collisionLayout,player,{x:dx,z:dz,run:input.run},1/60);
         if (x !== player.x || z !== player.z) reachTrailMark();
-        if (stepCampaignJump(player, 1/60)) landTime = .22;
+        if (stepCampaignJump(player, 1/60)) {
+          landTime = .22;
+          song.land(player, campaignWalkHeight(collisionLayout, player.x, player.z), reduced);
+        }
+        collectNote();
+        if (jumpBuffer > 0) {
+          if (requestCampaignJump(player)) {
+            jumpBuffer = 0;
+            callbacks.spring?.();
+          } else jumpBuffer -= 1/60;
+        }
       }
     }else acc=0;
     const routePoints=destination?campaignRouteBreadcrumbs(player,[destination,...routeQueue]):[];breadcrumbs.count=routePoints.length;breadcrumbs.visible=routePoints.length>0;routePoints.forEach((point,index)=>{breadcrumbPose.position.set(point.x,campaignWalkHeight(collisionLayout,point.x,point.z)+.15,point.z);breadcrumbPose.updateMatrix();breadcrumbs.setMatrixAt(index,breadcrumbPose.matrix);});if(routePoints.length)breadcrumbs.instanceMatrix.needsUpdate=true;
@@ -686,7 +762,7 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
     trailView.update(trailIndex, trailTime, { reduced, active: phase === 'explore' });
     if (hero) {
       hero.position.set(player.x, groundHeight + .04 + player.lift, player.z);
-      if (speed > .15 && exploring) {
+      if (speed > IDLE_SPEED && exploring) {
         const angle = Math.atan2(player.vx, player.vz);
         hero.rotation.y += Math.atan2(Math.sin(angle - hero.rotation.y), Math.cos(angle - hero.rotation.y)) * (reduced ? 1 : Math.min(1, dt * 14));
       }
@@ -694,7 +770,7 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
         ? clamp(player.liftSpeed / SPRING_SPEED, -1, 1) * .08
         : -Math.sin(landTime / .22 * Math.PI) * .13;
       hero.scale.set(1.1 * (1 - stretch / 2), 1.1 * (1 + stretch), 1.1 * (1 - stretch / 2));
-      action(speed > .15 && exploring && !player.lift ? 'Walk' : 'Idle');
+      action(speed > IDLE_SPEED && exploring && !player.lift ? 'Walk' : 'Idle');
       if (!reduced && exploring) {
         mixer.timeScale = actionName === 'Walk' ? Math.max(.8, speed / 4.6) : 1;
         mixer.update(dt);
@@ -713,27 +789,38 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
     }
     if(contactShadows){
       const positions=[{x:player.x,z:player.z},...residents.map(resident=>resident.home)];
-      positions.forEach((position,index)=>{const spread=index?1:1+player.lift*.24;contactPose.position.set(position.x,campaignWalkHeight(collisionLayout,position.x,position.z)+.055,position.z);contactPose.scale.set(index?.64:.72*spread,1,index?.48:.54*spread);contactPose.updateMatrix();contactShadows.setMatrixAt(index,contactPose.matrix);});
+      positions.forEach((position,index)=>{const spread=index?1:1+player.lift*.24;contactPose.position.set(position.x,campaignWalkHeight(collisionLayout,position.x,position.z)+.055,position.z);contactPose.scale.set(index?1.12:1.24*spread,1,index?.84:.97*spread);contactPose.updateMatrix();contactShadows.setMatrixAt(index,contactPose.matrix);});
       contactShadows.instanceMatrix.needsUpdate=true;
     }
     for(const p of layout.missions){const marker=markerMeshes.get(p.missionId);marker.visible=phase==='explore'&&available.includes(p.missionId)&&!completed.includes(p.missionId);marker.scale.setScalar(p.missionId===focusMissionId?1.14:1);}
+    song.update(player, groundHeight, found, trailTime, exploring ? dt : 0, reduced, phase === 'explore');
+    countryside.update(trailTime, low, reduced);
     if (phase === 'title') {
       cameraTarget.set(27, 35, 38); lookTarget.set(0, 1, -3);
     } else {
-      const extra = camera.aspect < .85 ? 1.32 : 1;
+      const extra = camera.aspect < .85 ? 1.24 : 1;
       const lead = reduced ? 0 : .25;
       const x = player.x + player.vx * lead, z = player.z + player.vz * lead;
-      cameraTarget.set(x + 5.8 * extra, groundHeight + 9.2 * extra, z + 10.8 * extra);
-      lookTarget.set(x, groundHeight + 1.15, z - 1.5 * extra);
+      const height = camera.aspect > 1.95 ? 7.8 : 6.75;
+      const base = campaignTerrainHeight(layout, player.x, player.z);
+      cameraTarget.set(x - forward.x * 11.35 * extra, base + height * extra, z - forward.z * 11.35 * extra);
+      lookTarget.set(x + forward.x * 1.6, base + 1.58, z + forward.z * 1.6);
+      if (firstView) {
+        camera.position.copy(cameraTarget);
+        look.copy(lookTarget);
+        firstView = false;
+      }
     }
-    const damp=reduced?1:1-Math.exp(-Math.max(dt,.016)*5);camera.position.lerp(cameraTarget,damp);look.lerp(lookTarget,damp);camera.lookAt(look);
+    const damp=reduced?1:1-Math.exp(-Math.max(dt,.016)*6.5);camera.position.lerp(cameraTarget,damp);look.lerp(lookTarget,damp);camera.lookAt(look);
     renderer.render(scene,camera);renderedFrames++;if(moving)frameAverage+=(Math.min(actual*1000,250)-frameAverage)*.08;canvas.dataset.phase=phase;canvas.dataset.paused=String(paused);canvas.dataset.available=available.join(',');canvas.dataset.navigation=navigation?.kind||'';canvas.dataset.navigationTarget=navigation?.id||'';canvas.dataset.navigationArrived=String(navigationSnapshot()?.arrived||false);canvas.dataset.routeBreadcrumbs=String(breadcrumbs.count);canvas.dataset.destination=destination?`${destination.x},${destination.z}`:'';canvas.dataset.stageId=layout.stageId;canvas.dataset.playerX=player.x.toFixed(3);canvas.dataset.playerZ=player.z.toFixed(3);canvas.dataset.renderedFrames=String(renderedFrames);canvas.dataset.drawCalls=String(renderer.info.render.calls);canvas.dataset.triangles=String(renderer.info.render.triangles);canvas.dataset.frameMs=frameAverage.toFixed(2);if(now-snapshotTime>90||reduced){snapshotTime=now;snapshot();}
     canvas.dataset.pixelRatio=String(renderer.getPixelRatio());canvas.dataset.residentStates=residents.map(resident=>`${resident.id}:${resident.behavior.mode}:${resident.model.rotation.y.toFixed(3)}:${resident.actionName}`).join(',');canvas.dataset.contactShadows=String(contactShadows?.count||0);
+    canvas.dataset.reducedMotion = String(reduced);
     canvas.dataset.playerLift = player.lift.toFixed(3);
     canvas.dataset.playerOnSpring = String(Boolean(campaignSpringAt(collisionLayout, player.x, player.z)) && player.lift === 0);
+    canvas.dataset.songNotes = String(found.size);
     canvas.dataset.trailIndex = String(trailIndex);
     canvas.dataset.trailTotal = String(trail.checkpoints.length);
-    if(!reduced&&camera.position.distanceTo(cameraTarget)>.03)dirty=true;
+    if (exploring && !reduced && camera.position.distanceTo(cameraTarget) > .03) dirty = true;
   }
   if(!disposed)frame=requestAnimationFrame(update);
   return {
@@ -750,6 +837,9 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
       if (restored > trailIndex) {
         trailIndex = restored;
         dirty = true;
+      }
+      for (const id of state.discoveredIds || []) {
+        if (isSongNote(id) && !found.has(id)) { found.add(id); dirty = true; }
       }
       if(before===JSON.stringify([phase,paused,reduced,low,completed,available,focusMissionId,discoveryState.discoveredIds,discoveryState.carrying]))return;
       dirty=true;canvas.tabIndex=phase==='explore'&&!paused?0:-1;
@@ -768,19 +858,26 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
         const dx = right.x * input.x - forward.x * input.z, dz = right.z * input.x - forward.z * input.z;
         const x0 = player.x, z0 = player.z;
         for (let step = 0; step < 6; step++) campaignStepPlayer(collisionLayout, player, { x: dx, z: dz, run: input.run }, 1 / 60);
-        if (x0 !== player.x || z0 !== player.z) reachTrailMark();
+        if (x0 !== player.x || z0 !== player.z) { reachTrailMark(); collectNote(); }
       }
       if(tapOnly)input.x=input.z=0;dirty=true;},
     run(value){input.run=!!value;},
+    seekNote: () => seekNote(),
     jump() {
-      if (disposed || failed || paused || phase !== 'explore' || !requestCampaignJump(player)) return false;
+      if (disposed || failed || paused || phase !== 'explore') return false;
+      if (!requestCampaignJump(player)) {
+        if (player.liftSpeed >= 0 || navigation) return false;
+        jumpBuffer = .16;
+        return true;
+      }
       destination = null; routeQueue = []; clearNavigation();
+      callbacks.spring?.();
       dirty = true;
       return true;
     },
     cancelJump() {
       if (disposed || failed) return;
-      player.lift = player.liftSpeed = landTime = 0;
+      player.lift = player.liftSpeed = landTime = jumpBuffer = 0;
       dirty = true;
     },
     walkToMission(id){

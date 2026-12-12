@@ -372,8 +372,9 @@ test('assessment offline packs retain current assessment code, bank and styles w
   assert.ok(!assets.includes('/assets/current-bank.js'));
   assert.ok(!assets.includes('/assets/full-bank.js'));
  }
- const worker=emitted.find(row=>row.fileName==='sw.js').source;
- assert.deepEqual(JSON.parse(/const MOCK_EXECUTABLE_ASSETS = (\[[^\n]+\]);/.exec(worker)[1]),manifest.mockExecutable.assets);
+ const activities=emitted.find(row=>row.fileName.startsWith('assets/offline-activities-'));
+ assert.ok(manifest.precache.includes('/'+activities.fileName));
+ assert.deepEqual(JSON.parse(activities.source).mockAssets,manifest.mockExecutable.assets);
  assert.ok(manifest.mockExecutable.byVersion['literacy-mock-v3'].includes('/assets/v3-bank.js'));
  assert.ok(!manifest.mockExecutable.byVersion['literacy-mock-v3'].includes('/assets/old-bank.js'));
  assert.ok(manifest.mockExecutable.byVersion['literacy-mock-v1'].includes('/assets/old-bank.js'));
@@ -410,4 +411,63 @@ test('the English assessment pack retains its actual Latin font faces without do
  const pack=JSON.parse(emitted.find(row=>row.fileName==='offline-build.json').source).mockExecutable.assets;
  assert.ok(pack.includes('/assets/reader-latin-400-normal.woff2'));
  assert.ok(!pack.some(path=>/devanagari|unrelated|\.woff$/.test(path)),pack.join('\n'));
+});
+
+test("the installed worker reads pinned image and activity tables on a cold offline restart", async () => {
+  const emitted = [];
+  const roots = Array.from({ length: 400 }, (_, index) => 'assets/deferred-game-module-' + index + '.js');
+  const entry = 'assets/SoundSeekersRoute-test.js';
+  const chunk = fileName => ({ fileName, type: 'chunk', imports: [], dynamicImports: [], code: '' });
+  questOfflinePlugin().generateBundle.handler.call({ emitFile: item => emitted.push(item) }, {}, {
+    [entry]: { ...chunk(entry), dynamicImports: roots },
+    ...Object.fromEntries(roots.map(file => [file, chunk(file)]))
+  });
+  const shell = emitted.find(item => item.fileName === 'sw.js').source;
+  const build = JSON.parse(emitted.find(item => item.fileName === 'offline-build.json').source);
+  assert.ok(Buffer.byteLength(shell) <= 16_000);
+  const files = new Map();
+  for (const item of emitted.filter(asset => asset.fileName.startsWith('assets/offline-'))) {
+    const path = '/' + item.fileName;
+    const digest = createHash('sha256').update(item.source).digest();
+    assert.ok(build.precache.includes(path));
+    assert.ok(path.endsWith('-' + digest.toString('hex').slice(0, 16) + '.json'));
+    assert.ok(shell.includes('sha256-' + digest.toString('base64')));
+    files.set(path, item.source);
+  }
+  assert.equal(files.size, 2);
+  const table = name => JSON.parse([...files].find(([path]) => path.startsWith('/assets/offline-' + name + '-'))[1]);
+  assert.deepEqual(table('activities').questAssets, build.questExecutable.assets);
+  const [image, revision] = Object.entries(table('pictures').repaired)[0];
+  const origin = 'https://literacy.guide';
+  const messages = [], listeners = new Map(), lookups = [];
+  const cache = {
+    async match(value) {
+      const url = typeof value === 'string' ? value : value.url;
+      lookups.push(url);
+      if (files.has(url)) return new Response(files.get(url));
+      if (url === origin + image + '?v=' + revision) return new Response('reviewed');
+      if (build.questExecutable.assets.includes(url)) return new Response('retained');
+      throw Error('unexpected cache lookup ' + url);
+    }
+  };
+  runInNewContext(shell, {
+    Request, URL, caches: { async open() { return cache; } },
+    fetch: () => { throw Error('offline'); },
+    self: { location: { origin }, addEventListener: (type, handler) => listeners.set(type, handler) }
+  });
+  const receive = new Promise((resolve, reject) => listeners.get('message')({
+    data: { type: 'LP_WARM_QUEST_EXECUTABLE' },
+    source: { postMessage: message => messages.push(message) },
+    waitUntil: p => p.then(resolve, reject)
+  }));
+  await receive;
+  assert.equal(messages[0].failed, 0);
+  assert.deepEqual(lookups.filter(url => url.endsWith('.js')), build.questExecutable.assets);
+  for (const suffix of ['', '?v=old']) {
+    const response = await new Promise(resolve => listeners.get('fetch')({
+      request: new Request(origin + image + suffix), respondWith: resolve
+    }));
+    assert.equal(await response.text(), 'reviewed');
+  }
+  assert.equal(lookups.filter(path => files.has(path)).length, 2, 'each table loaded once');
 });
