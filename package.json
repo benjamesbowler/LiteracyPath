@@ -321,7 +321,7 @@
     },
     "exceljs": {
       "archiver": "8.0.0",
-      "unzipper": "0.12.4",
+      "unzipper": "0.12.5",
       "uuid": "11.1.1"
     },
     "brace-expansion": "5.0.12",
