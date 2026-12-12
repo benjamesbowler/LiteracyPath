@@ -1,0 +1,127 @@
+{
+  "created": "2026-12-13",
+  "author": "LiteracyPath",
+  "method": "First-party built-in image generation from the Word Rescue arcade concept and its clean scenery. Empty scenery only. Characters, game actions and text are rendered separately.",
+  "brief": [
+    "Remove all UI, lettering, animals and loose planks from the original bridge concept, retaining the mill and the central gap.",
+    "Four clear cartoon stages, with no lettering or foreground props. Workshop, theatre, seed beds and a gear-driven parcel factory.",
+    "Matching treehouse village at twilight, carnival parade, chalk courtyard and open forest gates."
+  ],
+  "build": "sharp(source).extract(area).webp({quality:88,effort:6})",
+  "sources": [
+    {
+      "name": "mill.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "229df0ea53943a0d9be9f1efefcd1b6b0dd88510047c9866bbfef601003a8705",
+      "output": [
+        {
+          "path": "/game-assets/phonics-valley/mill.webp",
+          "area": {
+            "left": 0,
+            "top": 0,
+            "width": 1536,
+            "height": 1024
+          },
+          "sha256": "790f7b0093826ecb54f871c22d3b1f73b70bdedd61cfcb1dcb6cc437e67703d4"
+        }
+      ]
+    },
+    {
+      "name": "building.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "619d923b19d325da2984f952f9d561f470c3169c38588c31f3f56e0548b19f83",
+      "output": [
+        {
+          "path": "/game-assets/phonics-valley/workshop.webp",
+          "area": {
+            "left": 2,
+            "top": 2,
+            "width": 623,
+            "height": 623
+          },
+          "sha256": "4de9515d65d98335b65df92988520919ae878dcc4ff3a5a62fd428615b937668"
+        },
+        {
+          "path": "/game-assets/phonics-valley/theatre.webp",
+          "area": {
+            "left": 629,
+            "top": 2,
+            "width": 623,
+            "height": 623
+          },
+          "sha256": "cbc06ba3a2c82bca9b323814ef0f3e590eb0060939e32991c4bc3e5b2d4c46a1"
+        },
+        {
+          "path": "/game-assets/phonics-valley/garden.webp",
+          "area": {
+            "left": 2,
+            "top": 629,
+            "width": 623,
+            "height": 623
+          },
+          "sha256": "57b17eed29bb9ed4550356ab40d91e62bda2d806c6fd3e7d86440edc1fba0dba"
+        },
+        {
+          "path": "/game-assets/phonics-valley/factory.webp",
+          "area": {
+            "left": 629,
+            "top": 629,
+            "width": 623,
+            "height": 623
+          },
+          "sha256": "fba0f790900925c67868473c47b3021922e90a2b0a146caf607ac3a6a300ba64"
+        }
+      ]
+    },
+    {
+      "name": "reading.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "26ea84cdaedd8834088a2228a68f0dfb1eb24d49b2d43055c195158112dec8fa",
+      "output": [
+        {
+          "path": "/game-assets/phonics-valley/lanterns.webp",
+          "area": {
+            "left": 2,
+            "top": 2,
+            "width": 623,
+            "height": 623
+          },
+          "sha256": "ba370045eb362f836f4a972b50be3f947a6e826104bc9fa62e73e30abd4f4360"
+        },
+        {
+          "path": "/game-assets/phonics-valley/festival.webp",
+          "area": {
+            "left": 629,
+            "top": 2,
+            "width": 623,
+            "height": 623
+          },
+          "sha256": "abd23dfc2e892b23f783d2fec0eb1d075e831324c1347898b243791d10d4a903"
+        },
+        {
+          "path": "/game-assets/phonics-valley/chalk.webp",
+          "area": {
+            "left": 2,
+            "top": 629,
+            "width": 623,
+            "height": 623
+          },
+          "sha256": "549a88c36efd6c41945ea820133f335e4727cdbd58bb1ee4092df3a07bd362c9"
+        },
+        {
+          "path": "/game-assets/phonics-valley/gate.webp",
+          "area": {
+            "left": 629,
+            "top": 629,
+            "width": 623,
+            "height": 623
+          },
+          "sha256": "ef8687142be72004807008c787340fdc205f23d7b6d85aeda73a262a14274851"
+        }
+      ]
+    }
+  ]
+}

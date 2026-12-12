@@ -1,3 +1,4 @@
+import ActionTools from './ActionTools.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { createReelReadEngine } from './reelReadEngine.js';
 import './ReelReadGame.css';
@@ -28,7 +29,7 @@ function FishingLineMeter({hud,inline=false}) {
   </div>;
 }
 
-export default function ReelReadPresentation({ difficulty='easy', sessionSeed=0, journey=null, startLevel=0, progressScopeKey,
+export default function ReelReadPresentation({ gameToolsHost, difficulty='easy', sessionSeed=0, journey=null, startLevel=0, progressScopeKey,
   isSoundEnabled=true,onScoreUpdate,onProgressUpdate,onCheckpoint,onComplete,onEngineReady,onSessionStart }) {
   const mount=useRef(null),engine=useRef(null),sound=useRef(isSoundEnabled),choices=useRef(new Map());
   const [showList,setShowList]=useState(false);
@@ -60,6 +61,7 @@ export default function ReelReadPresentation({ difficulty='easy', sessionSeed=0,
   const onHold=(...args)=>engine.current?.hold(...args),onTap=action=>engine.current?.tap(action);
   const unavailable=delivery&&[...Object.values(delivery.assets||{}),...Object.values(delivery.actions||{})].includes('unavailable');
   return <section ref={mount} className={`rr-stage${unavailable?' is-art-unavailable':''}`} aria-label="Reel and Read fishing trip" data-child-real-play>
+    <ActionTools host={gameToolsHost} engine={engine} />
     {hud&&<>
       <div className="rr-cue" data-child-instruction>
         <button type="button" className="rr-hear"

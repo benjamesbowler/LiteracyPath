@@ -1,7 +1,9 @@
+import { SceneDirector } from './games/RiverStage.jsx';
 import { useEffect, useMemo, useRef, useState } from "react";
 import { elCodeThroughCycle } from "../../../policy/literacyExperiencePolicy.js";
 import { loadBurrowSavedWorlds } from "../../../utils/burrowBuildersSession.js";
-import { effectiveBurrowTerrain } from "../../../utils/burrowBuildersRules.js";
+import { completedArcadeChapters } from "../../../utils/arcadeJourneys.js";
+import { effectiveBurrowTerrain, millState } from "../../../utils/burrowBuildersRules.js";
 import { phonemeAudioCandidates } from "../../../data/phonemeAudioBank.js";
 import { playCueAudio, stopCueAudio } from "../../../utils/audio/cuePlayer.js";
 import { newGameSeed, replayShuffle } from "../../../utils/gameReplay.js";
@@ -9,7 +11,7 @@ import { adventureSessionKey,loadAdventureSession } from './games/adventureWorld
 import { phonicsSessionKey,loadPhonicsSession } from './games/phonicsSession.js';
 import { isLanternSavedSessionValid } from '../../../utils/lanternLagoonModel.js';
 import { readPlayerCheckpoint } from "./arcadeLearningContext.js";
-import { picnicPlaces, resolvePicnic, revisitCard } from "./picnicTrip.js";
+import { picnicPlaces, resolvePicnic, returnPair, revisitCard } from "./picnicTrip.js";
 import "./picnicTrip.css";
 
 const basket = "/game-assets/sound-seekers/question-art/props/basket.webp";
@@ -132,8 +134,9 @@ function MorePlay({progress, games, taughtCycle, onPlay, island, close, recent})
   const code = elCodeThroughCycle(taughtCycle).graphemes;
   const pairs = [["mat","sat"],["map","tap"],["hat","cat"],["pin","fin"],["bat","rat"],["big","pig"],["sun","run"],["dog","log"]]
     .filter(pair => pair.every(w=>[...w].every(letter=>code.has(letter))));
-  const words = pairs.length ? pairs[(swap+seed)%pairs.length] : ["mat","sat"];
-  const target = words[(Math.floor(swap/Math.max(1,pairs.length))+seed)%2];
+  const revisit = swap===0 ? returnPair(progress,pairs) : null;
+  const words = revisit?.words || (pairs.length ? pairs[(swap+seed)%pairs.length] : ["mat","sat"]);
+  const target = revisit?.target || words[(Math.floor(swap/Math.max(1,pairs.length))+seed)%2];
   const goal = target[0];
   const reset=()=>{ stopCueAudio();setResponse("");setUnheard(false); };
   const audio = phonemeAudioCandidates(goal)[0];
@@ -157,6 +160,7 @@ function MorePlay({progress, games, taughtCycle, onPlay, island, close, recent})
       <p role="status">{unheard ? "Read together. The sound did not play." : response ? response+" starts with "+response[0]+". "+(response[0]===goal?"You found it!":"Find "+goal+".") : building ? "Pick the first letter." : "Read both words."}</p>
       {response[0]===goal && <button type="button" onClick={()=>{reset();setSwap(s=>s+1);}}>Another pair</button>}
     </div>
+    <SceneDirector seed={seed}/>
     <RememberCard progress={progress} seed={seed}/>
     <div className="pt-paths">{[["cvc-word-builder","Word workshop"],["sound-racer","Race for sounds"],["burrow-builders","Build on my island"]].map(([id,action])=>{
       const game = games.find(g=>g.id===id);
@@ -166,9 +170,72 @@ function MorePlay({progress, games, taughtCycle, onPlay, island, close, recent})
   </div>;
 }
 
-export default function PicnicTrip({games,progress,scope,taughtCycle,onClose,onPlay,recent}) {
+const valleyStops=[
+  ["burrow-builders","Turn the gate","Build the watermill. Send water to both banks."],
+  ["letter-leap","Leap past the wheel","Land on a letter and finish a word."],
+  ["word-rescue","Mend the bridge","Choose a plank to help a friend cross."]
+];
+
+function MillValley({games,progress,worlds,onPlay,onBack,recent}){
+  const stations=valleyStops.map(([id,action,goal])=>{
+    const game=games.find(g=>g.id===id);
+    const record=progress.games[id];
+    const checkpoint=readPlayerCheckpoint(progress.games,id,progress.difficulty);
+    const done=id==='burrow-builders'?Object.values(worlds||{}).some(world=>{
+      const flow=millState(world);return flow?.garden && flow.mill;
+    }):checkpoint?.level>0 || completedArcadeChapters(record,progress.difficulty).length>0;
+    return {game,id,action,goal,done,when:Date.parse(record?.lastPlayedAt)||0};
+  }).filter(s=>s.game);
+  const last=stations.find(s=>s.id===recent) || stations.filter(s=>s.when).sort((a,b)=>b.when-a.when)[0];
+  return <div className="pt-route">
+    <div className="pt-view pt-valley" aria-hidden="true">
+      <svg viewBox="0 0 700 220" preserveAspectRatio="xMidYMax slice">
+        <path d="M-10 94Q87 25 202 92T471 90Q548 48 710 102V222H-10Z" fill="#76ae54" stroke="#438556" strokeWidth="5"/>
+        <path d="M-20 158Q84 84 209 151T479 150Q636 73 730 141" stroke="#fae099" strokeWidth="87" fill="none"/>
+        <path d="M-20 158Q84 84 209 151T479 150Q636 73 730 141" stroke="#45bbda" strokeWidth="69" fill="none"/>
+        <path d="M-20 158Q84 84 209 151T479 150Q636 73 730 141" stroke="#d2ffff" strokeDasharray="23 21 6 26" strokeWidth="4" fill="none"/>
+        <ellipse cx="135" cy="134" rx="108" ry="14" fill="#164554" opacity=".26"/>
+        <path d="M151 27V3H173V48" stroke="#633923" strokeWidth="5" fill="#ca8c58"/>
+        <path d="M55 124V55L139 20L199 57V125Z" fill="#ffe2a5" stroke="#603e27" strokeWidth="6"/>
+        <path d="M57 113H196M58 96H196M58 80H196" stroke="#c98e55" strokeWidth="2"/>
+        <path d="M64 69V120M125 69V120M193 69V123" stroke="#764524" strokeWidth="6"/>
+        <path d="M36 67L78 13H159L216 67Z" fill="#c34e34" stroke="#833825" strokeWidth="7" strokeLinejoin="round"/>
+        <path d="M55 47H193M68 31H177M99 31L96 47M146 31L151 47M73 47L66 65M123 47V65M173 47L182 65M126 14V31" stroke="#9b3320" strokeWidth="3"/>
+        <path d="M80 15H155M70 34H174M56 51H194" stroke="#fb9160" strokeWidth="3"/>
+        <path d="M77 123V81H113V123" fill="#805532" stroke="#5e3c24" strokeWidth="6"/>
+        <path d="M89 84V122M101 84V122" stroke="#502f1e" strokeWidth="2"/>
+        <circle cx="105" cy="104" r="4" fill="#ffcf5a"/>
+        <g className="pt-wheel" stroke="#67391f" strokeWidth="8">
+          <circle cx="168" cy="109" r="44" fill="#df934c"/>
+          <circle cx="168" cy="109" r="32" fill="#efc07e"/>
+          <path d="M168 65V153M124 109H212M137 78L199 140M137 140L199 78"/>
+          <circle cx="168" cy="109" r="9" fill="#ffd873"/>
+        </g>
+        <path d="M132 148Q137 136 144 148M197 146Q209 134 217 145M150 159h49" fill="none" stroke="#ddffff" strokeWidth="5" strokeLinecap="round"/>
+        {[274,350,430].map((x,i)=><g key={x} transform={'translate('+x+' '+(150+(i===1?31:0))+')'}>
+          <ellipse cy="10" rx="37" ry="15" fill="#176c81" opacity=".44"/>
+          <ellipse cy="7" rx="30" ry="15" fill="#a38466" stroke="#755541" strokeWidth="4"/>
+          <ellipse rx="30" ry="15" fill="#e5debf" stroke="#756556" strokeWidth="4"/>
+          <path d="M-19 -3Q-11 -10 2 -9" fill="none" stroke="#fff8d8" strokeWidth="5" strokeLinecap="round"/>
+        </g>)}
+      </svg>
+      <img className="pt-valley-bridge" src={actors+"bridge.webp"} alt=""/>
+      <img className="pt-valley-dog" src={actors+"dog.webp"} alt=""/>
+    </div>
+    <div className="pt-mission"><strong>{stations.filter(s=>s.done).length} of {stations.length}</strong>
+      <p>{last?'Last stop · '+last.game.title+'. ':''}Choose any stop.</p></div>
+    <div className="pt-stops pt-valley-stops">{stations.map(({id,game,action,goal,done},i)=>
+      <button key={id} type="button" data-stop={id} onClick={()=>onPlay(game,false,true)}>
+        <span>{done?'✓':i+1}</span><img src={game.menuArt} alt=""/><b>{game.title}</b>
+        <small>{action}</small><small>{goal}</small>
+      </button>)}</div>
+    <div className="pt-foot"><button type="button" onClick={onBack}>The picnic train</button></div>
+  </div>;
+}
+
+export default function PicnicTrip({valley,games,progress,scope,taughtCycle,onClose,onPlay,recent}) {
   const dialog = useRef(null);
-  const [screen,setScreen] = useState("trip");
+  const [screen,setScreen] = useState(valley?"valley":"trip");
   // A child can leave during success before the next index is checkpointed.
   const trip = useMemo(()=>{
     const {difficulty,games:records}=progress;
@@ -181,7 +248,8 @@ export default function PicnicTrip({games,progress,scope,taughtCycle,onClose,onP
       friend: scene?.phase==='correct' && isLanternSavedSessionValid(scene,{difficulty,taughtCycle,
         sessionSeed:lagoon.sessionSeed,journey:{index:lagoon.chapter || 0},startLevel:lagoon.level})
     };
-    return resolvePicnic(progress,loadBurrowSavedWorlds(scope,difficulty),accepted);
+    const worlds=loadBurrowSavedWorlds(scope,difficulty);
+    return {...resolvePicnic(progress,worlds,accepted),worlds};
   },[progress,scope,taughtCycle]);
   const {stops,count,next,island} = trip;
   const play = id => {const game=games.find(g=>g.id===id); if(game)onPlay(game,stops[1].done);};
@@ -192,9 +260,10 @@ export default function PicnicTrip({games,progress,scope,taughtCycle,onClose,onP
   },[]);
   useEffect(()=>{dialog.current?.scrollTo(0,0);dialog.current?.querySelector("h2")?.focus();return ()=>stopCueAudio();},[screen]);
   return <dialog className="picnic-trip" ref={dialog} aria-labelledby="pt-title" onCancel={e=>{e.preventDefault();onClose();}}>
-    <header><h2 id="pt-title" tabIndex={-1}>{screen==="more"?"Choose your game":screen==="place"?"Set up the picnic":"The picnic train"}</h2>
+    <header><h2 id="pt-title" tabIndex={-1}>{screen==="valley"?"Mill Valley":screen==="more"?"Choose your game":screen==="place"?"Set up the picnic":"The picnic train"}</h2>
       <button type="button" onClick={onClose} aria-label="Close my trip">✕</button></header>
-    {screen==="place" ? <PlaceThePicnic onBack={()=>setScreen("trip")}/> :
+    {screen==="valley" ? <MillValley {...{games,progress,onPlay,recent}} worlds={trip.worlds} onBack={()=>setScreen("trip")}/> :
+      screen==="place" ? <PlaceThePicnic onBack={()=>setScreen("trip")}/> :
       screen==="more" ? <MorePlay {...{progress,games,taughtCycle,island,recent}} onPlay={game=>onPlay(game,stops[1].done)} close={onClose}/> :
       <div className="pt-route">
         <TripView stops={stops}/>
@@ -211,6 +280,7 @@ export default function PicnicTrip({games,progress,scope,taughtCycle,onClose,onP
           </button>;
         })}</div>
         <div className="pt-foot"><button type="button" className={next?"":"pt-next"} onClick={()=>setScreen("place")}>Set up the picnic</button>
+          {valleyStops.every(([id])=>games.some(g=>g.id===id)) && <button type="button" onClick={()=>setScreen("valley")}>Mill Valley</button>}
           <button type="button" onClick={()=>setScreen("more")}>More ways to play</button></div>
       </div>}
   </dialog>;

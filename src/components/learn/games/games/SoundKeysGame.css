@@ -16,6 +16,14 @@
 .soundkeys-token-row{display:flex;gap:6px;flex-wrap:wrap}
 .soundkeys-token-row span{display:grid;place-items:center;min-width:32px;height:30px;padding:0 4px;border:1px solid #b8ceef;border-radius:7px;background:#edf4ff;color:#355178;font-size:20px;font-weight:900}
 .soundkeys-token-row .is-filled{background:#2461db;color:#fff;border-color:#2461db}
+.sk-stage .soundkeys-token-row span[data-model="true"] { color:#18263e; background:#ffe299; border:2px dashed #80502b; }
+.sk-stage .sk-settings { max-height:calc(100% - 85px); overflow-y:auto; overscroll-behavior:contain; }
+.sk-stage .sk-settings button { min-height:56px; }
+.sk-stage .soundkeys-keyboard button.is-down { translate:0 4px; }
+@container (max-height:460px) {
+  .sk-stage .sk-settings { top:4px; bottom:auto; max-height:calc(100% - 8px); }
+}
+@media (prefers-reduced-motion:reduce) { .sk-stage .soundkeys-keyboard button.is-down { translate:none; } }
 .soundkeys-token-row .is-next{border:2px solid #2461db}
 .sk-cue .phonics-target-hint{margin:5px 0 0;font-size:15px}
 .soundkeys-keyboard{position:absolute;z-index:2;bottom:98px;left:50%;transform:translateX(-50%);width:min(850px,calc(100% - 32px));display:grid;grid-template-columns:repeat(8,minmax(56px,1fr));gap:8px}

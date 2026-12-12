@@ -10,7 +10,7 @@ const recipes = [
   ["pen", "p e n", "write", "paper", "The pen draws a blue line."],
   ["fan", "f a n", "blow", "paper", "The fan blows the paper aside."],
   ["mop", "m o p", "clean", "floor", "The mop clears the puddle."],
-  ["net", "n e t", "catch", "ball", "The net catches the ball."],
+  ["net", "n e t", "catch", "butterfly", "The net catches the butterfly."],
   ["hat", "h a t", "hang", "peg", "The hat hangs on the peg."],
   ["cup", "c u p", "plate", "tray", "The cup rests on the tray."],
   ["dog", "d o g", "rest", "mat", "The dog rests on the mat."],

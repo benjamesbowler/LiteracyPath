@@ -1,7 +1,7 @@
 import { createArcadeMotionTrack } from '../shared/arcadeMotion.js';
 const stageKey = state => `${state.index}:${state.lives}:${state.phase}`;
 export function createTowerTumbleRenderMotion() {
-  const actor=createArcadeMotionTrack(['x','y']),time=createArcadeMotionTrack(['elapsed','smash','impactAge','rescueProgress']);
+  const actor=createArcadeMotionTrack(['x','y']),time=createArcadeMotionTrack(['elapsed','smash','impactAge','rescueProgress','lift']);
   let previous=null,barrelTracks=new Map();
   return {
     capture(data) {
@@ -17,7 +17,7 @@ export function createTowerTumbleRenderMotion() {
       return {...data,...timing,state:{...data.state,actor:actor.sample(data.state.actor,alpha,actorSnap)},
         smash:data.smash>previous?.smash?data.smash:timing.smash,
         impactAge:data.impactAge<previous?.impactAge?data.impactAge:timing.impactAge,
-        lift:3+Math.sin(timing.elapsed*.7)*3,
+        lift:timing.lift??3+Math.sin(timing.elapsed*.7)*3,
         barrels:data.barrels.map(barrel=>{const old=barrelTracks.get(barrel);return old?old.track.sample(barrel,alpha,snap||old.y!==barrel.y||old.dir!==barrel.dir):barrel;})};
     }
   };

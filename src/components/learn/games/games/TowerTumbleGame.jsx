@@ -1,3 +1,4 @@
+import ActionTools from './ActionTools.jsx';
 import { createTowerTumbleRenderMotion, towerCargoProgress } from './towerTumbleRenderMotion.js';
 import { physicalPalArtDelivery } from '../shared/physicalPalArt.js';
 import { createArcadeRenderGate } from '../shared/arcadeFramePolicy.js';
@@ -38,8 +39,10 @@ function MoveControl({direction,className,disabled,onMove,onCancel,onFocus,onNud
     onClick={event=>{if(event.detail===0)onNudge(direction);}}>{children}</button>;
 }
 
-export default function TowerTumbleGame({difficulty='easy',sessionSeed=0,journey,startLevel=0,resumedCheckpoint=false,progressScopeKey='default',isSoundEnabled=true,
+const interiors=['Bakery','Observatory','Bell loft'];
+export default function TowerTumbleGame({ gameToolsHost,difficulty='easy',sessionSeed=0,journey,startLevel=0,resumedCheckpoint=false,progressScopeKey='default',isSoundEnabled=true,
   onScoreUpdate,onProgressUpdate,onCheckpoint,onComplete,onResultReady,onSessionStart,onEngineReady,onRequestReplay,completionPresentedByPlayer=false}) {
+  const [towerStyle,setTowerStyle]=useState((journey?.index||0)%3);
   const theme=useMemo(()=>physicalThemeForDifficulty(difficulty),[difficulty]);
   const rounds=useMemo(()=>buildTowerTumbleRounds(difficulty,sessionSeed,journey?.index||0),[difficulty,sessionSeed,journey?.index]);
   const [game,setGame]=useState(()=>initial(rounds,difficulty,sessionSeed,startLevel,progressScopeKey,journey?.index||0,resumedCheckpoint));
@@ -50,6 +53,15 @@ export default function TowerTumbleGame({difficulty='easy',sessionSeed=0,journey
   useEffect(()=>{handlers.current={onScoreUpdate,onProgressUpdate,onCheckpoint,onComplete,onResultReady,onSessionStart,onEngineReady,onRequestReplay};},[onScoreUpdate,onProgressUpdate,onCheckpoint,onComplete,onResultReady,onSessionStart,onEngineReady,onRequestReplay]);
   useEffect(()=>{
     let state=initial(rounds,difficulty,sessionSeed,startLevel,progressScopeKey,journey?.index||0,resumedCheckpoint),geometry=towerTumbleGeometry(rounds[state.index].tower,journey?.index||0,difficulty,state.index);
+    let interior=(journey?.index||0)%3,platformSide=0,swingFrom=null,swingStart=0;
+    function rebuildLayout() {
+      geometry=towerTumbleGeometry(round().tower,interior,difficulty,state.index);
+      if(platformSide)geometry.movingPlatform.x=platformSide*8;
+      geometry.layoutId+=':'+geometry.movingPlatform.x;
+      geometry.interior=interiors[interior];
+      geometry.name=geometry.interior;
+    }
+    geometry.interior=interiors[interior];
     let world,sceneKit=null,disposed=false,playerPaused=false,hidden=document.hidden,enginePaused=false,sound=isSoundEnabled,reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false;
     let raf=0,last=performance.now(),elapsed=0,rescueTime=0,lastPublish=0,lastSave=0,lastBarrel=0,smash=0,impactAge=1,shaken=-1,struck=-1,autoRoute=null,completeSent=false;
     let barrels=[],voiceTicket=0,renderMode='loading',nudgeAt=0,simulationRemainder=0,motorVelocity=0;
@@ -132,7 +144,7 @@ export default function TowerTumbleGame({difficulty='easy',sessionSeed=0,journey
       if(state.index===rounds.length-1){finish();return;}
       const nextTower=rounds[state.index+1].tower,sameTower=nextTower===round().tower;
       state={...state,index:state.index+1,unitIndex:0,phase:'playing',mistakes:0,hintUsed:false,delivery:'pending',supportReasons:[],broken:[],collected:[],actor:{...SPAWN},feedback:sameTower?'A fresh route! Find the first sound.':'A new tower! Find the first sound.'};
-      state.roundId=round().roundId;geometry=towerTumbleGeometry(round().tower,journey?.index||0,difficulty,state.index);rescueTime=0;barrels=[];struck=-1;shaken=-1;impactAge=1;autoRoute=null;lastBarrel=elapsed;input.clear();movement.clear();
+      state.roundId=round().roundId;swingFrom=null;rebuildLayout();rescueTime=0;barrels=[];struck=-1;shaken=-1;impactAge=1;autoRoute=null;lastBarrel=elapsed;input.clear();movement.clear();
       pictureDelivery.current='pending';setPictureFailed(false);world?.rebuild?.(round(),geometry,state);persist(true);publish();void replay();
     };
     const pauseUpdate=()=>{renderMotion.reset();enginePaused=playerPaused||hidden;input.clear();movement.clear();pendingInputAt=null;nudgeAt=0;autoRoute=null;simulationRemainder=0;motorVelocity=0;last=performance.now();setPaused(enginePaused);if(enginePaused){voice.pause();cancelGameSfx();persist();}else{voice.resume();const playArea=field.current?.closest('.lg-game-player-main')||field.current;if(!playArea?.contains(document.activeElement))field.current?.focus({preventScroll:true});}};
@@ -140,6 +152,24 @@ export default function TowerTumbleGame({difficulty='easy',sessionSeed=0,journey
       motion:{grounded:state.actor.grounded,verticalVelocity:state.actor.vy,...movement.inspect()},
       performance:{...metrics,qualityChanges:[...metrics.qualityChanges],frameWindows:[...metrics.frameWindows],steadyState:steadyProfile(),averageFrameMs:metrics.frames?metrics.frameMsTotal/metrics.frames:null,averageInputMs:metrics.inputSamples?metrics.inputMsTotal/metrics.inputSamples:null,current:world?.profile?.()||null}});
     const api={pause(){playerPaused=true;pauseUpdate();},resume(){playerPaused=false;pauseUpdate();},markSupported,
+      actionTools(){
+        const disabled=state.phase!=='playing'||state.unitIndex>0||state.actor.y>.05||!state.actor.grounded;
+        function rebuild(){
+          const previousSide=geometry.movingPlatform.x;
+          rebuildLayout();
+          if(previousSide!==geometry.movingPlatform.x) {
+            swingFrom=previousSide;swingStart=elapsed;
+          }
+          world?.rebuild?.(round(),geometry,state);
+          barrels=[];lastBarrel=elapsed;renderMotion.reset();publish();
+        }
+        return [{title:'Swing the platform',note:disabled?'Choose before climbing the next tower.':'Word bricks raise the platform. Every floor has a ladder.',
+          options:[-1,1].map(side=>({label:side===-1?'Left':'Right',disabled,selected:geometry.movingPlatform.x*side>0,choose:()=>{
+            platformSide=side;rebuild();
+          }}))},{title:'Workshop',options:interiors.map((label,i)=>({label,disabled,selected:i===interior,choose:()=>{
+            interior=i;setTowerStyle(i);rebuild();
+          }}))}];
+      },
       soundEnabled(value){sound=value;if(!value){voice.cancel();cancelGameSfx();voiceTicket++;state.delivery='unavailable';markSupported('sound-disabled');}else void replay();},
       replay,reach,strike,retryRoute(){if(enginePaused||state.phase!=='retry')return;state=towerTumbleRetryRoute(state);barrels=[];input.clear();movement.clear();autoRoute=null;lastBarrel=elapsed;state.feedback='Three lives. Your built sounds are safe. Keep going.';persist();publish();field.current?.focus({preventScroll:true});},jump(){if(!enginePaused&&world&&state.phase==='playing'&&!state.saveError){recordInput();movement.requestJump();autoRoute=null;}},
       move(key,value,source){if(enginePaused)return;input.set(key,value,source);if(value){recordInput();autoRoute=null;}},
@@ -169,7 +199,14 @@ export default function TowerTumbleGame({difficulty='easy',sessionSeed=0,journey
     const fallback=()=>{if(disposed)return;world?.dispose();world=canvasWorld(mount.current,theme,sceneKit);frameBudget=createArcadeFrameBudgetState('2d');renderMode='drawing';beginSteadySegment();setRendererMode('drawing');};
     const renderGate=createArcadeRenderGate();
     const renderMotion=createTowerTumbleRenderMotion();
-    const motionData=()=>({state,barrels,elapsed,smash,impactAge,rescueProgress:towerCargoProgress(state,round().chunks.length,impactAge,rescueTime,reduced)});
+    const platformX=()=>{
+      const x=geometry.movingPlatform.x;
+      if(swingFrom===null || reduced)return x;
+      const t=Math.min(1,(elapsed-swingStart)/.55);
+      return swingFrom+(x-swingFrom)*(.5-.5*Math.cos(Math.PI*t));
+    };
+    const workLift=age=>Math.min(9,towerCargoProgress(state,round().chunks.length,age,rescueTime,reduced)*round().chunks.length*3);
+    const motionData=()=>({state,barrels,elapsed,smash,impactAge,platformX:platformX(),lift:workLift(impactAge),rescueProgress:towerCargoProgress(state,round().chunks.length,impactAge,rescueTime,reduced)});
     const resize=()=>{world?.resize();renderGate.invalidate();};const observer=new ResizeObserver(resize);observer.observe(mount.current);
     const loop=now=>{
       if(disposed)return;raf=requestAnimationFrame(loop);const frameMs=Math.max(0,now-last);last=Math.max(last,now);
@@ -193,8 +230,8 @@ export default function TowerTumbleGame({difficulty='easy',sessionSeed=0,journey
           renderMotion.capture(motionData());
           simulationRemainder-=SIMULATION_STEP;const dt=SIMULATION_STEP;
         elapsed+=dt;if(nudgeAt&&elapsed>=nudgeAt){input.releaseSource('nudge');nudgeAt=0;}smash=Math.max(0,smash-dt);impactAge+=dt;if(state.phase==='playing')state.immunity=Math.max(0,state.immunity-dt);
-        const lift=3+Math.sin(elapsed*.7)*3;
-        const platform={x:geometry.movingPlatform.x,y:lift,width:1.8};
+        const lift=workLift(impactAge);
+        const platform={x:platformX(),y:lift,width:1.8};
         if(state.phase==='playing'&&!state.saveError){
           const controls=input.consume();
           if(autoRoute){
@@ -209,7 +246,7 @@ export default function TowerTumbleGame({difficulty='easy',sessionSeed=0,journey
             }
           }
           if(autoRoute&&state.actor.grounded&&barrels.some(b=>Math.abs(b.x-state.actor.x)<1.9&&Math.abs(b.y-state.actor.y)<.65))controls.jump=true;
-          const previousLift=3+Math.sin((elapsed-dt)*.7)*3;
+          const previousLift=workLift(impactAge-dt);
           if(state.actor.grounded&&Math.abs(state.actor.x-platform.x)<.88&&Math.abs(state.actor.y-previousLift)<.12)state.actor.y=lift;
           const previous=state.actor.x,nextMotion=movement.step(state.actor,controls,{...geometry,platforms:[platform,...geometry.platforms]},dt,{assist:state.assist});state.actor=nextMotion.actor;
           if(nextMotion.jumped)effect(playWhoosh);
@@ -254,19 +291,36 @@ export default function TowerTumbleGame({difficulty='easy',sessionSeed=0,journey
   </div>;
   const hintButton=game.mistakes>=2&&!game.hintUsed?<button type="button" onClick={()=>controller.current?.hint()} disabled={blocked}>Partial hint</button>:null;
   return <section ref={field} className="tower-tumble" tabIndex={0} aria-label="Tower Tumble platform world" data-child-surface="tower-tumble" data-pal-world={theme.id} data-hero={theme.hero} data-phase={game.phase} data-paused={paused} data-round={game.index} data-renderer={rendererMode} data-lives={game.lives}>
+    <ActionTools host={gameToolsHost} engine={controller} />
     <header className="tower-tumble__hud">
       <div className="tower-tumble__cue">{!pictureFailed?<img key={item.roundId} src={item.image} alt="Word picture"
         onLoad={()=>{pictureDelivery.current='delivered';}} onError={()=>{pictureDelivery.current='unavailable';setPictureFailed(true);}}/>
         :<button type="button" className="tower-tumble__picture-retry" aria-label="Retry the word picture" disabled={paused} onClick={()=>{pictureDelivery.current='pending';setPictureFailed(false);}}><ArrowClockwise size={24}/><span>Retry picture</span></button>}
         <button type="button" aria-label={isSoundEnabled?'Hear the whole word again':'Sound off'} disabled={!isSoundEnabled||paused||game.phase==='complete'} onClick={()=>controller.current?.replay()}><SpeakerHigh size={26}/><span>{isSoundEnabled?'Hear':'Off'}</span></button>
       </div>
-      <div className="tower-tumble__mission"><strong>{shortScreen ? game.unitIndex ? 'Find the next sound' : 'Find the first sound' : towerTumbleGeometry(item.tower,journey?.index||0,difficulty,game.index).name}</strong><span data-child-instruction>{game.unitIndex ? 'Find the next sound.' : 'Find the first sound.'}</span>
+      <div className="tower-tumble__mission"><strong>{shortScreen ? game.unitIndex ? 'Find the next sound' : 'Find the first sound' : interiors[towerStyle]}</strong><span data-child-instruction>{game.unitIndex ? 'Find the next sound.' : 'Find the first sound.'}</span>
         <div className="tower-tumble__slots" aria-label={`${game.unitIndex} of ${item.chunks.length} sounds built`}>{item.chunks.map((chunk,index)=><span key={index} className={index<game.unitIndex?'is-built':''}>{index<game.unitIndex?chunk:'·'}</span>)}</div>
       </div>
       {shortScreen&&hintButton}
       <span className="tower-tumble__progress" data-child-progress>{game.evidence.completions.length} / {rounds.length}<small>rescues</small><span className="tower-tumble__lives" role="status" aria-label={`${game.lives} lives remaining`}>{Array.from({length:TOWER_TUMBLE_LIVES},(_,index)=><Heart key={index} size={16} weight={index<game.lives?'fill':'regular'} aria-hidden="true" focusable="false" data-life={index<game.lives?'remaining':'spent'}/>)}</span></span>
     </header>
     <div className="tower-tumble__playfield"><div ref={mount} className="tower-tumble__world" aria-hidden="true"/>
+      <svg className="tower-tumble__section" aria-hidden="true" viewBox="0 0 102 174">
+        <path fill="#153449" stroke="#e9bd7c" strokeWidth="3" d="M6 159V29L51 5L96 29V159Q96 169 86 169H16Q6 169 6 159Z"/>
+        <path stroke="#ffdb85" strokeWidth="2" d="M51 26V158M18 28H85"/>
+        {towerStyle===0?<g fill="#f0ad55"><ellipse cx="51" cy="19" rx="16" ry="7"/><path d="M42 15L45 21M49 13L52 19M56 13L59 19" stroke="#783919" strokeWidth="2"/></g>
+          :towerStyle===1?<g fill="#ffe68c"><circle cx="51" cy="17" r="8"/><ellipse cx="51" cy="17" rx="20" ry="3" transform="rotate(-17 51 17)" fill="none" stroke="#fff2bb" strokeWidth="2"/></g>
+          :<g fill="#ffda6e"><path d="M42 20Q46 17 46 14Q51 5 56 14Q56 17 60 20Z"/><circle cx="51" cy="22" r="2"/></g>}
+        {[0,1,2,3].map(floor=><g key={floor} transform={`translate(0 ${151-35*floor})`}>
+          <path d="M28 0H89" stroke="#7599a6" strokeWidth="2" strokeDasharray="4 4"/>
+          <text x="12" y="4" fontSize="17" fill="white" fontWeight="800">{floor+1}</text>
+        </g>)}
+        <path fill="none" stroke="#ffdf9f" strokeWidth="2" d="M38 152V34H76V154"/>
+        <circle cx="56" cy="35" r="7" fill="#e8b362" stroke="#634426" strokeWidth="3"/>
+        <rect className="tt-weight" x="68" y={39+35*Math.min(3,game.unitIndex)} width="15" height="15" rx="3" fill="#c7774f"/>
+        <rect className="tt-deck" x="25" y={147-35*Math.min(3,game.unitIndex)} width="34" height="7" rx="2" fill="#ffd56f"/>
+        <rect x="25" y={147-35*Math.min(3,game.unitIndex+1)} width="34" height="7" rx="2" fill="none" stroke="#fff1b3" strokeWidth="2" strokeDasharray="4 3"/>
+      </svg>
       {!shortScreen&&tools}
       {game.access&&<div className="tower-tumble__accessible" role="group" aria-label="Reach and smash a grapheme brick" data-child-choices><p>Choose a brick. {theme.hero} will reach it and swing.</p><div>{item.choices.map(chunk=><button key={chunk} type="button" disabled={blocked} onClick={()=>controller.current?.reach(chunk)} aria-label={`Reach and smash ${chunk} brick`}>{chunk}</button>)}</div></div>}
       {rendererMode==='loading'&&<span className="tower-tumble__loading" role="status">Building {theme.name}…</span>}

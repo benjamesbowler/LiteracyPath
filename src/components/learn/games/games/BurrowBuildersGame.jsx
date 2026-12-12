@@ -7,6 +7,8 @@ import { arcadePixelRatio } from '../shared/arcadeRenderBudget.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Howler } from 'howler';
 import { playCorrectChime, playSoftBuzz, playPopSound, playTapSound, playWhoosh, playStarChime, playCelebrationFanfare, cancelGameSfx } from '../../../../utils/audio/gameSfx.js';
+import { buildMill } from './burrowMill.js';
+import { turnMillGate, millBypass, millGate, millState } from '../../../../utils/burrowBuildersRules.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { partMesh, compactScenery } from './burrowPartMeshes.js';
 import { ArrowCounterClockwise, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Cube, Hand, Hammer, SpeakerHigh, Tree, ArrowsClockwise, GridFour, BookOpen, X } from '@phosphor-icons/react';
@@ -120,6 +122,7 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
     let billboardNormal, horizon, waterfall, fallingFoam;
     const layers=new Map();
     const renderGate=createArcadeRenderGate();
+    let mill,trees=[],sprouts=[],sproutTime=null;
     let previousBlocks=null, dryBeds=[], flowingWater=new Set(), coveredRain=[];
     const placementPreview = createBurrowPreview();
     const createResources=()=>{
@@ -145,20 +148,24 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
       diagnosticsRef.current.layerUpdates={...diagnosticsRef.current.layerUpdates,[name]:(diagnosticsRef.current.layerUpdates?.[name]||0)+1};
     };
     const rebuildTerrain=world=>rebuildLayer('terrain',world,(world,worldGroup,resources,theme)=>{
-      const transform=new THREE.Object3D(),island=BUILD_ISLANDS.find(item=>item.id===world.islandId);
+      const transform=new THREE.Object3D();
       const earth = resources.material('soil', theme.id === 'moonwood' ? '#b5b2c7' : '#fff0d1'), grass = resources.material('grass');
       if (grass.map) grass.onBeforeCompile = shader => {
         // Continuous world coordinates prevent one copy of turf per grid cell.
         shader.vertexShader = shader.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n#ifdef USE_INSTANCING\nvMapUv=(position.xz+instanceMatrix[3].xz)*.68;\n#endif');
-        shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nfloat lawnLuma=dot(diffuseColor.rgb,vec3(.299,.587,.114));\ndiffuseColor.rgb=mix(vec3(lawnLuma),diffuseColor.rgb,.66)*.88;');
+        shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nfloat lawnLuma=dot(diffuseColor.rgb,vec3(.299,.587,.114));\nvec3 meadow=mix(vec3(.13,.38,.045),vec3(.45,.75,.09),smoothstep(-4.0,5.0,vMapUv.x+vMapUv.y));diffuseColor.rgb=meadow*(.89+.32*lawnLuma)*max(.42,diffuseColor.g+.52);');
       };
       const cliff = resources.material('stone', theme.id === 'dino' ? '#d3b896' : theme.id === 'moonwood' ? '#8296b3' : '#d9d5cd');
-      const water = new THREE.MeshStandardMaterial({ color: theme.id === 'moonwood' ? '#577dad' : theme.id === 'dino' ? '#71bac1' : island.water, metalness: .14, roughness: .3 });
+      const water = new THREE.MeshStandardMaterial({ color: theme.id === 'moonwood' ? '#577dad' : theme.id === 'dino' ? '#71bac1' : '#13b7e8', metalness: .08, roughness: .42 });
       const terrainCells = [];
       for (let z = 0; z < 11; z++) for (let x = 0; x < 11; x++) { const terrain = effectiveBurrowTerrain(world, x, z); if (terrain) terrainCells.push({ x, z, ...terrain }); }
-      const cubeGeometry = new RoundedBoxGeometry(1, 1, 1, 1, .045), soilBatch = new THREE.InstancedMesh(cubeGeometry, earth, terrainCells.length), cliffBatch = new THREE.InstancedMesh(cubeGeometry, cliff, terrainCells.length);
+      for(const [mat,colour] of [[earth,'vec3(.44,.20,.063)'],[cliff,'vec3(.38,.33,.29)']]) {
+        mat.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb=mix('+colour+',diffuseColor.rgb,.19);');};
+        mat.customProgramCacheKey=()=>colour;
+      }
+      const cubeGeometry = new RoundedBoxGeometry(1, 1, 1, 2, .092), soilBatch = new THREE.InstancedMesh(cubeGeometry, earth, terrainCells.length), cliffBatch = new THREE.InstancedMesh(cubeGeometry, cliff, terrainCells.length);
       const landCells = terrainCells.filter(cell => !cell.water), waterCells = terrainCells.filter(cell => cell.water);
-      const landBatch = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), grass, landCells.length), waterBatch = new THREE.InstancedMesh(cubeGeometry, water, waterCells.length);
+      const landBatch = new THREE.InstancedMesh(new RoundedBoxGeometry(1, 1, 1, 2, .073), grass, landCells.length), waterBatch = new THREE.InstancedMesh(cubeGeometry, water, waterCells.length);
       soilBatch.userData.cells = terrainCells; landBatch.userData.cells = landCells; waterBatch.userData.cells = waterCells;
       for (const [index, cell] of terrainCells.entries()) {
         const cut = cell.water || cell.dryBed;
@@ -213,10 +220,21 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
     });
     const rebuildBlocks=world=>rebuildLayer('blocks',world,(world,worldGroup,resources,theme)=>{
       const transform=new THREE.Object3D();
-      gardenMeshes=[];bedMeshes=[];
+      gardenMeshes=[];bedMeshes=[];sprouts=[];sproutTime=null;
+      const flow=millState(world);
+      mill=flow && buildMill(THREE,resources,flow);
+      if(mill) {
+        worldGroup.add(mill.base);
+        mill.base.traverse(mesh=>{
+          if(mesh.isMesh) {
+            mesh.userData.cell={x:5,z:flow.z}; rayTargets.push(mesh);
+          }
+        });
+      }
       for (const bed of burrowSeedBeds(world)) {
         const pot = partMesh(THREE, { ...bed, type:'garden', y:0, rotation:0 }, theme, resources);
-        pot.scale.setScalar(.72);
+        pot.scale.setScalar(bed.millBed?1.04:.72);
+        if(bed.wet)sprouts.push(pot.userData.gardenPlants);
         pot.userData.gardenPlants.visible = bed.wet;
         worldGroup.add(pot);
       }
@@ -240,6 +258,7 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
         }
       }
       for (const block of world.blocks.filter(block => !['wood', 'stone'].includes(block.type))) {
+        if (block.sluice) continue;
         const object = partMesh(THREE, block, theme, resources); object.traverse(mesh => { if (mesh.isMesh) { mesh.userData.cell = { x: block.x, z: block.z }; rayTargets.push(mesh); } }); worldGroup.add(object);
         if (block.type === 'garden') gardenMeshes.push({ object, index:world.blocks.indexOf(block), key: `${block.x}:${block.z}:${block.y}` });
         if (block.type === 'bed') bedMeshes.push({ object, block });
@@ -279,7 +298,24 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
       if (actor.userData.burrowCarried) { const old = actor.userData.burrowCarried; old.parent?.remove(old); detachAssetMaps(old); disposeObject(old); }
       const gripPool = new Map(), gripResources = { get(key, factory) { if (!gripPool.has(key)) gripPool.set(key, factory()); return gripPool.get(key); } };
       gripResources.material = (id, color = '#ffffff') => gripResources.get(`grip:${id}:${color}`, () => new THREE.MeshStandardMaterial({ color, map: resources.texture(id), roughness: .92 }));
-      const carried = partMesh(THREE, { x: 5, z: 5, y: 0, type: world.selectedPart, rotation: 0 }, theme, gripResources); carried.scale.setScalar(.58); carried.position.y = -.27; actor.userData.artHands?.right.add(carried); actor.userData.burrowCarried = carried;
+      const carried = world.selectedPart === 'channel'
+        ? new THREE.Group()
+        : partMesh(THREE, { x: 5, z: 5, y: 0, type: world.selectedPart, rotation: 0 }, theme, gripResources);
+      if (world.selectedPart === 'channel') {
+        const handle = new THREE.Mesh(new THREE.CylinderGeometry(.045, .05, .62, 10), gripResources.material('plank'));
+        handle.position.y = -.17;
+        const blade = new THREE.Mesh(new RoundedBoxGeometry(.31, .33, .08, 2, .04), new THREE.MeshStandardMaterial({ color:'#d5e6f9', metalness:.32 }));
+        blade.position.y = -.49;
+        const grip = new THREE.Mesh(new RoundedBoxGeometry(.23,.085,.1,2,.03), new THREE.MeshStandardMaterial({ color:'#ffb940' }));
+        grip.position.y = .14;
+        carried.add(handle, blade, grip);
+        carried.rotation.z = -.54;
+      } else {
+        carried.scale.setScalar(.58);
+        carried.position.y = -.27;
+      }
+      actor.userData.artHands?.right.add(carried);
+      actor.userData.burrowCarried = carried;
       preview = new THREE.Mesh(new THREE.BoxGeometry(.97, .1, .97), new THREE.MeshBasicMaterial({ color: '#fff4ab', transparent: true, opacity: .28, depthWrite: false })); worldGroup.add(preview);
       const ghost = partMesh(THREE, { x: 5, z: 5, y: 0, type: world.selectedPart, rotation: world.rotation }, theme, resources); ghost.userData.preview = true;
       const solidMaterials = new Set(); worldGroup.traverse(node => { if (node.isMesh) solidMaterials.add(node.material); });
@@ -312,9 +348,10 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
         if (foliage && texture) {
           const [left, top, width, height] = foliage.tree; texture.wrapS = texture.wrapT = THREE.ClampToEdgeWrapping;
           texture.repeat.set(width / foliage.size[0], height / foliage.size[1]); texture.offset.set(left / foliage.size[0], 1 - (top + height) / foliage.size[1]);
-          tree = new THREE.Sprite(resources.get('authored-tree', () => new THREE.SpriteMaterial({ map: texture, alphaTest: .04, transparent: true, depthWrite: false, toneMapped: false })));
+          tree = new THREE.Sprite(resources.get('authored-tree:'+x+':'+z, () => new THREE.SpriteMaterial({ map: texture, alphaTest: .04, transparent: true, depthWrite: false, toneMapped: false })));
           const treeHeight = x === 10 ? 1.72 : 2.32; tree.scale.set(treeHeight * width / height, treeHeight, 1); tree.center.set(.5, 0);
         } else tree = createWorldTree(THREE, { world: theme.id, height: 1.72, variant: BUILD_ISLANDS.indexOf(island) });
+        if(tree.isSprite)trees.push(tree);
         tree.position.set(x - 5, terrainAt(x, z, world.islandId)?.height || 0, z - 5); worldGroup.add(tree);
         const shade = new THREE.Mesh(resources.get('tree-contact', () => new THREE.CircleGeometry(.65, 16)), resources.get('tree-contact-material', () => new THREE.MeshBasicMaterial({ color: '#34412d', transparent: true, opacity: .18, depthWrite: false })));
         shade.rotation.x = -Math.PI / 2; shade.position.set(x - 5, (terrainAt(x, z, world.islandId)?.height || 0) + .057, z - 5); worldGroup.add(shade);
@@ -341,7 +378,7 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
       const drops = new THREE.BufferGeometry(), points = new Float32Array(22 * 3);
       for (let i = 0; i < 22; i++) { points[i * 3] = Math.sin(i * 9.7) * 4.8; points[i * 3 + 1] = i % 7 * .45 + 1; points[i * 3 + 2] = Math.cos(i * 12.2) * 4.8; }
       drops.setAttribute('position', new THREE.BufferAttribute(points, 3)); rain = new THREE.Points(drops, new THREE.PointsMaterial({ color: '#cee7ef', size: .055, transparent: true, opacity: .55 })); rain.visible = !reduced; worldGroup.add(rain);
-      waterfall = new THREE.Mesh(new THREE.PlaneGeometry(.89, 2.7, 4, 12), new THREE.MeshStandardMaterial({ color: theme.id === 'moonwood' ? '#94bde4' : '#a1e4ed', transparent: true, opacity: .72, roughness: .17, metalness: .15, side: THREE.DoubleSide })); waterfall.position.set(0, -1.65, 5.49); worldGroup.add(waterfall);
+      waterfall = new THREE.Mesh(new THREE.PlaneGeometry(.89, 2.7, 4, 12), new THREE.MeshStandardMaterial({ color: theme.id === 'moonwood' ? '#94bde4' : '#a1e4ed', transparent: true, opacity: .72, roughness: .17, metalness: .15, side: THREE.DoubleSide })); waterfall.position.set(0, -1.65, 5.53); worldGroup.add(waterfall);
       const foamThreads = new THREE.BufferGeometry(); foamThreads.setAttribute('position', new THREE.BufferAttribute(new Float32Array(20 * 3), 3));
       fallingFoam = new THREE.LineSegments(foamThreads, new THREE.LineBasicMaterial({ color: '#e1fbff', transparent: true, opacity: .75 })); worldGroup.add(fallingFoam);
     });
@@ -354,7 +391,7 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
       if(worldGroup){worldGroup.remove(actor,actorShadow);scene.remove(worldGroup);detachAssetMaps(worldGroup);disposeObject(worldGroup);}
       worldGroup=new THREE.Group();scene.add(worldGroup);layers.clear();rayTargets=[];labels=[];
       const theme=physicalThemeForDifficulty(state().difficulty);
-      rebuildScenery(world);updateStructure(world);rebuildRack(world);
+      trees=[]; rebuildScenery(world);updateStructure(world);rebuildRack(world);
       if (!actor) {
         actor = createPalFigure(THREE, { world: theme.id, scale: mount.clientWidth < 500 && mount.clientHeight >= 460 ? 1.5 : 1.12, artActions: ['tools'] });
         actorShadow = new THREE.Mesh(new THREE.CircleGeometry(.4, 16), new THREE.MeshBasicMaterial({ color: '#493f37', transparent: true, opacity: .22, depthWrite: false })); actorShadow.rotation.x = -Math.PI / 2; actorShadow.scale.y = .7;
@@ -425,9 +462,13 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
             if(world.selectedPart!==lastWorld?.selectedPart||world.rotation!==lastWorld?.rotation)rebuildPreview(world);
           }
           previousBlocks=world.blocks;lastWorld=world;lastCue=cue;
+          mill?.animate(reduced?0:visualTime);
+          if (sproutTime===null) sproutTime=visualTime;
+          for (const plant of sprouts) plant.scale.setScalar(reduced?1:Math.min(1,.18+(visualTime-sproutTime)*2.2));
           for(const garden of gardenMeshes)garden.object.userData.gardenPlants.scale.setScalar(.12+.88*(world.blocks[garden.index]?.growth||0));
           for(const bed of bedMeshes)bed.object.userData.bedBlanket.material.color.set(dryBeds.some(item=>item.x===bed.block.x&&item.z===bed.block.z&&item.y===bed.block.y)?'#efb565':'#79adbc');
-          if(rain&&!reduced&&!paused){const positions=rain.geometry.attributes.position;for(let i=0;i<positions.count;i++)positions.setY(i,coveredRain[i]?-2:3.5-((visualTime+i*.3)%2.7));positions.needsUpdate=true;}
+          if(rain)rain.visible=!reduced && visualTime<4;
+          if(rain?.visible&&!paused){const positions=rain.geometry.attributes.position;for(let i=0;i<positions.count;i++)positions.setY(i,coveredRain[i]?-2:3.5-((visualTime+i*.3)%2.7));positions.needsUpdate=true;}
           const height = walkingHeight(world, Math.round(world.player.x), Math.round(world.player.z)) ?? 0;
           actor.position.set(world.player.x - 5, height + .12, world.player.z - 5);
           actorShadow.position.set(world.player.x - 5, height + .035, world.player.z - 5); actorShadow.visible = !renderer.shadowMap.enabled;
@@ -438,6 +479,9 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
           const free = current.phase === 'creative' || current.freeBuilding;
           const reading = current.difficulty === 'hard' && !free, remove = apiRef.current?.toolMode?.() === 'remove';
           const previewResult = placementPreview(world, { reading, remove, selection: apiRef.current?.aimedCell() || world.selection });
+          // A tap here turns a working gate. A blocked-build cross would
+          // obscure the wheel and signal that the action is unavailable.
+          preview.visible = !previewResult.alreadyDug && (reading || remove || !mill || previewResult.x!==5 || previewResult.z!==millGate(world).z);
           preview.position.set(previewResult.x - 5, previewResult.y + .08, previewResult.z - 5);
           preview.material.color.set(previewResult.valid === false ? '#e9c9e8' : '#fff4ab');
           preview.userData.ghost.visible = !reading && !remove && previewResult.valid;
@@ -446,7 +490,7 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
           preview.userData.direction.visible = !remove;
           preview.userData.blocked.visible = previewResult.valid === false;
           diagnosticsRef.current.placementPreview = { ...previewResult };
-          const focusX = reading ? 0 : Math.max(-.5, Math.min(.5, world.player.x - 5)), focusZ = reading ? 0 : Math.max(-.3, Math.min(.3, world.player.z - 5));
+          const focusX = reading || mill ? 0 : Math.max(-.5, Math.min(.5, world.player.x - 5)), focusZ = reading || mill ? 0 : Math.max(-.3, Math.min(.3, world.player.z - 5));
           // Keep the builder below the HUD when walking on a tall sculpture.
           const targetHeight = reading || height <= .6 ? 0 : height + .35;
           if(cameraHeight===null||reading)cameraHeight=targetHeight;
@@ -456,6 +500,18 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
           if (camera.userData.burrowReading !== reading) resize();
           const lookY = burrowCameraTargetY(mount.clientWidth, mount.clientHeight, reading, free);
           camera.lookAt(focusX, lookY + focusY, focusZ); camera.getWorldDirection(billboardNormal).negate();
+          // Project the selected cell into camera space. Only a canopy
+          // between that cell and the lens becomes translucent.
+          camera.updateMatrixWorld();
+          const selected=apiRef.current?.aimedCell()||world.selection;
+          const target=preview.position.clone().set(selected.x-5,preview.position.y,selected.z-5).applyMatrix4(camera.matrixWorldInverse);
+          for (const tree of trees) {
+            const foot=tree.position.clone().applyMatrix4(camera.matrixWorldInverse);
+            const obscures=p=>foot.z>p.z && Math.abs(foot.x-p.x)<tree.scale.x*.5 &&
+              p.y>foot.y-.1 && p.y<foot.y+tree.scale.y;
+            const bed=mill && tree.position.clone().set(2,.35,mill.base.position.z).applyMatrix4(camera.matrixWorldInverse);
+            tree.material.opacity=(obscures(target)||(bed&&obscures(bed))) ? .23 : 1;
+          }
           animatePalFigure(actor, reduced ? 0 : visualTime, !apiRef.current?.isPaused?.() && apiRef.current?.moving?.(), { action: current.phase === 'celebrating' ? 'celebrate' : 'carry' });
           if (actor.userData.authoredPal?.delivery === 'delivered') for (const hand of Object.values(actor.userData.artHands || {})) { hand.position.applyQuaternion(camera.quaternion); hand.quaternion.copy(camera.quaternion); }
           if (horizon) { horizon.quaternion.copy(camera.quaternion); horizon.position.copy(camera.position).addScaledVector(billboardNormal, -35); horizon.position.y += 3.4; }
@@ -463,7 +519,7 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
             waterfall.visible = flowingWater.has('5:10'); fallingFoam.visible = waterfall.visible;
             if (!apiRef.current?.isPaused?.()) {
               const foamPositions = fallingFoam.geometry.attributes.position;
-              for (let i = 0; i < 10; i++) { const y = -.35 - ((reduced ? i * .27 : visualTime / .65 + i * .27) % 2.65), x = Math.sin(i * 2.1) * .34; foamPositions.setXYZ(i * 2, x, y, 5.505); foamPositions.setXYZ(i * 2 + 1, x + .018, y - .17, 5.505); } foamPositions.needsUpdate = true;
+              for (let i = 0; i < 10; i++) { const y = -.35 - ((reduced ? i * .27 : visualTime / .65 + i * .27) % 2.65), x = Math.sin(i * 2.1) * .34; foamPositions.setXYZ(i * 2, x, y, 5.55); foamPositions.setXYZ(i * 2 + 1, x + .018, y - .17, 5.55); } foamPositions.needsUpdate = true;
             }
           }
           for (const label of labels) { label.quaternion.copy(camera.quaternion); if (label.userData.cell) label.scale.setScalar(Math.max(1, 26 * (camera.top - camera.bottom) / (.48 * mount.clientHeight))); if (label.userData.billboardAnchor) label.position.copy(label.userData.billboardAnchor).addScaledVector(billboardNormal, label.userData.billboardDepth || .56); }
@@ -534,13 +590,17 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
   return <div ref={mountRef} className="burrow-builders__world" data-world-revision={revision} aria-label={fallback ? "Illustrated editable island" : "Editable three-dimensional island"} />;
 }
 
-export default function BurrowBuildersGame({ picnicTrip = false, difficulty = 'easy', sessionSeed = 0, journey, startLevel = 0, resumedCheckpoint = false,
+export default function BurrowBuildersGame({ picnicTrip: trip = false, difficulty = 'easy', sessionSeed = 0, journey, startLevel = 0, resumedCheckpoint = false,
   progressScopeKey = 'default', isSoundEnabled = true, onScoreUpdate, onProgressUpdate, onCheckpoint, onComplete, onResultReady, onSessionStart, onEngineReady, onRequestReplay, onRequestNextLevel }) {
   const journeyIndex = journey?.index || 0;
   const missions = useMemo(() => buildBurrowMissions(difficulty, sessionSeed, journeyIndex), [difficulty, sessionSeed, journeyIndex]);
   const [game, setGame] = useState(() => initialGame(missions, difficulty, sessionSeed, journeyIndex, progressScopeKey, startLevel, resumedCheckpoint));
+  const [returningMills] = useState(() => new Map(Object.entries(game.worlds)
+    .filter(([,world])=>millGate(world))
+    .map(([id,world])=>[id,millState(world)])));
   const editMode = game.editMode || 'build';
   const [paused, setPaused] = useState(false), [drawer, setDrawer] = useState(null), [fallback, setFallback] = useState(false), [imageFailed, setImageFailed] = useState(false), [buildView, setBuildView] = useState(false);
+  const picnicTrip = trip && trip!=="valley";
   const [reducedMotion] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false);
   const drawerRef = useRef(null), dialogRef = useRef(null);
   const stateRef = useRef(game), apiRef = useRef(null), rootRef = useRef(null), pictureRef = useRef(null), callbacks = useRef({}), fallbackRef = useRef(false), soundRef = useRef(isSoundEnabled);
@@ -701,6 +761,23 @@ export default function BurrowBuildersGame({ picnicTrip = false, difficulty = 'e
         if (isWorldInputBlocked() || state.saveError || !terrainAt(position.x, position.z)) return;
         updateWorld({ ...world(), selection: position }, currentMission().kind === 'reading' && state.phase === 'ready' && !state.freeBuilding ? 'Selected place. Read the plan, then place your piece.' : `Selected cell ${position.x + 1}, ${position.z + 1}. Place or pick up a piece.`);
       },
+      mill(action) {
+        if (isPaused() || state.saveError || !(state.freeBuilding || state.phase==='creative')) return;
+        const before=world();
+        if(action==='dig') {
+          const cell=millBypass(before);
+          if(!cell)return;
+          tool='build'; setEditMode('build');
+          updateWorld({...before,selection:cell,selectedPart:'channel'},'Place the second channel here.');
+          setBuildView(true);
+        } else {
+          const after=turnMillGate(before);
+          if(after!==before) actionSfx('place');
+          updateWorld(after,after===before?'Leave a clear bank or try another island.':millState(after).order);
+          setBuildView(false);
+        }
+        setDrawer(null); rootRef.current?.focus();
+      },
       waterKit() {
         if (isPaused() || state.saveError || !(state.freeBuilding || state.phase === 'creative')) return;
         const cell = {x:4,z:5};
@@ -718,6 +795,9 @@ export default function BurrowBuildersGame({ picnicTrip = false, difficulty = 'e
           if (!currentMission().choices.some(cell => cell.x === position.x && cell.z === position.z)) publish({ ...state, message: 'Choose one of the three numbered places for this blueprint.' });
           else response(position);
           return;
+        }
+        if ((state.freeBuilding || state.phase==='creative') && position.x===5 && position.z===millGate(world())?.z) {
+          api.mill('turn');return;
         }
         const result = placeBurrowPart({ ...world(), selection: position }, { free: true }); if (result.changed) actionSfx('place'); updateWorld(result.world, result.changed ? result.gateOpened !== undefined ? `Gate ${result.gateOpened ? 'opened' : 'closed'}.` : world().selectedPart === 'dam' ? 'Dam built. It stops the shallow water.' : world().selectedPart === 'channel' ? 'Channel dug. Connect it to the stream to bring water here.' : `${PART_NAMES[world().selectedPart]} placed. You can change it any time.` : result.reason);
       },
@@ -815,7 +895,7 @@ export default function BurrowBuildersGame({ picnicTrip = false, difficulty = 'e
           workbenchBricks: measured.workbenchBricks,
           meanFrameMs: mean(measured.frameMs), p95FrameMs: p95(measured.frameMs), meanRenderMs: mean(measured.renderMs), p95RenderMs: p95(measured.renderMs),
           steadyState: { warmupFrames: 180, samples: measured.steadyFrameMs.length, meanFrameMs: mean(measured.steadyFrameMs), p95FrameMs: p95(measured.steadyFrameMs), meanRenderMs: mean(measured.steadyRenderMs), p95RenderMs: p95(measured.steadyRenderMs) } },
-        shelteredBeds: burrowShelteredBeds(world()).length, wetCells: burrowWaterCells(world()).size, seedBeds:burrowSeedBeds(world()), crossing:picnicCrossing(world()), saveError: state.saveError, fallback: fallbackRef.current }); },
+        mill:millState(world()), shelteredBeds: burrowShelteredBeds(world()).length, wetCells: burrowWaterCells(world()).size, seedBeds:burrowSeedBeds(world()), crossing:picnicCrossing(world()), saveError: state.saveError, fallback: fallbackRef.current }); },
     };
     api.debugSnapshot = api.inspect;
     apiRef.current = api; publish(state);
@@ -863,6 +943,13 @@ export default function BurrowBuildersGame({ picnicTrip = false, difficulty = 'e
   useEffect(() => { apiRef.current?.accessibleView(buildView); }, [buildView, fallback]);
   const mission = missions[game.cursor], world = game.worlds[game.islandId], creative = game.phase === 'creative' || game.freeBuilding;
   const theme = physicalThemeForDifficulty(difficulty);
+  const flow = millState(world);
+  const priorFlow=returningMills.get(game.islandId);
+  const millOrder = flow && priorFlow && flow.turns===priorFlow.turns && flow.z===priorFlow.z
+    && flow.mill===priorFlow.mill && flow.garden===priorFlow.garden
+    ? flow.mill && flow.garden ? 'Turn the gate. Can both stay wet?' :
+      flow.mill || flow.garden ? 'Can you feed both banks after rain?' : flow.order
+    : flow?.order;
   const beds = useMemo(()=>new Map(burrowSeedBeds(world).map(b=>[b.x+':'+b.z,b.wet])),[world]);
   const hint = phonicsTargetHint(mission.word, game.mistakes), isReading = mission.kind === 'reading';
   useEffect(() => {
@@ -900,13 +987,17 @@ export default function BurrowBuildersGame({ picnicTrip = false, difficulty = 'e
         {imageFailed || !mission.image ? <span>Picture unavailable<br />{isSoundEnabled ? 'Tap Hear' : 'Try another kit'}</span> : <img ref={pictureRef} src={mission.image} alt={isSoundEnabled ? "Building picture. Hear its word." : "Building picture. Say its name."} onLoad={() => apiRef.current?.pictureDelivered()} onError={() => setImageFailed(true)} />}
       </div>}
       <div className="burrow-builders__cue">
-        <strong>{creative ? editMode === 'remove' ? 'Tap a piece to remove it.' : picnicTrip ? picnicCrossing(world) ? 'Your train can cross!' : 'Bridge the stream.' : 'Tap the island to build.' : isReading ? mission.instruction : <><span className="burrow-builders__full-cue">{isSoundEnabled ? 'Listen. ' : ''}Pick each sound.</span><span className="burrow-builders__compact-cue">Pick each sound.</span></>}</strong>
+        <strong>{creative ? editMode === 'remove' ? 'Tap a piece to remove it.' : picnicTrip ? picnicCrossing(world) ? 'Your train can cross!' : 'Bridge the stream.' : millOrder || (trip==='valley' ? 'Build the watermill.' : 'Tap the island to build.') : isReading ? mission.instruction : <><span className="burrow-builders__full-cue">{isSoundEnabled ? 'Listen. ' : ''}Pick each sound.</span><span className="burrow-builders__compact-cue">Pick each sound.</span></>}</strong>
         {!creative && !isReading && <div className="burrow-builders__slots" aria-label="Blueprint sound slots">{mission.chunks.map((_, index) => <span key={index} aria-label={`Sound slot ${index + 1}${game.chunks[index] ? `: ${game.chunks[index]}` : ': empty'}`}>{game.chunks[index] || '·'}</span>)}</div>}
         <small>{creative ? `${PART_NAMES[world.selectedPart]} · ${world.blocks.length} pieces on your island` : `${game.evidence.completions.length} of ${missions.length} kits built`}</small>
         {creative && <small className="burrow-builders__keyboard-guide"><kbd>↑←↓→</kbd> walk · <kbd>E</kbd> {editMode === 'remove' ? 'pick up' : 'place'} · <kbd>Q</kbd> turn</small>}
         {!creative && isReading && <p className="burrow-builders__reading-feedback" role="status" hidden={!game.message}>{game.message}</p>}
       </div>
       <div className="burrow-builders__audio">
+        {creative && !picnicTrip && <button className="burrow-mill-shortcut" type="button"
+          aria-label={flow?'Turn the mill gate':'Build the watermill'} onClick={()=>apiRef.current?.mill('turn')}>
+          <ArrowsClockwise size={23} /><span>{flow?'Turn gate':'Mill'}</span>
+        </button>}
         {!creative && !isReading && <button type="button" disabled={!isSoundEnabled} onClick={() => apiRef.current?.replay()} aria-label="Hear the building word again"><SpeakerHigh size={26} /><span>Hear</span></button>}
       </div>
     </header>
@@ -957,8 +1048,10 @@ export default function BurrowBuildersGame({ picnicTrip = false, difficulty = 'e
     {drawer && <div className="burrow-builders__scrim" onClick={event => { if (event.target === event.currentTarget) closeDrawer(); }}><section ref={dialogRef} className="burrow-builders__drawer" data-game-owned-dialog="true" role="dialog" aria-modal="true" aria-label={drawer === 'parts' ? 'Building pieces' : drawer === 'tools' ? 'Island tools' : 'Islands and blueprints'}>
       <button className="burrow-builders__close" type="button" onClick={closeDrawer} aria-label="Close building choices"><X size={25} /></button>
       {drawer === 'parts' ? <><h2>What will you build?</h2><p>Dig a Channel beside the stream to grow a garden. Every piece is unlimited.</p><div className="burrow-builders__part-list">{BUILD_PARTS.map(type => <button key={type} type="button" aria-label={PART_NAMES[type]} aria-pressed={world.selectedPart === type} onClick={() => apiRef.current?.selectPart(type)}><PartThumbnail key={`${theme.id}:${type}`} theme={theme.id} type={type} /><span>{PART_NAMES[type]}</span>{world.selectedPart === type && <span className="burrow-builders__part-selected" aria-hidden="true">✓</span>}</button>)}</div><div className="burrow-builders__drawer-tools"><button type="button" onClick={() => apiRef.current?.rotate()} aria-label="Turn carried piece"><ArrowsClockwise size={24} /><span>Rotate<small className="burrow-builders__turn">Turn {world.rotation + 1} of 4</small></span></button></div></> : drawer === 'tools' ? <><h2>Your island</h2><p>Build a home, bridge the water or plant a garden.</p><div className="burrow-builders__drawer-tools">
+        {creative && <button type="button" onClick={()=>apiRef.current?.mill('turn')}><ArrowsClockwise size={24}/>{flow?'Turn the mill gate':'Build the watermill'}</button>}
+        {creative && flow && millBypass(world) && !(flow.mill && flow.garden) && <button type="button" onClick={()=>apiRef.current?.mill('dig')}><PartThumbnail theme={theme.id} type="channel"/>Dig a second channel</button>}
         {creative && !world.blocks.some(b=>(b.x===3||b.x===4)&&b.z===5) && <button type="button" onClick={()=>apiRef.current?.waterKit()}><PartThumbnail theme={theme.id} type="garden"/>Water the seeds</button>}
-        <button type="button" onClick={() => { closeDrawer(); setBuildView(value => !value); }} aria-label={buildView ? 'Return to world view' : 'Open overhead accessible build view'}><GridFour size={24} />{buildView ? 'World view' : 'Overhead map'}</button><button type="button" onClick={() => setDrawer('islands')} aria-label="Choose island or blueprint"><Tree size={24} /> Islands & kits</button><button type="button" onClick={() => apiRef.current?.rotate()} aria-label="Turn carried piece"><ArrowsClockwise size={24} /> Rotate piece <small>Turn {world.rotation + 1} of 4</small></button><button type="button" disabled={isReading && !creative} onClick={() => apiRef.current?.camera()} aria-label="Turn camera view"><GridFour size={24} /> Turn view</button></div><p className="burrow-builders__key-help">Walk: arrow keys or WASD. Place: Space or E. Turn piece: Q. Remove: Backspace.</p></> : <><h2>Choose an island</h2><div className="burrow-builders__island-list">{BUILD_ISLANDS.map(island => <button key={island.id} type="button" aria-pressed={game.islandId === island.id} onClick={() => apiRef.current?.island(island.id)}>{islandName(difficulty, island.id)}<small>{game.worlds[island.id].blocks.length} placed pieces</small></button>)}</div>{game.phase === 'creative' && <div className="burrow-builders__drawer-tools"><button type="button" disabled={paused || game.saveError} onClick={() => callbacks.current.onRequestNextLevel?.()} aria-label="Start the next building outing">Next trail</button><button type="button" disabled={paused || game.saveError} onClick={() => callbacks.current.onRequestReplay?.()} aria-label="Replay building blueprints with fresh choices">Fresh kits</button></div>}<h3>{isReading ? 'Reading kits' : 'Word kits'}</h3><div className="burrow-builders__blueprints">{missions.map((item, index) => <button aria-label={game.evidence.completions.includes(item.roundId) ? 'Built ✓' : `Kit ${index + 1} · ${PART_NAMES[item.part]}`} key={item.roundId} type="button" disabled={game.evidence.completions.includes(item.roundId)} onClick={() => apiRef.current?.chooseMission(index)}>{item.image ? <img src={item.image} alt="Blueprint picture" /> : <span>{PART_NAMES[item.part]}</span>}<small>{game.evidence.completions.includes(item.roundId) ? 'Built ✓' : `${PART_NAMES[item.part]} kit`}</small></button>)}</div></>}
+        <button type="button" onClick={() => { closeDrawer(); setBuildView(value => !value); }} aria-label={buildView ? 'Return to world view' : 'Open overhead accessible build view'}><GridFour size={24} />{buildView ? 'World view' : 'Overhead map'}</button><button type="button" onClick={() => setDrawer('islands')} aria-label="Choose island or blueprint"><Tree size={24} /> Islands & kits</button><button type="button" onClick={() => apiRef.current?.rotate()} aria-label="Turn carried piece"><ArrowsClockwise size={24} /> Rotate piece <small>Turn {world.rotation + 1} of 4</small></button><button type="button" disabled={isReading && !creative} onClick={() => apiRef.current?.camera()} aria-label="Turn camera view"><GridFour size={24} /> Turn view</button></div><p className="burrow-builders__key-help">Walk: arrow keys or WASD. Place: Space or E. Turn piece: Q. Remove: Backspace.</p></> : <><h2>Choose an island</h2><div className="burrow-builders__island-list">{BUILD_ISLANDS.map(island => <button key={island.id} type="button" aria-pressed={game.islandId === island.id} onClick={() => apiRef.current?.island(island.id)}>{islandName(difficulty, island.id)}<small>{game.worlds[island.id].blocks.length} placed pieces</small></button>)}</div>{game.phase === 'creative' && <div className="burrow-builders__drawer-tools"><button type="button" disabled={paused || game.saveError} onClick={() => callbacks.current.onRequestNextLevel?.()} aria-label="Start the next building outing">Next trail</button><button type="button" disabled={paused || game.saveError} onClick={() => callbacks.current.onRequestReplay?.()} aria-label="Replay building blueprints with fresh choices">Fresh kits</button></div>}{flow && <p>Mill Valley · {millOrder}</p>}<h3>{isReading ? 'Reading kits' : 'Word kits'}</h3><div className="burrow-builders__blueprints">{missions.map((item, index) => <button aria-label={game.evidence.completions.includes(item.roundId) ? 'Built ✓' : `Kit ${index + 1} · ${PART_NAMES[item.part]}`} key={item.roundId} type="button" disabled={game.evidence.completions.includes(item.roundId)} onClick={() => apiRef.current?.chooseMission(index)}>{item.image ? <img src={item.image} alt="Blueprint picture" /> : <span>{PART_NAMES[item.part]}</span>}<small>{game.evidence.completions.includes(item.roundId) ? 'Built ✓' : `${PART_NAMES[item.part]} kit`}</small></button>)}</div></>}
     </section></div>}
     {game.saveError && <div className="burrow-builders__save-error" role="alert"><p>Your build is still here. Saving needs another try.</p><button type="button" onClick={() => apiRef.current?.retrySave()}>Try saving again</button></div>}
     {paused && <div className="burrow-builders__paused" aria-live="polite">Your island is resting.</div>}

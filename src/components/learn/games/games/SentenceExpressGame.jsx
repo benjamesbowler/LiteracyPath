@@ -1,3 +1,5 @@
+import { StationArrival } from './RiverStage.jsx';
+import { useReducedMotion } from '../../../../hooks/useReducedMotion.js';
 import { createLearningDwell, LEARNING_PACE } from "../../../../utils/learningPace.js";
 import BlenderGardenBackdrop from "../shared/BlenderGardenBackdrop.jsx";
 import BlenderWorldVignette from '../shared/BlenderWorldVignette.jsx';
@@ -877,6 +879,7 @@ export default function SentenceExpressGame({
     setPhase(PHASES.SHUNT);
   }
 
+  const reducedMotion = useReducedMotion();
   const rolling = phase === PHASES.DEPART;
   const targetSentence = `${solution.join(" ")}${train.endMark}`;
 
@@ -891,6 +894,7 @@ export default function SentenceExpressGame({
         atlases={authoredAtlases} yards={authoredYards} inspectRef={authoredInspect} onDelivery={setAuthoredDelivery}
         state={{ phase, journey, crossing: picnicTrip==="bridge", stopIndex: levelIndex * 3 + trainIndex, isPaused: () => paused.current,
           recovering: jolt, coupling: bump, needsEngine, canSend: trackDone }} />}
+      {rolling && <StationArrival words={solution} journey={journey} reduced={reducedMotion}/>}
       <div className="sx-flash" aria-hidden="true" />
 
       <header className="sx-hud" aria-label={`${WORLD_LABELS[world]} line progress`}>

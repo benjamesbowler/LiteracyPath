@@ -31,6 +31,20 @@ pace keeps the kart moving. Wait for me slows to a stop on each approach,
 then resumes driving as soon as the child chooses a side. The race clock
 stops while parked and the choice of pace survives local continuation. Boost ribbons, hazards and guardrails affect driving.
 
+On longer bends the first fresh steering press selects either the outside
+line or the switchback. The kart follows the marked curve until the exit or
+another steering correction. Clean exits earn a brief speed boost. The kart
+merges towards the centre and boosts end 37 metres before the next pair,
+ahead of the 26 metre sign window. These controls never arm a word. After
+a full circuit without an impact or recovery, the optional Ghost button
+shows the previous clean drive between approaches. It uses only local
+lateral samples taken every two metres, separate from learning evidence.
+
+The windmill, moving train on the viaduct and orchard identify the three
+sectors. A damped suspension follows grade changes. Tree placement shares
+the same clearance and ground checks as the venues. Scenery and road
+markers have no collision authority.
+
 In version 4, two equally lit timber gates share a crossing. Each pair has
 one recorded target and one contrast, with similar endings preferred. The
 session seed determines the words, sides and spacing. Both renderers

@@ -15,6 +15,18 @@ assist after repeated misses. A fresh selection is still required.
 Coasting, crossing a different carrier and pausing clear any stale aim.
 The target sound remains replayable throughout each planet.
 
+Each planet now has a named port. The wing control cycles through Solar,
+Garden and Lab. Each accepted word adds one module. On the final catch the
+rocket docks automatically. Completed wings appear in later flights using
+the child’s local practice session. Optional fuel pickups affect the wake
+and scenery only. They use a separate lane rule and never change the
+word stream, word speed, score or count.
+
+A live WebGL loss switches the renderer to Canvas in place. The same
+native word button, selected carrier, remaining approach distance, station,
+voice owner and simulator clock continue through the switch. An ordinary
+pause still clears the selected word.
+
 `rocketFlightView.js` places the word and ring for both WebGL and Canvas.
 If the WebGL renderer cannot start, Canvas draws the themed sky, rocket,
 corridor and pickups. Both views consume the live three-lane simulation,

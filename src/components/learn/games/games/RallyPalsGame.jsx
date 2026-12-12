@@ -8,11 +8,12 @@ import { createPortal } from 'react-dom';
 import { SpeakerHigh, ArrowClockwise, HandPalm, TennisBall, ArrowLeft, ArrowRight, ArrowUp, ArrowDown } from '@phosphor-icons/react';
 import { loadThree, createRenderer, createFrameLoop, attachResize, attachContextLossGuard, disposeObject, disposeRenderer, detectQualityTier, QUALITY_TIERS } from '../shared/threeShell.js';
 import { createPalFigure, animatePalFigure } from '../shared/physicalArcadeWorld.js';
-import { preloadPhysicalPalArt, drawPhysicalPalArt, physicalPalFrame, physicalPalArtDelivery } from '../shared/physicalPalArt.js';
+import { drawPhysicalPalFallback } from '../shared/physicalPalFallback.js';
+import { preloadPhysicalPalArt, drawPhysicalPalArt, physicalPalCanvasFrame, physicalPalFrame, physicalPalArtDelivery } from '../shared/physicalPalArt.js';
 import { buildRallyPalsRounds, consumeRallyPalsFrame, RALLY_PALS_SIMULATION_STEP, commitRallyPalsAim, newRallyPalsEvidence, RALLY_PALS_CONTENT_VERSION, RALLY_PALS_COURTS, RALLY_PALS_WORLD_ART, rallyLaneX, rallyShot, stepRallyShot, rallyContactWindow, chooseOpponentReturn } from '../../../../utils/rallyPalsRules.js';
 import { withRepairedImageVersion } from '../../../../utils/repairedImageVersion.js';
 import { loadRallyPalsSession, saveRallyPalsSession } from '../../../../utils/rallyPalsSession.js';
-import { RALLY_PALS_NEAR_SCALE, RALLY_PALS_FAR_SCALE, rallyOpponentPlan, newRallyOpponentState, stepRallyOpponent, rallyActorPose, rallyRacketRotation } from '../../../../utils/rallyPalsMotor.js';
+import { RALLY_PALS_NEAR_SCALE, RALLY_PALS_FAR_SCALE, rallyOpponentPlan, newRallyOpponentState, stepRallyOpponent, rallyActorPose, rallyRacketRotation, rallyPartner, rallyCrowdOpacity } from '../../../../utils/rallyPalsMotor.js';
 import { phonicsTargetHint } from '../../../../utils/phonicsTargetPresentation.js';
 import { createDrumTrailVoice } from '../../../../utils/drumTrailVoice.js';
 import { getLedaInstructionAudioPath } from '../../../../data/ledaProductionAudio.js';
@@ -95,9 +96,11 @@ function makeCourt(THREE,mount,courtId,reduced,onLost,difficulty,budget,onQualit
   // Each independent object occupies an actual world depth.
   const atlas=loadArt(art.scenery,'scenery');atlas.colorSpace=THREE.SRGBColorSpace;
   const cardMaterial=new THREE.MeshBasicMaterial({map:atlas,color:evening&&world!=='moonwood'?'#95abc6':'#ffffff',alphaTest:.04,side:THREE.DoubleSide,toneMapped:false});
+  const crowdMaterial=cardMaterial.clone();
+  crowdMaterial.transparent=true;crowdMaterial.depthWrite=false;
   const cardGeometry=(key,height)=>{const[x,y,w,h]=art.frames[key],g=new THREE.PlaneGeometry(height*w/h,height),uv=g.attributes.uv;
     for(let i=0;i<uv.count;i++){uv.setXY(i,(x+uv.getX(i)*w)/art.width,1-(y+(1-uv.getY(i))*h)/art.height);}return g;};
-  const card=(key,x,z,height,rotation=0)=>{const mesh=new THREE.Mesh(cardGeometry(key,height),cardMaterial);mesh.position.set(x,height/2-.08-(courtId==='rooftop'&&Math.abs(z)>13?2.4:0),z);mesh.rotation.y=rotation;mesh.castShadow=runtimeTier!=='low';scene.add(mesh);return mesh;};
+  const card=(key,x,z,height,rotation=0)=>{const mesh=new THREE.Mesh(cardGeometry(key,height),key==="crowd"?crowdMaterial:cardMaterial);mesh.position.set(x,height/2-.08-(courtId==='rooftop'&&Math.abs(z)>13?2.4:0),z);mesh.rotation.y=rotation;mesh.castShadow=runtimeTier!=='low';scene.add(mesh);return mesh;};
   const horizonMap=loadArt(art.horizon,'horizon');horizonMap.colorSpace=THREE.SRGBColorSpace;
   const horizon=new THREE.Mesh(new THREE.PlaneGeometry(76,25),new THREE.MeshBasicMaterial({map:horizonMap,color:evening&&world!=='moonwood'?'#8b9eb9':'#ffffff',alphaTest:.025,side:THREE.DoubleSide,toneMapped:false,depthTest:false,depthWrite:false}));horizon.position.set(0,(art.horizonFoot/art.horizonHeight-.5)*25-7.8,-34);horizon.renderOrder=-2;scene.add(horizon);
   card('club',10.6,-14,5.9,-.22);
@@ -134,7 +137,7 @@ function makeCourt(THREE,mount,courtId,reduced,onLost,difficulty,budget,onQualit
   const bunting=new THREE.Group();scene.add(bunting);
   const points=Array.from({length:25},(_,i)=>new THREE.Vector3(-12+i,3.8-Math.sin(i/24*Math.PI)*.45,-12.8));bunting.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:'#cdb98e'})));
   for(let i=0;i<24;i++){const shape=new THREE.Shape();shape.moveTo(-.23,0);shape.lineTo(.23,0);shape.lineTo(0,-.57);shape.closePath();const flag=new THREE.Mesh(new THREE.ShapeGeometry(shape),new THREE.MeshStandardMaterial({color:['#f1d270','#d6e4ca','#609883'][i%3],side:THREE.DoubleSide,roughness:1}));flag.position.copy(points[i]);bunting.add(flag);}
-  const lanes=[];for(let lane=0;lane<3;lane++){const panel=new THREE.Mesh(new THREE.PlaneGeometry(3.05,2.8),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide}));panel.rotation.x=-Math.PI/2;panel.position.set(rallyLaneX(lane),-.047,-5.2);scene.add(panel);lanes.push(panel);}
+  const lanes=[];for(let lane=0;lane<3;lane++){const panel=new THREE.Mesh(new THREE.PlaneGeometry(2.55,1.23),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide}));panel.position.set(rallyLaneX(lane),.7,-5.2);scene.add(panel);lanes.push(panel);}
   const player=createPalFigure(THREE,{world:theme.id,scale:RALLY_PALS_NEAR_SCALE,artActions:['tennis','tools']}),opponent=createPalFigure(THREE,{world:theme.id,scale:RALLY_PALS_FAR_SCALE,artActions:['tennis','tools']});player.rotation.y=Math.PI;player.userData.artDirection='back';opponent.userData.artDirection='front';scene.add(player,opponent);
   const racket=makeRacket(THREE,0x3677bc),rivalRacket=makeRacket(THREE,0x548dc8);
   const racketSocket=player.userData.artHands?.right,rivalSocket=opponent.userData.artHands?.right;
@@ -148,6 +151,8 @@ function makeCourt(THREE,mount,courtId,reduced,onLost,difficulty,budget,onQualit
   const trail=new THREE.Line(trailGeometry,new THREE.LineBasicMaterial({color:'#fff6ce',transparent:true,opacity:.65}));trail.frustumCulled=false;scene.add(trail);let trailHistory=[],trailShot=null;
   const seams=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(Array.from({length:40},(_,i)=>{const a=i/20*Math.PI;return new THREE.Vector3(Math.cos(a)*.212,Math.sin(a)*.212,.045*Math.sin(a*2));})),new THREE.LineBasicMaterial({color:'#243e50',transparent:true,depthTest:false,depthWrite:false}));seams.renderOrder=21;ball.add(seams);
   const marker=(inner,outer,color)=>{const mesh=new THREE.Mesh(new THREE.RingGeometry(inner,outer,40),new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide,toneMapped:false}));mesh.rotation.x=-Math.PI/2;mesh.position.y=-.04;scene.add(mesh);return mesh;};
+  const bounce=marker(.38,.49,'#ffe189');
+  bounce.material.transparent=true;
   const landing=marker(.43,.59,'#fff6ce'),landingEdge=marker(.59,.66,'#243e50');
   const incoming=marker(.46,.63,'#fff6ce'),incomingEdge=marker(.63,.72,'#243e50');
   const contact=new THREE.Mesh(new THREE.RingGeometry(.26,.32,24),new THREE.MeshBasicMaterial({color:'#fff6ce',side:THREE.DoubleSide,transparent:true,toneMapped:false,depthWrite:false}));scene.add(contact);
@@ -163,7 +168,17 @@ function makeCourt(THREE,mount,courtId,reduced,onLost,difficulty,budget,onQualit
   };
   return {warm:async()=>{const ready=await waitPhysicalGameAssets([...artLoads,preloadPhysicalPalArt(theme.id,{actions:['tennis','tools']})],()=>!disposed);if(!ready)return warmup={status:disposed?'cancelled':'timeout'};return warmup=await warmArcadeScene({renderer,scene,camera,extraTextures:physicalGameActionTextures(scene),isCurrent:()=>!disposed,renderFrame:()=>renderer.render(scene,camera)});},updateChoices:choices=>lanes.forEach((mesh,index)=>{mesh.material.map?.dispose();mesh.material.map=makeCourtZoneTexture(THREE,choices[index]);mesh.material.needsUpdate=true;}),
     contactPoint,
-    draw:(engine,at)=>{player.position.set(engine.player.x,0,engine.player.z);opponent.position.set(engine.opponent.x,0,engine.opponent.z);
+    draw:(engine,at)=>{
+      const age=at-(engine.lastBounce?.time??-1);
+      bounce.visible=age>=0&&age<.33;
+      if(bounce.visible){
+        bounce.position.x=engine.lastBounce.x;bounce.position.z=engine.lastBounce.z;
+        bounce.scale.set(reduced?1:1+age*2.5,.82,1);
+        bounce.material.opacity=1-age/.33;
+      }
+      for(const lane of lanes) lane.quaternion.copy(camera.quaternion);
+      crowdMaterial.opacity=rallyCrowdOpacity(engine.ball);
+      player.position.set(engine.player.x,0,engine.player.z);opponent.position.set(engine.opponent.x,0,engine.opponent.z);
       const playerPose=rallyActorPose({near:true,ball:engine.ball,swing:engine.swing,style:engine.swingStyle,moving:engine.moving,phase:engine.mode==='targets'?engine.targetPhase:engine.phase});
       const rivalPose=rallyActorPose({near:false,swing:engine.rivalSwing,style:engine.rivalStyle,moving:engine.opponentMoving,opponentPhase:engine.opponentMotor.phase});
       animatePalFigure(player,at,engine.moving,{direction:'back',...playerPose});animatePalFigure(opponent,at,engine.opponentMoving,{direction:'front',...rivalPose});
@@ -219,7 +234,7 @@ function makeCanvasCourt(mount,difficulty,courtId='meadow',reduced=false) {
     if(delivery.horizon==='delivered')ctx.drawImage(pictures.horizon,0,-h*.09,w,h*.46);
     const layout=presentation(),project=(x,z)=>{const t=(z+10)/20;return{x:w*.5+x*w*(.025+t*.05),y:layout.top+layout.span*t*t,t};};
     const card=(key,x,y,height)=>{if(delivery.scenery!=='delivered')return;const[sx,sy,sw,sh]=art.frames[key],width=height*sw/sh;ctx.drawImage(pictures.scenery,sx,sy,sw,sh,x-width/2,y-height,width,height);};
-    for(const side of[-1,1]){card('tree',w*(.5+side*.40),h*.37,h*.43);card('tree',w*(.5+side*.49),h*.63,h*.37);card('crowd',w*(.5+side*.35),h*.40,h*.15);for(let i=0;i<4;i++)card('flowers',w*(.5+side*(.23+i*.055)),h*(.43+i*.09),h*.07);}
+    for(const side of[-1,1]){card('tree',w*(.5+side*.40),h*.37,h*.43);card('tree',w*(.5+side*.49),h*.63,h*.37);ctx.globalAlpha=rallyCrowdOpacity(engine.ball);card('crowd',w*(.5+side*.35),h*.40,h*.15);ctx.globalAlpha=1;for(let i=0;i<4;i++)card('flowers',w*(.5+side*(.23+i*.055)),h*(.43+i*.09),h*.07);}
     card('club',w*.78,h*.31,h*.29);if(courtId==='rooftop')card('club',w*.22,h*.26,h*.20);
     const corners=[project(-5.5,-10),project(5.5,-10),project(5.5,10),project(-5.5,10)];ctx.beginPath();corners.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=night?'#526e70':'#92a769';ctx.fill();if(delivery.grass==='delivered'){ctx.save();ctx.clip();const lawn=ctx.createPattern(pictures.grass,'repeat');lawn?.setTransform(new DOMMatrix([.14,0,0,.14,0,0]));ctx.globalAlpha=night?.17:.30;ctx.fillStyle=lawn;ctx.fillRect(0,0,w,h);ctx.restore();}ctx.lineWidth=3;ctx.strokeStyle='#fff5da';ctx.stroke();
     const line=(ax,az,bx,bz)=>{const a=project(ax,az),b=project(bx,bz);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();};line(-5.5,-3.7,5.5,-3.7);line(-5.5,3.7,5.5,3.7);line(0,-3.7,0,3.7);
@@ -228,6 +243,12 @@ function makeCanvasCourt(mount,difficulty,courtId='meadow',reduced=false) {
     const ballVisible=!['point','complete'].includes(engine.mode==='targets'?engine.targetPhase:engine.phase),b=engine.ball||contactPoint(engine.player,'back','ready',0,0);
     const ballPoint=point=>{const p=project(point.x,point.z);return{x:p.x,y:p.y-point.y*h*(.045+p.t*.06)};};
     const marker=(x,z,radius)=>{const p=project(x,z);for(const[color,width]of[['#243e50',6],['#fff6ce',3]]){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.ellipse(p.x,p.y,radius,radius*.3,0,0,Math.PI*2);ctx.stroke();}};
+    const bounceAge=at-(engine.lastBounce?.time??-1);
+    if (bounceAge>=0&&bounceAge<.33) {
+      const p=project(engine.lastBounce.x,engine.lastBounce.z);
+      ctx.globalAlpha=1-bounceAge/.33;ctx.strokeStyle='#ffe189';ctx.lineWidth=3;
+      ctx.beginPath();ctx.ellipse(p.x,p.y,reduced?16:12+40*bounceAge,5,0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
+    }
     if(engine.aim!=null&&ballVisible)marker(engine.aimX??rallyLaneX(engine.aim),engine.aimZ??-7.1,20);
     if(engine.ball?.direction==='near'&&!engine.soft)marker(engine.ball.to.x,engine.ball.to.z,23);
     if(ballVisible){const p=project(b.x,b.z);ctx.fillStyle='rgba(22,38,35,.42)';ctx.beginPath();ctx.ellipse(p.x,p.y,Math.max(5,h*.009)*(1+b.y*.08),Math.max(2,h*.003),0,0,Math.PI*2);ctx.fill();}
@@ -237,8 +258,17 @@ function makeCanvasCourt(mount,difficulty,courtId='meadow',reduced=false) {
       const p=project(actor.x,actor.z),pose=rallyActorPose({near:direction==='back',ball:engine.ball,swing,style,moving,phase:engine.mode==='targets'?engine.targetPhase:engine.phase,opponentPhase:engine.opponentMotor.phase}),{action,phase}=pose;
       if(direction==='back'){const pose=physicalPalFrame(theme.id,at,moving,{direction,action,phase}),delivered=physicalPalArtDelivery(theme.id);palAction=delivered[pose.kind]==='delivered'?pose.action:delivered.locomotion==='delivered'?'idle':'unavailable';palFrame=`${delivered[pose.kind]==='delivered'?pose.kind:'locomotion'}:${pose.index}`;}
       ctx.fillStyle='rgba(22,38,35,.28)';ctx.beginPath();ctx.ellipse(p.x,p.y,height*.30,height*.07,0,0,Math.PI*2);ctx.fill();
-      if(!drawPhysicalPalArt(ctx,{world:theme.id,time:at,moving,direction,action,phase,x:p.x,y:p.y,height})){palDelivered=false;ctx.fillStyle=theme.id==='dino'?'#df863a':theme.id==='moonwood'?'#577743':'#ffdf6e';ctx.beginPath();ctx.ellipse(p.x,p.y-height*.4,height*.26,height*.40,0,0,Math.PI*2);ctx.fill();}
-      const grip=physicalPalFrame(theme.id,at,moving,{direction,action,phase}).rightHand,scale=height/2.2,gx=p.x+grip[0]*scale,gy=p.y-grip[1]*scale,sign=grip[0]<0?-1:1;
+      let palm;
+      if (!drawPhysicalPalArt(ctx,{world:theme.id,time:at,moving,direction,action,phase,x:p.x,y:p.y,height})) {
+        palDelivered = false;
+        if (theme.id === 'meadow') {
+          const recovery = drawPhysicalPalFallback(ctx, { world: theme.id, x: p.x, y: p.y, height, moving, direction, action, time: at * 8 });
+          palm = direction === 'back' ? recovery.handSockets.leftHand : recovery.handSockets.rightHand;
+        } else {
+          ctx.fillStyle=theme.id==='dino'?'#df863a':'#577743';ctx.beginPath();ctx.ellipse(p.x,p.y-height*.4,height*.26,height*.40,0,0,Math.PI*2);ctx.fill();
+        }
+      }
+      const grip=physicalPalCanvasFrame(theme.id,at,moving,{direction,action,phase}).rightHand,scale=height/2.2,gx=palm?.x??p.x+grip[0]*scale,gy=palm?.y??p.y-grip[1]*scale,sign=grip[0]<0?-1:1;
       ctx.save();ctx.translate(gx,gy);ctx.rotate(-sign*rallyRacketRotation(swing,direction==='back',pose));ctx.strokeStyle='#3677bc';ctx.lineWidth=Math.max(3,height*.022);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(sign*scale*.5,0);ctx.stroke();ctx.beginPath();ctx.ellipse(sign*scale*.77,0,scale*.44,scale*.55,0,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#fff5da';ctx.lineWidth=1;for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(sign*scale*.77-scale*.26,i*scale*.11);ctx.lineTo(sign*scale*.77+scale*.26,i*scale*.11);ctx.stroke();}ctx.restore();
     }
     if(ballVisible){const p=ballPoint(b);ctx.fillStyle='#fff6ce';ctx.strokeStyle='#243e50';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(p.x,p.y,Math.max(5,h*.008),0,Math.PI*2);ctx.fill();ctx.stroke();}
@@ -284,6 +314,7 @@ export default function RallyPalsGame({ gameToolsHost, difficulty='easy',session
     const item=()=>rounds[state.index];
     const publish=(next=state)=>{state=next;if(state.saveError)simulationRemainder=0;if(!disposed)setGame({...state});};
     const snapshot=()=>({gameId:'rally-pals',index:state.index,cursor:state.cursor,phase:state.phase,roundId:state.roundId,
+      partner:rallyPartner(state),crowdOpacity:rallyCrowdOpacity(physics.ball),bounce:physics.lastBounce?{...physics.lastBounce}:null,
       cueId:item().id,court:state.court,choices:state.mode==='targets'?['left','middle','right']:[...item().choices],mode:state.mode,world:theme.id,hero:theme.hero,targetPhase:physics.targetPhase,targetHits:state.targetHits,targetShots:state.targetShots,aim:state.aim,aimX:state.aimX,aimZ:state.aimZ,wrong:state.wrong,delivery:state.delivery,pictureDelivery:state.pictureDelivery,
       supportReasons:[...state.supportReasons],renderer:rendererMode,paused:enginePaused,assisted:state.assisted,rallyPause:state.rallyPause,
       player:{...physics.player},opponent:{...physics.opponent},ball:physics.ball?{x:physics.ball.x,y:physics.ball.y,z:physics.ball.z,from:{...physics.ball.from},to:{...physics.ball.to},startHeight:physics.ball.startHeight,time:physics.ball.time,direction:physics.ball.direction,lob:physics.ball.lob,duration:physics.ball.duration}:null,lastContact:physics.lastContact?{...physics.lastContact}:null,
@@ -317,7 +348,7 @@ export default function RallyPalsGame({ gameToolsHost, difficulty='easy',session
       effect('point',winner==='player'?playStarChime:playTapSound);
       if(state.mode==='targets'){physics.targetPhase='point';publish({...state,bestRally:Math.max(state.bestRally,physics.rally),message:'Great target rally! Aim again when you are ready.'});persist();return;}
       publish({...state,phase:'point',matchPoints:state.matchPoints+(winner==='player'?1:0),bestRally:Math.max(state.bestRally,physics.rally),
-        message:winner==='player'?`Point for ${theme.hero}! Nice shot.`:'Rally complete! Your sound point is safe.'});persist(true);
+        message:rallyPartner(state).steady?'Three returns together!':winner==='player'?`Point for ${theme.hero}! Nice shot.`:'Rally complete! Your sound point is safe.'});persist(true);
     };
     const nextPoint=()=>{
       if(state.saveError)return;
@@ -332,7 +363,7 @@ export default function RallyPalsGame({ gameToolsHost, difficulty='easy',session
       physics.ball=null;physics.rally=0;physics.flightCount=0;physics.player={x:0,z:7.4};physics.opponent={x:0,z:-7.4};physics.aim=null;physics.aimX=null;physics.aimZ=-7.1;
       physics.opponentMotor=newRallyOpponentState();
       publish({...state,index,cursor:index,roundId:rounds[index].roundId,phase:'serve',aim:null,aimX:null,aimZ:-7.1,wrong:0,delivery:'pending',pictureDelivery:'pending',
-        visualModel:false,supportReasons:[],message:'New sound. Aim, then serve when you are ready.'});
+        visualModel:false,supportReasons:[],message:rallyPartner(state).pairs?'Swap players. Listen for the next sound.':'New sound. Aim, then serve when you are ready.'});
       scene?.updateChoices(item().choices);persist(true);handlers.current.onProgressUpdate?.(state.evidence.completions.length,rounds.length);prompt();
     };
     const aim=lane=>{noteInput();if(enginePaused||state.saveError||state.phase==='complete')return;if(!Number.isInteger(lane)||lane<0||lane>2)return;physics.aim=lane;physics.aimX=rallyLaneX(lane);physics.aimZ=-7.1;publish({...state,aim:lane,aimX:physics.aimX,aimZ:physics.aimZ});persist();};
@@ -344,7 +375,10 @@ export default function RallyPalsGame({ gameToolsHost, difficulty='easy',session
       const origin=scene?.contactPoint?.(actor,near?'back':'front',lob?'lob':'forehand')||{...actor,y:1.35};
       physics.lastContact={...origin,actor:near?'player':'opponent',style:lob?'lob':'forehand',elapsedSeconds:gameTime,renderer:rendererMode};
       if(!soft)effect('contact',lob?playWhoosh:playPopSound);
-      return rallyShot({x:origin.x,z:origin.z},to,{lob,soft,startHeight:origin.y});
+      const steady=!near&&rallyPartner(state).steady;
+      const shot=rallyShot({x:origin.x,z:origin.z},steady?{x:0,z:7.5}:to,{lob,soft,startHeight:origin.y});
+      if(steady) shot.duration=2.7;
+      return shot;
     };
     const swing=lob=>{
       noteInput();
@@ -361,7 +395,7 @@ export default function RallyPalsGame({ gameToolsHost, difficulty='easy',session
         if(state.aim===null){publish({...state,message:'Choose where to aim first.'});return;}
         const selected=item().choices[state.aim];
         const result=commitRallyPalsAim(state.evidence,item(),selected,{delivery:state.delivery,pictureDelivery:state.pictureDelivery,
-          supportReasons:state.supportReasons,visualModel:state.visualModel,motorAssist:state.assisted});
+          supportReasons:rallyPartner(state).pairs?[...state.supportReasons,'shared-court']:state.supportReasons,visualModel:state.visualModel,motorAssist:state.assisted});
         if(result.ignored)return;
         publish({...state,evidence:result.evidence,score:state.score+result.awarded,wrong:state.wrong+(result.correct?0:1),
           phase:result.correct?'rally':'serve',supportReasons:result.correct?state.supportReasons:[...new Set([...state.supportReasons,'sound-contrast',...(state.wrong+1>=2?['partial-hint']:[])])],
@@ -399,7 +433,20 @@ export default function RallyPalsGame({ gameToolsHost, difficulty='easy',session
       if(mode!=='targets'&&state.phase==='rally'){physics.rivalStyle='lob';physics.rivalSwing=10/3;physics.ball=strike(false,{x:physics.player.x,z:7.7},{lob:true});}
       if(mode!=='targets')prompt();
     };
-    const selectPlay=value=>{const [mode,id]=value.includes(':')?value.split(':'):['match',value];changeMode(mode);if(id!==state.court)changeCourt(id);};
+    const selectPlay=value=>{
+      if(enginePaused||state.saveError||state.phase==='complete') return;
+      const [play,id]=value.includes(':')?value.split(':'):['match',value];
+      const coop=['coop','steady','first','second'].includes(play);
+      if(coop) publish({...state,partner:play});
+      changeMode(coop?'coop':play);
+      if(coop) {
+        const {goal,pairs,player}=rallyPartner(state);
+        const intro=pairs?'Player '+player+' serves. Swap on the next sound.':'Slow returns to the middle.';
+        publish({...state,message:play==='coop'?'Build a six-return rally together.':intro+' Try '+goal+' returns.'});
+        persist();
+      }
+      if(id!==state.court)changeCourt(id);
+    };
     const changeCourt=id=>{
       if(!RALLY_PALS_COURTS.some(court=>court.id===id)||userPaused||hidden)return;
       publish({...state,court:id});persist();buildScene();
@@ -446,10 +493,11 @@ export default function RallyPalsGame({ gameToolsHost, difficulty='easy',session
           // Hold only ordinary return flight near contact; no reading deadline.
           const heldReturn=near&&state.rallyPause&&!physics.soft&&physics.ball.z>5.8;
           if(!heldReturn)physics.ball=stepRallyShot(physics.ball,dt);
+          if(physics.ball.landed&&!heldReturn)physics.lastBounce={x:physics.ball.x,z:physics.ball.z,time:gameTime};
           if(physics.soft&&physics.ball.landed){returnToServe();}
           else if(!physics.soft&&!near&&physics.ball.landed){
             if(state.mode==='targets'){const hit=Math.abs(physics.ball.x-physics.targetX)<1.25;publish({...state,targetShots:Math.min(10000,state.targetShots+1),targetHits:Math.min(10000,state.targetHits+(hit?1:0)),message:hit?'Target hit!':'Try aiming closer to the golden ring.'});physics.targetX=chooseOpponentReturn(sessionSeed,state.index,state.targetShots).x;persist();}
-            const goal=state.mode==='coop'?6:state.mode==='targets'?5:item().returnsGoal;
+            const goal=state.mode==='coop'?rallyPartner(state).goal:state.mode==='targets'?5:item().returnsGoal;
             if(physics.rally>=goal||(state.mode==='match'&&Math.abs(physics.opponent.x-physics.ball.x)>1.8)){point('player');}
             else {physics.rivalSwing=10/3;const destination=state.mode==='coop'?{x:Math.max(-4.2,Math.min(4.2,physics.player.x+(physics.flightCount%2?-.65:.65))),z:7.7}:chooseOpponentReturn(sessionSeed,state.index,physics.flightCount);const lob=state.mode==='coop'||item().opponentStyle==='lob'&&physics.flightCount%2===1;physics.rivalStyle=lob?'lob':'forehand';physics.ball=strike(false,destination,{lob});}
           }else if(!physics.soft&&near){
@@ -517,6 +565,7 @@ export default function RallyPalsGame({ gameToolsHost, difficulty='easy',session
     onLostPointerCapture={event=>controllerRef.current?.releaseHeld(`pointer-${event.pointerId}`)}
     onKeyDown={event=>{if([' ','Enter'].includes(event.key)){event.preventDefault();controllerRef.current?.beginHeld(direction,`button-${direction}`);}}}
     onKeyUp={()=>controllerRef.current?.releaseHeld(`button-${direction}`)} onBlur={()=>controllerRef.current?.releaseHeld(`button-${direction}`)}><Icon size={28} weight="bold"/></button>;
+  const partner=rallyPartner(game);
   const supportButtons = <>
     <button type="button" aria-pressed={game.assisted} onClick={()=>controllerRef.current?.toggleAssist()}><HandPalm size={19}/><span>Footwork {game.assisted?'on':'off'}</span></button>
     <button type="button" aria-pressed={game.rallyPause} onClick={()=>controllerRef.current?.toggleHold()}><HandPalm size={19}/><span>Rally Hold</span></button>
@@ -528,12 +577,12 @@ export default function RallyPalsGame({ gameToolsHost, difficulty='easy',session
       controllerRef.current?.aimAt((event.clientX-rect.left)/rect.width,(event.clientY-rect.top)/rect.height);
     }}/>
     <div className="rally-pals-topline">
-      <label className="rally-pals-court-label"><span>Play</span><select aria-label="Game mode and tennis court" value={game.mode==='match'?game.court:`${game.mode}:${game.court}`} onChange={event=>controllerRef.current?.selectPlay(event.target.value)}>{[ ['match','Match'],['coop','Co-op'],['targets','Targets'] ].flatMap(([mode,label])=>RALLY_PALS_COURTS.map(court=><option key={`${mode}:${court.id}`} value={mode==='match'?court.id:`${mode}:${court.id}`}>{label} · {courtTitle(court,difficulty).replace(' Court','').replace(' Garden','')}</option>))}</select></label>
+      <label className="rally-pals-court-label"><span>Play</span><select aria-label="Game mode and tennis court" value={game.mode==='match'?game.court:game.mode==='coop'?(game.partner||'coop')+':'+game.court:`${game.mode}:${game.court}`} onChange={event=>controllerRef.current?.selectPlay(event.target.value)}>{[ ['match','Match'],['coop','Co-op'],['steady','Slow rally'],['first','P1 first'],['second','P2 first'],['targets','Targets'] ].flatMap(([mode,label])=>RALLY_PALS_COURTS.map(court=><option key={`${mode}:${court.id}`} value={mode==='match'?court.id:`${mode}:${court.id}`}>{label} · {courtTitle(court,difficulty).replace(' Court','').replace(' Garden','')}</option>))}</select></label>
       <div className="rally-pals-match" aria-label="Tennis score">{game.mode==='targets'?'Hits':game.mode==='coop'?'Team':'Points'} <strong>{game.mode==='targets'?game.targetHits:game.matchPoints}</strong> · Rally <strong>{view.rally}</strong> · Best <strong>{game.bestRally}</strong></div>
     </div>
     <div className="rally-pals-cue">
       <div className="rally-pals-picture">{game.mode!=='targets'&&round.image&&game.pictureDelivery!=='unavailable'?<img ref={cueImageRef} key={round.id} src={round.image} alt="Picture cue" draggable="false" onLoad={()=>controllerRef.current?.picture(round.id,'delivered')} onError={()=>controllerRef.current?.picture(round.id,'unavailable')}/>:<TennisBall aria-hidden="true" size={46}/>}</div>
-      <div className="rally-pals-cue-copy"><strong>{game.mode==='targets'?'Aim at the golden target.':round.cue}</strong><span>{game.mode==='targets'?`${game.targetShots} shots · Tennis practice`:game.phase==='rally'?'Keep the rally going!':`Sound point ${game.index+1} / ${rounds.length}`}</span>
+      <div className="rally-pals-cue-copy"><strong>{game.mode==='targets'?'Aim at the golden target.':round.cue}</strong><span>{game.mode==='targets'?`${game.targetShots} shots · Tennis practice`:partner.steady?(partner.pairs?'Player '+partner.player+' · ':'')+(game.phase==='rally'?view.rally+' / 3 returns':'Aim and serve'):game.phase==='rally'?'Keep the rally going!':`Sound point ${game.index+1} / ${rounds.length}`}</span>
         {game.mode!=='targets'&&game.visualModel&&<span className="rally-pals-visual-model" aria-label="Supported visual sound model">Match: <b>{round.expected}</b></span>}
         {game.mode!=='targets'&&hint&&<span className="rally-pals-hint">Hint: <b>{hint}</b></span>}
       </div>

@@ -1,3 +1,4 @@
+import { GardenEncore } from "./ValleyEncore.jsx";
 import { AdventureGame } from "./AdventureGame.jsx";
 import { useMemo, useState } from "react";
 import { getChildWordAsset } from "../../../../data/childAssets.js";
@@ -19,6 +20,9 @@ function Flower({ grown, kind = "sunflower" }) {
 
 function gardenClue(word) {
   return ({
+    rope: "A thick cord", rode: "Went by bike", song: "Music with words", sing: "Use your voice",
+    spot: "A small mark", spit: "Water in your mouth", chin: "Below your mouth", roof: "Top of a house", room: "Part of a house",
+    pound: "Hit hard", sound: "What you hear", chick: "A baby bird", check: "Look carefully", trail: "A path",
     jet: "A fast plane", bat: "A flying animal", dot: "A tiny spot", cap: "Wear it",
     tap: "Water comes out", top: "It spins", tin: "Metal can", mug: "A cup", mat: "On the floor",
     fig: "A fruit", game: "Time to play",
@@ -53,6 +57,7 @@ function GardenBed({ rounds, state, isSoundEnabled }) {
   const wrong = !solved && seeds.includes(wrongLetter) && wrongLetter !== round.word[round.changeIndex]
     ? `You picked ${wrongLetter}. Keep ${keep}. Try ${round.changeIndex === 0 ? "the first sound" : "letter " + (round.changeIndex + 1)} again.` : "";
   const comparison = wrong && (wrongLetter === round.sourceWord[round.changeIndex] ? round.sourceWord : round.contrastWord);
+  const prior = comparison || round.sourceWord;
   function plant(letter) {
     if (state.paused || solved) return;
     if (letter !== round.word[round.changeIndex]) {
@@ -70,12 +75,12 @@ function GardenBed({ rounds, state, isSoundEnabled }) {
     </header>
     <div className="pb-world">
       <div className="pb-garden-guide"><img src={CAST.woolly.heroSprite || CAST.woolly.sprite} alt={CAST.woolly.name} draggable="false" /></div>
-      <div className={`pb-garden-pictures${comparison && !solved ? " has-comparison" : ""}`}>
-        {comparison && !solved && <div className="pb-garden-choice">
-          <span>You made</span>
-          {getChildWordAsset(comparison)?.image ? <WordPicture key={comparison} word={comparison} /> : <small>{gardenClue(comparison)}</small>}
-          <strong>{comparison}</strong>
-        </div>}
+      <div className="pb-garden-pictures has-comparison">
+        <div className="pb-garden-choice">
+          <span>{comparison ? "You made" : "Before"}</span>
+          {getChildWordAsset(prior)?.image ? <WordPicture key={prior} word={prior} /> : <small>{gardenClue(prior)}</small>}
+          <strong>{prior}</strong>
+        </div>
         <div className="pb-garden-goal"><span>{!solved ? gardenClue(round.word) : "Grown"}</span><WordPicture key={round.word} word={round.word} answerNeutral={!solved} />{solved && <strong>{round.word}</strong>}<PhonicsTargetHint word={round.word} mistakes={mistakes} solved={solved} /></div>
       </div>
       <div className="pb-word-bed">
@@ -95,5 +100,5 @@ export function LetterGardenStage(props) {
 }
 
 export default function LetterGarden(props) {
-  return <AdventureGame {...props} title="Letter Garden" mode="garden" stageComponents={{ garden: LetterGardenStage }} roundBuilders={{ garden: buildPhonicsGardenRounds }} />;
+  return <AdventureGame Review={GardenEncore} {...props} title="Letter Garden" mode="garden" stageComponents={{ garden: LetterGardenStage }} roundBuilders={{ garden: buildPhonicsGardenRounds }} />;
 }

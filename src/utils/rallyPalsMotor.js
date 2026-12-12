@@ -57,5 +57,22 @@ export function rallyActorPose({ near, ball, swing = 0, style = 'forehand', movi
 }
 
 export function rallyRacketRotation(swing, near, pose) {
-  return pose.stage === 'prepare' ? -.72 : -.3 + Math.sin(swing * .6) * (near ? .8 : .7);
+  if(pose.stage==='prepare') return -.72;
+  // The zero and contact orientations stay fixed at both racket sockets.
+  // Lead with the rim, fold the wrist through, then recover on the same beat.
+  const t=Math.max(0,Math.min(1,1-swing*.3));
+  return -.3+Math.sin(swing*.6)*(near ? .8 : .7)+Math.sin(2*Math.PI*t)*(1-t)*.75;
+
+}
+
+export function rallyPartner(state) {
+  const play=state.mode==='coop' ? state.partner : null;
+  const pairs=play==='first'||play==='second';
+  return {pairs, steady:pairs||play==='steady', player:pairs?1+((state.index+Number(play==='second'))%2):null,
+    goal:pairs||play==='steady'?3:6};
+}
+export function rallyCrowdOpacity(ball) {
+  if(!ball || ball.soft) return 1;
+  const fraction=Math.min(1,Math.abs(ball.z)/4);
+  return .24+.76*fraction*fraction*(3-2*fraction);
 }

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import LearningPracticeTask from "../../phonics/LearningPracticeTask.jsx";
+import { ParadeEncore } from "./ValleyEncore.jsx";
 import { ArcadePracticeGame } from "./ArcadePracticeGame.jsx";
 import { CAST } from "../../../../features/soundSeekers/v3/content/cast.js";
 import { gameRandom } from "../../../../utils/gameReplay.js";
@@ -16,7 +17,7 @@ import "./phonics-recognition-overhaul.css";
 
 const wordForm = word => word === "i" ? "I" : word;
 
-export function FestivalWordStage({ state, round, setRound, correct, miss,
+export function FestivalWordStage({ scene, state, round, setRound, correct, miss,
   finish, isSoundEnabled, totalRounds, schedule, recordFirstResponse, paused, resume, onSnapshot, onAcceptStage, discovered = [], modelFirst = false }) {
   const { begin: holdResult, waitFor: ownReplay } = useLearningResult(paused);
   const target = wordForm(state.words[round]);
@@ -117,11 +118,13 @@ export function FestivalWordStage({ state, round, setRound, correct, miss,
   useResumeTransition(resume?.popped && !uncreditedAcceptance || recoverNative && popped,
     () => round + 1 >= totalRounds ? finish(correct) : setRound(round + 1), schedule, LEARNING_PACE.word);
 
+  const float = ["Boat", "Train", "Crown"][scene.helper];
   return <section className={`pr-game pr-pop pp-play${recovery ? " is-learning" : ""}${paused || still || keyboardFocus ? " pr-paused" : ""}`} data-engine-paused={Boolean(paused)} data-phonics-mode="target" aria-label="Pop the Word balloon festival">
     <header className="pr-objective">
       <div><strong>{recovery ? freshTurn ? "Try a new word" : "Learn with Chompy" : spokenCueAvailable ? "Pop the word you hear" : <>Match <b>{target}</b></>}</strong><span>{recovery ? freshTurn ? "Listen or read, then choose." : lessonPhase === "finish_teaching" ? "Match this word to finish together." : "Match the example, then try a fresh word." : "Tap a balloon to help Chompy’s festival."}</span></div>
-      <span className="pr-count">{correct}/{totalRounds}<small>balloons popped</small></span>
+      <span className="pr-count">{correct}/{totalRounds}<small>balloons</small></span>
       {!recovery && <><button type="button" className="pr-replay" disabled={!canHear || paused} aria-label="Hear target" onClick={() => ownReplay(replay())}>♪<small>Hear</small></button>
+        <button type="button" className="pr-float-choice" aria-label={`Change float, now ${float}`} disabled={paused || popped} onClick={() => scene.setHelper((scene.helper + 1) % 3)}>{float} ↻</button>
         <button type="button" className="pr-motion" aria-pressed={still} disabled={paused} onClick={() => setStill(value => !value)}>{still ? "Move" : "Still"}</button></>}
     </header>
     {nativeSaveFailed && <div className="pr-feedback" role="alert"><p>Your answer is kept here. Retry saving before continuing.</p>
@@ -168,6 +171,10 @@ export function FestivalWordStage({ state, round, setRound, correct, miss,
           {popped && word === target && <span className="pr-pop-check" aria-hidden="true">✓</span>}
         </button>)}
       </div>}
+      {!recovery && <div className={`pr-float pr-float-${scene.helper}${popped && (round + 1) % 4 === 0 ? " is-rising" : ""}`} aria-label={`${float} float, ${correct} balloons`}>
+        {Array.from({length:correct}, (_, i) => <i key={i} style={{ "--x": (i * 3 % 8) * 10 + "%", "--y": Math.floor(i / 8) * 12 + "%", "--hue": (i * 113) % 360 }} />)}
+        <svg aria-hidden="true" viewBox="0 0 150 65"><path d={["M5 28H145L126 58H26ZM72 7L117 23H72Z","M12 51V5H57V29H105V14H124V29H137V51ZM19 54H45V63H19ZM98 54H126V63H98Z","M9 10L43 31L75 3L107 31L141 10L128 57H22Z"][scene.helper]} fill="#ffc451" stroke="#683914" strokeWidth="4" strokeLinejoin="round" /></svg>
+      </div>}
       <div className={`pr-chompy${popped ? " is-cheering" : ""}`} aria-hidden="true"><img src={CAST.chompy.heroSprite} alt="" onError={event => { event.currentTarget.hidden = true; }} /><span /></div>
       <div className="pr-festival-stall" aria-label="Your festival word tickets">
         {discovered.length ? discovered.slice(-5).map(item => <span key={item.id}>{item.sentence}<i aria-hidden="true">✓</i></span>)
@@ -183,5 +190,5 @@ export function FestivalWordStage({ state, round, setRound, correct, miss,
 
 const stages = { target: FestivalWordStage };
 export default function PopTheWord(props) {
-  return <ArcadePracticeGame {...props} title="Pop the Word" mode="target" stageComponents={stages} />;
+  return <ArcadePracticeGame Review={ParadeEncore} {...props} title="Pop the Word" mode="target" stageComponents={stages} />;
 }

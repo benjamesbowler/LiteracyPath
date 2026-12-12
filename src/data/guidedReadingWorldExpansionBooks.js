@@ -38,7 +38,7 @@ const SERIES = Object.freeze({
       woolly: "MEADOW-WOOLLY — cream-yellow lamb with natural wool silhouette; gentle, patient and steady.",
       shy: "MEADOW-SHY — small gray mouse with rounded ears and tail; quiet, cautious and observant.",
       cuddly: "MEADOW-CUDDLY — orange cat with visible whiskers and cat tail; warm, enthusiastic and affectionate.",
-      bouncy: "MEADOW-BOUNCY — yellow woolly lamb with two coil-spring legs and two visible feet; energetic and optimistic; never a dinosaur.",
+      bouncy: "MEADOW-BOUNCY — yellow lamb, two woolly arms and two separate spring legs, each ending in one cloven hoof. Four limbs total. Energetic and optimistic.",
       tiny: "MEADOW-TINY — very small gray field mouse and the smallest recurring Meadow character; resourceful and willing.",
       brave: "MEADOW-BRAVE — small yellow chick, smaller than Clucky and Woolly; bold, curious and action-first.",
       grumpy: "MEADOW-GRUMPY — short stocky dark-brown goat with two straight slim tan horns angled backward, white muzzle, small white chin beard, white chest patch, white tail tip and black hooves; compact quadruped body, gruff face and stable scale; values quiet, privacy and direct boundaries; never the retired curled-horn ram model and never a pig.",

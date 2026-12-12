@@ -12,7 +12,9 @@ import {
   appearanceSignature,
   createCharacterAppearance
 } from "./characterCustomization.js";
-import { SOUND_SEEKERS_VISUAL_TOKENS } from "./visualTokens.js";
+import { CAST } from "../v3/content/cast.js";
+import { withRepairedImageVersion } from "../../../utils/repairedImageVersion.js";
+import { SOUND_SEEKERS_VISUAL_TOKENS, SOUND_SEEKERS_V3_PALETTE as LAMB } from "./visualTokens.js";
 import "./visual-system.css";
 
 const VISUAL_BY_CHARACTER_ID = new Map([
@@ -75,6 +77,92 @@ function MaterialMarks({ materialId }) {
     <g data-character-material-marks={materialId}>
       <path className="sound-seekers-character__body-shade" d="M 18 -54 Q 49 -21 35 34 Q 27 55 5 59 Q 24 21 18 -54 Z" />
       <path className="sound-seekers-character__material-mark" d={texturePath} />
+    </g>
+  );
+}
+
+// Bouncy is a lamb with two spring legs. The pose's contact anchor can be
+// a hand (repair, contact), so the ground plane must be independent of it.
+function lambPose({ torso, leftArm }, held, pose) {
+  const ground = 278;
+  const shoulderY = torso.y - 23;
+  const rightHand = {
+    x: Math.max(torso.x + 56, Math.min(201, held.x + 9)),
+    y: Math.min(torso.y + 7, Math.max(103, held.y - 10))
+  };
+  const lift = Math.min(118, Math.abs(leftArm.shoulder) + 23) * Math.PI / 180;
+  return {
+    ground,
+    soleY: pose === "celebrate" ? ground - 10 : ground,
+    leftHand: { x: torso.x - 36 - Math.sin(lift) * 50, y: shoulderY + Math.cos(lift) * 50 },
+    rightHand,
+    lantern: { x: rightHand.x, y: rightHand.y + 20, rotate: 0 }
+  };
+}
+
+function LambArm({ side, torso, hand }) {
+  const x = torso.x + (side === "left" ? -36 : 36);
+  const y = torso.y - 23;
+  const dx = hand.x - x, dy = hand.y - y;
+  const angle = Math.atan2(-dx, dy) * 180 / Math.PI;
+  const length = Math.hypot(dx, dy);
+  return (
+    <g data-shaped-limb={`${side}-arm`} data-limb-shape="wool" transform={`translate(${x} ${y}) rotate(${angle})`}
+      stroke={LAMB.ink} strokeWidth="3" strokeLinejoin="round">
+      <g transform={`scale(1 ${length / 50})`}>
+        <path fill={LAMB.gold} d="M -12 7 C -17 -12 14 -14 12 6 Q 20 14 13 24 Q 17 35 10 43 Q 0 51 -10 43 Q -18 34 -13 24 Q -21 13 -12 7 Z" />
+        <path fill="none" stroke={LAMB.cream} strokeLinecap="round" d="M -8 10 C -14 24 5 26 3 16 Q 0 10 -4 14" />
+      </g>
+      <g data-lamb-hand={side} transform={`translate(0 ${length})`}>
+        <path fill={LAMB["ink-soft"]} d="M -11 -7 Q 0 -13 11 -7 Q 15 10 4 11 L 0 8 L -4 11 Q -15 10 -11 -7 Z" />
+      </g>
+    </g>
+  );
+}
+
+function LambLeg({ side, torso, transform, soleY }) {
+  const sign = side === "left" ? -1 : 1;
+  const x = torso.x + sign * 19, y = torso.y + 32;
+  const offset = -transform.hip * .15;
+  const length = soleY - y - 10;
+  // Two cubic halves per turn, drawn as one continuous wire into the hoof.
+  let wire = "M 0 0";
+  for (let i = 0; i < 5; i += 1) {
+    const dx = offset / 10, dy = length / 10;
+    wire += ` c 14 -5 14 ${dy - 5} ${dx} ${dy} c -14 5 -14 ${dy + 5} ${dx} ${dy}`;
+  }
+  return (
+    <g data-shaped-limb={`${side}-leg`} data-limb-shape="spring" transform={`translate(${x} ${y})`}>
+      <g fill="none" strokeLinecap="round">
+        <path d={wire} stroke={LAMB.ink} strokeWidth="7" />
+        <path d={wire} stroke="var(--ss-token-light-star)" strokeWidth="4" />
+      </g>
+      <path data-lamb-foot={side} transform={`translate(${offset} ${length}) scale(${sign} 1)`}
+        d="M -11 -5 Q -1 -11 11 -6 C 17 -4 21 6 14 9 H -9 Q -14 9 -11 -5 Z"
+        stroke={LAMB.ink} strokeWidth="3" fill={LAMB["ink-soft"]} />
+    </g>
+  );
+}
+
+function LambBody() {
+  return (
+    <g stroke={LAMB.ink} strokeWidth="4" strokeLinejoin="round">
+      <path fill={LAMB.gold} d="M -34 -40 Q -25 -66 0 -58 Q 25 -66 34 -40 Q 53 -36 46 -15 Q 59 -3 48 10 Q 54 30 34 32 Q 29 47 13 42 Q 0 54 -13 42 Q -29 47 -34 32 Q -54 30 -48 10 Q -59 -3 -46 -15 Q -53 -36 -34 -40 Z" />
+      <path fill="none" stroke={LAMB.cream} strokeLinecap="round" d="M -27 -3 C -40 20 -3 26 -7 7 Q -11 -4 -20 4 M 18 15 Q 26 7 32 18 M -6 28 Q 1 23 7 28" />
+      <g data-feature-family="garment" data-feature-id="feature-red-scarf" fill={LAMB.berry}>
+        <path d="M -35 -52 Q -3 -44 35 -52 L 29 -33 Q 0 -23 -29 -33 Z" />
+        <path d="M 12 -34 Q 26 -34 34 -4 L 18 -6 Z" />
+      </g>
+    </g>
+  );
+}
+
+function LambCrown() {
+  return (
+    <g data-feature-family="headwear" data-feature-id="feature-wool-crown">
+      <path stroke={LAMB.ink} strokeWidth="4" fill={LAMB.gold} d="M -42 -14 Q -65 -26 -46 -38 Q -46 -54 -28 -49 Q -17 -63 -4 -53 Q 14 -63 23 -50 Q 43 -54 45 -39 Q 65 -32 43 -15 Q 34 -9 27 -25 Q 16 -21 8 -29 Q -6 -20 -15 -29 Q -26 -23 -34 -28 Z" />
+      <path fill="none" stroke={LAMB.cream} strokeWidth="4" strokeLinecap="round" d="M -16 -45 C -22 -29 9 -28 6 -42 Q 2 -49 -6 -42" />
+      <path fill={LAMB["ink-soft"]} d="M -8 4 Q 0 0 8 4 Q 0 14 -8 4 Z" />
     </g>
   );
 }
@@ -170,19 +258,21 @@ function Face({ face }) {
   );
 }
 
-function HeadSilhouette({ artProfile }) {
+function HeadSilhouette({ artProfile, lamb }) {
   return (
-    <g data-authored-silhouette="">
+    <g data-authored-silhouette="" data-feature-id={lamb ? "feature-lamb-ears" : undefined} data-feature-family={lamb ? "silhouette" : undefined}>
       {artProfile.silhouetteGeometry.accentPaths.map((path, index) => (
         <path
           key={path}
           className="sound-seekers-character__silhouette-accent"
+          style={lamb ? { fill: LAMB["wood-light"], stroke: LAMB.ink } : undefined}
           d={path}
           data-silhouette-part={`authored-outline-${index + 1}`}
         />
       ))}
       <path
         className="sound-seekers-character__head-fill"
+        style={lamb ? { fill: LAMB.cream, stroke: LAMB.ink } : undefined}
         data-head-shape={artProfile.headShapeId}
         d={artProfile.silhouetteGeometry.headPath}
       />
@@ -380,7 +470,7 @@ const AUTHORED_CHARACTER_ASSETS = Object.freeze({
 });
 
 function authoredCharacterAsset(characterId, bodyShapeId) {
-  if (characterId === "Bouncy") return AUTHORED_CHARACTER_ASSETS.muddy;
+  if (characterId === "Bouncy") return withRepairedImageVersion(CAST.bouncy.sprite);
   if (characterId === "Moss") return AUTHORED_CHARACTER_ASSETS.pip;
   if (characterId === "Tumble") return AUTHORED_CHARACTER_ASSETS.chompy;
   if (bodyShapeId === "body-shape-pebble") return AUTHORED_CHARACTER_ASSETS.muddy;
@@ -418,6 +508,12 @@ export function SoundSeekersCharacter({ characterId, pose, appearance, renderMod
   const accessories = normalizedAppearance?.accessories
     ?? DEFAULT_PLAYER_APPEARANCE.accessories;
   const { transforms, anchors, face, reducedReplacement } = poseRenderer;
+  const lamb = characterId === "Bouncy" ? lambPose(transforms, anchors.held, pose) : null;
+  // Leave room for the wool crown during the two highest poses.
+  const head = lamb ? { ...transforms.head, y: transforms.head.y + 6 } : transforms.head;
+  const shadow = lamb ? { x: transforms.torso.x, y: lamb.ground } : anchors.contact;
+  const LegShape = lamb ? LambLeg : Leg;
+  const ArmShape = lamb ? LambArm : Arm;
   const style = {
     ...TOKEN_STYLE,
     "--ss-character-palette": `var(--ss-token-${paletteTokenId})`
@@ -467,37 +563,44 @@ export function SoundSeekersCharacter({ characterId, pose, appearance, renderMod
           <g data-character-part="back-accessory">
             <Accessory accessoryId={accessories.back} slot="back" anchor={anchors.back} />
           </g>
-          <g data-character-part="contact-shadow" transform={`translate(${anchors.contact.x} ${anchors.contact.y})`}>
+          <g data-character-part="contact-shadow" transform={`translate(${shadow.x} ${shadow.y})`}>
             <ellipse className="sound-seekers-character__shadow" rx="43" ry="11" />
           </g>
           <g data-character-part="left-leg">
-            <Leg side="left" transform={transforms.leftLeg} torso={transforms.torso} limbShapeId={artProfile.limbShapeId} />
+            <LegShape soleY={lamb?.soleY} side="left" transform={transforms.leftLeg} torso={transforms.torso} limbShapeId={artProfile.limbShapeId} />
           </g>
           <g data-character-part="right-leg">
-            <Leg side="right" transform={transforms.rightLeg} torso={transforms.torso} limbShapeId={artProfile.limbShapeId} />
+            <LegShape soleY={lamb?.soleY} side="right" transform={transforms.rightLeg} torso={transforms.torso} limbShapeId={artProfile.limbShapeId} />
           </g>
           <g data-character-part="torso" data-body-shape-id={bodyShapeId} transform={svgTransform(transforms.torso)}>
-            <BodyShape bodyShapeId={bodyShapeId} />
-            <MaterialMarks materialId={artProfile.materialId} />
-            <path className="sound-seekers-character__belly-mark" d="M -25 20 Q 0 42 25 20" />
+            {lamb ? <LambBody /> : <>
+              <BodyShape bodyShapeId={bodyShapeId} />
+              <MaterialMarks materialId={artProfile.materialId} />
+              <path className="sound-seekers-character__belly-mark" d="M -25 20 Q 0 42 25 20" />
+            </>}
           </g>
           <g data-character-part="left-arm">
-            <Arm side="left" transform={transforms.leftArm} torso={transforms.torso} limbShapeId={artProfile.limbShapeId} />
+            <ArmShape hand={lamb?.leftHand} side="left" transform={transforms.leftArm} torso={transforms.torso} limbShapeId={artProfile.limbShapeId} />
           </g>
           <g data-character-part="right-arm">
-            <Arm side="right" transform={transforms.rightArm} torso={transforms.torso} limbShapeId={artProfile.limbShapeId} />
+            <ArmShape hand={lamb?.rightHand} side="right" transform={transforms.rightArm} torso={transforms.torso} limbShapeId={artProfile.limbShapeId} />
           </g>
-          <g data-character-part="head" transform={svgTransform(transforms.head)}>
-            <HeadSilhouette artProfile={artProfile} />
+          <g data-character-part="head" transform={svgTransform(head)}>
+            <HeadSilhouette artProfile={artProfile} lamb={lamb} />
+            {lamb && <LambCrown />}
           </g>
-          <g data-character-part="face" transform={svgTransform(transforms.head)}>
+          <g data-character-part="face" transform={svgTransform(head)}>
             <Face face={face} />
           </g>
           <g data-character-part="features">
-            <FeatureMarks featureIds={visual.featureIds} transforms={transforms} />
+            {!lamb && <FeatureMarks featureIds={visual.featureIds} transforms={transforms} />}
           </g>
           <g data-character-part="role-prop">
-            <RoleProp rolePropId={visual.rolePropId} anchor={anchors.held} />
+            {lamb ? (
+              <g transform={anchorTransform(lamb.lantern)}>
+                <g transform="scale(.63)"><RoleProp rolePropId={visual.rolePropId} anchor={{ x: 0, y: 0, rotate: 0 }} /></g>
+              </g>
+            ) : <RoleProp rolePropId={visual.rolePropId} anchor={anchors.held} />}
           </g>
           <g data-character-part="neck-accessory">
             <Accessory accessoryId={accessories.neck} slot="neck" anchor={anchors.neck} />

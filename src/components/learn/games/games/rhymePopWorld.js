@@ -118,6 +118,26 @@ export function createRhymePopWorld(canvas, { difficulty, onDelivery = () => {} 
       const scale = Math.max(width / venue.asset.width, height / venue.asset.height);
       ctx.drawImage(venue.image, (width - venue.asset.width * scale) / 2, (height - venue.asset.height * scale) / 2, venue.asset.width * scale, venue.asset.height * scale);
     }
+    // The windsock and bunting sit behind every word. Their motion carries
+    // no information about which balloons belong to this family.
+    const breeze = state.steadyAir || reducedMotion?.matches ? 0 : Math.sin(state.elapsed*1.5);
+    ctx.save(); ctx.translate(width*.08,height*.44);
+    ctx.strokeStyle='#7a4329';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,62);ctx.stroke();
+    ctx.scale(Math.min(1,width/640),Math.min(1,width/640));
+    ctx.rotate(state.steadyAir?1.38:.3+breeze*.22);
+    for(let n=0;n<5;n++){
+      ctx.fillStyle=n%2?'#fff6d2':'#db442e';
+      ctx.beginPath();ctx.moveTo(0,n-12);ctx.lineTo(15,n-11);ctx.lineTo(15,11-n);ctx.lineTo(0,12-n);ctx.fill();
+      ctx.translate(15,0);ctx.rotate(.11*breeze);
+    }
+    ctx.restore();
+    ctx.save();ctx.translate(width*.08,height*.44+18);ctx.lineWidth=2;ctx.strokeStyle='#735835';
+    ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-width*.04,18,-width*.08,-5);ctx.stroke();
+    for(let i=0;i<3;i++) {
+      ctx.save();ctx.translate(-(i+1)*width*.02,4);ctx.rotate(-breeze*.33);
+      ctx.fillStyle=['#ffc031','#2b959b','#de5944'][i];ctx.beginPath();ctx.moveTo(-6,0);ctx.lineTo(6,0);ctx.lineTo(0,15);ctx.fill();ctx.restore();
+    }
+    ctx.restore();
     // Decorative layers are independent of labels and correctness.
     if (kit) for (const side of [0, 1]) part(kit, 'rail', { x: side ? width - Math.min(180, width * .22) : 0, y: height - 54,
       width: Math.min(180, width * .22), height: 58 });

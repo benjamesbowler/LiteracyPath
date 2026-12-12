@@ -148,12 +148,23 @@ function pickContentIndex(words, rand, exclude = -1) {
   return candidates[Math.floor(rand() * candidates.length)].i;
 }
 
-export function buildTrain(difficulty, level, trainIndex, sessionSeed = 0) {
+// A three-train sequence holds the nouns constant, then the relationship.
+// Existing lines keep their exact train IDs and word order across upgrades.
+export function stationSequence(difficulty,seed,chapter) {
+  const turn=(seed+chapter)%3;
+  const animals=['dog','cat','pig'];
+  const a=animals[turn], b=animals[(turn+1)%3];
+  const prop=difficulty==='hard'?'box':chapter%2?'mat':'log';
+  const next=prop==='box'?'behind':'beside';
+  return ['The '+a+' is on the '+prop,'The '+a+' is '+next+' the '+prop,'The '+b+' is '+next+' the '+prop];
+}
+
+export function buildTrain(difficulty, level, trainIndex, sessionSeed = 0, station = null) {
   const bank = replayShuffle(BANK[difficulty] || BANK.easy, sessionSeed);
   // Rotate through the bank so no sentence repeats anywhere in a line:
   // level L train T -> bank[(L * TRAINS_PER_LEVEL + T)].
   const pick = bank[(level * TRAINS_PER_LEVEL + trainIndex) % bank.length];
-  const [text, endMark] = pick;
+  const [text, endMark] = station ? [station[trainIndex], "."] : pick;
   const words = text.split(" ");
   const rand = mulberry32(seedFrom(`${difficulty}:${level}:${trainIndex}:${text}${sessionSeed ? `:${sessionSeed}` : ""}`));
   const faults = faultsForLevel(difficulty, level);
@@ -209,8 +220,8 @@ export function buildTrain(difficulty, level, trainIndex, sessionSeed = 0) {
   return train;
 }
 
-export function buildLevel(difficulty, level, sessionSeed = 0) {
-  const trains = Array.from({ length: TRAINS_PER_LEVEL }, (_u, t) => buildTrain(difficulty, level, t, sessionSeed));
+export function buildLevel(difficulty, level, sessionSeed = 0, station = null) {
+  const trains = Array.from({ length: TRAINS_PER_LEVEL }, (_u, t) => buildTrain(difficulty, level, t, sessionSeed, station));
   return {
     difficulty,
     level,
@@ -222,13 +233,15 @@ export function buildLevel(difficulty, level, sessionSeed = 0) {
   };
 }
 
-export function buildLine(difficulty, sessionSeed = 0) {
-  return Array.from({ length: LEVELS_PER_LINE }, (_u, l) => buildLevel(difficulty, l, sessionSeed));
+export function buildLine(difficulty, sessionSeed = 0, stationChapter = null) {
+  const stage = difficulty==='easy' ? 5 : 0;
+  const station = stationChapter==null ? null : stationSequence(difficulty,sessionSeed,stationChapter);
+  return Array.from({ length: LEVELS_PER_LINE }, (_u, l) => buildLevel(difficulty, l, sessionSeed, l===stage?station:null));
 }
 
 // Every word the engine can show (for the audio-coverage test).
 export function allBankWords() {
-  const words = new Set();
+  const words = new Set(['beside','behind','box','mat','log']);
   for (const diff of DIFFICULTIES) {
     for (const [text] of BANK[diff]) text.split(" ").forEach(w => words.add(w.toLowerCase()));
   }

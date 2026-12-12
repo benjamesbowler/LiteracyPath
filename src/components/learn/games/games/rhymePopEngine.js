@@ -35,13 +35,22 @@ export function createRhymePopEngine(mount, options) {
   const clock = () => ((pausedAt ?? performance.now()) - epoch)/1000;
   const sfx = play => { if (options.getSound()) try { play(); } catch { /* sound failure cannot block aim/fire */ } };
   function markSupported(reason) { state.supportReasons = [...new Set([...state.supportReasons, reason])]; }
+  let repeatAfterPause = null, lastMiss = null;
   const cue = createRhymePopCueQueue({ play: async (request, { signal }) => {
     if (!options.getSound() || state.paused || request.stage !== state.stage) return null;
-    return speakWord(request.word, { signal, onEnd: src => {
+    const start = performance.now();
+    await speakWord(request.word, { signal, onStart: () => {
+      if (!disposed && !signal.aborted) { state.spoken=request.word;notify(); }
+    }, onEnd: src => {
       if (disposed || signal.aborted || state.paused || request.stage !== state.stage) return;
+      if (request.encore) return;
       state.evidence.audioReceipts.push({ stage: request.stage, round: request.stage, word: request.word,
         kind: request.receiptKind, src, at: clock() }); persist();
     } });
+    if (!signal.aborted && !disposed) {
+      state.spoken=null;notify();
+      if (request.beat) await new Promise(resolve=>setTimeout(resolve,Math.max(65,660-performance.now()+start)));
+    }
   } });
   function speakTarget(manual = false) {
     if (manual) markSupported('word-replay');
@@ -49,11 +58,24 @@ export function createRhymePopEngine(mount, options) {
     cue.request({ stage: state.stage, word: state.level.targetWord, kind: 'target', receiptKind: 'target' }, { manual, required: true });
   }
   function speakHit(word, wrong) {
+    lastMiss=wrong?word:null;
     if (!options.getSound()) return;
     const candidate = { stage: state.stage, word, kind: 'unit', receiptKind: 'candidate' };
-    if (wrong) cue.request([candidate, { stage: state.stage, word: state.level.targetWord, kind: 'blend', receiptKind: 'target' }],
-      { replaceKey: 'wrong-contrast' });
-    else cue.request(candidate);
+    const anchor = { stage: state.stage, word: state.level.targetWord, kind: 'blend', receiptKind: 'target', beat:true };
+    cue.request([anchor,candidate],wrong?{replaceKey:'wrong-contrast'}:{required:true});
+  }
+  function playEncore(words) {
+    if (!words?.length || !options.getSound()) return;
+    markSupported('word-replay');
+    cue.request(words.map(word=>({word,stage:state.stage,kind:'unit',beat:true,encore:true})),{manual:true,required:true});
+  }
+  function earnedChorus() {
+    // Only the local reviewed spoken-rime family qualifies. Require completed
+    // audio receipts for both sides and an accepted hit, never a near miss.
+    const heard = word=>state.evidence.audioReceipts.some(r=>r.stage===state.stage && r.word===word && r.src);
+    if (!heard(state.level.targetWord)) return [];
+    const valid = state.acceptedWords.filter(w=>state.level.rhymingWords.includes(w)&&heard(w));
+    return valid.slice(-3).flatMap(word=>[state.level.targetWord,word]);
   }
   function persist(notifyHud = true) {
     state.elapsed = clock();
@@ -65,7 +87,7 @@ export function createRhymePopEngine(mount, options) {
   }
   function notify() {
     options.onHud({ stage: state.stage, totalStages: ladder.length, act: state.level.act, score: state.score,
-      family: state.acceptedWords.slice(), contrast: state.celebrating ? familyContrast() : null,
+      spoken:state.spoken, singingAnchor:state.spoken===state.level.targetWord, steadyAir:state.steadyAir, family: state.acceptedWords.slice(), contrast: state.celebrating ? familyContrast() : null,
       picture: getArcadeCuePicture(state.level.targetWord), accepted: state.acceptedWords.length, totalRhymes: state.level.rhymingWords.length,
       hintMistakes: state.hintMistakes, celebrating: state.celebrating, target: state.celebrating || state.supportReasons.includes('named-picture') ? state.level.targetWord : '',
       wrongWord: state.lastWrongId && state.coach
@@ -97,7 +119,7 @@ export function createRhymePopEngine(mount, options) {
   }
   function placeBalloons(dt) {
     const layout = rhymePopStageLayout(width, height, state.level.visibleBalloons);
-    for (const balloon of state.balloons) Object.assign(balloon, stepRhymeBalloon(balloon, layout, state.level, state.elapsed, dt));
+    for (const balloon of state.balloons) Object.assign(balloon, stepRhymeBalloon(balloon, layout, state.level, state.steadyAir ? state.windStop : state.elapsed, dt));
   }
   function familyContrast() {
     // Reuse two recorded members of the completed family. Do not introduce
@@ -125,7 +147,7 @@ export function createRhymePopEngine(mount, options) {
             firstResponses: duplicate(state.evidence.firstResponses), assistedRetries: duplicate(state.evidence.assistedRetries),
             acceptedResponses: duplicate(state.evidence.acceptedResponses), completions: duplicate(state.evidence.completions) });
       } else {
-        state.stage++; state.level = ladder[state.stage]; state.acceptedWords = []; state.balloons = []; state.hintMistakes = 0;
+        state.stage++; lastMiss=null; state.level = ladder[state.stage]; state.acceptedWords = []; state.balloons = []; state.hintMistakes = 0;
         state.supportReasons = options.getSound() ? [] : ['sound-disabled']; state.celebrating = false; state.celebrationAt = null; state.coach = ''; state.combo = 0;
         cue.cancel(); formChoices(); speakTarget(); persist();
         options.onCheckpoint?.(state.stage, ladder.length); options.onProgressUpdate?.(state.stage, ladder.length); sfx(playWhoosh);
@@ -203,9 +225,11 @@ export function createRhymePopEngine(mount, options) {
     const selected = rows[index]; state.keyboardBubbleId = selected.id;
     state.aim = { x: selected.x, y: selected.y }; state.coach = ''; notify();
   }
-  function pause() { if (state.paused) return; pausedAt = performance.now(); state.paused = true; state.queuedShot = null; cue.cancel(); dwell?.pause(); persist(); }
+  function pause() { if (state.paused) return; pausedAt = performance.now(); state.paused = true; state.queuedShot = null; state.spoken=null; cue.cancel(); dwell?.pause(); persist(); }
   function resume() { if (!state.paused) return; epoch += performance.now()-pausedAt; pausedAt = null; state.paused = false;
-    markSupported('resumed-practice'); speakTarget(); if (dwell?.active) { dwell.waitFor(cue.whenRequiredIdle()); dwell.resume(); } previousFrame = undefined;
+    markSupported('resumed-practice');
+    if (repeatAfterPause) {playEncore(repeatAfterPause); repeatAfterPause=null;} else speakTarget();
+    if (dwell?.active) { dwell.waitFor(cue.whenRequiredIdle()); dwell.resume(); } previousFrame = undefined;
     const host = mount.closest('.lg-game-player-main'); if (host && !host.contains(document.activeElement)) host.focus({ preventScroll: true }); persist(); }
   function pointer(event, shoot = false) {
     const rect = canvas.getBoundingClientRect(); state.aim = { x: event.clientX-rect.left, y: event.clientY-rect.top }; state.keyboardBubbleId = null;
@@ -240,7 +264,20 @@ export function createRhymePopEngine(mount, options) {
   }
   frameId = requestAnimationFrame(frame); options.onSessionStart?.(); options.onCheckpoint?.(stage, ladder.length);
   options.onProgressUpdate?.(stage, ladder.length); options.onScoreUpdate?.(state.score); speakTarget(); if (state.celebrating) finishFamily(); persist();
-  return { pause, resume, select, fire, aimWord(id, source = 'assistive', position = null) {
+  return { pause, resume, select, fire,
+    actionTools() {
+      const chorus=earnedChorus();
+      return [{title:'Festival breeze', options:[{label:'Steady air',selected:Boolean(state.steadyAir),choose:()=>{
+        state.windStop=state.elapsed;state.steadyAir=!state.steadyAir;notify();
+      }}]}, {title:'Listen again',options:[
+        {label:'Last pair',disabled:!lastMiss || !options.getSound(),selected:repeatAfterPause?.[1]===lastMiss,choose:()=>{
+          repeatAfterPause=[state.level.targetWord,lastMiss];
+        }},
+        {label:'My chorus',disabled:!chorus.length || !options.getSound(),selected:Boolean(repeatAfterPause && repeatAfterPause[1]!==lastMiss),
+          choose:()=>{repeatAfterPause=chorus;}}
+      ],note:repeatAfterPause?'Return to play to hear it.':'Hear both words to add a rhyme.'}];
+    },
+    aimWord(id, source = 'assistive', position = null) {
       const balloon = state.balloons.find(row => row.id === id); if (!balloon) return;
       state.keyboardBubbleId = position ? null : id; state.aim = position || { x: balloon.x, y: balloon.y }; fire(source);
     }, replay: () => { speakTarget(true); if (dwell?.active) dwell.waitFor(cue.whenRequiredIdle()); persist(); }, retrySave: persist,
@@ -249,7 +286,7 @@ export function createRhymePopEngine(mount, options) {
       if (state.paused || state.celebrating) return;
       markSupported('named-picture'); persist(); notify();
     },
-    soundChanged(enabled) { if (!enabled) { cue.cancel(); markSupported('sound-disabled'); persist(); } else speakTarget(); },
+    soundChanged(enabled) { if (!enabled) { state.spoken=null; cue.cancel(); markSupported('sound-disabled'); persist(); } else speakTarget(); },
     debugSnapshot() { return duplicate({ stage: state.stage, sessionSeed: seed, journeyIndex, originStage: state.originStage,
       score: state.score, mistakes: state.mistakes, paused: state.paused, complete: state.complete,
       elapsedSeconds: clock(), currentTask: { targetWord: state.level.targetWord, totalRhymes: state.level.rhymingWords.length, correctFound: state.acceptedWords.length },

@@ -283,16 +283,16 @@ function GameArcadeContent({
         <ChildPageControls label="Game progress pages" pageIndex={records.pageIndex} pageCount={records.pageCount} onPageChange={records.setPageIndex} />
       </section>}
       {tripAvailable && trip && !displayedActiveGame && <Suspense fallback={<span role="status">Opening the picnic…</span>}>
-        <PicnicTrip games={allGames} progress={progress} scope={progressScopeKey}
+        <PicnicTrip valley={trip==='valley'} games={allGames} progress={progress} scope={progressScopeKey}
           recent={recentGame?.scope===progressScopeKey ? recentGame.gameId : null}
           taughtCycle={confirmedArcadeTaughtCycle(confirmedPlacement)}
-          onPlay={(game,crossing) => { if (allGames.some(item => item.id === game.id)) { setHasBridge(crossing); setActiveGame(game); } }}
+          onPlay={(game,crossing,valley) => { if (allGames.some(item => item.id === game.id)) { setTrip(valley?"valley":true); setHasBridge(crossing); setActiveGame(game); } }}
           onClose={() => { setTrip(false); requestAnimationFrame(() => tripTrigger.current?.focus()); }} />
       </Suspense>}
       {displayedActiveGame && (
         <GamePlayer
           game={displayedActiveGame}
-          picnicTrip={tripAvailable && trip && (hasBridge ? "bridge" : "picnic")}
+          picnicTrip={tripAvailable && trip && (trip==="valley" ? "valley" : hasBridge ? "bridge" : "picnic")}
           difficulty={progress.difficulty}
           soundEnabled={progress.soundEnabled}
           taughtCycle={confirmedArcadeTaughtCycle(confirmedPlacement)}

@@ -24,9 +24,25 @@ export function drawGroveSceneryFloor(THREE,context,camera,project,detail,width,
   group.updateWorldMatrix(true,true);
   if(images.horizon)for(const mesh of group.children.filter(child=>child.userData.groveAuthoredHorizon)){
     mesh.getWorldPosition(centre);mesh.getWorldDirection(normal);toward.copy(camera.position).sub(centre);if(normal.dot(toward)<0)continue;
-    const position=mesh.geometry.attributes.position,points=[0,1,2,3].map(index=>{vertex.fromBufferAttribute(position,index).applyMatrix4(mesh.matrixWorld);return project(camera,vertex.x,vertex.y,vertex.z);});
-    const source=[{x:0,y:0},{x:images.horizon.width,y:0},{x:0,y:images.horizon.height},{x:images.horizon.width,y:images.horizon.height}];
-    for(const indices of[[0,2,1],[2,3,1]])if(drawGroveTexturedTriangle(context,images.horizon,indices.map(i=>source[i]),indices.map(i=>points[i])))horizons++;
+    // A single full-width quad loses both triangles when we turn past
+    // one of its corners. Project strips so the hills stay in view at bends.
+    const plane=mesh.geometry.parameters,cols=16,rows=4;
+    let prior;
+    for(let j=0;j<=rows;j++){
+      const row=[];
+      for(let i=0;i<=cols;i++){
+        const u=i/cols,v=j/rows;
+        vertex.set((u-.5)*plane.width,(.5-v)*plane.height,0).applyMatrix4(mesh.matrixWorld);
+        row.push({point:project(camera,vertex.x,vertex.y,vertex.z),uv:{x:images.horizon.width*u,y:images.horizon.height*v}});
+        if(!i||!j)continue;
+        const quad=[prior[i-1],prior[i],row[i-1],row[i]];
+        if(quad.every(({point:p})=>!p.visible||p.x<0)||quad.every(({point:p})=>!p.visible||p.x>width))continue;
+        for(const corners of [[0,2,1],[2,3,1]]){
+          if(drawGroveTexturedTriangle(context,images.horizon,corners.map(k=>quad[k].uv),corners.map(k=>quad[k].point)))horizons++;
+        }
+      }
+      prior=row;
+    }
   }
   if(images.grass){const tile=plan.groundTileWorldSize,minX=-128,maxX=128,minZ=-98,maxZ=98;
     for(let z=minZ;z<maxZ;z+=tile)for(let x=minX;x<maxX;x+=tile){

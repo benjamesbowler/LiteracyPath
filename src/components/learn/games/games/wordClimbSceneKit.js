@@ -81,6 +81,22 @@ function shelf(width, height, row, mats) {
   return group;
 }
 
+import { boughHeight, springSide } from './wordClimbBoughs.js';
+
+const deckTransform=new THREE.Matrix4();
+export function flexClimbDecks(kit,world) {
+  for(const {crossing,planks,eggs,span} of kit.userData.boughs||[]) {
+    const {section,side,phase,y}=crossing;
+    if (Math.abs(world.y-y)>1400) continue;
+    if (eggs) eggs.visible=world.step>section && world.journey.routeChoices?.[section]===side;
+    const transform=deckTransform;
+    for(let i=0;i<planks.count;i++) {
+      const t=(i+.5)/planks.count,dy=boughHeight(world,section,side,phase,t);
+      planks.setMatrixAt(i,transform.makeTranslation(span*t,y+dy-7,65));
+    }
+    planks.instanceMatrix.needsUpdate=true;
+  }
+}
 function batchSurfaces(group) {
   group.updateMatrixWorld(true);
   const batches=new Map(),originals=[];
@@ -200,6 +216,7 @@ export function createClimbSceneKit(platforms,summit,viewWidth,shelfHeight,journ
     batchSurfaces(chunk);root.add(chunk);
   }
   for(const p of platforms){
+    if(p.id.startsWith('cross-')) continue;
     const station=new THREE.Group();station.name=`physical-hold-${p.id}`;
     const x=(p.x-500)/1000*viewWidth,small=p.kind==="rest",front=journey?CLIMB_ROUTE_HALF_WIDTH*viewWidth/1000-55:0,branchRadius=Math.min(small?7:18,viewWidth*.045);
     const branchAnchor=isPacedClimb(journey)?(pacedClimbCenter(journey,p.y-40,null,p.x<500?-1:1)-500)*viewWidth/1000:xAt(p.y);
@@ -211,6 +228,7 @@ export function createClimbSceneKit(platforms,summit,viewWidth,shelfHeight,journ
   }
   if(isPacedClimb(journey)){
     const hollowWood = material(0xffffff, { vertexColors:true, side:THREE.DoubleSide });
+    root.userData.boughs=[];
     for(const crossing of pacedClimbCrossings(journey)){
       if (crossing.phase === 'out' && crossing.side === 1) {
         const hollow = mesh(climbHollowGeometry(crossing.section, viewWidth), hollowWood, 'hollow-trunk-fork');
@@ -220,13 +238,26 @@ export function createClimbSceneKit(platforms,summit,viewWidth,shelfHeight,journ
       const bridge=new THREE.Group();bridge.name=crossing.id;
       const x1=(crossing.fromX-500)*viewWidth/1000,x2=(crossing.toX-500)*viewWidth/1000,y=crossing.y;
       const radius=Math.max(8,viewWidth*.014);
-      bridge.add(tube([[x1,y-20,38],[(x1+x2)/2,y-13,48],[x2,y-20,38]],[radius,radius*.85,radius],mats.bark[crossing.section%3],"physical-connecting-bough",12));
+      const span=crossing.side*journey.crossingSpan*viewWidth/1000;
+      const flexible=crossing.side===springSide(crossing.section,journey.stageIndex);
+      const count=flexible?16:10;
+      const planks=new THREE.InstancedMesh(new THREE.BoxGeometry(Math.abs(span)/count*.99,14,47),flexible?mats.bark[2]:mats.moss[1],count);
+      planks.name='bough-deck';planks.userData.dynamic=true;
+      planks.boundingSphere=new THREE.Sphere(new THREE.Vector3(span*.5,y,65),Math.abs(span)*.5+65);
+      bridge.add(planks);
+      if (crossing.side===1) {
+        const pin=mesh(new THREE.CylinderGeometry(12,12,8,16),mats.stone[1],'bough-pin');
+        pin.rotation.x=Math.PI/2;pin.position.set(0,y-6,91);bridge.add(pin);
+      }
+      const eggs=new THREE.Group();eggs.visible=false;bridge.add(eggs);
+      root.userData.boughs.push({crossing,planks,eggs,span});
+      if(!flexible)bridge.add(tube([[x1,y-20,38],[(x1+x2)/2,y-13,48],[x2,y-20,38]],[radius,radius*.85,radius],mats.bark[crossing.section%3],"physical-connecting-bough",12));
       bridge.add(tube([[x1,y+110,70],[(x1+x2)/2,y+100,72],[x2,y+110,70]],[2.6,2.6,2.6],mats.leaf[(crossing.section+1)%3],"hand-over-hand-vine",8));
       // Each distinct place has a grounded landmark outside the physical route.
       const side=crossing.side,propX=x2+side*18;
       if(crossing.phase==="out"){
         const nest=tube(Array.from({length:17},(_,i)=>[propX+Math.cos(i/16*Math.PI*2)*14,y+15+Math.sin(i/16*Math.PI*2)*4,45+Math.sin(i/16*Math.PI*2)*9]),Array(17).fill(2),mats.bark[2],"woven-rest-nest",8);bridge.add(nest);
-        for(let i=0;i<3;i++){const egg=mesh(new THREE.SphereGeometry(1,8,6),mats.stone[i],"nest-pebble-or-egg");egg.scale.set(3,5,3);egg.position.set(propX+(i-1)*5,y+17,45);bridge.add(egg);}
+        for(let i=0;i<3;i++){const egg=mesh(new THREE.SphereGeometry(1,8,6),mats.stone[i],"nest-pebble-or-egg");egg.scale.set(3,5,3);egg.position.set(propX+(i-1)*5,y+17,45);egg.userData.dynamic=true;eggs.add(egg);}
       }else{
         const x = x2 + side * 26, z = Math.max(45, -65 + viewWidth * .14 + 8);
         const lantern=mesh(new THREE.SphereGeometry(7,10,7),glow,"canopy-lookout-lantern");

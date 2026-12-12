@@ -62,3 +62,11 @@
   .rp-bunting strong { padding:0 5px 3px; font-size:14px; line-height:16px; }
   .rp-family-progress b { font-size:12px; }
 }
+
+.rp-stage .rp-bunting strong[data-singing="yes"], .rp-stage .rp-hear[data-singing="yes"] {
+  color: #192e5c; background:#ffda5d; outline:3px solid #21447e;
+}
+@media(prefers-reduced-motion:no-preference){
+  .rp-stage [data-singing="yes"] {animation: rp-singing .55s ease both;}
+}
+@keyframes rp-singing {45%{transform:scale(1.07)}}

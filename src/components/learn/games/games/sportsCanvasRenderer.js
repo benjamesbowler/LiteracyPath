@@ -182,6 +182,27 @@ export function createSkateCanvasPresentation({world,renderer,camera,sceneData,r
   const pattern=decoded.concrete?ctx.createPattern(decoded.concrete,'repeat'):null;
   if(pattern&&pattern.setTransform){const matrix=new DOMMatrix().scale(.22);pattern.setTransform(matrix);}
   let calls=0;for(let x=-100;x<100;x+=20)for(let z=-100;z<100;z+=20)if(polygon(ctx,[{x,y:0,z},{x:x+20,y:0,z},{x:x+20,y:0,z:z+20},{x,y:0,z:z+20}],width,height,pattern||colors.ground,null,pattern?SKATE_MATERIAL_TINTS[world].floor:null))calls++;
+  // The rider and its contacts render after the rail, so even a fully
+  // charged grind never paints over the board, knees or printed flags.
+  for(const rail of rails){
+    const sample=(t,y=1.14,offset=0)=>projected({x:rail.ax+(rail.bx-rail.ax)*t+Math.sin(rail.rot)*offset,y,z:rail.az+(rail.bz-rail.az)*t+Math.cos(rail.rot)*offset},width,height);
+    const a=sample(0),b=sample(1),end=sample(rail.charge||0);
+    ctx.lineCap='round';
+    if(a&&b){
+      ctx.lineWidth=Math.max(2,70/a.depth);ctx.strokeStyle=colors.edge;
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+      if(end && rail.charge){ctx.lineWidth+=1;ctx.strokeStyle='#ffc943';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(end.x,end.y);ctx.stroke();}
+      for(const p of [a,b]){ctx.strokeStyle=colors.edge;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x,p.y+90/p.depth);ctx.stroke();}
+      calls++;
+    }
+    ctx.strokeStyle='#66513f77';ctx.lineWidth=1.6;
+    for(const side of [-1,1])for(const sign of [-1,1]){
+      ctx.beginPath();for(let i=0;i<=8;i++){
+        const p=sample((sign>0?1:0)+sign*i*1.15/rail.length,.06,side*.56+sign*i*i*.055);
+        if(p)ctx.lineTo(p.x,p.y);
+      }ctx.stroke();
+    }
+  }
   const entities=faces.map(face=>({kind:'face',depth:face.points.reduce((sum,p)=>sum+(p.x-camera.position.x)**2+(p.z-camera.position.z)**2,0)/face.points.length,face}));
   if(decoded.scenery){
    for(const tree of sceneData.trees)entities.push({kind:'scenery',depth:(tree.x-camera.position.x)**2+(tree.z-camera.position.z)**2,p:tree,frame:sceneData.art.frames.tree,height:tree.height});
@@ -211,7 +232,6 @@ export function createSkateCanvasPresentation({world,renderer,camera,sceneData,r
     }
    }
   }
-  for(const rail of rails){const a=projected({x:rail.ax,y:1.14,z:rail.az},width,height),b=projected({x:rail.bx,y:1.14,z:rail.bz},width,height);if(a&&b){ctx.lineCap='round';ctx.lineWidth=Math.max(2,70/a.depth)+(rail.charge||0)*2;ctx.strokeStyle=rail.charge?'#ffcc42':colors.accent;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();for(const p of [a,b]){ctx.strokeStyle=colors.edge;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x,p.y+90/p.depth);ctx.stroke();}calls++;}}
   for(const target of [...choices,...pickups]){const p=projected(target,width,height);if(!p)continue;const r=Math.min(28,160/p.depth);ctx.strokeStyle='#edf3ff';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(p.x,p.y,r,r*.45,0,0,Math.PI*2);ctx.stroke();calls++;}
   renderer.info.render.calls=calls;renderer.info.render.triangles=0;renderer.info.memory.textures=0;renderCount++;
   if(trackPose&&lastHeroDraw){
@@ -252,7 +272,7 @@ export function createRacerCanvasPresentation({world,renderer,camera,sceneData,t
   if(decoded.grass){
    const canvas=document.createElement('canvas');canvas.width=canvas.height=512;const ctx=canvas.getContext('2d');
    ctx.filter='saturate(.72) brightness(.96)';ctx.drawImage(decoded.grass,0,0,512,512);ctx.filter='none';
-   ctx.globalCompositeOperation='source-atop';ctx.fillStyle=world==='moonwood'?'#26374b80':world==='dino'?'#bca47445':'#f8f1d829';ctx.fillRect(0,0,512,512);prepared.grass=canvas;
+   ctx.globalCompositeOperation='source-atop';ctx.fillStyle=world==='moonwood'?'#476471ad':world==='dino'?'#95ab63aa':'#90bf4eb5';ctx.fillRect(0,0,512,512);prepared.grass=canvas;
   }
   if(decoded.paving){
    const image=decoded.paving,canvas=document.createElement('canvas');canvas.width=canvas.height=512;const ctx=canvas.getContext('2d');
@@ -330,7 +350,27 @@ export function createRacerCanvasPresentation({world,renderer,camera,sceneData,t
    }ctx.globalAlpha=1;return calls;
   });
  }
- function crop(ctx,frame,p,h,source,width,height,decorative=false){const foot=project(p,width,height),head=project({...p,y:p.y+h},width,height);if(!foot||!head)return;const ph=Math.abs(foot.y-head.y),pw=ph*frame[2]/frame[3],x=foot.x-pw/2,y=foot.y-ph;if(ph<2||x+pw<0||x>width)return;const alpha=decorative?racerCanvasDecorativeOpacity({x,y,width:pw,height:ph},width,height):1;if(alpha<=.001)return;ctx.globalAlpha=alpha;ctx.drawImage(source,...frame,x,y,pw,ph);ctx.globalAlpha=1;}
+ function crop(ctx,frame,p,h,source,width,height,decorative=false){
+  const foot=project(p,width,height),head=project({...p,y:p.y+h},width,height);
+  if(!foot||!head)return;
+  const ph=Math.abs(foot.y-head.y),pw=ph*frame[2]/frame[3],x=foot.x-pw/2,y=foot.y-ph;
+  if(ph<2||x+pw<0||x>width)return;
+  const alpha=decorative?racerCanvasDecorativeOpacity({x,y,width:pw,height:ph},width,height):1;
+  if(alpha<=.001)return;
+  ctx.globalAlpha=alpha;
+  if(decorative) {
+   const tree=!p.source;
+   ctx.save();
+   ctx.translate(foot.x,foot.y-ph*3/frame[3]);
+   ctx.scale(pw*(tree ? .37 : .61),ph*(tree ? .072 : .117));
+   const shade=ctx.createRadialGradient(0,0,0,0,0,1);
+   shade.addColorStop(0,'#102e35a6');shade.addColorStop(.48,'#19362d6b');shade.addColorStop(1,'#19362d00');
+   ctx.fillStyle=shade;ctx.fillRect(-1,-1,2,2);
+   ctx.restore();
+  }
+  ctx.drawImage(source,...frame,x,y,pw,ph);
+  ctx.globalAlpha=1;
+ }
  function drawHorizon(ctx,width,height){
   if(!horizonPanels)return 0;
   const yaw=Math.atan2(camera.matrixWorld.elements[8],camera.matrixWorld.elements[10])+Math.PI;

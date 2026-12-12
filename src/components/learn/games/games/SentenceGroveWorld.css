@@ -1,3 +1,20 @@
+.sg-story-strip:not([hidden]) {display:flex;gap:9px;justify-content:center;padding-bottom:8px}
+.sg-story-strip img {width:clamp(36px,8vmin,68px);height:clamp(36px,8vmin,68px);object-fit:contain;border:3px solid transparent;background:#fff9eb;border-radius:11px;opacity:.72}
+.sg-story-strip img.sg-current {opacity:1;border-color:#ffda59;box-shadow:0 2px 0 #b86e24}
+.sg-game-hud [data-role=feedback]:has(.sg-story-strip:not([hidden])) {top:clamp(166px,27%,270px)!important;bottom:auto!important;height:fit-content!important;min-height:0!important;max-width:min(590px,86vw);padding:14px 18px!important;clip-path:none!important;border-radius:19px}
+.sg-game-hud [data-role=feedback]:has(.sg-story-strip:not([hidden])) [data-role=feedback-main]{font-size:clamp(16px,3.3vmin,25px)!important}
+@container (max-height:520px) {
+  .sg-game-hud [data-role=feedback]:has(.sg-story-strip:not([hidden])) {top:144px!important;padding:4px 10px!important;min-width:0!important;width:48%!important}
+  .sg-story-strip:not([hidden]){padding-bottom:2px;gap:4px}
+  .sg-game-hud [data-role=feedback]:has(.sg-story-strip:not([hidden])) [data-role=feedback-sub]{display:none}
+}
+.sg-reader {display:grid;gap:12px;grid-column:1/-1;max-height:55dvh;overflow-y:auto;padding:9px;color:#18263e;background:#fffbe8;border-radius:16px}
+.sg-reader p {display:flex;gap:12px;align-items:center;text-align:left}
+.sg-reader img {width:52px;height:52px;object-fit:contain}
+.sg-reader button,.sg-book-open {min-height:56px;font:inherit;font-weight:700;border:2px solid #315778;border-radius:12px;background:#fff;color:#173c5c;padding:6px 16px}
+.sg-reader footer {display:flex;gap:10px;justify-content:center}
+.lg-premium-complete>div:has(.sg-reader){max-height:92dvh;overflow-y:auto}
+.lg-premium-complete>div:has(.sg-reader)>:not(.lg-practice-review,.lg-completion-actions){display:none}
 .sg-clearing {position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:14px;font-weight:800;color:white;background:#173148eb;padding:3px 10px 3px 5px;border-radius:14px;max-width:100%}
 .sg-clearing svg {width:60px;height:28px}
 .sg-game-hud [data-role="status-bars"]>div:first-child {width:30%!important}

@@ -11,7 +11,9 @@ import { arcadeSurfaceTexture, createGrovePaths } from '../shared/arcadeWorldSur
 import { createBlenderLandmarks } from '../shared/arcadeBlenderLandmarks.js';
 import { groveVehicleYaw, nearestCuttableTree } from "./sentenceGroveContact.js";
 import "../shared/arcadeMissionHud.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { GroveReader } from "./GroveReader.jsx";
 import * as THREE from "three";
 import {
   playCelebrationFanfare,
@@ -41,7 +43,7 @@ import { buildSentenceGroveRounds, commitSentenceGroveRepair, newSentenceGroveEv
 import { createSentenceGroveCue } from "./starGalleryCue.js";
 import { createSentenceGroveStepper } from "./starGalleryStepper.js";
 import { SENTENCE_GROVE_CONTENT_VERSION } from "../../../../data/arcadeContentVersions.js";
-import { createSentenceGrovePracticeSession, loadSentenceGrovePracticeSession, restoreSentenceGrovePracticeSession,
+import { groveStoryChapter, createSentenceGrovePracticeSession, loadSentenceGrovePracticeSession, restoreSentenceGrovePracticeSession,
   saveSentenceGrovePracticeSession, sentenceGroveWorldFitsChapter } from "./starGalleryPracticeSession.js";
 import { createSentenceGroveAuthoredWorld } from "./starGalleryAuthoredWorld.js";
 import { createGroveRecoveryRollFrame } from "./starGalleryRoverRegistration.js";
@@ -1074,6 +1076,7 @@ function createHud() {
       <button data-role="cut" type="button" aria-label="Cut the nearby answer tree" style="min-width:116px;height:64px;padding:0 20px;font-family:inherit;font-size:23px;font-weight:900;color:#18263E;background:#CCD5F4;border:3px solid rgba(255,255,255,.88);border-radius:18px;box-shadow:0 4px 0 rgba(0,0,0,.45);cursor:pointer;touch-action:none;">CUT</button>
     </div>
     <div data-role="feedback" style="position:absolute;left:50%;top:166px;transform:translateX(-50%);min-width:min(360px,78vw);max-width:680px;padding:14px 22px;background:rgba(3,7,18,.84);border:2px solid rgba(255,226,92,.68);clip-path:polygon(4% 0,97% 0,100% 24%,96% 100%,4% 100%,0 76%,0 18%);text-align:center;opacity:0;transition:opacity .12s linear;">
+      <div data-role="story-strip" class="sg-story-strip" hidden></div>
       <div data-role="feedback-main" style="font-size:27px;font-weight:900;color:#ffe45c;"></div>
       <div data-role="feedback-sub" style="font-size:15px;font-weight:800;margin-top:4px;"></div>
     </div>
@@ -1100,8 +1103,9 @@ function createHud() {
 function createStarGalleryEngine(mount, options) {
   const renderGate = createArcadeRenderGate();
   const config = CONFIG[options.kind] || CONFIG["star-gallery"];
-  const ladder = config.ladder(options.difficulty, options.sessionSeed);
   const journeyIndex=Number.isInteger(options.journey?.index)?options.journey.index:0;
+  const storyChapter=groveStoryChapter(options.progressScopeKey,options.difficulty,options.sessionSeed,journeyIndex,options.startLevel);
+  const ladder = config.ladder(options.difficulty,options.sessionSeed,storyChapter);
   const learningRounds=buildSentenceGroveRounds(ladder,options.difficulty,options.sessionSeed,journeyIndex);
   let heldSession=loadSentenceGrovePracticeSession(options.progressScopeKey,options.difficulty,options.sessionSeed,journeyIndex,learningRounds,options.journey?.route||0);
   if(heldSession){
@@ -1249,7 +1253,7 @@ function createStarGalleryEngine(mount, options) {
 
   function practiceSnapshot(){
     return createSentenceGrovePracticeSession(state,{difficulty:options.difficulty,seed:options.sessionSeed,journeyIndex,
-      originStage,legacyResume,evidence,supportReasons,sceneTime:elapsedTime,route:options.journey?.route||0});
+      storyChapter,originStage,legacyResume,evidence,supportReasons,sceneTime:elapsedTime,route:options.journey?.route||0});
   }
   function persistPractice(snapshot=pendingPracticeSnapshot||practiceSnapshot()){
     if(!initialized||disposed)return true;
@@ -1317,6 +1321,7 @@ function createStarGalleryEngine(mount, options) {
   }
 
   function currentPrompt() {
+    if (state.gateLocked) return state.level.story && state.itemIndex===3 ? 'Your last repair' : 'Read the line';
     const repair = repairForState(state);
     if (repair?.category === 'punctuation' && !state.gateLocked) {
       // Keep the authored intent. "Stop" can take several marks without
@@ -1586,6 +1591,7 @@ function createStarGalleryEngine(mount, options) {
     completionReported=true;
     options.onProgressUpdate?.(total, total);
     playSfx(options, playCelebrationFanfare);
+    options.onBooks?.(ladder.slice(originStage).filter(level=>level.story));
     options.onComplete?.(config.stars({ correct: state.correct, total:total-originRepairSlot, mistakes: state.mistakes }), state.score, state.correct, structuredClone({
       ...evidence,contentVersion:SENTENCE_GROVE_CONTENT_VERSION,construct:SENTENCE_GROVE_CONSTRUCT,practiceOnly:true,sessionSeed:options.sessionSeed,journeyIndex,
       originStage,originRepairSlot,legacyResume,nativeV2RepairCount:evidence.firstResponses.length+evidence.assistedRetries.length}));
@@ -1717,7 +1723,8 @@ function createStarGalleryEngine(mount, options) {
 
   function beginResultDwell(){
     resultDwell?.cancel();
-    resultDwell=createLearningDwell({minimumMs:LEARNING_PACE.sentence,onAdvance:nextItemOrLevel});
+    const retell=state.level.story && state.itemIndex===3;
+    resultDwell=createLearningDwell({minimumMs:retell?7600:LEARNING_PACE.sentence,onAdvance:nextItemOrLevel});
     const completedSentence=completedSentenceForRepair(repairForState(state),state.selectedAnswer);
     replayResult=()=>soundAllowed(options)&&completedSentence?cue.playReadback(completedSentence):undefined;
     resultDwell.waitFor(replayResult());
@@ -2066,6 +2073,24 @@ function createStarGalleryEngine(mount, options) {
     nodes.feedback.style.opacity = resultDwell?.active ? "1" : state.feedback.life > 0 ? String(easeOut(state.feedback.life / state.feedback.maxLife)) : "0";
     nodes.feedbackMain.textContent = state.feedback.text;
     nodes.feedbackSub.textContent = state.feedback.sub;
+    const showingStory=state.level.story && state.gateLocked && resultDwell?.active;
+    const panel=nodes.storyStrip;
+    panel.hidden=!showingStory;
+    if(showingStory) {
+      const lines=state.level.items.map(item=>item.repairs[0]);
+      const step=state.itemIndex===3 ? Math.min(3,Math.max(0,Math.floor((7600-resultDwell.remainingMs)/1900))) : state.itemIndex;
+      if(panel.dataset.key!==lines[state.itemIndex].id){
+        panel.dataset.key=lines[state.itemIndex].id;
+        panel.replaceChildren(...lines.slice(0,state.itemIndex+1).map(line=>{
+          const img=document.createElement('img');
+          img.src=starGalleryPicture(line).src;img.alt=line.cue;
+          return img;
+        }));
+      }
+      Array.from(panel.children).forEach((img,i)=>{img.classList.toggle('sg-current',i===step);});
+      nodes.feedbackMain.textContent=lines[step].completedSentence;
+      nodes.feedbackSub.textContent=CLEARINGS[state.stage]+' · '+(step+1)+' of 4';
+    }
     nodes.feedbackMain.style.color = state.feedback.tone === "bad" ? "#ffabb6" : theme.accent2;
 
     if (state.countdown > 0) {
@@ -2503,6 +2528,7 @@ function createStarGalleryEngine(mount, options) {
 }
 
 export default function StarGalleryArcadeGame({
+  practiceReviewHost,
   kind,
   difficulty = "easy",
   sessionSeed = 0, journey = null,
@@ -2518,6 +2544,7 @@ export default function StarGalleryArcadeGame({
   groveAtlases = null,
   isSoundEnabled = true
 }) {
+  const [books,setBooks]=useState([]);
   const mountRef = useRef(null);
   const soundRef = useRef(isSoundEnabled);
   const engineRef=useRef(null);
@@ -2555,6 +2582,7 @@ export default function StarGalleryArcadeGame({
       progressScopeKey,
       debugGlobalName,
       groveAtlases,
+      onBooks:setBooks,
       getSound: () => soundRef.current,
       onScoreUpdate: score => handlersRef.current.onScoreUpdate?.(score),
       onProgressUpdate: (current, totalValue) => handlersRef.current.onProgressUpdate?.(current, totalValue),
@@ -2566,7 +2594,8 @@ export default function StarGalleryArcadeGame({
     engineRef.current=engine;return () => {if(engineRef.current===engine)engineRef.current=null;engine.destroy();};
   }, [kind, difficulty, sessionSeed, startLevel, debugGlobalName, journey,progressScopeKey,groveAtlases]);
 
-  return (
+  return <>
+    {practiceReviewHost && books.length>0 && createPortal(<GroveReader levels={books} names={CLEARINGS}/>,practiceReviewHost)}
     <div
       ref={mountRef}
       tabIndex={-1}
@@ -2578,5 +2607,5 @@ export default function StarGalleryArcadeGame({
         overflow: "hidden"
       }}
     />
-  );
+  </>;
 }

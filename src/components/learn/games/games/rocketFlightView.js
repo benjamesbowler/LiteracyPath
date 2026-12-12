@@ -110,20 +110,28 @@ function drawFlight(ctx,sky,layout,frame) {
       ellipse(ctx,x,y,r,r,'#ff9462');ellipse(ctx,x-2,y-2,r*.85,r*.85,'#ae4f37');
       ellipse(ctx,x+r*.2,y-r*.3,r*.32,r*.34,'#552942');
       ellipse(ctx,x-r*.4,y+r*.18,r*.2,r*.21,'#593343');
+    } else if(data.ring) {
+      ctx.strokeStyle='#6ffee6';ctx.lineWidth=Math.max(3,r*.22);
+      ctx.beginPath();ctx.arc(x,y,r,Math.PI*.68,Math.PI*2.32);ctx.stroke();
+      ctx.fillStyle='#ffde75';ctx.beginPath();ctx.moveTo(x+r*.12,y-r*.66);
+      ctx.lineTo(x-r*.42,y+r*.06);ctx.lineTo(x-r*.04,y+r*.06);
+      ctx.lineTo(x-r*.18,y+r*.63);ctx.lineTo(x+r*.43,y-r*.12);
+      ctx.lineTo(x+.03*r,y-r*.12);ctx.fill();
     } else {
       ctx.font='bold '+(r*2.45)+'px sans-serif';ctx.textAlign='center';
-      ctx.fillStyle=data.heart ? '#ff6393' : '#76eefe';ctx.fillText(data.heart?'♥':'◎',x,y+r*.74);
+      ctx.fillStyle='#ff6393';ctx.fillText('♥',x,y+r*.74);
     }
   }
   const size=clamp(Math.min(h*.192,w*.29),56,169);
-  drawCourier(ctx,cx+shipX*laneWidth,ringY+size*.75,size,reducedMotion ? 0 : bank,Math.sin(time*17));
+  const docking = reducedMotion ? 0 : frame.dock||0;
+  drawCourier(ctx,cx+shipX*laneWidth,ringY+size*(.75-1.35*docking),size*(1-.57*docking),reducedMotion ? 0 : bank,Math.sin(time*17));
   ctx.restore();
 }
 
 export function createRocketFlightView(hud,renderer,difficulty,choose) {
-  const ctx = renderer.context;
-  const sky = ctx && new Image();
-  if (sky) {
+  let sky=null;
+  function loadSky() {
+    sky=new Image();
     sky.decoding='async';
     sky.src='/game-assets/rocket-run/space-venues/'+(skyFor[difficulty]||'meadow')+'-distant-sky-primary-v1.webp';
   }
@@ -153,7 +161,11 @@ export function createRocketFlightView(hud,renderer,difficulty,choose) {
       const {w,h,shipX,word,selected,noseZ,active} = frame;
       const layout=flightLayout(w,h);
       const {cx,laneWidth,ringY,approachY,plateWidth,plateHeight} = layout;
-      if(ctx) drawFlight(ctx,sky,layout,frame);
+      const ctx=renderer.context;
+      if(ctx) {
+        if (!sky) loadSky();
+        drawFlight(ctx,sky,layout,frame);
+      }
       if(!active){reset();return;}
       ring.hidden=false;
       ring.style.transform='translate3d('+(cx+shipX*laneWidth)+'px,'+ringY+'px,0) translate(-50%,-50%)';

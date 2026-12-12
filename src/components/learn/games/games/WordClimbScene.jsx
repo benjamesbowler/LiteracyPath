@@ -19,6 +19,8 @@ import { createWordClimbCanvasWorld } from "./wordClimbCanvasWorld.js";
 import { wordClimbRecoveryAtlases } from "./wordClimbRecoveryArt.js";
 import { createWordClimbRenderBudget } from "./wordClimbRenderBudget.js";
 
+import { boughContact } from './wordClimbBoughs.js';
+import { flexClimbDecks } from './wordClimbSceneKit.js';
 function clipFor(world) {
   if (world.completed) return "summit";
   if (world.state === "climbing") return "climb";
@@ -188,7 +190,8 @@ export default function WordClimbScene({ world, difficulty="easy", renderMetrics
       }
       const onTrunk = ["climbing","gripping"].includes(world.state);
       const ledgeFront=world.journey?CLIMB_ROUTE_HALF_WIDTH*viewWidth/1000-55:0;
-      hero.position.set((world.x-500)/1000*viewWidth,world.y,climbActorDepth(climbSurfaceDepth(world.journey,world.y,world.x,viewWidth),ledgeFront,onTrunk));
+      flexClimbDecks(kit,world);
+      hero.position.set((world.x-500)/1000*viewWidth,world.y+boughContact(world),climbActorDepth(climbSurfaceDepth(world.journey,world.y,world.x,viewWidth),ledgeFront,onTrunk));
       const lean=THREE.MathUtils.clamp(-world.vx/13000,-.12,.12);
       const original=registered?.update(world,{lean,celebrationTime:summitTime})||false;
       const retained=!original&&(canonicalRecovery?.update(world,{lean,celebrationTime:summitTime})||false);
@@ -206,7 +209,7 @@ export default function WordClimbScene({ world, difficulty="easy", renderMetrics
       if(vine.visible){
         scene.updateMatrixWorld(true);
         const safe=world.platforms.find(p=>p.id===world.safeId);
-        if(gripMode==="ascent")vineAnchor.set(hand.x,hand.y+110,hand.z-4);
+        if(gripMode==="ascent")vineAnchor.set(hand.x,world.journey?.crossing ? world.journey.crossing.y+104 : hand.y+110,hand.z-4);
         else vineAnchor.set(0,Math.max((safe?.y||0)+180,world.y+90),-25);
         vineOwner.update(vineAnchor,hand);
       }

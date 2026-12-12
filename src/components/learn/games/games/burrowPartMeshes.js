@@ -32,7 +32,7 @@ export function partMesh(THREE, block, theme = physicalThemeForDifficulty('easy'
     add(box(.06, .65, .2), cream(), 0, .45, .02); add(box(.72, .06, .2), cream(), 0, .45, .02);
   } else if (block.type === 'garden') {
     add(box(.95, .2, .95), wood(), 0, .1);
-    add(box(.8, .04, .8), new THREE.MeshStandardMaterial({ color: '#775437' }), 0, .22);
+    add(box(.8, .04, .8), new THREE.MeshStandardMaterial({ color: block.wet ? '#4f2c1a' : '#775437' }), 0, .22);
     const plants = new THREE.Group(); plants.position.y = .23; group.add(plants); group.userData.gardenPlants = plants;
     const leafShape = new THREE.Shape(); leafShape.moveTo(0, 0); leafShape.bezierCurveTo(.14, .08, .16, .33, 0, .47); leafShape.bezierCurveTo(-.16, .33, -.14, .08, 0, 0);
     const leafGeometry = resources.get('garden-leaf', () => new THREE.ExtrudeGeometry(leafShape, { depth: .014, bevelEnabled: true, bevelSize: .008, bevelThickness: .006, bevelSegments: 1, steps: 1 }));
