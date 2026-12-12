@@ -121,7 +121,8 @@ test("starting Follow along interrupts pending word audio without hiding real pl
   try {
     const reader = await openReader(page, matBookId);
     await chooseFollowAlong(reader);
-    const cat = reader.locator(".guided-word").filter({ hasText: /^cat$/u });
+    const cat = reader.locator(".guided-word").filter({ hasText: /^cat\.$/u });
+    await expect(cat).toHaveAccessibleName("Get reading help for cat");
     const notice = reader.locator(".guided-audio-notice");
     await cat.click();
     await expect(cat).toHaveAccessibleName("Loading support for cat");

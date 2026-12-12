@@ -80,13 +80,13 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   }),
   "gr-b-34": Object.freeze({
     oral: Object.freeze({
-      prompt: "Why does our sky become dark even though the Sun is still shining?",
-      listenFor: "Earth turns our place away from the Sun, leaving it on the night side."
+      prompt: "Why does the same town have day and night?",
+      listenFor: "As Earth turns, the town moves into sunlight, then away from it."
     }),
     visual: Object.freeze({
-      page: 5,
-      prompt: "Which clues show that daylight is ending in this scene?",
-      lookFor: "The Sun sits near or below the horizon beneath an orange evening sky."
+      page: 4,
+      prompt: "Can you find the red dot? Which side of Earth is it on?",
+      lookFor: "The red dot is in the dark half, on the side away from the Sun."
     })
   }),
   "gr-b-35": Object.freeze({
@@ -652,13 +652,13 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   }),
   "first-facts-a-19-day-and-night": Object.freeze({
     oral: Object.freeze({
-      prompt: "How does Earth's turning bring day back after night?",
-      listenFor: "A place rotates away from sunlight into darkness, then around toward the Sun again."
+      prompt: "Does seeing the Moon always mean it’s night? What else could you look for?",
+      listenFor: "Look for daylight. The Moon can be out in the day, too."
     }),
     visual: Object.freeze({
-      page: 1,
-      prompt: "Where does daylight stop on the globe shown here?",
-      lookFor: "One half faces the Sun and appears bright; the opposite half lies in shadow."
+      page: 5,
+      prompt: "Where is the Moon in each picture? Which sky looks like daytime?",
+      lookFor: "The Moon is above the apple tree in both pictures. The blue sky with white clouds shows daytime."
     })
   }),
   "first-facts-a-20-my-five-senses": Object.freeze({

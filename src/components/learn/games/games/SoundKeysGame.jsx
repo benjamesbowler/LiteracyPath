@@ -142,9 +142,13 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
     if (keyIndex < 0) return;
     held.current.set(id, token); setPressed([...held.current.values()]);
     const nextBank = Math.floor(keyIndex / 8);
+    // A typed note takes over from a focused touch key even in a single
+    // octave. Keep subsequent notes on the instrument as its keys change.
+    if ((source === 'computer' || source === 'midi' && nextBank !== s.bank)
+      && field.current?.querySelector('.soundkeys-keyboard :focus')) {
+      field.current.focus({ preventScroll: true });
+    }
     if (source !== 'pointer' && nextBank !== s.bank) {
-      const activeKey = field.current?.querySelector('.soundkeys-keyboard :focus');
-      if (activeKey) field.current.focus({ preventScroll: true });
       s.bank = nextBank;
       setBank(nextBank);
     }
@@ -290,7 +294,7 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
       </button>
       <div className="sk-cue-copy">
         <div className="sk-progress" data-child-progress><strong>{freePlay ? 'Free play' : `${round + 1} / ${ROUNDS}`}</strong><span>{BANDS[band]}</span></div>
-        <h2 data-child-instruction><span className="sk-instruction-long">{freePlay ? 'Play your own music' : celebrating ? target.display : 'Play sounds. Build the word.'}</span><span className="sk-instruction-short">{freePlay ? 'Play music.' : celebrating ? target.display : hintMistakes ? 'Try again.' : clue || 'Build word.'}{!freePlay && !celebrating && hintMistakes >= 2 && <> <strong aria-label="Spelling hint" data-phonics-hint="">{phonicsTargetHint(target.id, hintMistakes)}</strong></>}</span></h2>
+        <h2 data-child-instruction><span className="sk-instruction-long">{freePlay ? (isSoundEnabled ? 'Play your own music' : 'Explore the keys.') : celebrating ? target.display : isSoundEnabled ? 'Play sounds. Build the word.' : 'Use the keys to build the word.'}</span><span className="sk-instruction-short">{freePlay ? (isSoundEnabled ? 'Play music.' : 'Try the keys.') : celebrating ? target.display : hintMistakes ? 'Try again.' : clue || 'Build word.'}{!freePlay && !celebrating && hintMistakes >= 2 && <> <strong aria-label="Spelling hint" data-phonics-hint="">{phonicsTargetHint(target.id, hintMistakes)}</strong></>}</span></h2>
         <div className="soundkeys-token-row" aria-label="Sounds selected">{target.tokens.map((token, i) => <span key={i} className={tokens[i] ? 'is-filled' : i === tokens.length ? 'is-next' : ''}>{tokens[i] || '·'}</span>)}</div>
         <PhonicsTargetHint word={target.id} mistakes={hintMistakes} solved={celebrating || freePlay} />
       </div>

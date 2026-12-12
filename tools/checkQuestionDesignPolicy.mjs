@@ -16,7 +16,7 @@ import { auditLiteracyReferenceBank, auditLiteracyReferenceRouting } from "./lib
 import { loadLiteracyInteractionBank } from "../src/data/literacyInteractionBank.js";
 import { auditLiteracyInteractionBank } from "./lib/literacyInteractionContracts.mjs";
 import { loadLiteracyMockBank } from "../src/data/literacyMockBank.js";
-import { LITERACY_MOCK_ADAPTIVE_VERSION, LITERACY_MOCK_AREA_PACED_VERSION } from "../src/policy/literacyMockVersions.js";
+import { LITERACY_MOCK_ADAPTIVE_VERSION, LITERACY_MOCK_FOLLOWUP_VERSION } from "../src/policy/literacyMockVersions.js";
 import { auditLiteracyMockBank, currentLiteracyMockAuditItems } from "./lib/literacyMockContracts.mjs";
 import { buildProgressBank, generatedProgressBankSource, PROGRESS_BANK_PATH } from "./assessmentRebuild/buildProgressBank.mjs";
 import { SENTENCE_FIX } from "../src/data/learnGamesData.js";
@@ -185,7 +185,7 @@ async function auditLiteracyPreparation() {
 }
 
 async function auditCurrentLiteracyMock() {
-  const contentVersion = LITERACY_MOCK_AREA_PACED_VERSION;
+  const contentVersion = LITERACY_MOCK_FOLLOWUP_VERSION;
   const surface=`Teacher-controlled Mock · ${contentVersion}`;
   const before=failures.length;
   // Include unavailable authored records so missing required media cannot make

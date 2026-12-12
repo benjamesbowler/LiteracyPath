@@ -23,7 +23,7 @@
 // real source exists (the mock's "6 stars waiting"), the screen says something
 // true instead of showing a made-up figure.
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "../styles/skills-practice.css";
 import { worldForScope } from "../utils/palWorlds.js";
 import { withShellImageVersion } from "../utils/shellArtwork.js";
@@ -609,6 +609,14 @@ export function StudentHomePage({
   const shortHome = useChildMediaQuery("(max-height: 430px) and (orientation: landscape)");
   const [homePane, setHomePane] = useState("today");
   const homePaneHeading = useRef(null);
+  const [largeLabels, setLargeLabels] = useState(false);
+  const observePlacesTitle = useCallback(node => {
+    if (!node) return;
+    // Text-only zoom can double the labels without changing the viewport.
+    const observer = new ResizeObserver(([entry]) => setLargeLabels(entry.contentRect.height > 36));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   const choosePlace = useRef(null);
   const storyDoor = useRef(null);
   const showPlaces = compactHome && homePane === "places";
@@ -804,6 +812,7 @@ export function StudentHomePage({
         className="kg-screen kg-screen--home kg-home"
         data-child-surface="student-home"
         data-home-pane={compactHome ? homePane : undefined}
+        data-large-labels={(!compactHome && largeLabels) || undefined}
         data-recommendation-policy={recommendation.policyId}
         data-recommendation-version={recommendation.policyVersion}
         data-recommendation-source={recommendation.source}
@@ -861,7 +870,7 @@ export function StudentHomePage({
             {showPlaces ? <>
               <button type="button" className="kg-home-guide-choice" onClick={() => openHomePane("today")}>Back to today</button>
               <h1 id="kg-home-explore-title" ref={homePaneHeading} data-child-title="" data-child-instruction="" tabIndex={-1}>Choose a place</h1>
-            </> : <h2 id="kg-home-explore-title">Choose a place</h2>}
+            </> : <h2 ref={observePlacesTitle} id="kg-home-explore-title">Choose a place</h2>}
             <button type="button" className="kg-speaker kg-home-explore-hear" aria-label="Hear the places" onClick={() => hear([
               "Or go anywhere you like.", ...visibleDoors.map(door => door.id === "skills" ? STUDENT_HOME_COPY.skillsDescription : door.title)
             ])}><SpeakerGlyph size={22} /></button>

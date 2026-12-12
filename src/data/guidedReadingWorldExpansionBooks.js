@@ -14,7 +14,7 @@ const normalizeReadingText = text => String(text || "").replace(/\s+([.,!?;:])/g
 const wordAudio = word => `/guided-reading/audio/words/${String(word).toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "")}.mp3`;
 
 const words = text => normalizeReadingText(text)
-  .replace(/[.,!?;:()"]+/g, "")
+  .replace(/[.,!?;:()“”"]+/g, "")
   .split(/\s+/)
   .filter(Boolean)
   .map(word => ({ text: word, audioPath: wordAudio(word) }));
@@ -512,9 +512,9 @@ const books = [
     storyPromise: "Sunny must seat Grumpy and Chompy for lunch before noon, but one shaded spot makes Chompy's berries cold and damp.",
     storySpine: "Sunny puts both friends in deep shade, satisfying only Grumpy, then divides the picnic along the sun-and-shade line.",
     failedAttempt: "The all-shade picnic cools Grumpy but leaves Chompy's berries damp and unappealing.", turningPoint: "Sunny notices the rock's clear boundary between warm sun and cool shade.",
-    resolution: "Two connected halves give Grumpy cool space and Chompy warm berries.", landing: "Sunny serves one shared picnic across the visible temperature line.",
+    resolution: "Two connected halves give Grumpy cool space and Chompy warm berries.", landing: "Chompy reaches across the rock to offer Sunny a berry.",
     duplicateAudit: "Distinct from food hunts and consent repairs: the problem is simultaneous contrasting temperature needs solved by spatial zoning.",
-    targetSkills: ["contrasting-needs", "sun-shade"], sightWords: ["the", "one", "before", "but", "on", "across"],
+    targetSkills: ["contrasting-needs", "sun-shade"], sightWords: ["the", "one", "for", "you", "on", "she"],
     pages: [
       ["Sunny picks Big Flat Rock for a picnic.", "Sunny arranges a small picnic basket at Big Flat Rock in midday light."],
       ["Grumpy wants shade. Chompy wants warm berries.", "Grumpy points toward cool fern shade while Chompy holds a bowl of berries toward sunlight."],
@@ -523,7 +523,7 @@ const books = [
       ["Sunny spots the sharp line between sun and shade.", "Sunny looks at a crisp boundary dividing sunlit and shaded halves of the rock."],
       ["She places Grumpy's mat on the cool half.", "Grumpy's mat sits completely within the cool shaded half with clear personal space."],
       ["Chompy warms berries on the sunny half.", "Chompy's berry bowl sits in warm sunlight on the connected other half."],
-      ["Cool shade. Warm berries. One picnic for all!", "Sunny sits at the boundary while Grumpy and Chompy enjoy their chosen adjacent halves."],
+      ["“One for you, Sunny,” says Chompy.", "Chompy offers Sunny a red berry from the sunny side of the rock. Grumpy rests on the green mat in the shade."],
     ]
   },
   {

@@ -719,6 +719,12 @@ function ElSkillsQuestSession({
   }
   function playAdventureModel(episode) {
     const question = episode.question;
+    // A case pair models one letter name. Adding its phoneme and then
+    // an unrelated word reading (A → /ă/ → “a”) confuses the task.
+    if (question.mechanicId === "letterPair") {
+      playInstruction(question);
+      return;
+    }
     const resolved = resolveAdventureRoundAudio(question);
     const values = Array.isArray(episode.expected) ? episode.expected : [episode.expected];
     const models = values.flatMap(value => {

@@ -141,13 +141,21 @@ test("failed warmup does not report old unversioned pictures as ready for a new 
 test("five replaced books and the accepted sibling repairs deliver exact full-resolution reviewed bytes", async () => {
   const rows = await buildGuidedReadingReplacementImages({ check: true });
   const additional = await reviewedSiblingImageDeliveries();
-  assert.equal(additional.length, 35);
-  assert.equal(rows.length, 86);
+  assert.equal(additional.length, 39);
+  assert.equal(rows.length, 90);
   const sequence = JSON.parse(await fs.readFile(new URL("../../source-art/guided-reading-remediation/2026-12-12/sequence-repairs.json", import.meta.url)));
   const reading = sequence.filter(entry => entry.path.startsWith("/guided-reading/"));
   assert.equal(reading.length, 15);
+  const closeReading = JSON.parse(await fs.readFile(new URL("../../source-art/guided-reading-remediation/2026-12-12/close-reading-repairs.json", import.meta.url)));
+  assert.deepEqual(closeReading.map(entry => entry.path).sort(), [
+    "/guided-reading/next-steps/book-02/page-04.webp",
+    "/guided-reading/series/dino-pals/book-26/page-008.webp",
+    "/guided-reading/world-discovery/d-23/page-07.webp",
+    "/guided-reading/world-discovery/d-23/page-08.webp"
+  ]);
   for (const repairedPath of [
     ...reading.map(entry => entry.path),
+    ...closeReading.map(entry => entry.path),
     "/guided-reading/bright-ideas/book-16/page-04.webp",
     "/guided-reading/bright-ideas/book-16/page-11.webp",
     "/guided-reading/nonfiction/first-facts-level-a/book-20/page-002.webp",

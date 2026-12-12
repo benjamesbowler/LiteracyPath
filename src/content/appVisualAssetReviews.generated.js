@@ -6847,9 +6847,9 @@ export const appVisualAssetReview = {
     },
     {
       "path": "/guided-reading/next-steps/book-02/page-04.webp",
-      "sha256": "b32e43ab447c7e63d3eb6c5cf5c10b5fc44b33ac8cd91d4618475f7b00182284",
+      "sha256": "9222077a75d9a65209caab8db1acfd91f339a2dc05578ed6ea0a46726e7905c2",
       "status": "approved",
-      "reviewedAt": "2026-10-29"
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/next-steps/book-02/page-05.webp",
@@ -15809,9 +15809,9 @@ export const appVisualAssetReview = {
     },
     {
       "path": "/guided-reading/series/dino-pals/book-26/page-008.webp",
-      "sha256": "070ff0588a73a0cd148e86b13b013bf8fab4d9f035f13a22ab15f1eec437eb80",
+      "sha256": "c721631f6487529b9a6a37839158e4c193025fa310d43915e1494ba7b663932b",
       "status": "approved",
-      "reviewedAt": "2026-10-30"
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/series/dino-pals/book-27/cover.webp",
@@ -30170,15 +30170,15 @@ export const appVisualAssetReview = {
     },
     {
       "path": "/guided-reading/world-discovery/d-23/page-07.webp",
-      "sha256": "0db1a8014336f6734cd55e66b4aace26587f985fc5705a222584d44b455c17e7",
+      "sha256": "ae05280ec48cd3cdfea50c64550f551097eb34a59014de48daeef7ecf219998d",
       "status": "approved",
-      "reviewedAt": "2026-11-09"
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/world-discovery/d-23/page-08.webp",
-      "sha256": "294644606618920c0e9ed59e633c104be94acf5bca00169d5eeef065c9a50187",
+      "sha256": "03d5c5a571890049e74de61e891ed6448d2ce5d9c47058379a70145c08be8961",
       "status": "approved",
-      "reviewedAt": "2026-11-09"
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/world-discovery/d-23/page-09.webp",

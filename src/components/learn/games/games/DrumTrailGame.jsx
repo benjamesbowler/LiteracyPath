@@ -3,7 +3,7 @@ import { Howler } from 'howler';
 import { SpeakerHigh, HandPalm, ArrowClockwise } from '@phosphor-icons/react';
 import { getLedaWordAudioPath, getLedaInstructionAudioPath } from '../../../../data/ledaProductionAudio.js';
 import { DRUM_TRAIL_CONTENT_VERSION } from '../../../../data/arcadeContentVersions.js';
-import { drumTrailAlternatives, drumTrailRound, buildDrumTrailRounds, commitDrumTrailAnswer, drumTrailActor, drumTrailFeedback, newDrumTrailEvidence } from '../../../../utils/drumTrailRules.js';
+import { DRUM_TRAIL_PRESENTATION_VERSION, drumTrailAlternatives, drumTrailRound, buildDrumTrailRounds, commitDrumTrailAnswer, drumTrailActor, drumTrailFeedback, newDrumTrailEvidence } from '../../../../utils/drumTrailRules.js';
 import { loadDrumTrailSession, saveDrumTrailSession } from '../../../../utils/drumTrailSession.js';
 import { createDrumTrailVoice } from '../../../../utils/drumTrailVoice.js';
 import { createLearningDwell, LEARNING_PACE } from '../../../../utils/learningPace.js';
@@ -149,7 +149,7 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
       publish({ ...state, phase: 'complete' });
       const evidence = { ...state.evidence, contentVersion: DRUM_TRAIL_CONTENT_VERSION,
         sessionSeed, journeyIndex: journey?.index || 0,
-        construct: 'multimodal-whole-word-syllable-count', presentationVersion: 3, practiceOnly: true,
+        construct: rounds[0].construct, presentationVersion: DRUM_TRAIL_PRESENTATION_VERSION, practiceOnly: true,
         independentFirstCorrect: state.evidence.firstResponses.filter(row => row.correct && row.independentOralPractice).length };
       handlers.current.onComplete?.(3, state.score, state.evidence.completions.length, evidence);
     };

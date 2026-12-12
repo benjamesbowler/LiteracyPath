@@ -23,6 +23,15 @@ export function createBurrowProjection(width, height, camera = 0, reading = fals
     y: height / 2 - (reading && width < 500 ? 20 : 0) - ((y - lookY) * Math.cos(pitch) - (x * Math.sin(angle) + z * Math.cos(angle)) * Math.sin(pitch)) * scale });
   return { project, scale, angle, depth: (x, z) => x * Math.sin(angle) + z * Math.cos(angle) };
 }
+// The WebGL face, Canvas plaque and both pointer targets share these
+// world coordinates. Even the shallow landscape camera separates the rows.
+export function burrowLetterTile(index) {
+  return { x: -3.9 + index % 3 * .7, y: .84, z: 3.5 + Math.floor(index / 3) * .7, width: .45, height: .35 };
+}
+export function projectBurrowLetter(projection, index) {
+  const tile = burrowLetterTile(index);
+  return { ...projection.project(tile.x, tile.y, tile.z), width: tile.width * projection.scale, height: tile.height * projection.scale };
+}
 function inside(point, polygon) {
   let hit = false;
   for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
@@ -115,7 +124,7 @@ export function createBurrowCanvasWorld(mount, { state, api, diagnostics, reduce
     software: Boolean(old.software), transition: old.transition || { reason: 'graphics-unavailable' }, priorGl: { frames: old.frames, drawCalls: old.drawCalls, textures: old.textures, quality: old.quality } };
   const resize = () => { renderGate.invalidate(); width = Math.max(1, mount.clientWidth); height = Math.max(1, mount.clientHeight); rasterRatio = diagnostics.current.software && width > 650 ? .8 : 1; canvas.width = behind.width = front.width = Math.ceil(width * rasterRatio); canvas.height = behind.height = front.height = Math.ceil(height * rasterRatio); for (const context of [ctx, behindContext, frontContext]) context.setTransform(rasterRatio, 0, 0, rasterRatio, 0, 0); diagnostics.current.pixelRatio = rasterRatio; lastKey = ''; composedSplit = composedRevision = -1; };
   const cache = (id, draw, bounds) => { if (!sprites.has(id)) sprites.set(id, cachedLayer(width, height, draw, bounds)); return sprites.get(id); };
-  const add = (id, x, z, draw, bounds, used) => { const sprite = cache(id, draw, bounds); used.add(id); (id.includes(':place:') ? overlays : objects).push({ depth: p.depth(x, z), sprite }); };
+  const add = (id, x, z, draw, bounds, used) => { const sprite = cache(id, draw, bounds); used.add(id); ((id.includes(':place:') || id.includes(':letters:')) ? overlays : objects).push({ depth: p.depth(x, z), sprite }); };
   function rebuild(current, world) {
     const theme = physicalThemeForDifficulty(current.difficulty), free = current.freeBuilding || current.phase === 'creative';
     const reading = current.difficulty === 'hard' && !free;
@@ -193,21 +202,43 @@ export function createBurrowCanvasWorld(mount, { state, api, diagnostics, reduce
     for (const [x, z] of [[7, 1], [9, 7], [1, 8]]) if (theme.id !== 'meadow') add(`${key}:theme:${x}:${z}`, x - 5, z - 5, draw => { const q = project(x - 5, .35, z - 5); if (theme.id === 'dino') { draw.fillStyle = '#f4e2ae'; draw.beginPath(); draw.ellipse(q.x, q.y, p.scale * .23, p.scale * .31, 0, 0, Math.PI * 2); draw.fill(); draw.fillStyle = '#ad985e'; for (let i = 0; i < 3; i++) { draw.beginPath(); draw.ellipse(q.x + (i - 1) * p.scale * .1, q.y + (i % 2) * p.scale * .1, p.scale * .035, p.scale * .05, 0, 0, Math.PI * 2); draw.fill(); } } else { box(draw, p, imageBank, { x: x - 5, y: 0, z: z - 5, w: .14, h: .8, d: .14, material: null, color: '#e7d4bb' }); const cap = project(x - 5, .85, z - 5); draw.fillStyle = theme.accent; draw.beginPath(); draw.ellipse(cap.x, cap.y, p.scale * .43, p.scale * .23, 0, Math.PI, 2 * Math.PI); draw.fill(); box(draw, p, imageBank, { x: x - 4.6, y: .24, z: z - 5, w: .18, h: .25, d: .18, material: null, color: '#ffde83' }); } }, boundsFor(p, x - 5, 0, z - 5), used);
     const mission = api.current?.mission?.();
     if (mission && current.phase !== 'creative' && !current.freeBuilding) {
-      if (mission.kind === 'spelling') add(`${key}:workbench:${current.cursor}:${current.chunks.join('|')}`, -3.2, 4.2, draw => {
-        box(draw, p, imageBank, { x: -3.2, y: .47, z: 4.2, w: 2.15, h: .14, d: 2.15 });
-        for (const x of [-4.1, -2.3]) for (const z of [3.3, 5.1]) box(draw, p, imageBank, { x, y: 0, z, w: .13, h: .5, d: .13 });
-        for (const [i, chunk] of mission.choices.entries()) { const x = -3.9 + i % 3 * .7, z = 3.5 + Math.floor(i / 3) * .7; box(draw, p, imageBank, { x, y: .57, z, w: .62, h: .54, d: .4, material: null, color: '#f6e8c3' }); const q = project(x, .88, z); draw.font = `800 ${Math.max(8, p.scale * .22)}px Nunito,sans-serif`; draw.textAlign = 'center'; draw.fillStyle = '#483a2f'; draw.fillText(chunk, q.x, q.y); }
-        box(draw, p, imageBank, { x: -3.3, y: 0, z: 2.65, w: 2.55, h: .15, d: .62 });
-        for (let i = 0; i < mission.chunks.length; i++) if (current.chunks[i]) { const q = project(-4.15 + i * .85, .42, 2.65); box(draw, p, imageBank, { x: -4.15 + i * .85, y: .15, z: 2.65, w: .7, h: .5, d: .48, material: null, color: '#e8cd98' }); draw.font = `800 ${p.scale * .23}px Nunito,sans-serif`; draw.fillStyle = '#483a2f'; draw.fillText(current.chunks[i], q.x, q.y); }
-      }, boundsFor(p, -3.2, 0, 3.7, 1.7, 1.2), used);
-      else for (const [i, cell] of mission.choices.entries()) add(`${key}:place:${current.cursor}:${i}`, cell.x - 5, cell.z - 5, draw => { const q = project(cell.x - 5, Math.max(0, terrainAt(cell.x, cell.z)?.height || 0) + .45, cell.z - 5), size = Math.max(12, p.scale * .24); draw.fillStyle = '#fff5d9'; draw.strokeStyle = '#c5a86f'; draw.lineWidth = 2; draw.beginPath(); draw.arc(q.x, q.y, size, 0, Math.PI * 2); draw.fill(); draw.stroke(); draw.font = `800 ${Math.max(13, p.scale * .3)}px Nunito,sans-serif`; draw.textAlign = 'center'; draw.textBaseline = 'middle'; draw.fillStyle = '#483a2f'; draw.fillText(String(i + 1), q.x, q.y); }, boundsFor(p, cell.x - 5, 0, cell.z - 5), used);
+      if (mission.kind === 'spelling') {
+        add(`${key}:workbench:${current.cursor}:${current.chunks.join('|')}`, -3.2, 4.2, draw => {
+          box(draw, p, imageBank, { x: -3.3, y: 0, z: 2.65, w: 2.55, h: .15, d: .62 });
+          for (let i = 0; i < mission.chunks.length; i++) if (current.chunks[i]) { const q = project(-4.15 + i * .85, .42, 2.65); box(draw, p, imageBank, { x: -4.15 + i * .85, y: .15, z: 2.65, w: .7, h: .5, d: .48, material: null, color: '#e8cd98' }); draw.font = `800 ${p.scale * .23}px Nunito,sans-serif`; draw.fillStyle = '#483a2f'; draw.fillText(current.chunks[i], q.x, q.y); }
+          for (const x of [-4.1, -2.3]) for (const z of [3.3, 5.1]) box(draw, p, imageBank, { x, y: 0, z, w: .13, h: .5, d: .13 });
+          box(draw, p, imageBank, { x: -3.2, y: .47, z: 4.2, w: 2.15, h: .14, d: 2.15 });
+          const tiles = mission.choices.map((_, index) => burrowLetterTile(index));
+          tiles.sort((a, b) => p.depth(a.x, a.z) - p.depth(b.x, b.z));
+          for (const tile of tiles) box(draw, p, imageBank, { x: tile.x, y: tile.y - .27, z: tile.z, w: .62, h: .54, d: .4 });
+        }, boundsFor(p, -3.2, 0, 3.7, 1.7, 1.2), used);
+        // Draw the complete set of faces after the wood, including the rail.
+        add(`${key}:letters:${current.cursor}`, -3.2, 4.2, draw => {
+          draw.textAlign = 'center';
+          draw.textBaseline = 'middle';
+          for (const [index, chunk] of mission.choices.entries()) {
+            const face = projectBurrowLetter(p, index);
+            const left = face.x - face.width / 2, top = face.y - face.height / 2;
+            draw.fillStyle = '#f7e0b1';
+            draw.fillRect(left, top, face.width, face.height);
+            draw.strokeStyle = '#986837';
+            draw.lineWidth = Math.max(.5, face.height * .035);
+            draw.strokeRect(left, top, face.width, face.height);
+            draw.font = `bold ${face.height * .8}px Nunito,sans-serif`;
+            draw.fillStyle = '#372c26';
+            draw.fillText(chunk, face.x, face.y, face.width * .9);
+          }
+        }, boundsFor(p, -3.2, 0, 4.2, 1.1, 1.3), used);
+      } else for (const [i, cell] of mission.choices.entries()) add(`${key}:place:${current.cursor}:${i}`, cell.x - 5, cell.z - 5, draw => { const q = project(cell.x - 5, Math.max(0, terrainAt(cell.x, cell.z)?.height || 0) + .45, cell.z - 5), size = Math.max(12, p.scale * .24); draw.fillStyle = '#fff5d9'; draw.strokeStyle = '#c5a86f'; draw.lineWidth = 2; draw.beginPath(); draw.arc(q.x, q.y, size, 0, Math.PI * 2); draw.fill(); draw.stroke(); draw.font = `800 ${Math.max(13, p.scale * .3)}px Nunito,sans-serif`; draw.textAlign = 'center'; draw.textBaseline = 'middle'; draw.fillStyle = '#483a2f'; draw.fillText(String(i + 1), q.x, q.y); }, boundsFor(p, cell.x - 5, 0, cell.z - 5), used);
     }
     // Hit regions are derived every rebuild, including when painted layers
     // were reused from cache. Rendering must never own response availability.
     if (mission && current.phase !== 'creative' && !current.freeBuilding) {
       for (const [i, choice] of mission.choices.entries()) {
-        const spelling = mission.kind === 'spelling', q = spelling ? project(-3.9 + i % 3 * .7, .88, 3.5 + Math.floor(i / 3) * .7) : project(choice.x - 5, Math.max(0, terrainAt(choice.x, choice.z)?.height || 0) + .45, choice.z - 5), size = spelling ? p.scale * .35 : Math.max(12, p.scale * .24);
-        hitRegions.push({ polygon: [{ x: q.x - size, y: q.y - size }, { x: q.x + size, y: q.y - size }, { x: q.x + size, y: q.y + size }, { x: q.x - size, y: q.y + size }], ...(spelling ? { chunk: choice } : { cell: choice }), depth: 1000 + i });
+        const spelling = mission.kind === 'spelling';
+        const q = spelling ? projectBurrowLetter(p, i) : project(choice.x - 5, Math.max(0, terrainAt(choice.x, choice.z)?.height || 0) + .45, choice.z - 5);
+        const w = spelling ? q.width / 2 : Math.max(12, p.scale * .24), h = spelling ? q.height / 2 : w;
+        hitRegions.push({ polygon: [{ x: q.x - w, y: q.y - h }, { x: q.x + w, y: q.y - h }, { x: q.x + w, y: q.y + h }, { x: q.x - w, y: q.y + h }], ...(spelling ? { chunk: choice } : { cell: choice }), depth: 1000 + i });
       }
     }
     objects.sort((a, b) => a.depth - b.depth); hitRegions.sort((a, b) => a.depth - b.depth);
@@ -288,7 +319,7 @@ export function createBurrowCanvasWorld(mount, { state, api, diagnostics, reduce
       measured.palActions = physicalPalArtDelivery(currentTheme.id);
       measured.artAssets = Object.fromEntries([...imageBank].map(([id, image]) => [id, image ? 'delivered' : 'unavailable'])); measured.decodedImages = [...imageBank.values()].filter(Boolean).length; measured.cachedLayers = sprites.size + 3; measured.cachedDepthBanks = 2; measured.cacheRebuilds = rebuilds; measured.assetLoads = assetLoads;
       const mission = api.current?.mission?.();
-      measured.workbenchBricks = mission?.kind === 'spelling' && current.phase !== 'creative' && !current.freeBuilding ? mission.choices.map((chunk, index) => ({ chunk, ...p.project(-3.9 + index % 3 * .7, .88, 3.5 + Math.floor(index / 3) * .7), cursor: current.cursor })) : [];
+      measured.workbenchBricks = mission?.kind === 'spelling' && current.phase !== 'creative' && !current.freeBuilding ? mission.choices.map((chunk, index) => ({ chunk, ...projectBurrowLetter(p, index), cursor: current.cursor })) : [];
       const selectionHeight = Math.max(terrainAt(world.selection.x, world.selection.z)?.height || 0, ...world.blocks.filter(block => block.x === world.selection.x && block.z === world.selection.z).map(block => block.y + (['wood', 'stone', 'dam', 'gate'].includes(block.type) ? 1 : .2)));
       measured.selectedCellScreen = p.project(world.selection.x - 5, selectionHeight + .06, world.selection.z - 5);
       measured.readingPlaces = mission?.kind === 'reading' && current.phase !== 'creative' && !current.freeBuilding ? mission.choices.map((cell, index) => ({ index: index + 1, cell: { ...cell }, ...p.project(cell.x - 5, Math.max(0, terrainAt(cell.x, cell.z)?.height || 0) + .45, cell.z - 5), radius: Math.max(12, p.scale * .24), diameter: Math.max(24, p.scale * .48), fontPx: Math.max(13, p.scale * .3), shape: 'circle', cursor: current.cursor })) : [];

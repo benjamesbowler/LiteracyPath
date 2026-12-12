@@ -1200,7 +1200,7 @@ function assembleDailySlides(cycle, world, plan) {
   ];
   groups[groups.length-1].push(...buildPresentCycleShorts({cycle,world,day,slide,esc,audioButton,shuffle:shufflePresentationChoices,assetUrl}));
   let elapsed = 0;
-  return groups.flatMap((group, i) => {
+  const assembled = groups.flatMap((group, i) => {
     const block = plan.blocks[i];
     const start = elapsed;
     elapsed += block.minutes;
@@ -1211,6 +1211,41 @@ function assembleDailySlides(cycle, world, plan) {
         .replace("</section>", `<p class="p-pacing">${start}–${elapsed} min · ${esc(block.label)}</p></section>`);
     });
   });
+  return reserveThinkingTime(assembled, plan.minutes, fullWritingBlock);
+}
+
+const DEFAULT_RESPONSE_SECONDS = 12;
+const DEFAULT_TRANSITION_SECONDS = 20;
+const EXTRA_THINKING_SECONDS = 2;
+
+// Preserve every slide, its turn count and teacher access through Slides.
+// Only later oral rounds or a familiar sound sort during a full writing
+// block can move. Protect the new code, reading and individual retrieval.
+function reserveThinkingTime(slides, minutes, fullWritingBlock) {
+  const extraPractice = [];
+  let seconds = 0;
+  slides.forEach((html, index) => {
+    const record = readTeachingRecord(html);
+    const { priority, block, responseTurns } = readSlidePacing(html, record);
+    if (priority !== "core") return;
+    const cost = responseTurns * (DEFAULT_RESPONSE_SECONDS + EXTRA_THINKING_SECONDS) + DEFAULT_TRANSITION_SECONDS;
+    seconds += cost;
+    if (block === "games" && record.oralRound > 1 && record.oralRoundCount === 3) {
+      extraPractice.push({ index, cost, rank: record.oralRound === 2 ? 1 : 2 });
+    } else if (fullWritingBlock && block === "games" && record.construct === "initial-phoneme") {
+      // Eight writing models leave room for today’s code and individual
+      // retrieval. The earlier consonant sort returns on Thursday and Friday.
+      extraPractice.push({ index, cost, rank: 3 });
+    }
+  });
+  const budget = minutes * 60;
+  // Keep the older retrieval round ahead of a second same-week example.
+  for (const { index, cost } of extraPractice.sort((a, b) => a.rank - b.rank)) {
+    if (seconds <= budget) break;
+    slides[index] = slides[index].replace('data-lesson-priority="core"', 'data-lesson-priority="extra"');
+    seconds -= cost;
+  }
+  return slides;
 }
 
 function assembleSlides(cycle, world, plan) {
@@ -1295,9 +1330,9 @@ function timingForSlides(slides, plan, {
   const requestedBudget = Number(planningBudgetMinutes);
   const budgetMinutes = Number.isFinite(requestedBudget) && requestedBudget > 0
     ? Math.min(180, Math.max(1, requestedBudget)) : defaultBudgetMinutes;
-  const responseSeconds = Math.min(120, Math.max(1, Number(timingAllowances.responseSeconds) || 12));
+  const responseSeconds = Math.min(120, Math.max(1, Number(timingAllowances.responseSeconds) || DEFAULT_RESPONSE_SECONDS));
   const requestedTransition = Number(timingAllowances.transitionSeconds);
-  const transitionSeconds = Number.isFinite(requestedTransition) ? Math.min(120, Math.max(0, requestedTransition)) : 20;
+  const transitionSeconds = Number.isFinite(requestedTransition) ? Math.min(120, Math.max(0, requestedTransition)) : DEFAULT_TRANSITION_SECONDS;
   const estimate = items => {
     const seconds = items.reduce((total, item) => total + item.responseTurns * responseSeconds + transitionSeconds, 0);
     return plan ? Math.round(seconds / 6) / 10 : Math.ceil(seconds / 60);
@@ -1307,6 +1342,9 @@ function timingForSlides(slides, plan, {
     return {
       estimatedMinutes: estimate(items),
       priorityEstimatedMinutes: estimate(prioritySlides),
+      priorityResponseTurns: prioritySlides.reduce((count, item) => count + item.responseTurns, 0),
+      priorityWithWaitSeconds: prioritySlides.reduce((total, item) =>
+        total + item.responseTurns * (responseSeconds + EXTRA_THINKING_SECONDS) + transitionSeconds, 0),
       extraSlideCount: items.length - prioritySlides.length
     };
   };
@@ -1318,6 +1356,7 @@ function timingForSlides(slides, plan, {
     observedMinutes: null,
     responseSeconds,
     transitionSeconds,
+    extraThinkingSeconds: EXTRA_THINKING_SECONDS,
     estimateBasis: "Planning estimate based on the time allowed for responses and slide transitions. Actual classroom time varies.",
     blocks: (plan?.blocks || []).map(block => ({
       id: block.id,
@@ -1490,7 +1529,7 @@ export function buildCyclePresentation(cycleId, { day = "", format = "core", sta
       activities: slideIndex.filter(item => item.block === block.id).map(item => item.title)
     })),
     timeWarning: timing.estimatedMinutes > timing.budgetMinutes && timing.extraSlideCount
-      ? "The full lesson may take longer than planned. Use the Slides list to leave extra practice for later."
+      ? "Next skips extra practice. Use Slides to revisit those rounds."
       : timing.estimateBasis
   } : null;
   const reviewPattern = manifest.slides.find(item => item.patternFocus)?.patternFocus;

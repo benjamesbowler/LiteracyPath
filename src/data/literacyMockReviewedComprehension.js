@@ -399,7 +399,10 @@ export function reviewedComprehensionBand(item) {
       const tokens = [...choices].sort((a,b)=>a.tokenIndex-b.tokenIndex);
       const cut = proof.firstBoundaryIndex;
       const normalized = s=>s.replace(/[.!?]$/,'').toLowerCase();
-      if (tokens[cut]?.id!==item.answer || tokens.map(c=>c.label).join(' ')!==item.passage
+      const capital = item.contentVersion === 'literacy-mock-v18' && item.sourceProvenance.v18Review?.edit === 'initial-capital';
+      if (capital && (proof.secondStartIndex !== cut + 1 || !/^[a-z]/.test(tokens[cut + 1]?.label || '')
+        || item.prompt !== 'Which word needs a capital letter to start the second sentence?')) return null;
+      if (tokens[capital ? cut + 1 : cut]?.id!==item.answer || tokens.map(c=>c.label).join(' ')!==item.passage
         || normalized(tokens.slice(0,cut+1).map(c=>c.label).join(' '))!==normalized(proof.completeSentences[0])
         || normalized(tokens.slice(cut+1).map(c=>c.label).join(' '))!==normalized(proof.completeSentences[1])) return null;
       return proof.dependentClause && item.passage.toLowerCase().includes(proof.dependentClause.toLowerCase()) ? 5 : 3;

@@ -36,9 +36,9 @@ export const CYCLE_SHORT_PICTURES = {
     "alt": "First: An open tin is stuck in a shallow mud patch beside Muddy. Next: Muddy pulls the tin out with a hooked stick, visibly connected to the tin. Last: The recovered tin rests on a log beside Muddy; the stick is nearby."
   },
   "cycle-short-8": {
-    "src": "/images/comprehension/cycle-shorts/cycle-short-8.webp",
-    "sourceText": "Muddy has a bag. That bag is wet. It is not a bed for an ant. Muddy sets the bag in the sun. Now the bag is dry.",
-    "alt": "First: Muddy holds a visibly wet bag with water dripping from it; a little ant waits nearby. Next: Muddy sets the wet bag on dry grass in bright sunshine. Last: The same bag is dry in the sunshine beside Muddy and the ant; no water drops remain."
+    "src": "/images/comprehension/cycle-shorts/cycle-short-8-nap.webp",
+    "sourceText": "An ant wants to nap on Muddy’s bag. “Not yet!” says Muddy. “That bag is wet!” He sets the bag in the sun. Now it is dry. The ant naps on top.",
+    "alt": "First: An ant yawns beside Muddy’s dripping bag. Next: Muddy puts the damp bag in the sun while the ant waits. Last: The ant lies asleep on top of the dry bag."
   },
   "cycle-short-9": {
     "src": "/images/comprehension/cycle-shorts/cycle-short-9.webp",
@@ -76,9 +76,9 @@ export const CYCLE_SHORT_PICTURES = {
     "alt": "First: Muddy looks at eggs beside Clucky, who has a whisk in a pot. Next: Clucky lifts the whisk and its handle slips from her wing; Muddy reaches for it. Last: Muddy has caught the whisk safely and gives it back to Clucky beside the pot and eggs."
   },
   "cycle-short-22": {
-    "src": "/images/comprehension/cycle-shorts/cycle-short-22.webp",
+    "src": "/images/comprehension/cycle-shorts/cycle-short-22-drain.webp",
     "sourceText": "Muddy fills his pink cup at the barn. He turns off the tap. The sink is still full. A leaf blocks the hole. Muddy lifts out the leaf. Down goes the water! Only the cup is full now.",
-    "alt": "First: Muddy holds a pink cup under a running tap at the barn sink; water builds up because a leaf covers the drain hole. Next: Muddy lifts the blocking leaf from the drain hole; water begins to flow down. Last: The sink is empty of standing water; the pink cup rests nearby and Muddy holds the removed leaf."
+    "alt": "First: Muddy fills a pink cup at the tap. A leaf covers the drain in the full sink. Next: Muddy lifts the leaf as the water drains. The full pink cup rests on the ledge. Last: The sink is empty. The cup is still full on the ledge."
   },
   "cycle-short-24": {
     "src": "/images/comprehension/cycle-shorts/cycle-short-24-branch.webp",
@@ -96,9 +96,9 @@ export const CYCLE_SHORT_PICTURES = {
     "alt": "First: One big apple has rolled off a flat log into the grass beside Muddy and Splashy. The log and Muddy’s forehooves are empty; exactly one apple is visible. Next: Muddy picks up and washes the same apple in a basin of clean water. Last: Clucky stands beside an EMPTY cutting board; Muddy and Splashy each hold exactly one half of the one apple beside the pond. Exactly two apple halves total in the entire final panel, one in each friend’s forelimbs. No extra apple, slices or halves on the cutting board or ground."
   },
   "cycle-short-14": {
-    "src": "/images/comprehension/cycle-shorts/cycle-short-14-color.webp",
+    "src": "/images/comprehension/cycle-shorts/cycle-short-14-color-fit.webp",
     "sourceText": "Steam rose from Muddy's pot of soup. A small lid lay by the sink. Muddy tried it on the pot. Part of the soup still showed around the edge. On the shelf was a bigger lid. That one was a good fit and covered all the soup.",
-    "alt": "First: The small lid does not fit the big pot. Next: Muddy gets a bigger lid from the shelf. Last: The bigger lid fits the pot."
+    "alt": "First: Muddy holds the small lid against one side of the pot. Soup shows beside it. A larger lid is on the shelf. Next: Muddy reaches for the larger lid. The small lid rests on the counter. Last: The larger lid covers all the soup."
   },
   "cycle-short-16": {
     "src": "/images/comprehension/cycle-shorts/cycle-short-16-color.webp",

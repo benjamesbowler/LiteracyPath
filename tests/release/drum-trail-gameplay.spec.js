@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { DRUM_TRAIL_WORDS } from '../../src/data/drumTrailContent.js';
 
 const snapshot = page => page.evaluate(() => window.__arcadePreviewSnapshot?.());
 const route = (page, drums) => page.getByRole('button', { name: `Choose the path with ${drums} ${drums === 1 ? 'drum' : 'drums'}`, exact: true });
@@ -63,16 +64,30 @@ test('picture/audio keeps the spelling hidden, including a failed picture', asyn
   await expect(page.locator('.drum-trail__picture-missing')).toHaveText('Picture unavailable');
 });
 
-test('if picture and recording both fail, offer an equivalent word without accepting a guess', async ({page})=>{
+for (const resumed of [false, true]) test(`if picture and recording both fail, offer an equivalent word without accepting a guess (${resumed ? 'saved supplemental cue' : 'new game'})`, async ({page})=>{
+  if (resumed) await page.addInitScript(() => {
+    const key = 'literacy-guide-learn-games:fullscreen-overlay-preview';
+    if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({ v: 1, games: {
+      'drum-trail': { checkpoints: { medium: { level: 0, totalLevels: 16, sessionSeed: 25, chapter: 0 } } }
+    } }));
+  });
   const art = /\/(images\/(child-mode|assessment)|media\/(vocabulary|initial-sounds))\//;
-  const words = '**/audio/production/en-US/isolated_word/**';
+  // Some recorded cues, including hat, live in the supplemental bank.
+  const paths = new Set(DRUM_TRAIL_WORDS.map(item => item.audio.split('?')[0]));
+  const words = url => paths.has(url.pathname);
   const unavailable = route => route.abort();
   await page.route(art, unavailable);
   await page.route(words, unavailable);
-  await open(page, 'medium', true);
+  if (resumed) {
+    await page.addInitScript(() => localStorage.setItem('lp-arcade-onboarded-v1:drum-trail', '1'));
+    await page.goto('/preview/game-overlay.html?game=drum-trail&difficulty=medium&sound=1&music=0');
+    await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    await expect.poll(async () => (await snapshot(page))?.word).toBe('hat');
+  } else await open(page, 'medium', true);
   const initial = await snapshot(page);
   const another = page.getByRole('button', {name:'New word', exact:true});
   await expect(another).toBeEnabled();
+  expect((await snapshot(page)).delivery).toBe('unavailable');
   await expect(route(page,initial.syllables)).toBeDisabled();
   await expect(page.locator('.drum-trail__prompt')).not.toContainText('Tap Hear');
   await page.unroute(art, unavailable);
@@ -254,7 +269,12 @@ test('complete outing, final result and fresh replay work with reduced motion an
   expect(new Set(words).size).toBe(16);
   await page.screenshot({path:testInfo.outputPath('completion.png')});
   const progress=await page.evaluate(()=>JSON.parse(localStorage.getItem('literacy-guide-learn-games:fullscreen-overlay-preview')));
-  expect(progress.games['drum-trail'].practiceRecord.completions.at(-1).steps.length).toBe(16);
+  const saved = progress.games['drum-trail'].practiceRecord.completions.at(-1);
+  expect(saved.steps).toHaveLength(16);
+  expect(saved.practiceContext.construct).toBe('oral-whole-word-syllable-count');
+  for (const step of saved.steps) {
+    expect(step).toMatchObject({ presentationVersion: 3, wordVisible: false, construct: saved.practiceContext.construct });
+  }
   await page.getByRole('button',{name:'Play this again',exact:true}).click();
   await expect.poll(async()=>(await snapshot(page)).index).toBe(0);expect((await snapshot(page)).score).toBe(0);expect((await snapshot(page)).evidence.firstResponses.length).toBe(0);
 });

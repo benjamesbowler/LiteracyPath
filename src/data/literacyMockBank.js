@@ -258,6 +258,11 @@ export async function loadLiteracyMockV13Candidates() {
 export async function loadLiteracyMockBank({ includeUnavailable = false, contentVersion = LITERACY_MOCK_VERSION } = {}) {
   if (!LITERACY_MOCK_VERSIONS.includes(contentVersion)) throw new Error('Unsupported literacy mock content version.');
   if (!pendingBanks.has(contentVersion)) pendingBanks.set(contentVersion, (async () => {
+    if (contentVersion === 'literacy-mock-v18') {
+      const { buildLiteracyMockV18 } = await import('./literacyMockV18.js');
+      const previous = await loadLiteracyMockBank({contentVersion:'literacy-mock-v17', includeUnavailable:true});
+      return buildLiteracyMockV18(previous);
+    }
     if (contentVersion === 'literacy-mock-v17') {
       const { buildLiteracyMockV17 } = await import('./literacyMockV17.js');
       const previous = await loadLiteracyMockBank({contentVersion:'literacy-mock-v16', includeUnavailable:true});

@@ -3347,7 +3347,7 @@
   "world-discovery-d-23": {
     "appReadingLevel": "D",
     "rationale": "A concrete heartbeat leads through body return, right heart, lungs, left heart, body oxygen delivery and gas return. Each route is explicitly linked, with short clauses and supported oxygen/carbon-dioxide vocabulary. The specialized subject alone does not set the level; the ordered explanation supports D.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-12",
     "reviewMethod": "codex-full-manuscript-editorial-review",
     "reviewedTextFingerprint": "fnv1a64:036163e3fc91d4f3",
     "dimensionObservations": {
@@ -3377,7 +3377,7 @@
     "releaseStatus": "editorial-media-reviewed-reader-release-gates-separate",
     "editorialScorecard": {
       "authority": "docs/content/STORY_BIBLE_PART_1_WRITING.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-12",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:036163e3fc91d4f3",
       "categories": {
@@ -3423,11 +3423,11 @@
         },
         "illustration": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json#world-discovery-d-23. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-12/close-reading-complete-book-review.json#world-discovery-d-23. The white arrows inside the vessel point right on both pages. Black arrows outside it point down with the oxygen circles on page 7 and up with the carbon dioxide diamonds on page 8. Both gases are distinct from the red blood cells. Page 9 follows the diamonds to the lungs."
         },
         "audio": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-12/21-30-close-reading-narration-review.json. Exact prior role, voice, words and bytes retained where unchanged. Text unchanged on all ten pages."
         }
       },
       "manuscriptSubtotal": 34,
@@ -3436,8 +3436,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-12/close-reading-complete-book-review.json#world-discovery-d-23",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-12/21-30-close-reading-narration-review.json",
         "humanListeningObserved": false
       }
     }

@@ -38,7 +38,7 @@
 .kg-stage .kg-books .kg-book-topic-cover { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 7px; }
 .kg-stage .kg-books .kg-book-topic-cover .kg-book-cover-fallback-art strong { display: none; }
 .kg-stage .kg-books .kg-book-topic-cover .kg-book-cover-fallback-art svg { width: 28px; height: 28px; }
-.kg-stage .kg-books .kg-single-shelf { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; flex: 1 1 auto; min-height: 0; height: auto; gap: 6px; }
+.kg-stage .kg-books .kg-single-shelf { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; flex: 1 1 auto; min-height: 0; height: auto; gap: 6px; }
 .kg-stage .kg-books .kg-shelf-head { display: flex; align-items: center; min-height: 22px; gap: 8px; margin: 0; }
 .kg-stage .kg-books .kg-shelf-head h2 { font-size: 20px; }
 .kg-stage .kg-books .kg-book-filter-state { font-size: 14px; color: #5C677A; }

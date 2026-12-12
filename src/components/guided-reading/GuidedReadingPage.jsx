@@ -10,7 +10,7 @@ import { useHopAndStopPublished } from "../action-songs/useHopAndStopPublished.j
 /* eslint-disable no-unused-vars, react-hooks/set-state-in-effect -- LEGACY-LINT: pre-strict-rules file; new code must not add violations. */
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { APP_READING_LEVELS, getBookTextAnalysis, appReadingLevelLabel } from "../../utils/guidedReading/bookTextAnalysis.js";
-import { normalizeReadingApostrophes } from "../../utils/guidedReading/textMetrics.js";
+import { normalizeReadingApostrophes, tokenizeReadingText as printedPageWords } from "../../utils/guidedReading/textMetrics.js";
 import BookLevelGuide from "./BookLevelGuide.jsx";
 import BookPdfDownload from "./BookPdfDownload.jsx";
 import { ImmersiveReader } from "./ImmersiveReader.jsx";
@@ -710,7 +710,7 @@ export function GuidedReadingPage({
   };
   const currentPageRecord = record.pages?.[pageIndex] || {
     wordMarks: {},
-    wordTexts: page?.words?.map(word => word.text) || [],
+    wordTexts: printedPageWords(page?.text),
     note: ""
   };
   const summary = summarizeGuidedReadingRecord(record);
@@ -1195,7 +1195,7 @@ export function GuidedReadingPage({
         ...previous.pages,
         [pageIndex]: {
           ...previousPageRecord,
-          wordTexts: (page.words || []).map(word => word.text),
+          wordTexts: printedPageWords(page.text),
           updatedAt: new Date().toISOString(),
           ...nextPageRecord
         }
@@ -3003,7 +3003,6 @@ export function GuidedReadingPage({
 
                           return (
                             <span className="guided-word-run" key={`word-${group.sentenceIndex}-${item.index}-${item.wordIndex}`}>
-                            <span aria-hidden="true">{leading}</span>
                             <button
                               aria-label={isWordAudioLoading ? `Loading support for ${item.token}` : `${readerInteractionMode === "marking" ? `Mark ${item.token}, ${({ correct: "read correctly", support: "needs support" })[mark] || "unmarked"}` : `Get reading help for ${item.token}`}`}
                               aria-pressed={readerInteractionMode === "marking" ? selectedMarkWord?.index === item.wordIndex : undefined}
@@ -3022,9 +3021,10 @@ export function GuidedReadingPage({
                                   : "Tap again for the next reading-help step."}
                               type="button"
                             >
-                              {item.token}
+                              {/* Keep punctuation next to the print inside the minimum tap area.
+                                  Word help and teacher marks still use the bare token. */}
+                              <span>{leading}{item.token}{trailing}</span>
                             </button>
-                            <span aria-hidden="true">{trailing}</span>
                             </span>
                           );
                         })}

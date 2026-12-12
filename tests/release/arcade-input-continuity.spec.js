@@ -84,7 +84,7 @@ test('SoundKeys accepts letter typing after a touch key has focus and advances w
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   const stage = page.locator('.sk-stage');
   await expect(stage).toHaveAttribute('data-target', 'hut');
-  // H starts in the second bank and T brings the player back to the first.
+  // A typed note must take over even when the word fits in one octave.
   await page.locator('.soundkeys-keyboard button').first().focus();
   await page.keyboard.press('h');
   await expect(stage).toBeFocused();
