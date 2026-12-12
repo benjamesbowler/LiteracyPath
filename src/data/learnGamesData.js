@@ -35,7 +35,7 @@ export const RHYMING_PAIRS = [
   ["bed", "red"],
   ["car", "star"],
   ["pen", "hen"],
-  ["bus", "us"],
+  ["dig", "wig"],
   ["map", "cap"],
   ["pig", "big"],
   ["top", "hop"],
@@ -44,7 +44,7 @@ export const RHYMING_PAIRS = [
   ["sit", "hit"],
   ["hug", "bug"],
   ["wet", "pet"],
-  ["dot", "got"],
+  ["dot", "pot"],
   ["win", "fin"],
   ["jug", "rug"]
 ];
@@ -179,7 +179,7 @@ export const WORD_FAMILIES = {
   "-UN": ["sun", "run", "fun", "bun"],
   "-EN": ["pen", "hen", "ten", "men", "den"],
   "-ET": ["net", "wet", "jet", "pet", "get", "vet"],
-  "-OT": ["pot", "hot", "dot", "got", "cot", "lot"],
+  "-OT": ["pot", "hot", "dot", "cot"],
   "-UG": ["bug", "hug", "mug", "rug", "dug", "jug"],
   "-IN": ["pin", "win", "fin", "bin", "tin", "chin"]
 };

@@ -1157,6 +1157,22 @@ export function AppSurface({ surface }) {
     setStudentArcadeOpen(false);
     setAppView(APP_VIEWS.STUDENT_HOME);
   };
+  function planTeachingGroup(group, classId, period) {
+    const ids = group.studentIds;
+    if (classId !== selectedClassId || !ids?.length || !ids.every(id => {
+      const student = selectedClassStudent(id);
+      return student && !student.archived_at;
+    })) {
+      setMessage("The class has changed. Refresh the report before planning this group.");
+      return;
+    }
+    setPracticeRequest({ classId, recommendation: {
+      key: JSON.stringify([group.focus, ids]), studentIds: ids, focus: group.focus,
+      groupLabel: `${group.groupName} · ${group.focus}`.slice(0, 120),
+      reportGroup: { ...group, period }
+    } });
+    goToTeacherIntent(APP_VIEWS.TEACHER_DASHBOARD);
+  }
   function planFocusedPractice(row) {
     const owned = selectedClassStudent(row?.id || studentId);
     const focus = row?.focus || row?.label || row?.currentSkill;
@@ -1818,6 +1834,7 @@ export function AppSurface({ surface }) {
         <PageBoundary resetKey="teacher-today">
           <Suspense fallback={<LazyPageFallback label="Loading dashboard..." />}>
             <TeacherTodayPage
+              assessmentHistory={assessmentArchiveReady ? assessmentHistory : null}
               initialPracticeRequest={practiceRequest}
               onPracticeRequestConsumed={() => setPracticeRequest(null)}
               classList={classList}
@@ -2378,6 +2395,7 @@ export function AppSurface({ surface }) {
               })}
               renderClassReport={(onBack, classReportOptions = {}) => (
                 <TeacherReportsPage
+                  onPlanGroup={planTeachingGroup}
                   embedded
                   allAssessmentHistory={assessmentHistory}
                   allAnswerHistory={classDashboard.flatMap(
@@ -2674,6 +2692,7 @@ export function AppSurface({ surface }) {
           initialCycleId={studentSessionContext.cycleId || teacherCycleId}
           initialBookId={studentSessionContext.bookId || ""}
           initialGameId={studentSessionContext.gameId || ""}
+          initialSkillId={studentSessionContext.skillId || ""}
           onClose={() => setStudentSessionSetupOpen(false)}
           onOpenLiteracyTest={context => {
             setStudentSessionSetupOpen(false);

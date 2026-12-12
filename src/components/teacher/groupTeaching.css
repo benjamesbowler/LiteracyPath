@@ -1,0 +1,41 @@
+.group-tools {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+section.group-tools {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--lp-border, #c6d6ed);
+  background: var(--lp-surface, white);
+}
+
+.group-tools select, .group-tools .lp-button {
+  min-height: 44px;
+  max-width: 100%;
+  min-width: 0;
+  font: inherit;
+  white-space: normal;
+}
+
+.group-tools select {
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.group-tools label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.group-tools label input[type="checkbox"] {
+  width: 24px;
+  min-height: 24px;
+  flex-shrink: 0;
+}

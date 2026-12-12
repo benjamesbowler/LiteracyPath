@@ -110,10 +110,12 @@ export function buildClassTeachNext(model = {}) {
 
   if (!rows.length) {
     return [{
-      skill: "Nothing stands out yet",
+      skill: "No shared priority yet",
       area: "",
       status: REPORT_STATUS_IDS.NOT_ENOUGH_EVIDENCE,
-      whoFor: "The current results do not show a shared teaching priority."
+      whoFor: model.heatmap?.some(skill => skill.comparability?.comparable)
+        ? "No shared support need in the skills with enough results."
+        : "Collect more independent results before choosing a class priority."
     }];
   }
 
@@ -144,6 +146,17 @@ function classGridRows(model = {}) {
   return { skills, rows };
 }
 
+export function classSupportSummary(model) {
+  const rows = model.studentRows || [];
+  const unknown = rows.filter(row => !row.policyReady).length;
+  if (!rows.length) return "There are no pupils in this class.";
+  if (!unknown) return "No pupil currently has an overall rating of Developing or Needs support.";
+  if (!rows.some(row => row.totalQuestions > 0)) return "No results in this period. Collect a first check before planning support.";
+  const focus = model.focusRows?.[0];
+  const direction = focus ? `See ${focus.skill} below for a specific teaching need.` : "Check individual skills before planning support.";
+  return `Overall results are inconclusive for ${unknown} of ${rows.length} pupils. ${direction}`;
+}
+
 export async function createSimpleClassReportWorkbook({
   model = {},
   periodLabel = "",
@@ -169,18 +182,18 @@ export async function createSimpleClassReportWorkbook({
 
   let row = addKpiBand(sheet, 6, [
     {
-      label: "Need support",
-      value: String(Number(snapshot.needsSupport || 0)),
-      note: "Start with these",
+      label: "Overall support",
+      value: snapshot.policyReadyStudents ? String(snapshot.needsSupport) : "—",
+      note: snapshot.policyReadyStudents ? "Across skills" : "Not enough results",
       tone: Number(snapshot.needsSupport || 0)
         ? REPORT_STATUS_IDS.NEEDS_SUPPORT
-        : REPORT_STATUS_IDS.SECURE
+        : snapshot.policyReadyStudents ? REPORT_STATUS_IDS.SECURE : "neutral"
     },
     {
       label: "Secure",
-      value: `${Number(snapshot.onTrack || 0)} of ${Number(snapshot.assessedStudents || 0)}`,
-      note: "Of the students assessed",
-      tone: REPORT_STATUS_IDS.SECURE
+      value: snapshot.policyReadyStudents ? `${snapshot.onTrack} of ${snapshot.policyReadyStudents}` : "—",
+      note: "With enough evidence",
+      tone: snapshot.policyReadyStudents ? REPORT_STATUS_IDS.SECURE : "neutral"
     },
     {
       label: "Not assessed yet",
@@ -195,7 +208,7 @@ export async function createSimpleClassReportWorkbook({
     sheet,
     row + 1,
     "Who needs you first",
-    "Worst first, not the register. Students with no results are not listed — nothing is known about them yet."
+    "Overall results across skills. Check individual skills below, including for pupils without an overall rating."
   );
   const whoTable = addTable(sheet, row, [
     { key: "student", header: "Student", width: 26 },
@@ -205,7 +218,7 @@ export async function createSimpleClassReportWorkbook({
   ], whoNeedsYou, {
     autoFilter: false,
     freezeHeader: false,
-    emptyMessage: "No student currently needs support. Anyone not yet assessed is on the class grid."
+    emptyMessage: classSupportSummary(model)
   });
   row = whoTable.nextRow;
 
@@ -232,6 +245,22 @@ export async function createSimpleClassReportWorkbook({
         sheet.getRow(first + index).height = Math.max(20, Math.min(60, lines * 15 + 6));
       });
     });
+  if (!whoNeedsYou.length) sheet.getRow(whoTable.firstDataRow).height = 50;
+  if (model.groups?.length) {
+    const groupHeading = addSectionHeading(sheet, teachTable.nextRow + 1, "Suggested teaching groups",
+      "Review the pupils and activity before teaching. Practice is separate from assessment.");
+    const groups = addTable(sheet, groupHeading, [
+      { key: "groupName", header: "Group", width: 26 },
+      { key: "focus", header: "Focus", width: 22, wrap: true },
+      { key: "pupils", header: "Students", width: 22, wrap: true },
+      { key: "suggestedActivity", header: "Teaching activity", width: 52, wrap: true }
+    ], model.groups.map(group => ({ ...group, pupils: group.students.join(", ") })), {
+      autoFilter: false, freezeHeader: false
+    });
+    model.groups.forEach((group, index) => {
+      sheet.getRow(groups.firstDataRow + index).height = Math.max(60, 18 * Math.ceil(group.students.join(", ").length / 16));
+    });
+  }
   applyPrintSetup(sheet, { titleForFooter: `${className} — class report` });
 
   // The grid, on its own sheet: a matrix of marks wants narrow columns and the
@@ -247,7 +276,7 @@ export async function createSimpleClassReportWorkbook({
       4,
       "Class grid",
       `${reportStatusLabel(REPORT_STATUS_IDS.NEEDS_SUPPORT)} first, down and across. `
-        + "A dash means that student has not been assessed on that skill — not that they got it wrong."
+        + "A dash can mean the evidence is insufficient. Check saved results before deciding what to teach."
     );
     addStatusMatrix(gridSheet, gridRow, {
       rowHeader: "Student",

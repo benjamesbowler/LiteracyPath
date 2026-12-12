@@ -388,6 +388,18 @@ export function StudentBooksPage({
     setPageIndex(0);
   }
 
+  function resetShelf() {
+    changeDiscovery(() => {
+      setShelfMode("all"); setBookType("all"); setCollectionId("all");
+      setKnowledgeJourneyId(""); setAppReadingLevel("all"); setSearch("");
+    });
+  }
+
+  function showEveryBook() {
+    resetShelf();
+    requestAnimationFrame(() => filterTriggerRef.current?.focus({ preventScroll: true }));
+  }
+
   function hearBook() {
     const title = STUDENT_BOOK_TITLE_AUDIO[normalizeLedaAudioText(panelBook.title)];
     const paths = title ? [
@@ -609,8 +621,8 @@ export function StudentBooksPage({
 
         {!focusLocked && <nav className="kg-book-picture-topics" aria-label="Book pictures">
           {!exactBookLock && <button type="button" className="kg-book-picture-topic" onClick={openCycleShorts}><span className="kg-book-topic-cover"><img src="/images/worksheets/muddy-colouring.webp" width="40" height="40" style={{objectFit:"contain"}} alt=""/></span><strong>Cycle Shorts</strong></button>}
-          {categoryPictures.map(category => <button type="button" key={category.id} className="kg-book-picture-topic" aria-pressed={bookType === category.id && collectionId === "all" && !knowledgeJourneyId}
-            onClick={() => changeDiscovery(() => { setBookType(category.id); setCollectionId("all"); setKnowledgeJourneyId(""); setShelfMode("all"); })}>
+          {categoryPictures.map(category => <button type="button" key={category.id} className="kg-book-picture-topic" aria-pressed={bookType === category.id && collectionId === "all" && !knowledgeJourneyId && (category.id !== "all" || (!search && appReadingLevel === "all" && shelfMode === "all"))}
+            onClick={category.id === "all" ? resetShelf : () => changeDiscovery(() => { setBookType(category.id); setCollectionId("all"); setKnowledgeJourneyId(""); setShelfMode("all"); })}>
             <BookCover book={category.book} className="kg-book-topic-cover" eager /><strong>{category.label}</strong>
           </button>)}
           {pictureTopics.map(topic => <button type="button" key={topic.id} className="kg-book-picture-topic" aria-pressed={collectionId === topic.id}
@@ -628,7 +640,7 @@ export function StudentBooksPage({
         {showDiscovery && <ChildBookDiscovery
           onClose={closeDiscovery}
           shelfMode={shelfMode}
-          onMode={value => changeDiscovery(() => setShelfMode(value))}
+          onMode={value => value === "all" ? resetShelf() : changeDiscovery(() => setShelfMode(value))}
           bookType={bookType}
           onType={value => changeDiscovery(() => { setBookType(value); setShelfMode("all"); })}
           collectionId={collectionId}
@@ -642,10 +654,7 @@ export function StudentBooksPage({
           onLevel={value => changeDiscovery(() => { setAppReadingLevel(value); setShelfMode("all"); })}
           search={search}
           onSearch={value => changeDiscovery(() => setSearch(value))}
-          onReset={() => changeDiscovery(() => {
-            setShelfMode("all"); setBookType("all"); setCollectionId("all");
-            setKnowledgeJourneyId(""); setAppReadingLevel("all"); setSearch("");
-          })}
+          onReset={resetShelf}
           resultCount={shelf.total}
           onCycleShorts={!focusLocked && !exactBookLock ? openCycleShorts : null}
           onStoryQuests={!focusLocked ? onOpenStoryQuests : null}
@@ -657,11 +666,16 @@ export function StudentBooksPage({
             <h2 className="kg-section-title" id="kg-books-shelf-title">{shelfMode === "all" ? "Pick a book" : shelf.title}</h2>
             <span className="kg-spacer" />
             {(bookType !== "all" || collectionId !== "all" || knowledgeJourneyId || search) && <span className="kg-book-filter-state" role="status">{[
-              search && "Title search",
+              search && `“${search}”`,
               bookType === "fiction" ? "Stories" : bookType === "nonfiction" ? "Facts" : "",
               collections.find(collection => collection.id === collectionId)?.label,
               knowledgeJourneys.find(journey => journey.id === knowledgeJourneyId)?.title
             ].filter(Boolean).join(" · ")}</span>}
+            {search && shelf.total > 0 && <button type="button" className="kg-shelf-clear"
+              onClick={() => {
+                changeDiscovery(() => setSearch(""));
+                filterTriggerRef.current?.focus({ preventScroll: true });
+              }}>Clear title</button>}
           </div>
           <div className="kg-shelf-grid kg-picture-shelf">
             {visibleItems.filter(row => row?.book).map(({ book, progress }) => {
@@ -683,7 +697,10 @@ export function StudentBooksPage({
                 <p className="kg-sample-adult">{sampleLimitCopy.adultBody}</p>
               </div>
             )}
-            {shelf.total === 0 && <p className="kg-body kg-book-no-results" role="status">No books in this search. Try another title, level, friend or topic.</p>}
+            {shelf.total === 0 && <div className="kg-body kg-book-no-results">
+              <p role="status">No books match.</p>
+              <button type="button" className="kg-shelf-clear" onClick={showEveryBook}>Show all books</button>
+            </div>}
           </div>
           <ChildPageControls pageIndex={pageIndex} pageCount={pageCount} onPageChange={setPageIndex} label="Books pages" />
         </section>

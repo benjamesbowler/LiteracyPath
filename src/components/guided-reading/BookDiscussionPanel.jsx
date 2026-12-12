@@ -15,7 +15,7 @@ export default function BookDiscussionPanel({ discussion, onGoToPage }) {
             </p>
           </div>
         </section>
-        <section aria-labelledby="guided-reading-discussion-visual">
+        {discussion.displayPage > 0 && <section aria-labelledby="guided-reading-discussion-visual">
           <span aria-hidden="true" className="guided-reading-discussion-number">2</span>
           <div>
             <strong id="guided-reading-discussion-visual">Ask about the picture</strong>
@@ -28,10 +28,10 @@ export default function BookDiscussionPanel({ discussion, onGoToPage }) {
               onClick={() => onGoToPage?.(discussion.visual.page)}
               type="button"
             >
-              Look again at page {discussion.visual.page}
+              Look again at page {discussion.displayPage}
             </button>
           </div>
-        </section>
+        </section>}
       </div>
     </details>
   );

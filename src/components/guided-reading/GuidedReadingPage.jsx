@@ -674,9 +674,15 @@ export function GuidedReadingPage({
       }
     : runtimeSelectedBook, [activeGroupSession, runtimeSelectedBook]);
   const page = selectedBook?.pages?.[pageIndex];
-  const selectedDiscussion = !isStudentMode && selectedBook
+  const sourceDiscussion = !isStudentMode && selectedBook
     ? selectedBook.discussion || getGuidedReadingDiscussion(selectedBook.id)
     : null;
+  // Source page numbers survive retirements and excerpts. Only the displayed
+  // position changes. Keep the original key for navigation and audio.
+  const selectedDiscussion = sourceDiscussion && {
+    ...sourceDiscussion,
+    displayPage: selectedBook.pages.findIndex(item => item.pageNumber === sourceDiscussion.visual.page) + 1
+  };
   const isPictureBookReader = !activeGroupSession && (
     isReaderFullscreen || isClassMode || (isStudentMode && selectedBook?.readingBandProfile === "read-aloud")
   );

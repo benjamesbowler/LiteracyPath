@@ -318,7 +318,7 @@ function classAnswerObservationRecords({
 function getClassReportActivity(point = {}) {
   const label = String(point.label || point.skillName || "").toLowerCase();
   if (/digraph|\b(?:ch|sh|th)\b/.test(label)) return "Multisensory ch/sh/th sort + tracing";
-  if (/blend|fl|pl|cl|bl|str/.test(label)) return "Letter tile building: fl, pl, cl, bl, str";
+  if (/blend|\b(?:fl|pl|cl|bl|str)\b/.test(label)) return "Letter tile building: fl, pl, cl, bl, str";
   if (/hfw|high-frequency|sight/.test(label)) return "Word wall rotation + sentence writing";
   if (/rhyme|rhym/.test(label)) return "Build rhyme families with picture cards";
   if (/short vowel|cvc/.test(label)) return "Build and read CVC word chains";
@@ -1247,6 +1247,7 @@ export function buildClassReportModel({
       return {
         studentId: student.studentId,
         studentName: student.studentName,
+        sourceSkills: [...new Set(verifiedSkillRecords.filter(row => recentRecords.has(row)).map(row => row.skillId))],
         attempts: verifiedSkillRecords.length,
         savedAnswers: answerSkillRecords.length,
         scoredResponses: history.scored,
@@ -1367,13 +1368,19 @@ export function buildClassReportModel({
       skill: row.displaySkillName,
       classAccuracy: row.classAccuracy,
       students: row.cells.filter(cell => cell.statusId === "needs_support").map(cell => cell.studentName),
-      suggestedAction: getClassReportActivity(row)
+      suggestedAction: getClassReportActivity({ ...row, label: row.displaySkillName })
     }));
 
   const weakPoints = heatmap
     .filter(row => row.comparability.comparable)
     .map(row => ({
       skillName: row.displaySkillName,
+      canonicalSkillName: row.canonicalSkillName,
+      sourceSkills: [...new Set(row.cells.filter(cell => cell.statusId === "needs_support").flatMap(cell => cell.sourceSkills))],
+      members: row.cells.filter(cell => cell.statusId === "needs_support").map(cell => ({
+        id: cell.studentId, name: cell.studentName,
+        correct: cell.currentEvidence.correct, scored: cell.currentEvidence.scored
+      })),
       studentCount: row.needsSupportCount,
       students: row.cells.filter(cell => cell.statusId === "needs_support").map(cell => cell.studentName),
       classAccuracy: row.classAccuracy
@@ -1425,11 +1432,15 @@ export function buildClassReportModel({
     );
     const representative = affected[0]?.row || policyReadyRows[0]?.row;
     return [{
+      sourceSkills: [...new Set(affected.map(({ row }) => row.skillId))],
       itemType: representative.itemType,
       itemKey: representative.itemKey,
       label: representative.label,
       skillName: representative.skillName,
       affectedStudents: affected.map(({ student }) => student.studentName),
+      members: affected.map(({ student, row }) => ({
+        id: student.studentId, name: student.studentName, scored: row.attempts, correct: row.correct
+      })),
       affectedCount: affected.length,
       affectedPercent: clampPercent((affected.length / classStudents.length) * 100),
       averageAccuracy: average(policyReadyRows.map(({ row }) => row.accuracy)),
@@ -1441,24 +1452,38 @@ export function buildClassReportModel({
     .sort((a, b) => b.affectedCount - a.affectedCount || a.averageAccuracy - b.averageAccuracy)
     .slice(0, 12);
 
+  // A declined singleton must remain eligible for another focus. Display
+  // names can repeat, so carry the owned roster IDs through to the planner.
   const assigned = new Set();
-  const groups = (weakItems.length ? weakItems : weakPoints).map((point, index) => {
-    const studentNames = point.affectedStudents || point.students || [];
-    const names = studentNames.filter(name => !assigned.has(name)).slice(0, 5);
-    names.forEach(name => assigned.add(name));
-    const focusLabel = point.label || point.skillName;
-    return {
+  const groups = [];
+  const candidates = [...weakItems, ...weakPoints];
+  // Give every focus a turn before suggesting a second group for the same
+  // skill. Share a large group evenly so six pupils don't become five and one.
+  for (const point of candidates) {
+    const available = point.members.filter(member => !assigned.has(member.id));
+    const size = available.length > 5 ? Math.ceil(available.length / Math.ceil(available.length / 5)) : available.length;
+    const members = available.slice(0, size);
+    if (members.length < 2) continue;
+    const focus = point.label || point.skillName;
+    const index = groups.length;
+    groups.push({
       groupName: `Group ${index + 1}`,
-      focus: focusLabel,
-      skill: point.skillName || focusLabel,
-      students: names,
-      reason: `${point.affectedCount || point.studentCount} ${
-        (point.affectedCount || point.studentCount) === 1 ? "student needs" : "students need"
-      } more teaching with ${focusLabel}.`,
+      focus,
+      skillId: point.sourceSkills.length === 1 ? point.sourceSkills[0] || "" : "",
+      skill: point.canonicalSkillName || point.skillName || focus,
+      students: members.map(member => member.name),
+      studentIds: members.map(member => member.id),
+      members,
+      itemKey: point.itemKey || "",
+      itemType: point.itemType || "",
+      reason: `${members.length} students in this group need more teaching with ${focus}.`,
       suggestedActivity: getClassReportActivity(point),
       style: CLASS_REPORT_GROUP_STYLES[index % CLASS_REPORT_GROUP_STYLES.length]
-    };
-  }).filter(group => group.students.length >= 2).slice(0, 4);
+    });
+    members.forEach(member => assigned.add(member.id));
+    if (groups.length === 4) break;
+    if (available.length > size) candidates.push(point);
+  }
 
   const currentSkillCounts = studentRows.reduce((map, row) => {
     const latest = records.filter(record => record.studentId === row.studentId).sort((a, b) => new Date(a.completedAt) - new Date(b.completedAt)).at(-1);

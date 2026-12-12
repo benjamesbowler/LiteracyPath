@@ -6,9 +6,15 @@ import { TeacherDialog } from "../teacher/ui/TeacherDialog.jsx";
 import "./readingSession.css";
 import { filterPublishedGuidedReadingBooks } from "../../policy/guidedReadingApprovalPolicy.js";
 import { TeacherSessionFrame } from "../teacher/sessions/TeacherSessionFrame.jsx";
-import { guidedReadingBookModeLabel } from "../../policy/guidedReadingCatalogPolicy.js";
+import { guidedReadingBookModeLabel, guidedReadingModeLabel } from "../../policy/guidedReadingCatalogPolicy.js";
 import { getPublicBookMetadata } from "../../utils/guidedReading/bookLevelMetadata.js";
 import { BookReadingGuide } from "./BookReadingGuide.jsx";
+
+import { normalizeReadingApostrophes } from "../../utils/guidedReading/textMetrics.js";
+
+function titleKey(value) {
+  return normalizeReadingApostrophes(value.trim().toLowerCase());
+}
 
 const EMPTY_IDS = Object.freeze([]);
 
@@ -32,6 +38,36 @@ function ReadingSessionSetupBody({
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const secondStepRef = useRef(null);
+  const grid = useRef(null);
+  const [query, setQuery] = useState("");
+  const [level, setLevel] = useState("");
+  const [mode, setMode] = useState("");
+  const [cursor, setCursor] = useState(initialBookId);
+  const choices = useMemo(() => books.map(book => ({
+    book, key: titleKey(book.title),
+    level: getPublicBookMetadata(book).levelLabel,
+    mode: guidedReadingModeLabel(book.readingMode)
+  })), [books]);
+  const matches = choices.filter(row => row.key.includes(titleKey(query)) &&
+    (!level || row.level === level) && (!mode || row.mode === mode));
+  const activeId = matches.some(row => row.book.id === cursor) ? cursor : matches[0]?.book.id;
+
+  function moveFocus(event, index) {
+    const list = grid.current;
+    const columns = getComputedStyle(list).gridTemplateColumns.split(" ").length;
+    const offset = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns };
+    const next = event.key === "Home" ? 0 : event.key === "End" ? matches.length - 1 : index + offset[event.key];
+    if (!Number.isInteger(next)) return;
+    event.preventDefault();
+    const i = Math.max(0, Math.min(matches.length - 1, next));
+    setCursor(matches[i].book.id);
+    list.querySelectorAll("button")[i]?.focus();
+  }
+
+  useEffect(() => {
+    if (step !== 1) return;
+    grid.current?.querySelector('[tabindex="0"]')?.scrollIntoView({ block: "nearest" });
+  }, [step, query, level, mode, choices]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -121,7 +157,7 @@ function ReadingSessionSetupBody({
           <button className="lp-button lp-button-secondary" onClick={onClose} type="button">Close</button>
         </header>
 
-        <TeacherSessionFrame phase="prepare" protocol="reading" audience={`${selectedStudents.length} selected students`} students={selectedStudents}>
+        <TeacherSessionFrame phase="prepare" protocol="reading" audience={`${selectedStudents.length} selected ${selectedStudents.length === 1 ? "student" : "students"}`} students={selectedStudents}>
         <TeacherFunnelStep
           answer={selectedBook ? `${selectedBook.title} · ${getPublicBookMetadata(selectedBook).levelLabel} · ${guidedReadingBookModeLabel(selectedBook)}` : ""}
           number="1"
@@ -129,16 +165,33 @@ function ReadingSessionSetupBody({
           open={step === 1}
           title="Choose the book"
         >
-          <div className="reading-session-book-grid">
+          {choices.length > 0 && <div className="reading-session-search">
+            <label>Title<input type="search" placeholder="Find a book" value={query} onChange={event => setQuery(event.target.value)} /></label>
+            <label>App level<select value={level} onChange={event => setLevel(event.target.value)}>
+              <option value="">All levels</option>
+              {[...new Set(choices.map(row => row.level))].sort().map(label => <option key={label}>{label}</option>)}
+            </select></label>
+            <label>Reading mode<select value={mode} onChange={event => setMode(event.target.value)}>
+              <option value="">All modes</option>
+              {[...new Set(choices.map(row => row.mode))].map(label => <option key={label}>{label}</option>)}
+            </select></label>
+          </div>}
+          {choices.length > 0 && <p className="reading-session-count" role="status">
+            {matches.length ? `${matches.length} of ${books.length} books · Tap a title or use the arrow keys and Enter.` : "No matching books."}
+            {(query || mode || level) && <button type="button" onClick={() => { setQuery(""); setLevel(""); setMode(""); }}>Clear filters</button>}
+          </p>}
+          <div className="reading-session-book-grid" ref={grid} role="group" aria-label="Book choices">
             {catalogState === "loading" && <p role="status">Loading books…</p>}
             {catalogState === "error" && <div role="alert"><p>Books could not load. Your reading group is still selected.</p><button type="button" onClick={() => { setCatalogState("loading"); setCatalogRevision(value => value + 1); }}>Try again</button></div>}
             {catalogState === "ready" && !books.length && <p>No available books were found. Your reading group is unchanged.</p>}
-            {books.map(book => (
+            {matches.map(({ book }, index) => (
               <button
                 aria-pressed={book.id === bookId}
                 className={book.id === bookId ? "selected" : ""}
                 key={book.id}
-                onClick={() => setBookId(book.id)}
+                tabIndex={book.id === activeId ? 0 : -1}
+                onKeyDown={event => moveFocus(event, index)}
+                onClick={() => { setBookId(book.id); setCursor(book.id); }}
                 type="button"
               >
                 <strong>{book.title}</strong>
@@ -146,15 +199,12 @@ function ReadingSessionSetupBody({
               </button>
             ))}
           </div>
+          <div className="reading-session-selection">
+            <strong aria-live="polite">{selectedBook ? `Selected · ${selectedBook.title}` : "Choose one book"}</strong>
+            <button className="lp-button lp-button-primary" disabled={!selectedBook}
+              onClick={() => setStep(2)} type="button">Continue</button>
+          </div>
           <BookReadingGuide book={selectedBook} />
-          <button
-            className="lp-button lp-button-primary"
-            disabled={!selectedBook}
-            onClick={() => setStep(2)}
-            type="button"
-          >
-            Continue
-          </button>
         </TeacherFunnelStep>
 
         <TeacherFunnelStep

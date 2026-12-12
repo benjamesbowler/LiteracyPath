@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { initialGroupDraft, checkLine, readGroupCheck, checkDateAfter } from "../../utils/groupTeaching.js";
+const GroupTeachingTools = lazy(() => import("./GroupTeachingTools.jsx"));
 import {
   buildInterventionTodayQueue,
   interventionStatusLabel,
@@ -139,7 +141,7 @@ function emptyDraft(seed = null) {
     studentIds: seed?.studentIds || (seed?.id ? [seed.id] : []),
     parentInterventionId: seed?.parentInterventionId || null,
     focus: seed?.focus || "",
-    activity: seed?.activity || "",
+    ...initialGroupDraft(seed),
     plannedFor: seed?.plannedFor || localDateKey()
   };
 }
@@ -238,20 +240,18 @@ function InterventionPlanner({
   onCancel,
   onPrepareSupportSession
 }) {
-  const [draft, setDraft] = useState(() => {
-    const initial = emptyDraft(seed);
-    const availableStudentIds = new Set(rows.map(row => String(row.id)));
-    return {
-      ...initial,
-      studentIds: initial.studentIds.filter(id => availableStudentIds.has(String(id)))
-    };
-  });
+  const [draft, setDraft] = useState(() => emptyDraft(seed));
   const [appliedSequence, setAppliedSequence] = useState(() => {
     const original = emptyDraft(seed);
     if (!original.interventionId || !original.activity.startsWith("In Blend & Build, choose the first difficulty.")) return null;
     return { activity: original.activity, scope: teachingSequenceScope(original.focus, original.studentIds) };
   });
   const editing = Boolean(draft.interventionId);
+  const group = seed?.reportGroup;
+  const withCheck = Boolean(group || seed?.activity && readGroupCheck(seed.activity).checkOn);
+  const suffix = checkLine(draft.skillId, draft.checkOn);
+  const maxActivity = 240 - suffix.length;
+  const invalidCheck = withCheck && (!suffix || draft.checkOn <= draft.plannedFor || draft.activity.trim().length > maxActivity);
   const eligibleIds = new Set(rows.filter(row => !row.archived_at).map(row => String(row.id)));
   const validIds = draft.studentIds.filter(id => eligibleIds.has(String(id)));
   const sequenceAudience = validIds.length === draft.studentIds.length ? validIds : [];
@@ -272,9 +272,17 @@ function InterventionPlanner({
       className="teacher-intervention-planner"
       onSubmit={event => {
         event.preventDefault();
-        if (!sequenceNeedsReview) void onSave(draft);
+        if (!sequenceNeedsReview && !invalidCheck && sequenceAudience.length) {
+          void onSave({ ...draft, activity: draft.activity.trim() + suffix });
+        }
       }}
     >
+      {group && <section className="report-empty-state">
+        <strong>Why this group · {group.focus}</strong>
+        <p>{group.period} · Recent {group.itemKey ? "item" : "skill"} results, correct out of scored</p>
+        <p>{group.members.map(member => member.name + " " + member.correct + "/" + member.scored).join(" · ")}</p>
+        <p>Original suggestion only. Check the examples and pupil list before teaching.</p>
+      </section>}
       <div className="teacher-intervention-form-grid">
         <label>
           <span>Who will teach it?</span>
@@ -291,7 +299,11 @@ function InterventionPlanner({
             required
             type="date"
             value={draft.plannedFor}
-            onChange={event => setDraft(current => ({ ...current, plannedFor: event.target.value }))}
+            onChange={event => {
+              const date = event.target.value;
+              setDraft(current => ({ ...current, plannedFor: date,
+                checkOn: current.checkOn && current.checkOn === checkDateAfter(current.plannedFor) ? checkDateAfter(date) : current.checkOn }));
+            }}
           />
         </label>
         <label>
@@ -323,12 +335,18 @@ function InterventionPlanner({
               <input
                 type="checkbox"
                 checked={draft.studentIds.includes(row.id)}
+                disabled={Boolean(row.archived_at)}
                 onChange={() => toggleStudent(row.id)}
               />
               <span>{row.name}</span>
             </label>
           ))}
         </div>
+        {validIds.length !== draft.studentIds.length && <p role="alert">
+          Some pupils are no longer available in this class. Review the list before saving.
+          <button type="button" className="lp-button lp-button-secondary"
+            onClick={() => setDraft(current => ({ ...current, studentIds: validIds }))}>Keep available pupils</button>
+        </p>}
         {draft.studentIds.length === 0 && (
           <p className="teacher-intervention-field-error" role="alert">
             Choose at least one student before saving this support plan.
@@ -336,17 +354,24 @@ function InterventionPlanner({
         )}
       </fieldset>
       <label>
-        <span>Teaching activity</span>
+        <span>{withCheck ? "Five-minute teaching activity" : "Teaching activity"}</span>
         <textarea
           required
-          maxLength={240}
+          maxLength={maxActivity}
           rows={3}
           placeholder="Describe what will be taught and how"
           value={draft.activity}
           onChange={event => setDraft(current => ({ ...current, activity: event.target.value }))}
         />
       </label>
-      {supportsShortATeachingSequence(draft.focus) && client && <ShortVowelTeachingSequence client={client}
+      {withCheck && <>
+        {draft.activity.trim().length > maxActivity && <p role="alert">Shorten the activity to {maxActivity} characters to include the check.</p>}
+        <Suspense fallback={<p role="status">Preparing teaching tools…</p>}>
+          <GroupTeachingTools plan={draft} client={client} ids={sequenceAudience} group={group}
+            onPrepare={onPrepareSupportSession} setDraft={setDraft} />
+        </Suspense>
+      </>}
+      {!withCheck && supportsShortATeachingSequence(draft.focus) && client && <ShortVowelTeachingSequence client={client}
         studentIds={sequenceAudience} scope={sequenceScope} onPrepare={onPrepareSupportSession}
         onUse={activity => {
           setAppliedSequence({ activity, scope: sequenceScope });
@@ -362,6 +387,7 @@ function InterventionPlanner({
           disabled={
             busy
             || sequenceNeedsReview
+            || invalidCheck || !sequenceAudience.length
             || !draft.ownerLabel.trim()
             || !draft.groupLabel.trim()
             || !draft.focus.trim()
@@ -391,6 +417,7 @@ export function InterventionLoop({
   classId,
   className,
   rows = [],
+  assessmentHistory = null,
   recommendation,
   onRecommendationConsumed,
   onTodayQueueChange,
@@ -506,7 +533,7 @@ export function InterventionLoop({
 
   async function savePlan(draft) {
     if (!teacherId || !classId || busyId) return;
-    const availableStudentIds = new Set(rows.map(row => String(row.id)));
+    const availableStudentIds = new Set(rows.filter(row => !row.archived_at).map(row => String(row.id)));
     const validStudentIds = draft.studentIds.filter(id => availableStudentIds.has(String(id)));
     if (validStudentIds.length === 0 || validStudentIds.length !== draft.studentIds.length) {
       setStatus("Choose at least one student from the current class before saving this support plan.");
@@ -857,6 +884,9 @@ export function InterventionLoop({
         <div className="teacher-intervention-list">
           {activeInterventions.map(intervention => {
             const outcomeDraft = outcomeDrafts[intervention.id] || {};
+            const check = readGroupCheck(intervention.activity);
+            const ids = intervention.student_ids || [];
+            const available = ids.every(id => rows.some(row => row.id === id && !row.archived_at));
             return (
               <article
                 className={`teacher-intervention-card is-${intervention.status}`}
@@ -878,7 +908,7 @@ export function InterventionLoop({
                 <dl>
                   <div><dt>Teacher</dt><dd>{intervention.owner_label}</dd></div>
                   <div><dt>Group</dt><dd>{(intervention.student_ids || []).length} {intervention.student_ids?.length === 1 ? "student" : "students"}</dd></div>
-                  <div><dt>Activity</dt><dd>{intervention.activity}</dd></div>
+                  <div><dt>Activity</dt><dd>{check.activity}</dd></div>
                   {intervention.source_action === "assign_practice" && (
                     <div><dt>Teacher-led practice</dt><dd>{(intervention.practice_targets || []).join(", ")} · Practise these sounds with your group.</dd></div>
                   )}
@@ -890,6 +920,11 @@ export function InterventionLoop({
                     <div><dt>Next review</dt><dd>{friendlyPlanDate(intervention.next_review_on)}</dd></div>
                   )}
                 </dl>
+                {check.skillId && <Suspense fallback={<p>Loading independent check…</p>}>
+                  <GroupTeachingTools client={supabase} plan={check} ids={available ? ids : []} rows={rows}
+                    onPrepare={onPrepareSupportSession} classId={classId} deliveredAt={intervention.delivered_at}
+                    history={assessmentHistory} />
+                </Suspense>}
                 {intervention.insight_snapshot && (
                   <details className="teacher-intervention-source">
                     <summary>Original reason for this plan</summary>

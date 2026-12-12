@@ -52,7 +52,16 @@
 .kg-stage .kg-books .kg-picture-shelf .kg-book-purpose { font-size: 14px; line-height: 1.25; white-space: normal; }
 .kg-stage .kg-books .kg-book-read { color: #5C677A; font-size: 14px; font-weight: 800; }
 .kg-stage .kg-books .kg-picture-shelf .kg-sample-note { grid-column: 1 / -1; align-self: center; margin: 0; padding: 8px; }
-.kg-book-no-results { grid-column: 1 / -1; align-self: start; }
+.kg-book-no-results { grid-column: 1 / -1; align-self: start; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.kg-book-no-results p { margin: 0; }
+.kg-stage .kg-books .kg-shelf-clear { min-height: 44px; flex: 0 0 auto; border-radius: 12px; border: 1px solid #3454C8; color: #2844A9; background: white; padding: 4px 10px; font: inherit; font-weight: 700; }
+.kg-books .kg-shelf-head .kg-book-filter-state { min-width: 0; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.kg-stage .kg-books .kg-shelf-head:has(.kg-shelf-clear) .kg-spacer { display: none; }
+.kg-stage .kg-books .kg-shelf-head:has(.kg-shelf-clear) .kg-book-filter-state { flex: 1; }
+@media (max-width: 530px), (max-height: 430px) {
+  .kg-stage .kg-books .kg-shelf-head:has(.kg-book-filter-state) h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .kg-stage .kg-books .kg-shelf-head:has(.kg-book-filter-state) .kg-spacer { display: none; }
+}
 .kg-stage .kg-books .kg-book-cover-frame { position: relative; display: grid; align-items: center; justify-items: center; overflow: hidden; background: #E9EDF9; color: #18263E; text-align: center; container: book-cover / size; }
 .kg-stage .kg-books .kg-book-cover-frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 .kg-stage .kg-books .kg-book-cover-frame[data-book-cover-state="ready"] > img { opacity: 1; }

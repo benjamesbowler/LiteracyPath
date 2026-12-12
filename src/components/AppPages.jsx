@@ -1554,9 +1554,9 @@ function ClassReportSkillsTable({ model, skillFilter = "", onClearSkillFilter })
   );
 }
 
-function ClassTeachingSummary({ model }) {
+function ClassTeachingSummary({ model, onPlanGroup }) {
   const priorities = (model?.focusRows || []).slice(0, 3);
-  const groups = (model?.groups || []).slice(0, 3);
+  const groups = model?.groups || [];
   const strengths = (model?.masteryRows || []).slice(0, 3);
   return (
     <section className="report-quick-summary" aria-label="Class teaching summary">
@@ -1580,6 +1580,9 @@ function ClassTeachingSummary({ model }) {
         <ul>{groups.map((group, index) => <li key={`${group.focus}-${index}`}>
           <strong>{group.focus}</strong><span>{group.students?.join(", ")}</span>
           <p>{group.suggestedActivity}</p>
+          {onPlanGroup && <button type="button" className="lp-button lp-button-secondary"
+            aria-label={`Plan this group for ${group.focus} · ${group.groupName}`}
+            onClick={() => onPlanGroup(group)}>Plan this group</button>}
         </li>)}</ul>
       </article>}
       <p className="report-summary-note">Suggestions are for teacher review. Missing results mean we need to check, not that a child needs support.</p>
@@ -1588,6 +1591,7 @@ function ClassTeachingSummary({ model }) {
 }
 
 export function TeacherReportsPage({
+  onPlanGroup,
   allAssessmentHistory = [],
   allAnswerHistory = [],
   answerHistoryReadState = {
@@ -1847,7 +1851,8 @@ export function TeacherReportsPage({
         )}
         {reportSourcesReady && (
           <>
-            <ClassTeachingSummary model={classReportingModel} />
+            <ClassTeachingSummary model={classReportingModel} onPlanGroup={selectedClassId && onPlanGroup
+              ? group => onPlanGroup(group, selectedClassId, selectedDatePeriod.label) : undefined} />
             <details className="teacher-report-detail" open={Boolean(activeSkillFilter) || undefined}>
               <summary>All skills and learning statuses</summary>
               <p className="teacher-class-report-reconcile">

@@ -284,10 +284,10 @@ function TodayBriefing({
             <div>
               <div className="teacher-today-row-title">
                 <strong>{row.name}</strong>
-                  <span className="teacher-today-pill">{row.title === "First Skills check due" ? "Collect results" : "Assessment overdue"}</span>
+                  <span className="teacher-today-pill">{row.title === "First Skills check due" ? "Collect results" : row.title}</span>
               </div>
               <small>{row.evidence}</small>
-              <small>{row.title === "First Skills check due" ? "No saved Skills answers; learning is unknown." : "Activity date only; this is not a learning-difficulty claim."}</small>
+              <small>{row.title === "First Skills check due" ? "No saved Skills answers; learning is unknown." : "Check recent work before deciding whether to assess."}</small>
               <TeacherRecommendationExplanation
                 explanation={row.explanation}
                 surface="teacher-today"
@@ -297,10 +297,10 @@ function TodayBriefing({
               <button
                 className="lp-button lp-button-secondary teacher-start-check"
                 type="button"
-                aria-label={`Assess ${row.name}`}
-                onClick={() => onStartCheck?.(row)}
+                aria-label={row.title === "First Skills check due" ? `Assess ${row.name}` : `Review progress for ${row.name}`}
+                onClick={() => row.title === "First Skills check due" ? onStartCheck?.(row) : onLoadStudent?.(row.id, row.name)}
               >
-                {row.title === "First Skills check due" ? "Start Skills assessment" : "Assess again"}
+                {row.title === "First Skills check due" ? "Start Skills assessment" : "Review progress"}
               </button>
             </div>
           </li>
@@ -318,7 +318,7 @@ function TodayBriefing({
     </>
   ) : (
     <p className="teacher-today-empty">
-      No student is due for an assessment after {policy.inactivityDueDays} days without activity.
+      No progress reviews are due after {policy.inactivityDueDays} days without activity.
     </p>
   );
 
@@ -617,6 +617,7 @@ export function TeacherTodayPage({
   onPrepareSupportSession,
   supportPlannerClient = supabase,
   initialPracticeRequest = null,
+  assessmentHistory = null,
   onPracticeRequestConsumed,
   misconceptionAnswersSeed = null,
   misconceptionSeedState = "ready"
@@ -755,8 +756,9 @@ export function TeacherTodayPage({
 
   useEffect(() => {
     if (!initialPracticeRequest || initialPracticeRequest.classId !== selectedClassId || !rosterRead.complete) return;
-    const row = studentRows.find(student => student.id === initialPracticeRequest.recommendation?.id);
-    if (!row) return;
+    const request = initialPracticeRequest.recommendation;
+    const ids = request?.studentIds || [request?.id];
+    if (!ids.length || !ids.every(id => studentRows.some(student => student.id === id && !student.archived_at))) return;
     const frame = requestAnimationFrame(() => {
       setFocusPracticeRequest(initialPracticeRequest);
       setSupportFollowUpOpen(true);
@@ -1087,6 +1089,7 @@ export function TeacherTodayPage({
             className={selectedClass.name}
             rows={studentRows}
             recommendation={focusPracticeRecommendation}
+            assessmentHistory={assessmentHistory}
             onRecommendationConsumed={() => setFocusPracticeRequest(null)}
             onTodayQueueChange={handleSupportQueueChange}
             onPrepareSupportSession={onPrepareSupportSession}

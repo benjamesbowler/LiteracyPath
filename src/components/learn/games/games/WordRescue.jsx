@@ -95,7 +95,7 @@ export function RiversideRescueStage({ rounds, state, isSoundEnabled }) {
       }
     }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) motion.current = 0; }}>
     <header className="pr-objective">
-      <div><strong>{"Find the spoken word plank"}</strong><span>Read a plank. Speedy will carry the matching word.</span></div>
+      <div><strong>{spokenCueAvailable ? "Find the spoken word plank" : `Match “${task.word}”`}</strong><span>Read a plank. Speedy will carry the matching word.</span></div>
       <span className="pr-count">{state.planks}/{rounds.length}<small>bridge planks</small></span>
       <button type="button" className="pr-replay" disabled={!canHear || state.paused} aria-label="Hear target word" onClick={() => state.ownReplay?.(replay())}>♪<small>Hear</small></button>
     </header>
