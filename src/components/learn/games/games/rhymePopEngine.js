@@ -66,7 +66,7 @@ export function createRhymePopEngine(mount, options) {
   function notify() {
     options.onHud({ stage: state.stage, totalStages: ladder.length, act: state.level.act, score: state.score,
       picture: getArcadeCuePicture(state.level.targetWord), accepted: state.acceptedWords.length, totalRhymes: state.level.rhymingWords.length,
-      hintMistakes: state.hintMistakes, celebrating: state.celebrating, target: state.celebrating ? state.level.targetWord : '',
+      hintMistakes: state.hintMistakes, celebrating: state.celebrating, target: state.celebrating || state.supportReasons.includes('named-picture') ? state.level.targetWord : '',
       coach: state.coach, saveError: state.saveError, choices: state.balloons.map(({ id, word }) => ({ id, word })),
       focusedWord: state.balloons.find(row => row.id === state.keyboardBubbleId)?.word || '' });
   }
@@ -144,7 +144,7 @@ export function createRhymePopEngine(mount, options) {
       // A wrong word stays in this physical encounter, including its ID and
       // all other choices. Teaching support cannot silently replace the task.
       state.mistakes++; state.hintMistakes++; state.combo = 0; state.errorAt = clock(); state.lastWrongId = balloon.id;
-      markSupported('rhyme-retry'); state.coach = `${balloon.word} has a different ending sound. Listen and try again.`; sfx(playSoftBuzz); persist();
+      markSupported('rhyme-retry'); state.coach = `${balloon.word} has a different ending sound. Try again.`; sfx(playSoftBuzz); persist();
     }
     notify();
   }
@@ -224,6 +224,10 @@ export function createRhymePopEngine(mount, options) {
       state.keyboardBubbleId = position ? null : id; state.aim = position || { x: balloon.x, y: balloon.y }; fire(source);
     }, replay: () => { speakTarget(true); if (dwell?.active) dwell.waitFor(cue.whenRequiredIdle()); persist(); }, retrySave: persist,
     markSupported(reason) { markSupported(reason); persist(); },
+    namePicture() {
+      if (state.paused || state.celebrating) return;
+      markSupported('named-picture'); persist(); notify();
+    },
     soundChanged(enabled) { if (!enabled) { cue.cancel(); markSupported('sound-disabled'); persist(); } else speakTarget(); },
     debugSnapshot() { return duplicate({ stage: state.stage, sessionSeed: seed, journeyIndex, originStage: state.originStage,
       score: state.score, mistakes: state.mistakes, paused: state.paused, complete: state.complete,

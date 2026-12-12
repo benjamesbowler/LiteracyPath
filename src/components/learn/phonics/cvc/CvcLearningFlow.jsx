@@ -1,3 +1,4 @@
+import { cvcVisitPlan, familyForCvcVisit } from "../../../../data/cvcWordFamilies.js";
 import { loadCvcPracticeSession, saveCvcPracticeSession } from "../../../../utils/letterPracticeProgress.js";
 import { usePhonicsCompletion } from "../usePhonicsCompletion.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -8,8 +9,14 @@ import StepBuildWord from "./StepBuildWord";
 import StepHearWord from "./StepHearWord";
 import StepWordMagic from "./StepWordMagic";
 
-export function CvcLearningFlow({ family, initialStep = 1, onBack, onComplete, onExit = onBack, progressScopeKey = "default" }) {
-  const [session, setSession] = useState(() => { const saved = loadCvcPracticeSession(progressScopeKey, family.id); return saved?.recoveryIssue ? { ...saved, step: 1, evidence: [] } : saved || { id: globalThis.crypto.randomUUID(), step: initialStep, evidence: [], checkpoint: null }; });
+export function CvcLearningFlow({ family: original, progress, initialStep = 1, onBack, onComplete, onExit = onBack, progressScopeKey = "default" }) {
+  const [session, setSession] = useState(() => {
+    const saved = loadCvcPracticeSession(progressScopeKey, original.id);
+    if (saved?.recoveryIssue) return { ...saved, step: 1, evidence: [] };
+    return saved || { id: globalThis.crypto.randomUUID(), step: initialStep, evidence: [], checkpoint: null,
+      visit: cvcVisitPlan(original, progress) };
+  });
+  const family = useMemo(() => familyForCvcVisit(original, session.visit), [original, session.visit]);
   const currentStep = session.step;
   const [checkpointFailed, setCheckpointFailed] = useState(false);
   const saveSession = useCallback(next => { const ok = saveCvcPracticeSession(progressScopeKey, family.id, next); setSession(next); setCheckpointFailed(!ok); return ok; }, [progressScopeKey, family.id]);
@@ -34,7 +41,8 @@ export function CvcLearningFlow({ family, initialStep = 1, onBack, onComplete, o
   ], [currentStep]);
 
   const handlePlayAgain = useCallback(() => { if (saveFailed) return;
-    resetCompletion(); committed.current = false; stepEvidence.current = []; saveSession({ id: globalThis.crypto.randomUUID(), step: 1, evidence: [], checkpoint: null }); }, [resetCompletion, saveFailed, saveSession]);
+    resetCompletion(); committed.current = false; stepEvidence.current = []; saveSession({ id: globalThis.crypto.randomUUID(), step: 1, evidence: [], checkpoint: null,
+      visit: cvcVisitPlan(original, { ...progress, [original.id]: "completed" }) }); }, [resetCompletion, saveFailed, saveSession, original, progress]);
 
   if (session.recoveryIssue) return <div role="alert"><h2>Your saved practice is kept safe.</h2><p>This version cannot open it. Ask a grown-up to update the app, then carry on.</p><button type="button" onClick={onBack}>Back to words</button></div>;
   return (

@@ -9,7 +9,7 @@ import { computeHydratedValue } from "../../src/utils/progressMerge.js";
 import { configureProgressSync, hydrateCloudProgress } from "../../src/utils/progressSync.js";
 import { readProgressQueueRecords } from "../../src/utils/progressQueue.js";
 import { buildQuestCard } from "../../src/policy/childLibraryPolicy.js";
-import { encodeStoryQuestCheckpoint, readStoryQuestCheckpoint, storyQuestEndingIds, storyQuestReplayFork } from "../../src/utils/storyQuestRoutes.js";
+import { encodeStoryQuestCheckpoint, readStoryQuestCheckpoint, storyQuestEndingIds, storyQuestPrintedTargets, storyQuestReplayFork, storyQuestReplayOption } from "../../src/utils/storyQuestRoutes.js";
 import {
   buildStoryQuestResumeHistory,
   isStoryQuestTeacherPreviewScope,
@@ -351,4 +351,42 @@ test("every declared Story Quest target word can be encountered on at least one 
       );
     }
   }
+});
+
+test("every first route credits precisely its printed targets and offers a recorded alternate choice", () => {
+  let routes = 0;
+  for (const quest of storyQuests) {
+    const pages = new Map(quest.pages.map(page => [page.id, page]));
+    function visit(id, prefix) {
+      assert.ok(!prefix.includes(id), id);
+      const route = [...prefix, id];
+      const scene = pages.get(id);
+      assert.ok(scene, id);
+      if (!scene.choices.some(choice => choice.nextPageId === "end")) {
+        for (const choice of scene.choices) visit(choice.nextPageId, route);
+        return;
+      }
+      routes += 1;
+      const words = route.flatMap(key => pages.get(key).text).join(" ").toLowerCase().split(/[^a-z’']+/);
+      const expected = quest.targetWords.map(word => word.toLowerCase()).filter(word => words.includes(word));
+      assert.deepEqual(storyQuestPrintedTargets(quest, new Set(route)).sort(), expected.sort(), route.join(" "));
+      const replay = storyQuestReplayOption(route, [id], route, pages);
+      const choice = pages.get(route[replay.index]).choices.find(item => item.label === replay.label);
+      assert.ok(choice?.label && choice.nextPageId !== route[replay.index + 1]);
+      assert.ok(storyQuestSpokenItems([quest]).some(item => item.text === replay.label));
+    }
+    visit(quest.startPageId, []);
+  }
+  assert.equal(routes, 57);
+});
+
+test("a scene without a skill tag can still print a target and a tag alone never awards it", () => {
+  const quest = {
+    targetWords: ["cat", "pat", "nap", "tap"],
+    pages: [
+      { id: "here", text: ["Tap the mat. The cat’s paw!"], skillTags: ["pat", "cat"] },
+      { id: "elsewhere", text: ["Pat the cat."] }
+    ]
+  };
+  assert.deepEqual(storyQuestPrintedTargets(quest, new Set(["here"]), ["Nap", "nap", "mat"]), ["nap", "tap"]);
 });

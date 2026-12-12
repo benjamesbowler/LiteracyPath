@@ -3931,16 +3931,16 @@
   },
   "world-discovery-d-29": {
     "appReadingLevel": "D",
-    "rationale": "The explicitly pretend saving example tracks three additions, a fixed target, shortfall comparisons and a spend-versus-save conditional. This linked time/arithmetic sequence supports D; the revised final wording names the demonstrated groups and result directly.",
-    "reviewedAt": "2026-11-09",
+    "rationale": "The reader follows Kit across three days, compares the money he has with the price he needs and understands why he waits. Counting in pairs confirms that he can buy the ball.",
+    "reviewedAt": "2026-12-12",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:f36697f0f2ef5e08",
+    "reviewedTextFingerprint": "fnv1a64:f6d85c900a5322ea",
     "dimensionObservations": {
-      "syntax": "Ten pages, 157 word tokens; maximum 17 words per page. Short sentences combine with explicit sequence, comparison and introductory causal clauses.",
+      "syntax": "10 pages with 128 words, ranging from 8 to 17 per page. Time phrases anchor the changes in amount. The children take turns speaking and counting.",
       "vocabulary": "Oral preparation supports save, price, amount. Topic terms are linked to named objects, visible processes or direct explanations; this is levelled text, not a cumulative-decodable claim.",
       "knowledge": "How can small amounts saved at different times reach one price?",
-      "progression": "Use an explicitly pretend shop and exact two-dollar increments to compare money saved with a six-dollar price.",
-      "inference": "The explicitly pretend saving example tracks three additions, a fixed target, shortfall comparisons and a spend-versus-save conditional. This linked time/arithmetic sequence supports D; the revised final wording names the demonstrated groups and result directly."
+      "progression": "The child tracks two dollars, four dollars and six dollars in a pretend shop. The price stays at six throughout.",
+      "inference": "Work out why Kit looks at a red car and decides to wait. The four notes and the earlier six-dollar price support the decision."
     },
     "reviewScope": "complete-book-editorial-and-media-review",
     "manuscriptReviewStatus": "complete",
@@ -3961,9 +3961,9 @@
     "releaseStatus": "editorial-media-reviewed-reader-release-gates-separate",
     "editorialScorecard": {
       "authority": "docs/content/STORY_BIBLE_PART_1_WRITING.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09T14:08:49.610Z",
+      "reviewedAt": "2026-12-12",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:f36697f0f2ef5e08",
+      "reviewedTextFingerprint": "fnv1a64:f6d85c900a5322ea",
       "categories": {
         "character": {
           "score": 4,
@@ -3979,23 +3979,23 @@
         },
         "obstacle": {
           "score": 4,
-          "evidence": "The spend-versus-save possibility explains why retaining money matters, and repeated shortfall comparisons develop accumulation rather than merely counting notes."
+          "evidence": "Four dollars still leave two spaces empty. The red car gives Kit an immediate reason to spend money he is saving."
         },
         "agency": {
           "score": 4,
-          "evidence": "Each addition visibly changes the amount, and the delayed match with the price gives the final transaction a remembered purpose."
+          "evidence": "Kit works in the pretend shop and chooses to wait. On Saturday he counts his money and asks Zoe for the ball."
         },
         "ending": {
           "score": 4,
-          "evidence": "Three groups of two made six names the exact arithmetic already shown, and Kit owning the ball pays off the opening goal."
+          "evidence": "Zoe counts the same three pairs that Kit counted. The money has moved to her end of the table and the orange ball is beside Kit."
         },
         "language": {
           "score": 4,
-          "evidence": "D time markers, amount comparisons and one conditional remain tied to visible notes and a fixed target. Save, price and amount are prepared, and the play-money setting prevents ambiguity about a real sale."
+          "evidence": "Monday, Wednesday and Saturday give the story a time line. The question of what Kit can afford stays visible through his notes, the unchanged six-dollar price and the red car."
         },
         "voice": {
           "score": 3,
-          "evidence": "The days and simple savings actions read naturally; the final group statement is direct and clear rather than report-like arithmetic jargon."
+          "evidence": "“I’ll wait” lets Kit decide. “One ball, please” is a line children can use in a pretend shop. Kit and Zoe count the same six notes in turns."
         },
         "delight": {
           "score": 3,
@@ -4007,11 +4007,11 @@
         },
         "illustration": {
           "score": 4,
-          "evidence": "The jar and displayed notes account for the whole amount at each stage, the toy-car page makes no purchase, and the completed transaction leaves the jar empty. No extra note or changed ball price contradicts the saving sequence. The current independent image sequence is clear."
+          "evidence": "source-art/world-discovery/remediation/2026-12-12/reading-complete-book-review.json#world-discovery-d-29. The child sees two green notes next to the orange ball and four empty spaces on page 2. Zoe adds two notes and the next view has four, with two spaces left. Kit looks at the red toy car without buying it. On Saturday there are six notes, grouped in three pairs on page 8. On pages 9 and 10 all six notes are with Zoe and Kit has the ball."
         },
         "audio": {
           "score": 3,
-          "evidence": "All 11 exact current title/page texts have hash-matching Leda clips in the completed automated narration report, with full decode/signal checks and recorded independent-recognition dispositions. Shared word reuse is governed by the cohort inventory. Automated evidence supports a sound current recording set; reader playback remains separate, so fully verified score 4 is not assigned. No human-listening claim."
+          "evidence": "source-art/world-discovery/remediation/2026-12-12/21-30-reading-narration-review.json. Changed text is bound to its Leda request, file digest, decoded signal and offline recognition report. No human listening claim."
         }
       },
       "manuscriptSubtotal": 34,
@@ -4020,17 +4020,9 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "independentSequence": "source-art/world-discovery/cohorts/21-30/complete-book-review.json#world-discovery-d-29/independentImageReview",
-        "independentSequenceSha256": "967bdfff64a48dcfdf0f875a97e3ec3fc49fc93a7817348ff0b5bb1fd0eb8819",
-        "automatedNarration": "source-art/world-discovery/cohorts/21-30/narration-review.json",
-        "automatedNarrationSha256": "1274b52ebb6ecdba0c730ecf5672b4ebfd4d1c8cfcd0824ab5de2413c8afa647",
-        "humanListeningObserved": false,
-        "independentSequenceHashNormalization": {
-          "previousSha256": "94b4eb5e30e87e76841ea9713bd5ea2d677cee9b49fa8ff2348d13f4b782a558",
-          "reason": "Independent report canonical-book hash normalized from one-element array wrapper; report retains proof and original hash. Exact current canonical book and every reviewed image digest revalidated; scores unchanged.",
-          "checkedAt": "2026-11-09T15:26:23.029Z"
-        },
-        "completeBook": "source-art/world-discovery/cohorts/21-30/complete-book-review.json#world-discovery-d-29"
+        "completeBook": "source-art/world-discovery/remediation/2026-12-12/reading-complete-book-review.json#world-discovery-d-29",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-12/21-30-reading-narration-review.json",
+        "humanListeningObserved": false
       }
     }
   },

@@ -8770,7 +8770,7 @@ const MANUSCRIPTS = deepFreeze([
           "meaning": "after the other person"
         }
       ],
-      "connectedReading": "Let the child try the print, with support as needed. If a word is difficult, return to its reviewed spelling and sounds; use the picture to discuss meaning after reading, not to guess the word. Then ask: What did Sam change to make the race work for both of them? A daily short reading routine may include this book; record independent reading separately from narration or word help.",
+      "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “What did Sam change to make the race work for both of them?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 4 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
     "reviewedAt": "2026-11-09",
@@ -9252,7 +9252,7 @@ const MANUSCRIPTS = deepFreeze([
           "meaning": "Here, cups stacked up together."
         }
       ],
-      "connectedReading": "Let the child try the print, with support as needed. If a word is difficult, return to its reviewed spelling and sounds; use the picture to discuss meaning after reading, not to guess the word. Then ask: What did Dot change after the cups fell? A daily short reading routine may include this book; record independent reading separately from narration or word help.",
+      "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “What did Dot change after the cups fell?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 5 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
     "reviewedAt": "2026-11-22",
@@ -9916,7 +9916,7 @@ const MANUSCRIPTS = deepFreeze([
           "meaning": "soft cloth used for crafts"
         }
       ],
-      "connectedReading": "Let the child try the print, with support as needed. If a word is difficult, return to its reviewed spelling and sounds; use the picture to discuss meaning after reading, not to guess the word. Then ask: Which clue helped Dad change his answer? A daily short reading routine may include this book; record independent reading separately from narration or word help.",
+      "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “Which clue helped Dad change his answer?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 4 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
     "reviewedAt": "2026-11-09",
@@ -10838,7 +10838,7 @@ const MANUSCRIPTS = deepFreeze([
           "meaning": "a container with a handle for pouring"
         }
       ],
-      "connectedReading": "Let the child try the print, with support as needed. If a word is difficult, return to its reviewed spelling and sounds; use the picture to discuss meaning after reading, not to guess the word. Then ask: How did the snack job change after Dot sat down? A daily short reading routine may include this book; record independent reading separately from narration or word help.",
+      "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “How did the snack job change after Dot sat down?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 6 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
     "reviewedAt": "2026-11-09",
@@ -11534,7 +11534,7 @@ const MANUSCRIPTS = deepFreeze([
           "meaning": "join in the right place"
         }
       ],
-      "connectedReading": "Let the child try the print, with support as needed. If a word is difficult, return to its reviewed spelling and sounds; use the picture to discuss meaning after reading, not to guess the word. Then ask: What helped Sam choose the right puzzle piece? A daily short reading routine may include this book; record independent reading separately from narration or word help.",
+      "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “What helped Sam choose the right puzzle piece?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 5 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
     "reviewedAt": "2026-11-09",
@@ -12106,7 +12106,7 @@ const MANUSCRIPTS = deepFreeze([
           "meaning": "a wide smile"
         }
       ],
-      "connectedReading": "Let the child try the print, with support as needed. If a word is difficult, return to its reviewed spelling and sounds; use the picture to discuss meaning after reading, not to guess the word. Then ask: What changed when Sam joined Dot? A daily short reading routine may include this book; record independent reading separately from narration or word help.",
+      "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “What changed when Sam joined Dot?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 4 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
     "reviewedAt": "2026-11-09",
@@ -12129,7 +12129,7 @@ const MANUSCRIPTS = deepFreeze([
       "next-steps-initial-blends",
       "next-steps-both-blends"
     ],
-    "focus": "th in moth; lift and the contrast between rushing and carrying gently",
+    "focus": "th in moth and the final blend in lift",
     "practiceWords": [
       "moth",
       "lift",
@@ -12140,11 +12140,6 @@ const MANUSCRIPTS = deepFreeze([
         "word": "a",
         "cycle": 2,
         "reason": "Unstressed article uses schwa. Explicit HFW first introduced in Cycle 2."
-      },
-      {
-        "word": "do",
-        "cycle": 6,
-        "reason": "Final o represents /u/. Explicit HFW first introduced in Cycle 6."
       },
       {
         "word": "go",
@@ -12258,36 +12253,6 @@ const MANUSCRIPTS = deepFreeze([
         "firstCycle": 4,
         "type": "regular",
         "note": "Reviewed U.S. pronunciation using only these taught correspondences; any adjacent consonants additionally require the book’s named blending lessons. Final s is /s/ only when written in this record."
-      },
-      {
-        "word": "dash",
-        "graphemes": [
-          "d",
-          "a",
-          "sh"
-        ],
-        "sounds": [
-          "d",
-          "æ",
-          "ʃ"
-        ],
-        "firstCycle": 15,
-        "type": "regular",
-        "note": "Reviewed U.S. pronunciation using only these taught correspondences; any adjacent consonants additionally require the book’s named blending lessons. Final s is /s/ only when written in this record."
-      },
-      {
-        "word": "do",
-        "graphemes": [
-          "d",
-          "o"
-        ],
-        "sounds": [
-          "d",
-          "u"
-        ],
-        "firstCycle": 6,
-        "type": "exception",
-        "note": "Final o represents /u/. Explicit HFW first introduced in Cycle 6."
       },
       {
         "word": "get",
@@ -12658,7 +12623,7 @@ const MANUSCRIPTS = deepFreeze([
       "kind": "fiction",
       "storySpine": "Sam wants the moth to leave the shed.",
       "failedAttempt": "Covering its tin perch with the net fails when it moves away.",
-      "turn": "He notices it on the portable jug and lifts the jug gently instead of dashing with the net.",
+      "turn": "Sam notices the moth on the jug and invites it to ride outside.",
       "resolution": "Outside, the moth moves to a bud and Sam takes the jug back in.",
       "canonIds": [
         "SMALL-SAM",
@@ -12721,7 +12686,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 4,
-        "text": "I lift the jug,\nbut I do not dash.\nDad is with me.",
+        "text": "I lift the jug.\n“Go out with me, moth!”",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. Sam lifts the empty yellow jug by its handle carefully. The moth remains on its rim. Dad stands alongside; the net stays on the mat.",
         "imageAlt": "Sam holds a yellow jug with both hands. A brown moth rests on its rim, and Dad stands nearby.",
         "state": {
@@ -12822,12 +12787,12 @@ const MANUSCRIPTS = deepFreeze([
           "meaning": "raise something carefully"
         }
       ],
-      "connectedReading": "Let the child try the print, with support as needed. If a word is difficult, return to its reviewed spelling and sounds; use the picture to discuss meaning after reading, not to guess the word. Then ask: How did Sam get the moth outside after the net failed? A daily short reading routine may include this book; record independent reading separately from narration or word help.",
-      "fluency": "Reread the page 4 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
+      "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “How did Sam get the moth outside after the net failed?” Record what the child read independently and where they needed help.",
+      "fluency": "Read “I lift the jug.” Pause. Give the next line Sam’s inviting voice. Let the child try both lines, then look for the moth on the next page."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:c527aa7f9b9d3f35",
-    "reviewedManuscriptSha256": "cf97b3d3ce83821daca15510a8ebc2fca7cd71f19a00b5b66a3d8831aa807b6e",
+    "reviewedAt": "2026-12-12",
+    "reviewedTextFingerprint": "fnv1a64:dec596b33dc8bb3a",
+    "reviewedManuscriptSha256": "fad0ee96a3fcf9c620e23996426ec88d304ca56d95e8f89c98654ed97f0cea13",
     "type": "fiction",
     "readingBandProfile": "standard",
     "readingMode": "decodable",
@@ -13431,7 +13396,7 @@ const MANUSCRIPTS = deepFreeze([
           "meaning": "level and without bumps"
         }
       ],
-      "connectedReading": "Let the child try the print, with support as needed. If a word is difficult, return to its reviewed spelling and sounds; use the picture to discuss meaning after reading, not to guess the word. Then ask: Why did Dot change the surface under the top? A daily short reading routine may include this book; record independent reading separately from narration or word help.",
+      "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “Why did Dot change the surface under the top?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 4 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
     "reviewedAt": "2026-11-09",
@@ -14043,7 +14008,7 @@ const MANUSCRIPTS = deepFreeze([
           "meaning": "turn something over or around"
         }
       ],
-      "connectedReading": "Let the child try the print, with support as needed. If a word is difficult, return to its reviewed spelling and sounds; use the picture to discuss meaning after reading, not to guess the word. Then ask: What did Dot notice that helped Sam? A daily short reading routine may include this book; record independent reading separately from narration or word help.",
+      "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “What did Dot notice that helped Sam?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 4 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
     "reviewedAt": "2026-11-09",
@@ -14957,7 +14922,7 @@ const MANUSCRIPTS = deepFreeze([
           "meaning": "a question game"
         }
       ],
-      "connectedReading": "Let the child try the print, with support as needed. If a word is difficult, return to its reviewed spelling and sounds; use the picture to discuss meaning after reading, not to guess the word. Then ask: Why did Dot think Sam was pretending to be Dad? A daily short reading routine may include this book; record independent reading separately from narration or word help.",
+      "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “Why did Dot think Sam was pretending to be Dad?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 7 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
     "reviewedAt": "2026-11-22",
@@ -15588,7 +15553,7 @@ const MANUSCRIPTS = deepFreeze([
           "meaning": "an open space between things"
         }
       ],
-      "connectedReading": "Let the child try the print, with support as needed. If a word is difficult, return to its reviewed spelling and sounds; use the picture to discuss meaning after reading, not to guess the word. Then ask: What helped both vehicles get through? A daily short reading routine may include this book; record independent reading separately from narration or word help.",
+      "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “What helped both vehicles get through?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 5 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
     "reviewedAt": "2026-11-09",
@@ -16500,7 +16465,7 @@ const MANUSCRIPTS = deepFreeze([
           "meaning": "soft cloth used for crafts"
         }
       ],
-      "connectedReading": "Let the child try the print, with support as needed. If a word is difficult, return to its reviewed spelling and sounds; use the picture to discuss meaning after reading, not to guess the word. Then ask: Why did Sam grin when he looked again at the bug? A daily short reading routine may include this book; record independent reading separately from narration or word help.",
+      "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “Why did Sam grin when he looked again at the bug?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 6 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
     "reviewedAt": "2026-11-09",
@@ -17200,7 +17165,7 @@ const MANUSCRIPTS = deepFreeze([
           "meaning": "Spoke words. “Hello,” said Sam."
         }
       ],
-      "connectedReading": "Let the child try the print, with support as needed. If a word is difficult, return to its reviewed spelling and sounds; use the picture to discuss meaning after reading, not to guess the word. Then ask: What did Sam do after Dot stopped fetching things? A daily short reading routine may include this book; record independent reading separately from narration or word help.",
+      "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “What did Sam do after Dot stopped fetching things?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 5 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
     "reviewedAt": "2026-11-09",
@@ -17797,7 +17762,7 @@ const MANUSCRIPTS = deepFreeze([
           "meaning": "a cover for a container"
         }
       ],
-      "connectedReading": "Let the child try the print, with support as needed. If a word is difficult, return to its reviewed spelling and sounds; use the picture to discuss meaning after reading, not to guess the word. Then ask: What did Pup try after tapping the empty cup? A daily short reading routine may include this book; record independent reading separately from narration or word help.",
+      "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “What did Pup try after tapping the empty cup?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 5 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
     "reviewedAt": "2026-11-09",
@@ -18493,7 +18458,7 @@ const MANUSCRIPTS = deepFreeze([
           "meaning": "an action that gives information"
         }
       ],
-      "connectedReading": "Let the child try the print, with support as needed. If a word is difficult, return to its reviewed spelling and sounds; use the picture to discuss meaning after reading, not to guess the word. Then ask: What helped Sam stop with Dot? A daily short reading routine may include this book; record independent reading separately from narration or word help.",
+      "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “What helped Sam stop with Dot?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 6 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
     "reviewedAt": "2026-11-09",

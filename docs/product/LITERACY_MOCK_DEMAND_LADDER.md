@@ -1,5 +1,20 @@
 # Adaptive Literacy Test: actual task demand
 
+## Area returns in V17
+
+The V16 estimate still guides the whole sitting. Two independent misses
+in the same area cap the next task there at the last anchor where reachable.
+Two successes set a preferred minimum. A later return to a difficult area
+can require an easier intervening task. The router works back from upcoming
+slots on the current schedule, preserving the two-point movement limit.
+The first task in a pair must be able to lead into the next area on its
+own because a stop decision can remove the second task. At the five-letter
+limit, evaluate the demand for Print before applying the cross-area movement
+limit. A harder neighbouring task alone cannot unlock navigation.
+A new independent answer can change this plan. Help, familiar tasks and
+skips never count toward a streak. The estimate and transition tasks do
+not assign a level to any other area. Reports still need direct evidence.
+
 ## Pace across the sitting — V16
 
 The test starts at Starter and uses the eight-area schedule below, with paired

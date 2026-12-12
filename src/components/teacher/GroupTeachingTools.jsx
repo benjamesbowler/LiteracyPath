@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { skillTree } from "../../skillTree.js";
-import { cardTarget, groupSkillId, teachingExample } from "../../utils/groupTeaching.js";
+import { groupRosterLabels, cardTarget, groupSkillId, teachingExample } from "../../utils/groupTeaching.js";
 import { groupFollowUp } from "../../utils/groupFollowUp.js";
 import { groupCueSheet } from "../../utils/groupCueSheet.js";
 import { openHtmlDocument } from "../../utils/openHtmlDocument.js";
@@ -80,6 +80,7 @@ function score(sample) {
 export default function GroupTeachingTools({ plan, group, client, ids, rows, onPrepare, setDraft, classId, deliveredAt, history }) {
   const skill = skillTree.find(item => item.id === plan.skillId);
   const target = group ? (groupSkillId(group.skillId) === plan.skillId ? group.itemKey : "") : cardTarget(plan.activity);
+  const labels = useMemo(() => groupRosterLabels(rows), [rows]);
   const samples = useMemo(() => groupFollowUp(history, classId, ids, plan.skillId, deliveredAt),
     [history, classId, ids, plan.skillId, deliveredAt]);
   const missing = ids.filter(id => !samples?.get(id)?.after);
@@ -110,7 +111,7 @@ export default function GroupTeachingTools({ plan, group, client, ids, rows, onP
           <p>Latest independent answers before and after teaching. Different questions can affect the result.</p>
           <ul>{ids.map(id => {
             const result = samples.get(id);
-            return <li key={id}>{rows.find(row => row.id === id)?.name} · Before {score(result.before)} · After {score(result.after)}</li>;
+            return <li key={id}>{labels.get(id)} · Before {score(result.before)} · After {score(result.after)}</li>;
           })}</ul>
           {missing.length > 0 && onPrepare && <button type="button" className="lp-button lp-button-secondary"
             onClick={() => onPrepare(missing, { target: "skills_assessment", purpose: "assess",

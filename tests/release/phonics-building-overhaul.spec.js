@@ -5,7 +5,7 @@ import { cvcWorkshopRoundCount } from '../../src/utils/buildingGrowingRounds.js'
 import { BUILDING_FAMILIES, GARDEN_LETTER_CONTRASTS, buildPhonicsBlendMissions } from '../../src/components/learn/games/games/phonicsBuildingRounds.js';
 import { getLedaWordAudioPath } from '../../src/data/ledaProductionAudio.js';
 
-const EVIDENCE = '.artifacts/phonics-overhaul/building';
+const EVIDENCE = '.artifacts/audit-repairs/games/building';
 const GAMES = ['cvc-word-builder', 'blend-and-build', 'letter-garden'];
 test.beforeAll(async () => mkdir(EVIDENCE, { recursive: true }));
 async function open(page, game, difficulty = 'easy', sessionSeed) {
@@ -204,8 +204,9 @@ for (const difficulty of ['easy','medium','hard']) {
     const stage = page.locator('.pb-stage'), word = await stage.getAttribute('data-target'), source = await stage.getAttribute('data-source'), index = Number(await stage.getAttribute('data-change-index'));
     const wrong = (await page.locator('[data-seed]').evaluateAll(nodes=>nodes.map(node=>node.dataset.seed))).find(letter=>letter!==word[index]);
     await page.getByRole('button',{name:`Plant ${wrong}`,exact:true}).click();
-    const wrongWord = [...source];wrongWord[index]=wrong;
-    await expect(page.locator('.pb-feedback')).toContainText(`${wrong} makes ${wrongWord.join('')}. Listen again. Change letter ${index + 1}.`);
+    const keep = [source.slice(0, index), source.slice(index + 1)].filter(Boolean).join(" and ");
+    await expect(page.locator('.pb-feedback')).toHaveText(`You picked ${wrong}. Keep ${keep}. Try ${index === 0 ? "the first sound" : "letter " + (index + 1)} again.`);
+    await expect(page.locator('[data-seed=q]')).toHaveCount(0);
     await page.getByRole('button',{name:`Plant ${word[index]}`,exact:true}).press('Enter');
     await expect(stage).toHaveAttribute('data-built','1');
     await expect(page.locator('.pb-feedback')).toContainText(`${source} becomes ${word}`);

@@ -1,7 +1,8 @@
+import { isAdventureEndingSpellingRound } from "../../src/components/elQuest/adventureRoundModel.js";
 import { expect, test } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { elSkillsBlockCycles } from '../../src/data/elSkillsBlockCycles.js';
-import { buildStationRounds, stationsForCycle } from '../../src/components/elQuest/elQuestEngine.js';
+import { buildStationVisit, stationsForCycle } from '../../src/components/elQuest/elQuestEngine.js';
 import { buildCyclePlan, cycleStorageKey } from '../../src/components/cycle-practice/cyclePracticeState.js';
 import { emptyElQuestProgress } from '../../src/utils/adventureMapProgress.js';
 
@@ -15,7 +16,7 @@ for (const viewport of [{ width: 1024, height: 768 }, { width: 768, height: 1024
     const stage = view.locator('[data-mechanic-stage="sight-word-choice"]');
     await expect(stage).toBeVisible();
     const cycle = elSkillsBlockCycles.find(item => item.id === 'cycle-4');
-    const rounds = buildStationRounds(cycle, 'quick', { seed: await view.getAttribute('data-run-seed') });
+    const rounds = buildStationVisit(cycle, 'quick', { seed: await view.getAttribute('data-run-seed') });
     const first = rounds[0];
     await expect(view.locator('.adventure-round-frame__instruction > p')).toHaveText('Listen. Tap the word.');
     await expect(stage.getByRole('button')).toHaveCount(3);
@@ -30,42 +31,54 @@ for (const viewport of [{ width: 1024, height: 768 }, { width: 768, height: 1024
       expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
     }
     const wrong = first.choices.find(choice => choice !== first.answer);
-    for (let attempt = 0; attempt < 2; attempt += 1) {
-      await stage.getByRole('button', { name: `Choose ${wrong}`, exact: true }).tap();
-      await expect(view.locator('.adventure-round-frame')).toHaveAttribute('data-feedback-tone', 'retry');
-      await expect(view.locator('.adventure-round-frame__feedback')).toHaveAttribute('aria-live', 'polite');
-      await expect(view.getByRole('heading', { name: `1 of ${rounds.length}`, exact: true })).toBeVisible();
-      await expect(stage.getByRole('button', { name: `Choose ${first.answer}`, exact: true })).toBeEnabled();
-    }
+    await stage.getByRole('button', { name: `Choose ${wrong}`, exact: true }).tap();
+    await expect(view.locator('.adventure-round-frame')).toHaveAttribute('data-feedback-tone', 'retry');
+    await expect(view.locator('.adventure-round-frame__feedback')).toHaveAttribute('aria-live', 'polite');
+    await expect(view.locator('.adventure-round-frame__counter')).toHaveText(`1 / ${rounds.length}`);
+    await expect(stage.getByRole('button', { name: `Choose ${first.answer}`, exact: true })).toBeDisabled();
+    const checkpoint = () => page.evaluate(() => JSON.parse(localStorage.getItem('lp-el-quest:child-surface-preview')).learningCheckpoint);
+    const teaching = page.locator('[data-learning-phase="teaching"]');
+    await expect(teaching).toBeVisible();
+    const saved = await checkpoint();
+    expect(saved.episode.firstResponse.selected).toBe(wrong);
     await page.screenshot({ path: testInfo.outputPath(`cycle-4-word-retry-${viewport.width}.png`) });
-    await stage.getByRole('button', { name: `Choose ${first.answer}`, exact: true }).tap();
-    await expect(view.getByRole('heading', { name: `2 of ${rounds.length}`, exact: true })).toBeVisible();
+    await teaching.locator('[data-guided-model]:enabled').tap();
+    if (saved.episode.transfer) {
+      const { episode } = await checkpoint();
+      expect(episode.firstResponse).toEqual(saved.episode.firstResponse);
+      expect(episode.role).toBe('transfer');
+      expect(episode.question.targetWord).not.toBe(first.targetWord);
+      await stage.getByRole('button',{name:`Choose ${episode.expected}`,exact:true}).tap();
+    }
+    await expect(view.locator('.adventure-round-frame__counter')).toHaveText(`2 / ${rounds.length}`);
+    expect((await checkpoint()).runState.firstAttempts[0]).toBe(false);
     await page.screenshot({ path: testInfo.outputPath(`cycle-4-next-word-game-${viewport.width}.png`) });
   });
 }
 
 test('all 27 Adventure Map cycles open and accept a taught sound response on the iPad layout', async ({ page }, testInfo) => {
-  test.setTimeout(6 * 60_000);
+  // Twenty-seven full preview navigations share the aggregate deadline.
+  test.setTimeout(27 * 45_000);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   for (const cycle of elSkillsBlockCycles.filter(item => item.cycleNumber)) {
     const station = stationsForCycle(cycle).find(item => ['sounds', 'pattern'].includes(item.id));
     expect(station, cycle.id).toBeTruthy();
-    await page.goto(`/preview/child-surfaces.html?surface=adventure-map&quest=${cycle.id}&station=${station.id}`);
+    await page.goto(`/preview/child-surfaces.html?surface=adventure-map&quest=${cycle.id}&station=${station.id}`, {waitUntil:"domcontentloaded"});
     const view = page.locator('[data-quest-view="round"]');
     await expect(view.locator('[data-mechanic-stage]')).toBeVisible();
-    const rounds = buildStationRounds(cycle, station.id, { seed: await view.getAttribute('data-run-seed') });
+    const rounds = buildStationVisit(cycle, station.id, { seed: await view.getAttribute('data-run-seed') });
     const round = rounds[0];
-    await expect(view.getByRole('heading', { name: `1 of ${rounds.length}`, exact: true })).toBeVisible();
+    await expect(view.locator('.adventure-round-frame__counter')).toHaveText(`1 / ${rounds.length}`);
     await expect(view.getByText(/poem|does not rhyme|take away/i)).toHaveCount(0);
     if ([4, 27].includes(cycle.cycleNumber)) await page.screenshot({ path: testInfo.outputPath(`${cycle.id}-sound-game.png`) });
     if (round.mechanicId === 'letterGrid') {
       for (const cell of round.cells.filter(item => item.matches)) await view.locator(`[data-cell-id="${cell.id}"]`).tap();
     } else {
       expect(round.mechanicId).toBe('soundChoice');
-      await view.getByRole('button', { name: round.answer, exact: true }).tap();
+      await view.getByRole('button', { name: isAdventureEndingSpellingRound(round) ? `-${round.answer}` : round.answer, exact: true }).tap();
     }
-    await expect(view.getByRole('heading', { name: `2 of ${rounds.length}`, exact: true })).toBeVisible();
+    await expect(view.locator('.adventure-round-frame__counter')).toHaveText(`2 / ${rounds.length}`);
   }
   expect(errors).toEqual([]);
 });
@@ -78,7 +91,7 @@ test('completed quests retain honest optional-station progress and Cycle 27 has 
     localStorage.setItem('lp-el-quest:child-surface-preview', JSON.stringify(value));
     window.dispatchEvent(new CustomEvent('lp-progress-hydrated'));
   }, progress);
-  await expect(page.locator('.sbq-cycle-progress')).toHaveAttribute('aria-label', '5 of 10 stations complete');
+  await expect(page.locator('.sbq-cycle-progress')).toHaveAttribute('aria-label', '5 of 8 main stations complete. Extra games are optional.');
   await expect(page.locator('[data-station-id="check"]')).toHaveAttribute('data-station-state', 'done');
   for (const id of ['play', 'compound']) {
     await expect(page.locator(`[data-station-id="${id}"]`)).toHaveAttribute('data-station-state', 'open');
@@ -121,7 +134,8 @@ test.describe('classroom duration', () => {
           await page.locator(`[data-cycle-bin="${object.answer}"]`).tap();
         }
       } else if (round.mechanicId === 'wordBuild') {
-        for (const part of round.answer) await page.getByRole('button', { name: `Add ${part}`, exact: true }).tap();
+        const parts = round.variant === "wordComplete" ? [round.answer[round.missingIndex]] : round.answer;
+        for (const part of parts) await page.getByRole('button', { name: `Add ${part}`, exact: true }).tap();
       } else if (round.mechanicId === 'soundSort') {
         await page.locator(`[data-cycle-bin="${round.answer}"]`).tap();
       } else {
@@ -139,7 +153,12 @@ test.describe('classroom duration', () => {
       const state = await saved();
       const seed = state.practiceSeed || 'child-surface-preview:preview';
       const assessment = state.mode === 'assessment';
-      const rounds = buildCyclePlan(cycle, assessment ? 'child-surface-preview:preview:assessment' : seed, assessment ? 0 : state.pass, assessment).rounds;
+      if (assessment) {
+        expect(state.checkSample).toMatchObject({ version: 1, seed: 'child-surface-preview:preview:assessment' });
+        expect(state.frozenPracticeSeconds).toBeGreaterThanOrEqual(1800);
+      }
+      const rounds = buildCyclePlan(cycle, assessment ? state.checkSample.seed : seed, assessment ? 0 : state.pass, assessment,
+        { checkSample: state.checkSample, checkRevision: state.checkRevision }).rounds;
       const index = assessment ? state.assessmentIndex : state.practiceIndex;
       if (!assessment) {
         // Pace successive answers rather than artificially lengthening audio.
@@ -176,6 +195,7 @@ test.describe('classroom duration', () => {
     expect(complete.frozenPracticeSeconds).toBeGreaterThanOrEqual(1800);
     expect(new Set(complete.practiceRecords.filter(record => record.activityCompleted).map(record => record.semanticKey)).size).toBeGreaterThanOrEqual(36);
     expect(complete.result.savedToTeacher).toBe(false);
+    expect(complete.result.practiceManifest.some(row => row.checkExamples?.repeated?.scored > 0)).toBe(true);
     expect(complete.result.questionRecords.some(record => record.audioDelivery === 'delivered')).toBe(true);
     expect(complete.result.questionRecords.filter(record => record.responseStatus === 'media_failed')).toEqual([]);
     expect(errors).toEqual([]);

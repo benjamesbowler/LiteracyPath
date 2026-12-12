@@ -1,3 +1,4 @@
+import { adventureReviewTarget } from "../../policy/adventureContinuation.js";
 // Adventure Map practice uses one direct child action per game. Printed code
 // stays inside the taught cycle; pictured and spoken oral-language games may
 // use richer vocabulary without claiming independent decoding evidence.
@@ -811,4 +812,83 @@ export function starsForAccuracy(correct, total, wrongs) {
   if (correct >= total && wrongs === 0) return 3;
   if (correct >= Math.ceil(total * 0.7)) return 2;
   return correct > 0 ? 1 : 0;
+}
+
+
+// The station inventory remains available to assignments, audits and fresh
+// transfer. A child visits a bounded sample of it, keeping the exact saved
+// boards on resume. Replays prefer other examples of already taught code.
+export const ADVENTURE_VISIT_LIMIT = 8;
+export function buildStationVisit(cycle, stationId, { progress, ...options } = {}) {
+  const inventory = buildStationRounds(cycle, stationId, options);
+  if (stationId === "check") return inventory;
+  const review = adventureReviewTarget(progress, cycle.id);
+  if (inventory.length <= ADVENTURE_VISIT_LIMIT && !review) return inventory;
+  const seen = new Set((progress?.learningResponses || []).flatMap(event => {
+    const episode = event.learningEpisode;
+    return episode?.phase === "complete" && episode.firstQuestion?.roundKey?.startsWith(`${cycle.id}:`)
+      ? [episode.firstQuestion.semanticKey || episode.firstQuestion.roundKey] : [];
+  }));
+  const rank = item => Number(seen.has(item.semanticKey || item.roundKey));
+  const available = [...inventory].sort((a, b) => rank(a) - rank(b));
+  const chosen = [];
+  function take(predicate) {
+    if (chosen.length >= ADVENTURE_VISIT_LIMIT) return;
+    const index = available.findIndex(predicate);
+    if (index >= 0) chosen.push(...available.splice(index, 1));
+  }
+  // Keep the opening focus, one contrasting example and an uncued return
+  // to previously difficult code. Never insert an untaught distractor.
+  const word = item => item.targetWord || item.word || (item.mechanicId === "sceneHunt" && typeof item.answer === "string" ? item.answer : "");
+  const needed = item => review && item.mechanicId === review.mechanicId
+    && (!review.construct || item.construct === review.construct)
+    && (review.targetSound ? item.targetGrapheme === review.targetSound : review.targetWord && word(item) === review.targetWord);
+  // Revisit a b/w confusion with the actual pair when both letters have
+  // been taught. Keep the printed choice and the later picture search as
+  // distinct tasks with separate evidence.
+  const heard = review?.targetSound?.toLowerCase();
+  const confused = review?.selectedAnswer?.toLowerCase();
+  const pair = review?.mechanicId === "soundChoice" && ["bw", "wb"].includes(heard + confused);
+  const contrast = item => pair && item.mechanicId === "soundChoice" && item.targetGrapheme === heard
+    && item.construct === "heard_phoneme_grapheme_mapping";
+  const picture = item => pair && item.mechanicId === "sceneHunt" && item.targetGrapheme === heard
+    && item.construct === "initial_phoneme_discrimination";
+  if (inventory.length <= ADVENTURE_VISIT_LIMIT && !inventory.some(item => needed(item) || picture(item))) return inventory;
+  if (pair) {
+    take(item => contrast(item) && item.choices.includes(confused));
+    if (!chosen.length && available.some(item => item.mechanicId === "soundChoice" && item.targetGrapheme === confused)) {
+      take(contrast);
+      if (chosen[0]) {
+        const first = chosen[0];
+        const other = first.choices.findIndex(letter => letter !== first.answer);
+        chosen[0] = { ...first, choices:first.choices.map((letter, index) => index === other ? confused : letter) };
+      }
+    }
+    if (!chosen.length) take(picture);
+  }
+  if (!chosen.length) take(item => needed(item) && word(item) !== review.targetWord);
+  take(item => !chosen.length || item.targetGrapheme !== chosen[0].targetGrapheme);
+  if (review && !chosen.some(needed)) take(needed);
+  const target = row => row && (word(row) || row.targetGrapheme);
+  const keep = predicate => {
+    if (chosen.some(predicate)) return;
+    const alternate = row => predicate(row) && target(row) !== target(chosen.at(-1));
+    take(available.some(alternate) ? alternate : predicate);
+  };
+  for (const position of ["start", "middle", "end"]) keep(item => item.missingPosition === position);
+  for (const spelling of ["longVowelSpelling", "cycleExtensionSpelling", "longVowelHunt"]) keep(item => item.variant === spelling);
+  for (const word of cycle.highFrequencyWords || []) keep(item => isAdventureHighFrequencyWordRound(item) && item.targetWord === sightWordForm(word));
+  if (stationId === "quick" || stationId === "spell") keep(item => item.decodableWord);
+  if (stationId === "hunt") {
+    keep(item => item.variant === "finalSound");
+    keep(item => item.variant === "wordMeaning");
+  }
+  for (const mechanic of new Set(inventory.map(item => item.mechanicId))) keep(item => item.mechanicId === mechanic);
+  for (const spelling of focusSpellings(cycle)) keep(item => item.targetGrapheme === spelling);
+  while (available.length && chosen.length < ADVENTURE_VISIT_LIMIT) {
+    const previous = chosen.at(-1);
+    const different = row => target(row) !== target(previous);
+    take(available.some(different) ? different : () => true);
+  }
+  return chosen;
 }

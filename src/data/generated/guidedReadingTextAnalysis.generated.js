@@ -6,33 +6,33 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
     "levelSystem": "literacy-guide-a-h-v1",
     "readingDemands": {
       "syntax": "Short declaratives with coordinated lists and infinitive purposes.",
-      "vocabulary": "Walks, quiet, hay and care extend familiar pet names.",
+      "vocabulary": "Walk, quiet, hay and room to fly extend familiar pet names.",
       "knowledge": "Needs differ by animal rather than one care routine fitting all.",
       "progression": "Five animal examples culminate in an explicit comparison of their care needs.",
-      "inference": "Low; care differences are stated, not deduced."
+      "inference": "Recall the fish’s needs and decide which part of the dog’s care would make no sense for a fish."
     },
-    "rationale": "Short lists introduce walks, rest, hay and room to fly. The last sentence asks readers to compare what different pets need.",
+    "rationale": "Five pets need different things. The last question asks the child to compare two cases and supply the missing answer.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-22",
-    "textFingerprint": "fnv1a64:ab66f0f757f340e6",
-    "textHash": "sha256:4fa7c42de56f7d652a4b7b4ce11602b6a17d72a8b57f3dbcf8686061c458aa18",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:90fed3c4bfec851c",
+    "textHash": "sha256:33d14a97fb773075bee4a5f5448ab954269d1d9292891788f4f67fd60ea75064",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 6,
-      "wordCount": 45,
-      "uniqueWordCount": 30,
-      "uniqueWordRatio": 0.67,
-      "averageWordLength": 3.82,
-      "averageWordsPerPage": 7.5,
+      "wordCount": 58,
+      "uniqueWordCount": 28,
+      "uniqueWordRatio": 0.48,
+      "averageWordLength": 3.22,
+      "averageWordsPerPage": 9.67,
       "minWordsPerPage": 7,
-      "maxWordsPerPage": 9,
-      "sentenceUnitCount": 6,
-      "averageWordsPerSentence": 7.5,
-      "maxWordsPerSentence": 9,
+      "maxWordsPerPage": 12,
+      "sentenceUnitCount": 9,
+      "averageWordsPerSentence": 6.44,
+      "maxWordsPerSentence": 11,
       "repeatedSentenceUnitCount": 0,
-      "dominantTwoWordPageOpeningRatio": 0.17,
+      "dominantTwoWordPageOpeningRatio": 0.33,
       "dialoguePageCount": 0,
-      "questionPageCount": 0,
+      "questionPageCount": 1,
       "illustratedPageCount": 6,
       "independentlyDescribedPageCount": 6
     },
@@ -152,27 +152,27 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "syntax": "Repeated help-me clauses, coordinated actions and a short handwashing sentence.",
       "vocabulary": "Familiar body parts and common action verbs.",
       "knowledge": "Concrete body functions and a familiar hygiene action.",
-      "progression": "Five body-function examples end with washing hands using soap and water.",
+      "progression": "Four familiar senses or functions lead to a two-handed task and a wash with soap and water.",
       "inference": "Low; every function is explicit."
     },
-    "rationale": "The repeated help-me frame names familiar body functions, with eat-and-speak and hold-and-make pairs before a concrete handwashing action.",
+    "rationale": "The first four pages share a help-me frame. The child then uses both hands to build something and washes up.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-09",
-    "textFingerprint": "fnv1a64:3ae049ac47a41e4d",
-    "textHash": "sha256:3e24d8695a1212b5858da2c47d52c9c95a34b31872432a1d514e155ddc90a1ae",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:24361748a7b36a32",
+    "textHash": "sha256:917818dc6957ed7089839efc34908af6be732e70d47e4c7b73a361f6404b13a9",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 6,
-      "wordCount": 38,
-      "uniqueWordCount": 23,
-      "uniqueWordRatio": 0.61,
-      "averageWordLength": 3.47,
-      "averageWordsPerPage": 6.33,
+      "wordCount": 39,
+      "uniqueWordCount": 27,
+      "uniqueWordRatio": 0.69,
+      "averageWordLength": 3.44,
+      "averageWordsPerPage": 6.5,
       "minWordsPerPage": 5,
-      "maxWordsPerPage": 8,
+      "maxWordsPerPage": 9,
       "sentenceUnitCount": 6,
-      "averageWordsPerSentence": 6.33,
-      "maxWordsPerSentence": 8,
+      "averageWordsPerSentence": 6.5,
+      "maxWordsPerSentence": 9,
       "repeatedSentenceUnitCount": 0,
       "dominantTwoWordPageOpeningRatio": 0.17,
       "dialoguePageCount": 0,
@@ -1016,37 +1016,37 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "syntax": "Short copular clauses with singular and coordinated subjects.",
       "vocabulary": "Familiar objects/colors plus bright and flower.",
       "knowledge": "Direct color observations.",
-      "progression": "Examples end with an explicit many-colors statement.",
-      "inference": "Minimal."
+      "progression": "The reader sees six colors, then finds two things that match.",
+      "inference": "Match a pair by color using the examples already named."
     },
-    "rationale": "Paired ball-and-hat and cup-and-bag examples keep color naming predictable, while singular frog and bright-Sun observations vary subject structure before a brief summary.",
+    "rationale": "Two red objects and two blue objects establish a familiar naming pattern. The child can find another matching pair at the end.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-09",
-    "textFingerprint": "fnv1a64:258b377f2170b69b",
-    "textHash": "sha256:ff6cf66b63560e626b886c79d306baba54a6e2ab94d90ccf853d5c64c3ea570c",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:f008a69174c2471c",
+    "textHash": "sha256:c39672460317f62db22e61efe396bdeb5a77f531126493da451c15388046a042",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 7,
-      "wordCount": 38,
+      "wordCount": 39,
       "uniqueWordCount": 27,
-      "uniqueWordRatio": 0.71,
-      "averageWordLength": 3.55,
-      "averageWordsPerPage": 5.43,
+      "uniqueWordRatio": 0.69,
+      "averageWordLength": 3.64,
+      "averageWordsPerPage": 5.57,
       "minWordsPerPage": 4,
       "maxWordsPerPage": 6,
       "sentenceUnitCount": 7,
-      "averageWordsPerSentence": 5.43,
+      "averageWordsPerSentence": 5.57,
       "maxWordsPerSentence": 6,
       "repeatedSentenceUnitCount": 0,
       "dominantTwoWordPageOpeningRatio": 0.14,
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1090,11 +1090,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 1
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1138,11 +1138,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1186,11 +1186,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1234,11 +1234,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1282,11 +1282,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1330,11 +1330,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1378,11 +1378,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1426,11 +1426,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1474,11 +1474,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 1,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1493,40 +1493,40 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
     "appReadingLevel": "B",
     "levelSystem": "literacy-guide-a-h-v1",
     "readingDemands": {
-      "syntax": "Short varied declarations with one food-for phrase.",
+      "syntax": "A who-question, three sound and noun pairs, short statements and a final question.",
       "vocabulary": "Barn, chick, peep, hay and farm.",
       "knowledge": "Concrete farm objects, sounds and animal needs.",
-      "progression": "Related farm examples end in a location summary.",
-      "inference": "Low."
+      "progression": "The barn sets the scene. A pig, a chick and a cow make sounds before the farm dog arrives.",
+      "inference": "Count the pig, cow, hen and dog in the closing picture."
     },
-    "rationale": "Pig/chick/cow sound statements alternate with a tall barn, hay as food and a running farm dog; this variety breaks a single repeated labeling frame.",
+    "rationale": "Short animal noises and answers give way to a feeding action and a surprise arrival. The last page asks the child to find four animals by the fence.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-09",
-    "textFingerprint": "fnv1a64:b2366c2c36033d16",
-    "textHash": "sha256:3c10fdffe92c885ba329dcb03e61500556a40965304af15a38176a52257d28bc",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:4b39df30c3b879af",
+    "textHash": "sha256:8b1257c7b3a178a7ec46deda355ae3f1bef2bd03fc0fd728c61a731614aeede4",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 7,
-      "wordCount": 34,
-      "uniqueWordCount": 26,
-      "uniqueWordRatio": 0.76,
-      "averageWordLength": 3.5,
-      "averageWordsPerPage": 4.86,
-      "minWordsPerPage": 4,
+      "wordCount": 30,
+      "uniqueWordCount": 24,
+      "uniqueWordRatio": 0.8,
+      "averageWordLength": 3.4,
+      "averageWordsPerPage": 4.29,
+      "minWordsPerPage": 3,
       "maxWordsPerPage": 6,
-      "sentenceUnitCount": 7,
-      "averageWordsPerSentence": 4.86,
+      "sentenceUnitCount": 10,
+      "averageWordsPerSentence": 3,
       "maxWordsPerSentence": 6,
       "repeatedSentenceUnitCount": 0,
       "dominantTwoWordPageOpeningRatio": 0.14,
       "dialoguePageCount": 0,
-      "questionPageCount": 0,
+      "questionPageCount": 2,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1570,11 +1570,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1618,11 +1618,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1666,11 +1666,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1714,11 +1714,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 1
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1762,11 +1762,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1810,11 +1810,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1858,11 +1858,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1906,11 +1906,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -1954,11 +1954,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2002,11 +2002,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 1,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2050,11 +2050,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2098,11 +2098,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2146,11 +2146,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 1,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2194,11 +2194,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 1
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2242,11 +2242,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2290,11 +2290,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2338,11 +2338,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2386,11 +2386,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 1,
       "illustratedPageCount": 6,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 6
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2434,11 +2434,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 1,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2482,11 +2482,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2530,11 +2530,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 1,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2578,11 +2578,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 1,
       "illustratedPageCount": 6,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 6
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2626,11 +2626,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2674,11 +2674,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2722,11 +2722,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2770,11 +2770,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2818,11 +2818,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2866,11 +2866,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2914,11 +2914,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 2,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -2962,11 +2962,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -3010,11 +3010,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 1
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -3032,37 +3032,37 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "syntax": "Short varied clauses, coordinated action lists and pages with two or three brief sentences.",
       "vocabulary": "Brain, stomach, balance, sunscreen and helmet.",
       "knowledge": "Basic organ functions, movement and protection.",
-      "progression": "Body examples move to care actions and ownership.",
+      "progression": "Body examples lead to two ways to look after yourself when playing outdoors.",
       "inference": "Low; processes are mentioned but not mechanistically explained."
     },
-    "rationale": "Brain thinking, stomach breaking down food and arms balancing vary body functions before sunscreen and helmet protection; the practical actions stay explicit and concrete.",
+    "rationale": "The child names several body functions, balances, puts on sunscreen and fastens a helmet. The purpose of the last action is clear in the picture.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-09",
-    "textFingerprint": "fnv1a64:4f966f5bf8da379d",
-    "textHash": "sha256:cae0d5ddd8a5be839acbc5e4650e081c9a9e8620491c35acd42572e4073212f4",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:a32e80c9e792a873",
+    "textHash": "sha256:ee6f5851686213b6c069c18d5ff0c0bb6e6ed383b78f1cf00ec590e405d5679a",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 8,
-      "wordCount": 63,
+      "wordCount": 61,
       "uniqueWordCount": 42,
-      "uniqueWordRatio": 0.67,
-      "averageWordLength": 3.7,
-      "averageWordsPerPage": 7.88,
+      "uniqueWordRatio": 0.69,
+      "averageWordLength": 3.61,
+      "averageWordsPerPage": 7.63,
       "minWordsPerPage": 6,
       "maxWordsPerPage": 10,
       "sentenceUnitCount": 12,
-      "averageWordsPerSentence": 5.25,
+      "averageWordsPerSentence": 5.08,
       "maxWordsPerSentence": 8,
       "repeatedSentenceUnitCount": 0,
       "dominantTwoWordPageOpeningRatio": 0.13,
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -3106,11 +3106,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -3154,11 +3154,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 1,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -3202,11 +3202,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 1,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -3250,11 +3250,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -3298,11 +3298,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -3346,11 +3346,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 1,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -3394,11 +3394,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -3442,11 +3442,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 1,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -3490,11 +3490,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -3538,11 +3538,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 1
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -3586,11 +3586,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 1,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -3606,39 +3606,39 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
     "levelSystem": "literacy-guide-a-h-v1",
     "readingDemands": {
       "syntax": "Varied clauses with but/as/through links, lists and paired pages.",
-      "vocabulary": "Tadpole, gills, froglet, lungs, moist and life cycle.",
+      "vocabulary": "Tadpoles, gills, froglet, lungs, moist and insect recur in a life cycle.",
       "knowledge": "Metamorphosis, breathing, feeding and seasonal reproduction in one species.",
-      "progression": "One chronological cycle returns to spring eggs.",
+      "progression": "Eggs hatch. The frog grows legs, leaves the water, catches food and returns to the pond in spring.",
       "inference": "Moderate physiological and cycle synthesis, strongly supported by sequence."
     },
-    "rationale": "An egg-tadpole-froglet-adult sequence supports gills, lungs, a shrinking tail and moist-skin breathing. Feeding and hiding observations connect the changing body to life in water and on damp land.",
+    "rationale": "The reader follows one frog from egg to adult and connects body changes to feeding and breathing. Returning to the spring pond closes the cycle.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-22",
-    "textFingerprint": "fnv1a64:5922041a3c205879",
-    "textHash": "sha256:010e0da8b2c0f4b9f0a426e0327ff6bfb6875fea86c164aeab26822013783de1",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:fb433ebf1f119aaf",
+    "textHash": "sha256:e6cb80dd182ac2b34c6a82e51171b8a4e14f268107ea214f6a6c7573dc400d35",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 9,
-      "wordCount": 109,
-      "uniqueWordCount": 80,
-      "uniqueWordRatio": 0.73,
-      "averageWordLength": 4.13,
-      "averageWordsPerPage": 12.11,
+      "wordCount": 112,
+      "uniqueWordCount": 76,
+      "uniqueWordRatio": 0.68,
+      "averageWordLength": 3.95,
+      "averageWordsPerPage": 12.44,
       "minWordsPerPage": 9,
-      "maxWordsPerPage": 15,
+      "maxWordsPerPage": 17,
       "sentenceUnitCount": 14,
-      "averageWordsPerSentence": 7.79,
+      "averageWordsPerSentence": 8,
       "maxWordsPerSentence": 13,
       "repeatedSentenceUnitCount": 0,
       "dominantTwoWordPageOpeningRatio": 0.22,
       "dialoguePageCount": 0,
-      "questionPageCount": 0,
+      "questionPageCount": 1,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -3653,34 +3653,34 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
     "appReadingLevel": "B",
     "levelSystem": "literacy-guide-a-h-v1",
     "readingDemands": {
-      "syntax": "Short clauses vary their opening, subject and purpose across the book, with some negation or linked actions.",
-      "vocabulary": "Familiar people, objects and actions with modest topic or spatial phrase variation.",
-      "knowledge": "Familiar child/pet situation; any problem and result stay concrete.",
-      "progression": "The running-pal goal moves through wanting, running alone, running together and resting side by side. Repeated names support the text, but the varying clause patterns and social outcome make this a short B narrative rather than an A naming/action pattern.",
-      "inference": "A small goal, changed condition or action/result link is supported by the explicit prose."
+      "syntax": "Two sets of parallel statements give way to three brief spoken questions.",
+      "vocabulary": "Running pal, alone, rest and again carry the story.",
+      "knowledge": "One child can invite another to play and pause for a rest.",
+      "progression": "Both run alone. They run together, rest together and want another turn.",
+      "inference": "Connect the unlabelled invitations with the two runners in the picture."
     },
-    "rationale": "The running-pal goal moves through wanting, running alone, running together and resting side by side. Repeated names support the text, but the varying clause patterns and social outcome make this a short B narrative rather than an A naming/action pattern.",
+    "rationale": "Bob and Nan both want a running partner. Three short invitations turn the matching statements into a conversation and give the child a speaking part.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-09",
-    "textFingerprint": "fnv1a64:2f222b0f0ab51aaa",
-    "textHash": "sha256:c71d1fb7439bfce8e7c1c04c20ba1a2fc716f6f5a706cb161346e6e8e318abdd",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:dddec6001a30d8ba",
+    "textHash": "sha256:41ad30988c20a0282bb44f7b138618ad1ad7e8ac2e90b58133282c799ba5d88a",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 7,
-      "wordCount": 31,
-      "uniqueWordCount": 17,
-      "uniqueWordRatio": 0.55,
-      "averageWordLength": 3.65,
-      "averageWordsPerPage": 4.43,
-      "minWordsPerPage": 3,
+      "wordCount": 24,
+      "uniqueWordCount": 13,
+      "uniqueWordRatio": 0.54,
+      "averageWordLength": 3.71,
+      "averageWordsPerPage": 3.43,
+      "minWordsPerPage": 2,
       "maxWordsPerPage": 5,
       "sentenceUnitCount": 7,
-      "averageWordsPerSentence": 4.43,
+      "averageWordsPerSentence": 3.43,
       "maxWordsPerSentence": 5,
       "repeatedSentenceUnitCount": 0,
       "dominantTwoWordPageOpeningRatio": 0.14,
       "dialoguePageCount": 0,
-      "questionPageCount": 0,
+      "questionPageCount": 3,
       "illustratedPageCount": 7,
       "independentlyDescribedPageCount": 7
     },
@@ -4037,32 +4037,32 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
     "appReadingLevel": "B",
     "levelSystem": "literacy-guide-a-h-v1",
     "readingDemands": {
-      "syntax": "Short clauses vary their opening, subject and purpose across the book, with some negation or linked actions.",
-      "vocabulary": "Familiar people, objects and actions with modest topic or spatial phrase variation.",
-      "knowledge": "Familiar child/pet situation; any problem and result stay concrete.",
-      "progression": "Short repeated Bob-reads lines support a simple learning sequence; sounds-out and cannot-read-yet require a little topic knowledge.",
-      "inference": "A small goal, changed condition or action/result link is supported by the explicit prose."
+      "syntax": "Short statements vary in subject, with one negative and an as-clause.",
+      "vocabulary": "First letter, sounds out and practice describe learning to read.",
+      "knowledge": "Words on a page can tell a story that resembles what is happening nearby.",
+      "progression": "Nan helps, Bob sounds out cat and reads about a nap, then Fluff naps beside them.",
+      "inference": "Notice why Fluff is a particularly good listener for this story."
     },
-    "rationale": "Short repeated Bob-reads lines support a simple learning sequence; sounds-out and cannot-read-yet require a little topic knowledge.",
+    "rationale": "Nan points to a letter. Bob sounds out a word and reads a whole line before the cat in the room copies the cat in the book.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-09",
-    "textFingerprint": "fnv1a64:ef8cd6be88116f3b",
-    "textHash": "sha256:347771b9a8290ec8b0d1aa2c0dd1a234be3a4b9fdede77405870bd21e416ae67",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:0074dd273bdb1d12",
+    "textHash": "sha256:0b7efe89c190841747ab43521110db985713dfb94e652061342a2bd15ecd1355",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 8,
-      "wordCount": 35,
-      "uniqueWordCount": 26,
+      "wordCount": 38,
+      "uniqueWordCount": 28,
       "uniqueWordRatio": 0.74,
-      "averageWordLength": 3.8,
-      "averageWordsPerPage": 4.38,
+      "averageWordLength": 3.71,
+      "averageWordsPerPage": 4.75,
       "minWordsPerPage": 3,
-      "maxWordsPerPage": 5,
+      "maxWordsPerPage": 6,
       "sentenceUnitCount": 8,
-      "averageWordsPerSentence": 4.38,
-      "maxWordsPerSentence": 5,
+      "averageWordsPerSentence": 4.75,
+      "maxWordsPerSentence": 6,
       "repeatedSentenceUnitCount": 0,
-      "dominantTwoWordPageOpeningRatio": 0.25,
+      "dominantTwoWordPageOpeningRatio": 0.13,
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
@@ -4187,23 +4187,23 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "progression": "Repeated grabbing and releasing lead to James's successful final command.",
       "inference": "Follow Chips's changing actions and connect the repeated command with letting go."
     },
-    "rationale": "Repeated Drop commands organize Chips's mischief; quoted dialogue, possessives and a final successful attempt connect several events.",
+    "rationale": "Dad gets his hat back with a command that James is still trying to teach. Following whose turn it is and why the last chomp matters sustains a short D story.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-09",
-    "textFingerprint": "fnv1a64:773005bfda9f3986",
-    "textHash": "sha256:592d8d44024a1d2b643b2abd3c65cf9b1ceb513c3483c6a5e27bfd5a499caf06",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:c7b0112b7206eb74",
+    "textHash": "sha256:f6d077470308d227b955e4da73fe9841e715be95e8bc9621a5be5bf4bb30179b",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 12,
-      "wordCount": 110,
-      "uniqueWordCount": 65,
+      "wordCount": 106,
+      "uniqueWordCount": 63,
       "uniqueWordRatio": 0.59,
-      "averageWordLength": 4.18,
-      "averageWordsPerPage": 9.17,
-      "minWordsPerPage": 7,
+      "averageWordLength": 4.21,
+      "averageWordsPerPage": 8.83,
+      "minWordsPerPage": 5,
       "maxWordsPerPage": 11,
-      "sentenceUnitCount": 31,
-      "averageWordsPerSentence": 3.55,
+      "sentenceUnitCount": 30,
+      "averageWordsPerSentence": 3.53,
       "maxWordsPerSentence": 6,
       "repeatedSentenceUnitCount": 3,
       "dominantTwoWordPageOpeningRatio": 0.17,
@@ -4806,32 +4806,32 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
     "levelSystem": "literacy-guide-a-h-v1",
     "readingDemands": {
       "syntax": "Sustained past-tense prose with direct dialogue, varied longer clauses and temporal shifts.",
-      "vocabulary": "Broader descriptive and situational language; F titles add multiple specialist, spatial or social relationships.",
+      "vocabulary": "Harness, latch, radiator, pawprints, cat flap and tracker tag mark separate clues and repairs.",
       "knowledge": "Gate and warmth clues organize a missing-dog search; a return explanation requires linking earlier habits, the radiator and pawprints.",
-      "progression": "A connected story across multiple scenes, with reasons, setbacks, adjustments and a retrospective ending.",
-      "inference": "Read supported motives or reactions across scenes; the F titles combine more relationships rather than merely adding length."
+      "progression": "An empty hook prompts a search. Aiden’s sketch leads him to predict where Socks is before Mrs. Obi calls.",
+      "inference": "Use the drawings and Aiden’s curled posture to explain why he names the radiator."
     },
-    "rationale": "Gate and warmth clues organize a missing-dog search; a return explanation requires linking earlier habits, the radiator and pawprints.",
+    "rationale": "A family searches for Socks. The reader follows the search and connects the loose gate, Aiden’s memory of a favorite warm spot and the muddy tracks at the neighbor’s house.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-09",
-    "textFingerprint": "fnv1a64:7d10b1eaf45669a8",
-    "textHash": "sha256:9967493dfc270a0d28901f127f148fcf9aa38c3ca1ad696671e846342eb3ab70",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:3a8ac3c3f5f8b4b1",
+    "textHash": "sha256:0d363339a22d09d84e2aa596baa7d8a94c6488b05b2d2e04b9ddf872fc2ea5d5",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 14,
-      "wordCount": 187,
-      "uniqueWordCount": 128,
-      "uniqueWordRatio": 0.68,
-      "averageWordLength": 4.62,
-      "averageWordsPerPage": 13.36,
+      "wordCount": 190,
+      "uniqueWordCount": 133,
+      "uniqueWordRatio": 0.7,
+      "averageWordLength": 4.5,
+      "averageWordsPerPage": 13.57,
       "minWordsPerPage": 10,
-      "maxWordsPerPage": 17,
-      "sentenceUnitCount": 30,
-      "averageWordsPerSentence": 6.23,
-      "maxWordsPerSentence": 12,
+      "maxWordsPerPage": 18,
+      "sentenceUnitCount": 33,
+      "averageWordsPerSentence": 5.76,
+      "maxWordsPerSentence": 11,
       "repeatedSentenceUnitCount": 0,
       "dominantTwoWordPageOpeningRatio": 0.07,
-      "dialoguePageCount": 2,
+      "dialoguePageCount": 5,
       "questionPageCount": 1,
       "illustratedPageCount": 14,
       "independentlyDescribedPageCount": 14
@@ -4882,11 +4882,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 7,
       "questionPageCount": 1,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -4930,11 +4930,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 4,
       "questionPageCount": 0,
       "illustratedPageCount": 13,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 13
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -4978,11 +4978,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 9,
       "questionPageCount": 1,
       "illustratedPageCount": 13,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 13
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5026,11 +5026,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 6,
       "questionPageCount": 1,
       "illustratedPageCount": 13,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 13
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5074,11 +5074,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 9,
       "questionPageCount": 1,
       "illustratedPageCount": 13,
-      "independentlyDescribedPageCount": 1
+      "independentlyDescribedPageCount": 13
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5122,11 +5122,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 1,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5170,11 +5170,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 1,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5218,11 +5218,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 1
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5266,11 +5266,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 3,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 2
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5314,11 +5314,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 1,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5362,11 +5362,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5410,11 +5410,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 1,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5458,11 +5458,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 2,
       "questionPageCount": 1,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5506,11 +5506,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 4,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 1
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5554,11 +5554,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 1,
       "questionPageCount": 1,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 1
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5602,11 +5602,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 2,
       "questionPageCount": 1,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5650,11 +5650,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 3,
       "questionPageCount": 0,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 1
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5670,39 +5670,39 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
     "levelSystem": "literacy-guide-a-h-v1",
     "readingDemands": {
       "syntax": "Varied action sentences mix with quoted claims, an offer and a confession.",
-      "vocabulary": "Scans, beyond, floats, stretches and soggy support search and retrieval distinctions.",
+      "vocabulary": "Scans, beyond, floats and stretches distinguish searching, spotting and reaching.",
       "knowledge": "A higher viewpoint can reveal a hidden object without making it reachable.",
-      "progression": "Low searches fail, Clumsy locates the pillow, Bouncy explains its movement and Wiggly retrieves it.",
+      "progression": "A high view reveals the blue pillow. Wiggly lifts it, but Clumsy has already spotted the next thing someone has lost.",
       "inference": "Identify the blue square as the pillow and distinguish seeing it from being able to reach it."
     },
-    "rationale": "the search changes from low viewpoints to Clumsy's higher view, then separates locating the pillow from retrieving it. The blue-square clue, downstream setting and second helper require connected spatial reasoning.",
+    "rationale": "One dinosaur spots a pillow that another can reach. The reader has to remember who looked where to catch the joke about Wiggly’s hat.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-22",
-    "textFingerprint": "fnv1a64:c553e304e98707e4",
-    "textHash": "sha256:ab02445dc3dacf94f1b7192b62f0ae95083bd66ac3844a556df631b9327ecffd",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:3066c0e434952929",
+    "textHash": "sha256:55a0d44ff5de7e6431e0e53fb203e5aad3404967a7929ebc1464322a815105d8",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 12,
-      "wordCount": 97,
-      "uniqueWordCount": 65,
-      "uniqueWordRatio": 0.67,
-      "averageWordLength": 4.45,
-      "averageWordsPerPage": 8.08,
+      "wordCount": 96,
+      "uniqueWordCount": 67,
+      "uniqueWordRatio": 0.7,
+      "averageWordLength": 4.59,
+      "averageWordsPerPage": 8,
       "minWordsPerPage": 6,
-      "maxWordsPerPage": 10,
-      "sentenceUnitCount": 17,
-      "averageWordsPerSentence": 5.71,
+      "maxWordsPerPage": 11,
+      "sentenceUnitCount": 19,
+      "averageWordsPerSentence": 5.05,
       "maxWordsPerSentence": 10,
       "repeatedSentenceUnitCount": 0,
       "dominantTwoWordPageOpeningRatio": 0.08,
       "dialoguePageCount": 4,
-      "questionPageCount": 0,
+      "questionPageCount": 1,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5746,11 +5746,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 5,
       "questionPageCount": 1,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5794,11 +5794,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 1,
       "questionPageCount": 0,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5842,11 +5842,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 1,
       "questionPageCount": 0,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5890,11 +5890,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 1,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5938,11 +5938,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 1,
       "questionPageCount": 0,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 1
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -5986,11 +5986,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 3,
       "questionPageCount": 0,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6034,11 +6034,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 5,
       "questionPageCount": 1,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6082,11 +6082,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6130,11 +6130,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6178,11 +6178,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6226,11 +6226,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 4
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6274,11 +6274,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 10,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 10
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6322,11 +6322,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6370,11 +6370,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 10,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 10
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6418,11 +6418,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 1
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6466,11 +6466,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6485,40 +6485,40 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
     "appReadingLevel": "B",
     "levelSystem": "literacy-guide-a-h-v1",
     "readingDemands": {
-      "syntax": "Short action clauses alternate with sound effects and a concluding fragment-plus-clause.",
+      "syntax": "Short clauses alternate with repeated sound effects and a brief quiet pause.",
       "vocabulary": "hiccups, worse, sip and slow breath broaden familiar body/action language.",
       "knowledge": "Hiccups can stop and return; a calm breath is the story's attempted response.",
-      "progression": "Laughing worsens hiccups; sip and hop fail; breathing helps twice.",
-      "inference": "Link the repeated breath to the two explicitly stated stopping events."
+      "progression": "A sip and a hop fail. A breath brings a pause, then one more hiccup interrupts it.",
+      "inference": "Recognize why Giggly chooses another slow breath."
     },
-    "rationale": "repeated hiccups and does not help frames support failed remedies, but worse, a returning hiccup and the second breath require tracking a small recurrence and changed response beyond A's direct finish.",
+    "rationale": "A repeated failed attempt, a pause and one surprise hiccup lead Giggly to try another breath. The sound carries the reversal.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-09",
-    "textFingerprint": "fnv1a64:67d1b0bd3f525c0f",
-    "textHash": "sha256:53df050f9265009e9d11bf5f6b0859f580fa69e2e793cbd712fc4acf51ef04ed",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:ea93325827c45331",
+    "textHash": "sha256:1b507ea76927e130e7fd052c57f1a5b3ecc0a0636ec692537c0a6808fe0bee5f",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 9,
-      "wordCount": 41,
-      "uniqueWordCount": 26,
-      "uniqueWordRatio": 0.63,
-      "averageWordLength": 4.2,
-      "averageWordsPerPage": 4.56,
-      "minWordsPerPage": 3,
+      "wordCount": 36,
+      "uniqueWordCount": 24,
+      "uniqueWordRatio": 0.67,
+      "averageWordLength": 4.22,
+      "averageWordsPerPage": 4,
+      "minWordsPerPage": 1,
       "maxWordsPerPage": 6,
-      "sentenceUnitCount": 13,
-      "averageWordsPerSentence": 3.15,
-      "maxWordsPerSentence": 5,
+      "sentenceUnitCount": 11,
+      "averageWordsPerSentence": 3.27,
+      "maxWordsPerSentence": 6,
       "repeatedSentenceUnitCount": 2,
-      "dominantTwoWordPageOpeningRatio": 0.11,
+      "dominantTwoWordPageOpeningRatio": 0.22,
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6562,11 +6562,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 10,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 10
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6610,11 +6610,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 7,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 7
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6658,11 +6658,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 1
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6706,11 +6706,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 10,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 10
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6754,11 +6754,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 10,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 10
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6802,11 +6802,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6850,11 +6850,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 10,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 10
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6898,11 +6898,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6946,11 +6946,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -6994,11 +6994,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 10,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 10
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7042,11 +7042,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7090,11 +7090,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 8
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7109,40 +7109,40 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
     "appReadingLevel": "B",
     "levelSystem": "literacy-guide-a-h-v1",
     "readingDemands": {
-      "syntax": "Short clauses use repeated Clucky brings and one and-linked cleanup/retry.",
+      "syntax": "Repeated subject and verb patterns give way to a sudden exclamation and a short question.",
       "vocabulary": "flour, oven, measure, flat and tall build a small baking/contrast set.",
       "knowledge": "Baking involves ingredients and measuring; a failed result can prompt a retry.",
-      "progression": "Ingredients and spill precede a flat cake; measuring and rebaking yield the tall shared cake.",
-      "inference": "Connect measuring again with the changed result; no recipe or chemical process is explained."
+      "progression": "The flour spills, the cake comes out flat and the friends measure carefully before sharing a slice.",
+      "inference": "Compare how much flour the friends have before and after the spill."
     },
-    "rationale": "repeated brings actions and cake words support the sequence, while a spill, flat cake and measuring before baking again create a concrete retry. Ingredients and oven add modest topic vocabulary without sustained explanation.",
+    "rationale": "A spill, a flat cake and a second attempt make a short baking story. The question invites a single concrete explanation for the change.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-09",
-    "textFingerprint": "fnv1a64:61528bf52677185b",
-    "textHash": "sha256:0e491b06091494f36ca9950f4754d797764c2e0f8ab4ba8412f07039fb2d9dab",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:99a15e7de45a94bb",
+    "textHash": "sha256:1b18cab6dae60c9ca570f2dfd62f0de21d7e5541ffc191a74f793a72fcdf11d7",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 9,
-      "wordCount": 44,
-      "uniqueWordCount": 26,
-      "uniqueWordRatio": 0.59,
-      "averageWordLength": 4.23,
-      "averageWordsPerPage": 4.89,
+      "wordCount": 42,
+      "uniqueWordCount": 28,
+      "uniqueWordRatio": 0.67,
+      "averageWordLength": 4.19,
+      "averageWordsPerPage": 4.67,
       "minWordsPerPage": 4,
       "maxWordsPerPage": 6,
-      "sentenceUnitCount": 9,
-      "averageWordsPerSentence": 4.89,
+      "sentenceUnitCount": 11,
+      "averageWordsPerSentence": 3.82,
       "maxWordsPerSentence": 6,
       "repeatedSentenceUnitCount": 0,
       "dominantTwoWordPageOpeningRatio": 0.22,
       "dialoguePageCount": 0,
-      "questionPageCount": 0,
+      "questionPageCount": 1,
       "illustratedPageCount": 9,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 9
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7186,11 +7186,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 10,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 10
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7234,11 +7234,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 10,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 10
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7254,40 +7254,40 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
     "levelSystem": "literacy-guide-a-h-v1",
     "readingDemands": {
       "syntax": "Past-tense paragraphs combine temporal and purpose clauses with direct dialogue and remembered actions.",
-      "vocabulary": "Flickered, discovery, afraid, steep, grip, reeds and dull broaden familiar action language.",
+      "vocabulary": "Flickered, afraid, steep, grip, reeds and dull link the stone to Pip’s two trials.",
       "knowledge": "The reader distinguishes a claimed magical property from evidence of personal action.",
       "progression": "Two separate trials precede the fading stone and a retrospective reinterpretation.",
       "inference": "Connect the pocket question, persistent fear and final confident action across pages.",
       "sustainedReading": "Twelve connected paragraphs require memory of the original belief and both tests."
     },
-    "rationale": "Pip tests the supposed Bravery Stone across a climb and a fog crossing, yet still feels fear. Burrow’s pocket question and Pip’s confident final offer require the reader to reinterpret both earlier successes without an explicit explanation that the magic did not supply his courage.",
+    "rationale": "Pip never stops feeling afraid. Remembering where he put the glowing stone while he climbed lets the reader answer his question about its fading light.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-22",
-    "textFingerprint": "fnv1a64:708fb03b62423530",
-    "textHash": "sha256:bd22ca63154cd183378bc605a25bced40c3f25d7af0c0c5de8eaf8df86e7d384",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:f58829a48ce27400",
+    "textHash": "sha256:71d0ba27bf58723363a0ee535df7632e87622120f76736e0665b1c087dd1a4e8",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 12,
-      "wordCount": 298,
-      "uniqueWordCount": 165,
-      "uniqueWordRatio": 0.55,
-      "averageWordLength": 4.4,
-      "averageWordsPerPage": 24.83,
+      "wordCount": 292,
+      "uniqueWordCount": 155,
+      "uniqueWordRatio": 0.53,
+      "averageWordLength": 4.26,
+      "averageWordsPerPage": 24.33,
       "minWordsPerPage": 22,
       "maxWordsPerPage": 28,
-      "sentenceUnitCount": 31,
-      "averageWordsPerSentence": 9.61,
+      "sentenceUnitCount": 33,
+      "averageWordsPerSentence": 8.85,
       "maxWordsPerSentence": 17,
-      "repeatedSentenceUnitCount": 1,
+      "repeatedSentenceUnitCount": 0,
       "dominantTwoWordPageOpeningRatio": 0.08,
       "dialoguePageCount": 4,
-      "questionPageCount": 2,
+      "questionPageCount": 3,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7332,11 +7332,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 2,
       "questionPageCount": 0,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7380,11 +7380,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 3,
       "questionPageCount": 1,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7429,11 +7429,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 5,
       "questionPageCount": 0,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 2
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7478,11 +7478,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 1,
       "questionPageCount": 0,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 1
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7527,11 +7527,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 3,
       "questionPageCount": 1,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7576,11 +7576,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 9,
       "questionPageCount": 2,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7625,11 +7625,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 2,
       "questionPageCount": 0,
       "illustratedPageCount": 13,
-      "independentlyDescribedPageCount": 1
+      "independentlyDescribedPageCount": 13
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7674,11 +7674,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 4,
       "questionPageCount": 0,
       "illustratedPageCount": 14,
-      "independentlyDescribedPageCount": 1
+      "independentlyDescribedPageCount": 14
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7723,11 +7723,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 14,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 14
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7772,11 +7772,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 1,
       "questionPageCount": 0,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7821,11 +7821,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 1,
       "questionPageCount": 0,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7870,11 +7870,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 4,
       "questionPageCount": 1,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7919,11 +7919,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 1,
       "questionPageCount": 1,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -7968,11 +7968,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 5,
       "questionPageCount": 1,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 3
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -8017,11 +8017,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 2,
       "questionPageCount": 1,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -8066,11 +8066,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 1,
       "questionPageCount": 1,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 3
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "partly-described",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -8114,11 +8114,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 1,
       "questionPageCount": 0,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -8163,11 +8163,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 2,
       "questionPageCount": 0,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -8212,11 +8212,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 1,
       "questionPageCount": 0,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -8261,11 +8261,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 3,
       "questionPageCount": 0,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -8310,11 +8310,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 1,
       "questionPageCount": 1,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -8359,11 +8359,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -8408,11 +8408,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 4,
       "questionPageCount": 3,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -8457,11 +8457,11 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
       "dialoguePageCount": 3,
       "questionPageCount": 1,
       "illustratedPageCount": 12,
-      "independentlyDescribedPageCount": 0
+      "independentlyDescribedPageCount": 12
     },
     "illustrationSupport": {
       "basis": "existing-description-metadata",
-      "status": "text-derived-descriptions-only",
+      "status": "separately-described",
       "note": "This field is derived from manuscript descriptions. Direct visual review is recorded separately; description metadata does not establish image accuracy."
     },
     "lexile": {
@@ -9534,34 +9534,34 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
     "appReadingLevel": "G",
     "levelSystem": "literacy-guide-a-h-v1",
     "readingDemands": {
-      "syntax": "When, with no, before and until clauses express response timing and control.",
-      "vocabulary": "Curve, loose, tighten, unwound, frame and gripped describe the root's changing movement and position.",
+      "syntax": "When and as long as carry timing. Short sound cues and an inverted verb mark the discovery and the climb.",
+      "vocabulary": "Curve, tighten, loops, rail, unwound, frame and arch locate the root as it moves.",
       "knowledge": "A fictional sound-response rule distinguishes duration and position of the stimulus.",
       "progression": "Observation and repeated failure lead to isolating a variable and applying the rule at three locations.",
-      "inference": "Compare sustained notes with taps and transfer that distinction to the final hooting effect.",
-      "sustainedReading": "Ten paragraphs repeatedly test the same rule and require it to predict the closing response."
+      "inference": "Use the contrast between singing and tapping to predict whether Fern can clear the step.",
+      "sustainedReading": "Ten paragraphs require the reader to remember the first blocked step when the owls walk under the arch."
     },
-    "rationale": "Long notes tighten the root into loops, while silence stops it and brief taps draw it without allowing a curl. Fern must infer that difference from several failures and apply it at changing positions to make an arch; the owls’ final hooting then strengthens the intended new shape.",
+    "rationale": "Holding a note tightens the root and three short sung notes add three loops. A tap makes it reach. The reader compares these trials to see why Fern moves her tapping hand from the ground to the top of the frame.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-09",
-    "textFingerprint": "fnv1a64:52f708ed6e2f3f3f",
-    "textHash": "sha256:3cc6bc98a62e7f8dac4a4e6f378b0df0ae64d1169a5e0181a1f8ffbb169ae750",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:c62657a27d683090",
+    "textHash": "sha256:f9df6eb392f6a762bdf40027b547bafe78c9582a439ef8c30e5b4fe1462cad1c",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 10,
-      "wordCount": 261,
-      "uniqueWordCount": 142,
-      "uniqueWordRatio": 0.54,
-      "averageWordLength": 4.42,
-      "averageWordsPerPage": 26.1,
-      "minWordsPerPage": 22,
-      "maxWordsPerPage": 29,
-      "sentenceUnitCount": 29,
-      "averageWordsPerSentence": 9,
-      "maxWordsPerSentence": 13,
+      "wordCount": 251,
+      "uniqueWordCount": 132,
+      "uniqueWordRatio": 0.53,
+      "averageWordLength": 4.15,
+      "averageWordsPerPage": 25.1,
+      "minWordsPerPage": 23,
+      "maxWordsPerPage": 28,
+      "sentenceUnitCount": 33,
+      "averageWordsPerSentence": 7.61,
+      "maxWordsPerSentence": 15,
       "repeatedSentenceUnitCount": 0,
-      "dominantTwoWordPageOpeningRatio": 0.2,
-      "dialoguePageCount": 1,
+      "dominantTwoWordPageOpeningRatio": 0.1,
+      "dialoguePageCount": 2,
       "questionPageCount": 0,
       "illustratedPageCount": 10,
       "independentlyDescribedPageCount": 10
@@ -9730,34 +9730,34 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
     "appReadingLevel": "F",
     "levelSystem": "literacy-guide-a-h-v1",
     "readingDemands": {
-      "syntax": "Before, as and could-not constructions link observation, parallel action and testing.",
-      "vocabulary": "Crystal, angled faces, beam, collar and explorer pouch broaden light and object vocabulary.",
+      "syntax": "Before, until and could-not constructions link observations and attempts.",
+      "vocabulary": "Crystal, angle, beam, collar and explorer pouch broaden light and object vocabulary.",
       "knowledge": "In the story, a divided light beam produces an extra shadow of each obstacle.",
       "progression": "Attempts to navigate the symptom fail; inspecting the source reveals and tests the cause.",
       "inference": "Use the repeated double-shadow event during the crystal’s fall as causal confirmation.",
       "sustainedReading": "Ten paragraphs maintain one optical explanation and a short confirming retest."
     },
-    "rationale": "Flint cannot read the root shadows safely until Pip discovers the angled crystal dividing the lantern beam. The falling crystal briefly recreates the doubled shadows, confirming the cause. Readers integrate light source, beam and obstacle, but the optical mechanism is directly explained rather than left as a long mystery.",
+    "rationale": "Flint tests several routes. Pip inspects the light instead. The reader follows one beam into the crystal and two out, then sees the extra shadows return while the crystal falls.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-09",
-    "textFingerprint": "fnv1a64:6202175750a5f926",
-    "textHash": "sha256:befc1d2ee6c807419cd110ab7cf9e849e2a9734753d87f8509406cefe9dbebc7",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:6cbc6f38096fcfb3",
+    "textHash": "sha256:8f397d7c760ce6b1e45b099cca12e80c513115997f32da0f8956f2766d15541f",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 10,
-      "wordCount": 275,
-      "uniqueWordCount": 137,
-      "uniqueWordRatio": 0.5,
-      "averageWordLength": 4.37,
-      "averageWordsPerPage": 27.5,
+      "wordCount": 271,
+      "uniqueWordCount": 132,
+      "uniqueWordRatio": 0.49,
+      "averageWordLength": 4.28,
+      "averageWordsPerPage": 27.1,
       "minWordsPerPage": 24,
       "maxWordsPerPage": 29,
       "sentenceUnitCount": 29,
-      "averageWordsPerSentence": 9.48,
+      "averageWordsPerSentence": 9.34,
       "maxWordsPerSentence": 16,
       "repeatedSentenceUnitCount": 0,
       "dominantTwoWordPageOpeningRatio": 0.2,
-      "dialoguePageCount": 2,
+      "dialoguePageCount": 3,
       "questionPageCount": 0,
       "illustratedPageCount": 10,
       "independentlyDescribedPageCount": 10
@@ -9925,34 +9925,34 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
     "appReadingLevel": "C",
     "levelSystem": "literacy-guide-a-h-v1",
     "readingDemands": {
-      "syntax": "Short present-tense clauses vary with a negative, possession and a but-linked setback.",
-      "vocabulary": "Lunchbox, swapped, behind, folded and napkin support an everyday school meal.",
+      "syntax": "Spoken why and whose questions alternate with short present-tense actions and answers.",
+      "vocabulary": "Cup, spoon, apple, box, yours and whose connect familiar objects with their owners.",
       "knowledge": "A box can still belong to the child holding it when its contents belong to someone else.",
-      "progression": "The children check their own boxes, return the cup and apple, notice the remaining spoon, and eat together.",
-      "inference": "Track who owns each item and use the spoon beside Samir’s napkin to see what still needs to be returned."
+      "progression": "The cup and apple go back. Maya notices a spoon, and the children check their lunches one last time.",
+      "inference": "Decide which child should get the spoon by following the speakers and the objects."
     },
-    "rationale": "Eight short pages connect an everyday mix-up, two returned items and a missed spoon. Tracking who owns each box and each item adds linked actions and a supported clue within level C.",
+    "rationale": "Maya and Samir can identify their own lunchboxes, yet several items have changed places. The child follows two speakers and three exchanges using color and ownership clues.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-22",
-    "textFingerprint": "fnv1a64:96f8da70c9664778",
-    "textHash": "sha256:dfecd33e268d6d082463df60a6679f4b46266c79558b2ce2cac4a5f5b551099e",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:fd6c681619c2d86d",
+    "textHash": "sha256:32c36ea46c342c0d7f408ffa817b414395e9db95144a110b0f37fd223bf1d750",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 8,
-      "wordCount": 68,
-      "uniqueWordCount": 42,
+      "wordCount": 60,
+      "uniqueWordCount": 37,
       "uniqueWordRatio": 0.62,
-      "averageWordLength": 4.51,
-      "averageWordsPerPage": 8.5,
-      "minWordsPerPage": 7,
+      "averageWordLength": 4,
+      "averageWordsPerPage": 7.5,
+      "minWordsPerPage": 6,
       "maxWordsPerPage": 10,
-      "sentenceUnitCount": 10,
-      "averageWordsPerSentence": 6.8,
+      "sentenceUnitCount": 14,
+      "averageWordsPerSentence": 4.29,
       "maxWordsPerSentence": 9,
       "repeatedSentenceUnitCount": 0,
       "dominantTwoWordPageOpeningRatio": 0.13,
-      "dialoguePageCount": 0,
-      "questionPageCount": 0,
+      "dialoguePageCount": 6,
+      "questionPageCount": 3,
       "illustratedPageCount": 8,
       "independentlyDescribedPageCount": 8
     },
@@ -10213,33 +10213,33 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
     "appReadingLevel": "C",
     "levelSystem": "literacy-guide-a-h-v1",
     "readingDemands": {
-      "syntax": "Varied short clauses include selected speech, subordination or temporal links.",
-      "vocabulary": "Everyday school/community words plus specific topic or process terms.",
-      "knowledge": "A lunch-tin space problem is solved by repeated folding; chapati, lentils, steel tin and triangle broaden concrete food and shape vocabulary.",
-      "progression": "A visible problem or task is followed through several related steps to its result.",
-      "inference": "Link the supplied cause, clue or comparison; D titles add a specialized process or convention."
+      "syntax": "Short actions joined with and lead to one spoken exclamation.",
+      "vocabulary": "Chapatis, lentils, steel tin, cucumber and triangle connect food and shape.",
+      "knowledge": "Changing a food’s shape can make it easier to pack.",
+      "progression": "Nani folds the first chapati. Maya copies her, fits the lentils and finds room for an extra slice.",
+      "inference": "Use the space beside the lentils to explain Maya’s delight."
     },
-    "rationale": "A lunch-tin space problem is solved by repeated folding; chapati, lentils, steel tin and triangle broaden concrete food and shape vocabulary.",
+    "rationale": "Repeated folding makes room for lentils. Maya finds she can even fit an extra cucumber slice. Several steps and specific food words support C.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-09",
-    "textFingerprint": "fnv1a64:f4f9de48c29f169d",
-    "textHash": "sha256:a24038dcdea27467c6e75019e0a60d7533bb512a938d90d057241e48bf52bd5f",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:7f6d15caeb32d972",
+    "textHash": "sha256:55ed46bd710d8c13fa5e56cde3abb459d50fed91eaddd0938130bdcf10d1e91f",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 8,
-      "wordCount": 64,
-      "uniqueWordCount": 46,
+      "wordCount": 65,
+      "uniqueWordCount": 47,
       "uniqueWordRatio": 0.72,
-      "averageWordLength": 4.67,
-      "averageWordsPerPage": 8,
+      "averageWordLength": 4.62,
+      "averageWordsPerPage": 8.13,
       "minWordsPerPage": 7,
-      "maxWordsPerPage": 9,
+      "maxWordsPerPage": 10,
       "sentenceUnitCount": 9,
-      "averageWordsPerSentence": 7.11,
+      "averageWordsPerSentence": 7.22,
       "maxWordsPerSentence": 8,
       "repeatedSentenceUnitCount": 0,
       "dominantTwoWordPageOpeningRatio": 0.25,
-      "dialoguePageCount": 0,
+      "dialoguePageCount": 1,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
       "independentlyDescribedPageCount": 8
@@ -12615,25 +12615,25 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
     "readingDemands": null,
     "rationale": "C: a failed plan leads to a new interpretation of an animal’s position, a gentle transport sequence and a return that resolves both animal and prop locations.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-09",
-    "textFingerprint": "fnv1a64:c527aa7f9b9d3f35",
-    "textHash": "sha256:feeeabf84639b51324763955536ccd0ba2a1d688bc31212d14077763e51b3ebf",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:dec596b33dc8bb3a",
+    "textHash": "sha256:19a72d8af90cb3044835ef04da888310cd46551d416dba95400540ea5cfebc0d",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 8,
-      "wordCount": 111,
-      "uniqueWordCount": 31,
-      "uniqueWordRatio": 0.28,
-      "averageWordLength": 2.58,
-      "averageWordsPerPage": 13.88,
-      "minWordsPerPage": 11,
+      "wordCount": 107,
+      "uniqueWordCount": 29,
+      "uniqueWordRatio": 0.27,
+      "averageWordLength": 2.59,
+      "averageWordsPerPage": 13.38,
+      "minWordsPerPage": 9,
       "maxWordsPerPage": 17,
       "sentenceUnitCount": 18,
-      "averageWordsPerSentence": 6.17,
+      "averageWordsPerSentence": 5.94,
       "maxWordsPerSentence": 15,
       "repeatedSentenceUnitCount": 0,
       "dominantTwoWordPageOpeningRatio": 0.25,
-      "dialoguePageCount": 1,
+      "dialoguePageCount": 2,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
       "independentlyDescribedPageCount": 8
@@ -14515,34 +14515,34 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
     "appReadingLevel": "B",
     "levelSystem": "literacy-guide-a-h-v1",
     "readingDemands": {
-      "syntax": "8 pages; 5–13 words per page, 60 page words overall. Complete manuscript checked against current B limits.",
+      "syntax": "8 pages with 57 words, ranging from 5 to 10 per page. A short direction and a question follow the water’s journey.",
       "vocabulary": "Current oral preparation covers stream, valley, sea, fresh water. All prose and glosses reread for literal, contemporary ESL language and picture support.",
       "knowledge": "The specific illustrated stream reaches the sea; the text makes no claim about every river.",
       "progression": "Downhill flow, joining a river, passing a bridge and reaching the sea stay in sequence.",
-      "inference": "Low: the connection is explicitly restated on the last page."
+      "inference": "Use the arch of the bridge to trace the connected route in reverse. The picture supports the question without an extra explanation."
     },
-    "rationale": "B uses concrete location words, small sentence-frame changes and a simple continuous journey. The final familiar-word phrase makes the visible connection explicit without a watershed terminology burden.",
+    "rationale": "B uses concrete place words and one continuous journey. A final question asks the reader to find the stream again in a wider view.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-09",
-    "textFingerprint": "fnv1a64:c2f35ed6b89b0459",
-    "textHash": "sha256:1d9d35d26153e2000c412f6dd17f011f5d0a38189517bc3ef726e285aa8fbd9b",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:2d89611d5a299f12",
+    "textHash": "sha256:d46718068d73583f540decf5f8b2b5831d0920a75ab5baa2934331e9e7f76b6e",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 8,
-      "wordCount": 60,
-      "uniqueWordCount": 30,
-      "uniqueWordRatio": 0.5,
-      "averageWordLength": 4.17,
-      "averageWordsPerPage": 7.5,
+      "wordCount": 57,
+      "uniqueWordCount": 34,
+      "uniqueWordRatio": 0.6,
+      "averageWordLength": 4.19,
+      "averageWordsPerPage": 7.13,
       "minWordsPerPage": 5,
-      "maxWordsPerPage": 13,
+      "maxWordsPerPage": 10,
       "sentenceUnitCount": 9,
-      "averageWordsPerSentence": 6.67,
+      "averageWordsPerSentence": 6.33,
       "maxWordsPerSentence": 8,
       "repeatedSentenceUnitCount": 0,
       "dominantTwoWordPageOpeningRatio": 0.25,
       "dialoguePageCount": 0,
-      "questionPageCount": 0,
+      "questionPageCount": 1,
       "illustratedPageCount": 8,
       "independentlyDescribedPageCount": 8
     },
@@ -17491,32 +17491,32 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
     "appReadingLevel": "C",
     "levelSystem": "literacy-guide-a-h-v1",
     "readingDemands": {
-      "syntax": "8 pages, 119 words. Pages contain 11–18 words. The revised sentences preserve the book’s C reading demands.",
+      "syntax": "8 pages with 115 words, ranging from 11 to 17 per page. A repeated noun pair leads to one past-tense explanation.",
       "vocabulary": "Current oral preparation covers clam, tool, seabed. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
       "knowledge": "Aquarium and USGS accounts support sea otter prey processing on the chest with stone tools; this is one example, not every otter’s every meal.",
       "progression": "Pages 1–4 establish prey and anvil; pages 5–6 distinguish unsuccessful and successful strikes; pages 7–8 connect access to food with tool use.",
-      "inference": "The first unbroken shell gives the crack on the next strike page-turn meaning."
+      "inference": "The child compares the intact clam with the two shell halves, then connects the stone to the idea of a tool."
     },
-    "rationale": "Candidate C: Action and consequence stay concrete while the ending connects a particular action to the category tool. Short paired sentences and a supported contrast earn more demand than a simple feeding list.",
+    "rationale": "Eight short scenes follow an otter using a stone to open a clam. Repeated nouns and the contrast between two strikes prepare the final link from an action to the word tool.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-22",
-    "textFingerprint": "fnv1a64:6a2122e7a966b9c7",
-    "textHash": "sha256:00861734913cf118bb600c4800e74b2a42edb440b734450f0051f4fb463ae1a6",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:f5eba4e67982d0f6",
+    "textHash": "sha256:ce62f47bc086fcfe8128c1652254bb8907618590b141e4f3cdd6c9320cea7af7",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 8,
-      "wordCount": 119,
+      "wordCount": 115,
       "uniqueWordCount": 58,
-      "uniqueWordRatio": 0.49,
+      "uniqueWordRatio": 0.5,
       "averageWordLength": 3.83,
-      "averageWordsPerPage": 14.88,
+      "averageWordsPerPage": 14.38,
       "minWordsPerPage": 11,
-      "maxWordsPerPage": 18,
-      "sentenceUnitCount": 16,
-      "averageWordsPerSentence": 7.44,
-      "maxWordsPerSentence": 13,
+      "maxWordsPerPage": 17,
+      "sentenceUnitCount": 17,
+      "averageWordsPerSentence": 6.76,
+      "maxWordsPerSentence": 10,
       "repeatedSentenceUnitCount": 0,
-      "dominantTwoWordPageOpeningRatio": 0.5,
+      "dominantTwoWordPageOpeningRatio": 0.38,
       "dialoguePageCount": 0,
       "questionPageCount": 0,
       "illustratedPageCount": 8,
@@ -20467,33 +20467,33 @@ export const GUIDED_READING_TEXT_ANALYSIS = Object.freeze({
     "appReadingLevel": "D",
     "levelSystem": "literacy-guide-a-h-v1",
     "readingDemands": {
-      "syntax": "Ten pages, 157 word tokens; maximum 17 words per page. Short sentences combine with explicit sequence, comparison and introductory causal clauses.",
+      "syntax": "10 pages with 128 words, ranging from 8 to 17 per page. Time phrases anchor the changes in amount. The children take turns speaking and counting.",
       "vocabulary": "Oral preparation supports save, price, amount. Topic terms are linked to named objects, visible processes or direct explanations; this is levelled text, not a cumulative-decodable claim.",
       "knowledge": "How can small amounts saved at different times reach one price?",
-      "progression": "Use an explicitly pretend shop and exact two-dollar increments to compare money saved with a six-dollar price.",
-      "inference": "The explicitly pretend saving example tracks three additions, a fixed target, shortfall comparisons and a spend-versus-save conditional. This linked time/arithmetic sequence supports D; the revised final wording names the demonstrated groups and result directly."
+      "progression": "The child tracks two dollars, four dollars and six dollars in a pretend shop. The price stays at six throughout.",
+      "inference": "Work out why Kit looks at a red car and decides to wait. The four notes and the earlier six-dollar price support the decision."
     },
-    "rationale": "The explicitly pretend saving example tracks three additions, a fixed target, shortfall comparisons and a spend-versus-save conditional. This linked time/arithmetic sequence supports D; the revised final wording names the demonstrated groups and result directly.",
+    "rationale": "The reader follows Kit across three days, compares the money he has with the price he needs and understands why he waits. Counting in pairs confirms that he can buy the ball.",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedAt": "2026-11-09",
-    "textFingerprint": "fnv1a64:f36697f0f2ef5e08",
-    "textHash": "sha256:b57233ebb42b03c932f5b86ee56a17b990fd6f2cd0b6134c02536d0279581f6d",
+    "reviewedAt": "2026-12-12",
+    "textFingerprint": "fnv1a64:f6d85c900a5322ea",
+    "textHash": "sha256:681a7f7cbebdc788c204a1a8fb4b2114c9ea8f1438c9e90c4e620b59000e9038",
     "metrics": {
       "metricVersion": "1",
       "pageCount": 10,
-      "wordCount": 157,
-      "uniqueWordCount": 70,
-      "uniqueWordRatio": 0.45,
-      "averageWordLength": 3.99,
-      "averageWordsPerPage": 15.7,
-      "minWordsPerPage": 14,
+      "wordCount": 128,
+      "uniqueWordCount": 60,
+      "uniqueWordRatio": 0.47,
+      "averageWordLength": 3.85,
+      "averageWordsPerPage": 12.8,
+      "minWordsPerPage": 8,
       "maxWordsPerPage": 17,
-      "sentenceUnitCount": 20,
-      "averageWordsPerSentence": 7.85,
+      "sentenceUnitCount": 23,
+      "averageWordsPerSentence": 5.57,
       "maxWordsPerSentence": 11,
-      "repeatedSentenceUnitCount": 0,
+      "repeatedSentenceUnitCount": 1,
       "dominantTwoWordPageOpeningRatio": 0.1,
-      "dialoguePageCount": 0,
+      "dialoguePageCount": 4,
       "questionPageCount": 0,
       "illustratedPageCount": 10,
       "independentlyDescribedPageCount": 10

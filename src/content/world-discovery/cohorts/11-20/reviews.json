@@ -2101,23 +2101,23 @@
   },
   "world-discovery-c-17": {
     "appReadingLevel": "C",
-    "rationale": "Candidate C: Action and consequence stay concrete while the ending connects a particular action to the category tool. Short paired sentences and a supported contrast earn more demand than a simple feeding list.",
-    "reviewedAt": "2026-11-22",
+    "rationale": "Eight short scenes follow an otter using a stone to open a clam. Repeated nouns and the contrast between two strikes prepare the final link from an action to the word tool.",
+    "reviewedAt": "2026-12-12",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:6a2122e7a966b9c7",
+    "reviewedTextFingerprint": "fnv1a64:f5eba4e67982d0f6",
     "reviewer": "root, independent of author_b_c",
     "dimensionObservations": {
-      "syntax": "8 pages, 119 words. Pages contain 11–18 words. The revised sentences preserve the book’s C reading demands.",
+      "syntax": "8 pages with 115 words, ranging from 11 to 17 per page. A repeated noun pair leads to one past-tense explanation.",
       "vocabulary": "Current oral preparation covers clam, tool, seabed. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
       "knowledge": "Aquarium and USGS accounts support sea otter prey processing on the chest with stone tools; this is one example, not every otter’s every meal.",
       "progression": "Pages 1–4 establish prey and anvil; pages 5–6 distinguish unsuccessful and successful strikes; pages 7–8 connect access to food with tool use.",
-      "inference": "The first unbroken shell gives the crack on the next strike page-turn meaning."
+      "inference": "The child compares the intact clam with the two shell halves, then connects the stone to the idea of a tool."
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-12",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:6a2122e7a966b9c7",
+      "reviewedTextFingerprint": "fnv1a64:f5eba4e67982d0f6",
       "categories": {
         "character": {
           "score": 4,
@@ -2141,15 +2141,15 @@
         },
         "ending": {
           "score": 4,
-          "evidence": "world-discovery-c-17: The stone is a tool: an object outside the body used to help obtain food."
+          "evidence": "One stone and a shell now in two halves show how an ordinary object helped the otter reach its food."
         },
         "language": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-complete-book-review.json#world-discovery-c-17. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "The closing pair of fragments repeats flat and the two familiar nouns. Tool is prepared in discussion and attached to an action the child has just seen."
         },
         "voice": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-complete-book-review.json#world-discovery-c-17. The revised lines were read in page order against the complete manuscript and written in ordinary U.S. English."
+          "evidence": "Two short observations invite a pause after the clam opens. The last sentence looks back at the otter’s own action."
         },
         "delight": {
           "score": 3,
@@ -2161,11 +2161,11 @@
         },
         "illustration": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-complete-book-review.json#world-discovery-c-17. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-12/reading-complete-book-review.json#world-discovery-c-17. The otter takes a ridged clam and a flat gray stone up through the kelp. The stone stays on its chest when it strikes. The closed shell on page 5 cracks on page 6. The last two pages show the empty halves and the same stone. Naming those two objects prepares the meaning of tool."
         },
         "audio": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-12/11-20-reading-narration-review.json. Changed text is bound to its Leda request, file digest, decoded signal and offline recognition report. No human listening claim."
         }
       },
       "manuscriptSubtotal": 36,
@@ -2173,8 +2173,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-12/reading-complete-book-review.json#world-discovery-c-17",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-12/11-20-reading-narration-review.json",
         "humanListeningObserved": false
       }
     }

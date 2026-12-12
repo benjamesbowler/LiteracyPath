@@ -19,6 +19,7 @@ import {
   getGameAudioTime
 } from "../../../../utils/audio/gameSfx.js";
 import { hasRecordedSpeech, speak, speakPhoneme, speakWord, wordAudioDuration, preloadWordAudio } from "../../../../utils/learnGamesAudio.js";
+import { newSoundBeatAssembly, chooseSoundBeatPart } from '../../../../utils/soundBeatAssembly.js';
 import { soundBeatLadder, soundBeatMercyPolicy, soundBeatStars } from "../../../../utils/soundBeatTracks.js";
 import { SOUND_BEAT_CONTENT_VERSION, loadSoundBeatSession, saveSoundBeatSession, newSoundBeatEvidence, soundBeatResponse, soundBeatPhraseId } from '../../../../utils/soundBeatSession.js';
 import {
@@ -641,12 +642,68 @@ function startPs1ArcadeGame(mount, options) {
   }
 
   const setScore = createScoreReporter(state, options);
+  const buildPanel = document.createElement('section');
+  buildPanel.className='lg-sound-beat-build';
+  buildPanel.setAttribute('aria-label', 'Build without a beat');
+  buildPanel.hidden=true;
+  mount.appendChild(buildPanel);
+
+  function showAssembly(retry = false) {
+    const build = state.assembly, { item, picture } = state.currentTask;
+    const word = item.unit === 'words' ? 'sentence' : 'word';
+    buildPanel.hidden=false;
+    padGroup.inert=true;
+    replayButton.hidden=true;
+    buildPanel.replaceChildren();
+    const title = document.createElement('strong');
+    title.textContent=`Build the ${word}. Take your time.`;
+    const chosen = document.createElement('div');
+    chosen.setAttribute('role','status');
+    chosen.textContent = (retry ? 'Try that part again. ' : '') +
+      item.beats.map((_, i) => build.prefix[i] || '＿').join(' ');
+    const parts=document.createElement('div');
+    parts.className='lg-sound-beat-parts';
+    const choices = build.order.slice();
+    for(const part of build.prefix) choices.splice(choices.indexOf(part),1);
+    for(const part of choices) {
+      const button=document.createElement('button');
+      button.type='button'; button.textContent=part;
+      button.setAttribute('aria-label',`Add ${part}`);
+      button.onclick=()=>{
+        if(state.paused || state.ended || state.assembly !== build) return;
+        const next=chooseSoundBeatPart(item,build,part);
+        const wrong=next.prefix.length === build.prefix.length;
+        state.assembly=next;
+        if(next.prefix.length === item.beats.length) {
+          (state.evidence.assemblies ||= []).push(next);
+          state.assembly=null; state.wordCompleteAt=null;
+          buildPanel.hidden=true; buildPanel.replaceChildren(); padGroup.inert=false;
+          sfx(playCorrectChime);
+          endCurrentWord(state.currentWordClean ? 180 : 0);
+          padButtons[0]?.focus({preventScroll:true});
+          return;
+        }
+        persist(); showAssembly(wrong);
+        if(wrong && soundAllowed()) speakActiveNote({ blendAction:true });
+      };
+      parts.appendChild(button);
+    }
+    const help=document.createElement('button');
+    help.type='button'; help.textContent='Hear again'; help.disabled=!soundAllowed();
+    help.onclick=()=>{ if(!state.paused) speakActiveNote({manual:true, blendAction:true}); };
+    const heading=document.createElement('div');
+    if(picture?.naturalWidth) { picture.alt='Picture clue'; heading.appendChild(picture); }
+    heading.append(title,help);
+    buildPanel.append(heading,chosen,parts);
+    parts.firstElementChild?.focus({preventScroll:true});
+  }
 
   function persist() {
     if (!state.currentTask || state.ended) return;
     const now = rhythmClock.now();
     state.saveError = !saveSoundBeatSession(options.progressScopeKey, options.difficulty, {
       seed: options.sessionSeed, journeyIndex: options.journey?.index || 0, stage: state.stage, taskIndex: state.taskIndex,
+      assembly: state.assembly || null,
       word: state.currentTask.item.word, beatIndex: state.beatIndex, phase: state.wordCompleteAt === null ? 'playing' : 'blend',
       attempts: state.currentTask.attempts, score: state.score, correct: state.correct, mistakes: state.mistakes, wordsEnded: state.wordsEnded,
       combo: state.combo, currentWordClean: state.currentWordClean, roundElapsed: now - state.roundStartAt,
@@ -736,7 +793,11 @@ function startPs1ArcadeGame(mount, options) {
     preloadWordAudio(state.currentTask.item.word, { enabled: soundAllowed() });
     // Mid-round the next word starts right away, so sound out its first note;
     // after a countdown the tick's countdown-end branch does it instead.
-    if (state.countdown <= 0) speakActiveNote({ manual: Boolean(restored) });
+    if (restored?.assembly) {
+      state.assembly=restored.assembly;
+      showAssembly();
+      speakActiveNote({ blendAction:true });
+    } else if (state.countdown <= 0) speakActiveNote({ manual: Boolean(restored) });
     persist();
   }
 
@@ -787,6 +848,17 @@ function startPs1ArcadeGame(mount, options) {
   // A word only counts as "correct" if every beat in it was hit cleanly;
   // otherwise it still advances (no requeue, no repeat) but earns no credit.
   function endCurrentWord(points = 120) {
+    if(state.taskIndex === state.tasks.length-1 && !state.evidence.assemblies?.some(row=>row.stage===state.stage)) {
+      state.assembly=newSoundBeatAssembly(state.currentTask.item,state.stage,options.sessionSeed);
+      // A mercy advance has an unfinished rhythm row. Keep its exact beat,
+      // rather than inventing a successful final strike.
+      state.wordCompleteAt=state.beatIndex===state.currentTask.item.beats.length ? rhythmClock.now() : null;
+      stopMusic();
+      showAssembly();
+      persist();
+      speakActiveNote({ blendAction:true });
+      return;
+    }
     const awarded = state.currentWordClean ? points + Math.min(6, state.combo + 1) * 20 : 0;
     state.evidence.completions.push({ id: soundBeatPhraseId(state.stage, state.taskIndex), stage: state.stage, task: state.taskIndex,
       word: state.currentTask.item.word, clean: state.currentWordClean, attempts: state.currentTask.attempts, points: awarded });
@@ -856,7 +928,7 @@ function startPs1ArcadeGame(mount, options) {
 
   function tapBeat(lane = state.currentTask?.item.lanes[state.beatIndex], { assisted = false } = {}) {
     const task = state.currentTask;
-    if (!task || state.countdown > 0 || state.wordCompleteAt !== null) return;
+    if (!task || state.assembly || state.countdown > 0 || state.wordCompleteAt !== null) return;
     if (lane != null) state.padPress[lane] = 1;
     if (lane != null) state.lastPadEvent = { lane, at: rhythmClock.now() };
     if (lane !== task.item.lanes[state.beatIndex]) {
@@ -963,9 +1035,16 @@ function startPs1ArcadeGame(mount, options) {
     }
     canvas.dataset.soundBeatReady = String(state.countdown <= 0);
     canvas.dataset.soundBeatIndex = String(state.beatIndex);
-    replayButton.hidden = !soundAllowed();
     const artFailed = musicalWorld?.needsRecovery();
     recovery.hidden = !artFailed && !state.saveError; artRetry.hidden = !artFailed; saveRetry.hidden = !state.saveError;
+    replayButton.hidden = !soundAllowed() || Boolean(state.assembly);
+    if(state.assembly) {
+      const hear = buildPanel.querySelector('button');
+      if(hear) hear.disabled = !soundAllowed();
+      if(!soundAllowed()) { cueQueue.cancel(); voiceUntil=0; }
+      else if(!state.paused) cueQueue.pump();
+      return;
+    }
     if (!state.paused && !state.ended) {
       state.soundEnabled = soundAllowed();
       if (!state.soundEnabled) {
@@ -1058,8 +1137,8 @@ function startPs1ArcadeGame(mount, options) {
       rhythmClock.resume();
       state.paused = false;
       loop.reset(performance.now() / 1000);
-      speakActiveNote();
-      ensureMusic();
+      speakActiveNote({blendAction:Boolean(state.assembly)});
+      if(!state.assembly) ensureMusic();
     },
     destroy() {
       musicalWorld?.dispose();
@@ -1071,6 +1150,7 @@ function startPs1ArcadeGame(mount, options) {
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("keydown", onKeyDown);
+      buildPanel.remove();
       padGroup.remove();
       replayButton.onclick = replayButton.onpointerdown = replayButton.onkeydown = null;
       replayButton.remove();
@@ -1080,6 +1160,7 @@ function startPs1ArcadeGame(mount, options) {
     debugSnapshot() {
       return {
         kind: options.kind,
+        assembly: state.assembly ? structuredClone(state.assembly) : null,
         beatIndex: state.beatIndex,
         wordCompleteAt: state.wordCompleteAt,
         correct: state.correct,

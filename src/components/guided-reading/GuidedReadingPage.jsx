@@ -1,3 +1,4 @@
+import { discoveryTitle } from "../../utils/guidedReading/discoveryTitle.js";
 import { currentGuidedReadingRecord, getCurrentGuidedReadingRecord, guidedReadingProgressKey, guidedReadingContentId, GUIDED_READING_TOPIC_EDITIONS } from "../../utils/guidedReading/editions.js";
 import {lazy,Suspense} from "react";
 const CycleShortsLibrary = lazy(()=>import("./CycleShortsLibrary.jsx"));
@@ -68,6 +69,7 @@ import { CHILD_COPY } from "../../copy/childCopy.js";
 import { progressPhrase, TEACHER_COPY } from "../../copy/teacherCopy.js";
 import {
   GUIDED_READING_NARRATION_RATE,
+  guidedReadingPageRate,
   GUIDED_READING_PAGE_LEAD_IN_MS,
   GUIDED_READING_PAGE_LEAD_OUT_MS,
   waitForGuidedReadingPause
@@ -339,9 +341,9 @@ function GuidedBookCover({ book, showLevel = true }) {
 
   if (!src) {
     return (
-      <div className="guided-book-generated-cover" role="img" aria-label={`${book.title} generated cover`}>
+      <div className="guided-book-generated-cover" role="img" aria-label={`${discoveryTitle(book)} generated cover`}>
         <span>{formatGuidedReadingType(book.type)}</span>
-        <strong>{book.title}</strong>
+        <strong>{discoveryTitle(book)}</strong>
         {showLevel && <small>{appReadingLevelLabel(getBookTextAnalysis(book).appReadingLevel)}</small>}
       </div>
     );
@@ -349,7 +351,7 @@ function GuidedBookCover({ book, showLevel = true }) {
 
   return (
     <GuidedReadingImage
-      alt={`${book.title} cover`}
+      alt={`${discoveryTitle(book)} cover`}
       className="guided-book-cover"
       loading="lazy"
       src={src}
@@ -1510,7 +1512,7 @@ export function GuidedReadingPage({
     setIsReadAloudLoading(true);
     const audio = new Audio(currentPageAudioPath);
     try {
-      audio.playbackRate = GUIDED_READING_NARRATION_RATE;
+      audio.playbackRate = guidedReadingPageRate(currentPageAudioPath);
       audio.volume = applyLearnerAudioIntensity(1);
       pageAudioRef.current = audio;
       setIsReadAloudPaused(false);
@@ -1643,7 +1645,7 @@ export function GuidedReadingPage({
         audio.src = audioPath;
         audio.load();
       }
-      audio.playbackRate = GUIDED_READING_NARRATION_RATE;
+      audio.playbackRate = guidedReadingPageRate(audioPath);
       audio.volume = applyLearnerAudioIntensity(1);
       wholeBookSequenceAudioRef.current = audio;
       pageAudioRef.current = audio;
@@ -1725,7 +1727,7 @@ export function GuidedReadingPage({
       }
       const sequenceAudio = new Audio(firstAudioPath);
       sequenceAudio.preload = "auto";
-      sequenceAudio.playbackRate = GUIDED_READING_NARRATION_RATE;
+      sequenceAudio.playbackRate = guidedReadingPageRate(firstAudioPath);
       sequenceAudio.volume = applyLearnerAudioIntensity(1);
       wholeBookSequenceAudioRef.current = sequenceAudio;
       pageAudioRef.current = sequenceAudio;
@@ -2220,7 +2222,7 @@ export function GuidedReadingPage({
           <span>Already read</span>
           <div>
             {completedLibraryBooks.map(book => (
-              <button key={book.id} onClick={() => changeBook(book.id)} type="button" title={`${book.title} · ${appReadingLevelLabel(bookAnalyses.get(book.id).appReadingLevel)}`}>
+              <button key={book.id} onClick={() => changeBook(book.id)} type="button" title={`${discoveryTitle(book)} · ${appReadingLevelLabel(bookAnalyses.get(book.id).appReadingLevel)}`}>
                 <GuidedBookCover book={book} />
               </button>
             ))}
@@ -2375,7 +2377,7 @@ export function GuidedReadingPage({
                         >
                           {progress.completed && <span className="guided-child-read-tick" aria-label="Already read">✓</span>}
                           <span className="guided-shelf-card-cover"><GuidedBookCover book={book} showLevel={false} /></span>
-                          <strong>{book.title}</strong>
+                          <strong>{discoveryTitle(book)}</strong>
                           <small>{progress.completedPages > 0 && !progress.completed ? `Page ${guidedReadingBookmark(book, getCurrentGuidedReadingRecord(book, guidedReadingRecords)) + 1} of ${book.pages.length}` : `${book.pages.length} pages`}</small>
                         </button>
                       );
@@ -2419,7 +2421,7 @@ export function GuidedReadingPage({
                         <GuidedBookCover book={book} />
                       </div>
                       <div className="guided-book-info">
-                        <h3 className="guided-book-title">{book.title}</h3>
+                        <h3 className="guided-book-title">{discoveryTitle(book)}</h3>
                         <p className="guided-book-meta">{book.seriesTitle ? `${book.seriesTitle} \u00b7 ` : ""}{formatGuidedReadingType(book.type)} · {appReadingLevelLabel(bookAnalyses.get(book.id).appReadingLevel)} · {book.pages.length} pages</p>
                         <BookReadingGuide book={book} />
                         <details className="guided-book-analysis-detail"><summary>About this level</summary><p>{bookAnalyses.get(book.id).rationale}</p><p>{bookAnalyses.get(book.id).lexile.label}</p><p>App reading levels describe text complexity. They are editorial estimates, independent of a child’s placement and official Lexile measurement.</p></details>
@@ -2510,7 +2512,7 @@ export function GuidedReadingPage({
                     <GuidedBookCover book={book} />
                   </div>
                   <div className="guided-book-info">
-                    <h3 className="guided-book-title">{book.title}</h3>
+                    <h3 className="guided-book-title">{discoveryTitle(book)}</h3>
                     <p className="guided-book-meta">{book.collection || book.seriesTitle ? `${book.collection || book.seriesTitle} · ` : ""}{formatGuidedReadingType(book.type)} · {guidedReadingBookModeLabel(book)} · {book.pages.length} pages</p>
                     <BookReadingGuide book={book} />
                     <p className="guided-book-text-analysis">{appReadingLevelLabel(bookAnalyses.get(book.id).appReadingLevel)}</p>
@@ -2554,7 +2556,7 @@ export function GuidedReadingPage({
               return (
                 <article key={item.book.id} data-teacher-recommendation="guided-reading">
                   <button onClick={() => changeBook(item.book.id)} type="button">
-                    <strong>{item.book.title}</strong>
+                    <strong>{discoveryTitle(item.book)}</strong>
                     <span>
                       {appReadingLevelLabel(item.readingLevel)} · {formatGuidedReadingType(item.book.type)}
                     </span>
@@ -2596,7 +2598,7 @@ export function GuidedReadingPage({
         >
           {isClassMode && !activeGroupSession && !isReaderFullscreen && (onReadWithStudent || onReadTogether || onAssignStudentBook) && (
             <section className="guided-teacher-book-actions" aria-label="Use this book">
-              <p><strong>Preview: {selectedBook.title}</strong><span>Choose who will read this book.</span></p>
+              <p><strong>Preview: {discoveryTitle(selectedBook)}</strong><span>Choose who will read this book.</span></p>
               <div role="group" aria-label="Book actions">
                 {typeof onReadWithStudent === "function" && <button className="lp-button lp-button-secondary" type="button" onClick={() => { stopReaderAudio(); onReadWithStudent(selectedBook.id); }}>Read with a student</button>}
                 {typeof onReadTogether === "function" && <button className="lp-button lp-button-secondary" type="button" onClick={() => { stopReaderAudio(); onReadTogether(selectedBook.id); }}>Read together</button>}
@@ -2645,6 +2647,7 @@ export function GuidedReadingPage({
                   setLineFocusEnabled(value => !value);
                   setFocusedSentenceIndex(0);
                 }}
+                bookId={activeGroupSession ? undefined : selectedBook.id}
                 discussion={selectedDiscussion}
                 onGoToPage={pageNumber => {
                   const nextPageIndex = selectedBook.pages.findIndex(item => item.pageNumber === pageNumber);
@@ -2920,6 +2923,7 @@ export function GuidedReadingPage({
 
             {!isStudentMode && !isPictureBookReader && (
               <BookDiscussionPanel
+                bookId={activeGroupSession ? undefined : selectedBook.id}
                 discussion={selectedDiscussion}
                 onGoToPage={pageNumber => {
                   const nextPageIndex = selectedBook.pages.findIndex(item => item.pageNumber === pageNumber);

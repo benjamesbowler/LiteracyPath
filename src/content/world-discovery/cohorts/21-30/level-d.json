@@ -1377,7 +1377,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "In our pretend shop, this ball costs six dollars. Kit has two dollars in play money.",
+        "text": "Zoe runs our pretend shop. The ball costs six dollars. Kit has two play dollars.",
         "imageBrief": "Kit stands beside an orange ball and exactly two play notes. Each note has a clear 1, simple unbranded design; six-dollar price is in printed story text, not invented shop lettering.",
         "imageAlt": "Kit stands beside an orange ball and exactly two play notes.",
         "pageDescription": "Kit stands beside an orange ball and exactly two play notes.",
@@ -1405,7 +1405,7 @@
       },
       {
         "pageNumber": 4,
-        "text": "On Wednesday, Zoe gives him two more play dollars. Kit adds them to the jar.",
+        "text": "Kit helps in the shop on Wednesday. Zoe pays him two more play dollars.",
         "imageBrief": "Zoe hands Kit exactly two new notes beside the jar. Two old notes inside, two new outside; four notes total, distinct natural hands.",
         "imageAlt": "Zoe hands Kit exactly two new notes beside the jar.",
         "pageDescription": "Zoe hands Kit exactly two new notes beside the jar.",
@@ -1414,7 +1414,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "Now he has four dollars. The price is still six dollars, so he needs two more.",
+        "text": "Kit counts four dollars. The ball costs six.",
         "imageBrief": "Four play notes are spread beside the jar. Exactly four notes and two empty outline spaces; same six-dollar target.",
         "imageAlt": "Four play notes are spread beside the jar.",
         "pageDescription": "Four play notes are spread beside the jar.",
@@ -1424,7 +1424,7 @@
       },
       {
         "pageNumber": 6,
-        "text": "Kit could spend some money on something else. Then he would have less saved for the ball.",
+        "text": "Kit looks at the little red car. Then he looks back at the ball. “I’ll wait.”",
         "imageBrief": "Kit looks from his four notes to a small pretend-shop toy. No purchase happens; all four notes remain his, no moralized sad expression.",
         "imageAlt": "Kit looks from his four notes to a small pretend-shop toy.",
         "pageDescription": "Kit looks from his four notes to a small pretend-shop toy.",
@@ -1433,7 +1433,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "He keeps the four dollars together. On Saturday, he adds two more play dollars.",
+        "text": "On Saturday Kit adds two more dollars to his four.",
         "imageBrief": "Kit adds the final two notes to the four beside his jar. Exactly six notes visible, grouped four and two; no unsupported jump in total.",
         "imageAlt": "Kit adds the final two notes to the four beside his jar.",
         "pageDescription": "Kit adds the final two notes to the four beside his jar.",
@@ -1442,7 +1442,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "Kit counts his savings: two, four, six. Now the saved amount matches the ball's price.",
+        "text": "He counts in twos. “Two, four, six. Just enough!”",
         "imageBrief": "Six notes form three groups of two on the table. Each note identical and worth one; six total, no missing or duplicate note.",
         "imageAlt": "Six notes form three groups of two on the table.",
         "pageDescription": "Six notes form three groups of two on the table.",
@@ -1452,7 +1452,7 @@
       },
       {
         "pageNumber": 9,
-        "text": "He gives Zoe the six dollars and takes the ball. The jar is empty now.",
+        "text": "“One ball, please.” Kit hands Zoe all six dollars.",
         "imageBrief": "At the pretend counter, Zoe receives six notes while Kit holds the orange ball. All money transferred, jar empty, only one ball; purchase complete with no change required.",
         "imageAlt": "At the pretend counter, Zoe receives six notes while Kit holds the orange ball.",
         "pageDescription": "At the pretend counter, Zoe receives six notes while Kit holds the orange ball.",
@@ -1461,7 +1461,7 @@
       },
       {
         "pageNumber": 10,
-        "text": "Three groups of two dollars made six dollars. Kit saved enough to buy the ball.",
+        "text": "Zoe counts the money in pairs. “Two, four, six.” Kit has the ball.",
         "imageBrief": "Kit places the ball beside the empty jar as Zoe sorts the six notes. Closing state proves the transaction; no claim that real children must receive money on this schedule.",
         "imageAlt": "Kit places the ball beside the empty jar as Zoe sorts the six notes.",
         "pageDescription": "Kit places the ball beside the empty jar as Zoe sorts the six notes.",
@@ -1480,7 +1480,7 @@
         "lookFor": "Three groups of two notes, making six dollars."
       }
     },
-    "levelRationale": "Candidate D: Use an explicitly pretend shop and exact two-dollar increments to compare money saved with a six-dollar price. The connected explanation uses concrete clauses and supported topic words. Independent placement and media review remain pending.",
+    "levelRationale": "The reader follows Kit across three days, compares the money he has with the price he needs and understands why he waits. Counting in pairs confirms that he can buy the ball.",
     "languagePrep": [
       {
         "word": "save",

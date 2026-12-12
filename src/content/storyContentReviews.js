@@ -35,12 +35,12 @@ export function classifyGuidedReadingMediaFinding(bookOrId, finding) {
 export const guidedReadingPolicyBaseline = Object.freeze({
   format: "guided-reading-book",
   itemCount: 445,
-  sourceFingerprint: "802992d7a9bcdd397c14d63cf6277cca3bbb39803c47866657d2a02822eb4b1d",
+  sourceFingerprint: "0acfa4ccab470874ae27c1ea59b1d34d195fbd4cac788971278f291f3980083c",
   contentStatus: "approved",
   releaseStatus: GUIDED_READING_RELEASE_READINESS.status,
   policyVersion: STORY_CONTENT_POLICY_VERSION,
-  reviewedAt: "2026-11-22",
-  suitabilityReview: "The 22 November audit read all 447 books and 3,941 pages against the A–H rubric and screened all 4,388 cover and page positions in sequence. It revised 269 book pages for concrete ESL wording, factual clarity and narrative continuity, repaired eight illustrations and moved Which Way Is North? from App level C to D. The separate Cycle Shorts review covered all 27 passages, pictures and questions. Current speech signal, automated recognition, runtime and image checks are recorded independently.",
+  reviewedAt: "2026-12-12",
+  suitabilityReview: "The 12 December review checked the 447-book runtime and all 3,941 page bindings. Changes to 72 pages in 22 graded books resolved missing story steps, clarified comparisons and brought the teaching prompts into line with the print. Fifteen new guided illustrations were checked in sequence. The 50 decodables retain their reviewed prerequisites. The current public band for every book matches its previous band. New narration received model listening, automatic transcription and browser decoding. These checks make no claim of human listening or classroom observation. The 22 November audit read all 447 books and 3,941 pages against the A–H rubric and screened all 4,388 cover and page positions in sequence. It revised 269 book pages for concrete ESL wording, factual clarity and narrative continuity, repaired eight illustrations and moved Which Way Is North? from App level C to D. The separate Cycle Shorts review covered all 27 passages, pictures and questions. Current speech signal, automated recognition, runtime and image checks are recorded independently.",
   integrationReview: "The earlier November 9 review reread the complete 397-book, 3,501-page runtime catalogue and inspected its ordered illustrations for concrete ESL wording, causal and character continuity, literal image support, anatomy, counts and factual accuracy. Authored text, teaching prompts and stale level rationales were repaired without changing assigned A–H levels. The user explicitly authorized repairs to both original World Discovery cohorts; versioned November 9 registrations retain the original release fixture and audio evidence as immutable history. That full-book review and repair provenance remains in source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09. The separate additive nonfiction review covers fifty new A–E books and 440 pages, their teaching prompts, factual sources, all 490 final illustrations, fifty references and fifty delivery covers. Complete scorecards, independent ordered image reviews and exact automated narration evidence are retained in source-art/world-discovery/cohorts/21-30. The resulting runtime contains 447 books and 3,941 pages; preservation checks retain all earlier books and review rows. The November 10 audit directly reread all447 current manuscripts and replaced five overly narrow or abstract World Discovery topics with People Power, Vehicles That Fly, Gasoline and Electric Cars, Transport Through Time, and Different Countries, Different Places. The five complete replacement manuscripts, oral preparation/discussion, all51 finished illustrations, five references and five delivery cards received separate direct and independent review; exact current-byte narration screening and versioned repair evidence are under source-art/world-discovery/remediation/2026-11-10. Independent public levels are B/C/D/E/D; stable production slots, catalogue membership and all other manuscripts remain unchanged. Historical reading evidence is separated from current-topic progress. Current-byte visual, narration and reader gates enforce readiness separately; automated recognition and signal checks are not human listening. No classroom or physical-device observation is claimed. The November 11 transport repair structurally rewrites only Transport Through Time around power and carrying purposes across past, present and tested future vehicles. Its exact202word manuscript, independent E calibration, complete41/48 editorial scorecard, twelve native reference/cover/page assets and current512px card have separately bound independent evidence under source-art/world-discovery/remediation/2026-11-11/transport-complete-book-review.json. Current required narration reconciles584 exact screened bindings with1279 historically approved reuses; the52 fresh screening rows retain their raw43/9 reports and do not imply human listening. All446 other runtime books, the other49 cohort manuscripts/reviews and historical media evidence remain exact. The delivery repair addresses an old offline worker serving obsolete images; rendered-reader, PDF and production verification remain separate release checks.",
   reviewer: "Editorial and source review",
   claim: "All 445 graded books and their 3,917 reading pages have current editorial review. The two shared stories have their own exact manuscript contracts. Decodable books retain the tested letter, sound and exception-word prerequisites. The current visual gate pins each image to its scene. The current narration gate binds exact text, voice and file identity. Automated signal, recognition and browser checks establish their named evidence. Teacher observation and classroom outcomes are separate."
@@ -71,10 +71,10 @@ export const guidedReadingSharedStoryReviews = Object.freeze([Object.freeze({
 export const storyQuestPolicyReviews = Object.freeze([
   {
     "id": "mw_ra_c_01_pip_stone_loud_thing",
-    "sourceFingerprint": "f359cd8036dc475324e5472ec791817aa014d4782898552ab906330d3b291c46",
+    "sourceFingerprint": "75723ff207d2b58dfb8b22640d51e47c4f3f3268480b1efa6e7cd591e29962ee",
     "status": "approved",
     "reviewer": "Codex editorial and direct visual review",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-12",
     "scores": {
       "character": 3,
       "goal": 4,
@@ -91,20 +91,17 @@ export const storyQuestPolicyReviews = Object.freeze([
     },
     "mandatoryViolations": [],
     "targetGoal": "Find the hidden source of the enormous croak and help the separated frogs reunite.",
-    "summary": "Replaced near-identical forks with two real decisions; visible tracks, quiet listening and stepping stones support the frog reunion.",
+    "summary": "Pip can follow the tracks to the toes or part the reeds to find the mouth. Both discoveries prepare the tiny frog’s huge croak.",
     "rewriteActions": [
-      "Replaced near-identical forks with two real decisions; visible tracks, quiet listening and stepping stones support the frog reunion.",
-      "Natural compact prose, explicit Next links, story-specific replay and independently audible invitations/decisions replace repetitive forced questions.",
-      "Added 3 scene encounters with distinct clues or reactions and 2 named endings. Recorded the new prompts, reveals and revised story copy."
+      "Pip identifies the end of the tracks. The reeds lead to a different sight gag. Later the child chooses whether the frog calls or Stone carries it."
     ],
     "illustrationActions": [
-      "Current scene art and dedicated cover inspected against final prose, anatomy, recurring props and incoming route state; exact accepted bytes are locked by cache identity and the scoped app visual review.",
-      "Checked 6 illustration targets directly on the active scenes. Preserved the scene artwork and matching route state."
+      "Checked the toes under moss and the open mouth by the reeds against the two approaches to the same rock."
     ],
     "routeEvidence": {
       "completeRoutes": 4,
       "pageNodes": 13,
-      "method": "Traversed the finite graph to check every path reaches an authored ending through at least one playable encounter. Replay links excluded."
+      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
     },
     "pageEvidence": {
       "pages": 13,
@@ -121,15 +118,15 @@ export const storyQuestPolicyReviews = Object.freeze([
       "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
       "provenance": "src/content/storyQuestNarrationManifest.generated.json",
       "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The new recordings were machine-checked. No human listening or classroom observation is claimed."
+      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
     }
   },
   {
     "id": "mw_ra_c_02_fern_wren_walking_garden",
-    "sourceFingerprint": "20b6af54ccbcee0a7dfbb952903395514ba69bf5334c00ab6ace6664f4094389",
+    "sourceFingerprint": "c3492c494f95182d388c997e69b96a5e4e5d6a43723009e53e5ee4a36af195fa",
     "status": "approved",
     "reviewer": "Codex editorial and direct visual review",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-12",
     "scores": {
       "character": 3,
       "goal": 4,
@@ -146,20 +143,17 @@ export const storyQuestPolicyReviews = Object.freeze([
     },
     "mandatoryViolations": [],
     "targetGoal": "Restore Fern's drooping plant while controlling Wren's walking-foot potion.",
-    "summary": "Established two potion rules before use; green lifts leaves, purple grows feet; water removes feet and one dancer can remain.",
+    "summary": "Green potion raises leaves, purple grows feet and water washes feet away. The child decides whether to keep one dancer.",
     "rewriteActions": [
-      "Established two potion rules before use; green lifts leaves, purple grows feet; water removes feet and one dancer can remain.",
-      "Natural compact prose, explicit Next links, story-specific replay and independently audible invitations/decisions replace repetitive forced questions.",
-      "Added 3 scene encounters with distinct clues or reactions and 2 named endings. Recorded the new prompts, reveals and revised story copy."
+      "The pit-pat sound returns only when the dancer keeps its feet. Wren names both leaves and feet. The final recording speaks the conjunction as a word."
     ],
     "illustrationActions": [
-      "Current scene art and dedicated cover inspected against final prose, anatomy, recurring props and incoming route state; exact accepted bytes are locked by cache identity and the scoped app visual review.",
-      "Checked 6 illustration targets directly on the active scenes. Preserved the scene artwork and matching route state."
+      "Checked that the small pot can still dance on the keep route. The other ending has no dancing feet."
     ],
     "routeEvidence": {
       "completeRoutes": 4,
       "pageNodes": 15,
-      "method": "Traversed the finite graph to check every path reaches an authored ending through at least one playable encounter. Replay links excluded."
+      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
     },
     "pageEvidence": {
       "pages": 15,
@@ -176,15 +170,15 @@ export const storyQuestPolicyReviews = Object.freeze([
       "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
       "provenance": "src/content/storyQuestNarrationManifest.generated.json",
       "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The new recordings were machine-checked. No human listening or classroom observation is claimed."
+      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
     }
   },
   {
     "id": "mw_ra_c_03_luna_burrow_star_shell_door",
-    "sourceFingerprint": "6093ea84a5a291b6fac3c2a6a933a268a3dfdab6061fc720a38782fb4da87cd2",
+    "sourceFingerprint": "3aa5d997b9cafb37a93449e220de003b919f4a60a9d73010bba4168be926f829",
     "status": "approved",
     "reviewer": "Codex editorial and direct visual review",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-12",
     "scores": {
       "character": 3,
       "goal": 4,
@@ -201,20 +195,17 @@ export const storyQuestPolicyReviews = Object.freeze([
     },
     "mandatoryViolations": [],
     "targetGoal": "Follow the map and fit the star shell to open the door, then choose what to explore.",
-    "summary": "Kept the folded map and shell through both routes; upside-down insertion fails before both pieces turn and fit.",
+    "summary": "Burrow’s failed push breaks the shell. Both pieces still fit when he turns them. Drawing the stars gives him a second surprise.",
     "rewriteActions": [
-      "Kept the folded map and shell through both routes; upside-down insertion fails before both pieces turn and fit.",
-      "Natural compact prose, explicit Next links, story-specific replay and independently audible invitations/decisions replace repetitive forced questions.",
-      "Added 3 scene encounters with distinct clues or reactions and 2 named endings. Recorded the new prompts, reveals and revised story copy."
+      "Kept the folded map available for the drawing. Two eyes and two wings give the reader a chance to recognize Luna before Burrow does."
     ],
     "illustrationActions": [
-      "Current scene art and dedicated cover inspected against final prose, anatomy, recurring props and incoming route state; exact accepted bytes are locked by cache identity and the scoped app visual review.",
-      "Checked 6 illustration targets directly on the active scenes. Preserved the scene artwork and matching route state."
+      "Checked the map and recognizable owl in the blue stars. The high window remains specific to the other ending."
     ],
     "routeEvidence": {
       "completeRoutes": 6,
       "pageNodes": 13,
-      "method": "Traversed the finite graph to check every path reaches an authored ending through at least one playable encounter. Replay links excluded."
+      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
     },
     "pageEvidence": {
       "pages": 13,
@@ -231,15 +222,15 @@ export const storyQuestPolicyReviews = Object.freeze([
       "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
       "provenance": "src/content/storyQuestNarrationManifest.generated.json",
       "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The new recordings were machine-checked. No human listening or classroom observation is claimed."
+      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
     }
   },
   {
     "id": "mw_ra_c_04_dewdrop_flint_lost_glow",
-    "sourceFingerprint": "982989af9dac2914f44e76ad7ea73cfad4a36fcda9c7086a3af27ed4ee662651",
+    "sourceFingerprint": "9b0a45171c370eaa5a021063d6135eaca7c87c32027f3f44d4440c3c4a6ce771",
     "status": "approved",
     "reviewer": "Codex editorial and direct visual review",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-12",
     "scores": {
       "character": 3,
       "goal": 4,
@@ -256,20 +247,17 @@ export const storyQuestPolicyReviews = Object.freeze([
     },
     "mandatoryViolations": [],
     "targetGoal": "Find the missing glow and restore light to the stream without forcing it awake.",
-    "summary": "Kept the stream, fallen slab and dark lantern state coherent; gentle water and the lever produce visible changes.",
+    "summary": "Flint follows gold specks or Dewdrop listens. Both reach the sleeping glow before the stream runs again.",
     "rewriteActions": [
-      "Kept the stream, fallen slab and dark lantern state coherent; gentle water and the lever produce visible changes.",
-      "Natural compact prose, explicit Next links, story-specific replay and independently audible invitations/decisions replace repetitive forced questions.",
-      "Added 3 scene encounters with distinct clues or reactions and 2 named endings. Recorded the new prompts, reveals and revised story copy."
+      "A snore lets Dewdrop recognize the glow from either approach. The first noisy attempt to wake it makes it curl tighter."
     ],
     "illustrationActions": [
-      "Current scene art and dedicated cover inspected against final prose, anatomy, recurring props and incoming route state; exact accepted bytes are locked by cache identity and the scoped app visual review.",
-      "Checked 6 illustration targets directly on the active scenes. Preserved the scene artwork and matching route state."
+      "Checked the sleeping light against dry moss and the empty channel. Its light can reach the channel before water returns."
     ],
     "routeEvidence": {
       "completeRoutes": 4,
       "pageNodes": 15,
-      "method": "Traversed the finite graph to check every path reaches an authored ending through at least one playable encounter. Replay links excluded."
+      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
     },
     "pageEvidence": {
       "pages": 15,
@@ -286,15 +274,15 @@ export const storyQuestPolicyReviews = Object.freeze([
       "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
       "provenance": "src/content/storyQuestNarrationManifest.generated.json",
       "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The new recordings were machine-checked. No human listening or classroom observation is claimed."
+      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
     }
   },
   {
     "id": "dp_ra_b_01_chompy_big_lunch_hunt",
-    "sourceFingerprint": "9045dd6289d30019f147d5752aa71e5ebc27269e4537b842efe72cb684bc8fdf",
+    "sourceFingerprint": "49757d77a75d7e0478d59710aff86207bd1d7ad2cafe79573db209bcb49683bb",
     "status": "approved",
     "reviewer": "Codex editorial and direct visual review",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-12",
     "scores": {
       "character": 4,
       "goal": 4,
@@ -311,20 +299,17 @@ export const storyQuestPolicyReviews = Object.freeze([
     },
     "mandatoryViolations": [],
     "targetGoal": "Gather picnic food and invite companions who can choose what they enjoy.",
-    "summary": "Preserved Grumpy's refusal and practical leaf basket; berry mishaps lead to a specific shared picnic.",
+    "summary": "Grumpy can refuse berries. The picnic still works when Sunny brings melon and Chompy shares his berries.",
     "rewriteActions": [
-      "Preserved Grumpy's refusal and practical leaf basket; berry mishaps lead to a specific shared picnic.",
-      "Natural compact prose, explicit Next links, story-specific replay and independently audible invitations/decisions replace repetitive forced questions.",
-      "Added 3 scene encounters with distinct clues or reactions and 2 named endings. Recorded the new prompts, reveals and revised story copy."
+      "Kept the fruit and melon on both approaches to Sunny. Chompy eats before the rumbling stops. The spilled berries still require washing on the other branch."
     ],
     "illustrationActions": [
-      "Current scene art and dedicated cover inspected against final prose, anatomy, recurring props and incoming route state; exact accepted bytes are locked by cache identity and the scoped app visual review.",
-      "Checked 6 illustration targets directly on the active scenes. Preserved the scene artwork and matching route state."
+      "Checked Sunny’s plate of melon and the basket on the rock. Each food at the quiet picnic has an eater."
     ],
     "routeEvidence": {
       "completeRoutes": 3,
       "pageNodes": 17,
-      "method": "Traversed the finite graph to check every path reaches an authored ending through at least one playable encounter. Replay links excluded."
+      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
     },
     "pageEvidence": {
       "pages": 17,
@@ -341,15 +326,15 @@ export const storyQuestPolicyReviews = Object.freeze([
       "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
       "provenance": "src/content/storyQuestNarrationManifest.generated.json",
       "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The new recordings were machine-checked. No human listening or classroom observation is claimed."
+      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
     }
   },
   {
     "id": "dp_ra_b_02_sunnys_rainy_day_rescue",
-    "sourceFingerprint": "4bda61144c02f4db3b1cc9831c254362b58d419b35b67141eec20f3f96901255",
+    "sourceFingerprint": "43b7bb3eabe899cdc405bdaa78b57cd04ab4fee74b41bb32598fd3e6fbcb84f1",
     "status": "approved",
     "reviewer": "Codex editorial and direct visual review",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-12",
     "scores": {
       "character": 4,
       "goal": 4,
@@ -366,20 +351,17 @@ export const storyQuestPolicyReviews = Object.freeze([
     },
     "mandatoryViolations": [],
     "targetGoal": "Get Grumpy and Dozy dry when rain exposes each shelter's weakness.",
-    "summary": "Made shelter failures visible; Dozy's star pillow and Sunny's supported leaf roof remain consistent.",
+    "summary": "Sunny, Grumpy and Dozy need shelter together. The pillow can get wet again under the leaking cave roof.",
     "rewriteActions": [
-      "Made shelter failures visible; Dozy's star pillow and Sunny's supported leaf roof remain consistent.",
-      "Natural compact prose, explicit Next links, story-specific replay and independently audible invitations/decisions replace repetitive forced questions.",
-      "Added 3 scene encounters with distinct clues or reactions and 2 named endings. Recorded the new prompts, reveals and revised story copy."
+      "Dozy hugs his dripping pillow before the first choice. Either route can lead to the leak, leaf repair and eventual dry pillow."
     ],
     "illustrationActions": [
-      "Current scene art and dedicated cover inspected against final prose, anatomy, recurring props and incoming route state; exact accepted bytes are locked by cache identity and the scoped app visual review.",
-      "Checked 6 illustration targets directly on the active scenes. Preserved the scene artwork and matching route state."
+      "Kept Dozy’s star-patterned blue cover throughout this adventure. The plain blue cover belongs to the waterfall story."
     ],
     "routeEvidence": {
       "completeRoutes": 6,
       "pageNodes": 14,
-      "method": "Traversed the finite graph to check every path reaches an authored ending through at least one playable encounter. Replay links excluded."
+      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
     },
     "pageEvidence": {
       "pages": 14,
@@ -396,7 +378,7 @@ export const storyQuestPolicyReviews = Object.freeze([
       "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
       "provenance": "src/content/storyQuestNarrationManifest.generated.json",
       "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The new recordings were machine-checked. No human listening or classroom observation is claimed."
+      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
     }
   },
   {
@@ -511,10 +493,10 @@ export const storyQuestPolicyReviews = Object.freeze([
   },
   {
     "id": "dp_ra_b_05_shys_snail_shade",
-    "sourceFingerprint": "03379d21144d9462d62abecd197b424bed9ff194c27bef568e172fa58c7de564",
+    "sourceFingerprint": "f532d05f14e3c3260777e79471d0dbdd7c32caa539288407d34f4a7cdf3872fc",
     "status": "approved",
     "reviewer": "Codex editorial and direct visual review",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-12",
     "scores": {
       "character": 4,
       "goal": 4,
@@ -531,20 +513,17 @@ export const storyQuestPolicyReviews = Object.freeze([
     },
     "mandatoryViolations": [],
     "targetGoal": "Help a snail reach shade using stable reused bark or a joined damp moss path.",
-    "summary": "Removed unsupported snail-sand generalisations; leaf/twig instability, three reused bark pieces and a filled moss gap drive action.",
+    "summary": "A tipping leaf and a rolling twig give the child different reasons to try flat bark or damp moss.",
     "rewriteActions": [
-      "Removed unsupported snail-sand generalisations; leaf/twig instability, three reused bark pieces and a filled moss gap drive action.",
-      "Natural compact prose, explicit Next links, story-specific replay and independently audible invitations/decisions replace repetitive forced questions.",
-      "Added 3 scene encounters with distinct clues or reactions and 2 named endings. Recorded the new prompts, reveals and revised story copy."
+      "The first retry asks what can stay flat after the leaf tips. The other asks what can stay still after the twig rolls. The later bark and moss routes remain distinct."
     ],
     "illustrationActions": [
-      "Current scene art and dedicated cover inspected against final prose, anatomy, recurring props and incoming route state; exact accepted bytes are locked by cache identity and the scoped app visual review.",
-      "Checked 6 illustration targets directly on the active scenes. Preserved the scene artwork and matching route state."
+      "Checked the snail slipping on the leaf or retracting its feelers by the twig before it reaches bark or moss."
     ],
     "routeEvidence": {
       "completeRoutes": 4,
       "pageNodes": 12,
-      "method": "Traversed the finite graph to check every path reaches an authored ending through at least one playable encounter. Replay links excluded."
+      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
     },
     "pageEvidence": {
       "pages": 12,
@@ -561,15 +540,15 @@ export const storyQuestPolicyReviews = Object.freeze([
       "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
       "provenance": "src/content/storyQuestNarrationManifest.generated.json",
       "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The new recordings were machine-checked. No human listening or classroom observation is claimed."
+      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
     }
   },
   {
     "id": "story_quest_short_a_sam_pam_01",
-    "sourceFingerprint": "57a5ad15ae48152dc9fe24a73927b4b1e4265fd1f6dd6a30955d20d1f9b8d9a8",
+    "sourceFingerprint": "91693b83cf427a0b09fbaac1aae7be057633586bb97317b57e034f0a39efd50f",
     "status": "approved",
     "reviewer": "Codex editorial and direct visual review",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-12",
     "scores": {
       "character": 3,
       "goal": 4,
@@ -586,26 +565,23 @@ export const storyQuestPolicyReviews = Object.freeze([
     },
     "mandatoryViolations": [],
     "targetGoal": "Move the cat from the map and choose a trip or a picnic at home.",
-    "summary": "Declared the short-a track and exception words; kept grammar natural and cat/map/mat/van/bag states coherent.",
+    "summary": "Pam can pat the cat or Sam can tap the mat. Both actions uncover the map before the child chooses where the cat naps.",
     "rewriteActions": [
-      "Declared the short-a track and exception words; kept grammar natural and cat/map/mat/van/bag states coherent.",
-      "Natural compact prose, explicit Next links, story-specific replay and independently audible invitations/decisions replace repetitive forced questions.",
-      "Added 3 scene encounters with distinct clues or reactions and 2 named endings. Recorded the new prompts, reveals and revised story copy."
+      "Kept the existing short-a manuscript and its exceptions. The Pat and Tap branches retain their different actors and actions."
     ],
     "illustrationActions": [
-      "Current scene art and dedicated cover inspected against final prose, anatomy, recurring props and incoming route state; exact accepted bytes are locked by cache identity and the scoped app visual review.",
-      "Checked 6 illustration targets directly on the active scenes. Preserved the scene artwork and matching route state."
+      "Replaced page-03. Pam’s hand now touches the ginger cat. Sam can reach the uncovered map. The red mat, picnic table and yellow bag match the surrounding sequence."
     ],
     "routeEvidence": {
       "completeRoutes": 4,
       "pageNodes": 9,
-      "method": "Traversed the finite graph to check every path reaches an authored ending through at least one playable encounter. Replay links excluded."
+      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
     },
     "pageEvidence": {
       "pages": 9,
       "images": 9,
       "imageTextMatches": 9,
-      "method": "Existing illustrations retained. Revised moments, endings and action targets checked against the active scene art."
+      "method": "Inspected the replacement for page-03 against the printed action and adjacent pictures. The Tap alternative keeps its existing illustration."
     },
     "audioEvidence": {
       "pages": 9,
@@ -616,15 +592,15 @@ export const storyQuestPolicyReviews = Object.freeze([
       "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
       "provenance": "src/content/storyQuestNarrationManifest.generated.json",
       "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The new recordings were machine-checked. No human listening or classroom observation is claimed."
+      "limitation": "The words and recordings stayed the same. No human listening or classroom observation is claimed."
     }
   },
   {
     "id": "mp_ra_a_01_muddy_splashy_missing_hat",
-    "sourceFingerprint": "a50728aee410a8842cfb06cdb9fc50fdb5bfc4a768f4499131fcacd4cc1914ad",
+    "sourceFingerprint": "81e27317346b0e6322655decbaea3bbd3c83a2c51d02db3cb22a198003b63ea1",
     "status": "approved",
     "reviewer": "Codex editorial and direct visual review",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-12",
     "scores": {
       "character": 4,
       "goal": 4,
@@ -641,20 +617,17 @@ export const storyQuestPolicyReviews = Object.freeze([
     },
     "mandatoryViolations": [],
     "targetGoal": "Recover Clucky's red hat and choose who wears it after the muddy surprise.",
-    "summary": "Removed forced noun possessives and cosmetic decisions; hat identity, muddy reveal and ending wearer stay consistent.",
+    "summary": "The hat reaches Clucky after a search in the mud or the pond. The last choice identifies who wears it.",
     "rewriteActions": [
-      "Removed forced noun possessives and cosmetic decisions; hat identity, muddy reveal and ending wearer stay consistent.",
-      "Natural compact prose, explicit Next links, story-specific replay and independently audible invitations/decisions replace repetitive forced questions.",
-      "Added 3 scene encounters with distinct clues or reactions and 2 named endings. Recorded the new prompts, reveals and revised story copy."
+      "Named Clucky and Muddy in the two labels so the reader can choose a wearer before seeing the final picture."
     ],
     "illustrationActions": [
-      "Current scene art and dedicated cover inspected against final prose, anatomy, recurring props and incoming route state; exact accepted bytes are locked by cache identity and the scoped app visual review.",
-      "Checked 6 illustration targets directly on the active scenes. Preserved the scene artwork and matching route state."
+      "Compared both hat endings with the new labels and checked that Clucky first receives the recovered hat."
     ],
     "routeEvidence": {
       "completeRoutes": 4,
       "pageNodes": 12,
-      "method": "Traversed the finite graph to check every path reaches an authored ending through at least one playable encounter. Replay links excluded."
+      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
     },
     "pageEvidence": {
       "pages": 12,
@@ -671,7 +644,7 @@ export const storyQuestPolicyReviews = Object.freeze([
       "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
       "provenance": "src/content/storyQuestNarrationManifest.generated.json",
       "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The new recordings were machine-checked. No human listening or classroom observation is claimed."
+      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
     }
   },
   {
@@ -731,10 +704,10 @@ export const storyQuestPolicyReviews = Object.freeze([
   },
   {
     "id": "mp_ra_a_03_bouncy_speedy_fast_map",
-    "sourceFingerprint": "c915fbd306fff302912c1a718b8887ed6c786fbe1a07dd4bb59d21471184d520",
+    "sourceFingerprint": "499993f54b871d6b280fb21b2a55a29f69a753c12f9f69992a3f70a44405da57",
     "status": "approved",
     "reviewer": "Codex editorial and direct visual review",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-12",
     "scores": {
       "character": 4,
       "goal": 4,
@@ -751,20 +724,17 @@ export const storyQuestPolicyReviews = Object.freeze([
     },
     "mandatoryViolations": [],
     "targetGoal": "Recover Tiny's wind-blown map and follow its actual landmarks to find him.",
-    "summary": "Locked the diagram's barn/pond/oak geometry and authorship; waiting and recovering the map change the route.",
+    "summary": "The wind carries the map away. A leap or a run recovers it before the friends can look for Tiny.",
     "rewriteActions": [
-      "Locked the diagram's barn/pond/oak geometry and authorship; waiting and recovering the map change the route.",
-      "Natural compact prose, explicit Next links, story-specific replay and independently audible invitations/decisions replace repetitive forced questions.",
-      "Added 3 scene encounters with distinct clues or reactions and 2 named endings. Recorded the new prompts, reveals and revised story copy."
+      "Give Bouncy a spring and Speedy a run and a snap. Each catch finishes before the two friends spread out the paper."
     ],
     "illustrationActions": [
-      "Current scene art and dedicated cover inspected against final prose, anatomy, recurring props and incoming route state; exact accepted bytes are locked by cache identity and the scoped app visual review.",
-      "Checked 6 illustration targets directly on the active scenes. Preserved the scene artwork and matching route state."
+      "Checked the paper in the two recovery scenes and the return to the shared map, barn and tree."
     ],
     "routeEvidence": {
       "completeRoutes": 4,
       "pageNodes": 11,
-      "method": "Traversed the finite graph to check every path reaches an authored ending through at least one playable encounter. Replay links excluded."
+      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
     },
     "pageEvidence": {
       "pages": 11,
@@ -781,15 +751,15 @@ export const storyQuestPolicyReviews = Object.freeze([
       "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
       "provenance": "src/content/storyQuestNarrationManifest.generated.json",
       "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The new recordings were machine-checked. No human listening or classroom observation is claimed."
+      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
     }
   },
   {
     "id": "mp_ra_a_04_brave_tiny_big_little_rescue",
-    "sourceFingerprint": "517bbb68a18a1924e79d0049810b63c13768e60a9bfa37f9fe02b2164cdb9773",
+    "sourceFingerprint": "cbbf691cb064f20308ff2a021c8cd61824115f4ce91ab763a9add885d088e376",
     "status": "approved",
     "reviewer": "Codex editorial and direct visual review",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-12",
     "scores": {
       "character": 4,
       "goal": 4,
@@ -806,20 +776,17 @@ export const storyQuestPolicyReviews = Object.freeze([
     },
     "mandatoryViolations": [],
     "targetGoal": "Recover Clucky's hat using Brave's effort, Tiny's rope or Woolly's help.",
-    "summary": "Separated the rope and Woolly rescue routes; anchored the climb, kept the hat handoffs and two feathers explicit.",
+    "summary": "Woolly can tip the pot or Tiny can drop a rope. Once Clucky has her hat she can thank the helpers in two ways.",
     "rewriteActions": [
-      "Separated the rope and Woolly rescue routes; anchored the climb, kept the hat handoffs and two feathers explicit.",
-      "Natural compact prose, explicit Next links, story-specific replay and independently audible invitations/decisions replace repetitive forced questions.",
-      "Added 3 scene encounters with distinct clues or reactions and 2 named endings. Recorded the new prompts, reveals and revised story copy."
+      "The question names both possibilities before the choice. Two feathers and a turn in the hat lead to different endings."
     ],
     "illustrationActions": [
-      "Current scene art and dedicated cover inspected against final prose, anatomy, recurring props and incoming route state; exact accepted bytes are locked by cache identity and the scoped app visual review.",
-      "Checked 4 illustration targets directly on the active scenes. Preserved the scene artwork and matching route state."
+      "Checked the red hat passing through Tiny to Clucky, then the pair of red feathers or Brave trying the hat."
     ],
     "routeEvidence": {
       "completeRoutes": 4,
       "pageNodes": 12,
-      "method": "Traversed the finite graph to check every path reaches an authored ending through at least one playable encounter. Replay links excluded."
+      "method": "Checked every finite route to its ending in headless Chromium, including the current text, choices, picture and earned ending. Replay links excluded."
     },
     "pageEvidence": {
       "pages": 12,
@@ -836,7 +803,7 @@ export const storyQuestPolicyReviews = Object.freeze([
       "format": "MP3 128 kbps from 24 kHz LINEAR16 source",
       "provenance": "src/content/storyQuestNarrationManifest.generated.json",
       "method": "Exact production Leda clips for current prose, prompts, choices, action reveals and endings are mapped to the current narration manifest. The catalogue passed hash, decoding and signal checks.",
-      "limitation": "The new recordings were machine-checked. No human listening or classroom observation is claimed."
+      "limitation": "The revised recordings received model listening and automated checks. No human listening or classroom observation is claimed."
     }
   }
 ].map(review => Object.freeze(review)));

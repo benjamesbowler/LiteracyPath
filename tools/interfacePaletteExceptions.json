@@ -2065,11 +2065,6 @@
     "reason": "Physical answer-tree plaque edge paint in the game world; not HUD, status or button colour"
   },
   {
-    "file": "src/components/learn/games/games/StarGalleryArcadeGame.jsx",
-    "fingerprint": "b383ee21e4358ae813ffd593c8c176f98e90fbb91058c0442e342601c36b9b07",
-    "reason": "Dark ink painted on the physical answer-tree plaque; not HUD, status or button colour"
-  },
-  {
     "file": "src/components/learn/games/games/starGalleryCanvasWorld.js",
     "fingerprint": "31f0d0a04856e83191a3dd871b941540ebd99efc3e700628a2ffc63d43d2d9af",
     "reason": "Canvas world grass horizon recovery material only; blue controls preserved"

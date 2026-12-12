@@ -19,15 +19,15 @@ const reused = {
 // Question format: prompt, answer, three alternatives, exact sentence indices.
 const drafts = [
  [1,'Muddy and the Ant',['ant','mat'],[
-  'I am Muddy.','An ant is on my mat.','I lift the ant.','The ant is on a leaf.'],[
+  'I am Muddy.','An ant is on my mat.','I lift the ant.','It steps off my hoof onto a leaf.'],[
   ['Who is telling the story?','Muddy',['Splashy','Clucky','Tiny'],[0]],
   ['Where is the ant at first?','On the mat',['On a log','In a cup','In a hat'],[1]],
   ['Where is the ant at the end?','On a leaf',['In the mud','On the mat','In a box'],[3]]]],
  [2,'The Mat Tips',['tips','sits'],[
-  'Muddy sits on a mat.','The mat tips.','Muddy gets off.','The mat is flat.'],[
+  'Muddy sits on a mat.','He slides to the edge.','The mat tips up!','Muddy hops off.','Down goes the mat.'],[
   ['What does Muddy sit on?','A mat',['A log','A box','A rock'],[0]],
-  ['What happens to the mat?','It tips',['It rips','It gets wet','It rolls away'],[1]],
-  ['What does Muddy do when it tips?','Gets off',['Gets a hat','Has a nap','Gets a cup'],[2]]]],
+  ['Why does the mat tip up?','Muddy sits near the edge',['The wind blows','An ant lifts it','Muddy rolls it up'],[1,2]],
+  ['What does Muddy do when it tips?','Hops off',['Gets a hat','Has a nap','Gets a cup'],[3]]]],
  [3,'An Ant in the Tin',['ant','in','tin'],[
   'An ant is in a tin.','Muddy tips the tin.','The ant and Muddy sit on the mat.'],[
   ['What is in the tin?','An ant',['A nut','A leaf','A sock'],[0]],
@@ -39,7 +39,7 @@ const drafts = [
   ['Who has the fan at first?','Speedy',['Muddy','Splashy','Tiny'],[1]],
   ['What helps Muddy get cool?','The fan',['The tin','A hat','A cup'],[2,3]]]],
  [5,'The Log',['on','log'],[
-  'Muddy sits on a log.','The log rolls.','Muddy gets off.','Muddy sits on the mat.'],[
+  'Muddy sits on a log.','The log rolls.','Off he jumps!','Muddy sits on the mat.','This time it stays flat.'],[
   ['What does Muddy sit on first?','A log',['A mat','A box','A wall'],[0]],
   ['Why does Muddy get off the log?','It rolls',['It is wet','It is hot','It is too small'],[1,2]],
   ['Where does Muddy sit at the end?','On the mat',['On the log','In the mud','In a tin'],[3]]]],
@@ -94,12 +94,12 @@ const drafts = [
   ['Who has the whisk at first?','Clucky',['Muddy','Splashy','Tiny'],[2]],
   ['What does Muddy catch?','The whisk',['The pot','An egg','A cup'],[4]]]],
  [22,'The Pink Cup',['pink','sink'],[
-  'Muddy has a pink cup.','Muddy puts it under the tap by the barn.','Why does the sink fill up?','A leaf blocks the hole.','Muddy lifts out the leaf.','The water goes down and the sink is empty.'],[
+  'Muddy fills his pink cup at the barn.','He turns off the tap.','The sink is still full.','A leaf blocks the hole.','Muddy lifts out the leaf.','Down goes the water!','Only the cup is full now.'],[
   ['What colour is the cup?','Pink',['Red','Blue','Green'],[0]],
-  ['Why does the sink fill up?','A leaf blocks the hole',['The cup is too big','The tap is off','The sink has a crack'],[3]],
-  ['What does Muddy do?','Lifts out the leaf',['Adds more water','Gets another cup','Puts in a stick'],[4]]]],
+  ['Why does the water stay in the sink?','A leaf blocks the hole',['The cup is too big','The tap is off','The sink has a crack'],[3]],
+  ['What makes the water go down?','Muddy lifts out the leaf',['Muddy fills the cup','Muddy turns off the tap','Muddy puts in a stick'],[2,4,5]]]],
  [24,'The Picnic Bell',['off','miss','buzz','bell'],[
-  'Muddy hears a buzz by the bell.','“Which bug is it?” asks Muddy.','A bee lands on the bell.','Muddy must ring the bell or his friends may miss lunch.','He waits for the bee to fly off.','Then Muddy rings the bell for lunch.'],[
+  'Muddy reaches for the bell on the branch.','He hears a buzz.','A bee lands on the bell.','What if his friends miss lunch?','He waits for the bee to fly off.','Then he rings the bell.'],[
   ['What makes the buzz?','A bee',['A duck','A hen','A mouse'],[2]],
   ['Where does the bee land?','On the bell',['On a cup','On a hat','On a log'],[2]],
   ['When does Muddy ring the bell?','After the bee flies off',['While the bee is on it','Before the bee lands','Before he hears a buzz'],[4,5]]]],
@@ -109,10 +109,10 @@ const drafts = [
   ['Why does the first stick not work?','It is too short',['It is too wet','It is too heavy','It is bent'],[2]],
   ['What helps Muddy get the hat?','A longer stick',['A smaller cup','A shorter stick','A bigger hat'],[3,4,5]]]],
  [27,'Half for a Friend',['first','friend','half'],[
-  'Muddy has a big apple for his friend Splashy.','First he puts it on a flat log.','The apple rolls into the grass.','Muddy picks it up and washes it.','Clucky cuts it in half.','Muddy and Splashy each eat half by the pond.'],[
+  'Muddy has an apple for his friend Splashy.','First he sets it on a log.','It rolls into the grass.','“There!” calls Clucky.','Muddy picks it up and washes it.','Clucky cuts it in half.','Muddy and Splashy each eat half by the pond.'],[
   ['Who is the apple for?','Splashy',['Clucky','Tiny','Brave'],[0]],
   ['What happens on the log?','The apple rolls off',['The apple breaks','The log falls','The apple gets cut'],[1,2]],
-  ['How much does each friend eat?','Half the apple',['A whole apple','Two apples','No apple'],[5]]]]
+  ['How much does each friend eat?','Half the apple',['A whole apple','Two apples','No apple'],[6]]]]
 ];
 
 // Mark only sound examples present in the exact reused story. Each spelling

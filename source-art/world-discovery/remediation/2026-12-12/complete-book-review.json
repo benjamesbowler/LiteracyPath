@@ -1,0 +1,246 @@
+{
+  "reviewedAt": "2026-12-12",
+  "reviewer": "Codex independent reading review",
+  "method": "Direct comparison of installed art in order against the reference, cover, page text, vocabulary preparation and discussion. Replacement pages also reviewed at reading size.",
+  "books": [
+    {
+      "bookId": "world-discovery-a-06",
+      "reviewedAt": "2026-12-12",
+      "textFingerprint": "fnv1a64:541dfb55766795fe",
+      "sourceBookSha256": "8f76b4fe70bff497c20945ef276fc9dc2075132e87a60f62134e4610987f4ac6",
+      "fullTextPrepAndDiscussionReviewed": true,
+      "allReferencesCoversAndPagesReviewed": true,
+      "supportChanged": false,
+      "changes": [
+        "page-02",
+        "page-04",
+        "page-07"
+      ],
+      "assets": [
+        {
+          "slot": "reference",
+          "path": "source-art/world-discovery/a-06-reference.webp",
+          "sha256": "4117255c2a3266b762282d225b7fd725ece66c7c844fbe2fc77ea65d2a616ec6",
+          "replaced": false
+        },
+        {
+          "slot": "cover",
+          "path": "public/guided-reading/world-discovery/a-06/cover.webp",
+          "sha256": "4c30d138831c50f1b3e598cb332e94c50ffce5292bfa97306415f1d8039f2830",
+          "replaced": false
+        },
+        {
+          "slot": "page-01",
+          "path": "public/guided-reading/world-discovery/a-06/page-01.webp",
+          "sha256": "41d10cdf88a41e91dc36fb1f9a92dbb10100693aef1f37064a7c43d93837ba67",
+          "replaced": false
+        },
+        {
+          "slot": "page-02",
+          "path": "public/guided-reading/world-discovery/a-06/page-02.webp",
+          "sha256": "28367dd48f9c4fe242ae08c4074deeec8b0c5962bb06c71f191d074e0570c9b5",
+          "replaced": true,
+          "observation": "The white half Moon is easy to find above the bench and to the right of the cloud."
+        },
+        {
+          "slot": "page-03",
+          "path": "public/guided-reading/world-discovery/a-06/page-03.webp",
+          "sha256": "971c95eb76c598ca60557c88b4f273f8515252b5e5d91174daf32c2d9291a44c",
+          "replaced": false
+        },
+        {
+          "slot": "page-04",
+          "path": "public/guided-reading/world-discovery/a-06/page-04.webp",
+          "sha256": "3a1a5c7d43b1e431b3ff72ba59c6745e6c0a4fcb9f7ce27a2cd835961bc8e39f",
+          "replaced": true,
+          "observation": "Only a sliver remains at the right edge of the cloud. Zoe looks up from the bench."
+        },
+        {
+          "slot": "page-05",
+          "path": "public/guided-reading/world-discovery/a-06/page-05.webp",
+          "sha256": "9590e7edd2861eb58b64a666ad0e63809f7d0c5d55679788348d5f2995b50846",
+          "replaced": false
+        },
+        {
+          "slot": "page-06",
+          "path": "public/guided-reading/world-discovery/a-06/page-06.webp",
+          "sha256": "b548c45e08b99354f6da43da2f7755718b6c7c22b0780812fc385d4adadff365",
+          "replaced": false
+        },
+        {
+          "slot": "page-07",
+          "path": "public/guided-reading/world-discovery/a-06/page-07.webp",
+          "sha256": "a13c532887214e893737b7d967a816b2ea9853c3eb10c9887b76557bd7fc430e",
+          "replaced": true,
+          "observation": "Zoe points at the same right-lit half Moon. The cloud has passed the Moon."
+        },
+        {
+          "slot": "page-08",
+          "path": "public/guided-reading/world-discovery/a-06/page-08.webp",
+          "sha256": "6648ff57dddffa7fb1240f7221a650b8361f953773d0784634d013e50a10aa62",
+          "replaced": false
+        }
+      ],
+      "openFindings": [],
+      "note": "Across the blue daytime sky the moving cloud first hides and then uncovers a right-lit half Moon. The larger view of the Moon on pages 2 and 7 lets children find it twice. Zoe stays on the same bench in her yellow shirt and purple overalls. A fast return to the bright park and the bench shadow on page 8 supports the discussion."
+    },
+    {
+      "bookId": "world-discovery-a-16",
+      "reviewedAt": "2026-12-12",
+      "textFingerprint": "fnv1a64:15ac4783eb718e0e",
+      "sourceBookSha256": "20a2e9a45792528b3ce7fc343ed30add0b0459be620e1ce912a4356fec6a04a5",
+      "fullTextPrepAndDiscussionReviewed": true,
+      "allReferencesCoversAndPagesReviewed": true,
+      "supportChanged": false,
+      "changes": [
+        "page-04",
+        "page-05",
+        "page-06"
+      ],
+      "assets": [
+        {
+          "slot": "reference",
+          "path": "source-art/world-discovery/a-16-reference.webp",
+          "sha256": "52bcd415aba2be2c815158fb1795db0b53df70bc036f4ae2378e7974193ff2a4",
+          "replaced": false
+        },
+        {
+          "slot": "cover",
+          "path": "public/guided-reading/world-discovery/a-16/cover.webp",
+          "sha256": "bc9945f8cc11155375483953f809b2ed2db54de2ca1b1c451641e474c15cb4c3",
+          "replaced": false
+        },
+        {
+          "slot": "page-01",
+          "path": "public/guided-reading/world-discovery/a-16/page-01.webp",
+          "sha256": "56b2d292cca70c1a500cfe43c444a59626c05654cf1dadc01a15e46212b72d46",
+          "replaced": false
+        },
+        {
+          "slot": "page-02",
+          "path": "public/guided-reading/world-discovery/a-16/page-02.webp",
+          "sha256": "15e79927913fd6aa04b5556a90c8e92e82dcacd7bbe8cb93b5fa90b879b0f466",
+          "replaced": false
+        },
+        {
+          "slot": "page-03",
+          "path": "public/guided-reading/world-discovery/a-16/page-03.webp",
+          "sha256": "40197e1f7500420ace8e3d450b724086296dcbf557b386bdcc8861be232e5fa5",
+          "replaced": false
+        },
+        {
+          "slot": "page-04",
+          "path": "public/guided-reading/world-discovery/a-16/page-04.webp",
+          "sha256": "5ce93310598f97cf1414f381b30a4c2fdd858a5ae384fdf44a42a96af1a2ccb9",
+          "replaced": true,
+          "observation": "A round detail shows the irregular grey rock approaching the blue edge."
+        },
+        {
+          "slot": "page-05",
+          "path": "public/guided-reading/world-discovery/a-16/page-05.webp",
+          "sha256": "e9af150d41f0e57ec20bc3cef71dbe2be361bd72365f20d22788e230358cd7f9",
+          "replaced": true,
+          "observation": "The same rock in the same inset now has a bright leading glow."
+        },
+        {
+          "slot": "page-06",
+          "path": "public/guided-reading/world-discovery/a-16/page-06.webp",
+          "sha256": "b6f8b91e00e9647d7c3d37c22d952639d585e89b727c5eaf8c79096ae5bba13e",
+          "replaced": true,
+          "observation": "A short train of fading fragments replaces the rock high above the surface."
+        },
+        {
+          "slot": "page-07",
+          "path": "public/guided-reading/world-discovery/a-16/page-07.webp",
+          "sha256": "c51f97a3d7cc4da96ba78c12cd0627d1d60efb7ebaf145370a2b2b00e85a6fbf",
+          "replaced": false
+        },
+        {
+          "slot": "page-08",
+          "path": "public/guided-reading/world-discovery/a-16/page-08.webp",
+          "sha256": "26ee5f22d12bd971dfc7de56443babf653b6b702ba75064753c0204e88b59869",
+          "replaced": false
+        }
+      ],
+      "openFindings": [],
+      "note": "The first three pages show the streak against the same hill. All three close-ups now use a circular inset above the curved Earth. The grey rock enters the air, glows and breaks into smaller bright pieces. The distant streak fades on page 7 and the stars remain for the final question."
+    },
+    {
+      "bookId": "world-discovery-c-17",
+      "reviewedAt": "2026-12-12",
+      "textFingerprint": "fnv1a64:6a2122e7a966b9c7",
+      "sourceBookSha256": "90763bf9d67a2079ae548bc5219bbeb49065c533e2754a52ed4cccf95efd5e7d",
+      "fullTextPrepAndDiscussionReviewed": true,
+      "allReferencesCoversAndPagesReviewed": true,
+      "supportChanged": false,
+      "changes": [
+        "page-06"
+      ],
+      "assets": [
+        {
+          "slot": "reference",
+          "path": "source-art/world-discovery/c-17-reference.webp",
+          "sha256": "0d980e0c9edfe2e23c53d7b83a005a1491614abc644e80293eb06c34fd7a16eb",
+          "replaced": false
+        },
+        {
+          "slot": "cover",
+          "path": "public/guided-reading/world-discovery/c-17/cover.webp",
+          "sha256": "acb27d8b9593b0eb0244a69ee7f31e47fcc2881d1dac5ab3381ed1f07ef68368",
+          "replaced": false
+        },
+        {
+          "slot": "page-01",
+          "path": "public/guided-reading/world-discovery/c-17/page-01.webp",
+          "sha256": "07e22fd290fff27eb802cca1162af75d995e77eeacc092b9b0ba506ca7eba5d8",
+          "replaced": false
+        },
+        {
+          "slot": "page-02",
+          "path": "public/guided-reading/world-discovery/c-17/page-02.webp",
+          "sha256": "66e136cc777a258a8623965151b7dcd1130e8c5ced1e543463b9028601feeae2",
+          "replaced": false
+        },
+        {
+          "slot": "page-03",
+          "path": "public/guided-reading/world-discovery/c-17/page-03.webp",
+          "sha256": "94a55f2af3331d024adfdaa450dd8b5a6b7898f70c39ce578a91efb06fe909f3",
+          "replaced": false
+        },
+        {
+          "slot": "page-04",
+          "path": "public/guided-reading/world-discovery/c-17/page-04.webp",
+          "sha256": "61b0ff5f7d58ef22c2548369a73cada6b16439682322ebba4d5bda7326968e60",
+          "replaced": false
+        },
+        {
+          "slot": "page-05",
+          "path": "public/guided-reading/world-discovery/c-17/page-05.webp",
+          "sha256": "6348f9f1e022274d346636d46911ca2b144cff6734aaf0483b53e0b4a21903f5",
+          "replaced": false
+        },
+        {
+          "slot": "page-06",
+          "path": "public/guided-reading/world-discovery/c-17/page-06.webp",
+          "sha256": "8ea543c104ef350a050cbae6c19c524101cd3a6e7f281bc9995f00fcfeee184f",
+          "replaced": true,
+          "observation": "A dark jagged split opens in the closed shell above the stone. Its contents stay hidden."
+        },
+        {
+          "slot": "page-07",
+          "path": "public/guided-reading/world-discovery/c-17/page-07.webp",
+          "sha256": "393f20d6a75c6240ad750560281476554c6ae66bbbe8e6eb2fb3d6654b7f1d78",
+          "replaced": false
+        },
+        {
+          "slot": "page-08",
+          "path": "public/guided-reading/world-discovery/c-17/page-08.webp",
+          "sha256": "29ad75e2ba02b4fd52d444bb499210fb7f2f1e9bd64f9229d9090a6ada66ef20",
+          "replaced": false
+        }
+      ],
+      "openFindings": [],
+      "note": "The otter takes a pale ridged clam and a flat grey stone back through the kelp. It turns on its back and moves the stone onto its chest. Page 5 keeps the shell intact. On page 6 a clear crack splits that same shell over the stone. The two halves separate for the meal on pages 7 and 8. The first and second strikes can now be compared directly."
+    }
+  ]
+}

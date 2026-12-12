@@ -123,3 +123,25 @@ test("discussion uses the visible position while navigating by original illustra
   await page.getByRole("button", { name: "Look again at page 8" }).click();
   await expect(page.getByRole("status", { name: "Reading progress" })).toHaveText(/Page 8 of 9/);
 });
+
+test("identical names remain separate during selection, rescheduling and partial follow-up", async ({ page }) => {
+  test.setTimeout(90000);
+  await page.goto("/tests/release/fixtures/group-plan.html?twins=1");
+  await page.getByRole("button", { name: "Plan this group for Digraphs" }).first().click();
+  const planner = page.locator(".teacher-intervention-planner");
+  await expect(planner.getByLabel("Ali (1)")).toBeChecked();
+  await expect(planner.getByLabel("Ali (2)")).toBeChecked();
+  const teaching = planner.getByLabel("Teaching date");
+  const check = planner.getByLabel("Check after teaching");
+  await teaching.fill("2098-12-28");
+  await expect(check).toHaveValue("2099-01-04");
+  await check.fill("2099-01-12");
+  await teaching.fill("2099-01-02");
+  await expect(check).toHaveValue("2099-01-12");
+  await planner.getByText("Save support plan").click();
+  const card = page.locator(".teacher-intervention-card").first();
+  await card.getByText("Mark as taught").click();
+  await expect(card).toContainText(/Ali \(1\) · Before 3\/10 .*After 8\/10/);
+  await expect(card.getByRole("listitem").filter({hasText:"Ali (2)"})).not.toContainText("8/10");
+  await expect(card.getByText("Prepare independent check (4)")).toBeVisible();
+});

@@ -187,11 +187,31 @@ for(const viewport of [{width:1920,height:1080},{width:1024,height:768}])test(`q
 
 test('Present uses the child app palette and original Muddy, Chompy and Pip art',async({page})=>{
  for(const [cycle,character] of [['cycle-9','muddy'],['cycle-10','chompy'],['cycle-19','pip']]){
-  const deck=await deckPage(page,cycle,'monday');const active=await jump(page,deck,'p-letter-slide');
+  const deck=await deckPage(page,cycle,'monday');const active=await jump(page,deck,cycle==='cycle-19'?'p-long-vowel-focus':'p-letter-slide');
   await expect(page.locator('#stage')).toHaveCSS('background-color','rgb(247, 248, 250)');
   await expect(active.locator('.p-audio').first()).toHaveCSS('background-color','rgb(52, 84, 200)');
   const art=active.locator('.p-pal');await expect(art).toHaveAttribute('src',new RegExp(`/characters/${character}/pose-ready\\.webp(?:\\?v=[a-f0-9]+)?$`));
   expect(await art.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
   await page.screenshot({path:`${artifacts}/regression/blue-${character}.png`});
  }
+});
+
+test('Next and Back keep priority rounds in order and the teacher can still choose an extra', async ({page})=>{
+ const deck=await deckPage(page,'cycle-24','tuesday');
+ const slides=deck.manifest.slides;
+ const extra=slides.findIndex(item=>item.priority==='extra');
+ expect(extra).toBeGreaterThan(0);
+ const after=slides.findIndex((item,i)=>i>extra&&item.priority==='core');
+ const select=async i=>{
+  await page.locator('#overview-toggle').click();
+  await page.locator('[data-go-slide="'+i+'"]').click();
+  await expect(page.locator('.slide').nth(i)).toHaveClass(/active/);
+ };
+ await select(extra-1);
+ await page.locator('#next').click();
+ await expect(page.locator('.slide').nth(after)).toHaveClass(/active/);
+ await page.keyboard.press('ArrowLeft');
+ await expect(page.locator('.slide').nth(extra-1)).toHaveClass(/active/);
+ await select(extra);
+ await expect(page.locator('.slide.active')).toHaveAttribute('data-lesson-priority','extra');
 });

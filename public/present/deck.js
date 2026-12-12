@@ -576,7 +576,7 @@
     if(target.closest('[data-audio-unavailable]')){stopAudio();mediaState='unavailable';audioStatus.textContent='This exact recording is unavailable. Your teacher models the private spoken prompt; replay has not delivered it.';publishStatus();return true;}
     if(target.closest('[data-image-retry]')){repairImage(slide,false);return true;}
     if(target.closest('[data-image-model]')){repairImage(slide,true);return true;}
-    if(target.closest('[data-image-skip]')){show(idx+1);return true;}
+    if(target.closest('[data-image-skip]')){show(adjacent(1));return true;}
     let build=target.closest('.p-build');
     if (target.closest('[data-build-cover]')) { setBuildPreview(build, false, true); return true; }
     if (target.closest('[data-build-revisit]')) { setBuildPreview(build, true, true); return true; }
@@ -621,6 +621,12 @@
     button.addEventListener('click', function () { show(entry.index); });
     document.getElementById('rail-sections').appendChild(button); return button;
   });
+  // Explicit slide selections can open any practice round.
+  function adjacent(direction) {
+    var n = idx + direction;
+    while (n > 0 && n < slides.length - 1 && slides[n].dataset.lessonPriority === 'extra') n += direction;
+    return n;
+  }
   function show(index, force) {
     index = Math.max(0, Math.min(slides.length - 1, Math.trunc(index)));
     if (!Number.isFinite(index) || (!force && index === idx)) return;
@@ -812,8 +818,8 @@
       return;
     }
     if ((event.key === 'Enter' || event.key === ' ') && event.target.closest('button, a')) return;
-    if (event.key === 'ArrowRight' || event.key === ' ' || event.key === 'PageDown') { event.preventDefault(); show(idx + 1); }
-    else if (event.key === 'ArrowLeft' || event.key === 'PageUp') { event.preventDefault(); show(idx - 1); }
+    if (event.key === 'ArrowRight' || event.key === ' ' || event.key === 'PageDown') { event.preventDefault(); show(adjacent(1)); }
+    else if (event.key === 'ArrowLeft' || event.key === 'PageUp') { event.preventDefault(); show(adjacent(-1)); }
     else if (event.key === 'Home') { event.preventDefault(); show(0); }
     else if (event.key === 'End') { event.preventDefault(); show(slides.length - 1); }
     else if (key === 'f') { event.preventDefault(); toggleFs(); }
@@ -852,8 +858,8 @@
     var audio = target.closest('[data-play]'); if (audio) { cancelModel(); playAudio(audio.dataset.play); return; }
     var jump = target.closest('[data-go-slide]'); if (jump) { closeOverview(); show(Number(jump.dataset.goSlide)); }
   });
-  document.getElementById('prev').addEventListener('click', function () { show(idx - 1); });
-  document.getElementById('next').addEventListener('click', function () { show(idx + 1); });
+  document.getElementById('prev').addEventListener('click', function () { show(adjacent(-1)); });
+  document.getElementById('next').addEventListener('click', function () { show(adjacent(1)); });
   document.getElementById('overview-toggle').addEventListener('click', openOverview);
   document.getElementById('overview-close').addEventListener('click', closeOverview);
   document.getElementById('blank-toggle').addEventListener('click', toggleBlank);
@@ -877,7 +883,7 @@
     if(message.type==='lp-present-show'&&typeof message.index==='number'){show(message.index);return;}
     if(message.type!=='lp-present-command')return;
     var command=message.command,value=message.value;
-    if(command==='next')show(idx+1);else if(command==='prev')show(idx-1);else if(command==='show')show(Number(value));
+    if(command==='next')show(adjacent(1));else if(command==='prev')show(adjacent(-1));else if(command==='show')show(Number(value));
     else if(command==='reveal'){slides[idx].classList.toggle('revealed');syncReveal(slides[idx]);}
     else if(command==='blank')toggleBlank();else if(command==='stop-audio'){stopAudio();cancelModel();}
     else if(command==='resume')resumeLesson();

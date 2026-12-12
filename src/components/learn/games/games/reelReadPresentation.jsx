@@ -31,6 +31,7 @@ function FishingLineMeter({hud,inline=false}) {
 export default function ReelReadPresentation({ difficulty='easy', sessionSeed=0, journey=null, startLevel=0, progressScopeKey,
   isSoundEnabled=true,onScoreUpdate,onProgressUpdate,onCheckpoint,onComplete,onEngineReady,onSessionStart }) {
   const mount=useRef(null),engine=useRef(null),sound=useRef(isSoundEnabled),choices=useRef(new Map());
+  const [showList,setShowList]=useState(false);
   const [hud,setHud]=useState(null),[delivery,setDelivery]=useState(null);
   const callbacks=useRef({onScoreUpdate,onProgressUpdate,onCheckpoint,onComplete,onEngineReady,onSessionStart});
   useEffect(()=>{callbacks.current={onScoreUpdate,onProgressUpdate,onCheckpoint,onComplete,onEngineReady,onSessionStart};},
@@ -79,6 +80,15 @@ export default function ReelReadPresentation({ difficulty='easy', sessionSeed=0,
         ref={element=>{if(element)choices.current.set(row.id,element);else choices.current.delete(row.id);}}
         className="rr-fish-control" data-reel-fish={row.id} aria-label={`Steer and cast toward ${row.word}`}
         onClick={event=>{engine.current?.aimFish(row.id,event.detail?'pointer':'assistive');focusPlay();}}/>)}</div>
+      {!hud.fighting && !hud.celebrating && <>
+        <button type="button" className="rr-list-toggle" aria-expanded={showList}
+          onClick={()=>setShowList(open=>!open)}>Fish list</button>
+        {showList && <div className="rr-fish-list" role="group" aria-label="Choose from still word cards">
+          {hud.choices.map(row=><button key={row.id} type="button" onClick={()=>{
+            engine.current?.aimFish(row.id,'assistive'); setShowList(false); focusPlay();
+          }}>{row.word}</button>)}
+        </div>}
+      </>}
       <div className="rr-feedback" role="status">{hud.coach||'Steer. Cast. Hold Reel; let go to ease.'}</div>
       <div className="rr-steer" role="group" aria-label="Boat steering">
         <FishingControl action="left" label="Steer boat left" onHold={onHold} onTap={onTap} onRelease={focusPlay}>‹</FishingControl>

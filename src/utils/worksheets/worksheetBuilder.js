@@ -929,7 +929,12 @@ function longVowelPatternPage(lesson, page) {
     case 4:
       return `${spellingSentenceChoices(LONG_VOWEL_SENTENCES[lesson.vowel], "pattern-sentence", `vowel-sentence-${page}`)}${wordFluencyBlock(patterns, page)}`;
     default:
-      return `${wordFluencyBlock(patterns, page)}${copyWordsBlock(patterns.slice(-3).map(pattern => pattern.yes.at(-1)), page, "Read each word, cover it and write it. Uncover it to check.")}`;
+      return `${wordFluencyBlock(patterns, page)}
+        <div class="ws-wordstrip ws-memory-words">${patterns.slice(-3).map(pattern => `<span class="ws-chip">${esc(pattern.yes.at(-1))}</span>`).join('')}</div>
+        ${foldForRecall("Ask an adult to say the words in the last row.")}
+        <div class="ws-block" data-task-kind="spelling-review" data-task-id="spelling-review-${page}">
+          <div class="ws-block-title small ws-instruction">Write one word on each line. Unfold to check.</div>
+          ${patterns.slice(-3).map(pattern => `<div data-answer="${esc(pattern.yes.at(-1))}">${traceLines(1)}</div>`).join('')}</div>`;
   }
 }
 
@@ -1232,7 +1237,7 @@ function cutAndSortPage(cycle, page) {
     </div>
     <div class="ws-block" data-task-kind="cut-sort-mats" data-task-id="cut-sort-mats-${page}" data-answer="${esc(spec.labels.join("|"))}">
       <div class="ws-block-title small ws-instruction">Sort the cards. ${esc(SORT_FINISHES[page % SORT_FINISHES.length])}</div>
-      <div class="ws-sort-mats">${spec.labels.map(label => `<div><b>${esc(label)}</b></div>`).join("")}</div>
+      <div class="ws-sort-mats">${spec.labels.map(label => `<div><b>${esc(label)}</b><span aria-hidden="true" class="ws-places"><i></i><i></i><i></i><i></i></span></div>`).join("")}</div>
     </div>`;
 }
 
@@ -1419,16 +1424,34 @@ function wordTracingPage(cycle, page) {
   </div>`;
 }
 
+function foldForRecall(direction) {
+  return `<div class="ws-fold">Ask an adult to fold the top back here.</div>
+    <p class="ws-recall-cue">${esc(direction)}</p>`;
+}
+
 function sentenceBuilderPage(cycle, page) {
   // An adult reads the sentence model: this is composition/transcription
   // practice, never a claim that every word in the model is independently decodable.
   const words = rotate(cumulativeSightWords(cycle).filter(w => HFW_SENTENCES[w]), page);
   const selected = words.slice(0, 2);
+  if (page === 5) {
+    const models = selected.map((word, i) =>
+      `<div class="ws-sentence-model">${i + 1}. ${markedSentence(word)}</div>`).join('');
+    const spaces = selected.map((word, i) => {
+      const target = sentenceTargetWord(word);
+      return `<div class="ws-block" data-task-kind="sight-word-recall" data-task-id="sentence-builder-5-${i}" data-answer="${esc(target)}" data-independent-word="${esc(target)}">
+        <div class="ws-block-title small ws-instruction">${i + 1}. Write just the word you hear.</div>
+        ${traceLines(1)}</div>`;
+    }).join('');
+    return `<div class="ws-block-title small">Read together. Point to each underlined word.</div>${models}
+      ${foldForRecall("Ask an adult to say each underlined word.")}
+      ${spaces}<p class="ws-open-response">Say a new sentence. Ask your adult to write it for you.</p>${traceLines(1)}`;
+  }
   return selected.map((word, index) => {
     const sentence = sentenceText(word);
     const tiles = sentence.split(' ');
     return `<div class="ws-block" data-task-kind="sentence-construction" data-task-id="sentence-builder-${page}-${index}" data-answer="${esc(sentence)}">
-      <div class="ws-block-title small ws-instruction">${['Read with an adult. Trace the sentence.', 'Read with an adult. Copy the sentence.', 'Read with an adult. Number the words in order.', 'Read with an adult. Order the words. Write the sentence.', 'Read with an adult. Write a new sentence using the bold word.', 'Ask an adult to read. Cover the model. Write the sentence.'][page]}</div>
+      <div class="ws-block-title small ws-instruction">${['Read with an adult. Trace the sentence.', 'Read with an adult. Copy the sentence.', 'Read with an adult. Number the words in order.', 'Read with an adult. Order the words. Write the sentence.', 'Read with an adult. Write a new sentence using the bold word.'][page]}</div>
       ${page === 0 ? `<div class="ws-trace ws-sentence-model">${esc(sentence)}</div>` : page === 2 || page === 3 ? `<div class="ws-sentence-tiles">${rotate(tiles, 1 + index).map(tile => `<span>${esc(tile)}<small>□</small></span>`).join('')}</div>` : `<div class="ws-sentence-model">${markedSentence(word)}</div>`}
       ${page === 2 ? exampleBlock(`Start with <b>${esc(tiles[0])}</b>. It has the capital letter.`) : ''}${traceLines(2)}
       ${page === 4 ? '<p class="ws-open-response">Your own idea can be different from the model.</p>' : ''}
@@ -1561,9 +1584,16 @@ const WS_STYLES = `
   .ws-cut-grid, .ws-matching-cards { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px dashed #475569; border-left: 2px dashed #475569; }
   .ws-cut-grid > span, .ws-matching-cards > span { min-height: 29mm; padding: 8px; border-right: 2px dashed #475569; border-bottom: 2px dashed #475569; display: grid; place-items: center; position: relative; font-size: 28px; font-weight: 700; text-align: center; }
   .ws-cut-grid small, .ws-matching-cards small { position: absolute; right: 4px; bottom: 2px; color: #64748b; font: 10px Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.08em; }
+  .ws-fold { border-top: 2px dashed #475569; margin: 8mm 0 3mm; padding-top: 2mm; font-weight: bold; text-align: center; }
+  .ws-recall-cue { font-size: 14pt; margin: 2mm 0; }
+  .ws-memory-words { margin: 4mm 0; }
+  .ws-cut-grid { grid-template-columns: repeat(4, minmax(0,1fr)); width: 80%; margin: auto; }
+  .ws-cut-grid > span { min-height: 23mm; padding: 3px; font-size: 22px; }
   .ws-sort-mats { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; }
-  .ws-sort-mats > div { min-height: 55mm; padding: 10px; border: 2px solid #64748b; border-radius: 10px; text-align: center; }
+  .ws-sort-mats > div { min-height: 64mm; padding: 6px; border: 2px solid #64748b; border-radius: 10px; text-align: center; }
   .ws-sort-mats b { font-size: 19px; }
+  .ws-places { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm; margin-top: 2mm; }
+  .ws-places i { display: block; height: 27mm; border: 1px dotted #94a3b8; }
   .ws-fold-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .ws-fold-steps span { flex: 1; padding: 8px 10px; border: 1.5px solid #64748b; border-radius: 8px; text-align: center; }
   .ws-mini-book { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); border: 2px solid #334155; }
@@ -1638,6 +1668,7 @@ const WS_STYLES = `
   .ws-drawing-space span { font-size: 14pt; color: #475569; }
   .ws-writing-model { font-size: 32pt; }
   .ws-writing-checks { display: flex; justify-content: space-between; gap: 3mm; margin-top: 3mm; font-size: 14pt; }
+  .ws-sentence-model b { text-decoration: underline; text-underline-offset: 3px; }
   .ws-sentence-model { font-size: 20pt; line-height: 1.6; margin: 3mm 0; }
   .ws-sentence-tiles { display: flex; flex-wrap: wrap; gap: 2mm; margin: 3mm 0; }
   .ws-sentence-tiles span { display: flex; flex-direction: column; align-items: center; gap: 1mm; border: 1.5px dashed #64748b; border-radius: 2mm; padding: 1mm 3mm; font-size: 18pt; }

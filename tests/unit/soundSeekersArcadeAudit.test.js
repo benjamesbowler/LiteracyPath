@@ -171,7 +171,8 @@ test("Sentence Express keeps its current cue beside the choices and names both r
     source("src/styles/sentence-express.css")
   ]);
   assert.match(express, /className="sx-objective" data-child-instruction/);
-  assert.match(express, /className="sx-target">\{targetSentence\}/);
+  assert.match(express, /className="sx-target">\{task === "build" && coveredModel === train\.id \? "Build it from memory\." : targetSentence\}/);
+  assert.match(express, /aria-label=\{coveredModel === train\.id \? "Show sentence" : "Cover sentence"\}/);
   assert.match(express, /aria-label=\{isSoundEnabled \? "Hear the sentence again" : "Sentence replay unavailable while sound is off"\}/);
   assert.match(express, /"Instruction replay unavailable while sound is off" : "Hear the instruction again"/);
   assert.match(express, /className="sx-taskbar"[\s\S]*className="sx-workbench"/);

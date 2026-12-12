@@ -87,3 +87,6 @@
 .word-climb[data-crossing]:not([data-crossing=""]) .wc-feedback { visibility:hidden; }
 @media(min-width:768px) and (min-height:421px) { .wc-cross-controls button { min-height:72px; min-width:104px; font-size:16px; } }
 @media(max-height:420px) { .wc-cross-controls button { font-size:12px; padding:3px 8px; } }
+
+.wc-next-words .wc-ledge-preview { gap: 8px; }
+.wc-ledge-preview strong { flex: 1; padding: 3px 6px; text-align: center; border-radius: 8px; box-shadow: inset 0 -3px #c8a775; background: #fff4d9; }

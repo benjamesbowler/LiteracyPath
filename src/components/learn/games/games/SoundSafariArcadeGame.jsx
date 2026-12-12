@@ -704,7 +704,10 @@ function drawFieldGuide(ctx, task, theme, w, h, showNeeded, coach = "") {
   const label = "Build the word";
   const caption = h < 360 && coach ? coach : showNeeded ? `Hint: ${phonicsTargetHint(task.item.word, task.attempts)}` : "";
   const picture = task.picture;
-  if (picture?.complete && picture.naturalWidth) ctx.drawImage(picture, box.x + 6, box.y + 5, 48, 48);
+  if (picture?.complete && picture.naturalWidth) {
+    const size = Math.min(80, box.h + 6);
+    ctx.drawImage(picture, box.x + 3, box.y + (box.h - size) / 2, size, size);
+  }
   const textX = box.x + 62 + (box.w - 126) / 2;
   plateText(ctx, label, textX, box.y + (caption ? 20 : 28), box.w - 126, 22, 14);
   if (caption) plateText(ctx, caption, textX, box.y + 43, box.w - 126, 16, 12);
@@ -940,7 +943,6 @@ function drawCritter(ctx, critter, theme, time, world, sprite, renderProfile, au
   const footY = center.y + r * (0.72 + depth * 0.08);
   const spriteMaxH = r * (2.42 + depth * 0.62);
   const spriteMaxW = spriteMaxH * 1.14;
-  const plateTextValue = String(critter.label);
   const plateW = critter.plateWidth || 140;
   const plateH = 56;
   const plateY = footY - clamp(r * 0.04, 3, 8);
@@ -1015,7 +1017,6 @@ function drawCritter(ctx, critter, theme, time, world, sprite, renderProfile, au
     ctx.restore();
   }
 
-  drawSoundPlaque(ctx, plateTextValue, center.x - plateW / 2, plateY, plateW, plateH, theme, isNeeded, time);
 
   ctx.restore();
 }
@@ -1079,7 +1080,6 @@ function drawSafari(ctx, state, config, theme, images, w, h, blenderWorld, reduc
   if (!state.backgroundReady) drawWorldGeometry(ctx, state, theme, w, h, "front");
   const campSize = Math.min(175, h * .25);
   blenderWorld?.draw(ctx, w - campSize * 1.04, h * .96 - campSize, campSize, campSize, state.time, { reducedMotion: reduceMotion, paused: state.paused, opacity: .87 });
-  drawFieldGuide(ctx, task, theme, w, h, showHint, state.coachT ? state.coachText : "");
   const palSprite = images.pals[state.level?.world] || images.pals.meadow;
   // Accepted creatures travel beneath the live choice/label layers. Their
   // illustration can never conceal a required sound or own another catch.
@@ -1110,7 +1110,6 @@ function drawSafari(ctx, state, config, theme, images, w, h, blenderWorld, reduc
     );
   }
   for (const burst of state.bursts) drawCaptureBurst(ctx, burst);
-  drawSoundSlots(ctx, task, theme, w, h);
   const world = state.level?.world || "meadow";
   const netRadius = 98 * clamp(Math.min(w, h) * .0005, .29, .4);
   if (!authoredView?.drawOperatorAndNet(ctx, world, state, w, h, netRadius)) {
@@ -1118,6 +1117,15 @@ function drawSafari(ctx, state, config, theme, images, w, h, blenderWorld, reduc
     drawNet(ctx, state, theme, w, h, images.net);
   }
 
+  // The net can reach every insect without obscuring the choice labels,
+  // the name cue or sounds the child has already placed.
+  for (const critter of state.critters) {
+    if (critter.hidden || !critter.labelBox) continue;
+    const { x, y, w: width, h: height } = critter.labelBox;
+    drawSoundPlaque(ctx, String(critter.label), x, y, width, height, theme, false, state.time);
+  }
+  drawSoundSlots(ctx, task, theme, w, h);
+  drawFieldGuide(ctx, task, theme, w, h, showHint, state.coachT ? state.coachText : "");
   if (state.judgementT > 0) {
     const p = clamp(state.judgementT / 0.72, 0, 1);
     const color = state.judgement === "CAUGHT" ? theme.accent : "#ff9aa8";
@@ -1541,7 +1549,7 @@ function startSoundSafariArcadeGame(mount, options) {
       hit.critter.scareT = 0.7;
       hit.critter.vx += (hit.center.x >= x ? 1 : -1) * 60;
       hit.critter.vy += (hit.center.y >= y ? 1 : -1) * 34;
-      setCoach(task.attempts >= 2 ? `Need ${needed} before ${hit.critter.label}` : `You caught ${hit.critter.label}. Listen again.`);
+      setCoach(task.attempts >= 2 ? `Need ${needed} before ${hit.critter.label}` : `You caught ${hit.critter.label}. Try again.`);
       sfx(playSoftBuzz);
       const selectedSoundKey = soundSafariChoiceSoundKey(round, task.index, hit.critter.label);
       const selectedSlot = task.index, selectedAttempt = task.attempts;

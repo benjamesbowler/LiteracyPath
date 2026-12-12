@@ -623,7 +623,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "The water flows down the hill.\nIt follows the river to the sea.",
+        "text": "Start at the sea.\nCan you find the little stream?",
         "imageBrief": "An illustrative natural watershed in daylight, viewed along one consistent connected route; pale rocky hills upstream, a green valley with one bridge, a broad river mouth and blue sea downstream. A high view shows the complete route: source hill stream, joining river, bridge, widening mouth and sea in their established order. Exact state: All earlier landmarks connected in one downhill geography; no new destination.",
         "imageAlt": "A high view shows the complete route: source hill stream, joining river, bridge, widening mouth and sea in their established order.",
         "pageDescription": "A high view shows the complete route: source hill stream, joining river, bridge, widening mouth and sea in their established order.",
@@ -638,11 +638,11 @@
       },
       "visual": {
         "page": 8,
-        "prompt": "Use your finger to follow the water to the sea.",
-        "lookFor": "The connected stream, river, bridge and sea; no disconnected channels."
+        "prompt": "Now follow the water from the hill. Where does it go after the bridge?",
+        "lookFor": "The stream joins the river, which flows under the stone bridge and out to sea."
       }
     },
-    "levelRationale": "B uses concrete location words, small sentence-frame changes and a simple continuous journey. The final familiar-word phrase makes the visible connection explicit without a watershed terminology burden.",
+    "levelRationale": "B uses concrete place words and one continuous journey. A final question asks the reader to find the stream again in a wider view.",
     "languagePrep": [
       {
         "word": "stream",

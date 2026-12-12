@@ -13,6 +13,28 @@ The [Reporting Bible](../reporting/REPORTING_BIBLE.md),
 surface. [The former literacy practice guide](MAP_PREPARATION.md) retains the
 source and evidence contracts for historical learning and rehearsal records.
 
+## Returning to an area in V17
+
+New sessions use V17 when the server confirms a complete publication. The
+client checks V16 and then V15 when V17 is unavailable. Retries retain the
+version saved at preparation. Apply the schema and catalogue in that order
+only on an authorised database. The two generators are
+`tools/generateLiteracyMockV17Schema.mjs` and `tools/generateLiteracyMockV17Catalogue.mjs`.
+Both support `--check`. The runtime pack comes from `tools/generateLiteracyMockRuntime.mjs`.
+
+Twelve original passages offer alternate cause, sequence and inference
+tasks in the two highest reading and listening bands. The same story shares
+one exposure identity across modes. After two theme items, prefer a fresh
+alternative at the requested band. A theme item remains possible if an
+alternative would leave the route without enough independent tasks.
+The final-sound question about a tail keeps its original snapshot through V16.
+The Skills source history preserves the exact published record. V17 explicitly
+selects the clearer picture. Compare the complete earlier catalogue hashes in
+`literacyMockAreaPacedSql.test.js` before accepting a new inheritance delta.
+
+The clips use the local Kokoro af_heart voice. The authoring source is
+`src/data/literacyMockV17.js` and the renderer uses `--stories`.
+
 ## Evidence-paced mixed assessments — V16
 
 New mixed tests can use V16 after the complete publication and teacher

@@ -1,3 +1,4 @@
+import { wordMatchExample } from "./wordMatchExamples.js";
 import { useRef, useState } from "react";
 import { ArcadePracticeGame } from "./ArcadePracticeGame.jsx";
 import { CAST } from "../../../../features/soundSeekers/v3/content/cast.js";
@@ -16,7 +17,7 @@ export function WoodlandMemoryStage({ state, round = 0, setRound, isSoundEnabled
   const [boardIndex, setBoardIndex] = useState(() => resume?.boardIndex ?? Math.min(round, state.boards.length - 1));
   const [selected, setSelected] = useState(resume?.selected || []);
   const [matchedIds, setMatchedIds] = useState(() => resume?.matchedIds || state.boards.slice(0, round).flat().map(card => card.id));
-  const [message, setMessage] = useState("Turn over two cards. Find the same word.");
+  const [message, setMessage] = useState(resume?.message || "Turn over two cards. Find the same word.");
   const [lastWord, setLastWord] = useState(resume?.lastWord || "");
   const selectedRef = useRef(resume?.selected || []);
   const matchedRef = useRef(new Set(matchedIds));
@@ -79,7 +80,8 @@ export function WoodlandMemoryStage({ state, round = 0, setRound, isSoundEnabled
     addScore(12);
     const nextCorrect = matchedRef.current.size / 2;
     setCorrect(nextCorrect);
-    setMessage(`${card.word} and ${card.word} match! A lantern is lit.`);
+    const phrase = wordMatchExample(card.word, (state.startBoard || 0) + boardIndex);
+    setMessage(phrase ? `A match! Read “${phrase}” together.` : `${card.word} and ${card.word} match! A lantern is lit.`);
     if (cards.every(item => matchedRef.current.has(item.id))) {
       lockedRef.current = true;
       holdResult(() => advanceBoard(nextCorrect), LEARNING_PACE.word,
@@ -87,7 +89,7 @@ export function WoodlandMemoryStage({ state, round = 0, setRound, isSoundEnabled
     }
   }
 
-  useStageSnapshot(() => ({ boardIndex, selected, matchedIds, lastWord, attempts: [...attemptsRef.current] }), onSnapshot);
+  useStageSnapshot(() => ({ boardIndex, selected, matchedIds, lastWord, message, attempts: [...attemptsRef.current] }), onSnapshot);
   const restoredComplete = resume?.matchedIds && cards.every(card => resume.matchedIds.includes(card.id));
   useResumeTransition(restoredComplete || resume?.selected?.length === 2, () => {
     if (restoredComplete) advanceBoard(correct);

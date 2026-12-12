@@ -11,7 +11,7 @@ import { PROGRESS_CHECK_INSTRUCTIONS } from "../src/data/progressCheckInstructio
 import { progressAudioCues, progressCheckAudioPath } from "../src/utils/progressCheckAudio.js";
 import { loadLiteracyPracticeExtensions } from "../src/data/literacyPracticeExtensions.js";
 import { loadLiteracyMockRuntimeBank } from "../src/data/literacyMockRuntimeBank.js";
-import { LITERACY_MOCK_ADAPTIVE_VERSION, LITERACY_MOCK_PACED_VERSION } from "../src/policy/literacyMockVersions.js";
+import { LITERACY_MOCK_ADAPTIVE_VERSION, LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_AREA_PACED_VERSION } from "../src/policy/literacyMockVersions.js";
 import { loadLiteracyMockBank } from "../src/data/literacyMockBank.js";
 import { loadLiteracyReferenceBank } from "../src/data/literacyReferenceBank.js";
 import { loadLiteracyInteractionBank } from "../src/data/literacyInteractionBank.js";
@@ -73,7 +73,7 @@ const progressCues = literacyOnly || mockOnly || interactionOnly ? [] : [...PROG
 const literacyCues = progressOnly || mockOnly || interactionOnly ? [] : literacyPracticeRequiredAudioCues(await loadLiteracyPracticeExtensions());
 const mockCues = progressOnly || literacyOnly || interactionOnly ? [] : (await loadLiteracyMockBank({ includeUnavailable: true })).flatMap(item => item.requiredAudioCues);
 const mixedCues = progressOnly || literacyOnly || interactionOnly ? [] :
-  (await Promise.all([LITERACY_MOCK_ADAPTIVE_VERSION, LITERACY_MOCK_PACED_VERSION]
+  (await Promise.all([LITERACY_MOCK_ADAPTIVE_VERSION, LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_AREA_PACED_VERSION]
     .map(contentVersion => loadLiteracyMockRuntimeBank({ contentVersion, mixed: true }))))
     .flatMap(bank => bank.flatMap(item => item.requiredAudioCues));
 // A single transient can pass the peak gate even when an entire spoken direction is inaudible.

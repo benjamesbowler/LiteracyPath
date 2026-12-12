@@ -3,7 +3,7 @@ import { AdventureGame } from "./AdventureGame.jsx";
 import { CAST } from "../../../../features/soundSeekers/v3/content/cast.js";
 import { WordPicture, PhonicsTargetHint } from "./PhonicsPlayShared.jsx";
 import { useRecordedPracticeCue } from "../shared/useRecordedPracticeCue.js";
-import { buildFactoryOuting } from "./sentenceWorkshopModel.js";
+import { buildFactoryOuting, factoryRetryFeedback, factoryChoiceRule } from "./sentenceWorkshopModel.js";
 import { factoryParcelDelivery } from "./factoryParcelDelivery.js";
 import "./phonics-sentence-worlds.css";
 
@@ -38,7 +38,7 @@ function SoundFactoryStage({ sort, state, isSoundEnabled }) {
   // Completion needs no second Feed/Deliver action or running animation clock.
   useEffect(() => { if (arrivalReady && !paused) finish(); }, [arrivalReady, paused, finish]);
   const wrongBin = retry.index === state.index ? retry.bin : "";
-  const feedback = correct ? `${item.word} starts with ${item.bin}. Parcel sorted!` : wrongBin ? "Listen again. Which starting sound do you hear?" : "Listen to the word. Tap its starting sound.";
+  const feedback = correct ? `${item.word} starts with ${item.bin}. Parcel sorted!` : wrongBin ? factoryRetryFeedback(item.word, item.bin, wrongBin) : factoryChoiceRule(bins);
   function choose(bin) {
     state.sortItem(bin);
     if (bin !== item.bin) {
@@ -49,11 +49,11 @@ function SoundFactoryStage({ sort, state, isSoundEnabled }) {
     }
   }
   return <section className={`psw-game psw-factory${state.paused ? " is-paused" : ""}`} data-aw-mode="sort" data-aw-index={state.index} data-belt-phase={state.motion.phase} aria-label="Sound Sort Factory">
-    <header className="psw-hud"><div><strong>Sort by the starting sound</strong><span>{unavailable ? "Tap Hear to try the voice again." : "Listen, then choose a chute."}</span></div><span className="psw-progress">Parcel {state.index + 1}/{sort.items.length}</span><button type="button" className="psw-replay" aria-label="Hear the word" disabled={!canHear || state.paused} onClick={() => state.ownReplay(replay())}>♪<span>Hear</span></button></header>
+    <header className="psw-hud"><div><strong>Find the first letters</strong><span>{canHear && !unavailable ? "Listen, then choose a chute." : "Name the picture. Choose a chute."}</span></div><span className="psw-progress">Parcel {state.index + 1}/{sort.items.length}</span><button type="button" className="psw-replay" aria-label="Hear the word" disabled={!canHear || state.paused} onClick={() => state.ownReplay(replay())}>♪<span>Hear</span></button></header>
     <div className="psw-factory-floor">
       <img className="psw-factory-guide" src={CAST.chompy.sprite} alt="Chompy" draggable="false" />
       <div className="psw-parcel-belt" aria-hidden="true"><span /><span /><span /><span /><span /></div>
-      <div className="psw-parcel-anchor" ref={parcelAnchor}><div ref={parcelRef} className={`psw-factory-parcel${correct ? " is-sorted" : ""}`} data-aw="parcel" data-word={item.word}>
+      <div className="psw-parcel-anchor" ref={parcelAnchor}><div ref={parcelRef} className={`psw-factory-parcel${correct ? " is-sorted" : wrongBin ? " is-rejected" : ""}`} data-aw="parcel" data-word={item.word}>
         <WordPicture word={item.word} answerNeutral={!correct} />
         {correct && <strong>{item.word}</strong>}<PhonicsTargetHint word={item.word} mistakes={retry.index === state.index ? mistakes : 0} solved={correct} /><small>{correct ? "✓ Sorted" : "Ready to sort"}</small>
       </div></div>

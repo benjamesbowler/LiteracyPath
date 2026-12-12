@@ -23,7 +23,7 @@ import {
 // Static card (no animated intro) so prefers-reduced-motion is respected;
 // light panel matches the lg-game-complete card these games already use.
 
-function Complete({ title, stars, score, onRestart, onNextLevel }) {
+function Complete({ title, stars, score, onRestart, onNextLevel, onExit }) {
   return (
     <div className="lg-game-complete">
       <ConfettiCelebration show={stars > 0} />
@@ -35,12 +35,13 @@ function Complete({ title, stars, score, onRestart, onNextLevel }) {
       <div className="lg-completion-actions">
         {onNextLevel && <button type="button" className="lg-game-primary" onClick={onNextLevel}>Next level</button>}
         <button type="button" className="lg-game-primary" onClick={onRestart}>Replay level</button>
+        {onExit && <button type="button" className="lg-game-primary" onClick={onExit}>Back to Arcade</button>}
       </div>
     </div>
   );
 }
 
-export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders = {}, sessionSeed = 0, difficulty = "easy", startLevel = 0, onScoreUpdate, onProgressUpdate, onComplete, onResultReady, onSessionStart, onRequestNextLevel, onRequestReplay, onCheckpoint, onEngineReady, isSoundEnabled = true, progressScopeKey = "default" }) {
+export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders = {}, sessionSeed = 0, difficulty = "easy", startLevel = 0, onScoreUpdate, onProgressUpdate, onComplete, onResultReady, onSessionStart, onRequestNextLevel, onRequestReplay, onExit, onCheckpoint, onEngineReady, isSoundEnabled = true, progressScopeKey = "default" }) {
   const [version, setVersion] = useState(0);
   const sessionKey = adventureSessionKey(progressScopeKey, mode, difficulty);
   const [saved] = useState(() => {
@@ -270,7 +271,7 @@ export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders
     responseEvidenceRef.current.assistedRetries.push(Object.freeze({ ...retry, practiceOnly: true, independent: false, audioDelivery: "not_measured", supportUsed: Object.freeze([...(retry.supportUsed || [])]) }));
   }
 
-  if (completed) return <Complete title={title} stars={stars} score={score} onRestart={onRequestReplay || restart} onNextLevel={onRequestNextLevel} />;
+  if (completed) return <Complete title={title} stars={stars} score={score} onRestart={onRequestReplay || restart} onNextLevel={onRequestNextLevel} onExit={onExit} />;
 
   if (mode === "rescue") {
     const state = {
@@ -316,14 +317,14 @@ export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders
           sortMotionRef.current = true;
           const token = sortMotion.token + 1;
           setSortMotion({ phase: "wrong-out", bin, token });
-          miss(setWrongBin, bin);
+          miss(setWrongBin, bin, item.word);
           later(() => setSortMotion({ phase: "wrong-return", bin, token }), 280);
           later(() => { sortMotionRef.current = false; setSortMotion({ phase: "idle", bin: "", token: 0 }); }, 620);
           return;
         }
         busyRef.current = true;
         const attempts = responseAttemptsRef.current.get(index) || 0;
-        if (attempts) recordAssistedRetry({ game: "sound-sort-factory", round: index, target: item.word, attempts, supportUsed: ["retry_same_item"] });
+        if (attempts) recordAssistedRetry({ game: "sound-sort-factory", round: index, target: item.word, attempts, supportUsed: ["retry_same_item", "worked_starting_letters"] });
         if (isSoundEnabled) playCorrectChime();
         scoreRef.current += 15;
         setScore(scoreRef.current);

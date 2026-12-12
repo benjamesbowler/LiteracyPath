@@ -36,8 +36,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   }),
   "gr-a-29": Object.freeze({
     oral: Object.freeze({
-      prompt: "How do your hands and mouth help you do different things?",
-      listenFor: "Hands hold and make things, while the mouth helps with eating and speaking."
+      prompt: "What do you do with your hands when you build a tower?",
+      listenFor: "One hand can hold the tower steady while the other puts a block on top."
     }),
     visual: Object.freeze({
       page: 5,
@@ -234,8 +234,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   }),
   "first-facts-level-a-01-colors": Object.freeze({
     oral: Object.freeze({
-      prompt: "Find two things with the same color. What color are they?",
-      listenFor: "Different things can share one color, such as a red ball and hat."
+      prompt: "What else in the book could go with the blue cup?",
+      listenFor: "The bag is blue too. Invite another pair, such as the red ball and hat."
     }),
     visual: Object.freeze({
       page: 5,
@@ -344,8 +344,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   }),
   "first-facts-level-a-11-at-the-farm": Object.freeze({
     oral: Object.freeze({
-      prompt: "What do the animals find on this farm?",
-      listenFor: "Places to live and food such as hay, alongside other animals."
+      prompt: "Whose call was “Moo!”? What can that animal eat?",
+      listenFor: "The cow says moo and eats hay. A child can answer with a sound, a word or a point."
     }),
     visual: Object.freeze({
       page: 5,
@@ -832,9 +832,9 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
       listenFor: "Eggs and tadpoles develop in water, while froglets and adults also live and feed on land."
     }),
     visual: Object.freeze({
-      page: 4,
-      prompt: "What new body parts can you see on this tadpole?",
-      lookFor: "Back legs are larger, front legs are appearing, and the long tail is shrinking."
+      page: 8,
+      prompt: "Can you spot the frogs among the leaves? What makes them hard to see?",
+      lookFor: "Brown and reddish patches on the frogs match the colors of the damp leaves."
     })
   })
 });

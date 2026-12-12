@@ -6,7 +6,7 @@ test.use({
   screenshot: 'only-on-failure',
   trace: 'off'
 });
-const out = '.artifacts/spell-skate-upgrade';
+const out = process.env.LP_SKATE_TEST_OUTPUT || '.artifacts/spell-skate-upgrade';
 fs.mkdirSync(out,{recursive:true});
 const snapshot=page=>page.evaluate(()=>window.__arcadePreviewSnapshot());
 async function openGuide(page){await page.getByRole('button',{name:'Open game controls',exact:true}).click();await page.getByRole('button',{name:'Open Spell & Skate mission guide',exact:true}).click();}
@@ -492,4 +492,27 @@ test('recorded word response and two wrong intents survive the held-zero checkpo
  await page.reload();await page.getByRole('button',{name:'Continue',exact:true}).click();await expect(world).toHaveAttribute('data-skater-asset','ready',{timeout:45000});await page.waitForFunction(()=>window.__arcadePreviewSnapshot?.()?.assetsLoading===false);
  const restored=await snapshot(page);expect(restored.evidence).toEqual(saved.evidence);expect(restored.mistakes).toBe(2);expect(restored.levelIndex).toBe(0);expect(restored.lineStep).toBe(0);expect(restored.supportReasons).toContain('resumed-word-cue');expect(await page.locator('[data-skate-choice=part]').allTextContents()).toEqual(labels);
  await skate(page,target.segments[0]);await expect(world).toHaveAttribute('data-spelling-step','1',{timeout:25000});expect((await snapshot(page)).mistakes).toBe(2);
+});
+
+test('the first active Spell & Skate frame and rotated park keep the skater inside the visible canvas',async ({page},info)=>{
+  await page.setViewportSize({width:1024,height:768});
+  const world=await open(page);
+  await expect(page.locator('.gg-game-hud')).toHaveAttribute('data-presented','true');
+  for (const [width,height] of [[1024,768],[568,320],[320,568]]) {
+    await page.setViewportSize({width,height});
+    await expect.poll(()=>world.evaluate(node=>{
+      const canvas=node.querySelector('canvas');
+      return [canvas.clientWidth,canvas.clientHeight];
+    })).toEqual([width,height]);
+    await expect.poll(async()=>{
+      const state=await snapshot(page),{matrix,projection}=state.camera;
+      const point = [state.position.x,state.height+2,state.position.z];
+      const vector = [0,4,8].map(k=>point.reduce((total,value,index)=>total+(value-matrix[12+index])*matrix[k+index],0));
+      const x=(1-projection[0]*vector[0]/vector[2])*width/2;
+      const y=(1+projection[5]*vector[1]/vector[2])*height/2;
+      return vector[2]<0 && x>0 && x<width && y>0 && y<height &&
+        await page.evaluate(([x,y])=>document.elementFromPoint(x,y)?.tagName==='CANVAS',[x,y]);
+    }).toBe(true);
+    await page.screenshot({path:info.outputPath(`rider-${width}x${height}.png`)});
+  }
 });

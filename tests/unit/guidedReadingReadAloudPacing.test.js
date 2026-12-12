@@ -3,6 +3,7 @@ import test from "node:test";
 
 import {
   GUIDED_READING_NARRATION_RATE,
+  guidedReadingPageRate,
   GUIDED_READING_PAGE_LEAD_IN_MS,
   GUIDED_READING_PAGE_LEAD_OUT_MS,
   waitForGuidedReadingPause
@@ -38,4 +39,11 @@ test("a guided-reading pause can be cancelled before it advances", async () => {
 
 test("a completed guided-reading pause authorises the next step", async () => {
   assert.equal(await waitForGuidedReadingPause(1), true);
+});
+
+test("a fast guided page uses its own pace only while the reviewed recording is in use", () => {
+  const recording = "/audio/production/en-US/guided_page/sam-and-i-set-the-jet-on-the-ship-f09559a671.mp3";
+  assert.equal(guidedReadingPageRate(recording), 0.75);
+  assert.equal(guidedReadingPageRate(recording.replace(/-[a-f0-9]+\.mp3$/, "-replaced.mp3")), GUIDED_READING_NARRATION_RATE);
+  assert.equal(guidedReadingPageRate(), GUIDED_READING_NARRATION_RATE);
 });

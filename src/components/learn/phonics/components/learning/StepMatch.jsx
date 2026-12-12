@@ -29,7 +29,12 @@ const StepMatch = memo(function StepMatch({ lesson, sessionId = "letter-match", 
   return <div className="phonics-step phonics-step-match phonics-practice-board kg-child-flow__content"><p className="phonics-practice-count">Found: {saved.index} / {lesson.words.length}</p>
     <LearningPracticeTask key={question.id} id={`${sessionId}:${question.id}`} instrument="printed_letter_matching" question={question} expected={word.word}
       modelFirst={saved.episodes.at(-1)?.completion?.unresolved === true} checkpoint={saved.task} onCheckpoint={value => save({ ...owner.current, task: value })} onComplete={close}
-      supportUsed={["printed_word_model"]} allowQuestionReview explanation={`${word.word} has ${lesson.letter} at the ${contract.location}. Match the demonstrated word.`}
+      supportUsed={["printed_word_model"]} allowQuestionReview explanation={(_, selected) => {
+        const ending = contract.location === "ending";
+        const edge = value => (ending ? value.at(-1) : value[0]).toUpperCase();
+        const title = value => value[0].toUpperCase() + value.slice(1);
+        return `${selected ? `${title(selected)} ${ending ? "ends" : "starts"} with ${edge(selected)}. ` : ""}${title(word.word)} ${ending ? "ends" : "starts"} with ${lesson.letter}.`;
+      }}
       onReplay={async () => { const status = await playPhonicsAudio(lesson.phonicAudio); return status === "ended" ? playPhonicsAudio(word.audio) : status; }} />
   </div>;
 });

@@ -22,6 +22,7 @@ import { createCampaignPlayClock, advanceCampaignPlayClock, campaignPlayTimeSnap
 import { AUDIO, createAudio } from '../../../../demos/sound-seekers/src/audio.js';
 import { woodlandAssetUrl } from '../../../../demos/sound-seekers/src/assetUrls.js';
 import { campaignHelpMissionId, campaignMissionMarkerPositions, campaignUnobscuredDiscoveries } from './campaignNavigation.js';
+import { campaignRepairObject } from './campaignRestorations.js';
 import { campaignQuestionImage } from './campaignQuestionArt.js';
 import { createCampaignWorld } from './campaignWorld.js';
 import CampaignActivity, { CampaignPropArt, CampaignPracticeChoice } from './CampaignActivity.jsx';
@@ -65,9 +66,9 @@ function Modal({ title, children, onClose }) {
   </dialog>;
 }
 
-export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephemeral, getStorage = browserStorage, accessibilitySettings = {}, onExit, onOpenWoodland, woodlandEntry }) {
+export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephemeral, localOnly = false, getStorage = browserStorage, accessibilitySettings = {}, onExit, onOpenWoodland, woodlandEntry }) {
   const [{ adapter, loaded }] = useState(() => {
-    const storage = createCampaignStorage({ getStorage, queueSave: queueProgressSave, eventTarget: ephemeral ? null : window, localOnly: ephemeral });
+    const storage = createCampaignStorage({ getStorage, queueSave: queueProgressSave, eventTarget: ephemeral ? null : window, localOnly: localOnly || ephemeral });
     return { adapter: storage, loaded: storage.loadCampaignProgress(progressScopeKey) };
   });
   const [progress, setProgress] = useState(loaded.progress);
@@ -461,6 +462,7 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
   const worldName = CAMPAIGN_WORLDS.find(item => item.id === stage.worldId)?.name;
   const repairCount = stage.missionIds.filter(id => progress?.campaign?.completedMissions[id]).length;
   const recentRepair = repairReceipt?.stageId === stage.id ? repairReceipt : null;
+  const repairedKind = campaignRepairObject(recentRepair?.missionId);
   const nextPlaceOpen = nextStage && isCampaignStageUnlocked(progress, nextStage.id, ROUND_CAMPAIGN);
   const canWalkToPal = focusedMission && !nearbyMission;
   const helpNearbyPal = nearbyMission && !selectedWorldInteraction;
@@ -491,7 +493,7 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
           </button>}
           <button onClick={exit}>Home</button>
         </div>
-        <p className="rc-save" data-child-progress="" role="status">{woodlandFirst ? (ephemeral ? 'Guest adventure' : 'Saved on this device') : <>Place {stage.number} of {CAMPAIGN_STAGES.length} <span aria-hidden="true">· </span>{statusLine}</>}</p>
+        <p className="rc-save" data-child-progress="" role="status">{blocked ? statusLine : woodlandFirst ? (ephemeral ? 'Guest adventure' : 'Saved on this device') : <>Place {stage.number} of {CAMPAIGN_STAGES.length} <span aria-hidden="true">· </span>{statusLine}</>}</p>
       </div>
     </section>}
     {mode === 'explore' && <>
@@ -514,7 +516,7 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
           {nextPlaceOpen && <button className={!hasContextAction ? 'rc-primary' : undefined} data-child-primary={!hasContextAction ? '' : undefined} onClick={() => visitPlace(nextStage)}>Explore {nextStage.name}</button>}
         </div>}
         {recentRepair && <div className="rc-repair-receipt">
-          <p role="status"><span aria-hidden="true">✓</span> {recentRepair.title} complete</p>
+          <p role="status"><span aria-hidden="true">{repairedKind && <i className="rc-repaired-kind" style={{backgroundImage:`url("${withRepairedImageVersion(objectImage(repairedKind))}")`}} />}✓</span> {recentRepair.title} complete</p>
           {sceneReady && <button onClick={seeRepair}>See the repair</button>}
         </div>}
       </section>

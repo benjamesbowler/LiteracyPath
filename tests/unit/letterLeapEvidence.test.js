@@ -382,3 +382,17 @@ test("one-finger leaps brake at nearby active choices without favouring the corr
   assert.equal(letterLeapTouchStop({...player,x:490},choices,0,1),490);
   assert.equal(letterLeapTouchStop({...player,face:-1},choices,0,1),210);
 });
+
+test('the picture never pits plausible rival names against one another at slot one', () => {
+  for (let seed=1; seed<=200; seed++) {
+    const rivals={CAN:'T',TIN:'C',CUP:'M',MUG:'C',JET:'P',PLANE:'J',DOG:'P',PUP:'D'};
+    const words=Object.keys(rivals);
+    const plan=buildLetterLeapChoicePlan(words,'meadow',0,seededRandom(seed));
+    for (const [index,word] of words.entries()) {
+      const choices=plan[index][0].choices.map(row=>row.ch);
+      assert.equal(choices.includes(rivals[word]),false, word);
+      assert.equal(choices.filter(value=>value===word[0]).length,1,word);
+      assert.equal(new Set(choices).size,2,word);
+    }
+  }
+});

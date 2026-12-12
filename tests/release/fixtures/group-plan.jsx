@@ -13,8 +13,9 @@ const daysAgo = days => new Date(Date.now() - days * 86400000).toISOString();
 const classList = [{ id: "sample", name: "Class 1" }];
 const students = ["Ali", "Bo", "Cam", "Dev", "Elly", "Finn"].map(name =>
   ({ name, id: name, class_id: "sample", symbol_password: "demo" }));
-const history = students.map(({ id }) => ({
-  studentId: id, studentName: id, classId: "sample", skillId: "digraphs", skillName: "Digraphs",
+if (new URLSearchParams(location.search).has("twins")) students[1].name = "Ali";
+const history = students.map(({ id, name }) => ({
+  studentId: id, studentName: name, classId: "sample", skillId: "digraphs", skillName: "Digraphs",
   assessmentType: "skill_checkpoint", totalQuestions: 10, correctCount: id === "Finn" ? 10 : 3, passed: id === "Finn", status: id === "Finn" ? "on_track" : "needs_support",
   completedAt: daysAgo(8), attemptId: "before-" + id,
   questionRecords: Array.from({ length: 10 }, (_, i) => ({ questionId: id + "-" + i, isCorrect: id === "Finn" || i < 3 }))

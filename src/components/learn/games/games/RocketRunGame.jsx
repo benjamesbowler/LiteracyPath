@@ -342,11 +342,12 @@ function startGame(THREE, mount, opts) {
   hud.innerHTML =
     '<style>[data-rr-steer-control][data-pressed="true"]{transform:scale(.94)!important;filter:brightness(1.16)!important}</style>' +
     '<div data-rr="lens" style="position:absolute;inset:0;opacity:.16;background:linear-gradient(180deg,rgba(130,218,255,.12),transparent 24%,transparent 76%,rgba(5,8,24,.45));mix-blend-mode:soft-light"></div>' +
-    '<div style="position:absolute;top:12px;left:14px;display:flex;align-items:stretch;gap:10px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.32))">' +
+    '<style>@media(max-width:410px){[data-rr="task"]{left:6px!important;gap:4px!important}[data-rr="task"]>div:first-of-type{min-width:0!important;width:calc(100vw - 172px);padding:6px 12px 6px 8px!important}[data-rr="task"]>div:first-of-type>div:first-child{font-size:.55rem!important;letter-spacing:.06em!important}[data-rr="combo"]{position:absolute;top:100%;left:0}[data-rr="copy"]{font-size:.86rem!important}}</style>' +
+    '<div data-rr="task" style="position:absolute;top:12px;left:14px;display:flex;align-items:stretch;gap:10px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.32))">' +
     '<button type="button" data-rr="hear-target" aria-label="Hear the target sound again" title="Hear target sound" style="position:relative;width:62px;height:56px;display:grid;place-items:center;padding:0;font:inherit;color:#071033;background:linear-gradient(160deg,#ffe879,#ff9f24);clip-path:polygon(10% 0,100% 0,90% 100%,0 100%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 0 0 2px rgba(255,255,255,.22);pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;outline-offset:3px"><span data-rr="letter" style="font-size:2rem;font-weight:900;line-height:1"></span><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" style="position:absolute;right:8px;bottom:5px;opacity:.72"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm11.5-.7v7.4a4.5 4.5 0 0 0 0-7.4Zm0-3.3v2.1a7 7 0 0 1 0 9.8V19a9 9 0 0 0 0-14Z"/></svg></button>' +
     '<div style="min-width:210px;padding:7px 18px 8px 14px;background:linear-gradient(90deg,rgba(7,12,32,.9),rgba(15,35,78,.72));border:1px solid rgba(126,232,255,.46);clip-path:polygon(0 0,94% 0,100% 50%,94% 100%,0 100%)">' +
     '<div style="font-size:.62rem;font-weight:900;letter-spacing:.18em;color:#7ff0ff;text-transform:uppercase">Beginning sound</div>' +
-    '<div data-rr="copy" style="font-size:1.05rem;font-weight:800;line-height:1.1"></div>' +
+    '<div data-rr="copy" style="font-size:.95rem;font-weight:800;line-height:1.1;max-width:190px"></div>' +
     '</div>' +
     '<div data-rr="combo" style="display:none;align-self:center;padding:8px 12px;font-size:1.2rem;font-weight:900;color:#071033;background:linear-gradient(160deg,#8ff6ff,#55d4ff);clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);text-shadow:none;transition:transform .12s cubic-bezier(.2,.9,.3,1)">x2</div></div>' +
     '<div style="position:absolute;top:13px;right:14px;text-align:right;display:grid;gap:6px;justify-items:end">' +
@@ -1070,14 +1071,13 @@ function startGame(THREE, mount, opts) {
   let caught = 0;
   let needed = 0;
   let wrongHits = 0;
-  let missed = 0; // correct words that flew past uncaught this round
   let roundIx = Math.max(0, Math.min(Number(opts.startLevel) || 0, ROUNDS_PER_GAME - 1));
   let running = false, pendingRoundCue = null;
   let last = 0;
   let shakeV = 0;
   let hearts = 3;
   let elapsed = 0;
-  let score = 0, caughtTotal = 0, neededTotal = 0, wrongTotal = 0, missedTotal = 0, deaths = 0;
+  let score = 0, caughtTotal = 0, neededTotal = 0, wrongTotal = 0;
   const bursts = [];
   // ── quality-pass state (missions 1-5) ────────────────────────────────────
   let rollT = 0, rollDir = 0, shipPulse = 0;       // bank flourish + catch pulse
@@ -1173,7 +1173,6 @@ function startGame(THREE, mount, opts) {
     // Catch-up: a correct word that slipped past comes back. After 2 tries it
     // returns in the ship's OWN lane (a guaranteed catch) — a word is never lost.
     const tries = (data.tries || 0) + 1;
-    missed += 1; // a missed catch counts as a mistake in the end-of-game rubric
     resetCombo(); // a correct word slipping past breaks the streak
     missCue();
     if (approachCueCarrier?.userData?.word === data.word) clearApproachCue();
@@ -1183,8 +1182,8 @@ function startGame(THREE, mount, opts) {
   function updateHearts() { el("hearts").textContent = "❤".repeat(Math.max(0, hearts)) + "♡".repeat(Math.max(0, 3 - hearts)); }
   function loseHeart() {
     if (hearts <= 0) return;
-    hearts -= 1; wrongHits += 1; updateHearts(); sfx(playSoftBuzz); shakeV = 0.55;
-    if (hearts <= 0) { deaths += 1; retryRound(); }
+    hearts -= 1; updateHearts(); sfx(playSoftBuzz); shakeV = 0.55;
+    if (hearts <= 0) retryRound();
   }
 
   function startRound() {
@@ -1244,7 +1243,9 @@ function startGame(THREE, mount, opts) {
     roundTarget = target;
     const round = buildRocketRunRound(target, { count, difficulty: opts.difficulty, random });
     el("letter").textContent = target;
-    el("copy").innerHTML = "Catch the <b>" + target + "</b> words!";
+    el("copy").textContent = target === "c" || target === "k"
+      ? "Catch /k/ as in cat or kite."
+      : `Catch words starting with /${target}/.`;
     syncHearTargetControl();
     const seq = round.sequence.map(item => ({ word: item.word, correct: item.correct }));
     // Interleave meteors to dodge — more the deeper you get, scaled by the sector.
@@ -1262,7 +1263,6 @@ function startGame(THREE, mount, opts) {
     needed = round.needed;
     caught = 0;
     wrongHits = 0;
-    missed = 0;
     hearts = 3;
     bubbles = [];
     spawnTimer = 0.3;
@@ -1340,7 +1340,12 @@ function startGame(THREE, mount, opts) {
       // collision would make the next carrier's cue stale or overlap it.
       say(() => speakPhoneme(roundTarget));
       burst(bubble.position, 0x8affc0);
+    } else if (!hit && bubble.userData.correct) {
+      // Crossing the nose in another lane is a steering miss. Give the same
+      // word another approach, with no incorrect reading response.
+      requeueMissed(bubble.userData);
     } else if (hit && !bubble.userData.correct) {
+      wrongHits += 1;
       // Wrong word = SOFT penalty (hearts are for meteors only): the bubble
       // bounces off the shield, the combo breaks, and we flash + speak the
       // contrast ("map starts with m") so the hit teaches the sound difference.
@@ -1404,7 +1409,7 @@ function startGame(THREE, mount, opts) {
     clearField();
     const overlay = showOverlay(
       '<div><div style="font-size:2rem;font-weight:700;margin-bottom:8px">Out of fuel!</div>' +
-      '<div style="opacity:.85;margin-bottom:14px">Catch the <b>' + roundTarget + '</b> words to reach the next planet.</div>' +
+      '<div style="opacity:.85;margin-bottom:14px">Catch words starting with <b>/' + (roundTarget === 'c' ? 'k' : roundTarget) + '/</b> to reach the next planet.</div>' +
       '<button type="button" data-rr="retry" style="' + overlayButtonStyle + '">Try again →</button></div>'
     );
     const retry = overlay.querySelector('[data-rr="retry"]');
@@ -1420,7 +1425,7 @@ function startGame(THREE, mount, opts) {
     if (!running) return; // idempotent — a death and a caught>=needed can both fire in one frame
     running = false;
     clearField();
-    caughtTotal += caught; neededTotal += needed; wrongTotal += wrongHits; missedTotal += missed;
+    caughtTotal += caught; neededTotal += needed; wrongTotal += wrongHits;
     const stars = rocketRunStars(caught, needed, wrongHits);
     el("stars").textContent = "★".repeat(stars) + "✩".repeat(3 - stars);
     sfx(playStarChime);
@@ -1446,10 +1451,9 @@ function startGame(THREE, mount, opts) {
 
   function finishGame() {
     sfx(playCelebrationFanfare);
-    // Mistakes = heart-losing hits + correct words that flew past uncaught.
-    // Without the misses, endRound only fires at caught >= needed, so rubric
-    // accuracy was a structural 100% and stars could never drop below 2.
-    const stars = starRubric({ correct: caughtTotal, total: neededTotal, mistakes: wrongTotal + missedTotal, deaths });
+    // Only a deliberate collision with a distractor is a wrong word.
+    // Meteors and missed lanes already have their own motor consequences.
+    const stars = starRubric({ correct: caughtTotal, total: neededTotal, mistakes: wrongTotal, deaths: 0 });
     // Comet Chase finale: a burst of confetti as the run completes.
     const confettiColors = [0xffd34e, 0x59ffe0, 0xff7a9c, 0x8affc0];
     for (let i = 0; i < 6; i += 1) burst({ x: (Math.random() - 0.5) * 6, y: 1 + Math.random() * 3, z: 3 }, confettiColors[i % 4]);
@@ -1842,7 +1846,14 @@ function startGame(THREE, mount, opts) {
     startRound();
     if (paused) { savedRunning = running; running = false; }
   })();
-  return { teardown, pause, resume, ready, ...(import.meta.env.DEV ? { debugSnapshot: () => ({ paused, graphicsLoading, warmup: graphicsWarmup, elapsedSeconds: elapsed, lane: laneIx, shipX: ship.position.x, round: roundIx, countdown: countdownT, boost: boostT }) } : {}) };
+  return { teardown, pause, resume, ready, ...(import.meta.env.DEV ? { debugSnapshot: () => ({ paused, graphicsLoading, warmup: graphicsWarmup, elapsedSeconds: elapsed, lane: laneIx, shipX: ship.position.x, round: roundIx, countdown: countdownT, boost: boostT,
+    caught, wrongHits, target:roundTarget,
+    queued:queue.filter(row=>row.word).map(({word,correct,tries})=>({word,correct,tries})),
+    carriers:bubbles.filter(row=>row.userData.word).map(({userData,position})=>({
+      word:userData.word, correct:userData.correct, tries:userData.tries,
+      lane:userData.lane, lead:ship.position.z - 1.9 - position.z
+    }))
+  }) } : {}) };
 }
 
 export default function RocketRunGame({ difficulty = "easy", sessionSeed = 0, journey = null, startLevel = 0, onScoreUpdate, onProgressUpdate, onComplete, onCheckpoint, onEngineReady, onExit, onRequestNextLevel, onRequestReplay, isSoundEnabled = true }) {

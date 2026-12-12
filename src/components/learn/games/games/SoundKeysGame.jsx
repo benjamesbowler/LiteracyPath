@@ -88,7 +88,7 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
     }, onPending: pending => instrument.current?.setDucked?.(pending) });
     return cue.current;
   }, [clock]);
-  const stopSounds = useCallback(() => { cue.current?.cancel(); instrument.current?.stop(); held.current.clear(); setPressed([]); }, []);
+  const stopSounds = useCallback(() => { state.current.latestVoice = null; cue.current?.cancel(); instrument.current?.stop(); held.current.clear(); setPressed([]); }, []);
   const speak = useCallback((value, phoneme = false, options = {}) => {
     if (!soundRef.current || state.current.paused) return;
     const s = state.current;
@@ -159,7 +159,21 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
       s.mistakes += 1; s.roundMistakes += 1;
       s.supportReasons = [...new Set([...s.supportReasons, 'spelling-retry'])]; s.errorAt = (performance.now() - s.epoch) / 1000;
       setHintMistakes(s.roundMistakes);
-      setFeedback("That part does not fit here. Your sounds are saved.");
+      const needed = activeTarget.tokens[s.tokens.length];
+      const bankNumber = Math.floor(all.indexOf(needed) / 8) + 1;
+      setFeedback(`You played ${token}. Find sound ${s.tokens.length + 1} in bank ${bankNumber}.`);
+      // Compare the actual press with the needed segment, in sequence. A
+      // later key, mode change or pause cancels stale corrective playback.
+      const round = s.round, unit = s.tokens.length, attempt = s.roundMistakes;
+      // Touch plays on press and commits on release. Reuse that same
+      // recording instead of playing it a second time on release.
+      const selection = s.latestVoice;
+      if (soundRef.current) selection?.then(() => {
+        if (selection === s.latestVoice && s.mounted && !s.paused && !s.freePlay && soundRef.current &&
+            s.round === round && s.tokens.length === unit && s.roundMistakes === attempt) {
+          speak(phonemeForSoundKey(needed, activeTarget), true, { token:needed });
+        }
+      });
       persistRef.current?.();
       return;
     }

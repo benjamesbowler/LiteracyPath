@@ -63,13 +63,13 @@
 .pb-onset-space { border-style: dashed; background: #f7f8fa; }
 .pb-blended-word { min-width: 120px; font-size: 34px; font-family: var(--font-literacy, Andika, sans-serif); }
 .pb-family-display { position: absolute; left: 37%; right: 4%; top: 9%; display: flex; align-items: flex-start; gap: 12px; }
-.pb-family-object { position: relative; display: flex; flex-direction: column; align-items: center; width: min(125px, 24%); height: 130px; padding: 8px; background: #f7f8fa; border: 2px dashed #929daf; border-radius: 16px; box-shadow: 0 6px 0 #929daf; }
-.pb-family-object .pp-word-picture { width: 100%; height: calc(100% - 24px); opacity: .45; object-fit: contain; }
-.pb-family-object.is-built { border-style: solid; border-color: #3454c8; background: #fff; }
-.pb-family-object.is-built .pp-word-picture { opacity: 1; }
-.pb-family-object.is-current .pp-word-picture { opacity: 1; }
-.pb-family-object strong { font-size: 19px; }
-.pb-family-object > span { position: absolute; right: -5px; top: -8px; border-radius: 50%; padding: 3px 5px; background: #3454c8; color: #fff; }
+.pb-family-display .pb-family-object { position: relative; display: flex; flex-direction: column; align-items: center; width: min(125px, 24%); height: 130px; padding: 8px; background: #f7f8fa; border: 2px dashed #929daf; border-radius: 16px; box-shadow: 0 6px 0 #929daf; }
+.pb-family-display .pb-family-object .pp-word-picture { width: 100%; height: calc(100% - 24px); opacity: .45; object-fit: contain; }
+.pb-family-display .pb-family-object.is-built { border-style: solid; border-color: #3454c8; background: #fff; }
+.pb-family-display .pb-family-object.is-built .pp-word-picture { opacity: 1; }
+.pb-family-display .pb-family-object.is-current .pp-word-picture { opacity: 1; }
+.pb-family-display .pb-family-object strong { font-size: 19px; }
+.pb-family-display .pb-family-object > span { position: absolute; right: -5px; top: -8px; border-radius: 50%; padding: 3px 5px; background: #3454c8; color: #fff; }
 .pb-family .pb-workbench { left: 12%; right: 20%; }
 .pb-family .pb-host { bottom: 10% !important; right: 3% !important; width: 14% !important; }
 .pb-garden { background-image: url('/images/games/bg-meadow.webp?v=a2028321fc94'); }
@@ -107,7 +107,7 @@
   .pb-collection .pp-word-picture { width: 38px; height: 38px; }
   .pb-family-display { left: 37%; gap: 8px; }
   .pb-family .pb-workbench { left: 5%; right: 5%; }
-  .pb-family-object { height: 100px; }
+  .pb-family-display .pb-family-object { height: 100px; }
   .pb-join-row { gap: 10px; }
   .pb-onset-space, .pb-rime { height: 64px; font-size: 29px; min-width: 64px; }
   .pb-blended-word { min-width: 80px; font-size: 28px; }
@@ -172,9 +172,9 @@
   .pb-picture-card strong { font-size: 21px; }
   .pb-stage .pp-hero.pb-host, .pb-collection { display: none; }
   .pb-family-display { left: 2%; right: auto; top: 6%; width: 23%; flex-wrap: wrap; gap: 7px; }
-  .pb-family-object { width: 46%; height: 70px; padding: 3px; }
-  .pb-family-object strong { font-size: 15px; }
-  .pb-family .pb-picture-card { display: none; }
+  .pb-family-display .pb-family-object { width: 46%; height: 70px; padding: 3px; }
+  .pb-family-display .pb-family-object strong { font-size: 15px; }
+  .pb-family .pb-picture-card { width: 22%; left: 3%; height: 82%; }
   .pb-family .pb-workbench { left: 28%; right: 4%; }
   .pb-join-row { gap: 8px; font-size: 19px; }
   .pb-onset-space, .pb-rime { height: 56px; min-width: 56px; font-size: 25px; }
@@ -198,3 +198,16 @@
 }
 .phonics-target-hint { margin: 4px 0 0; font: 600 14px/1.3 var(--kg-font-body); color: #3454C8; }
 .phonics-target-hint strong { letter-spacing: .15em; }
+
+.pb-family .pb-picture-card > img { flex: 1 1 auto; min-height: 0; height: 0; }
+.pb-family-display .pb-family-object.is-built { width: 105px; height: 105px; }
+@container (max-width: 449px) {
+  .pb-family-display { display: flex; inset: 5% auto auto 51%; }
+  .pb-family-display .pb-family-object.is-built { width: 76px; height: 82px; }
+  .pb-family .pb-world:has(.pb-family-display) .pb-host { display: none; }
+}
+@container (max-height: 420px) and (min-width: 450px) {
+  .pb-family .pb-world:has(.pb-family-display) .pb-picture-card { width: 14%; left: 1%; height: 78%; }
+  .pb-family-display { top: 17%; left: 16%; width: 11%; }
+  .pb-family-display .pb-family-object.is-built { width: 100%; height: 71px; }
+}

@@ -247,8 +247,8 @@ export const GUIDED_READING_WORLD_FICTION_REWRITES = Object.freeze({
       "Bouncy gulps. “I knocked it into the stream.”",
       "Clumsy stretches his neck, but he cannot reach the pillow.",
       "Wiggly bends low and lifts the pillow.",
-      "Dozy hugs the soggy pillow. His eyes close at once.",
-      "Clumsy spots Wiggly's hat in the grass. \"I see it!\""
+      "Dozy hugs the wet pillow. His eyes close. Clumsy keeps looking.",
+      "“Wiggly, you forgot your hat!” “Where?” “Down there!”"
     ]
   }),
   "dino-pals-14-what-is-flappy": fictionRewrite({
@@ -406,15 +406,15 @@ export const GUIDED_READING_WORLD_FICTION_REWRITES = Object.freeze({
     resolution: "After climbing and crossing the marsh despite his fear, Pip pockets the dull stone and offers to lead Burrow home.",
     pages: [
       "Pip walked along the Moonwood path with his hands in his pockets. His boot struck a little stone. Gold light flickered beneath it, bright enough to stop him.",
-      "Pip knelt between the old roots and lifted the glowing stone carefully. Golden light warmed his fingers, and he wondered what kind of stone it could be.",
-      "Burrow popped out of a nearby tunnel and peered closely at Pip's new discovery. \"Old stories call that a Bravery Stone,\" the mole explained.",
+      "Pip knelt between the roots and picked up the stone. It felt warm. He closed his hand, but gold light still shone between his fingers.",
+      "Burrow poked his nose out of a tunnel. “A Bravery Stone!” Pip held it out. “Will it work on somebody who’s afraid of heights?”",
       "Pip held the glowing stone close and waited to feel brave. He still felt afraid when he looked at the steep cliffs.",
       "Pip slipped the stone into his belt pocket and tried the low climbing wall at Tumblerock Cliffs. A thick blue mat waited below it.",
       "Pip's legs wobbled as he reached for the first hold. He breathed slowly, checked each grip, and climbed one careful step at a time.",
       "Pip smiled when he reached the top of the practice wall. He climbed down safely, then carried the warm stone toward Fog Marsh.",
       "Thick fog covered the marked marsh path, and reeds rustled beside Pip. He felt afraid, but he watched the markers and kept walking forward.",
       "That evening, Pip rested quietly beside Crystal Stream and studied the little stone. Its last golden light grew dim, then disappeared in the sunset.",
-      "Pip hurried to Burrow and showed him the dull stone. “Will I still be brave without its light?” he asked. He remembered walking through the foggy marsh.",
+      "Pip hurried back to Burrow and turned the stone over in his palm. “The light’s gone,” he said. “Will I still be brave?”",
       "Burrow held the dull stone up to the light. “Where did you keep it while you climbed?” he asked. Pip looked down at his belt pocket.",
       "Pip turned the plain stone over once more. He slipped it into his pocket. \"Come on, Burrow,\" he said. \"I'll show you the way back.\""
     ]
@@ -976,13 +976,13 @@ export const GUIDED_READING_WORLD_FICTION_REWRITES = Object.freeze({
       "At sunrise, Fern found a silver root curled across Hollow Oak's front step. One loose curve stretched from side to side, blocking every stair. Nobody could pass.",
       "The silver root hummed along with the birds in the clearing. When a bird held a long note, one curve began to tighten. Fern leaned closer to listen.",
       "Luna and her young owls gathered on the far side of the step. \"Our way is blocked,\" Luna called. Fern promised to move the root gently.",
-      "Fern sang one calm note and waited for the root to relax. Instead, the root copied her sound by curling into one new loop. Fern stared.",
-      "Fern tried three more soft notes, hoping a longer song would help. The silver root answered with three tight loops. They wrapped around the wooden rail.",
-      "Fern stopped singing and waited until the clearing became completely quiet. With no new sound to copy, the silver root stopped moving.",
-      "Beside the step stood an empty wooden frame. Fern gave it one quick tap. The root stretched toward the brief sound, then stopped before it could curl.",
-      "Fern tapped the ground beside the frame. The root unwound from the rail and slid toward her finger. She waited for it to stop moving.",
-      "Fern tapped higher on the frame. The root climbed toward her finger and gripped the wood. Its last loose curve slid away from the step.",
-      "Luna's young owls walked beneath the arch, hooting as they went. The root hummed along and tightened its grip on the frame. Fern stepped through after the last owl."
+      "Fern sang one long, soft note. As long as she held it, the root kept bending. The two ends met in a loop.",
+      "Fern tried a tune instead. Three little notes, one after the other. Three tight loops wound round the rail. The owls were still stuck.",
+      "Fern shut her mouth and the root went still. She waited. Up on the step, the little owls waited too. Nothing moved on the rail.",
+      "Fern touched the empty wooden frame beside the step with one finger. Tap! The root reached toward the sound and stopped. No loop.",
+      "Fern crouched down and tapped the ground beside the frame. The root unwound from the rail and slid across the grass to her finger.",
+      "Fern reached as high as she could. One last tap. Up climbed the root, over the top and down the other side. The step was clear.",
+      "“Hoo!” One little owl walked under the arch and the others followed, hooting one by one. By the fourth owl the root was humming along."
     ]
   }),
   "moonwood-tales-c-29": fictionRewrite({
@@ -1054,8 +1054,8 @@ export const GUIDED_READING_WORLD_FICTION_REWRITES = Object.freeze({
       "Flint turned the lantern to shine between the roots. The shadows turned too. He tilted it the other way, but two dark shapes still stretched across the path.",
       "Flint tried stepping around all the dark shapes. He edged farther from the path until his face brushed a fern. Now he could not see the path at all.",
       "Pip examined the lantern instead of the path. Beneath its handle, he spotted one bright crystal at an odd angle. \"That should not be there,\" he said.",
-      "Light entered one side of the crystal and left through two angled faces. One lantern beam became two. Now Flint understood the double shadows.",
-      "Flint pulled the crystal free, but it slipped from his fingers. As it fell through the beam, two shadows jumped across the ground again. The crystal had caused them.",
+      "“Look where the light goes in,” said Pip. Flint could see one beam there. On the other side of the crystal he counted two.",
+      "Flint pulled the crystal free. It slipped through his fingers and fell through the beam. Just for a moment, two shadows jumped across the path.",
       "Flint picked up the crystal and tucked it inside his brown explorer pouch. He closed the flap, then lifted the lantern. The extra shadows had gone.",
       "The lantern lit the path between the roots. Each root had just one shadow, and Flint could see where to put his feet. He stepped back onto the path.",
       "Flint picked up his maps and followed the path into Deep Dark. Pip brushed a fern leaf from Flint’s collar. “You nearly took this leaf with you,” he said."

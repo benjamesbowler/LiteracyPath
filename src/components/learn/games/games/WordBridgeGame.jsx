@@ -608,6 +608,7 @@ function startGame(mount, opts) {
 
   function updateActionButton() {
     const label = builder?.carrying ? "DROP" : "PICK";
+    btnAction.dataset.firstPick = String(!wordsDone && label === "PICK" && !slots.some(slot => slot.filled));
     if (label === actionButtonLabel) return;
     actionButtonLabel = label;
     btnAction.textContent = label;
@@ -952,7 +953,7 @@ function startGame(mount, opts) {
 
     phase = "PLAYING";
     phaseTimer = 0;
-    setBanner(isSentence ? "Build the sentence" : "Build the word you hear", 1.9);
+    setBanner(!wordsDone ? "Walk to a plank. Tap Pick." : isSentence ? "Build the sentence" : "Build the word", 2.4);
 
     elLab.textContent = isSentence ? "Build the sentence" : "Build the word";
     elHear?.setAttribute("aria-label", isSentence ? "Hear the sentence" : "Hear the word");
@@ -1178,7 +1179,7 @@ function startGame(mount, opts) {
         wobbleSlot = slot.order;
         wobbleT = 0.48;
         sfx(playSoftBuzz);
-        setBanner(levelMistakes >= 2 ? mismatchFeedback(carried.glyph, slot.needed) : "Listen again. Try another piece.", 1.9);
+        setBanner(levelMistakes >= 2 ? mismatchFeedback(carried.glyph, slot.needed) : "Try another piece.", 1.9);
         renderTargetHUD();
         const returnedTile = returnCarriedTileToBank();
         if (returnedTile) {
@@ -2050,11 +2051,42 @@ function startGame(mount, opts) {
     }
   }
 
+  function pointAtPlanks(x, y, angle = 0) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.beginPath();
+    ctx.moveTo(-10,-8);
+    ctx.lineTo(0,1);
+    ctx.lineTo(10,-8);
+    ctx.strokeStyle = '#24374d';
+    ctx.lineWidth = 9;
+    ctx.lineJoin = ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.strokeStyle = '#ffe57e';
+    ctx.lineWidth = 5;
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function drawTiles(now) {
+    const guide = btnAction.dataset.firstPick === 'true';
+    let visible = false, nearest = null;
     for (const t of tiles) {
       if (t.placed || t.lost) continue;
       if(!reduceMotion&&constructionMotion?.kind==='recover'&&constructionMotion.physicalId===t.physicalId)continue;
       drawTile(t, now);
+      // Point at the loose planks as a group, never at the right letter.
+      if (!guide) continue;
+      if (!nearest || Math.abs(t.x - builder.x) < Math.abs(nearest.x - builder.x)) nearest = t;
+      if (t.x > renderedCamera && t.x < renderedCamera + W) {
+        visible = true;
+        pointAtPlanks(t.x, t.y - t.h / 2 - 11 + (reduceMotion ? 0 : 3 * Math.sin(now * 4)));
+      }
+    }
+    if (!visible && nearest) {
+      const left = nearest.x < renderedCamera;
+      pointAtPlanks(renderedCamera + (left ? 18 : W - 18), nearest.y, left ? Math.PI / 2 : -Math.PI / 2);
     }
   }
 

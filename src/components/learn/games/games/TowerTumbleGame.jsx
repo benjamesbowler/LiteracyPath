@@ -27,7 +27,7 @@ const initial = (rounds, difficulty, seed, cursor, scope, journeyIndex, resumed)
   return restored ? {...restored,saveError:false,actor:{...SPAWN,...restored.actor},feedback:restored.phase==='retry'?'Your sounds are saved. Retry the route.':restored.phase==='rescue'?'Lift ready! The cargo is safe.':'Carry on. Hear the word, then smash its sounds.'}
     : {seed,journeyIndex,index,roundId:rounds[index].roundId,unitIndex:0,phase:'playing',mistakes:0,hintUsed:false,delivery:'pending',score:0,
       lives:TOWER_TUMBLE_LIVES,immunity:0,supportReasons:resumed || index ? ['resume_without_support_record'] : [],evidence:newTowerTumbleEvidence(),actor:{...SPAWN},broken:[],collected:[],assist:true,access:false,saveError:false,
-      feedback:'Move beside a sound brick to smash it. Use ladders to change floors.'};
+      feedback:'Move beside a brick.'};
 };
 
 function MoveControl({direction,className,disabled,onMove,onCancel,onFocus,onNudge,children}) {
@@ -260,7 +260,7 @@ export default function TowerTumbleGame({difficulty='easy',sessionSeed=0,journey
         :<button type="button" className="tower-tumble__picture-retry" aria-label="Retry the word picture" disabled={paused} onClick={()=>{pictureDelivery.current='pending';setPictureFailed(false);}}><ArrowClockwise size={24}/><span>Retry picture</span></button>}
         <button type="button" aria-label="Hear the whole word again" disabled={paused||game.phase==='complete'} onClick={()=>controller.current?.replay()}><SpeakerHigh size={26}/><span>Hear</span></button>
       </div>
-      <div className="tower-tumble__mission"><strong>{towerTumbleGeometry(item.tower,journey?.index||0,difficulty,game.index).name}</strong><span data-child-instruction>Smash each sound in order. Raise the rescue lift.</span>
+      <div className="tower-tumble__mission"><strong>{shortScreen ? game.unitIndex ? 'Find the next sound' : 'Find the first sound' : towerTumbleGeometry(item.tower,journey?.index||0,difficulty,game.index).name}</strong><span data-child-instruction>{game.unitIndex ? 'Find the next sound.' : 'Find the first sound.'}</span>
         <div className="tower-tumble__slots" aria-label={`${game.unitIndex} of ${item.chunks.length} sounds built`}>{item.chunks.map((chunk,index)=><span key={index} className={index<game.unitIndex?'is-built':''}>{index<game.unitIndex?chunk:'·'}</span>)}</div>
       </div>
       {shortScreen&&hintButton}

@@ -1,0 +1,203 @@
+[
+  {
+    "path": "/guided-reading/nonfiction/first-facts/book-07/page-002.webp",
+    "sha256": "743f6e1ab36a69fbf21618754250b3722540872ed410e16b29ceda788cb41020",
+    "previousSha256": "d36b8add56b65d3c5646ba89c096d94777f2a7ad7ad7ca24aad948390654ef7b",
+    "sourceSha256": "07cf3f3f573ee9382ee7b692ba578e36c24aef33740b8f094b5bd0eed36abf67",
+    "method": "built-in image_gen",
+    "references": [
+      "public/guided-reading/nonfiction/first-facts/book-07/page-001.webp",
+      "public/guided-reading/nonfiction/first-facts/book-07/page-003.webp"
+    ],
+    "observation": "Calf touches the udder. The black and white cow, field, wall and feeder now match the opening cartoon."
+  },
+  {
+    "path": "/guided-reading/nonfiction/first-facts/book-14/page-006.webp",
+    "sha256": "fc82d969719a66f576d976d07303d06e0f0e8f56bb977c3924465179396e0024",
+    "previousSha256": "7740a220ae4803f9ea534b1e5b3f091d22c19a17f152f9d339e3343cff4ff03a",
+    "sourceSha256": "362803f6b8c494e032d2b5201b4348089904d109afd4c4ad081341e5a51350ea",
+    "method": "built-in image_gen",
+    "references": [
+      "public/guided-reading/nonfiction/first-facts/book-14/page-004.webp",
+      "public/guided-reading/nonfiction/first-facts/book-14/page-005.webp"
+    ],
+    "observation": "The father and child wear winter clothes by the door and drink water outdoors in summer. Both halves use the adjacent photographic treatment."
+  },
+  {
+    "path": "/guided-reading/nonfiction/first-facts/book-16/page-004.webp",
+    "sha256": "acacaf219ef334352647d2f942ebfa92a59254aa27c32e7883ea991fee3b5b58",
+    "previousSha256": "762bf1af5df63933931962d9bf10c8a8b481e06d6f699685fcdcdd532c03be48",
+    "sourceSha256": "ebae1c895494ae0181a3021a286ab818e0dc07e54d1dc2f81326038a4c41b79b",
+    "method": "built-in image_gen",
+    "references": [
+      "public/guided-reading/nonfiction/first-facts/book-16/page-003.webp",
+      "public/guided-reading/nonfiction/first-facts/book-16/page-005.webp"
+    ],
+    "observation": "The adult pushes from behind while the child holds both chains. The red jacket, yellow coat and pink shoes match the adjacent pages."
+  },
+  {
+    "path": "/guided-reading/series/aiden-and-betty/book-05/page-006.webp",
+    "sha256": "1d15a9014fdba49f1b59ef183e15305cbd38be8a298dd2c70153c978c3f7928d",
+    "previousSha256": "2cdb64a5b0c57b7c86f213b5b1ef5379fa5af7d4314da7a6a223ce74cef3c230",
+    "sourceSha256": "9b0ea5f635d619a6eb918e38b7998d6c03819695125dad4e75bd97af61c9c36d",
+    "method": "built-in image_gen",
+    "references": [
+      "public/guided-reading/series/aiden-and-betty/book-05/page-005.webp",
+      "public/guided-reading/series/aiden-and-betty/book-05/page-008.webp"
+    ],
+    "observation": "Clouds, falling leaves and orange trees continue the search in autumn. Betty carries the same dog poster."
+  },
+  {
+    "path": "/guided-reading/series/dino-pals/book-15/page-007.webp",
+    "sha256": "35d64a4a0e9b0d654a89458e18e1d03fa35c9a81d041ad6f9e964d52ddee7410",
+    "previousSha256": "2361ed845b534c687dbe9faf835d08b23cf4bc2f86b39edc9662c0800ce7d0b0",
+    "sourceSha256": "e2babfd7e2933572dc740d21b422e0b5eaee0b449df2528d96d565ebfa1de01b",
+    "method": "built-in image_gen",
+    "references": [
+      "public/guided-reading/series/dino-pals/book-15/page-006.webp",
+      "public/guided-reading/series/dino-pals/book-15/page-008.webp"
+    ],
+    "observation": "Golden flecks sit on the muzzle before the sneeze. The fern, backward crest and cliff identify the scene."
+  },
+  {
+    "path": "/guided-reading/next-steps/book-18/page-01.webp",
+    "sha256": "eaf96714673aeddf77efbe3b1661ecde526bd77daca422d8054e48b8348c562b",
+    "previousSha256": "0081213bf7704fa245700f566541c096b23158b6552e10984996861cf00109f4",
+    "sourceSha256": "47a5e7a326372d8ca17c9dd6c69639a3039d427f753eaa6b368d49da67ac6b52",
+    "method": "built-in image_gen",
+    "references": [
+      "public/guided-reading/next-steps/book-18/page-02.webp",
+      "public/guided-reading/next-steps/book-18/page-03.webp",
+      "public/guided-reading/next-steps/book-18/page-04.webp"
+    ],
+    "observation": "Empty open box with blue cap to the left. No fish visible yet."
+  },
+  {
+    "path": "/guided-reading/next-steps/book-18/page-02.webp",
+    "sha256": "a4820ed047b8e291619d58b8e4f416cf2373691005e72bb59b4bf12566ea6f6b",
+    "previousSha256": "6a4181b32959c5995e61473a15b4858af947b1af7dd50587d0a81a1325d793ae",
+    "sourceSha256": "b1e9811e37008a5b14ceca80c876d64cdef4b0ff033b335010a504060e721dd7",
+    "method": "built-in image_gen",
+    "references": [
+      "public/guided-reading/next-steps/book-18/page-01.webp",
+      "public/guided-reading/next-steps/book-18/page-03.webp",
+      "public/guided-reading/next-steps/book-18/page-04.webp"
+    ],
+    "observation": "Only the red edge peeks out. The loose cap remains on the table."
+  },
+  {
+    "path": "/guided-reading/world-discovery/a-06/page-02.webp",
+    "sha256": "28367dd48f9c4fe242ae08c4074deeec8b0c5962bb06c71f191d074e0570c9b5",
+    "previousSha256": "9520212b0a32e7ba28eaaa2e577127229b82a8652b0c8076e7ca5b1fc2699cdb",
+    "sourceSha256": "5a5e44268c08914f8106f10d11ca2cb2f98fcd551ffce08ffbcf5deb7646d4a8",
+    "method": "built-in image_gen",
+    "references": [
+      "public/guided-reading/world-discovery/a-06/page-04.webp",
+      "public/guided-reading/world-discovery/a-06/page-05.webp",
+      "public/guided-reading/world-discovery/a-06/page-06.webp",
+      "public/guided-reading/world-discovery/a-06/page-07.webp"
+    ],
+    "observation": "The white half Moon is easy to find above the bench and to the right of the cloud."
+  },
+  {
+    "path": "/guided-reading/world-discovery/a-06/page-04.webp",
+    "sha256": "3a1a5c7d43b1e431b3ff72ba59c6745e6c0a4fcb9f7ce27a2cd835961bc8e39f",
+    "previousSha256": "3fe90be095675de68530f7e0828be1585cc91bb172548f0d6da099c0ce3c39b8",
+    "sourceSha256": "c05c85718482a379cef561775025dc6e5b265e6236923f73932c4d2946968602",
+    "method": "built-in image_gen",
+    "references": [
+      "public/guided-reading/world-discovery/a-06/page-02.webp",
+      "public/guided-reading/world-discovery/a-06/page-05.webp",
+      "public/guided-reading/world-discovery/a-06/page-06.webp",
+      "public/guided-reading/world-discovery/a-06/page-07.webp"
+    ],
+    "observation": "Only a sliver remains at the right edge of the cloud. Zoe looks up from the bench."
+  },
+  {
+    "path": "/guided-reading/world-discovery/a-06/page-07.webp",
+    "sha256": "a13c532887214e893737b7d967a816b2ea9853c3eb10c9887b76557bd7fc430e",
+    "previousSha256": "f0293a283be2f6ef2a933827235a448aa35c4d50db6d181ddbe4e4c99604517c",
+    "sourceSha256": "5cc958a3ef9ead4a61cfdd587f4a1c4667718e63af6b91119bd1711bd958dd2e",
+    "method": "built-in image_gen",
+    "references": [
+      "public/guided-reading/world-discovery/a-06/page-02.webp",
+      "public/guided-reading/world-discovery/a-06/page-04.webp",
+      "public/guided-reading/world-discovery/a-06/page-05.webp",
+      "public/guided-reading/world-discovery/a-06/page-06.webp"
+    ],
+    "observation": "Zoe points at the same right-lit half Moon. The cloud has passed the Moon."
+  },
+  {
+    "path": "/guided-reading/world-discovery/a-16/page-04.webp",
+    "sha256": "5ce93310598f97cf1414f381b30a4c2fdd858a5ae384fdf44a42a96af1a2ccb9",
+    "previousSha256": "5511fa236a6d4779ae1121b679934a56971503b070dede26cc6a6705d938c17d",
+    "sourceSha256": "67edbd7df8537fe85a6117fb237a69a0205f0305e4ee56b43f9ed232d54c1ba6",
+    "method": "built-in image_gen",
+    "references": [
+      "public/guided-reading/world-discovery/a-16/page-05.webp",
+      "public/guided-reading/world-discovery/a-16/page-06.webp"
+    ],
+    "observation": "A round detail shows the irregular grey rock approaching the blue edge."
+  },
+  {
+    "path": "/guided-reading/world-discovery/a-16/page-05.webp",
+    "sha256": "e9af150d41f0e57ec20bc3cef71dbe2be361bd72365f20d22788e230358cd7f9",
+    "previousSha256": "739330b60d2bff629c18949b191f100b9c6c2d93c9a0d595dcbc284a3d98d2b1",
+    "sourceSha256": "76a28b1a9596d2852680ee61c769575f1a6106416fe03716ab50907cc91fbb25",
+    "method": "built-in image_gen",
+    "references": [
+      "public/guided-reading/world-discovery/a-16/page-04.webp",
+      "public/guided-reading/world-discovery/a-16/page-06.webp"
+    ],
+    "observation": "The same rock in the same inset now has a bright leading glow."
+  },
+  {
+    "path": "/guided-reading/world-discovery/a-16/page-06.webp",
+    "sha256": "b6f8b91e00e9647d7c3d37c22d952639d585e89b727c5eaf8c79096ae5bba13e",
+    "previousSha256": "743d5d3f6e8ff7aa9c701425144ef5111be3f6edb6f089388a58b2a9a7b7a579",
+    "sourceSha256": "59beb86113a76be5cea2edbddcfdb29a43a26fc7e945c207bae26e25f4e3a499",
+    "method": "built-in image_gen",
+    "references": [
+      "public/guided-reading/world-discovery/a-16/page-04.webp",
+      "public/guided-reading/world-discovery/a-16/page-05.webp"
+    ],
+    "observation": "A short train of fading fragments replaces the rock high above the surface."
+  },
+  {
+    "path": "/guided-reading/world-discovery/c-17/page-06.webp",
+    "sha256": "8ea543c104ef350a050cbae6c19c524101cd3a6e7f281bc9995f00fcfeee184f",
+    "previousSha256": "69fe379061c9e0434d14df9e55519f922279633ba5e02c6a4a9c66e364432b31",
+    "sourceSha256": "88a710abdd614f5df55217f3903b6a539dac259bde0db20933ac9d0da310ca31",
+    "method": "built-in image_gen",
+    "references": [
+      "public/guided-reading/world-discovery/c-17/page-05.webp",
+      "public/guided-reading/world-discovery/c-17/page-07.webp"
+    ],
+    "observation": "A dark jagged split opens in the closed shell above the stone. Its contents stay hidden."
+  },
+  {
+    "path": "/images/story-quests/sam-pam/page-03.webp",
+    "sha256": "7a4b0e3cd006d55cf04bf0095ef8ead20aa65f237fab1f389cf6f31fecf63aff",
+    "previousSha256": "b1801bba555a2e05a736f50e1fa63920f41882195754f6046635e84577de0440",
+    "sourceSha256": "ba4908047aebc5a4cd3a14ce1f02bfc7fd712e6f06b616f5eb805a03915e2d71",
+    "method": "built-in image_gen",
+    "references": [
+      "public/images/story-quests/sam-pam/page-05.webp",
+      "public/images/story-quests/sam-pam/page-07.webp",
+      "public/images/story-quests/sam-pam/page-06.webp"
+    ],
+    "observation": "Pam pats the ginger cat between the ears. Sam can point to the open map."
+  },
+  {
+    "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-08.webp",
+    "sha256": "bebbf9cd406e22c8b25471e386aed1e164fbfc8b220030a515b1d7238c0ca705",
+    "previousSha256": "8e5e3e4b0285768fa99f658642723ac1736176b62a65df94ec06a0cb82513a46",
+    "sourceSha256": "b4d41ac8d7a4e2fed4eaec252c537a5056393f8a2b5dba769af4a5c761c18c2e",
+    "method": "built-in image_gen",
+    "references": [
+      "public/guided-reading/willow-street/the-lunchbox-mix-up/page-08.webp",
+      "public/guided-reading/willow-street/the-lunchbox-mix-up/page-07.webp"
+    ],
+    "observation": "Only the spoon is left in the yellow box. Maya holds the green apple. Samir holds his blue cup and has laid its lid and the orange napkin beside his empty green box."
+  }
+]

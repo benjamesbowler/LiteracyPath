@@ -20,7 +20,7 @@ export function BuildingScene({ kind, difficulty = "easy", prompt, instruction, 
       <button type="button" className="pb-replay" disabled={paused || !canHear} onClick={replay} aria-label="Hear target word"><span aria-hidden="true">♪</span></button>
     </header>
     <div className="pb-world">
-      <div className="pb-picture-card"><WordPicture key={target} word={target} answerNeutral={!solved} />{solved && <strong>{target}</strong>}<PhonicsTargetHint word={target} mistakes={mistakes} solved={solved} /></div>
+      <div className={`pb-picture-card${kind === "family" ? " pb-family-object is-current" : ""}`}><WordPicture key={target} word={target} answerNeutral={!solved} />{solved && <strong>{target}</strong>}<PhonicsTargetHint word={target} mistakes={mistakes} solved={solved} /></div>
       <PlayHero difficulty={difficulty} className="pb-host" />
       {children}
     </div>
@@ -55,7 +55,7 @@ export function CvcWorkshopStage({ state, round, setRound, correct, setCorrect, 
     const index = placedRef.current.findIndex(piece => !piece);
     if (paused || solvedRef.current || index < 0) return;
     const unit = target.units[index], accepted = grapheme === unit.grapheme;
-    recordFirstResponse({ ...practiceEvidence("ordered_grapheme_construction", ["picture_cue", "recorded_word_cue", "movable_graphemes"]), game: "building-workshop", round: `${round}:${index}`, target: unit.grapheme, word: target.word, response: grapheme, correct: accepted, soundEnabled: isSoundEnabled });
+    recordFirstResponse({ ...practiceEvidence("ordered_grapheme_construction", ["picture_cue", canHear ? "recorded_word_cue" : "picture_only", "movable_graphemes"]), game: "building-workshop", round: `${round}:${index}`, target: unit.grapheme, word: target.word, response: grapheme, correct: accepted, soundEnabled: isSoundEnabled });
     if (!accepted) {
       attempts.current += 1; setHintMistakes(attempts.current); miss(); setWrong({ index, grapheme });
       if (isSoundEnabled) void speakWord(target.word);
@@ -77,11 +77,11 @@ export function CvcWorkshopStage({ state, round, setRound, correct, setCorrect, 
   useStageSnapshot(() => ({ placed, wrong, done, usedObject: done, tiles, bankSeed, attempts: attempts.current }), onSnapshot);
   useResumeTransition(resume?.done, () => round + 1 >= totalRounds ? finish(correct) : setRound(round + 1), schedule, LEARNING_PACE.word);
   const feedback = done ? `${target.word}! ${target.useResult}` : wrong ? `${wrong.grapheme} does not match the next sound. Try another tile for sound ${wrong.index + 1}.` : `Tap a tile for sound ${nextSlot + 1}. Undo puts your last tile back.`;
-  return <BuildingScene kind="workshop" difficulty={difficulty} prompt={done ? `${target.word} built!` : "Build the word"} instruction="Tap the sound tiles in order." target={target.word} paused={paused} progress={correct} total={totalRounds} canHear={canHear} replay={replay} feedback={feedback} collection={discovered} solved={done} mistakes={hintMistakes}>
+  return <BuildingScene kind="workshop" difficulty={difficulty} prompt={done ? `${target.word} built!` : "Build the word"} instruction={done ? "You put the sounds in order." : nextSlot === 0 ? "Pick just the first sound." : `Pick just sound ${nextSlot + 1}.`} target={target.word} paused={paused} progress={correct} total={totalRounds} canHear={canHear} replay={replay} feedback={feedback} collection={discovered} solved={done} mistakes={hintMistakes}>
     <div className={`pb-workbench${done ? " is-complete" : ""}`}>
       <div className="pb-slot-row" role="group" aria-label="Word assembly slots">{target.units.map((unit, index) => <span key={unit.id} className={`pb-slot${placed[index] ? " is-filled" : ""}${index === nextSlot ? " is-next" : ""}`} data-slot-index={index} aria-label={placed[index] ? `${placed[index].grapheme} in position ${index + 1}` : `Sound space ${index + 1}`}>{placed[index]?.grapheme || <span aria-hidden="true">{index === nextSlot ? "?" : "·"}</span>}</span>)}</div>
       {done && <div className="pb-object-result"><WorkshopObjectAction target={target} active /></div>}
-      <div className="pb-piece-bank" role="group" aria-label="Sound tiles">{tiles.map(grapheme => <button type="button" className="pb-tile" key={grapheme} data-grapheme={grapheme} disabled={paused || done} onClick={() => place(grapheme)} aria-label={`Place ${grapheme}`}>{grapheme}</button>)}{!done && <button type="button" className="pb-tile pb-undo" disabled={paused || !placed.some(Boolean)} onClick={removeLast} aria-label="Undo last sound"><span aria-hidden="true">↶</span><small>Undo</small></button>}</div>
+      <div className="pb-piece-bank" role="group" aria-label={`Tiles for sound ${nextSlot + 1}`}>{tiles.map(grapheme => <button type="button" className="pb-tile" key={grapheme} data-grapheme={grapheme} disabled={paused || done} onClick={() => place(grapheme)} aria-label={`Place ${grapheme}`}>{grapheme}</button>)}{!done && <button type="button" className="pb-tile pb-undo" disabled={paused || !placed.some(Boolean)} onClick={removeLast} aria-label="Undo last sound"><span aria-hidden="true">↶</span><small>Undo</small></button>}</div>
     </div>
   </BuildingScene>;
 }

@@ -1,10 +1,51 @@
 import { expect, test } from "@playwright/test";
-import { adventureWordsRhyme, buildStationRounds, onsetGrapheme, sharesSound } from "../../src/components/elQuest/elQuestEngine.js";
+import { adventureWordsRhyme, buildStationVisit, onsetGrapheme, sharesSound } from "../../src/components/elQuest/elQuestEngine.js";
 import { elSkillsBlockCycles } from "../../src/data/elSkillsBlockCycles.js";
+
+test.describe.configure({ timeout: 90000 });
+
+async function learnAfterMiss(page, index, total) {
+  const checkpoint = () => page.evaluate(() => JSON.parse(localStorage.getItem('lp-el-quest:child-surface-preview')).learningCheckpoint);
+  const teaching = page.locator('[data-learning-phase="teaching"]');
+  await expect(teaching).toBeVisible();
+  await expectRound(page, index + 1, total);
+  const { episode: before, runState } = await checkpoint();
+  expect(before.firstResponse.observedCorrect).toBe(false);
+  expect(runState.firstAttempts[index]).toBe(false);
+  const steps = Array.isArray(before.expected) ? before.expected.length : 1;
+  await expect(teaching.locator('[data-guided-model]')).toHaveCount(steps);
+  for (let i = 0; i < steps; i++) {
+    const guided = teaching.locator('[data-guided-model]:enabled');
+    await expect(guided).toHaveCount(1);
+    await guided.focus();
+    await page.keyboard.press("Space");
+  }
+  if (before.transfer) {
+    const { episode } = await checkpoint();
+    expect(episode.role).toBe("transfer");
+    expect(episode.firstResponse).toEqual(before.firstResponse);
+    expect(episode.question.roundKey).not.toEqual(before.firstQuestion.roundKey);
+    const stage = page.locator('[data-mechanic-stage]');
+    const targets = Array.isArray(episode.expected) ? episode.expected : [episode.expected];
+    for (const target of targets) {
+      const object = episode.question.objects?.find(item => (item.id || item.word) === target);
+      if (episode.question.mechanicId === "letterGrid") await stage.locator(`[data-cell-id="${target}"]`).click();
+      else if (object || episode.question.mechanicId === "rhymePair") await choosePicture(stage, object?.word || target);
+      else await stage.getByRole("button", { name: String(target), exact: true }).click();
+    }
+  }
+  if (index + 1 < total) await expectRound(page, index + 2, total);
+  else await expect(page.locator('[data-quest-view="celebration"]')).toBeVisible();
+  const completed = await page.evaluate(id => JSON.parse(localStorage.getItem('lp-el-quest:child-surface-preview'))
+    .learningResponses.map(event => event.learningEpisode).findLast(item => item.id === id && item.phase === "complete"), before.id);
+  expect(completed.firstResponse).toEqual(before.firstResponse);
+  expect(completed.completion.supported).toBe(true);
+  expect(completed.guidedActions).toHaveLength(1);
+}
 
 async function reachWordMemory(page) {
   const round = await openStation(page, "cycle-1", "quick");
-  const plan = buildStationRounds(elSkillsBlockCycles.find(cycle => cycle.id === "cycle-1"), "quick", { seed: "adventure:cycle-1:quick:initial-v3" });
+  const plan = buildStationVisit(elSkillsBlockCycles.find(cycle => cycle.id === "cycle-1"), "quick", { seed: "adventure:cycle-1:quick:initial-v3" });
   const memoryIndex = plan.findIndex(item => item.mechanicId === "wordMemory");
   expect(memoryIndex).toBeGreaterThanOrEqual(0);
   for (let index = 0; index < memoryIndex; index += 1) {
@@ -54,10 +95,10 @@ test("letter matching advances from one keyboard answer", async ({ page }) => {
   await expectRound(page, 2, total);
 });
 
-test("sound matching gives an immediate retry and advances without an extra gate", async ({ page }) => {
+test("sound matching locks the first response and offers a keyboard model before advancing", async ({ page }) => {
   const round = await openStation(page, "cycle-24", "sounds");
   const seed = await round.getAttribute("data-run-seed");
-  const first = buildStationRounds(elSkillsBlockCycles.find(cycle => cycle.id === "cycle-24"), "sounds", { seed })[0];
+  const first = buildStationVisit(elSkillsBlockCycles.find(cycle => cycle.id === "cycle-24"), "sounds", { seed })[0];
   const total = await roundTotal(page);
   const stage = round.locator('[data-mechanic-stage="sound-choice"]');
   const choices = await stage.getByRole("button").allTextContents();
@@ -66,10 +107,8 @@ test("sound matching gives an immediate retry and advances without an extra gate
   await expect(round.locator(".adventure-round-frame")).toHaveAttribute("data-feedback-tone", "retry");
   await expectRound(page, 1, total);
   const correct = stage.getByRole("button", { name: first.answer, exact: true });
-  await expect(correct).toBeEnabled();
-  await correct.focus();
-  await page.keyboard.press("Space");
-  await expectRound(page, 2, total);
+  await expect(correct).toBeDisabled();
+  await learnAfterMiss(page, 0, total);
 });
 
 test("picture sounds accepts the picture itself and automatically continues", async ({ page }) => {
@@ -82,8 +121,8 @@ test("picture sounds accepts the picture itself and automatically continues", as
   const matches = word => sharesSound(onsetGrapheme(word), target);
   await choosePicture(stage, choices.find(word => !matches(word)));
   await expectRound(page, 1, total);
-  await choosePicture(stage, choices.find(matches));
-  await expectRound(page, 2, total);
+  await expect(stage.getByRole('button',{name:`Choose ${choices.find(matches)}`,exact:true})).toBeDisabled();
+  await learnAfterMiss(page, 0, total);
 });
 
 test("hidden word cards reveal only when flipped, close a mismatch, and finish from matching pairs", async ({ page }) => {
@@ -163,9 +202,12 @@ test("letter grids retain found letters, reject distractors, and require every b
     foundAM = targetLetters.includes("a") && targetLetters.includes("m");
     expect(targets.some(cell => cell.letter === cell.letter.toUpperCase())).toBe(true);
     expect(targets.some(cell => cell.letter === cell.letter.toLowerCase())).toBe(true);
-    await stage.locator(`[data-cell-id="${wrong.id}"]`).click();
-    await expect(stage.locator('[data-find-state="found"]')).toHaveCount(0);
-    await expectRound(page, index + 1, total);
+    if (index === 0) {
+      await stage.locator(`[data-cell-id="${wrong.id}"]`).click();
+      await expect(stage.locator('[data-find-state="found"]')).toHaveCount(0);
+      await learnAfterMiss(page,index,total);
+      continue;
+    }
     for (let targetIndex = 0; targetIndex < targets.length; targetIndex += 1) {
       const target = stage.locator(`[data-cell-id="${targets[targetIndex].id}"]`);
       await target.click();
@@ -181,22 +223,26 @@ test("letter grids retain found letters, reject distractors, and require every b
   expect(foundAM, "the sequence includes big and small A and M together").toBe(true);
 });
 
-test("CVC games accept the first and last letter directly and preserve the pictured word on a miss", async ({ page }) => {
+test("CVC games accept the first, middle and last letter directly and preserve the pictured word on a miss", async ({ page }) => {
   const round = await openStation(page, "cycle-4", "build");
   const total = await roundTotal(page);
   const stage = round.locator('[data-mechanic-stage="missing-letter"]');
-  for (let index = 0; index < 2; index += 1) {
-    const position = index === 0 ? "start" : "end";
+  for (const [index, position] of ["start", "middle", "end"].entries()) {
     await expect(stage).toHaveAttribute("data-missing-position", position);
     const word = (await stage.locator(".am-missing-letter__model .am-simple-hear").getAttribute("aria-label")).replace(/^Hear /, "");
-    const answer = position === "start" ? word[0] : word.at(-1);
+    const answer = word[index];
     const letters = stage.locator(".am-simple-letter-choices");
+    if (position !== "end") {
+      await letters.getByRole("button", {name:answer, exact:true}).click();
+      await expectRound(page,index+2,total);
+      continue;
+    }
     const choices = await letters.getByRole("button").allTextContents();
     await letters.getByRole("button", { name: choices.find(choice => choice !== answer), exact: true }).click();
     await expect(stage.getByRole("button", { name: `Hear ${word}`, exact: true })).toBeVisible();
     await expectRound(page, index + 1, total);
-    await letters.getByRole("button", { name: answer, exact: true }).click();
-    await expectRound(page, index + 2, total);
+    await expect(letters.getByRole("button", { name: answer, exact: true })).toBeDisabled();
+    await learnAfterMiss(page,index,total);
   }
 });
 
@@ -211,8 +257,7 @@ test("short rhyme games compare fresh picture pairs without a negative question 
   await expectRound(page, 1, total);
   await choosePicture(stage, words.find(word => !pair.includes(word)));
   await expect(round.locator(".adventure-round-frame")).toHaveAttribute("data-feedback-tone", "retry");
-  for (const word of pair) await choosePicture(stage, word);
-  await expectRound(page, 2, total);
+  await learnAfterMiss(page,0,total);
   stage = round.locator('[data-mechanic-stage="rhyme-pair"]');
   const freshChoices = await pictureWords(stage);
   const freshPair = freshChoices.filter(word => freshChoices.some(other => adventureWordsRhyme(word, other)));
@@ -254,14 +299,17 @@ test("the large picture search keeps found objects and finishes only after every
   const matches = word => sharesSound(onsetGrapheme(word), target);
   await choosePicture(stage, choices.find(word => !matches(word)));
   await expect(stage.locator('[data-find-state="found"]')).toHaveCount(0);
-  const targets = choices.filter(matches);
+  await learnAfterMiss(page,0,total);
+  const nextTarget = (await stage.locator(".am-picture-target strong").textContent()).trim();
+  const targets = (await pictureWords(stage)).filter(word => sharesSound(onsetGrapheme(word),nextTarget));
   expect(targets.length).toBeGreaterThanOrEqual(2);
   for (let index = 0; index < targets.length; index += 1) {
     await choosePicture(stage, targets[index]);
     if (index < targets.length - 1) {
       await expect(stage.locator('[data-find-state="found"]')).toHaveCount(index + 1);
-      await expectRound(page, 1, total);
+      await expectRound(page, 2, total);
     }
   }
-  await expectRound(page, 2, total);
+  expect(total).toBe(2);
+  await expect(page.locator('[data-quest-view="celebration"]')).toBeVisible();
 });

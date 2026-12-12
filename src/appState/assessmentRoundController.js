@@ -2072,6 +2072,7 @@ export function createAssessmentRoundController(context) {
       const completedPath = getAssessmentCheckpointProgression({ currentStep: { level: completedLevel, phase: completedPhase }, passedKeys: passedPathKeys(skillStatus), nextSkillLabel: preliminaryCheckpoint.nextSkillLabel });
       const checkpoint = {
         ...preliminaryCheckpoint,
+        passScore: PASS_SCORE,
         passed: phasePassed,
         masteryEstablished,
         skillStatus,

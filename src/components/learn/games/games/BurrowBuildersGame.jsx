@@ -104,11 +104,11 @@ function cottageMesh(THREE, theme, resources) {
 }
 
 
-function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFallback, reducedMotion }) {
+function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFallback, reducedMotion, onPresented }) {
   const mountRef = useRef(null);
   useEffect(() => {
     const mount = mountRef.current; if (!mount) return;
-    if (fallback) return createBurrowCanvasWorld(mount, { state: () => stateRef.current, api: apiRef, diagnostics: diagnosticsRef, reducedMotion, loadArt: loadBurrowArt, foliage: BURROW_FOLIAGE });
+    if (fallback) return createBurrowCanvasWorld(mount, { state: () => stateRef.current, api: apiRef, diagnostics: diagnosticsRef, onPresented, reducedMotion, loadArt: loadBurrowArt, foliage: BURROW_FOLIAGE });
     let renderer, scene, camera, THREE, frame, observer, unbindTap, alive = true, worldGroup, actor, actorShadow, preview, rayTargets = [], labels = [], lastWorld = null, lastCue = '', gardenMeshes = [], bedMeshes = [], rain, reduced = reducedMotion, imageBank = new Map();
     const gpuTextures = new Map();
     // Decoded source pixels and their GPU texture have engine lifetime. World
@@ -462,6 +462,7 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
           }
           for (const label of labels) { label.quaternion.copy(camera.quaternion); if (label.userData.cell) label.scale.setScalar(Math.max(1, 26 * (camera.top - camera.bottom) / (.48 * mount.clientHeight))); if (label.userData.billboardAnchor) label.position.copy(label.userData.billboardAnchor).addScaledVector(billboardNormal, label.userData.billboardDepth || .56); }
           renderer.render(scene, camera);
+          onPresented(current.islandId);
           const renderMs = performance.now() - began;
           if (!apiRef.current?.isPaused?.()) {
             const measurements = diagnosticsRef.current;
@@ -523,7 +524,7 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
       for (const texture of gpuTextures.values()) texture.dispose(); gpuTextures.clear(); disposeRenderer(renderer, { forceContextLoss: true });
       for (const image of imageBank.values()) if (image) image.src = ''; imageBank.clear();
     };
-  }, [fallback, onFallback, reducedMotion, stateRef, apiRef, diagnosticsRef]);
+  }, [fallback, onFallback, reducedMotion, stateRef, apiRef, diagnosticsRef, onPresented]);
   return <div ref={mountRef} className="burrow-builders__world" data-world-revision={revision} aria-label={fallback ? "Illustrated editable island" : "Editable three-dimensional island"} />;
 }
 
@@ -537,6 +538,14 @@ export default function BurrowBuildersGame({ difficulty = 'easy', sessionSeed = 
   const [reducedMotion] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false);
   const drawerRef = useRef(null), dialogRef = useRef(null);
   const stateRef = useRef(game), apiRef = useRef(null), rootRef = useRef(null), pictureRef = useRef(null), callbacks = useRef({}), fallbackRef = useRef(false), soundRef = useRef(isSoundEnabled);
+  const presented = useRef(null);
+  const [visibleIsland,setVisibleIsland] = useState(null);
+  const onPresented = useMemo(() => islandId => {
+    if (islandId === presented.current) return;
+    presented.current = islandId;
+    setVisibleIsland(islandId);
+  }, []);
+  const islandReady = visibleIsland === game.islandId;
   const diagnosticsRef = useRef({ frames: 0, drawCalls: 0, frameMs: [], renderMs: [], steadyFrameMs: [], steadyRenderMs: [] });
   useEffect(() => { callbacks.current = { onScoreUpdate, onProgressUpdate, onCheckpoint, onComplete, onResultReady, onSessionStart, onEngineReady, onRequestReplay, onRequestNextLevel }; },
     [onScoreUpdate, onProgressUpdate, onCheckpoint, onComplete, onResultReady, onSessionStart, onEngineReady, onRequestReplay, onRequestNextLevel]);
@@ -556,7 +565,7 @@ export default function BurrowBuildersGame({ difficulty = 'easy', sessionSeed = 
     const currentMission = () => missions[state.cursor], world = () => state.worlds[state.islandId];
     const isPaused = () => pauseRequested || hidden;
     let tool = 'build', mouseAim = null;
-    const isWorldInputBlocked = () => isPaused() || Boolean(drawerRef.current);
+    const isWorldInputBlocked = () => presented.current !== state.islandId || isPaused() || Boolean(drawerRef.current);
     const publish = next => {
       state = next; stateRef.current = next;
       if (!disposed) {
@@ -837,7 +846,7 @@ export default function BurrowBuildersGame({ difficulty = 'easy', sessionSeed = 
     if (imageFailed || !mission.image) apiRef.current?.pictureUnavailable();
     else if (pictureRef.current?.complete && pictureRef.current.naturalWidth > 0) apiRef.current?.pictureDelivered();
   }, [creative, isReading, imageFailed, mission.image, game.cursor, game.phase]);
-  const onFallback = useMemo(() => value => { fallbackRef.current = value; setFallback(value); setBuildView(false); }, []);
+  const onFallback = useMemo(() => value => { presented.current = null; setVisibleIsland(null); fallbackRef.current = value; setFallback(value); setBuildView(false); }, []);
 
   const openDrawer = kind => { if (stateRef.current.saveError) { rootRef.current?.querySelector('.burrow-builders__save-error button')?.focus(); return; } drawerRef.current = kind; apiRef.current?.releaseInput(); if (!stateRef.current.saveError) setDrawer(kind); };
   const closeDrawer = () => { drawerRef.current = null; setDrawer(null); rootRef.current?.focus(); };
@@ -867,7 +876,7 @@ export default function BurrowBuildersGame({ difficulty = 'easy', sessionSeed = 
         {imageFailed || !mission.image ? <span>Picture unavailable<br />Tap Hear</span> : <img ref={pictureRef} src={mission.image} alt="Building picture. Hear its word." onLoad={() => apiRef.current?.pictureDelivered()} onError={() => setImageFailed(true)} />}
       </div>}
       <div className="burrow-builders__cue">
-        <strong>{creative ? editMode === 'remove' ? 'Tap a piece to remove it.' : 'Tap the island to build.' : isReading ? mission.instruction : <><span className="burrow-builders__full-cue">Listen. Pick each sound.</span><span className="burrow-builders__compact-cue">Pick each sound.</span></>}</strong>
+        <strong>{creative ? editMode === 'remove' ? 'Tap a piece to remove it.' : 'Tap the island to build.' : isReading ? mission.instruction : <><span className="burrow-builders__full-cue">{isSoundEnabled ? 'Listen. ' : ''}Pick each sound.</span><span className="burrow-builders__compact-cue">Pick each sound.</span></>}</strong>
         {!creative && !isReading && <div className="burrow-builders__slots" aria-label="Blueprint sound slots">{mission.chunks.map((_, index) => <span key={index} aria-label={`Sound slot ${index + 1}${game.chunks[index] ? `: ${game.chunks[index]}` : ': empty'}`}>{game.chunks[index] || '·'}</span>)}</div>}
         <small>{creative ? `${PART_NAMES[world.selectedPart]} · ${world.blocks.length} pieces on your island` : `${game.evidence.completions.length} of ${missions.length} kits built`}</small>
         {creative && <small className="burrow-builders__keyboard-guide"><kbd>↑←↓→</kbd> walk · <kbd>E</kbd> {editMode === 'remove' ? 'pick up' : 'place'} · <kbd>Q</kbd> turn</small>}
@@ -882,7 +891,7 @@ export default function BurrowBuildersGame({ difficulty = 'easy', sessionSeed = 
       <button type="button" onClick={() => openDrawer('tools')} aria-label="Open island tools"><Tree size={25} /><span>Island</span></button>
     </div>
     <div className="burrow-builders__scene">
-      <BuildWorld stateRef={stateRef} apiRef={apiRef} diagnosticsRef={diagnosticsRef} revision={game.score + world.blocks.length} fallback={fallback} onFallback={onFallback} reducedMotion={reducedMotion} />
+      <BuildWorld onPresented={onPresented} stateRef={stateRef} apiRef={apiRef} diagnosticsRef={diagnosticsRef} revision={game.score + world.blocks.length} fallback={fallback} onFallback={onFallback} reducedMotion={reducedMotion} />
       {buildView && <section className="burrow-builders__map" aria-label="Overhead accessible build view">
         <div className="burrow-builders__map-top"><p>{isReading && !creative ? <>{mission.instruction}<br />↑ Behind · ← Left</> : 'Choose a square, then Place or Pick up.'}</p><button type="button" onClick={() => openDrawer('parts')} aria-label="Choose building piece">Pieces</button><button type="button" onClick={() => setBuildView(false)} aria-label="Return to world view">Done</button></div>
         {game.message && <p className="burrow-builders__map-feedback" role="status">{game.message}</p>}
@@ -895,12 +904,13 @@ export default function BurrowBuildersGame({ difficulty = 'easy', sessionSeed = 
         <div className="burrow-builders__cell-picker"><label>Cell column <select value={world.selection.x} onChange={event => apiRef.current?.selectCell({ x: Number(event.target.value), z: world.selection.z })}>{Array.from({ length: 11 }, (_, i) => <option key={i} value={i}>{i + 1}</option>)}</select></label>
           <label>Cell row <select value={world.selection.z} onChange={event => apiRef.current?.selectCell({ x: world.selection.x, z: Number(event.target.value) })}>{Array.from({ length: 11 }, (_, i) => <option key={i} value={i}>{i + 1}</option>)}</select></label></div>
       </section>}
-      {!creative && <div className="burrow-builders__rack" role="group" aria-label={isReading ? 'Instruction building places' : 'Workbench grapheme blocks'}>
-        {isReading ? mission.choices.map((cell, index) => <button key={`${cell.x}:${cell.z}`} type="button" onClick={() => { apiRef.current?.selectCell(cell); apiRef.current?.place(); }} aria-label={`Build at place ${index + 1}, column ${cell.x + 1}, row ${cell.z + 1}`}><span>{index + 1}</span><small>{cell.x + 1},{cell.z + 1}</small></button>) : mission.choices.map(chunk => <button key={chunk} type="button" disabled={game.phase === 'celebrating' || game.saveError || paused} onClick={() => apiRef.current?.buildChunk(chunk)} aria-label={`Place ${chunk} block on the blueprint`}>{chunk}</button>)}
+      {!creative && <div className="burrow-builders__rack" role="group"
+        onFocus={event => event.target.scrollIntoView({inline:'nearest',block:'nearest'})} aria-label={isReading ? 'Instruction building places' : 'Workbench grapheme blocks'}>
+        {isReading ? mission.choices.map((cell, index) => <button disabled={!islandReady || game.saveError || paused} key={`${cell.x}:${cell.z}`} type="button" onClick={() => { apiRef.current?.selectCell(cell); apiRef.current?.place(); }} aria-label={`Build at place ${index + 1}, column ${cell.x + 1}, row ${cell.z + 1}`}><span>{index + 1}</span><small>{cell.x + 1},{cell.z + 1}</small></button>) : mission.choices.map(chunk => <button key={chunk} type="button" disabled={!islandReady || game.phase === 'celebrating' || game.saveError || paused} onClick={() => apiRef.current?.buildChunk(chunk)} aria-label={`Place ${chunk} block on the blueprint`}>{chunk}</button>)}
       </div>}
       {hint && !creative && !isReading && <button type="button" className="burrow-builders__hint" onClick={() => apiRef.current?.hint()} aria-label="Partial spelling help">Help: {hint}</button>}
       {isReading && !creative && <span className="burrow-builders__compass">Overhead map: ↑ behind · ← left</span>}
-      <p className="burrow-builders__message" role="status" hidden={!game.message}>{game.message}</p>
+      <p className="burrow-builders__message" role="status" hidden={islandReady && !game.message}>{islandReady ? game.message : 'Opening the island…'}</p>
     </div>
     <footer className="burrow-builders__controls">
       <div className="burrow-builders__move" role="group" aria-label={`Move ${theme.hero}`}>
@@ -914,8 +924,8 @@ export default function BurrowBuildersGame({ difficulty = 'easy', sessionSeed = 
         <button type="button" onClick={() => openDrawer('parts')} aria-label="Choose building piece"><PartThumbnail key={`${theme.id}:${world.selectedPart}`} theme={theme.id} type={world.selectedPart} /><span>Pieces</span></button>
       </div>
       <div className="burrow-builders__actions" role="group" aria-label="Construction tools">
-        {buildView ? <><button type="button" className="burrow-builders__place" onClick={() => apiRef.current?.place()} disabled={game.saveError || paused} aria-label={isReading && !creative ? 'Build instruction piece at selected place' : 'Place selected building piece'}><Hammer size={26} /><span>Place</span></button><button type="button" onClick={() => apiRef.current?.pickup()} disabled={game.saveError || paused} aria-label="Pick up selected piece or nearby supplies"><Hand size={26} /><span>Pick up</span></button></> : <><button type="button" onClick={() => apiRef.current?.tool('build')} aria-label="Use build tool" aria-pressed={editMode === 'build'} disabled={paused || game.saveError}><Hammer size={26} /><span>Build</span></button><button type="button" onClick={() => apiRef.current?.tool('remove')} aria-label="Use remove tool" aria-pressed={editMode === 'remove'} disabled={paused || game.saveError || isReading && !creative}><Hand size={26} /><span>Remove</span></button></>}
-        {creative && !buildView && <button type="button" className="burrow-builders__place" onClick={() => apiRef.current?.actOnAim()} disabled={game.saveError || paused} aria-label={editMode === 'remove' ? 'Pick up at the highlighted spot' : 'Place at the highlighted spot'}>{editMode === 'remove' ? <Hand size={26} /> : <Cube size={26} />}<span>{editMode === 'remove' ? 'Pick up' : 'Place'}</span></button>}
+        {buildView ? <><button type="button" className="burrow-builders__place" onClick={() => apiRef.current?.place()} disabled={!islandReady || game.saveError || paused} aria-label={isReading && !creative ? 'Build instruction piece at selected place' : 'Place selected building piece'}><Hammer size={26} /><span>Place</span></button><button type="button" onClick={() => apiRef.current?.pickup()} disabled={game.saveError || paused} aria-label="Pick up selected piece or nearby supplies"><Hand size={26} /><span>Pick up</span></button></> : <><button type="button" onClick={() => apiRef.current?.tool('build')} aria-label="Use build tool" aria-pressed={editMode === 'build'} disabled={paused || game.saveError}><Hammer size={26} /><span>Build</span></button><button type="button" onClick={() => apiRef.current?.tool('remove')} aria-label="Use remove tool" aria-pressed={editMode === 'remove'} disabled={paused || game.saveError || isReading && !creative}><Hand size={26} /><span>Remove</span></button></>}
+        {creative && !buildView && <button type="button" className="burrow-builders__place" onClick={() => apiRef.current?.actOnAim()} disabled={!islandReady || game.saveError || paused} aria-label={editMode === 'remove' ? 'Pick up at the highlighted spot' : 'Place at the highlighted spot'}>{editMode === 'remove' ? <Hand size={26} /> : <Cube size={26} />}<span>{editMode === 'remove' ? 'Pick up' : 'Place'}</span></button>}
         <button type="button" onClick={() => apiRef.current?.undo()} disabled={!world.undo.length || paused || game.saveError} aria-label="Undo this edit"><ArrowCounterClockwise size={26} /><span>Undo</span></button>
       </div>
     </footer>

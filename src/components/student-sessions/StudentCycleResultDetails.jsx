@@ -9,6 +9,12 @@ import { LearningEvidenceProfile } from "../reports/LearningEvidenceProfile.jsx"
 
 export function StudentCycleResultDetails({ result }) {
   const practiceRows = cycleLearningResponseRows(result);
+  const examples = (result.practiceManifest || []).filter(area => area.checkExamples);
+  const exampleScores = ["repeated", "another_word"].map(key => ({
+    label: key === "repeated" ? "Words from practice" : "Same skill with another word",
+    correct: examples.reduce((sum, area) => sum + (area.checkExamples[key]?.correct || 0), 0),
+    scored: examples.reduce((sum, area) => sum + (area.checkExamples[key]?.scored || 0), 0)
+  })).filter(group => group.scored > 0);
   return (
     <div className="student-session-cycle-evidence">
       <p>{cycleResultSummary(result)}</p>
@@ -21,6 +27,12 @@ export function StudentCycleResultDetails({ result }) {
         <p>Areas assessed: {result.checkedConstructs?.length
           ? result.checkedConstructs.map(area => area.replace(/_/g, " ")).join(", ")
           : "Not recorded"}</p>
+        {exampleScores.length > 0 && (
+          <section aria-label="Examples from practice">
+            <p>Independent check answers compared with completed practice</p>
+            {exampleScores.map(group => <p key={group.label}>{group.label} · {group.correct} of {group.scored} correct</p>)}
+          </section>
+        )}
         {practiceRows.length > 0 && (
           <details>
             <summary>First answers, teaching and fresh practice</summary>

@@ -28,6 +28,24 @@ export function buildDrumTrailRounds(difficulty = 'easy', sessionSeed = 0, count
     })) }));
 }
 
+// Substitutions keep the route positions and difficulty of the original
+// crossing. Store only catalog IDs so a reload cannot introduce new content.
+export function drumTrailAlternatives(rounds, index, replacements = {}) {
+  const current = rounds[index];
+  const used = new Set([...rounds.map(item => item.id), ...Object.values(replacements)]);
+  return DRUM_TRAIL_WORDS.filter(item => item.image && item.audio && !used.has(item.id) &&
+    current.routes.some(route => route.drums === item.syllables))
+    .sort((a,b) => Number(b.syllables === current.syllables) - Number(a.syllables === current.syllables));
+}
+
+export function drumTrailRound(rounds, index, replacements = {}) {
+  const original = rounds[index];
+  if (!Object.hasOwn(replacements,index)) return original;
+  const item = DRUM_TRAIL_WORDS.find(row => row.id === replacements[index]);
+  if (!item?.audio || !item.image || !original?.routes.some(route => route.drums === item.syllables)) return null;
+  return { ...item, roundId: original.roundId.replace(original.id,item.id), routes:original.routes };
+}
+
 export function newDrumTrailEvidence() { return { firstResponses: [], assistedRetries: [], completions: [] }; }
 
 // Freeze delivery/support at the RESPONSE, never retrospectively at clip end.
@@ -52,8 +70,10 @@ export function commitDrumTrailAnswer(evidence, round, drums, context = {}) {
   return { evidence: result, response, first, correct, awarded: correct && !evidence.completions.includes(round.roundId) ? 10 : 0 };
 }
 
-export function drumTrailFeedback(round, selected, { correct, modelUsed } = {}) {
+export function drumTrailFeedback(round, selected, { correct, modelUsed, supported } = {}) {
   if (correct) return `${round.word}: ${round.syllables} ${round.syllables === 1 ? 'part' : 'parts'}. Bouncy can cross!`;
+  if (supported) return modelUsed ? `Clap ${round.syllables} parts. Try that drum path.`
+    : `You chose ${selected}. Say it together. Clap each part.`;
   if (modelUsed) return `Hear ${round.syllables} parts. Try that drum path.`;
   return `You chose ${selected} ${selected === 1 ? 'drum' : 'drums'}. Hear the whole word again; count its parts.`;
 }

@@ -575,15 +575,29 @@
     {
       "bookId": "next-steps-18",
       "status": "pass",
-      "reviewer": "finish_next_first: independent of original Next16–30 producer",
-      "review": "Native7 plus sequence. Sam and Dad match cast, stable room/table/cap/cream loose-lid box. Anonymous red glimpse precedes explicit triangular fin and whole fish; felt craft remains distinguishable from living fish. Final fish-in-cap joke and empty box clear.",
-      "evidence": ".artifacts/guided-reading-expansion-50-2026-10-28/next-steps-16-30-peer-review-first.json",
+      "reviewer": "Codex reading reviewer independent of the replacement artist. Full-size source inspection for pages 1 and 2 and ordered comparison of the installed cover and all six pages.",
+      "review": "The open box is empty at first. We see only a thin red edge under the lid on page 2, before Dad points at it. The fin appears on page 4, and the whole fish on page 5. The last switch into the cap works because the same blue cap stays within reach on the table.",
+      "evidence": "source-art/guided-reading-remediation/2026-12-12/next-steps-18-review.json",
       "sequences": [
         {
-          "path": ".artifacts/guided-reading-expansion-50-2026-10-28/sequence-next-steps-18.jpg",
-          "sha256": "5e7ef6d616a1345d634df7d905f9b9ce5e0e7d5ec2e3071ebfdd3cb2150b05ea"
+          "path": "source-art/guided-reading-remediation/2026-12-12/next-steps-18-review.json",
+          "sha256": "9062406c1c6139ffabee4b070f140656225f588a13b945ce77b6fffc0ebd38aa"
         }
-      ]
+      ],
+      "previousReview": {
+        "bookId": "next-steps-18",
+        "status": "pass",
+        "reviewer": "finish_next_first: independent of original Next16–30 producer",
+        "review": "Native7 plus sequence. Sam and Dad match cast, stable room/table/cap/cream loose-lid box. Anonymous red glimpse precedes explicit triangular fin and whole fish; felt craft remains distinguishable from living fish. Final fish-in-cap joke and empty box clear.",
+        "evidence": ".artifacts/guided-reading-expansion-50-2026-10-28/next-steps-16-30-peer-review-first.json",
+        "sequences": [
+          {
+            "path": ".artifacts/guided-reading-expansion-50-2026-10-28/sequence-next-steps-18.jpg",
+            "sha256": "5e7ef6d616a1345d634df7d905f9b9ce5e0e7d5ec2e3071ebfdd3cb2150b05ea"
+          }
+        ]
+      },
+      "reviewedAt": "2026-12-12"
     },
     {
       "bookId": "next-steps-19",
@@ -10894,55 +10908,57 @@
     },
     {
       "path": "/guided-reading/next-steps/book-18/page-01.webp",
-      "imageSha256": "0081213bf7704fa245700f566541c096b23158b6552e10984996861cf00109f4",
+      "imageSha256": "eaf96714673aeddf77efbe3b1661ecde526bd77daca422d8054e48b8348c562b",
       "width": 1536,
       "height": 1024,
-      "sourceImageGenOutput": "exec-9b874af3-b7c6-4c33-b0e6-97a970de6df0.png",
-      "sourceSha256": "427763f2ab3a4039cf18d7188939be72440279d6bbf577de722e51bfb74220e5",
+      "sourceImageGenOutput": "exec-9094f29a-a0bf-4929-b07f-733c6a907757.png",
+      "sourceSha256": "47a5e7a326372d8ca17c9dd6c69639a3039d427f753eaa6b368d49da67ac6b52",
       "sourceHashVerifiedAgainstPriorReceipt": true,
       "status": "approved",
-      "reviewedAt": "2026-10-29",
-      "reviewer": "Codex producer native inspection and independent ordered sequence review",
-      "notes": "Native review: Sam and Dad with empty square cream box, loose lid, blue cap and single red felt fish; smooth flat room and rug.",
-      "provenanceReceipt": ".artifacts/guided-reading-expansion-50-2026-10-28/art-next-steps-16-30.json",
+      "reviewedAt": "2026-12-12",
+      "reviewer": "Codex reading reviewer independent of the replacement artist. Full-size source inspection for pages 1 and 2 and ordered comparison of the installed cover and all six pages.",
+      "notes": "Sam holds the loose lid over an empty cream box. Dad watches from the other side of the table. No fish is visible.",
+      "provenanceReceipt": "source-art/guided-reading-remediation/2026-12-12/sequence-repairs.json",
       "bookId": "next-steps-18",
       "title": "The Quiz",
       "pageNumber": 1,
       "displayedText": "Dad and I do a quiz.\nI get a box.",
       "textSha256": "1f65dc0c4ccda1b110bfd1b8103403005417db15ce95c8d4576319204dd4cbc4",
       "visualBriefSha256": "21c639a915d6665d4c676a70523dbca8f848afa4c903e9101be116487ad7124e",
-      "sequenceReview": "Native7 plus sequence. Sam and Dad match cast, stable room/table/cap/cream loose-lid box. Anonymous red glimpse precedes explicit triangular fin and whole fish; felt craft remains distinguishable from living fish. Final fish-in-cap joke and empty box clear.",
-      "independentSequenceEvidence": ".artifacts/guided-reading-expansion-50-2026-10-28/next-steps-16-30-peer-review-first.json",
-      "producerNativeReviewed": true,
+      "sequenceReview": "The open box is empty at first. We see only a thin red edge under the lid on page 2, before Dad points at it. The fin appears on page 4, and the whole fish on page 5. The last switch into the cap works because the same blue cap stays within reach on the table.",
+      "independentSequenceEvidence": "source-art/guided-reading-remediation/2026-12-12/next-steps-18-review.json",
+      "producerNativeReviewed": false,
       "orderedSequenceReviewed": true,
       "independentOrderedSequenceReviewed": true,
-      "currentStyleAccepted": true
+      "currentStyleAccepted": true,
+      "independentNativeReviewed": true
     },
     {
       "path": "/guided-reading/next-steps/book-18/page-02.webp",
-      "imageSha256": "6a4181b32959c5995e61473a15b4858af947b1af7dd50587d0a81a1325d793ae",
+      "imageSha256": "a4820ed047b8e291619d58b8e4f416cf2373691005e72bb59b4bf12566ea6f6b",
       "width": 1536,
       "height": 1024,
-      "sourceImageGenOutput": "exec-29f059fa-b684-4d81-a9e5-d1f98f2bc01a.png",
-      "sourceSha256": "8fb25bd77011e3498a6ab1ca2fb446687b554c93ba92c364eb57a8c12cf9885c",
+      "sourceImageGenOutput": "exec-77bec005-d059-46e2-b8a0-4b457681e06b.png",
+      "sourceSha256": "b1e9811e37008a5b14ceca80c876d64cdef4b0ff033b335010a504060e721dd7",
       "sourceHashVerifiedAgainstPriorReceipt": true,
       "status": "approved",
-      "reviewedAt": "2026-10-29",
-      "reviewer": "Codex producer native inspection and independent ordered sequence review",
-      "notes": "Native visual review passed: The felt fish lies inside the box. Sam has set the lid almost fully on it; only a small anonymous red tip shows to Dad. Keep the recognizable fish body concealed from Dad’s view. Fixed anchor layout, cast and prop design checked; clean outlines and smooth flat fills.",
-      "provenanceReceipt": ".artifacts/guided-reading-expansion-50-2026-10-28/art-next-steps-16-30.json",
+      "reviewedAt": "2026-12-12",
+      "reviewer": "Codex reading reviewer independent of the replacement artist. Full-size source inspection for pages 1 and 2 and ordered comparison of the installed cover and all six pages.",
+      "notes": "Sam lowers the lid with both hands. Just a strip of red shows at the right. The pointed fin is still hidden.",
+      "provenanceReceipt": "source-art/guided-reading-remediation/2026-12-12/sequence-repairs.json",
       "bookId": "next-steps-18",
       "title": "The Quiz",
       "pageNumber": 2,
       "displayedText": "I set a felt fish in the box.\nDad can see red.",
       "textSha256": "1863472bd6d27e4eb5dcfb9fe6c4f51fbc968fd09709b0fd72d3e661ff1f36c9",
       "visualBriefSha256": "16b2ab98c8f7c14cf88fa32418d4c30faff9df7cbed3e08d48bc7fdb4e0b3c5d",
-      "sequenceReview": "Native7 plus sequence. Sam and Dad match cast, stable room/table/cap/cream loose-lid box. Anonymous red glimpse precedes explicit triangular fin and whole fish; felt craft remains distinguishable from living fish. Final fish-in-cap joke and empty box clear.",
-      "independentSequenceEvidence": ".artifacts/guided-reading-expansion-50-2026-10-28/next-steps-16-30-peer-review-first.json",
-      "producerNativeReviewed": true,
+      "sequenceReview": "The open box is empty at first. We see only a thin red edge under the lid on page 2, before Dad points at it. The fin appears on page 4, and the whole fish on page 5. The last switch into the cap works because the same blue cap stays within reach on the table.",
+      "independentSequenceEvidence": "source-art/guided-reading-remediation/2026-12-12/next-steps-18-review.json",
+      "producerNativeReviewed": false,
       "orderedSequenceReviewed": true,
       "independentOrderedSequenceReviewed": true,
-      "currentStyleAccepted": true
+      "currentStyleAccepted": true,
+      "independentNativeReviewed": true
     },
     {
       "path": "/guided-reading/next-steps/book-18/page-03.webp",
@@ -11811,22 +11827,27 @@
       "sourceSha256": "58ed3c976be2465d6493cd63ee9d7f8197b240c32fa88e4f8c51f7073a2ea547",
       "sourceHashVerifiedAgainstPriorReceipt": true,
       "status": "approved",
-      "reviewedAt": "2026-10-29",
+      "reviewedAt": "2026-12-12",
       "reviewer": "Codex producer native inspection and independent ordered sequence review",
       "notes": "Jug safely supported at handle and base, natural moth on rim, net remains on mat, shed doorway and exterior log consistent.",
       "provenanceReceipt": ".artifacts/guided-reading-expansion-50-2026-10-28/art-next-steps-16-30.json",
       "bookId": "next-steps-22",
       "title": "A Moth in the Shed",
       "pageNumber": 4,
-      "displayedText": "I lift the jug,\nbut I do not dash.\nDad is with me.",
-      "textSha256": "693a34e4cdd4c9003d0ae96ebb5396af6788361b7bd7414b085cb792a6649fb4",
+      "displayedText": "I lift the jug.\n“Go out with me, moth!”",
+      "textSha256": "225e4565c63642724ea1fb31d970a61ca120daf152e7b08d65d299cf5a02b604",
       "visualBriefSha256": "838d1497df49f78565ab33e252a05cb59cfc69aea4971b86693e2693e607519c",
       "sequenceReview": "Native9 plus sequence. Natural brown four-wing moth with fine legs/antennae, no human face; failed net does not crush/trap. Tin/jug/net/mat continuity exact and net stays shed. Same pale bud beyond log receives moth; empty jug returns while moth stays outside. Outlined shrub masses with flat fills and individually defined foreground leaves; no painted texture.",
       "independentSequenceEvidence": ".artifacts/guided-reading-expansion-50-2026-10-28/next-steps-16-30-peer-review-first.json",
       "producerNativeReviewed": true,
       "orderedSequenceReviewed": true,
       "independentOrderedSequenceReviewed": true,
-      "currentStyleAccepted": true
+      "currentStyleAccepted": true,
+      "revisionEvidence": {
+        "date": "2026-12-12",
+        "reviewedManuscriptSha256": "fad0ee96a3fcf9c620e23996426ec88d304ca56d95e8f89c98654ed97f0cea13",
+        "review": "Reading editor and separate Codex reviewer compared the sequence. Sam looks toward the brown moth perched on the rim of the yellow jug. Dad is in view on both sides of the doorway. The invitation on page 4 leads directly to the walk outside on page 5. Original art unchanged. No human observation claimed."
+      }
     },
     {
       "path": "/guided-reading/next-steps/book-22/page-05.webp",

@@ -3,7 +3,7 @@ import { Howler } from 'howler';
 import { SpeakerHigh, HandPalm, ArrowClockwise } from '@phosphor-icons/react';
 import { getLedaWordAudioPath, getLedaInstructionAudioPath } from '../../../../data/ledaProductionAudio.js';
 import { DRUM_TRAIL_CONTENT_VERSION } from '../../../../data/arcadeContentVersions.js';
-import { buildDrumTrailRounds, commitDrumTrailAnswer, drumTrailActor, drumTrailFeedback, newDrumTrailEvidence } from '../../../../utils/drumTrailRules.js';
+import { drumTrailAlternatives, drumTrailRound, buildDrumTrailRounds, commitDrumTrailAnswer, drumTrailActor, drumTrailFeedback, newDrumTrailEvidence } from '../../../../utils/drumTrailRules.js';
 import { loadDrumTrailSession, saveDrumTrailSession } from '../../../../utils/drumTrailSession.js';
 import { createDrumTrailVoice } from '../../../../utils/drumTrailVoice.js';
 import { createLearningDwell, LEARNING_PACE } from '../../../../utils/learningPace.js';
@@ -37,7 +37,7 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
   const [propsReady, setPropsReady] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false);
   const controllerRef = useRef(null), actorRef = useRef(null), routeRefs = useRef([]);
-  const pictureDeliveryRef = useRef({ itemId: rounds[game.index].id, status: 'pending' });
+  const pictureDeliveryRef = useRef({ itemId: drumTrailRound(rounds,game.index,game.replacements).id, status: 'pending' });
   const handlers = useRef(null);
   useEffect(() => { handlers.current = { onScoreUpdate, onProgressUpdate, onCheckpoint, onComplete, onSessionStart, onEngineReady, onRequestReplay }; },
     [onScoreUpdate, onProgressUpdate, onCheckpoint, onComplete, onSessionStart, onEngineReady, onRequestReplay]);
@@ -53,7 +53,7 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
     let sound = isSoundEnabled, generation = 0, dwell = null, raf = null, animation = null, completed = false;
     let reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
     const voice = createDrumTrailVoice({ enabled: () => sound });
-    const round = () => rounds[state.index];
+    const round = () => drumTrailRound(rounds,state.index,state.replacements);
     const publish = next => { state = next; if (!disposed) setGame({ ...next }); };
     const drawActor = pose => {
       const element = actorRef.current;
@@ -64,7 +64,7 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
     };
     const persist = (next = state, checkpoint = false) => {
       const saved = saveDrumTrailSession(progressScopeKey, difficulty, {
-        seed: sessionSeed, index: next.index, cursor: next.cursor, roundId: rounds[next.index].roundId,
+        seed: sessionSeed, index: next.index, cursor: next.cursor, roundId: next.roundId, replacements: next.replacements,
         phase: next.phase === 'correct' ? 'correct' : next.phase === 'retry' ? 'retry' : 'ready',
         delivery: next.delivery, supportReasons: next.supportReasons, modelUsed: next.modelUsed,
         selected: next.selected, score: next.score, evidence: next.evidence,
@@ -233,6 +233,24 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
     const api = {
       pause() { playerPaused = true; updatePause(); }, resume() { playerPaused = false; updatePause(); },
       markSupported, choose, replay, showModel,
+      anotherWord() {
+        if (enginePaused || disposed || state.phase !== 'ready' || state.saveError ||
+          state.delivery === 'delivered' || pictureDeliveryRef.current.status !== 'unavailable' ||
+          state.evidence.firstResponses.some(row => row.roundId === round().roundId)) return;
+        const alternate = drumTrailAlternatives(rounds,state.index,state.replacements)
+          .find(item => !state.unavailable?.includes(item.id));
+        if (!alternate) return;
+        const replacements = { ...state.replacements, [state.index]:alternate.id };
+        const item = drumTrailRound(rounds,state.index,replacements);
+        const unavailable = [...(state.unavailable || []),round().id];
+        generation++; voice.cancel();
+        pictureDeliveryRef.current = {itemId:item.id,status:'pending'};
+        setImageFailed(false);
+        publish({...state, replacements, unavailable, roundId:item.roundId,
+          delivery:sound?'pending':'unavailable',supportReasons:['replacement-cue',...(!sound?['sound-disabled']:[])]});
+        if (!persist(state,true)) publish({...state,saveError:true});
+        if(sound) prompt();
+      },
       soundEnabled(value) {
         if (disposed) return;
         if (sound === value) return;
@@ -281,14 +299,17 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
   }, [rounds, difficulty, sessionSeed, startLevel, progressScopeKey, resumedCheckpoint]);
 
   useEffect(() => { controllerRef.current?.soundEnabled(isSoundEnabled); }, [isSoundEnabled]);
-  const item = rounds[game.index];
+  const item = drumTrailRound(rounds,game.index,game.replacements);
   const supported = game.delivery === 'unavailable' || !isSoundEnabled;
-  const ready = game.phase === 'ready' && !paused && !game.saveError;
+  const missing = imageFailed && game.delivery !== 'delivered';
+  const canReplace = missing && supported && !game.evidence.firstResponses.some(row => row.roundId === item.roundId) &&
+    drumTrailAlternatives(rounds,game.index,game.replacements).some(row => !game.unavailable?.includes(row.id));
+  const ready = game.phase === 'ready' && !paused && !game.saveError && !missing;
   const correctShown = game.phase === 'correct' || game.phase === 'complete';
   const model = game.modelUsed || correctShown;
   const hintAvailable = game.evidence.firstResponses.some(row => row.roundId === item.roundId && !row.correct) && game.evidence.assistedRetries.some(row => row.roundId === item.roundId && !row.correct);
-  const feedback = game.selected == null ? (game.modelUsed ? drumTrailFeedback(item, 0, { modelUsed: true }) : 'Hear the word. Choose its drum path.')
-    : drumTrailFeedback(item, game.selected, { correct: correctShown, modelUsed: game.modelUsed });
+  const feedback = game.selected == null ? (game.modelUsed ? drumTrailFeedback(item, 0, { modelUsed: true, supported }) : supported ? 'Say it together. Clap each part.' : 'Hear the word. Choose its drum path.')
+    : drumTrailFeedback(item, game.selected, { correct: correctShown, modelUsed: game.modelUsed, supported });
   const keyboard = (event, index) => {
     if (event.repeat && ['Enter',' '].includes(event.key)) { event.preventDefault(); return; }
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'a', 'd'].includes(event.key)) return;
@@ -299,14 +320,16 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
   return <section className={`drum-trail ${reducedMotion ? 'drum-trail--reduced' : ''}`}
     aria-label="Drum Trail syllable crossing" data-phase={game.phase} data-paused={paused} data-props-ready={propsReady}>
     <div className="drum-trail__instruction">
-      <div className="drum-trail__picture">{!imageFailed ? <img key={item.id} src={item.image} alt="Word picture. Tap Hear for its name."
+      <div className="drum-trail__picture">{!imageFailed ? <img key={item.id} src={item.image} alt={isSoundEnabled ? "Word picture. Tap Hear for its name." : "Word picture. Say its name together."}
         onLoad={() => { pictureDeliveryRef.current = { itemId: item.id, status: 'delivered' }; }}
         onError={() => { pictureDeliveryRef.current = { itemId: item.id, status: 'unavailable' }; setImageFailed(true); }} />
         : <span className="drum-trail__picture-missing">Picture unavailable</span>}</div>
-      <div className="drum-trail__prompt"><strong className="drum-trail__supported-word">{correctShown ? item.word : "Hear the word"}</strong>
+      <div className="drum-trail__prompt"><strong className="drum-trail__supported-word">{correctShown ? item.word : !isSoundEnabled ? "Say it together" : "Hear the word"}</strong>
         <span>Count the word’s parts. Choose a drum path.</span>
-        {supported && <small>Tap Hear to try the voice again.</small>}</div>
-      <button type="button" className="drum-trail__hear" aria-label="Hear the whole word again" disabled={paused || game.phase === 'complete'} onClick={() => controllerRef.current?.replay()}><SpeakerHigh size={26} /><span>Hear</span></button>
+        {supported && !correctShown && <small>{canReplace ? 'No picture or sound. Try a new word.' : isSoundEnabled ? 'Tap Hear to try the voice again.' : 'Ask a grown-up to name it, or turn sound on.'}</small>}</div>
+      {canReplace ? <button type="button" className="drum-trail__hear" disabled={paused || game.phase!=='ready' || game.saveError}
+        onClick={() => controllerRef.current?.anotherWord()}>New word</button> :
+        <button type="button" className="drum-trail__hear" aria-label={isSoundEnabled ? "Hear the whole word again" : "Sound off"} disabled={!isSoundEnabled || paused || game.phase === 'complete'} onClick={() => controllerRef.current?.replay()}><SpeakerHigh size={26} /><span>{isSoundEnabled ? 'Hear' : 'Off'}</span></button>}
       <button type="button" className="drum-trail__landscape-model" aria-label="Show the word parts — supported practice" disabled={!ready || !hintAvailable} onClick={() => controllerRef.current?.showModel()}><HandPalm size={24} /><span>Show parts</span></button>
     </div>
     <div className="drum-trail__scene">

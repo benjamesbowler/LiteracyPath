@@ -1,3 +1,5 @@
+import { tokenizeReadingText } from "../utils/guidedReading/textMetrics.js";
+import { analyzeGuidedReadingPage } from "../utils/guidedReading/phonicsPageAnalyzer.js";
 import { currentGuidedReadingRecord, guidedReadingContentId, guidedReadingHistoryBook } from "../utils/guidedReading/editions.js";
 import { guidedReadingCompletion } from "../utils/guidedReading/completionPolicy.js";
 import { guidedReadingBookmark } from "../utils/guidedReading/bookmark.js";
@@ -45,16 +47,10 @@ const canonicalNarrationText = text =>
     .replace(/[“”]/g, "\"")
     .replace(/[–—]/g, "-");
 
-const words = text =>
-  normalizeReadingText(text)
-    .replace(/[–—]/g, " ")
-    .replace(/[.,!?;:()"]/g, "")
-    .split(/\s+/)
-    .filter(Boolean)
-    .map(word => ({
-      text: word,
-      audioPath: wordAudio(word)
-    }));
+const words = text => tokenizeReadingText(text).map(word => ({
+  text: word,
+  audioPath: wordAudio(word)
+}));
 
 const countReadingWords = text =>
   normalizeReadingText(text)
@@ -203,6 +199,10 @@ function applyStoryBibleRewrite(book = {}) {
         };
       }
       const text = normalizeReadingText(rewrite.pages[rewriteIndexByPage.get(pageNumber)]);
+      // The original gr- manuscripts store literal word lists against
+      // earlier lines. Rebuild them together when applying the final print.
+      // Other collections use categorical focus labels, not word lists.
+      const print = book.id.startsWith("gr-") ? analyzeGuidedReadingPage({ text }) : null;
       const clearance = GUIDED_READING_NARRATION_CLEARANCE[`${book.id}::${pageNumber}`];
       const narrationCleared = clearance?.displayedText === canonicalNarrationText(text)
         && clearance?.voice === LEDA_PRODUCTION_VOICE;
@@ -212,6 +212,11 @@ function applyStoryBibleRewrite(book = {}) {
         text,
         pageAudioText: text,
         words: words(text),
+        ...(print ? {
+          targetWords: [...new Set(tokenizeReadingText(text))],
+          decodableFocus: print.decodableWords,
+          highFrequencyWords: print.highFrequencyWords
+        } : {}),
         narrationNeedsRebuild: !narrationCleared,
         qaNotes: narrationCleared
           ? "Story Bible manuscript and hash-verified exact-text Leda narration locked."

@@ -138,8 +138,9 @@ export function activityDeck(act, seed) {
         correctAudio: ['phoneme:' + target, 'word:' + word],
         choices: shuffle([target, ...shuffle(pool, roundSeed).slice(0, 2)], roundSeed + 77).map(l => ({ id: l, label: l, audio: 'phoneme:' + l })) };
     }
-    if (act.kind === 'build') return { ...base, answer: word, instruction: 'Plant the sounds in order.',
-      promptAudio: ['chapter-build', 'word:' + word], correctAudio: ['you-built', 'word:' + word],
+    if (act.kind === 'build') return { ...base, answer: word,
+      instruction: act.id === 'brook-build' ? 'Lay the planks in sound order.' : 'Plant the sounds in order.',
+      promptAudio: [act.id === 'brook-build' ? 'build-word' : 'chapter-build', 'word:' + word], correctAudio: ['you-built', 'word:' + word],
       choices: shuffle([...word].map((l, index) => ({ id: l + '-' + index, label: l, audio: 'phoneme:' + l })), roundSeed) };
     if (act.kind === 'sort') return { ...base, answer: word[0], target: word[0], instruction: 'Choose its first sound basket.',
       promptAudio: ['chapter-sort', 'word:' + word], correctAudio: ['word:' + word, 'starts-with', 'phoneme:' + word[0]],

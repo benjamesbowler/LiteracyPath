@@ -200,11 +200,15 @@ export function adventureMapSlotFor(cycleNumber) {
   return Number(cycleNumber) - adventureMapPartFor(cycleNumber).first;
 }
 
-export function resolveAdventureMapContinuation({ cycles, starsFor, cycleLock, moreWordMatch }) {
+export function resolveAdventureMapContinuation({ cycles, starsFor, cycleLock, moreWordMatch, resumeCycleId }) {
   if (cycleLock?.locked) {
     return cycleLock.cycle ? { kind: "assigned", cycle: cycleLock.cycle } : { kind: "unavailable" };
   }
   const next = cycles.find(cycle => starsFor(cycle.id) <= 0);
+  // A replay can be paused after earning a star. Keep it ahead of a fresh
+  // suggestion, without reopening a later teacher assignment or a sample lock.
+  const resume = cycles.find(cycle => cycle.id === resumeCycleId && (cycle === next || starsFor(cycle.id) > 0));
+  if (resume) return { kind: "next", cycle: resume, resume: true };
   if (next) return { kind: "next", cycle: next };
   const last = cycles.at(-1);
   return { kind: moreWordMatch ? "more-words" : "finished", cycle: last };

@@ -37,7 +37,9 @@ const SAME_SPOKEN_WORD = [
 
 export function sightWordPool(difficulty = "easy") {
   const level = difficulty === "hard" ? "level3" : difficulty === "medium" ? "level2" : "level1";
-  return [...new Set(SIGHT_WORDS[level])].filter(word => !hasKnownBadWordAudio(word));
+  return [...new Set(SIGHT_WORDS[level])]
+    .filter(word => !hasKnownBadWordAudio(word))
+    .map(word => word === 'i' ? 'I' : word);
 }
 
 export function hfwOptions(target, pool, random = Math.random) {

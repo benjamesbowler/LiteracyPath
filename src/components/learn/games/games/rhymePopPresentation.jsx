@@ -34,20 +34,20 @@ export default function RhymePopPresentation({ difficulty = 'easy', sessionSeed 
   return <section ref={mount} className={`rp-stage${unavailable ? ' is-art-unavailable' : ''}`} aria-label="Rhyme Pop festival" data-child-real-play>
     {hud && <>
       <div className="rp-cue" data-child-instruction>
-        <button type="button" className="rp-hear" aria-label="Hear rhyme clue again" disabled={!isSoundEnabled}
-          onClick={() => { engine.current?.replay(); focusPlay(); }}>
+        <button type="button" className="rp-hear" aria-label={isSoundEnabled ? 'Hear rhyme clue again' : 'Show the picture name with help'} disabled={!isSoundEnabled && Boolean(hud.target)}
+          onClick={() => { if (isSoundEnabled) engine.current?.replay(); else engine.current?.namePicture(); focusPlay(); }}>
           {hud.picture.image && <img src={withRepairedImageVersion(hud.picture.image)} alt={hud.picture.kind === 'meaning-context' ? 'Meaning scene. Hear the clue.' : 'Clue picture. Hear its name.'}
             onError={event => { event.currentTarget.style.display = 'none'; }}
             onLoad={event => { event.currentTarget.style.removeProperty('display'); }} />}
-          <span>{isSoundEnabled ? 'Hear' : 'Sound off'}</span>
+          <span>{isSoundEnabled ? 'Hear' : hud.target ? 'Named' : 'Name'}</span>
         </button>
         <div><div className="rp-progress" data-child-progress><strong>{hud.stage+1} / {hud.totalStages}</strong><span>Wind {hud.act+1}</span></div>
-          <h2>{hud.celebrating ? hud.target : hud.hintMistakes ? 'Try again. Pop rhymes.' : 'Pop rhyming words.'}</h2>
+          <h2>{hud.celebrating ? hud.target : `Pop every word that rhymes with ${hud.target || 'this'}.`}</h2>
           <div className="rp-family-progress" aria-label={`${hud.accepted} rhymes found of ${hud.totalRhymes}`}>
             {Array.from({ length: hud.totalRhymes }, (_, index) => <span key={index} className={index < hud.accepted ? 'is-found' : ''} aria-hidden="true" />)}
             <b>{hud.accepted} / {hud.totalRhymes}</b>
           </div>
-          {!hud.celebrating && hud.hintMistakes >= 2 && <small role="status" data-rhyme-hint>Listen to the ending sound.</small>}
+          {!hud.celebrating && hud.hintMistakes >= 2 && <small role="status" data-rhyme-hint>Say the endings.</small>}
         </div>
       </div>
       <div role="group" aria-label="Drifting word balloons" data-child-choices>{hud.choices.map(row => <button type="button" key={row.id}

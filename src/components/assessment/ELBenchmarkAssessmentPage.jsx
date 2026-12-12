@@ -1270,6 +1270,10 @@ function DecodingPanel({ item, response, onResponseChange, onQuickScore, onDetai
         value={evaluation}
       />
 
+      {typeof item.previouslyOffered === "boolean" && <small>
+        {item.sharedAnchor && "Shared across forms · "}
+        {item.previouslyOffered ? "Previously shown in a reading check" : "No earlier reading check recorded for this word"}
+      </small>}
       <OptionalDetail label="Other or add reading detail" onOpenChange={onDetailChange} open={showNotScorableReason || ["self_corrected", "no_response", "not_scorable"].includes(evaluation)}>
         <div className="el-benchmark-button-row el-benchmark-other-outcomes">
           <button className="el-benchmark-button secondary" onClick={() => recordEvaluation("self_corrected")} type="button">
@@ -2842,6 +2846,7 @@ function FinishConfirmationPanel({
         <div><dt>Not scorable</dt><dd>{tally.notScorable}</dd></div>
       </dl>
       <strong>{tally.scored} scored · {tally.skipped} skipped</strong>
+      {tally.words && <p>Scored words · {tally.words.repeated} previously shown · {tally.words.newToRecord} without an earlier record</p>}
       {completionState.status === "error" && (
         <p className="el-benchmark-inline-alert" role="alert">{completionState.message}</p>
       )}
@@ -2874,7 +2879,13 @@ function getAssessmentFinishTally(items = [], responses = {}, kind = "") {
     const response = responses[itemId] || {};
     if (response.status === "not_scorable") tally.notScorable += 1;
     else if (response.status === "not_administered") tally.skipped += 1;
-    else if (isResponseComplete(kind, response, item)) tally.scored += 1;
+    else if (isResponseComplete(kind, response, item)) {
+      tally.scored += 1;
+      if (typeof item.previouslyOffered === "boolean") {
+        tally.words ||= { repeated: 0, newToRecord: 0 };
+        tally.words[item.previouslyOffered ? "repeated" : "newToRecord"]++;
+      }
+    }
     return tally;
   }, { scored: 0, skipped: 0, notScorable: 0 });
 }

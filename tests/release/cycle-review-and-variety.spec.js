@@ -1,7 +1,7 @@
 import { longVowelCycle } from "../../src/data/longVowelCycles.js";
 import { expect, test } from '@playwright/test';
 import { elSkillsBlockCycles } from '../../src/data/elSkillsBlockCycles.js';
-import { buildStationRounds } from '../../src/components/elQuest/elQuestEngine.js';
+import { buildStationVisit } from '../../src/components/elQuest/elQuestEngine.js';
 import { buildCyclePracticePlan } from '../../src/components/cycle-practice/cyclePracticeContent.js';
 import { cycleStorageKey } from '../../src/components/cycle-practice/cyclePracticeState.js';
 
@@ -32,7 +32,7 @@ test('the S/T map outing plays both cases of S/T and A/M, then starts a fresh re
   await page.goto('/preview/child-surfaces.html?surface=adventure-map&quest=cycle-2&station=letters&motion=reduced');
   const stage = page.locator('[data-quest-view="round"]');
   const seed = await stage.getAttribute('data-run-seed');
-  const rounds = buildStationRounds(cycle, 'letters', { seed });
+  const rounds = buildStationVisit(cycle, 'letters', { seed });
   expect(rounds).toHaveLength(8);
   const seen = [];
   for (const [index, round] of rounds.entries()) {
@@ -40,7 +40,7 @@ test('the S/T map outing plays both cases of S/T and A/M, then starts a fresh re
     await expect(stage.locator('.am-code-sign-slot').nth(1).locator('strong')).toHaveText('?');
     const choice = stage.locator('.am-letter-press-choices').getByRole('button', { name: round.answer, exact: true });
     await expect(choice).toBeEnabled();
-    if (index === 0) await page.screenshot({ path: '.artifacts/game-replay/cycle-2-letter-review.png' });
+    if (index === 0) await page.screenshot({ path: test.info().outputPath('cycle-2-letter-review.png') });
     await choice.click();
     seen.push(round.answer);
     if (index < rounds.length - 1) await expect(stage.getByRole('progressbar', { name: 'Station progress' })).toHaveAttribute('aria-valuenow', String(index + 1));
@@ -50,7 +50,7 @@ test('the S/T map outing plays both cases of S/T and A/M, then starts a fresh re
   await page.getByRole('button', { name: 'Stop for now', exact: true }).click();
   await expect(page.locator('#sbq-cycle-title')).toHaveText('Tt and Ss');
   await expect(page.locator('[data-cycle-review]')).toHaveText('Review: Aa, Mm');
-  await page.screenshot({ path: '.artifacts/game-replay/cycle-2-review-hub.png' });
+  await page.screenshot({ path: test.info().outputPath('cycle-2-review-hub.png') });
   await page.getByRole('button', { name: /Letter Match/ }).click();
   await expect(stage).toBeVisible();
   await expect(stage).not.toHaveAttribute('data-run-seed', seed);
@@ -77,7 +77,7 @@ test('new Cycle Practice visits get fresh decks and reload keeps the saved quest
   expect((await saved()).practiceIndex).toBe(1);
   await page.locator('.cycle-play-overlay').getByRole('button', { name: 'Keep playing', exact: true }).click();
   await expect(page.locator('.cycle-listen-button')).toHaveAttribute('data-audio-state', 'ready');
-  await page.screenshot({ path: '.artifacts/game-replay/cycle-practice-saved-review.png' });
+  await page.screenshot({ path: test.info().outputPath('cycle-practice-saved-review.png') });
   const freshContext = await browser.newContext({ viewport: { width: 1024, height: 768 } });
   try {
     const fresh = await freshContext.newPage();
@@ -112,7 +112,7 @@ for (const viewport of [{ width: 1024, height: 650 }, { width: 768, height: 650 
       expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
       expect(box.bottom).toBeLessThanOrEqual(viewport.height);
     }
-    await page.screenshot({ path: `.artifacts/game-replay/letter-choices-${viewport.width}x${viewport.height}.png` });
+    await page.screenshot({ path: test.info().outputPath(`letter-choices-${viewport.width}x${viewport.height}.png`) });
   });
 }
 
@@ -122,7 +122,7 @@ test("Adventure Map practises -all and a long A spelling in real written words",
   const station = page.locator('[data-quest-view="round"]');
   const cycle16 = elSkillsBlockCycles.find(item => item.cycleNumber === 16);
   const seed = await station.getAttribute('data-run-seed');
-  const rounds = buildStationRounds(cycle16, 'sounds', { seed });
+  const rounds = buildStationVisit(cycle16, 'sounds', { seed });
   const firstVowelIndex = rounds.findIndex(round => round.variant === 'longVowelSpelling');
   expect(firstVowelIndex).toBeGreaterThan(0);
   for (const [index, round] of rounds.slice(0, firstVowelIndex).entries()) {

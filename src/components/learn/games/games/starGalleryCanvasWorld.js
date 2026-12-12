@@ -210,13 +210,15 @@ export function createSentenceGroveCanvasWorld(THREE, { canvas, atlases, getStat
         if (!point.visible) continue;
         const text = String(token.label); let fontSize = clamp(worldPixelScale(camera, right) * 1.4, 18, 36);
         context.font = `700 ${fontSize}px Fredoka, sans-serif`;
-        let metrics = context.measureText(text), inkHeight = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent;
+        const punctuation = /^[.!?]$/.test(text);
+        const metricsFor = () => context.measureText(punctuation ? '?' : text);
+        let metrics = metricsFor(), inkHeight = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent;
         if (inkHeight > 0 && inkHeight < 18) {
           fontSize *= 18 / inkHeight;
           context.font = `700 ${fontSize}px Fredoka, sans-serif`;
-          metrics = context.measureText(text); inkHeight = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent;
+          metrics = metricsFor(); inkHeight = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent;
         }
-        const boxWidth = metrics.width + 22, boxHeight = inkHeight + 14;
+        const boxHeight = inkHeight + 14, boxWidth = punctuation ? boxHeight : metrics.width + 22;
         reading.push({ id, x: point.x, y: point.y, aspect: boxWidth / boxHeight, pixelsPerUnit: 1,
           worldHeight: boxHeight, glyphFraction: inkHeight / boxHeight, text, fontSize, metrics });
       }

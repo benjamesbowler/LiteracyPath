@@ -65,6 +65,7 @@ export default function SoundSeekersRoute({
   progressScopeKey,
   isSoundEnabled = true,
   ephemeral = false,
+  localOnly = false,
   onExit,
   initialFixtureId = null,
   accessibilitySettings = EMPTY_ACCESSIBILITY_SETTINGS
@@ -155,12 +156,12 @@ export default function SoundSeekersRoute({
   }, [onExit]);
 
   return portalHost ? createPortal(
-    <SoundSeekersJourneys key={progressScopeKey} {...{ portalHost, progressScopeKey, isSoundEnabled, ephemeral, accessibilitySettings, leave }} />,
+    <SoundSeekersJourneys key={progressScopeKey} {...{ portalHost, progressScopeKey, isSoundEnabled, ephemeral, localOnly, accessibilitySettings, leave }} />,
     portalHost
   ) : null;
 }
 
-function SoundSeekersJourneys({ portalHost, progressScopeKey, isSoundEnabled, ephemeral, accessibilitySettings, leave }) {
+function SoundSeekersJourneys({ portalHost, progressScopeKey, isSoundEnabled, ephemeral, localOnly, accessibilitySettings, leave }) {
   const [journey, setJourney] = useState('campaign');
   const [getStorage] = useState(() => {
     if (!ephemeral) return () => window.localStorage;
@@ -209,6 +210,7 @@ function SoundSeekersJourneys({ portalHost, progressScopeKey, isSoundEnabled, ep
       onOpenCampaign={() => { refreshWoodland(); setJourney('campaign'); }}
       accessibilitySettings={accessibilitySettings}
     /> : <RoundedCampaign
+      localOnly={localOnly}
       key={progressScopeKey}
       progressScopeKey={progressScopeKey}
       isSoundEnabled={isSoundEnabled}

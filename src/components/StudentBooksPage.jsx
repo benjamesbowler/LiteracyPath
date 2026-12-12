@@ -1,3 +1,4 @@
+import { discoveryTitle } from "../utils/guidedReading/discoveryTitle.js";
 import { getCurrentGuidedReadingRecord, isGuidedReadingAssignmentCurrent } from "../utils/guidedReading/editions.js";
 import {lazy,Suspense} from "react";
 const CycleShortsLibrary = lazy(()=>import("./guided-reading/CycleShortsLibrary.jsx"));
@@ -82,7 +83,7 @@ export function BookCover({ book, className = "kg-book-cover", loading = "lazy",
   const src = sources[current.index] || "";
   const fallback = <span className="kg-book-cover-fallback-art">
     <BookOpenText size={44} weight="duotone" aria-hidden="true" />
-    <strong>{book?.title || "Book"}</strong>
+    <strong>{discoveryTitle(book) || "Book"}</strong>
   </span>;
   return <span className={`${className} kg-book-cover-frame${!src ? " kg-book-cover--fallback" : ""}`}
     data-book-cover-state={!src ? "fallback" : current.ready ? "ready" : "loading"} aria-hidden="true">
@@ -333,7 +334,7 @@ export function StudentBooksPage({
     const query = normalizeReadingApostrophes(search.trim().toLocaleLowerCase());
     let pool = library.filter(book => (appReadingLevel === "all" || bookAnalyses.get(book.id)?.appReadingLevel === appReadingLevel)
       && (collectionId === "all" || bookCollectionId(book) === collectionId)
-      && (!query || normalizeReadingApostrophes(String(book.title).toLocaleLowerCase()).includes(query))
+      && (!query || normalizeReadingApostrophes(discoveryTitle(book).toLocaleLowerCase()).includes(query))
       && (bookType === "all" || String(book.type || "fiction").toLowerCase().replace(/[- ]/g, "") === bookType));
     if (knowledgeJourneyId) pool = knowledgeJourneyBooks(knowledgeJourneyId, pool);
     return pool;
@@ -411,7 +412,7 @@ export function StudentBooksPage({
     setSpeechStatus(spoken ? "Reading it out." : "Speech is unavailable.");
   }
 
-  if (cycleShortsOpen && !focusLocked && !exactBookLock) return <StudentGlassShell studentName={studentName} scopeKey={progressScopeKey} active="books" onNavigate={onNavigate} onHome={onHome} onGrownUps={onGrownUps}><Suspense fallback={<p role="status">Opening Cycle Shorts…</p>}><CycleShortsLibrary scope={`${teacherId}:${studentId}`} currentCycleId={currentCycleId} onBack={()=>setCycleShortsOpen(false)}/></Suspense></StudentGlassShell>;
+  if (cycleShortsOpen && !focusLocked && !exactBookLock) return <StudentGlassShell studentName={studentName} scopeKey={progressScopeKey} active="books" onNavigate={onNavigate} onHome={onHome} onGrownUps={onGrownUps}><Suspense fallback={<p role="status">Opening Cycle Shorts…</p>}><CycleShortsLibrary scope={`${teacherId || "local"}:${progressScopeKey === "default" ? studentId || progressScopeKey : progressScopeKey}`} currentCycleId={currentCycleId} onBack={()=>setCycleShortsOpen(false)}/></Suspense></StudentGlassShell>;
   if (hopAndStopOpen && hopAndStopAvailable) {
     return <StudentGlassShell
       studentName={studentName}
@@ -556,7 +557,7 @@ export function StudentBooksPage({
               <div>
                 <span className="kg-eyebrow">{resuming ? "You stopped here" : "Start here"}</span>
                 <h2 className="kg-panel-title kg-continue-title" id="kg-continue-title">
-                  {panelBook.title}
+                  {discoveryTitle(panelBook)}
                 </h2>
                 <p className="kg-body kg-book-text-measure">{appReadingLevelLabel(bookAnalyses.get(panelBook.id)?.appReadingLevel)}</p>
                 {/* A BOOK THIS SCREEN CHOSE HAS TO SAY WHY IT CHOSE IT. The old
@@ -683,7 +684,7 @@ export function StudentBooksPage({
               return <button key={book.id} type="button" className="kg-glass kg-book-card"
                 onClick={() => openBook(book.id, false, progress.completed)} data-book-id={book.id} data-child-emphasis="choice">
                 <BookCover book={book} eager />
-                <span className="kg-book-card-main"><strong className="kg-book-title">{book.title}</strong>
+                <span className="kg-book-card-main"><strong className="kg-book-title">{discoveryTitle(book)}</strong>
                   <small className="kg-book-purpose">{purpose.label}</small>
                   <small className="kg-book-text-measure" data-book-level={bookAnalyses.get(book.id)?.appReadingLevel || "pending"}>{appReadingLevelLabel(bookAnalyses.get(book.id)?.appReadingLevel)}</small>
                   {progress.completed && <small className="kg-book-read">{progress.readingInProgress ? "Continue reading" : "✓ Read · Read again"}</small>}

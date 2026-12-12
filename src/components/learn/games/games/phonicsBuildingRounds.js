@@ -36,7 +36,7 @@ export function buildPhonicsGardenRounds(difficulty = "easy", random = Math.rand
   return [...forward, ...reverse].map((contrast, index) => {
     const changeIndex = [...contrast.sourceWord].findIndex((letter, i) => letter !== contrast.word[i]);
     const expected = contrast.word[changeIndex], old = contrast.sourceWord[changeIndex];
-    const decoys = shuffleBuildingChoices([..."abcdefghijklmnopqrstuvwxyz"].filter(letter => letter !== expected && letter !== old), random).slice(0, 3);
+    const decoys = shuffleBuildingChoices([..."abcdefghijklmnopqrstuvwxyz"].filter(letter => letter !== "q" && letter !== expected && letter !== old), random).slice(0, 3);
     return { ...contrast, id: `garden-${difficulty}-${index}-${contrast.sourceWord}-${contrast.word}`, targetLabel: `Picture for ${contrast.word}`, changeIndex,
       flower: FLOWERS[index % FLOWERS.length], plantName: FLOWERS[index % FLOWERS.length], bank: shuffleBuildingChoices([expected, old, ...decoys], random) };
   });

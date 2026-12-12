@@ -1135,22 +1135,22 @@
   },
   "world-discovery-b-05": {
     "appReadingLevel": "B",
-    "rationale": "B uses concrete location words, small sentence-frame changes and a simple continuous journey. The final familiar-word phrase makes the visible connection explicit without a watershed terminology burden.",
-    "reviewedAt": "2026-11-09",
+    "rationale": "B uses concrete place words and one continuous journey. A final question asks the reader to find the stream again in a wider view.",
+    "reviewedAt": "2026-12-12",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:c2f35ed6b89b0459",
+    "reviewedTextFingerprint": "fnv1a64:2d89611d5a299f12",
     "dimensionObservations": {
-      "syntax": "8 pages; 5–13 words per page, 60 page words overall. Complete manuscript checked against current B limits.",
+      "syntax": "8 pages with 57 words, ranging from 5 to 10 per page. A short direction and a question follow the water’s journey.",
       "vocabulary": "Current oral preparation covers stream, valley, sea, fresh water. All prose and glosses reread for literal, contemporary ESL language and picture support.",
       "knowledge": "The specific illustrated stream reaches the sea; the text makes no claim about every river.",
       "progression": "Downhill flow, joining a river, passing a bridge and reaching the sea stay in sequence.",
-      "inference": "Low: the connection is explicitly restated on the last page."
+      "inference": "Use the arch of the bridge to trace the connected route in reverse. The picture supports the question without an extra explanation."
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-12",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:c2f35ed6b89b0459",
+      "reviewedTextFingerprint": "fnv1a64:2d89611d5a299f12",
       "categories": {
         "character": {
           "score": 4,
@@ -1174,15 +1174,15 @@
         },
         "ending": {
           "score": 4,
-          "evidence": "src/content/world-discovery/level-b.json#world-discovery-b-05: final page pays off storyBibleReview.synthesis through an already-prepared state."
+          "evidence": "The wide view gives the child a second way to follow this particular stream to the sea."
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-b-05: complete manuscript, preparation and discussion reread; 5 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "The final command and question repeat two concrete nouns from this route. Stream, valley and sea have short oral explanations."
         },
         "voice": {
           "score": 3,
-          "evidence": "src/content/world-discovery/level-b.json#world-discovery-b-05: full text editorial read for speakable phrasing, varied verbs and coherent references. This is manuscript review, not human listening or audio approval."
+          "evidence": "“Start at the sea” gives a direction a child can follow by pointing. The question sends the eye back to the top of the hill."
         },
         "delight": {
           "score": 3,
@@ -1195,12 +1195,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-b-05: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-12/reading-complete-book-review.json#world-discovery-b-05. The white water on the left marks the small stream as it runs over rocks, divides around a boulder and joins the wide river. The bridge spans the river below that junction. The last picture allows a child to track the route back from the sea, then follow it forward for the teacher’s question."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-12/01-10-reading-narration-review.json. Changed text is bound to its Leda request, file digest, decoded signal and offline recognition report. No human listening claim."
         }
       },
       "manuscriptSubtotal": 36,
@@ -1208,8 +1208,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-12/reading-complete-book-review.json#world-discovery-b-05",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-12/01-10-reading-narration-review.json",
         "humanListeningObserved": false
       }
     }

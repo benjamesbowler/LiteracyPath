@@ -100,7 +100,7 @@ function boundsFor(p, x, y, z, radius = 1.05, tall = 1.6) {
   return { left: Math.min(...points.map(q => q.x)) - 3, right: Math.max(...points.map(q => q.x)) + 3, top: Math.min(...points.map(q => q.y)) - 3, bottom: Math.max(...points.map(q => q.y)) + 3 };
 }
 
-export function createBurrowCanvasWorld(mount, { state, api, diagnostics, reducedMotion, loadArt, foliage }) {
+export function createBurrowCanvasWorld(mount, { state, api, diagnostics, reducedMotion, loadArt, foliage, onPresented }) {
   const renderGate=createArcadeRenderGate();
   const canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true'); canvas.dataset.renderer = 'authored-canvas'; mount.appendChild(canvas);
   const ctx = canvas.getContext('2d'); if (!ctx) { canvas.remove(); return () => {}; }
@@ -261,6 +261,7 @@ export function createBurrowCanvasWorld(mount, { state, api, diagnostics, reduce
       if (world.blocks.some(b => b.type === 'roof' && Math.abs(b.x - 5 - x) < .55 && Math.abs(b.z - 5 - z) < .65)) continue;
       const y = 3.5 - ((at + i * .3) % 2.7), q = p.project(x, y, z), end = p.project(x, y - .07, z); ctx.strokeStyle = '#e4f2ff65'; ctx.lineWidth = .75; ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(end.x, end.y); ctx.stroke();
     }
+    onPresented?.(current.islandId);
     const measured = diagnostics.current;
     if (!api.current?.isPaused?.()) {
       measured.frames++; measured.drawCalls = 0; measured.canvasDraws = 3 + (delivered ? 1 : 0) + (current.phase === 'celebrating' ? 0 : 1) + overlays.length; measured.projectedObjects = objects.length + overlays.length; measured.textures = 0; measured.geometries = 0; measured.authoredPal = delivered ? 'delivered' : palLoaded ? 'pending' : 'unavailable';

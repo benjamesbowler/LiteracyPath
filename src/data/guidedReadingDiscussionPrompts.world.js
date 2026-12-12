@@ -102,8 +102,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
   }),
   "meadow-pals-10-giggly-has-the-hiccups": Object.freeze({
     oral: Object.freeze({
-      prompt: "What does Giggly try? What helps her hiccups stop in this story?",
-      listenFor: "She tries a sip of water and a hop. Then she takes a slow breath, and her hiccups stop."
+      prompt: "What does Giggly try again after that last hiccup?",
+      listenFor: "A sip and a hop did not work. A slow breath gave her a quiet moment, so she tries another."
     }),
     visual: Object.freeze({
       page: 6,
@@ -245,13 +245,13 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
   }),
   "meadow-pals-23-giggly-and-clucky-bake-a-cake": Object.freeze({
     oral: Object.freeze({
-      prompt: "What do Giggly and Clucky change after the first cake comes out flat?",
-      listenFor: "A clear explanation includes measuring the ingredients before baking the tall cake."
+      prompt: "What did the friends change before they baked the second cake?",
+      listenFor: "They had spilled flour. This time they measured the flour before baking."
     }),
     visual: Object.freeze({
       page: 10,
-      prompt: "Which careful step are Giggly and Clucky adding before their second bake?",
-      lookFor: "Locate the friends measuring the cake ingredients instead of guessing the amounts."
+      prompt: "What are Giggly and Clucky holding over the bowl?",
+      lookFor: "The friends have a small measure above the mixing bowl beside the flour sack."
     })
   }),
   "meadow-pals-24-grumpys-secret": Object.freeze({
@@ -388,8 +388,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
   }),
   "moonwood-tales-c-01": Object.freeze({
     oral: Object.freeze({
-      prompt: "What did Pip do to keep climbing even when he felt afraid?",
-      listenFor: "Listen for his slow breathing, checked grips, careful steps, and use of marsh markers."
+      prompt: "What helped Pip climb even though he still felt afraid?",
+      listenFor: "He breathed slowly, checked each grip and took one step at a time. The stone stayed in his pocket."
     }),
     visual: Object.freeze({
       page: 6,
@@ -729,8 +729,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
   }),
   "moonwood-tales-c-32": Object.freeze({
     oral: Object.freeze({
-      prompt: "What evidence proves the loose crystal is creating Flint's two shadows?",
-      listenFor: "Light splits through its angled faces, and dropping it through the beam recreates both shadows."
+      prompt: "What made the two shadows jump back for a moment?",
+      listenFor: "The crystal fell through the light and split the beam again. With the crystal in Flint’s pouch, the root had only one shadow."
     }),
     visual: Object.freeze({
       page: 6,

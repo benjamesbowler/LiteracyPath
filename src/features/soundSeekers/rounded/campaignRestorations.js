@@ -203,6 +203,14 @@ export const CAMPAIGN_ROUNDED_RESTORATIONS = freeze(Object.fromEntries(rows.map(
   return [stageId,{stageId,problem:stage.problem,repair:stage.repair,base,
     jobs:jobs.map(job=>({...job,missionId:stage.missionIds[job.missionNumber-1]}))}];
 })));
+// Only public, authored repair props can decorate the activity. Side quests
+// have no main repair and retain their own tool. Rails support other props.
+const repairObjects = new Map(Object.values(CAMPAIGN_ROUNDED_RESTORATIONS)
+  .flatMap(plan => plan.jobs.map(part => [part.missionId,
+    [...part.before, ...part.after].find(prop => prop.kind !== 'rail')?.kind])));
+export function campaignRepairObject(missionId) {
+  return repairObjects.get(missionId);
+}
 const hasCompleted = (completed,id) => completed instanceof Set ? completed.has(id) : Array.isArray(completed) ? completed.includes(id) : Object.prototype.hasOwnProperty.call(completed||{},id)&&Boolean(completed[id]);
 export function getRoundedCampaignRestoration(stageId,completed=[]) {
   const plan=CAMPAIGN_ROUNDED_RESTORATIONS[stageId];

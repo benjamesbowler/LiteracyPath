@@ -5,7 +5,7 @@ import { literacyMockProgressionV11, LITERACY_MOCK_V11_AREA_BUDGETS,
   LITERACY_MOCK_V14_MAX_ITEMS, LITERACY_MOCK_V14_AREA_BUDGETS, LITERACY_MOCK_V11_MAX_ITEMS, LITERACY_MOCK_V11_AREA_VERSION, LITERACY_MOCK_V11_PRINT_LETTER_LIMIT, literacyMockSuccessesToAdvanceV11 } from './literacyMockProgressionV11.js';
 import { pacedLiteracyMockNextBand } from './literacyMockPacedRouting.js';
 import { reviewedLiteracyMockFuture } from './literacyMockReviewedDemand.js';
-import { LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_REVIEWED_VERSION, isLiteracyMockProgressionVersion, usesPairedLiteracyMockRouting, LITERACY_MOCK_BALANCED_VERSION } from './literacyMockVersions.js';
+import { LITERACY_MOCK_AREA_PACED_VERSION, LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_REVIEWED_VERSION, isLiteracyMockProgressionVersion, usesPairedLiteracyMockRouting, LITERACY_MOCK_BALANCED_VERSION } from './literacyMockVersions.js';
 
 export function literacyMockBoundaryLimits(version) {
   if (usesPairedLiteracyMockRouting(version)) return { budgets: LITERACY_MOCK_V14_AREA_BUDGETS, maximum: LITERACY_MOCK_V14_MAX_ITEMS, areaVersion: LITERACY_MOCK_V11_AREA_VERSION };
@@ -24,12 +24,14 @@ export function literacyMockBoundaryState(rows = [], options = {}) {
   const version = literacyMockBoundaryVersion(rows, options);
   if (!isLiteracyMockProgressionVersion(version)) return literacyMockBoundaryStateV9(rows, options);
   const states = literacyMockProgressionV11(rows, { ...options, immediateRouting: usesPairedLiteracyMockRouting(version) });
-  if (version === LITERACY_MOCK_PACED_VERSION) {
+  if (version === LITERACY_MOCK_PACED_VERSION || version === LITERACY_MOCK_AREA_PACED_VERSION) {
     const print = states.print;
     if (print.lowerLetterTargets.length >= LITERACY_MOCK_V11_PRINT_LETTER_LIMIT
       && (print.stopReason === null || print.stopReason === 'letter_limit')) {
       const byId = options.bank instanceof Map ? options.bank : new Map((options.bank || []).map(item => [item.id, item]));
-      const nextBand = pacedLiteracyMockNextBand(rows, byId, 'print');
+      const nextBand = version === LITERACY_MOCK_AREA_PACED_VERSION
+        ? pacedLiteracyMockNextBand(rows, byId, 'print', ['print'], { projectionOnly: true })
+        : pacedLiteracyMockNextBand(rows, byId, 'print');
       const stopReason = nextBand <= 1 ? 'letter_limit' : print.answered >= LITERACY_MOCK_V14_AREA_BUDGETS.print ? 'budget_limit' : null;
       Object.assign(print, { nextBand, stopReason, complete: stopReason !== null });
     }

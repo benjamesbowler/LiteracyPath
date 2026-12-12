@@ -240,11 +240,22 @@ export default function LanternLagoonGame(props) {
   function switchMode() {
     if (pauseRef.current || stateRef.current.phase === 'correct' || stateRef.current.phase === 'model' || stateRef.current.phase === 'complete') return;
     stopRound();
+    const active = stateRef.current;
+    // The adult deck is a separate outing. Keep the child's exact original
+    // question and first answer, including through pause and local reload.
+    if (active.deck.mode === 'together' && active.returnTo &&
+        active.returnTo.deck?.mode !== 'together' &&
+        isLanternSavedSessionValid(active.returnTo, { difficulty, taughtCycle, sessionSeed, journey, startLevel: active.returnTo.round })) {
+      roundAudioStarted.current = ''; resultReceipt.current = null;
+      callbacks.current.onSessionStart?.();
+      update(() => active.returnTo);
+      return;
+    }
     const nextMode = stateRef.current.deck.mode === 'together' ? mode : 'together';
     const deck = buildLanternLagoonDeck({ difficulty, taughtCycle, mode: nextMode, sessionSeed, journey });
     roundAudioStarted.current = ''; resultReceipt.current = null;
     callbacks.current.onSessionStart?.();
-    update({ deck, seed: sessionSeed, journeyIndex: journey?.index || 0, round: 0, phase: 'active', attempts: 0, selectedId: null, modelled: false, support: [], audioDelivery: 'not_requested',
+    update({ deck, returnTo: nextMode === 'together' ? active : null, seed: sessionSeed, journeyIndex: journey?.index || 0, round: 0, phase: 'active', attempts: 0, selectedId: null, modelled: false, support: [], audioDelivery: 'not_requested',
       evidence: appendLanternSupport(newLanternEvidence(deck, sessionSeed), { kind: 'mode_change', previousMode: stateRef.current.deck.mode, mode: deck.mode }), score: 0 });
   }
   function aim(id) { if (!pauseRef.current) update({ aimedId: id }); }
@@ -270,7 +281,7 @@ export default function LanternLagoonGame(props) {
       <div className="lantern-message-actions">
         {current.audioPath && <button type="button" className="lantern-hear" disabled={paused || !isSoundEnabled || state.phase === 'complete'} onClick={() => readSentence()} aria-label="Hear the whole sentence again">◖))<span>Hear</span></button>}
         <button type="button" className="lantern-together" disabled={paused || ['correct', 'model', 'complete'].includes(state.phase)} onClick={switchMode}
-          aria-label={state.deck.mode === 'together' ? 'Back to my messages' : 'Read richer messages with a grown-up'}>▤<span>{state.deck.mode === 'together' ? 'Back' : 'Together'}</span></button>
+          aria-label={state.deck.mode === 'together' ? 'Back to my messages' : 'New story with a grown-up'}>▤<span>{state.deck.mode === 'together' ? 'Back' : 'New story with a grown-up'}</span></button>
       </div>
       {unavailable && <p className="lantern-audio-notice" role="status">{state.audioDelivery === 'sound_off' ? 'Sound is off.' : 'The sentence could not play.'} Try Hear, or read together with a grown-up.</p>}
     </div>

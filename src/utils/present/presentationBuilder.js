@@ -124,10 +124,17 @@ function palImg(world, pose, cls = "") {
 function isCharacterMedia(src) {
   return src.includes('/pals/') || src.includes('/game-assets/sound-seekers/characters/');
 }
+// A yellow bus invites the answer “bus”. Keep it out of both picture lookups.
+const unsupportedPictureWords = new Set(["thin", "boy", "yellow"]);
+
 function wordImage(word) {
   // The shared "thin" artwork is an open book with no thickness contrast.
   // Keep thin in taught-code reading, but do not use it as a picture cue.
-  if (word === "thin") return "";
+  // The boy illustration carries background writing. A plurality contrast
+  // would also give the wrong cue for this single-word activity.
+  if (unsupportedPictureWords.has(word)) return "";
+  if (word === "toy") return assetUrl("/images/assessment/objective-words/toy.webp");
+  if (word === "hurt") return assetUrl("/images/assessment/release-support/targets/hurt-7ee201.webp");
   if (word === "cry") return assetUrl("/images/assessment/language/variants/antonyms-synonyms/cry-weep-01.webp");
   const asset = getChildWordAsset(word) || {};
   return assetUrl(asset.image || "");
@@ -824,7 +831,7 @@ export function presentationDailyReviewContent(cycleId, day = 'monday') {
   const previousCards = previous ? reviewFocusCards(previous) : [];
   // A vowel-sound week supplies more spellings than a letter week. Sample the
   // opening recall so the complete Friday review has time in the lesson.
-  const recapCards = (cards, maximum) => (cards.some(card=>card.longVowel || card.extension) && cards.length > maximum
+  const recapCards = (cards, maximum) => (cards.length > maximum
     ? pickPer(cards, cycle.cycleNumber, maximum, index)
     : cards).map(focusCardKey);
   const choose=(items,current,recent,identity,olderCount)=>{
@@ -834,8 +841,8 @@ export function presentationDailyReviewContent(cycleId, day = 'monday') {
     return [...priority,...older.slice(offset),...older.slice(0,offset)].slice(0,priority.length+olderCount);
   };
   return {
-    cards:choose(available.cards,recapCards(currentCards, key === 'friday' ? 4 : 2),recapCards(previousCards, 2),focusCardKey,key==='friday'?8:4),
-    words:choose(available.words,currentWords,previous?.highFrequencyWords||[],word=>word,key==='friday'?8:4)
+    cards:choose(available.cards,recapCards(currentCards, key === 'friday' ? 3 : 2),recapCards(previousCards, 2),focusCardKey,key==='friday'?4:1),
+    words:choose(available.words,currentWords,previous?.highFrequencyWords||[],word=>word,key==='friday'?4:1)
   };
 }
 
@@ -844,7 +851,7 @@ function letterRecapItem(card, cycleNumber=1, day='monday') {
   // Rotate familiar, correctly mapped anchors rather than apple every week.
   const preferred = {a:"apple",t:"turtle",f:"fish",r:"rug",w:"web",u:"umbrella",k:"kite",y:"yo-yo",z:"zebra",q:"queen",wh:"wheel"};
   const candidates = card.longVowel || card.extension ? card.words : [...new Set([preferred[card.spelling], ...exampleWords(card.spelling, 6)].filter(Boolean))];
-  const anchorImage = word => wordImage(word) || assetUrl(initialSoundWordBank.find(item => item.active && item.targetWord === word)?.imagePath || "");
+  const anchorImage = word => unsupportedPictureWords.has(word) ? "" : wordImage(word) || assetUrl(initialSoundWordBank.find(item => item.active && item.targetWord === word)?.imagePath || "");
   const pictured=candidates.filter(word=>anchorImage(word)&&wordAudioPath(word));
   const offset=(cycleNumber+Object.keys(DAY_LABELS).indexOf(day))%Math.max(1,pictured.length);
   const anchorWord = pictured[offset] || candidates.find(word => wordAudioPath(word)) || "";
@@ -1165,6 +1172,7 @@ function assembleDailySlides(cycle, world, plan) {
   if (freshExtensions.length) newSoundSlides.push(spellingFocusSlide(freshExtensions, world));
   const activities = buildPresentActivityViews({cycle,world,day,dayIndex:index,slide,esc,wordAudio,wordImage,audioButton,sentenceAudio:presentationSentenceAudio,mediaUrl:assetUrl,shuffle:shufflePresentationChoices,review:presentationReviewContent(cycle.id,day),initialSoundCards:cards});
   const readingSlides=dailyReadingSlides(cycle,world,day);
+  const fullWritingBlock = traceCards.length === 4 || (traceCards.length === 3 && freshExtensions.length >= 3);
   const extraRound = html => html && { html, priority: "extra" };
   const extensionReading = extensionReadingSlide(cycle, world, day);
   const coreBlends = readingSlides.length ? readingSlides : [activities.sort];
@@ -1172,8 +1180,8 @@ function assembleDailySlides(cycle, world, plan) {
   const fridayBlends = friday ? dailyReadingSlides(cycle, world, "thursday") : [];
   const earlierReadingSlides = earlierReading.flatMap((card, i) => {
     const reread = sentenceSlide(cycle, world, day, false, card);
-    if (i === 1) return [reread, language(card, "punctuation", (cycle.cycleNumber + 1) % 3)];
-    if (i === 3) return [reread, language(card, "grammar", i)];
+    if (i === 1) return [reread, extraRound(language(card, "punctuation", (cycle.cycleNumber + 1) % 3))];
+    if (i === 3) return [reread, extraRound(language(card, "grammar", i))];
     return [extraRound(reread)];
   });
   const weeklyCards = longVowel && day === "thursday" ? pickPer(cards, cycle.cycleNumber, Math.min(4, cards.length), index) : reviewFocusCards(cycle);
@@ -1185,9 +1193,9 @@ function assembleDailySlides(cycle, world, plan) {
   const weekly = slide(world, `<p class="p-kicker">Our week · Monday to Thursday</p><p class="p-teacher-prompt">Say the sounds and read the words from this week.</p><div data-review-carousel data-review-items="${esc(JSON.stringify(weekItems))}">${weeklyAnchor}<p class="p-review-count">1 / ${weekItems.length}</p><div class="p-lesson-actions"><button class="p-audio p-audio-ghost" type="button" data-review-prev disabled>Back</button><button class="p-audio" type="button" data-review-hear>Hear</button>${hasAnchoredWeeklyReview ? `<button type="button" class="p-audio p-audio-ghost" data-review-anchor-hear ${firstWeekly.anchorAudio ? "" : "hidden"}>Hear ${esc(firstWeekly.anchorWord || "")}</button>` : ""}<button class="p-audio" type="button" data-review-next>Next card</button></div><div data-review-variants></div></div>`,{cls:"p-week-roundup",section:"Review",teacher:"Recap the letters and words taught Monday to Thursday. No new teaching on Friday.",meta:{target:"Monday–Thursday learning",construct:"weekly-retrieval",newTargets:[],reviewItems:weekItems,requiredAudio:weekItems.map(item=>({src:item.audio,type:"audio",role:"weekly-review",transcript:item.audioTranscript || item.target,required:true}))}});
   const groups = [
     [...cumulativeReviewSlides(cycle,world,day,"letters"),...cumulativeReviewSlides(cycle,world,day,"words")],
-    friday ? [weekly] : [...newSoundSlides,...traceCards.flatMap(card=>[writingSlide(card,world,"upper"),writingSlide(card,world,"lower")]),...plan.newWords.map(word=>sightWordSlide(word,cycle,world)),...(day==='thursday'?[weekly]:[])],
-    [...blendSlides.map((html, i) => friday && i > 0 ? extraRound(html) : html), ...fridayBlends.map((html, i) => i > 0 ? extraRound(html) : html), ...(friday && extensionReading ? [extraRound(extensionReading)] : [])],
-    [...buildPresentPhonology({cycle,day,names:presentGameSchedule(cycle.cycleNumber,day),world,slide,esc,wordAudio,wordImage,mediaUrl:assetUrl,shuffle:shufflePresentationChoices}),...buildPresentClassGames({cycle,day,world,slide,esc,mediaUrl:assetUrl,sentenceAudio:presentationSentenceAudio,wordAudio,shuffle:shufflePresentationChoices,focusWords:plan.newWords.length?plan.newWords:sightWordsAvailableOn(cycle,day),words:[...new Set([...sightWordsAvailableOn(cycle,day),...presentationReviewContent(cycle.id,day).words])],letters:cards.filter(card=>!card.longVowel).map(card=>({...card,text:displayGrapheme(card),audio:graphemeAudio(card.spelling)}))}),...(presentGameSchedule(cycle.cycleNumber,day).includes("pairs")?[sightMatchSlide(cycle,world,day)]:[]),wordBuildSlide(cycle,world,day),...(["monday","wednesday","friday"].includes(day)?[pictureMatchSlide(cycle,world,day)]:[activities.sort]),...(friday ? [...[1, 2].flatMap(round => [extraRound(wordBuildSlide(cycle, world, day, round)), extraRound(pictureMatchSlide(cycle, world, day, round))]), activities.sort] : [])],
+    friday ? [weekly] : [...newSoundSlides,...traceCards.flatMap(card=>[writingSlide(card,world,"upper"),writingSlide(card,world,"lower")]),...plan.newWords.map(word=>sightWordSlide(word,cycle,world)),...(day==='thursday'?[extraRound(weekly)]:[])],
+    [...blendSlides.map((html, i) => (friday || fullWritingBlock) && i > 0 ? extraRound(html) : html), ...fridayBlends.map((html, i) => i > 0 ? extraRound(html) : html), ...(friday && extensionReading ? [extraRound(extensionReading)] : [])],
+    [...buildPresentPhonology({cycle,day,names:presentGameSchedule(cycle.cycleNumber,day),world,slide,esc,wordAudio,wordImage,mediaUrl:assetUrl,shuffle:shufflePresentationChoices}).map((html, i) => fullWritingBlock && i > 0 ? extraRound(html) : html),...buildPresentClassGames({cycle,day,world,slide,esc,mediaUrl:assetUrl,sentenceAudio:presentationSentenceAudio,wordAudio,shuffle:shufflePresentationChoices,focusWords:plan.newWords.length?plan.newWords:sightWordsAvailableOn(cycle,day),words:[...new Set([...sightWordsAvailableOn(cycle,day),...presentationReviewContent(cycle.id,day).words])],letters:cards.filter(card=>!card.longVowel).map(card=>({...card,text:displayGrapheme(card),audio:graphemeAudio(card.spelling)}))}).map(html => fullWritingBlock ? extraRound(html) : html),...(presentGameSchedule(cycle.cycleNumber,day).includes("pairs")?[sightMatchSlide(cycle,world,day)]:[]),wordBuildSlide(cycle,world,day),...(["monday","wednesday","friday"].includes(day)?[pictureMatchSlide(cycle,world,day)]:[activities.sort]),...(friday ? [...[1, 2].flatMap(round => [extraRound(wordBuildSlide(cycle, world, day, round)), extraRound(pictureMatchSlide(cycle, world, day, round))]), activities.sort] : [])],
     [sentenceSlide(cycle,world,day),language(todayReading[0],'punctuation',(cycle.cycleNumber+index)%3),sentenceSlide(cycle,world,day,true),language(todayReading[1],'grammar',index),...earlierReadingSlides,slide(world,`<p class="p-kicker">${day === "friday" ? "Weekly round-up" : "Today's round-up"}</p><p class="p-teacher-prompt">${day === "friday" ? "Name your favourite game. Say a sound, read a word, and explain one picture sentence." : "Say today's sounds and words. Show your teacher one thing you remember."}</p><div class="p-roundup-stimulus">${(day === "friday" ? cycle.highFrequencyWords : [...new Set([...(longVowel ? cards.map(displayGrapheme) : traceCards.map(displayGrapheme)),...freshExtensions.map(displayGrapheme),...plan.newWords])]).map(text=>`<span>${esc(text)}</span>`).join("")}</div>`,{cls:"p-daily-roundup",section:"Review",teacher:"Invite a few individual responses before the story; supported practice is not a formal score.",meta:{target:day === "friday" ? "Weekly recap" : "Daily recap",construct:"round-up"}})]
   ];
   groups[groups.length-1].push(...buildPresentCycleShorts({cycle,world,day,slide,esc,audioButton,shuffle:shufflePresentationChoices,assetUrl}));

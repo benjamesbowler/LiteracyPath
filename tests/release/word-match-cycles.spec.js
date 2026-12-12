@@ -112,7 +112,7 @@ test('Adventure Map offers and remembers more word matches after all 27 cycles',
   const cycle = elSkillsBlockCycles.find(item => item.cycleNumber === 27);
   const plan = buildStationRounds(cycle, 'spell', { wordMatchStartBoard: WORD_MATCH_EXTENSION_START });
   for (let index = 0; index < plan.length; index += 1) {
-    await expect(page.getByRole('heading', { name: `${index + 1} of ${plan.length}`, exact: true })).toBeVisible();
+    await expect(page.locator(".adventure-round-frame__counter")).toHaveText(`${index + 1} / ${plan.length}`);
     await expect(page.locator('.am-word-memory__card')).toHaveCount(8);
     const seen = new Map();
     while (await page.locator('[data-card-state="hidden"]').count()) {

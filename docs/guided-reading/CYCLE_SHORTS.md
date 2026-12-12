@@ -18,6 +18,14 @@ mastery is assigned. These are supported reading resources rather than new
 A–H catalogue books or synchronized class sessions.
 
 `src/content/cycle-shorts/passages.js` owns the 27-week selection and new text.
+An actual reading tick or response records a device-local encounter for
+that pupil, source passage and exact text. Teacher preview has its own
+scope. Choices stay with their original activity. A return invites an
+unscored discussion using a fresh story clue. Five daily teaching purposes
+and the Wednesday spelling examples for weeks 18 and 19 live in
+`src/content/comprehension/rereads.js`. The extra lines stay separate from
+the narrated manuscript.
+
 Eight existing passage and question sets are reused verbatim. The selections
 are `muddy-pot-lid` (14), `muddy-gate` (16), `muddy-bench-picnic` (17),
 `muddy-cone-stack` (18), `muddy-cardboard-tube` (19), `muddy-ten-eggs` (20),
@@ -92,3 +100,16 @@ the eight Cycle Shorts color editions, the exact passages and reference
 illustrations used to create them, and the review of each installed asset.
 The same `--sync-reviewed` and `--check` commands validate the color editions
 and their generated runtime lookup.
+
+## 12 December 2026 edition
+
+The ant steps from a hoof to a leaf in Cycle 1. The raised edge of the mat
+in Cycle 2 sets up the flat mat after the rolling log in Cycle 5. The pink
+cup in Cycle 22 stays full after the drain clears. The Cycle 24 comic
+continues the orange string and low branch of Cycle 23. Its new URL ends in
+`-branch.webp`. The previous comic remains a registered image reference
+and serves older clients. Clucky spots the apple before helping in Cycle 27.
+The six manuscripts, linked evidence and 18 changed narration clips are
+versioned together. Keep the historical compatibility recordings for cached
+passages. Check the prompt, references and retained image reviews with
+`node tools/generateCycleShortPictures.mjs --check`.

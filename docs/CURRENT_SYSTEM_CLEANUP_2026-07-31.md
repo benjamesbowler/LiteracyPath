@@ -1,5 +1,14 @@
 # Current system cleanup — 31 July 2026
 
+## 12 December 2026 · Adaptive test and reading revisions
+
+[New adaptive sessions](product/LITERACY_MOCK_SESSIONS.md) use the V17
+catalogue and pacing rules when published. Keep earlier catalogues and their
+audio for in-progress sittings, retries and historical reports. The schema and
+item generators cited there own the new migrations. The reader index and
+narration manifests follow the active book text and versioned illustration
+paths. Independent placement uses [the reading level policy](guided-reading/READING_LEVELS_AND_TEXT_MEASURES.md).
+
 ## Burrow Builders construction redesign
 
 The [Burrow Builders implementation](design/BURROW_BUILDERS_IMPLEMENTATION.md)

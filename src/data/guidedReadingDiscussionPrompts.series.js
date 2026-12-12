@@ -3,13 +3,13 @@
 export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   "bob-and-nan-01": Object.freeze({
     oral: Object.freeze({
-      prompt: "How do Bob and Nan each find a running pal?",
-      listenFor: "Both begin by running alone. Then they run and rest together."
+      prompt: "What changes when Bob and Nan find each other?",
+      listenFor: "Bob and Nan each ran alone. Now they run together, rest and ask for another run."
     }),
     visual: Object.freeze({
       page: 7,
-      prompt: "What do Bob's arm and the children's smiles tell us about their friendship?",
-      lookFor: "Notices Bob's arm around Nan's shoulder and both friends smiling in front of their houses."
+      prompt: "How are Bob and Nan standing now?",
+      lookFor: "They stand close together, smiling in front of their houses. Bob has an arm around Nan’s shoulder."
     })
   }),
   "bob-and-nan-02-park": Object.freeze({
@@ -91,13 +91,13 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   }),
   "bob-and-nan-09-read": Object.freeze({
     oral: Object.freeze({
-      prompt: "How does Nan help Bob become a reader?",
-      listenFor: "Follows her pointing to the word, Bob blending cat, and his later success reading a sentence."
+      prompt: "What does Nan do when Bob gets stuck?",
+      listenFor: "Nan shows Bob where to start. He sounds out cat and reads the sentence himself."
     }),
     visual: Object.freeze({
       page: 4,
-      prompt: "What tells us that Bob has worked out the word cat?",
-      lookFor: "Notices Bob pointing at CAT with a surprised, delighted expression while Nan stays beside him."
+      prompt: "What letters is Bob showing us above the cat?",
+      lookFor: "Bob points to the row of letters c, a and t above the picture."
     })
   }),
   "bob-and-nan-10-vet": Object.freeze({
@@ -267,8 +267,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   }),
   "ab-c-05": Object.freeze({
     oral: Object.freeze({
-      prompt: "Which clues finally explain how Socks disappeared and where he chose to go?",
-      listenFor: "Joins the loose side gate, attraction to warm places, cat flap, muddy pawprints, and Mrs Obi's radiator."
+      prompt: "Which drawing helps Aiden guess where Socks might be? How did Socks get there?",
+      listenFor: "Aiden remembers the warm radiator. The gap under the side gate and pawprints at the cat flap show how Socks got inside."
     }),
     visual: Object.freeze({
       page: 12,

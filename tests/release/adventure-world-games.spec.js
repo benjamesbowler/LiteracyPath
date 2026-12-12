@@ -84,8 +84,13 @@ for (const game of games) for (const action of ['Replay level', 'Next level']) {
     await expect(page.locator('.lg-game-player-header')).toHaveAttribute('inert', '');
     await page.keyboard.press('Tab');
     await expect(replay).toBeFocused();
+    const back = page.getByRole('button',{name:'Back to Arcade',exact:true});
+    await page.keyboard.press('Tab');
+    await expect(back).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(next).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(back).toBeFocused();
     await page.keyboard.press('Shift+Tab');
     await expect(replay).toBeFocused();
     await page.keyboard.press('Shift+Tab');

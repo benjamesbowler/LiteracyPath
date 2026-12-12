@@ -101,3 +101,11 @@ test("all tracing letter names resolve to local Leda recordings", () => {
   assert.equal(new Set(all.map(row => row.letter)).size, 26);
   for (const row of all) assert.ok(row.letterNameAudio && existsSync("public" + row.letterNameAudio), row.letter);
 });
+
+import { groupRosterLabels } from "../../src/utils/groupTeaching.js";
+test("same names keep distinct teacher labels when the view order changes", () => {
+  const roster = [{id:"p2", name:"Ali"}, {id:"p1", name:"Ali"}, {id:"p3", name:"Cam"}];
+  const labels = groupRosterLabels(roster);
+  assert.deepEqual(labels, groupRosterLabels([...roster].reverse()));
+  assert.deepEqual(roster.map(row => labels.get(row.id)), ["Ali (2)", "Ali (1)", "Cam"]);
+});

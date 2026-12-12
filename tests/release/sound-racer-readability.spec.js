@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 
-for (const [difficulty,width,height] of [['easy',1280,900],['medium',390,844],['hard',844,390]]) {
+for (const [difficulty,width,height] of [['easy',568,320],['easy',1280,900],['medium',390,844],['hard',844,390]]) {
   test(`${difficulty} readable word boards retain physical approach, controls and Canvas recovery at ${width}x${height}`, async({page},info)=>{
     test.setTimeout(120000);
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
@@ -20,6 +20,7 @@ for (const [difficulty,width,height] of [['easy',1280,900],['medium',390,844],['
       expect(gate.label.width).toBeGreaterThan(0);expect(gate.label.textEmHeight).toBeGreaterThan(0);
       expect(gate.label.width/gate.label.height).toBeCloseTo(3.65/1.78,5);
     }
+    if (height <= 420 && width >= 520) await expect(page.locator('[data-sr="banner"]')).not.toContainText('Preparing');
     await page.screenshot({path:info.outputPath('approaching-word-boards.png')});
     await page.getByRole('button',{name:'Open game controls',exact:true}).click();
     const paused=await page.evaluate(()=>window.__arcadePreviewSnapshot());await page.waitForTimeout(250);

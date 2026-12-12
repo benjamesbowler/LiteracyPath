@@ -2,19 +2,17 @@
   "bookId": "world-discovery-a-16",
   "slot": "page-04",
   "tool": "built-in image_gen",
-  "generatedAt": "2026-11-07T11:37:25.687Z",
-  "source": "/Users/benjaminbowler/.codex/generated_images/01a1b3f0-239a-7721-982d-9c1412f89e70/exec-490d0e49-ba79-4f9f-999e-93a601036558.png",
-  "sourceSha256": "b09f6b6769ea979dc0de9a6db948e0939efcb6f3a435ac9a073a7d3883f06bbc",
+  "generatedAt": "2026-12-12T07:14:05.153252Z",
+  "source": "/Users/benjaminbowler/.codex/generated_images/01a267e5-3fb9-7bd1-bf13-c7a4b4ad0438/exec-1d8a810e-7a76-4c34-b6b6-a19c0d00a365.png",
+  "sourceSha256": "67edbd7df8537fe85a6117fb237a69a0205f0305e4ee56b43f9ed232d54c1ba6",
   "output": "public/guided-reading/world-discovery/a-16/page-04.webp",
-  "outputSha256": "5511fa236a6d4779ae1121b679934a56971503b070dede26cc6a6705d938c17d",
+  "outputSha256": "5ce93310598f97cf1414f381b30a4c2fdd858a5ae384fdf44a42a96af1a2ccb9",
   "width": 1536,
   "height": 1024,
-  "prompt": "Edit this exact explanatory Earth illustration to correct the physical placement of the meteor. Keep Earth's curved surface, simple continents/clouds and dark upper space. REMOVE the entire current rock/trail from high dark empty space. Redraw the very small subject LOW in the picture, visibly INSIDE Earth's thin BLUE atmospheric haze immediately above the curved limb, around the lower-middle center at x=800,y=650 on this1536x1024canvas. The atmospheric haze should be a clear thin curved blue band from abouty=580 at its upper edge to the Earth limb at abouty=740 in the middle, following Earth's curvature; ground remains far below the event. This is a greatly enlarged explanatory view, but the small rock must be only about50–65pixels across, never a planet-sized asteroid. One irregular dark gray rock, no luminous tail or fire yet, just entering the upper edge of blue air. Any trail travels shallowly from upper-right toward lower-left entirely within the blue atmospheric band; NO hot trail or glowing rock in the black/dark space above the air. Keep distant stars only in dark space. No explosion, impact, crater, flame torch, second rock, rocket, labels, arrows, inset or text. Preserve clean bold flat 2D shapes and the same Earth colors. The instructional point is visibly AIR around the rock, not empty space.",
+  "prompt": "Keep Earth edge and sky. One integrated enlarged detail of same small gray rock entering air. No arrows or labels. Fix zoom and frame for 4–6.",
   "references": [
-    {
-      "path": "/Users/benjaminbowler/.codex/generated_images/01a1b3f0-239a-7721-982d-9c1412f89e70/exec-395b6440-c00c-45ae-9c47-f65f8ae8fed3.png",
-      "sha256": "ae395a5e88ff173d26d33c0d291e3fba1efd34106caeb6d1b898887e35cdc81f"
-    }
+    "public/guided-reading/world-discovery/a-16/page-05.webp",
+    "public/guided-reading/world-discovery/a-16/page-06.webp"
   ],
   "manuscriptSource": {
     "directory": "/Users/benjaminbowler/Projects/LiteracyPath/.artifacts/world-discovery-expansion/manuscripts/first-50",
@@ -25,17 +23,15 @@
   },
   "visualReview": {
     "method": "codex-direct-image-inspection",
-    "reviewedAt": "2026-11-09",
-    "sha256": "5511fa236a6d4779ae1121b679934a56971503b070dede26cc6a6705d938c17d",
-    "note": "Direct native and installed WebP sequence review: five stars stay fixed in ground views; brief white-gold meteor appears then fades; explanatory small rock is inside the blue atmospheric glow above Earth, heats at its leading edge and becomes a tiny consumed streak; no star falls, rocket, impact, or fire in remote space. Essential event remains clear and inset.",
-    "sequenceEvidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-    "limits": "Direct agent image/sequence inspection; not physical classroom observation."
+    "sha256": "5ce93310598f97cf1414f381b30a4c2fdd858a5ae384fdf44a42a96af1a2ccb9",
+    "note": "A round detail shows the irregular grey rock approaching the blue edge.",
+    "reviewedAt": "2026-12-12"
   },
   "reviewedManuscriptSource": {
     "path": "src/content/world-discovery/cohorts/11-20/level-a.json",
     "bookId": "world-discovery-a-16",
     "sha256": "20a2e9a45792528b3ce7fc343ed30add0b0459be620e1ce912a4356fec6a04a5",
-    "reviewedAt": "2026-11-22",
-    "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-complete-book-review.json"
+    "reviewedAt": "2026-12-12",
+    "evidence": "source-art/world-discovery/remediation/2026-12-12/complete-book-review.json"
   }
 }

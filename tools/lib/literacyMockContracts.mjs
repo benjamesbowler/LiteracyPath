@@ -1,3 +1,4 @@
+import { evidenceStories, storyAudioRequests } from '../../src/data/literacyMockV17.js';
 import { reviewedFoundationBand } from '../../src/data/literacyMockReviewedFoundations.js';
 import { reviewedLanguageBand } from '../../src/data/literacyMockReviewedLanguage.js';
 import { reviewedComprehensionBand } from '../../src/data/literacyMockReviewedComprehension.js';
@@ -12,7 +13,7 @@ import {getLiteracyMockAudioV11Path} from '../../src/data/literacyMockAudioV11.j
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isLiteracyMockProgressionVersion, usesPairedLiteracyMockRouting, LITERACY_MOCK_ADAPTIVE_VERSION, LITERACY_MOCK_REVIEWED_VERSION, LITERACY_MOCK_PACED_VERSION } from '../../src/policy/literacyMockVersions.js';
+import { isLiteracyMockProgressionVersion, usesPairedLiteracyMockRouting, LITERACY_MOCK_ADAPTIVE_VERSION, LITERACY_MOCK_REVIEWED_VERSION, LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_AREA_PACED_VERSION } from '../../src/policy/literacyMockVersions.js';
 import { cvcChoiceUsesSingleLetter } from '../../src/data/literacyMockV13.js';
 import { resolveLiteracyMockImagePath } from '../../src/data/literacyMockImageDelivery.js';
 import { LITERACY_MOCK_AREA_MAX, LITERACY_MOCK_AREA_ORDER } from '../../src/policy/literacyMockAdaptivePolicy.js';
@@ -35,6 +36,7 @@ const publicFileExists=value=>text(value) && value.startsWith('/') && fs.existsS
 const formats=new Set(['choice','multi_select','order','match','select_text','build_word']);
 const cueRoles=new Set(['instruction','target_word','phoneme','choice','passage']);
 const constructionOperations=new Set(['construct_split_vowel','construct_five_phoneme_team','construct_extended_compound']);
+const storyAudio = new Map(storyAudioRequests().map(cue => [cue.path, cue]));
 const revisedAudioV16 = new Map(mockVocabularyV16AudioRequests().map(cue => [cue.path, cue]));
 const revisedReadingV16 = new Map([...mockReadingV16, ...upperReadingV16].map(row => [row.id, row]));
 const revisedVocabularyV16 = new Map(mockVocabularyV16.flatMap(row => row.ids.map(id => [id, row])));
@@ -47,7 +49,7 @@ export function currentLiteracyMockAuditItems(bank,{contentVersion=LITERACY_MOCK
 
 function availableCuePaths(cue,version) {
   if(cue.role==='phoneme')return new Set([getPreferredPhonemeAudioPath(cue.text)].filter(Boolean));
-  const revision = version === LITERACY_MOCK_PACED_VERSION ? revisedAudioV16.get(cue.path) : null;
+  const revision = version === LITERACY_MOCK_AREA_PACED_VERSION && storyAudio.has(cue.path) ? storyAudio.get(cue.path) : [LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_AREA_PACED_VERSION].includes(version) ? revisedAudioV16.get(cue.path) : null;
   const exactV16Path = revision?.role === cue.role && revision?.text === cue.text ? revision.path : null;
   return new Set([exactV16Path,...(isLiteracyMockProgressionVersion(version)?[getLiteracyMockAudioV11Path(cue.text)]:[]),getLedaInstructionAudioPath(cue.text),getLedaWordAudioPath(cue.text),
     ...LEDA_LANGUAGE_AUDIO_ROLES.map(role=>getLedaProductionAudioPath(cue.text,[role])),
@@ -56,6 +58,17 @@ function availableCuePaths(cue,version) {
 }
 
 function revisedBandV16(q) {
+  if (q.contentVersion === LITERACY_MOCK_AREA_PACED_VERSION && q.id.startsWith('mock.v17.')) {
+    const story = evidenceStories.find(row => q.id === 'mock.v17.' + q.domainId + '.' + row.id);
+    const listen = q.domainId === 'listening';
+    if (!story || !(listen || q.domainId === 'reading') || q.passage !== story.passage || q.prompt !== story.prompt
+      || q.skillId !== (listen ? 'listen_' : '') + story.skill || q.answer !== 'c' + story.key
+      || q.displayPassageDuringResponse !== !listen || q.choices.length !== 4
+      || !q.choices.every((c,i) => c.id === 'c' + i && c.label === story.choices[i])
+      || q.requiredAudioCues.length !== (listen ? 6 : 1)
+      || q.adaptiveDemand?.operation !== (story.band === 5 ? 'infer-from-linked-events' : 'reconcile-competing-evidence')) return null;
+    return story.band;
+  }
   const review = q.sourceProvenance?.v16Review?.operation;
   const correct = Array.isArray(q.answer) ? q.answer : [q.answer];
   const authoredReading = revisedReadingV16.get(q.id);
@@ -146,7 +159,7 @@ export function auditLiteracyMockItem(q,{assetExists=publicFileExists,sourceItem
   const band=q.adaptiveAreaBand,operation=q.adaptiveDemand?.operation;
   const hasProgression=isLiteracyMockProgressionVersion(q.contentVersion);
   const isV14 = usesPairedLiteracyMockRouting(q.contentVersion);
-  const isV16 = q.contentVersion === LITERACY_MOCK_PACED_VERSION;
+  const isV16 = [LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_AREA_PACED_VERSION].includes(q.contentVersion);
   const isReviewed = isV16 || q.contentVersion === LITERACY_MOCK_REVIEWED_VERSION;
   const reviewedBand = isReviewed
     ? (isV16 ? revisedBandV16(q) : null)

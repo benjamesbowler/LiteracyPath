@@ -1,5 +1,5 @@
 import { createLearningDwell, LEARNING_PACE } from "../../utils/learningPace.js";
-import { adventureStationContinuation } from "../../policy/adventureContinuation.js";
+import { adventureReviewTarget, adventureStationContinuation, adventureVisitCheckpoint, unfinishedAdventureVisit } from "../../policy/adventureContinuation.js";
 import { ADVENTURE_ATLASES, ADVENTURE_ATLAS_VIEW, ADVENTURE_PORTRAIT_VIEW } from "../../data/adventureMapAtlas.js";
 import { withRepairedImageVersion } from "../../utils/repairedImageVersion.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -43,6 +43,7 @@ import {
   stationsForCycle,
   normalizeAdventureStationId,
   buildStationRounds,
+  buildStationVisit,
   wordAudioPath
 } from "./elQuestEngine.js";
 import { resolveAdventureRoundAudio, withAdventureAudioEvidence } from "./adventureRoundAudio.js";
@@ -116,6 +117,17 @@ function buildRoutePath(points, w = 1195, h = 1600) {
   return d.join(" ");
 }
 
+
+function visitRecoveryIssue(checkpoint) {
+  if (!checkpoint) return "";
+  const paused = checkpoint.pausedVisits;
+  if (paused !== undefined && (!paused || typeof paused !== "object" || Array.isArray(paused))) return "unsupported_version";
+  for (const visit of [checkpoint, ...Object.values(paused || {})]) {
+    if (visit?.responseConflict) return "response_conflict";
+    if (visit?.schemaVersion !== 1 || learningResponseRecoveryIssue(visit.episode)) return "unsupported_version";
+  }
+  return "";
+}
 
 function saveQuestProgress(scopeKey, progress) {
   if (typeof window === "undefined") return;
@@ -224,7 +236,7 @@ function ElSkillsQuestSession({
   );
   const [initialProgressRead] = useState(() => readElQuestLocalProgress(progressScopeKey));
   const [progressReadIssue, setProgressReadIssue] = useState(() => (
-    initialProgressRead.ok ? (initialProgressRead.value?.learningCheckpoint?.responseConflict ? "response_conflict" : (initialProgressRead.value?.learningCheckpoint && initialProgressRead.value.learningCheckpoint.schemaVersion !== 1) || learningResponseRecoveryIssue(initialProgressRead.value?.learningCheckpoint?.episode) ? "unsupported_version" : "") : initialProgressRead.reason || "unreadable"
+    initialProgressRead.ok ? visitRecoveryIssue(initialProgressRead.value?.learningCheckpoint) : initialProgressRead.reason || "unreadable"
   ));
   const progressWritesBlockedRef = useRef(!initialProgressRead.ok || Boolean(progressReadIssue));
   const [progressRecoveryFailed, setProgressRecoveryFailed] = useState(false);
@@ -248,10 +260,7 @@ function ElSkillsQuestSession({
     cycles: allPlayableCycles,
     lockedCycleId
   }), [allPlayableCycles, lockedCycleId]);
-  const savedLearning = !progress.learningCheckpoint?.closed && progress.learningCheckpoint?.schemaVersion === 1
-    && (!lockedCycleId || progress.learningCheckpoint.cycleId === lockedCycleId)
-    && (!initialCycleId || progress.learningCheckpoint.cycleId === initialCycleId)
-    ? progress.learningCheckpoint : null;
+  const savedLearning = unfinishedAdventureVisit(progress.learningCheckpoint, lockedCycleId || initialCycleId);
   const initialCycle = progressReadIssue
     ? null
     : cycleLock.locked
@@ -275,13 +284,14 @@ function ElSkillsQuestSession({
   const [stationId, setStationId] = useState(initialStation?.id || null);
   const [rounds, setRounds] = useState(() => (
     initialCycle && initialStation
-      ? savedLearning?.rounds || buildStationRounds(initialCycle, initialStation.id, { seed: runSeed, ...(!cycleLock.locked ? adventureWordMatchOptions(progress) : {}) })
+      ? savedLearning?.rounds || buildStationVisit(initialCycle, initialStation.id, { progress, seed: runSeed, ...(!cycleLock.locked ? adventureWordMatchOptions(progress) : {}) })
       : []
   ));
   const [roundIndex, setRoundIndex] = useState(savedLearning?.roundIndex || 0);
   const [runState, setRunState] = useState(() => savedLearning?.runState || createAdventureRun(rounds.length));
   const [responseEpisode, setResponseEpisode] = useState(savedLearning?.episode || null);
   const responseEpisodeRef = useRef(responseEpisode);
+  const pendingStationCompletion = useRef(null);
   const [learningSaveError, setLearningSaveError] = useState(false);
   const runStateRef = useRef(runState);
   const [shaking, setShaking] = useState(false);
@@ -377,9 +387,7 @@ function ElSkillsQuestSession({
       }
       const merged = mergeElQuestProgress(progressRef.current, stored.value);
       const checkpoint = merged.learningCheckpoint;
-      const responseIssue = checkpoint?.responseConflict ? "response_conflict"
-        : checkpoint && checkpoint.schemaVersion !== 1 ? "unsupported_version"
-        : learningResponseRecoveryIssue(checkpoint?.episode);
+      const responseIssue = visitRecoveryIssue(checkpoint);
       if (responseIssue) {
         progressWritesBlockedRef.current = true; answerLockRef.current = true;
         cancelPendingTransition(); stopCueAudio(); setInteractionLocked(true); setProgressReadIssue(responseIssue);
@@ -521,12 +529,20 @@ function ElSkillsQuestSession({
     if (cueTimerRef.current !== null) window.clearTimeout(cueTimerRef.current);
     cueTimerRef.current = null;
     stopCueAudio();
-    const nextSeed = createRunSeed(cycle.id, id);
-    const nextRounds = buildStationRounds(cycle, id, { seed: nextSeed, ...(!cycleLock.locked ? adventureWordMatchOptions(progressRef.current) : {}) });
-    const freshRun = createAdventureRun(nextRounds.length);
+    const current = progressRef.current;
+    if (id === "check" && adventureStationContinuation(stationsForCycle(cycle), current.cycles?.[cycle.id]).checkLocked) return;
+    const resume = unfinishedAdventureVisit(current.learningCheckpoint, cycle.id, id);
+    if (resume?.responseConflict || learningResponseRecoveryIssue(resume?.episode)) {
+      setProgressReadIssue(resume.responseConflict ? "response_conflict" : "unsupported_version");
+      return;
+    }
+    const nextSeed = resume?.runSeed || createRunSeed(cycle.id, id);
+    const nextRounds = resume?.rounds || buildStationVisit(cycle, id, { progress: current, seed: nextSeed, ...(!cycleLock.locked ? adventureWordMatchOptions(progressRef.current) : {}) });
+    const freshRun = resume?.runState || createAdventureRun(nextRounds.length);
     setStationId(id);
     setRounds(nextRounds);
-    setRoundIndex(0);
+    setRoundIndex(resume?.roundIndex || 0);
+    setResponseEpisode(resume?.episode || null); responseEpisodeRef.current = resume?.episode || null;
     setRunState(freshRun);
     runStateRef.current = freshRun;
     setRunSeed(nextSeed);
@@ -538,10 +554,10 @@ function ElSkillsQuestSession({
     setCorrectionModel(null);
     setFeedbackTone("ready");
     setCelebration(null);
-    const firstRound = nextRounds[0];
-    if (firstRound) {
+    const firstRound = resume?.episode?.question || nextRounds[resume?.roundIndex || 0];
+    if (firstRound && (!resume?.episode || resume.episode.phase === "answer")) {
       const firstAudio = resolveAdventureRoundAudio(firstRound);
-      playedInstructionKeyRef.current = `${id}:0:${firstRound.roundKey || firstRound.id}:${firstAudio.instructionAudio}`;
+      playedInstructionKeyRef.current = `${id}:${resume?.roundIndex || 0}:${firstRound.roundKey || firstRound.id}:${firstAudio.instructionAudio}`;
       // This runs inside the station-button tap, which keeps iPad Safari's
       // media permission attached to the child's trusted gesture.
       playInstruction(firstRound);
@@ -554,12 +570,25 @@ function ElSkillsQuestSession({
     stopCueAudio();
     const total = rounds.length;
     const currentProgress = progressRef.current;
+    function closeVisit(value) {
+      const next = { ...value, learningCheckpoint: adventureVisitCheckpoint(currentProgress.learningCheckpoint,
+        { cycleId: activeCycle.id, stationId, closed: true, episode: null }) };
+      if (!saveQuestProgress(progressScopeKey, next)) {
+        pendingStationCompletion.current = finalRun;
+        setLearningSaveError(true);
+        return false;
+      }
+      pendingStationCompletion.current = null;
+      setLearningSaveError(false);
+      progressRef.current = next;
+      setProgress(next);
+      return true;
+    }
     if (stationId === "check") {
       // The mission's quest task = a full cycle, sealed by the Cycle Check.
       // deferReturn: the cycle celebration (stars, certificate) follows -
       // never yank the child home over it. The celebration's own buttons
       // (map / choose a cycle) already give an honest way onward.
-      notifyMissionTaskDone(progressScopeKey, "quest", { deferReturn: true });
       const result = cycleQuestResult(finalRun);
       const independent = finalRun.firstAttempts.filter(value => value === true).length;
       const playedAt = new Date().toISOString();
@@ -584,9 +613,8 @@ function ElSkillsQuestSession({
           }
         }
       };
-      progressRef.current = { ...nextProgress, learningCheckpoint: { schemaVersion: 1, policyVersion: "learning-response-v1", closed: true, episode: null, updatedAt: new Date().toISOString(), revision: (currentProgress.learningCheckpoint?.revision || 0) + 1 } };
-      setProgress({ ...nextProgress, learningCheckpoint: { schemaVersion: 1, policyVersion: "learning-response-v1", closed: true, episode: null, updatedAt: new Date().toISOString(), revision: (currentProgress.learningCheckpoint?.revision || 0) + 1 } });
-      saveQuestProgress(progressScopeKey, { ...nextProgress, learningCheckpoint: { schemaVersion: 1, policyVersion: "learning-response-v1", closed: true, episode: null, updatedAt: new Date().toISOString(), revision: (currentProgress.learningCheckpoint?.revision || 0) + 1 } });
+      if (!closeVisit(nextProgress)) return;
+      notifyMissionTaskDone(progressScopeKey, "quest", { deferReturn: true });
       playCelebrationFanfare();
       setCelebration({
         kind: "cycle",
@@ -596,9 +624,10 @@ function ElSkillsQuestSession({
         total
       });
     } else {
-      playStarChime();
+      const cycleStations = stationsForCycle(activeCycle);
+      const previous = currentProgress.cycles?.[activeCycle.id] || {};
+      const { legacyQuestOpen } = adventureStationContinuation(cycleStations, previous);
       const doneNow = { ...sessionStations, [stationId]: true };
-      setSessionStations(doneNow);
       // Persist which stations are done so progress survives sign-out.
       const savedStations = {
         ...(currentProgress.cycles?.[activeCycle.id]?.stations || {}),
@@ -611,21 +640,19 @@ function ElSkillsQuestSession({
           [activeCycle.id]: {
             ...(currentProgress.cycles?.[activeCycle.id] || {}),
             stations: savedStations,
+            stationVisits: { ...previous.stationVisits, [stationId]: (previous.stationVisits?.[stationId] || 0) + 1 },
+            ...(legacyQuestOpen ? { legacyQuestOpen } : {}),
             ...(rounds.at(-1)?.wordMatchNextBoard ? { wordMatchNextBoard: rounds.at(-1).wordMatchNextBoard } : {})
           }
         }
       };
-      progressRef.current = { ...withStations, learningCheckpoint: { schemaVersion: 1, policyVersion: "learning-response-v1", closed: true, episode: null, updatedAt: new Date().toISOString(), revision: (currentProgress.learningCheckpoint?.revision || 0) + 1 } };
-      setProgress({ ...withStations, learningCheckpoint: { schemaVersion: 1, policyVersion: "learning-response-v1", closed: true, episode: null, updatedAt: new Date().toISOString(), revision: (currentProgress.learningCheckpoint?.revision || 0) + 1 } });
-      saveQuestProgress(progressScopeKey, { ...withStations, learningCheckpoint: { schemaVersion: 1, policyVersion: "learning-response-v1", closed: true, episode: null, updatedAt: new Date().toISOString(), revision: (currentProgress.learningCheckpoint?.revision || 0) + 1 } });
-      // Choose where the adventure flows next: the first practice station
-      // not yet done, or the Cycle Check once enough practice is in.
-      const isDone = id => doneNow[id] || savedStations[id];
-      const cycleStations = stationsForCycle(activeCycle);
-      const practiceDone = cycleStations.filter(st => st.id !== "check" && isDone(st.id)).length;
-      const nextStation = rounds.at(-1)?.wordMatchNextBoard ? cycleStations.find(st => st.id === 'spell')
-        : cycleStations.find(st => st.id !== "check" && !st.optional && !isDone(st.id))
-        || (practiceDone >= 4 ? cycleStations.find(st => st.id === "check") : null);
+      if (!closeVisit(withStations)) return;
+      if (rounds.at(-1)?.wordMatchNextBoard) notifyMissionTaskDone(progressScopeKey, "quest", { deferReturn: true });
+      playStarChime();
+      setSessionStations(doneNow);
+      const nextStation = rounds.at(-1)?.wordMatchNextBoard ? cycleStations.find(st => st.id === "spell")
+        : adventureStationContinuation(cycleStations, withStations.cycles[activeCycle.id], doneNow,
+          adventureReviewTarget(currentProgress, activeCycle.id)).nextStation;
       setCelebration({ kind: "station", total, nextStationId: nextStation?.id || null });
     }
     setStationId(null);
@@ -647,17 +674,21 @@ function ElSkillsQuestSession({
     const event = episode ? learningResponseCompletionEvent(episode) : null;
     const currentProgress = progressRef.current;
     const events = event ? [...(currentProgress.learningResponses || []).filter(item => item.id !== event.id), event] : currentProgress.learningResponses || [];
-    const next = { ...currentProgress, learningResponses: events, learningCheckpoint: {
-      schemaVersion: 1, policyVersion: "learning-response-v1", cycleId: activeCycle.id, stationId, runSeed, rounds,
-      runState: run, roundIndex: index, episode, feedbackRemainingMs: episode?.phase === "receipt" && currentProgress.learningCheckpoint?.episode?.id === episode.id ? currentProgress.learningCheckpoint.feedbackRemainingMs ?? null : null, updatedAt: new Date().toISOString(), revision: (currentProgress.learningCheckpoint?.revision || 0) + 1
-    } };
+    const next = { ...currentProgress, learningResponses: events, learningCheckpoint: adventureVisitCheckpoint(currentProgress.learningCheckpoint, {
+      cycleId: activeCycle.id, stationId, runSeed, rounds,
+      runState: run, roundIndex: index, episode, feedbackRemainingMs: episode?.phase === "receipt" && currentProgress.learningCheckpoint?.episode?.id === episode.id ? currentProgress.learningCheckpoint.feedbackRemainingMs ?? null : null
+    }) };
     progressRef.current = next; setProgress(next);
     const saved = saveQuestProgress(progressScopeKey, next); setLearningSaveError(!saved);
     return saved;
   }
-  function makeAdventureEpisode(question = round, index = roundIndex) {
-    const candidates = Array.from({ length: 8 }, (_, index) => buildStationRounds(activeCycle, stationId, { seed: `${runSeed}:transfer:${question.roundKey}:${index}`, ...(!cycleLock.locked ? adventureWordMatchOptions(progress) : {}) })).flat();
-    const transfer = selectFreshLearningTransfer(question, candidates, { excludedIds: rounds.slice(0, index + 1).map(item => item.roundKey || item.id) });
+  function makeAdventureEpisode(question = round, index = roundIndex, needsTransfer = true) {
+    const excludedIds = rounds.slice(0, index + 1).map(item => item.roundKey || item.id);
+    let transfer = null;
+    for (let attempt = 0; needsTransfer && !transfer && attempt < 8; attempt += 1) {
+      const candidates = buildStationRounds(activeCycle, stationId, { seed: `${runSeed}:transfer:${question.roundKey}:${attempt}`, ...(!cycleLock.locked ? adventureWordMatchOptions(progress) : {}) });
+      transfer = selectFreshLearningTransfer(question, candidates, { excludedIds });
+    }
     return createLearningResponseEpisode({ id: `${runSeed}:slot:${index}`, instrument: "adventure_map", slotId: index,
       question, expected: learningExpectedAnswer(question), transfer: transfer ? { question: transfer, expected: learningExpectedAnswer(transfer) } : null });
   }
@@ -732,7 +763,7 @@ function ElSkillsQuestSession({
       deliveredTargetAudioRef.current.round === round ? deliveredTargetAudioRef.current.sources : []
     );
     if (usesLearningResponseEpisode(round)) {
-      const episode = responseEpisodeRef.current || makeAdventureEpisode();
+      const episode = responseEpisodeRef.current || makeAdventureEpisode(round, roundIndex, !outcome.correct);
       const evidence = adventureQuestionEvidence(round, committedOutcome);
       const nextRun = episode.role === "first_probe" ? recordAdventureOutcome(currentRun, { ...committedOutcome, questionRecord: evidence }) : currentRun;
       runStateRef.current = nextRun; setRunState(nextRun);
@@ -776,6 +807,7 @@ function ElSkillsQuestSession({
           setRoundFeedback("");
           setCorrectionModel(null);
           setFeedbackTone("ready");
+          persistAdventureLearning(null, nextRun, roundIndex + 1);
           setRoundIndex(index => index + 1);
         }
       } });
@@ -807,7 +839,10 @@ function ElSkillsQuestSession({
   }
 
   function stopStation() {
+    checkpointAdventureFeedback();
     cancelPendingTransition();
+    responseEpisodeRef.current = null;
+    setResponseEpisode(null);
     if (cueTimerRef.current !== null) window.clearTimeout(cueTimerRef.current);
     cueTimerRef.current = null;
     stopCueAudio();
@@ -1053,7 +1088,7 @@ function ElSkillsQuestSession({
   useEffect(() => {
     if (celebration?.kind !== "station" || !celebration.nextStationId || !activeCycle) return undefined;
     const timer = window.setTimeout(() => {
-      if (progressWritesBlockedRef.current) return;
+      if (progressWritesBlockedRef.current || document.hidden) return;
       setCelebration(null);
       startStation(activeCycle, celebration.nextStationId);
     }, 2600);
@@ -1269,7 +1304,7 @@ function ElSkillsQuestSession({
               )}
             </>
           ) : (
-            <p>All {celebration.total} rounds finished.</p>
+            <p>All {celebration.total} rounds finished. Your place is saved.</p>
           )}
           {!isCycle && celebration.nextStationId && (
             <p className="sbq-next-up">
@@ -1342,7 +1377,8 @@ function ElSkillsQuestSession({
     const cycleWorld = worldForCycle(activeCycle.cycleNumber);
     const cycleStations = stationsForCycle(activeCycle);
     const stationArt = [...cycleWorld.scenes, cycleWorld.banner, cycleWorld.backdrop].filter(Boolean);
-    const { stationDone, practiceDone, checkLocked, nextStation } = adventureStationContinuation(cycleStations, progress.cycles?.[activeCycle.id], sessionStations);
+    const review = adventureReviewTarget(progress, activeCycle.id);
+    const { stationDone, checkLocked, nextStation, remaining } = adventureStationContinuation(cycleStations, progress.cycles?.[activeCycle.id], sessionStations, review);
     const mainStations = cycleStations.filter(station => !station.optional);
     const completedCount = mainStations.filter(station => stationDone(station.id)).length;
     const completionPercent = Math.round((completedCount / Math.max(1, mainStations.length)) * 100);
@@ -1392,9 +1428,12 @@ function ElSkillsQuestSession({
                 const locked = isCheck && checkLocked;
                 const isNext = !done && !locked && station.id === nextStation?.id;
                 const state = locked ? "locked" : done ? "done" : isNext ? "next" : "open";
+                const suggestedReview = !checkLocked && !isCheck && station.mechanicIds?.includes(review?.mechanicId);
                 const stateCopy = locked
-                  ? `Play ${4 - practiceDone} more station${4 - practiceDone === 1 ? "" : "s"} to open`
-                  : done ? "Complete, play again" : isNext ? `Start here, ${station.subtitle}`
+                  ? `Play ${nextStation.title} next · ${remaining} to go`
+                  : unfinishedAdventureVisit(progress.learningCheckpoint, activeCycle.id, station.id) ? "Carry on where you stopped"
+                    : suggestedReview ? "Try this one again for practice"
+                    : done ? "Complete, play again" : isNext ? `Start here, ${station.subtitle}`
                     : station.optional ? `Extra game, ${station.subtitle}` : station.subtitle;
                 return (
                   <button
@@ -1492,6 +1531,7 @@ function ElSkillsQuestSession({
           onStop={stopStation}
         >
           {learningSaveError ? <section className="learning-teaching-card" role="alert"><h2>Your answer is still here</h2><p>Let's save your work before carrying on.</p><button type="button" onClick={() => {
+            if (pendingStationCompletion.current) { finishStation(pendingStationCompletion.current); return; }
             if (persistAdventureLearning(responseEpisodeRef.current)) { setLearningSaveError(false); if (learningGuidedModelIsPlaced(responseEpisodeRef.current)) guideAdventure(responseEpisodeRef.current.expected); else if (responseEpisodeRef.current?.phase === "complete") completeAdventureEpisode(responseEpisodeRef.current); }
           }}>Try saving again</button></section> : ["teaching", "finish_teaching"].includes(responseEpisode?.phase)
             ? <LearningTeachingCard key={`${responseEpisode.id}:${responseEpisode.phase}`} episode={responseEpisode}

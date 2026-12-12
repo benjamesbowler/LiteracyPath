@@ -10,8 +10,9 @@ the retired distinct-mechanics design and implementation plan.
 The current front door fills the shell’s available viewport with an overhead
 illustrated atlas. Meadow Farm, Dinosaur Valley and Moonwood each retain their
 nine existing cycle identities, landmark names and progress states. There is
-one continuation button for the next unfinished or exactly assigned cycle;
-inspecting another place does not bypass progression or the classroom lock.
+one continuation button. A teacher assignment comes first, then an accessible
+interrupted visit, then the next unearned cycle. Inspecting another place
+preserves progression and the classroom lock.
 Sample access keeps each entitled cycle at its authored landmark. Finishing
 the sample leads back to Home. Finishing the full map offers More Word Match.
 
@@ -70,6 +71,33 @@ effects communicate the result; colour alone does not. Non-essential motion
 respects reduced motion. Pointer, touch and keyboard use the same buttons;
 there are no drag, timing, steering or typing requirements.
 
+## Short visits and recovery
+
+`buildStationRounds` supplies the complete inventory. New practice visits
+sample up to eight boards through `buildStationVisit`. Cycle Quest retains
+the complete check. Existing interrupted boards retain their full order,
+seed, response, teaching state and progress, including when the learner
+opens an extra game. An unsupported saved version must stay untouched.
+
+The main route covers visual letter recognition, heard sounds, pictured
+sounds and printed words. Either Letter Match or Letter Find can satisfy
+the visual stop. Later combined stations cover the same route through
+Pattern, Chain, Spell and Hunt. Completed stops count toward the route.
+Extras retain their rewards. The locked check names a remaining stop.
+Previously earned stars and older four-game unlocks remain valid.
+
+A missed or supported response on the previous check can guide the next
+station and example. When the child confuses b and w, Sound Match offers
+the pair if both have been taught and Picture Sounds prioritises a matching
+initial sound when available. The check and its stars remain separate from
+these practice opportunities. A child can choose another game at any time.
+
+Home uses the same map continuation. Daily book and Arcade choices stay
+with the learner for the day while still eligible. An interrupted book
+comes first. A targeted suggestion requires confirmed printed vocabulary,
+the taught cycles and full access. When no eligible match exists Home
+offers book choice. A completed shelf does not establish a reading level.
+
 ## Curriculum and evidence
 
 - Printed phonics choices and CVC words use code taught by the selected cycle.
@@ -99,7 +127,7 @@ there are no drag, timing, steering or typing requirements.
 - New levels practise both cases of the new letters and retain earlier taught
   targets in eligible games. Cycle 2 introduces Tt/Ss and reviews Aa/Mm. Current
   targets and earlier review are interleaved early; a long bank does not push
-  new letters to the end. Letter Match asks for each case once per outing.
+  new letters to the end. Letter Match includes both cases in its inventory.
   Each letter occurs on one search grid, at most three times in either case.
 - Choices, examples, rhyme families and compound targets vary under a recorded
   run seed. The same target and activity format appears at most three times
@@ -113,8 +141,8 @@ there are no drag, timing, steering or typing requirements.
 - Cycle Quest focuses on sound and word recognition, retaining assigned targets
   plus earlier review without compulsory rhyme, compound or memory rounds.
   Cycles 1–4 revisit every taught high-frequency word and phonics target. Cycle 4
-  therefore includes all eight words and eight sounds; Word Match offers two
-  recognition opportunities per word interleaved with two short matching boards.
+  therefore includes all eight words and eight sounds. The Word Match inventory
+  offers two recognition opportunities per word and two short matching boards.
   Later cycles retain current targets and rotating earlier words. Cycles 25–27
   include sound teams and endings in Sound and Letter Match as well as letter grids.
   Cycles 16–20 follow the shared A, I, O, U and E long-vowel lessons. Vowel
@@ -205,7 +233,7 @@ choice can be independent single-letter completion, never free whole-word
 encoding. Actual hints and repeated attempts remain supported.
 Word Match adds up to six heard-CVC-to-print decisions, choosing the closest
 available taught sound/letter contrast; the existing sight-word strand remains
-separate and the outing is bounded at 33 rounds. First/middle/last coaching
+separate and the full check is bounded at 33 rounds. First/middle/last coaching
 and vocabulary feedback describe the actual task. No confirmation controls,
 new placement rules or compulsory optional wordplay are introduced.
 

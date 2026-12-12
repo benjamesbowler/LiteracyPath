@@ -37,6 +37,11 @@ export async function reviewedSiblingImageDeliveries() {
       if (asset.replaced && asset.path.startsWith("public/guided-reading/")) images.push({ path: asset.path.slice("public".length), sha256: asset.sha256 });
     }
   }
+  const sequence = await read("source-art/guided-reading-remediation/2026-12-12/sequence-repairs.json");
+  for (const {path, sha256, observation} of sequence) {
+    if (!observation?.trim()) throw Error("Missing sequence review for " + path);
+    if (path.startsWith("/guided-reading/")) images.push({path, sha256});
+  }
   if (new Set(images.map(image => image.path)).size !== images.length) throw Error("Duplicate sibling image review path");
   return images.sort((left, right) => left.path.localeCompare(right.path));
 }

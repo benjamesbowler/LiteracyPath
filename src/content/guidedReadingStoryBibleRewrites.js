@@ -46,9 +46,9 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Bob runs alone.",
       "Nan wants a running pal.",
       "Nan runs alone.",
-      "Now Bob runs with Nan.",
-      "They rest side by side.",
-      "Bob and Nan are pals!"
+      "Run with me?",
+      "Rest with me?",
+      "Run again?"
     ]
   }),
   "bob-and-nan-02-park": fictionReview({
@@ -167,10 +167,10 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     pages: [
       "Nan has a red book.",
       "Bob cannot read it yet.",
-      "Nan helps Bob.",
+      "Nan points to the first letter.",
       "Bob sounds out cat.",
-      "Bob reads one sentence.",
-      "Bob reads the cat page!",
+      "The cat naps.",
+      "Bob jumps up with the book!",
       "They practice each day.",
       "Fluff naps as they read."
     ]
@@ -348,7 +348,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     canonIds: ["MEADOW-GIGGLY"],
     storySpine: "Giggly wants the hiccups to stop before quiet time.",
     failedAttempt: "Drinking and jumping make the hiccups funnier, not better.",
-    resolution: "Slow breathing stops them.",
+    resolution: "After a quiet pause and one last hiccup, Giggly chooses another slow breath.",
     pages: [
       "Giggly has the hiccups.",
       "Hiccup! Hiccup! Hiccup!",
@@ -356,9 +356,9 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "A sip does not help.",
       "A hop does not help.",
       "Giggly takes one slow breath.",
-      "The hiccups stop.",
-      "Hic! One pops back out.",
-      "One breath. The hiccups stop again!"
+      "All quiet.",
+      "Hic!",
+      "Giggly takes one more slow breath."
     ]
   }),
   "meadow-pals-11-brave-climbs-the-hay-bale": fictionReview({
@@ -571,18 +571,18 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     canonIds: ["MEADOW-GIGGLY", "MEADOW-CLUCKY"],
     sourcePageNumbers: [1, 2, 3, 4, 5, 7, 8, 10, 11],
     storySpine: "Giggly and Clucky want to bake a tall cake for tea.",
-    failedAttempt: "Giggly's flour play leaves the first cake flat.",
+    failedAttempt: "After flour spills, the first cake comes out flat.",
     resolution: "They laugh, measure again and share the next cake.",
     pages: [
       "Clucky plans a tall cake.",
       "Clucky brings the eggs.",
       "Clucky brings the flour.",
-      "Giggly spills the flour.",
-      "Giggly stops and cleans the mess.",
+      "Oops! Giggly spills the flour.",
+      "Giggly wipes it up.",
       "The cake goes in the oven.",
-      "A flat cake comes out.",
-      "They measure and bake again.",
-      "They share the tall cake."
+      "Flat! Too little flour?",
+      "This time they measure the flour.",
+      "A slice for each!"
     ]
   }),
   "meadow-pals-24-grumpys-secret": fictionReview({
@@ -629,12 +629,12 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     progression: "Each page connects one familiar pet to the food, space, exercise or rest it needs.",
     synthesis: "Dogs, cats, fish, birds and rabbits need care that fits the animal.",
     pages: [
-      "A dog needs food, walks, and rest.",
-      "A cat needs food, play, and quiet.",
-      "A fish needs clean water and the right food.",
+      "A dog needs food and a walk. Then it needs a rest.",
+      "A cat needs food, time to play and a quiet bed.",
+      "A fish needs clean water. It needs fish food, too.",
       "A pet bird needs room to fly.",
-      "A rabbit needs hay and space to hop.",
-      "Different pets need different kinds of care."
+      "A rabbit needs hay to eat and room to hop.",
+      "A dog needs a walk. Does a fish?"
     ]
   }),
   "gr-a-27": nonfictionReview({
@@ -666,14 +666,14 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
   "gr-a-29": nonfictionReview({
     topicQuestion: "What can these parts of my body help me do?",
     progression: "The pages move from seeing, hearing and smelling to eating, speaking, holding and making.",
-    synthesis: "The useful parts belong to one whole body, and that body belongs to the child.",
+    synthesis: "The child uses both hands to build a tower, then washes them at the sink.",
     pages: [
       "My eyes help me see.",
       "My ears help me hear.",
       "My nose helps me smell.",
       "My mouth helps me eat and speak.",
-      "My hands help me hold and make things.",
-      "I wash my hands with soap and water."
+      "I use both hands to stack the blocks.",
+      "Now I wash my hands with soap and water."
     ]
   }),
   "gr-b-31": nonfictionReview({
@@ -1241,7 +1241,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
   "first-facts-a-23-my-body": nonfictionReview({
     topicQuestion: "Which body parts help one child act and sense?",
     progression: "Notice the jobs of brain, hands, stomach, feet and senses, use arms for balance, then protect skin and head for outdoor play.",
-    synthesis: "Different parts help the child act, sense and think; concrete care protects this body that belongs to the child.",
+    synthesis: "The child uses her senses, balances and gets ready for a ride with sunscreen and a helmet.",
     pages: [
       "My brain is inside my head. It helps me think.",
       "My arms and hands reach, clap, and hold.",
@@ -1250,7 +1250,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "My eyes see. My ears hear. My nose smells.",
       "I spread my arms to help me balance.",
       "I rub sunscreen on my skin.",
-      "My helmet protects my head. This body belongs to me."
+      "I fasten my helmet. I’m ready to ride."
     ]
   }),
   "first-facts-a-24-rocks-and-pebbles": nonfictionReview({
@@ -1437,24 +1437,24 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     title: "The Common Frog Life Cycle",
     topicQuestion: "How does a common frog develop and live on land and in water?",
     progression: "The pages follow frogspawn, tadpole, metamorphosis, froglet, diet, breathing, color and breeding calls.",
-    synthesis: "The ending returns calls to their specific spring breeding purpose.",
+    synthesis: "The frogs return to the pond and the next clutch of eggs can begin the cycle again.",
     pages: [
       "A common frog lives in ponds and on damp land.",
       "In spring, a female lays a clump of eggs. Soft jelly covers the eggs.",
       "Tadpoles hatch with tails and gills, but no legs.",
       "Back legs grow first. Front legs follow as the tail shrinks.",
       "Now it is a froglet. It climbs out but stays near water.",
-      "An adult frog flicks out its sticky tongue to catch a small insect.",
-      "A frog breathes with its lungs and through its moist skin.",
-      "Frogs have many skin colors. Some colors help frogs hide among leaves and plants.",
-      "In spring, males call to females beside the pond. The life cycle can begin again."
+      "The little frog grows. Soon it can flick out its sticky tongue and catch an insect.",
+      "A frog can breathe through its moist skin as well as its lungs.",
+      "Among the damp leaves, can you find the grown frogs?",
+      "In spring the males call beside the pond. Soon there may be eggs in the water again."
     ]
   }),
 
   "first-facts-level-a-01-colors": nonfictionReview({
     topicQuestion: "What colors can we see on familiar things?",
     progression: "Each page pairs one color with visible everyday objects.",
-    synthesis: "The final page gathers the named colors.",
+    synthesis: "The reader finds a pair of things that share a color.",
     pages: [
       "The ball and hat are red.",
       "The cup and bag are blue.",
@@ -1462,7 +1462,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "The frog is green.",
       "The cat and bat are black.",
       "The pig and flower are pink.",
-      "We can see many colors!"
+      "Find two things the same color."
     ]
   }),
   "first-facts-level-a-02-farm-animals": nonfictionReview({
@@ -1595,16 +1595,16 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
   }),
   "first-facts-level-a-11-at-the-farm": nonfictionReview({
     topicQuestion: "What can we notice on a farm?",
-    progression: "The sequence tours a barn, animals, plants and a working dog.",
+    progression: "A call and response introduces the pig, chick and cow. The child sees hay before the dog runs up.",
     synthesis: "The animals, their food and their places to live are found together on this farm.",
     pages: [
-      "A red barn stands tall.",
-      "A pig says oink.",
-      "A chick says peep.",
-      "A cow says moo.",
-      "This hay is food for animals.",
-      "A farm dog runs fast.",
-      "These animals live on the farm."
+      "Who lives by the red barn?",
+      "Oink! A pig.",
+      "Peep! A chick.",
+      "Moo! A cow.",
+      "The cow eats hay.",
+      "Here comes the farm dog!",
+      "Can you find four farm animals?"
     ]
   }),
   "first-facts-level-a-12-in-the-sea": nonfictionReview({

@@ -8,9 +8,9 @@ import { getRuntimeGuidedReadingBooks } from "../../src/utils/guidedReading/runt
 import { getGuidedReadingPageAudioPath, splitGuidedReadingSentences } from "../../src/utils/guidedReading/readAloudPolicy.js";
 import { matchingGuidedReadingSentenceIntervals } from "../../src/utils/guidedReading/followAlong.js";
 
-test("follow-along intervals match every pilot page, its exact text and the shipped recording", () => {
+test("follow-along intervals match every page of each timed book, its exact text and the shipped recording", () => {
   const books = getRuntimeGuidedReadingBooks();
-  assert.deepEqual(Object.keys(GUIDED_READING_SENTENCE_TIMINGS).sort(), ["next-steps-10", "small-steps-01", "small-steps-02"]);
+  assert.deepEqual(Object.keys(GUIDED_READING_SENTENCE_TIMINGS).sort(), ["bright-ideas-20", "moonwood-tales-c-35", "next-steps-10", "small-steps-01", "small-steps-02"]);
   for (const [bookId, timings] of Object.entries(GUIDED_READING_SENTENCE_TIMINGS)) {
     const book = books.find(candidate => candidate.id === bookId);
     assert.ok(book, bookId);

@@ -113,7 +113,7 @@ test("the daily mission excludes a quarantined book", () => {
     new URL("../../src/utils/dailyMission.js", import.meta.url),
     "utf8"
   );
-  assert.match(dailyMissionSource, /filterPublishedGuidedReadingBooks\(\s*\[\.\.\.GUIDED_READING_BOOK_INDEX\]/);
+  assert.match(dailyMissionSource, /filterPublishedGuidedReadingBooks\(\s*filterSample\("books",\s*\[\.\.\.GUIDED_READING_BOOK_INDEX\]\),\s*quarantinedBookIds/);
   assert.match(dailyMissionSource, /buildDailyMission\(scope, quarantinedBookIds\)/);
 
   const studentHomeSource = readFileSync(

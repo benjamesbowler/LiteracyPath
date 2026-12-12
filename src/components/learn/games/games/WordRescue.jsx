@@ -123,7 +123,7 @@ export function RiversideRescueStage({ rounds, state, isSoundEnabled }) {
         onPointerUp={() => move(0)} onPointerCancel={() => move(0)} onLostPointerCapture={() => move(0)}
         onClick={() => { if (!state.paused && !solved) setWalkX(x => Math.max(7, x - 5)); }}>←</button>
       <p className="pr-feedback" role="status" data-aw="feedback">{solved ? `${task.word}! The word matches and the bridge grows.`
-        : wrong ? `That says ${wrong}. Hear the word again and read all the letters.`
+        : wrong ? `That says ${wrong}. ${spokenCueAvailable ? "Hear the word again and read all the letters." : `Match “${task.word}”. Check every letter.`}`
           : "Choose the matching word to build a safe path for Splashy."}</p>
       <button type="button" className="pr-walk" aria-label="Walk right" disabled={state.paused || solved}
         onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); move(1); }}

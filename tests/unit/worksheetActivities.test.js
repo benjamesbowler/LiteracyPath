@@ -190,10 +190,38 @@ test('sentence models and teacher answers demonstrate capital letters at the sta
     const recipe={cycleId:cycle.id,type:'sentenceBuilder',pages:6};
     for (const record of worksheetAnswerRecords(recipe)) {
       for (const task of record.tasks) {
-        for (const answer of task.answers) assert.match(answer, /^["“]?[A-Z]/, `${cycle.id}: ${answer}`);
+        if (task.kind === 'sentence-construction') for (const answer of task.answers) assert.match(answer, /^["“]?[A-Z]/, `${cycle.id}: ${answer}`);
       }
     }
     const {html}=buildWorksheetDocument(recipe);
     assert.doesNotMatch(html, /class="ws-sentence-model">(?:<b>)?(?:he|she|this|they|each|look|put|what|when|who|does|which|why)\b/);
   }
+});
+
+
+test('page six dictates two taught words and hides all printed copies above one fold', () => {
+  const known = new Set();
+  let prompts = 0;
+  for (const cycle of cycles.filter(c => c.cycleNumber).sort((a,b) => a.cycleNumber - b.cycleNumber)) {
+    for (const word of cycle.highFrequencyWords) known.add(word.toLowerCase());
+    const recipe = {cycleId:cycle.id, type:'sentenceBuilder', pages:6};
+    const last = buildWorksheetDocument(recipe).html.split('<section class="page"').at(-1);
+    const [models, response] = last.split('<div class="ws-fold">');
+    assert.equal(worksheetAnswerRecords(recipe)[5].tasks.length, 2);
+    for (const {kind, answers} of worksheetAnswerRecords(recipe)[5].tasks) {
+      assert.equal(kind, 'sight-word-recall');
+      assert.ok(known.has(answers[0].toLowerCase()), cycle.id + ' ' + answers[0]);
+      assert.ok(models.includes('<b>' + answers[0] + '</b>'));
+      assert.ok(response.includes('data-independent-word="' + answers[0] + '"'));
+      prompts++;
+    }
+    assert.doesNotMatch(response, /ws-sentence-model|ws-chip/);
+    if (longVowelCycle(cycle.cycleNumber)) {
+      const sheet = buildWorksheetDocument({...recipe,type:'patternFluency'}).html.split('<section class="page"').at(-1);
+      const [, lines] = sheet.split('<div class="ws-fold">');
+      assert.ok(lines.includes('spelling-review'));
+      assert.doesNotMatch(lines, /ws-chip|ws-model|ws-wordstrip/);
+    }
+  }
+  assert.equal(prompts,54);
 });

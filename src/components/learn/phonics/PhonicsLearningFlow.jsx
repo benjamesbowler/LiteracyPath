@@ -25,7 +25,7 @@ export function PhonicsLearningFlow({ letter, initialStep = 1, onBack, onComplet
     if (saved?.recoveryIssue) return { ...saved, round: progress.nextRound, step: 1, evidence: [], seed: "held", reviewLetters: [] };
     if (saved && (saved.round === progress.nextRound || progress.complete || saved.completion)
       && (saved.evidence.length === saved.step - 1 || saved.step === "celebration" && saved.completion)) return saved;
-    return { round: progress.nextRound, step: initialStep, evidence: [], seed: newSeed(), reviewLetters };
+    return { round: progress.nextRound, step: initialStep, evidence: [], seed: newSeed(), reviewSchedule: 2, reviewLetters };
   });
   const { round, step: currentStep } = session;
   const committed = useRef(false);
@@ -34,7 +34,7 @@ export function PhonicsLearningFlow({ letter, initialStep = 1, onBack, onComplet
   const { complete, saveFailed, retrySave, resetCompletion, retainedCompletion } = usePhonicsCompletion(saveRound, session.completion || null);
   const roundPlan = LETTER_PRACTICE_ROUNDS[round - 1];
   const traceLesson = useMemo(() => lesson && getLetterPracticeTraceLesson(lesson, round), [lesson, round]);
-  const questions = useMemo(() => buildLetterPracticeQuestions({ letter, round, step: currentStep, seed: session.seed, reviewLetters: session.reviewLetters }), [letter, round, currentStep, session.seed, session.reviewLetters]);
+  const questions = useMemo(() => buildLetterPracticeQuestions({ letter, round, step: currentStep, seed: session.seed, reviewSchedule: session.reviewSchedule ?? 1, reviewLetters: session.reviewLetters }), [letter, round, currentStep, session.seed, session.reviewSchedule, session.reviewLetters]);
 
   useEffect(() => { if (!lesson) onBack(); }, [lesson, onBack]);
   useEffect(() => {
@@ -63,7 +63,7 @@ export function PhonicsLearningFlow({ letter, initialStep = 1, onBack, onComplet
     if (saveFailed) return;
     resetCompletion();
     committed.current = false;
-    updateSession({ round: nextRound, step: 1, evidence: [], seed: newSeed(), reviewLetters });
+    updateSession({ round: nextRound, step: 1, evidence: [], seed: newSeed(), reviewSchedule: 2, reviewLetters });
   }, [resetCompletion, saveFailed, reviewLetters, updateSession]);
 
   if (!lesson) return null;

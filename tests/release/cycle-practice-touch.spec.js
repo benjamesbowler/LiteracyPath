@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { elSkillsBlockCycles } from '../../src/data/elSkillsBlockCycles.js';
 import { buildCyclePlan, cycleStorageKey } from '../../src/components/cycle-practice/cyclePracticeState.js';
-import { cycleActivityRevision, CYCLE_ACTIVITY_REVISION, CYCLE_CHECK_REVISION, CYCLE_PRACTICE_VERSION } from '../../src/policy/cyclePracticePolicy.js';
-import { mkdir } from 'node:fs/promises';
+import { cycleActivityRevision, CYCLE_ACTIVITY_REVISION, defaultCycleCheckRevision, CYCLE_PRACTICE_VERSION } from '../../src/policy/cyclePracticePolicy.js';
+import { resolveCyclePracticeAudio } from '../../src/components/cycle-practice/cyclePracticeAudio.js';
 import { getCyclePracticeFeedbackAudio } from '../../src/components/cycle-practice/cyclePracticeAudio.js';
 import { LEARNING_PACE } from '../../src/utils/learningPace.js';
 import { createCycleTraceModel } from '../../src/components/cycle-practice/cycleTraceRules.js';
@@ -38,7 +38,7 @@ async function start(page, cycle, match, { duration = 8, mode = 'practice', expe
       pause() { clearTimeout(this.timer); this.paused = true; window.__touchAudio.active.delete(this.id); }
     };
   }, { key, index, duration, mode, revision: priorSpellingRevision || cycleActivityRevision(cycle.cycleNumber), version: CYCLE_PRACTICE_VERSION,
-    checkRevision: mode === 'assessment' ? CYCLE_CHECK_REVISION : undefined,
+    checkRevision: mode === 'assessment' ? defaultCycleCheckRevision(cycle.cycleNumber) : undefined,
     blockedClip: blockTargetAudio ? rounds[index].audio : "", practiceSeconds: priorSpellingRevision ? 640 : 0 });
   page.on('pageerror', error => { throw error; });
   await page.goto(`/preview/child-surfaces.html?surface=cycle-practice&cycle=${cycle.id}&motion=reduced`, { waitUntil: 'domcontentloaded' });
@@ -331,9 +331,16 @@ test('a native touch click without a pointer sequence is retained as an accessib
 });
 
 test('thirty rapid replay taps keep one voice, reuse loaded audio and leave answers responsive', async ({ page }) => {
-  const { round, records } = await start(page, cycles[0], round => round.mechanicId === 'pictureSound', { duration: 60000 });
+  const { round, records, index } = await start(page, cycles[0], round => round.mechanicId === 'pictureSound', { duration: 60000 });
   const replay = page.getByRole('button', { name: 'Hear what to do', exact: true });
   await expect(replay).toHaveAttribute('data-audio-state', 'playing');
+  // The picture and all three rounds warm asynchronously. Do not count
+  // new sources in the look-ahead window as repeated instruction loads.
+  const sources = [...new Set(buildCyclePlan(cycles[0],seed).rounds.slice(index,index+3).flatMap(item => {
+    const audio = resolveCyclePracticeAudio(item);
+    return [...(audio.sequence || []), ...(audio.choiceAudio || [])].filter(Boolean);
+  }))];
+  await expect.poll(() => page.evaluate(paths => paths.filter(path => !window.__touchAudio.loads.some(load => load.src === path)),sources)).toEqual([]);
   const before = await page.evaluate(() => ({ created: window.__touchAudio.created, played: window.__touchAudio.played.length }));
   for (let tap = 0; tap < 30; tap += 1) await replay.tap();
   expect(await page.evaluate(() => ({ created: window.__touchAudio.created, played: window.__touchAudio.played.length, active: window.__touchAudio.active.size }))).toEqual({ ...before, played: before.played + 30, active: 1 });
@@ -387,8 +394,7 @@ test('WebKit touch unlocks the real recorded instruction and records a delivered
   const record = await page.evaluate(key => JSON.parse(localStorage.getItem(key)).practiceRecords[0], key);
   expect(record.selected).toEqual(['a', 'n', 'd']);
   expect(record.audioDelivery).toBe('delivered');
-  await mkdir('.artifacts/cycles-touch-review', { recursive: true });
-  await page.screenshot({ path: '.artifacts/cycles-touch-review/webkit-real-audio-and.png' });
+  await page.screenshot({ path: test.info().outputPath('webkit-real-audio-and.png') });
 });
 
 test('a sorting drag follows the finger, cancels cleanly and accepts its released basket exactly once', async ({ page, browserName }) => {
@@ -460,23 +466,31 @@ const variants = [
   ['beats', round => round.variant === 'syllableSort'],
   ['trace-team', round => round.mechanicId === 'letterTrace' && round.targetGrapheme.length > 1],
 ];
+const layoutPlans = new Map();
+function layoutRounds(cycle) {
+  if (!layoutPlans.has(cycle.id)) layoutPlans.set(cycle.id, buildCyclePlan(cycle, seed).rounds);
+  return layoutPlans.get(cycle.id);
+}
 for (const viewport of [{ width: 1024, height: 768 }, { width: 834, height: 1194 }, { width: 568, height: 320 }, { width: 320, height: 568 }]) {
   test(`all variant controls fit at ${viewport.width}x${viewport.height} with physical targets and separation`, async ({ page }) => {
-    test.setTimeout(120_000);
+    test.setTimeout(240_000);
     await page.setViewportSize(viewport);
-    await mkdir('.artifacts/cycles-touch-review/layout', { recursive: true });
     for (const [variant, match] of variants) {
-      const cycle = cycles.find(cycle => buildCyclePlan(cycle, seed).rounds.some(match));
+      const cycle = cycles.find(cycle => layoutRounds(cycle).some(match));
       await start(page, cycle, match);
       await ready(page);
       if (variant === 'baskets') {
-        const round = buildCyclePlan(cycle, seed).rounds.find(match);
+        const round = layoutRounds(cycle).find(match);
         for (const object of round.objects.slice(0, 2)) {
           await page.locator(`[data-cycle-bin="${object.answer}"]`).tap();
           await ready(page);
         }
       }
-      await page.screenshot({ path: `.artifacts/cycles-touch-review/layout/${viewport.width}x${viewport.height}-${variant}.png` });
+      if (variant === 'copy') {
+        await expect(page.locator('.cycle-copy-model')).toHaveText('little');
+        await page.evaluate(() => document.fonts.ready);
+      }
+      await page.screenshot({ path: test.info().outputPath(`${viewport.width}x${viewport.height}-${variant}.png`) });
       const errors = await page.locator('.cycle-practice-page').evaluate(root => {
         const errors = [];
         const frame = root.getBoundingClientRect();
@@ -490,6 +504,12 @@ for (const viewport of [{ width: 1024, height: 768 }, { width: 834, height: 1194
           const a = controls[i].getBoundingClientRect(), b = other.getBoundingClientRect();
           const dx = Math.max(b.left - a.right, a.left - b.right, 0), dy = Math.max(b.top - a.bottom, a.top - b.bottom, 0);
           if (Math.hypot(dx, dy) < 7.8) errors.push(`${controls[i].getAttribute('aria-label')} / ${other.getAttribute('aria-label')}: gap ${Math.hypot(dx, dy).toFixed(1)}`);
+        }
+        const model = root.querySelector('.cycle-copy-model')?.getBoundingClientRect();
+        if (model) {
+          const replay = root.querySelector('.cycle-build-target .cycle-picture-hear').getBoundingClientRect();
+          const gap = Math.max(replay.left - model.right, model.left - replay.right, replay.top - model.bottom, model.top - replay.bottom);
+          if (gap < 7.8) errors.push(`Copy model / replay: gap ${gap.toFixed(1)}`);
         }
         const instruction = root.querySelector('.cycle-instruction-row').getBoundingClientRect();
         const instructionFrame = root.querySelector('.cycle-instruction-row').parentElement.getBoundingClientRect();

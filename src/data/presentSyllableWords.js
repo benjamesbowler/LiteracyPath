@@ -16,13 +16,13 @@ const wordsByBeatCount = [
   ],
   [
     "apple", "rabbit", "pencil", "window", "monkey", "igloo", "rainbow",
-    "birthday", "basket", "puppy", "lemon", "orange", "kiwi", "tiger", "zebra",
+    "basket", "puppy", "lemon", "orange", "kiwi", "tiger", "zebra",
     "mountain", "picnic", "elbow", "magnet", "table", "backpack", "toothbrush",
     "baseball", "football", "snowman", "playground", "kitchen", "kitten", "pizza",
     "carrot", "ladder", "hammer", "scooter", "dolphin", "turtle", "penguin",
     "reindeer", "guitar", "necklace", "jacket", "garden", "rocket",
     "candle", "daisy", "engine", "kettle", "mirror", "napkin", "pumpkin", "ruler",
-    "yellow", "zipper", "zero", "goggles", "hairbrush", "lighthouse", "mushroom",
+    "zipper", "zero", "goggles", "hairbrush", "lighthouse", "mushroom",
     "notebook", "paintbrush", "pretzel", "raccoon", "sandwich", "sailboat", "suitcase"
   ],
   [

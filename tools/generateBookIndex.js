@@ -4,6 +4,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { auditDecodableBook } from "../src/utils/guidedReading/decodableScope.js";
 import { checkRegisteredWorldDiscoveryCohorts } from "./registerWorldDiscoveryCohorts.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -14,7 +15,7 @@ const { getRuntimeGuidedReadingBooks } = await import(path.join(root, "src/utils
 const { getGuidedReadingBookMetadata } = await import(path.join(root, "src/data/guidedReadingBookMetadata.js"));
 const { GUIDED_READING_LEVEL_REVIEWS } = await import(path.join(root, "src/data/guidedReadingLevelReviews.js"));
 const { GUIDED_READING_TEXT_ANALYSIS } = await import(path.join(root, "src/data/generated/guidedReadingTextAnalysis.generated.js"));
-const { computeBookTextMetrics, fingerprintBookReadingText } = await import(path.join(root, "src/utils/guidedReading/textMetrics.js"));
+const { computeBookTextMetrics, fingerprintBookReadingText, tokenizeReadingText } = await import(path.join(root, "src/utils/guidedReading/textMetrics.js"));
 
 // Retain the reviewed active page subset without importing full manuscripts on
 // home/report screens. A retired illustration removes its page from the reader.
@@ -24,6 +25,22 @@ function reviewedPageMedia(book) {
   while (prefix && !paths.every(image => image.startsWith(prefix))) prefix = prefix.slice(0, -1);
   prefix = prefix.slice(0, prefix.lastIndexOf("/") + 1);
   return { prefix, pages: book.pages.map(page => [page.pageNumber, (page.image || "").slice(prefix.length)]) };
+}
+
+// Home can suggest a reviewed practice word without importing the page
+// manuscripts. A title-only occurrence cannot support a page task.
+function reviewedPractice(book) {
+  if (book.readingMode !== "decodable") return {};
+  const audit = auditDecodableBook(book);
+  if (!audit.valid) throw new Error(`${book.id}: ${audit.failures.join(" ")}`);
+  const print = new Set(book.pages.flatMap(page => tokenizeReadingText(page.text.toLowerCase())));
+  const practiceWords = [...new Set(book.decodableScope.practiceWords
+    .map(word => word.toLowerCase()).filter(word => print.has(word)))];
+  return {
+    practiceWords,
+    afterCycle: audit.afterCycle,
+    additionalPrerequisites: book.decodableScope.additionalPrerequisites || []
+  };
 }
 
 const index = getRuntimeGuidedReadingBooks().map(book => {
@@ -56,6 +73,7 @@ const index = getRuntimeGuidedReadingBooks().map(book => {
     pageCount: metrics.pageCount,
     wordCount: metrics.wordCount,
     reviewedPageMedia: reviewedPageMedia(book),
+    ...reviewedPractice(book),
     readingBandProfile: book.readingBandProfile || metadata?.readingBandProfile,
     readingMode: book.readingMode || metadata?.readingMode,
     ...(book.collection ? { collection: book.collection } : {})

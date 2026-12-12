@@ -44,3 +44,15 @@
 /* Keep the full two-line instruction and hint within the same physical cue
    reserve; short-screen word faces must retain their clear water lane. */
 @media(max-height:420px){.rr-cue h2{margin:1px 0}.rr-cue small{margin-top:0}}
+
+.rr-stage .rr-list-toggle, .rr-fish-list button {
+  min-height:56px; min-width:72px; color:#18263e; font:inherit; font-weight:700;
+  background:#fffced; border:2px solid #3454c8; border-radius:14px;
+}
+.rr-list-toggle { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); z-index:6; }
+.rr-fish-list {
+  position:absolute; left:10%; right:10%; bottom:76px; max-height:48%; z-index:6;
+  display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:8px;
+  overflow:auto; border-radius:16px; background:#edf4ff;
+}
+@media(max-width:420px){.rr-list-toggle{left:55%;}}

@@ -441,15 +441,19 @@ function startGame(THREE, mount, opts) {
     const targetPanel = hud.querySelector('[data-sr-panel="target"]');
     const statusPanel = hud.querySelector('[data-sr-panel="status"]');
     const compact = width() < 640 || height() < 420;
+    const short = height() <= 420 && width() >= 520;
+    hud.dataset.short = String(short);
     if (targetPanel) {
       // The broad held-steering regions start below shared chrome. Teaching
       // replay is above them so a Hear press cannot become a lane response.
       targetPanel.style.zIndex = "3";
-      targetPanel.style.top = "88px";
-      targetPanel.style.left = compact ? "10px" : "16px";
-      targetPanel.style.right = compact ? "10px" : "";
-      targetPanel.style.gap = compact ? "9px" : "12px";
-      targetPanel.style.padding = compact ? "7px 12px 7px 7px" : "8px 14px 8px 8px";
+      targetPanel.style.top = short ? "6px" : "88px";
+      targetPanel.style.left = short ? "124px" : compact ? "10px" : "16px";
+      targetPanel.style.right = short ? "198px" : compact ? "10px" : "";
+      el("map").style.display = short ? "none" : "";
+      el("mission").style.fontSize = short ? ".68rem" : ".72rem";
+      targetPanel.style.gap = short ? "4px" : compact ? "9px" : "12px";
+      targetPanel.style.padding = short ? "2px 9px 2px 2px" : compact ? "7px 12px 7px 7px" : "8px 14px 8px 8px";
     }
     if (statusPanel) {
       statusPanel.style.zIndex = "3";
@@ -462,7 +466,13 @@ function startGame(THREE, mount, opts) {
       statusPanel.style.textAlign = compact ? "center" : "right";
       for(const key of ["timer","shield","speed"]) el(key).style.display=compact?"none":"";
       el("checkpoint").style.fontSize=compact?".6rem":".72rem";
-      el("banner").style.bottom=compact?"94px":"20px";
+      // Keep feedback on the dashboard. No text across approaching gates.
+      Object.assign(el("banner").style, {
+        bottom: compact ? "16px" : "20px",
+        zIndex: "4", fontSize:compact ? ".9rem" : "",
+        left:compact ? "96px" : "100px", right:compact ? "96px" : "100px",
+        minHeight:compact ? "54px" : "", alignContent:"center"
+      });
     }
   }
   layoutHud();
@@ -1223,7 +1233,12 @@ function startGame(THREE, mount, opts) {
       running = !paused;
       if(!sessionStarted){sessionStarted=true;opts.onSessionStart?.();}
       pausedFrameRendered = false;
-      showBanner(`Track ${levelIdx + 1} — steer to choose a word`);
+      if (hud.dataset.short !== "true") showBanner(`Track ${levelIdx + 1} — steer to choose a word`);
+      else {
+        bannerT = 0;
+        el("banner").textContent = "";
+        el("banner").style.opacity = "0";
+      }
       saveCurrentRace();
     });
 

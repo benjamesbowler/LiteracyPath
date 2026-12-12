@@ -42,3 +42,13 @@
  .lg-game-player[data-authored-art] .word-bridge-world [data-wb=target]>div{width:28px!important;font-size:1rem!important}
  .lg-game-player[data-authored-art] .word-bridge-world [data-wb-panel=status]{top:80px!important;left:8px!important;right:auto!important}
 }
+
+.word-bridge-world [data-wb="action"][data-first-pick="true"] {
+  outline: 3px solid #fff; outline-offset: 2px;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .word-bridge-world [data-wb="action"][data-first-pick="true"] {
+    animation: bridge-first-pick .8s ease-in-out 3;
+  }
+  @keyframes bridge-first-pick { 50% { transform: translateY(-6px); } }
+}

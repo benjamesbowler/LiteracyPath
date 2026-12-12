@@ -6,7 +6,7 @@ export const appVisualAssetReview = {
   "reviewedBy": "codex-direct-visual-audit",
   "status": "complete",
   "scope": {
-    "imageCount": 12793,
+    "imageCount": 12862,
     "sources": [
       "runtime-media-registry",
       "source-literals",
@@ -14,7 +14,7 @@ export const appVisualAssetReview = {
     ],
     "method": "Every displayable inventory path inspected in indexed full-aspect sheets; all book pages and covers compared in ordered sequences; flagged images opened natively. All repaired bytes checked against final visual receipts, all shared card derivatives independently re-reviewed. Retained held sources have separately verified current non-display purposes; no pixel approval.",
     "heldSourceCount": 458,
-    "directlyReviewedImageCount": 12335
+    "directlyReviewedImageCount": 12404
   },
   "assets": [
     {
@@ -7632,16 +7632,28 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-10-29"
     },
     {
-      "path": "/guided-reading/next-steps/book-18/page-01.webp",
-      "sha256": "0081213bf7704fa245700f566541c096b23158b6552e10984996861cf00109f4",
+      "path": "/guided-reading/next-steps/book-18/page-01.eaf96714673a.webp",
+      "sha256": "eaf96714673aeddf77efbe3b1661ecde526bd77daca422d8054e48b8348c562b",
       "status": "approved",
-      "reviewedAt": "2026-10-29"
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/guided-reading/next-steps/book-18/page-01.webp",
+      "sha256": "eaf96714673aeddf77efbe3b1661ecde526bd77daca422d8054e48b8348c562b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/guided-reading/next-steps/book-18/page-02.a4820ed047b8.webp",
+      "sha256": "a4820ed047b8e291619d58b8e4f416cf2373691005e72bb59b4bf12566ea6f6b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/next-steps/book-18/page-02.webp",
-      "sha256": "6a4181b32959c5995e61473a15b4858af947b1af7dd50587d0a81a1325d793ae",
+      "sha256": "a4820ed047b8e291619d58b8e4f416cf2373691005e72bb59b4bf12566ea6f6b",
       "status": "approved",
-      "reviewedAt": "2026-10-29"
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/next-steps/book-18/page-03.webp",
@@ -9592,9 +9604,16 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-10-30"
     },
     {
+      "path": "/guided-reading/nonfiction/first-facts/book-07/page-002.743f6e1ab36a.webp",
+      "sha256": "743f6e1ab36a69fbf21618754250b3722540872ed410e16b29ceda788cb41020",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/guided-reading/nonfiction/first-facts/book-07/page-002.webp",
-      "sha256": "d36b8add56b65d3c5646ba89c096d94777f2a7ad7ad7ca24aad948390654ef7b",
-      "status": "approved"
+      "sha256": "743f6e1ab36a69fbf21618754250b3722540872ed410e16b29ceda788cb41020",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/nonfiction/first-facts/book-07/page-003.webp",
@@ -9961,10 +9980,16 @@ export const appVisualAssetReview = {
       "status": "approved"
     },
     {
-      "path": "/guided-reading/nonfiction/first-facts/book-14/page-006.webp",
-      "sha256": "7740a220ae4803f9ea534b1e5b3f091d22c19a17f152f9d339e3343cff4ff03a",
+      "path": "/guided-reading/nonfiction/first-facts/book-14/page-006.fc82d969719a.webp",
+      "sha256": "fc82d969719a66f576d976d07303d06e0f0e8f56bb977c3924465179396e0024",
       "status": "approved",
-      "reviewedAt": "2026-10-30"
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/guided-reading/nonfiction/first-facts/book-14/page-006.webp",
+      "sha256": "fc82d969719a66f576d976d07303d06e0f0e8f56bb977c3924465179396e0024",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/nonfiction/first-facts/book-14/page-007.webp",
@@ -10042,9 +10067,16 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-10-30"
     },
     {
+      "path": "/guided-reading/nonfiction/first-facts/book-16/page-004.acacaf219ef3.webp",
+      "sha256": "acacaf219ef334352647d2f942ebfa92a59254aa27c32e7883ea991fee3b5b58",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/guided-reading/nonfiction/first-facts/book-16/page-004.webp",
-      "sha256": "762bf1af5df63933931962d9bf10c8a8b481e06d6f699685fcdcdd532c03be48",
-      "status": "approved"
+      "sha256": "acacaf219ef334352647d2f942ebfa92a59254aa27c32e7883ea991fee3b5b58",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/nonfiction/first-facts/book-16/page-005.webp",
@@ -13211,10 +13243,16 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-01"
     },
     {
-      "path": "/guided-reading/series/aiden-and-betty/book-05/page-006.webp",
-      "sha256": "2cdb64a5b0c57b7c86f213b5b1ef5379fa5af7d4314da7a6a223ce74cef3c230",
+      "path": "/guided-reading/series/aiden-and-betty/book-05/page-006.1d15a9014fdb.webp",
+      "sha256": "1d15a9014fdba49f1b59ef183e15305cbd38be8a298dd2c70153c978c3f7928d",
       "status": "approved",
-      "reviewedAt": "2026-11-01"
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/guided-reading/series/aiden-and-betty/book-05/page-006.webp",
+      "sha256": "1d15a9014fdba49f1b59ef183e15305cbd38be8a298dd2c70153c978c3f7928d",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/series/aiden-and-betty/book-05/page-007.webp",
@@ -15020,10 +15058,16 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-10-30"
     },
     {
-      "path": "/guided-reading/series/dino-pals/book-15/page-007.webp",
-      "sha256": "2361ed845b534c687dbe9faf835d08b23cf4bc2f86b39edc9662c0800ce7d0b0",
+      "path": "/guided-reading/series/dino-pals/book-15/page-007.35d64a4a0e9b.webp",
+      "sha256": "35d64a4a0e9b0d654a89458e18e1d03fa35c9a81d041ad6f9e964d52ddee7410",
       "status": "approved",
-      "reviewedAt": "2026-10-30"
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/guided-reading/series/dino-pals/book-15/page-007.webp",
+      "sha256": "35d64a4a0e9b0d654a89458e18e1d03fa35c9a81d041ad6f9e964d52ddee7410",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/series/dino-pals/book-15/page-008.webp",
@@ -23297,10 +23341,16 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-10-30"
     },
     {
-      "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-08.webp",
-      "sha256": "8e5e3e4b0285768fa99f658642723ac1736176b62a65df94ec06a0cb82513a46",
+      "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-08.bebbf9cd406e.webp",
+      "sha256": "bebbf9cd406e22c8b25471e386aed1e164fbfc8b220030a515b1d7238c0ca705",
       "status": "approved",
-      "reviewedAt": "2026-10-30"
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-08.webp",
+      "sha256": "bebbf9cd406e22c8b25471e386aed1e164fbfc8b220030a515b1d7238c0ca705",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/willow-street/the-puddle-plan/cover.webp",
@@ -23801,10 +23851,16 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-07"
     },
     {
-      "path": "/guided-reading/world-discovery/a-06/page-02.webp",
-      "sha256": "9520212b0a32e7ba28eaaa2e577127229b82a8652b0c8076e7ca5b1fc2699cdb",
+      "path": "/guided-reading/world-discovery/a-06/page-02.28367dd48f9c.webp",
+      "sha256": "28367dd48f9c4fe242ae08c4074deeec8b0c5962bb06c71f191d074e0570c9b5",
       "status": "approved",
-      "reviewedAt": "2026-11-07"
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/guided-reading/world-discovery/a-06/page-02.webp",
+      "sha256": "28367dd48f9c4fe242ae08c4074deeec8b0c5962bb06c71f191d074e0570c9b5",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/world-discovery/a-06/page-03.webp",
@@ -23813,10 +23869,16 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-07"
     },
     {
-      "path": "/guided-reading/world-discovery/a-06/page-04.webp",
-      "sha256": "3fe90be095675de68530f7e0828be1585cc91bb172548f0d6da099c0ce3c39b8",
+      "path": "/guided-reading/world-discovery/a-06/page-04.3a1a5c7d43b1.webp",
+      "sha256": "3a1a5c7d43b1e431b3ff72ba59c6745e6c0a4fcb9f7ce27a2cd835961bc8e39f",
       "status": "approved",
-      "reviewedAt": "2026-11-07"
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/guided-reading/world-discovery/a-06/page-04.webp",
+      "sha256": "3a1a5c7d43b1e431b3ff72ba59c6745e6c0a4fcb9f7ce27a2cd835961bc8e39f",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/world-discovery/a-06/page-05.webp",
@@ -23831,10 +23893,16 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-07"
     },
     {
-      "path": "/guided-reading/world-discovery/a-06/page-07.webp",
-      "sha256": "f0293a283be2f6ef2a933827235a448aa35c4d50db6d181ddbe4e4c99604517c",
+      "path": "/guided-reading/world-discovery/a-06/page-07.a13c53288721.webp",
+      "sha256": "a13c532887214e893737b7d967a816b2ea9853c3eb10c9887b76557bd7fc430e",
       "status": "approved",
-      "reviewedAt": "2026-11-07"
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/guided-reading/world-discovery/a-06/page-07.webp",
+      "sha256": "a13c532887214e893737b7d967a816b2ea9853c3eb10c9887b76557bd7fc430e",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/world-discovery/a-06/page-08.webp",
@@ -24353,22 +24421,40 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-07"
     },
     {
-      "path": "/guided-reading/world-discovery/a-16/page-04.webp",
-      "sha256": "5511fa236a6d4779ae1121b679934a56971503b070dede26cc6a6705d938c17d",
+      "path": "/guided-reading/world-discovery/a-16/page-04.5ce93310598f.webp",
+      "sha256": "5ce93310598f97cf1414f381b30a4c2fdd858a5ae384fdf44a42a96af1a2ccb9",
       "status": "approved",
-      "reviewedAt": "2026-11-07"
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/guided-reading/world-discovery/a-16/page-04.webp",
+      "sha256": "5ce93310598f97cf1414f381b30a4c2fdd858a5ae384fdf44a42a96af1a2ccb9",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/guided-reading/world-discovery/a-16/page-05.e9af150d41f0.webp",
+      "sha256": "e9af150d41f0e57ec20bc3cef71dbe2be361bd72365f20d22788e230358cd7f9",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/world-discovery/a-16/page-05.webp",
-      "sha256": "739330b60d2bff629c18949b191f100b9c6c2d93c9a0d595dcbc284a3d98d2b1",
+      "sha256": "e9af150d41f0e57ec20bc3cef71dbe2be361bd72365f20d22788e230358cd7f9",
       "status": "approved",
-      "reviewedAt": "2026-11-07"
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/guided-reading/world-discovery/a-16/page-06.b6f8b91e00e9.webp",
+      "sha256": "b6f8b91e00e9647d7c3d37c22d952639d585e89b727c5eaf8c79096ae5bba13e",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/world-discovery/a-16/page-06.webp",
-      "sha256": "743d5d3f6e8ff7aa9c701425144ef5111be3f6edb6f089388a58b2a9a7b7a579",
+      "sha256": "b6f8b91e00e9647d7c3d37c22d952639d585e89b727c5eaf8c79096ae5bba13e",
       "status": "approved",
-      "reviewedAt": "2026-11-07"
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/world-discovery/a-16/page-07.webp",
@@ -27719,10 +27805,16 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-07"
     },
     {
-      "path": "/guided-reading/world-discovery/c-17/page-06.webp",
-      "sha256": "69fe379061c9e0434d14df9e55519f922279633ba5e02c6a4a9c66e364432b31",
+      "path": "/guided-reading/world-discovery/c-17/page-06.8ea543c104ef.webp",
+      "sha256": "8ea543c104ef350a050cbae6c19c524101cd3a6e7f281bc9995f00fcfeee184f",
       "status": "approved",
-      "reviewedAt": "2026-11-07"
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/guided-reading/world-discovery/c-17/page-06.webp",
+      "sha256": "8ea543c104ef350a050cbae6c19c524101cd3a6e7f281bc9995f00fcfeee184f",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/world-discovery/c-17/page-07.webp",
@@ -46574,10 +46666,22 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-05"
     },
     {
+      "path": "/images/comprehension/cycle-shorts/cycle-short-14-color.webp",
+      "sha256": "df5ad8a005fe99851b7e42d826a2b9b52878077b04c62278eb066aa690ede2ed",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/images/comprehension/cycle-shorts/cycle-short-15.webp",
       "sha256": "bab7b053f6742baa0dd55cf9d20ca0b5c2022b10f18a424397d7f55e032bdcaf",
       "status": "approved",
       "reviewedAt": "2026-11-05"
+    },
+    {
+      "path": "/images/comprehension/cycle-shorts/cycle-short-16-color.webp",
+      "sha256": "4c56a9551146be857fecdf5673d8f376b3cd35232bbcab00c9e2a600082546b7",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/images/comprehension/cycle-shorts/cycle-short-16.webp",
@@ -46586,10 +46690,22 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-05"
     },
     {
+      "path": "/images/comprehension/cycle-shorts/cycle-short-17-color.webp",
+      "sha256": "72bc22cd7acf9584582b2b5772836996df64d8e3fe2cf1f1253b3c22fc2bee00",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/images/comprehension/cycle-shorts/cycle-short-17.webp",
       "sha256": "7d0fdf0c990258e3d86b0f10c282252de258cc0526a0c45187513578205ccbc0",
       "status": "approved",
       "reviewedAt": "2026-11-05"
+    },
+    {
+      "path": "/images/comprehension/cycle-shorts/cycle-short-18-color.webp",
+      "sha256": "a4e221e4237c63d4ffe0a5a4d17a59b68372041acd2313e469eeb52cbada5f4a",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/images/comprehension/cycle-shorts/cycle-short-18.webp",
@@ -46598,10 +46714,22 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-05"
     },
     {
+      "path": "/images/comprehension/cycle-shorts/cycle-short-19-color.webp",
+      "sha256": "2fededde066ad0b0d17dbae2a166388514b63a5367f82dbff5620a4ec0c9e0d7",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/images/comprehension/cycle-shorts/cycle-short-2.webp",
       "sha256": "c51c4e6d04f4c1aa2d48a86d714f2ba27134c73f5dae151e8ddf3b4c60ebd9b1",
       "status": "approved",
       "reviewedAt": "2026-11-05"
+    },
+    {
+      "path": "/images/comprehension/cycle-shorts/cycle-short-20-color.webp",
+      "sha256": "84989a05ecf90d97595f8ac477dfbc5f0cdc6e60743b1435c3962156fa1bb761",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/images/comprehension/cycle-shorts/cycle-short-21.webp",
@@ -46616,10 +46744,28 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-05"
     },
     {
+      "path": "/images/comprehension/cycle-shorts/cycle-short-23-color.webp",
+      "sha256": "1fc2e19e7364d4ab459dc12866bf4359f913c6ab3449997a7d6e73b4be8a1965",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/images/comprehension/cycle-shorts/cycle-short-24-branch.webp",
+      "sha256": "39cd016d158a6d11b07557c80a5bf456d8f79eacc748a8164a59ddec979e8afa",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/images/comprehension/cycle-shorts/cycle-short-24.webp",
       "sha256": "cef623ae93f161fdc8d1568811495164fe55caebfd37e2fbd86b818e7182eb06",
       "status": "approved",
       "reviewedAt": "2026-11-05"
+    },
+    {
+      "path": "/images/comprehension/cycle-shorts/cycle-short-25-color.webp",
+      "sha256": "d846e35965d9d0b02ba8457b80e1d2eb3bb6c266c7a0e21d288247335697584c",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/images/comprehension/cycle-shorts/cycle-short-26.webp",
@@ -48861,6 +49007,12 @@ export const appVisualAssetReview = {
       "sha256": "b71dd6f2beb90334b28adba27cbf671b6faa4a1eef15032cd6b5f67ab78f9c7f",
       "status": "approved",
       "reviewedAt": "2026-11-01"
+    },
+    {
+      "path": "/images/navigation/ui/skills-icon.webp",
+      "sha256": "fdca0a2b9fd6ef553b2e5adb5c2f63347e89be7fb108c17fac5296a3301bffb6",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/images/navigation/ui/sounds-icon.webp",
@@ -67801,9 +67953,9 @@ export const appVisualAssetReview = {
     },
     {
       "path": "/images/story-quests/sam-pam/page-03.webp",
-      "sha256": "b1801bba555a2e05a736f50e1fa63920f41882195754f6046635e84577de0440",
+      "sha256": "7a4b0e3cd006d55cf04bf0095ef8ead20aa65f237fab1f389cf6f31fecf63aff",
       "status": "approved",
-      "reviewedAt": "2026-11-01"
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/images/story-quests/sam-pam/page-04.webp",
@@ -68129,6 +68281,12 @@ export const appVisualAssetReview = {
       "status": "approved"
     },
     {
+      "path": "/media/initial-sounds/images/b/bicycle.webp",
+      "sha256": "544ab2e60740bf9c9b3c02f613fe3fc19a82e4e997c5469326817ae1389d312b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/media/initial-sounds/images/b/broccoli.webp",
       "sha256": "a50fc1e61928770aafc79019e71127f157d4c03cb7169aa9125cec250fd237e1",
       "status": "approved"
@@ -68195,6 +68353,12 @@ export const appVisualAssetReview = {
       "sha256": "aac5c1de53f86ae3f8e244500e9d58ec98f97bdfacf31992c6d2b29d49091401",
       "status": "approved",
       "reviewedAt": "2026-11-01"
+    },
+    {
+      "path": "/media/initial-sounds/images/c/cucumber.webp",
+      "sha256": "82f224b91d597f2fdccb563c3d506661f4f8178bbf51b4ad8f7282c3b3e3d983",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/media/initial-sounds/images/d/daisy.webp",
@@ -68295,6 +68459,12 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-01"
     },
     {
+      "path": "/media/initial-sounds/images/f/flamingo.webp",
+      "sha256": "548c9166822076b89d8043466b25de16b398462e63486c4fcf76a76903f59ed9",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/media/initial-sounds/images/f/flashlight.webp",
       "sha256": "202bc752a3519385aa27aa9f77044b330852d25e88eaa4cb447e97d3fbb7c1b0",
       "status": "approved"
@@ -68323,6 +68493,12 @@ export const appVisualAssetReview = {
       "path": "/media/initial-sounds/images/f/frog.webp",
       "sha256": "1a93896d5ae83a53584b0401a1ba7f2ddc138e1ac22416abe80a2ae4358e0a5f",
       "status": "approved"
+    },
+    {
+      "path": "/media/initial-sounds/images/g/garden.webp",
+      "sha256": "b905b3952f9570eb0cc3caa8436ece2bd9b92a22bc866558b7a91adf4fc9c5cf",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/media/initial-sounds/images/g/gift.webp",
@@ -68356,6 +68532,12 @@ export const appVisualAssetReview = {
       "status": "approved"
     },
     {
+      "path": "/media/initial-sounds/images/g/gorilla.webp",
+      "sha256": "8bf3766fe6b00351ac903ccb0443f3f52a9428fca366f83b07f7d8c17a426e7f",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/media/initial-sounds/images/g/grape.webp",
       "sha256": "2a002c41c5b3fd94f00dccd550593a786264c0205d2c3fa9a997578c283fc78b",
       "status": "approved"
@@ -68366,9 +68548,21 @@ export const appVisualAssetReview = {
       "status": "approved"
     },
     {
+      "path": "/media/initial-sounds/images/g/guitar.webp",
+      "sha256": "848d81e2bccb6547b1759cf30cb7ba55febfd69e91102a402ac1c53faaa0f869",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/media/initial-sounds/images/h/hairbrush.webp",
       "sha256": "015cc3ab4b103b9163c59257359e2295fdc0100b42e71770fc9af0741b64a891",
       "status": "approved"
+    },
+    {
+      "path": "/media/initial-sounds/images/h/hammer.webp",
+      "sha256": "05426f7c11fa8f8ef0846047cab533fc56933ce11bf8e8bed21a37358138e4c8",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/media/initial-sounds/images/h/hand.webp",
@@ -68402,6 +68596,12 @@ export const appVisualAssetReview = {
       "path": "/media/initial-sounds/images/h/honey.webp",
       "sha256": "a34d2638edcbed214e61bf15f256e0aa6b94842322b1da50137131f5d6c814a3",
       "status": "approved"
+    },
+    {
+      "path": "/media/initial-sounds/images/h/honeybee.webp",
+      "sha256": "7f235f96c16291b58fd20be0d30ea565d76cc2de58f013d567580965e7b822c8",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/media/initial-sounds/images/h/horse.webp",
@@ -68491,10 +68691,22 @@ export const appVisualAssetReview = {
       "status": "approved"
     },
     {
+      "path": "/media/initial-sounds/images/k/kitchen.webp",
+      "sha256": "23b3c1cbbbc99b47ffd17590f4919e4d2764eaf3809ce60f91aaf3c2b3514b91",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/media/initial-sounds/images/k/kitten.webp",
       "sha256": "52d8d228fd289890afd3a87468dab32baf240e629c8b9e2ba861836b191de2bc",
       "status": "approved",
       "reviewedAt": "2026-11-01"
+    },
+    {
+      "path": "/media/initial-sounds/images/k/koala.webp",
+      "sha256": "3feb38741e477219859a28d1a5ab4a5904615d1acfd43750fe111c7b68e1c9e6",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/media/initial-sounds/images/l/ladder.webp",
@@ -68519,6 +68731,12 @@ export const appVisualAssetReview = {
       "sha256": "28b56505e5f849525034e64a4497adfc60efdd38af3856c79818d2ac2a3bc292",
       "status": "approved",
       "reviewedAt": "2026-11-01"
+    },
+    {
+      "path": "/media/initial-sounds/images/l/lemonade.webp",
+      "sha256": "820ce8013357375b1aabd726b7c9ef0c80bc06e9afe54d15085a2b408fb11b25",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/media/initial-sounds/images/l/library.webp",
@@ -68563,6 +68781,12 @@ export const appVisualAssetReview = {
       "status": "approved"
     },
     {
+      "path": "/media/initial-sounds/images/m/microphone.webp",
+      "sha256": "0ec9ac75eed04ef0e25e2896f605b84732eb090c480492afd73a26b8a016a23e",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/media/initial-sounds/images/m/milk.webp",
       "sha256": "079dfeab6728ac7359a287098de877aba404b71bc45eff14f331dcfdaa8ad155",
       "status": "approved",
@@ -68601,6 +68825,12 @@ export const appVisualAssetReview = {
       "sha256": "d493f0738ad59b77e5c2950dff325defd450a3d29ff64ac163deb9789b536295",
       "status": "approved",
       "reviewedAt": "2026-11-01"
+    },
+    {
+      "path": "/media/initial-sounds/images/n/necklace.webp",
+      "sha256": "99a8d238f8d1e2b42ce35a68ce6194cafea56d86794236cdfc5470e174786f2f",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/media/initial-sounds/images/n/nest.webp",
@@ -68664,6 +68894,12 @@ export const appVisualAssetReview = {
       "sha256": "cb5f9c39b926edbb2ad75b97c020c014104a358f5881d21f80cfbe5af1153d7b",
       "status": "approved",
       "reviewedAt": "2026-11-01"
+    },
+    {
+      "path": "/media/initial-sounds/images/p/penguin.webp",
+      "sha256": "080916d828b3c27f8e9c28ebf6847675add38962522e5900cdcd432af94aa7df",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/media/initial-sounds/images/p/pineapple.webp",
@@ -68761,6 +68997,12 @@ export const appVisualAssetReview = {
       "sourceDispositionId": "held-c8eecc890d96f581"
     },
     {
+      "path": "/media/initial-sounds/images/r/reindeer.webp",
+      "sha256": "0fec9bc19e1faa8e2e041ba4621a5b8212b1517cb34b1eeb94bf0999435590e4",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/media/initial-sounds/images/r/rocket.webp",
       "sha256": "601dc7dc7fd9518ce14777b99c72f689bbf0998707f7027b23aa79afaaa246ed",
       "status": "approved",
@@ -68798,6 +69040,12 @@ export const appVisualAssetReview = {
       "status": "approved"
     },
     {
+      "path": "/media/initial-sounds/images/s/snowman.webp",
+      "sha256": "f46218d016ed58c053a8f31a35b3f622f9a252b762cc5bed057e8d7abda5eddf",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/media/initial-sounds/images/s/soap.webp",
       "sha256": "203bc08de20f0fc91ebda4311883dd152c51f51558609c4829e082262a1712ff",
       "status": "approved"
@@ -68823,10 +69071,28 @@ export const appVisualAssetReview = {
       "status": "approved"
     },
     {
+      "path": "/media/initial-sounds/images/s/submarine.webp",
+      "sha256": "7e97f3f51388f16d50396d4e927e450dcc05a0c74cff7064b09067a657b9eaec",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/media/initial-sounds/images/t/table.webp",
       "sha256": "78df1dee6bbd68c2db88582d0f76fdc15ef639610f229de8b8e6e034d0574086",
       "status": "approved",
       "reviewedAt": "2026-11-01"
+    },
+    {
+      "path": "/media/initial-sounds/images/t/telephone.webp",
+      "sha256": "59cd54d1fa38c4d63e99cbbdc0107c1789ab646f8e14c88c159c9c7a38f47e64",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/media/initial-sounds/images/t/telescope.webp",
+      "sha256": "8b85c8cf993e5ca1c3fcf86726e02f3966697bef452de6862ddda0dda9d7748f",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/media/initial-sounds/images/t/thermometer.webp",
@@ -68926,6 +69192,12 @@ export const appVisualAssetReview = {
       "path": "/media/initial-sounds/images/w/watch.webp",
       "sha256": "55d3a5d687d35f5ec997f3bd68c4de955bfe105402245c707a4e3aee7f105f4b",
       "status": "approved"
+    },
+    {
+      "path": "/media/initial-sounds/images/w/waterfall.webp",
+      "sha256": "492e339bf8a378bb0f0b4f5cf3f798911ac0e16c81ec3de9515f57b4271a3fff",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/media/initial-sounds/images/w/watermelon.webp",
@@ -74093,6 +74365,150 @@ export const appVisualAssetReview = {
       "path": "/src/assets/instagram-profile-logo.png",
       "sha256": "5e23fa478db01a13e1616ccf80a7bc9b8a2ef7f83daa9416b6955e1b74149901",
       "status": "approved"
+    },
+    {
+      "path": "/src/assets/landing/adventure-map-150.webp",
+      "sha256": "6bcb2c81c6f5e23f3020b83e638a55863ac2592938808a669258b1f7cc7690be",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/adventure-map-300.webp",
+      "sha256": "0d364cf19febb79b87d5cf5b2376ea35225f328311bac80f1f8177da2304f641",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/adventure-map-450.webp",
+      "sha256": "d51c28b02c97cd3a55ce6451a0f22af26726816b80b851edbdd6d25335ab3a86",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/arcade-150.webp",
+      "sha256": "44ddb5017e9a014671f871db48a32d4b1ea9cb40525566488cf61638accdab7a",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/arcade-300.webp",
+      "sha256": "6c5c285f4c0126617a496d84ea616a55cf22032e99ba32fae53904fbf3471849",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/arcade-450.webp",
+      "sha256": "72b9765b443544ee7eddaba308cfa2c330ec95ddb8e1ddf146f18e210c1d354c",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/dino-emblem-54.webp",
+      "sha256": "729c5fe808ad6571a61535e01b45dede9589c9439b12523acded44993f075ae5",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/dino-panorama-1728.webp",
+      "sha256": "135f93666fc78fbd5988c55383953de2cfd3b28a1f121b63e4ab6f3f947bb1fc",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/dino-panorama-864.webp",
+      "sha256": "55165ae1a53d7eed396680ada2ff6b21ce2a46e858e4b55a0dc5f3fe52b435ec",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/little-literacy-guides-logo-240.webp",
+      "sha256": "807cb6f5d48ed6d3c21be908504fcb3eeb4d525224655c84e250ce08df4951fc",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/little-literacy-guides-logo-480.webp",
+      "sha256": "b8883c12f39d1ce994bcf19431266821ab8fd6806dd308d003e3bb599f971b89",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/little-literacy-guides-logo-720.webp",
+      "sha256": "6d99124d1311327c945a888675d16529caef13843004980c515253eb6e014e0b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/meadow-emblem-54.webp",
+      "sha256": "59e850c7b8ea1da1ad7e73ec885c47db7ee910d0d8d7427bfc1c38e7699e870d",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/meadow-panorama-1728.webp",
+      "sha256": "2f3e1401f09f12ebd6d274c061b5085b7e3d8aa228ac9de40bebf2fd2fbcbf38",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/meadow-panorama-864.webp",
+      "sha256": "7cb9dddd251135a6bdf3eeb639d8de13c1f9a6ef62d4d7ad161bbf1b8c599dc8",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/moonwood-emblem-54.webp",
+      "sha256": "730687ad755dfc09bdc66a97099fd452206e8d8402315abfe8e79380931ee4da",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/moonwood-panorama-1728.webp",
+      "sha256": "810cb95ebb8ffa25c72acfec26be8c2930060a91ae3a7c468fed206a6af3f8c1",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/moonwood-panorama-864.webp",
+      "sha256": "b8bd0f7951bf891b288ec030ff01ea0f1e6bdbf53a7930178059a2e5cbc6c5b9",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/reading-library-150.webp",
+      "sha256": "33987ab3f53bdc07a0a7fe031801fc6bfaca96a1a6089e56fa3dba2d149efd87",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/reading-library-300.webp",
+      "sha256": "e7e33de0a3bbf7f48bd05860f1ab09ef13aeb75686e37553c8d6894818a5b34b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/reading-library-450.webp",
+      "sha256": "d506fe0e76f21fe09eb42e73bed420e1ff7fdf0bd1248ae766485733d53cd730",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/story-quests-150.webp",
+      "sha256": "a9f0aa6953955628021b856842e45188c84fb1a4a65d29ba7c2da7e41ac63841",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/story-quests-300.webp",
+      "sha256": "15cb16feba75f47ed9d84c4c8ffa00c5e6ca8939850e3330de600013d363d9dc",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/src/assets/landing/story-quests-450.webp",
+      "sha256": "ed3b4f62b420220a93fa7bc0555ca2d771ab73ad96775ad203eb9ba25f035247",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/src/assets/logo-exploration-beacon-horizon.png",

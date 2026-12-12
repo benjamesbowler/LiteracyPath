@@ -31,6 +31,7 @@ import { ConfettiCelebration } from "./learn/games/shared/ConfettiCelebration.js
 import { playCelebrationFanfare } from "../utils/audio/gameSfx.js";
 import {
   buildDailyMission,
+  rememberDailySuggestions,
   getMissionStatus,
   markMissionCelebrated,
   markMissionStepCelebrated
@@ -51,7 +52,6 @@ import {
   STUDENT_HOME_COPY,
   homeHeroInstruction
 } from "../copy/studentNavigationCopy.js";
-import { elSkillsBlockCycles } from "../data/elSkillsBlockCycles.js";
 import { campaignHomeSummary } from '../features/soundSeekers/rounded/campaignSummary.js';
 import { createCampaignStorage } from '../features/soundSeekers/v3/campaignStorage.js';
 import { readElQuestLocalProgress } from "../utils/adventureMapLocalProgress.js";
@@ -259,11 +259,8 @@ function heroStopLine({ activityId, progress, mission }) {
     return summary.next?.label || summary.stageName || '';
   }
   if (activityId === "adventure-map") {
-    const playable = elSkillsBlockCycles.filter(cycle => cycle.cycleNumber);
-    const cycle = playable.find(
-      item => !(Number(progress.adventureMap?.cycles?.[item.id]?.stars) > 0)
-    ) || playable[0];
-    return cycle ? STUDENT_HOME_COPY.mapStop(cycle.cycleNumber) : "";
+    const quest = mission.quest;
+    return quest.kind === "next" ? STUDENT_HOME_COPY.mapStop(quest.cycleNumber) : quest.title;
   }
   if (activityId === "reading-library") {
     return mission.book?.title ? STUDENT_HOME_COPY.bookStop(mission.book.title) : "";
@@ -581,6 +578,9 @@ export function StudentHomePage({
   const heroStop = !homeProgress.ok
     ? STUDENT_HOME_COPY.unreadableProgress
     : primary ? heroStopLine({ activityId: primary.id, progress: homeProgress, mission }) : "";
+  useEffect(() => {
+    if (homeProgress.ok) rememberDailySuggestions(progressScopeKey, mission);
+  }, [homeProgress.ok, mission, progressScopeKey]);
   const playLabel = homeProgress.ok ? continuation.label : "Play";
   const heroInstruction = homeHeroInstruction(primary?.cardState);
 

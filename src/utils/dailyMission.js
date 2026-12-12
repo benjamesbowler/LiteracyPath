@@ -1,3 +1,8 @@
+import { adventureReviewTarget, unfinishedAdventureVisit } from "../policy/adventureContinuation.js";
+import { resolveAdventureMapContinuation } from "../policy/childTrailPolicy.js";
+import { pickContinueBook } from "../policy/childLibraryPolicy.js";
+import { filterSample } from "../policy/freeTierContent.js";
+import { completedWordMatchCycles } from "./wordMatchProgression.js";
 import { getCurrentGuidedReadingRecord } from "./guidedReading/editions.js";
 // The Daily Mission: one quest station, one book, one game per school day,
 // chosen from the student's own progress. Completing all three advances a
@@ -11,7 +16,7 @@ import { longVowelCycle } from "../data/longVowelCycles.js";
 import { cycleSpellingExtension } from "../data/cycleSpellingExtensions.js";
 import { cycleTopic } from "./cycleTitles.js";
 import { GUIDED_READING_BOOK_INDEX } from "../data/generated/guidedReadingBookIndex.generated.js";
-import { GAME_LIST } from "../data/learnGamesData.js";
+import { GAME_LIST, gameMenuGroup } from "../data/learnGamesData.js";
 import { STUDENT_HOME_COPY } from "../copy/studentNavigationCopy.js";
 import { filterPublishedGuidedReadingBooks } from "../policy/guidedReadingApprovalPolicy.js";
 import { normalizeElQuestProgress } from "./adventureMapProgress.js";
@@ -89,6 +94,7 @@ export function loadMissionState(scope) {
   if (merged.day !== todayKey()) {
     merged.day = todayKey();
     merged.done = {};
+    delete merged.suggestions;
     merged.celebratedSteps = [];
   } else {
     merged.celebratedSteps = normalizeMissionCelebratedSteps(
@@ -213,20 +219,39 @@ export function getMissionStatus(scope) {
 
 // ── Today's tiles, picked from the student's own data ──────────────────────
 
-function currentQuestCycle(scope) {
-  const quest = normalizeElQuestProgress(readJson(`lp-el-quest:${scope}`, { cycles: {} }));
-  const playable = elSkillsBlockCycles.filter(cycle => cycle.cycleNumber);
-  return playable.find(cycle => !(quest.cycles?.[cycle.id]?.stars > 0)) || playable[0];
+function currentQuest(scope) {
+  const progress = normalizeElQuestProgress(readJson(`lp-el-quest:${scope}`, { cycles: {} }));
+  const all = elSkillsBlockCycles.filter(cycle => cycle.cycleNumber);
+  const cycles = filterSample("cycles", all);
+  const continuation = resolveAdventureMapContinuation({ cycles,
+    resumeCycleId: unfinishedAdventureVisit(progress.learningCheckpoint)?.cycleId,
+    starsFor: id => Number(progress.cycles?.[id]?.stars) || 0,
+    moreWordMatch: cycles.length === all.length && completedWordMatchCycles(progress) });
+  const completed = all.findIndex(cycle => !(progress.cycles?.[cycle.id]?.stars > 0));
+  return { ...continuation, completed: completed < 0 ? all.length : completed, review: adventureReviewTarget(progress) };
+}
+
+// Use only reviewed vocabulary that can actually be found on the page.
+// A bare initial letter is not proof of a particular pronunciation.
+function hasTarget(book, review) {
+  const word = review.targetWord?.toLowerCase();
+  const sound = review.targetSound?.toLowerCase();
+  const contrast = review.selectedAnswer?.toLowerCase();
+  if (review.mechanicId === "soundChoice" && ["bw", "wb"].includes(sound + contrast)) {
+    return book.practiceWords?.some(value => /^b/u.test(value)) && book.practiceWords.some(value => /^w[aeiou]/u.test(value));
+  }
+  return book.practiceWords?.some(value => word ? value === word
+    : /^[bdfhlmnprstvwyz]$/u.test(sound) && value.startsWith(sound));
 }
 
 /**
  * `quarantinedBookIds` is the reported-defect blocklist. It has to be applied
  * here as well as on the shelf because the mission tile deep-links to a book.
  */
-function nextBook(scope, quarantinedBookIds) {
+function nextBook(scope, quarantinedBookIds, quest, savedId) {
   const records = readJson(`literacyPath.guidedReadingRecords.${encodeURIComponent(scope)}`, {});
   const ordered = filterPublishedGuidedReadingBooks(
-    [...GUIDED_READING_BOOK_INDEX],
+    filterSample("books", [...GUIDED_READING_BOOK_INDEX]),
     quarantinedBookIds
   ).filter(book => book.readingBandProfile !== "read-aloud")
     .map(book => ({ ...book, appReadingLevel: getPublicBookMetadata(book).appReadingLevel }))
@@ -236,8 +261,20 @@ function nextBook(scope, quarantinedBookIds) {
       || String(a.id).localeCompare(String(b.id))
     );
   if (!ordered.length) return null;
-  const unread = ordered.filter(book => !getCurrentGuidedReadingRecord(book, records).completed);
-  const pool = unread.length ? unread : ordered;
+  const eligible = book => (!book.afterCycle || quest.completed >= book.afterCycle) && !book.additionalPrerequisites?.length;
+  const available = ordered.filter(eligible);
+  const open = pickContinueBook({ books: available, records });
+  if (open) return open.book;
+  const saved = available.find(book => book.id === savedId);
+  if (saved) return saved;
+  const unread = available.filter(book => !getCurrentGuidedReadingRecord(book, records).completed);
+  const pool = unread.length ? unread : available;
+  if (!pool.length) return null;
+  if (quest.review?.targetWord || quest.review?.targetSound) {
+    const matched = pool.filter(book => hasTarget(book, quest.review));
+    if (!matched.length) return null; // Let the child choose from the approved shelf.
+    return matched[hashString(todayKey() + scope) % matched.length];
+  }
   // Use the lowest reviewed App band with unread books. This orders book
   // complexity from reading history; it does not assess the child's level.
   const workingLevel = pool[0]?.appReadingLevel;
@@ -246,29 +283,49 @@ function nextBook(scope, quarantinedBookIds) {
   return finalPool[hashString(todayKey() + scope) % finalPool.length];
 }
 
-function todaysGame(scope, cycle) {
+function todaysGame(scope, review, savedId) {
   const games = readJson(`literacy-guide-learn-games:${scope}`, { games: {} });
-  // Daily Challenge uses the practice (worksheet-style) games; the arcade-tier
-  // games live in the Arcade. Arcade games are tagged with surfaces:["arcade"].
-  const dailyGames = GAME_LIST.filter(game => !(game.surfaces || []).includes("arcade") && !game.hidden);
-  const unstarred = dailyGames.filter(game => (games.games?.[game.id]?.stars || 0) < 3);
-  const pool = unstarred.length ? unstarred : dailyGames;
-  const game = pool[hashString(todayKey() + scope + "game") % pool.length];
-  const hasSpellingLesson = longVowelCycle(cycle?.cycleNumber) || cycleSpellingExtension(cycle?.cycleNumber);
-  const letters = hasSpellingLesson ? "" : (cycle?.focusLetters || []).map(item => item.grapheme).join(" and ");
-  return { game, why: letters ? `Practise your ${letters} sounds while you play.` : "A fresh game for today." };
+  const eligible = filterSample("games", GAME_LIST).filter(game => !game.hidden && gameMenuGroup(game) === "arcade");
+  const saved = eligible.find(game => game.id === savedId);
+  if (saved) return saved;
+  const preferred = {
+    soundChoice: ["rocket-run", "word-climb", "sound-safari"],
+    sceneHunt: ["rocket-run", "sound-safari"],
+    pictureSearch: ["sound-safari", "word-climb"],
+    letterPair: ["soundkeys", "letter-leap"],
+    letterGrid: ["letter-leap"],
+    missingLetter: ["letter-leap", "word-bridge"],
+    sightWordChoice: ["reel-read"]
+  }[review?.mechanicId] || [];
+  const targeted = eligible.filter(game => preferred.includes(game.id));
+  const pool = targeted.length ? targeted : eligible;
+  const unstarred = pool.filter(game => (games.games?.[game.id]?.stars || 0) < 3);
+  const choices = unstarred.length ? unstarred : pool;
+  return choices[hashString(todayKey() + scope + "game") % choices.length];
+}
+
+// Only persist recommendations after Home has read the learner's progress.
+// Clearing a quarantine or losing sample entitlement revalidates every id.
+export function rememberDailySuggestions(scope, mission) {
+  const state = loadMissionState(scope);
+  const suggestions = { cycleId: mission.quest.cycleId, gameId: mission.game.gameId, bookId: mission.book.bookId };
+  if (JSON.stringify(state.suggestions) === JSON.stringify(suggestions)) return;
+  try { window.localStorage.setItem(storageKey(scope), JSON.stringify({ ...state, suggestions })); }
+  catch { /* A blocked save must not prevent opening an activity. */ }
 }
 
 export function buildDailyMission(scope, quarantinedBookIds) {
-  const cycle = currentQuestCycle(scope) || {};
+  const quest = currentQuest(scope);
+  const cycle = quest.cycle || {};
+  const saved = loadMissionState(scope).suggestions || {};
   const hasSpellingLesson = longVowelCycle(cycle.cycleNumber) || cycleSpellingExtension(cycle.cycleNumber);
-  const book = nextBook(scope, quarantinedBookIds);
-  const gamePick = todaysGame(scope, cycle) || {};
-  const game = gamePick.game || {};
+  const book = nextBook(scope, quarantinedBookIds, quest, saved.bookId);
+  const game = todaysGame(scope, quest.review, saved.gameId) || {};
 
   return {
     quest: {
-      title: "Your next stop",
+      cycleId: cycle.id || "", cycleNumber: cycle.cycleNumber, kind: quest.kind,
+      title: quest.kind === "more-words" ? "More Word Match" : quest.kind === "finished" ? "Map complete" : "Your next stop",
       detail: hasSpellingLesson ? cycleTopic(cycle) : (cycle.focusLetters || []).map(item => item.grapheme).join(" ") || "Review",
       why: cycle.childFriendlyGoal || "Follow your path on the map."
     },
@@ -281,7 +338,7 @@ export function buildDailyMission(scope, quarantinedBookIds) {
     game: {
       title: game.title || STUDENT_HOME_COPY.fallbackGameTitle,
       detail: game.skill || "",
-      why: gamePick.why || "A fresh game for today.",
+      why: game.skill || "Choose a game to play.",
       gameId: game.id || ""
     }
   };

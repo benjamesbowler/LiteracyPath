@@ -23,14 +23,28 @@ The November ESL remediation retained the calibrated public assignments. All
 397 current manuscripts and their rationale/dimension reviews were reread,
 with stale claims corrected and reviews bound to the final text fingerprints.
 The independent Small Steps and Foundations reviews remain described below.
-Two hundred and sixty-seven books have separate image descriptions for every
-page, 21 have partial coverage and 109 have only prose-derived descriptions.
+At that review, 267 books had separate image descriptions throughout, 21 had
+partial coverage and 109 relied entirely on prose-derived descriptions.
 
 These are Codex full-manuscript editorial reviews, not human classroom
 validation. The generated illustration-support field describes metadata
 coverage; it does not certify an image. Direct image and sequence reviews are
 recorded separately in the hash-bound visual audit and remediation receipts.
-Some descriptions repeat the prose and supply no independent picture evidence.
+
+On 12 December 2026 the 447 active books had 3,941 pages, each with a
+separate picture description. The review changed 1,445 descriptions, including
+1,181 prose-derived placeholders. For a changed image, check what is actually
+visible against the matching source page ID. Recheck its discussion target and
+print alignment, then regenerate the detailed analysis and compact book index.
+The current distribution is A53, B116, C92, D88, E44, F36, G16 and H2.
+
+For practice, the compact index also carries the reviewed prerequisite cycle,
+additional blending lessons and practice words found on reading pages. The
+recommendation list checks the relevant word records against published print.
+A first page visit can resume a book without moving the starting band for
+general suggestions. A topic shown after a repeated title distinguishes the
+choices on the shelf and during assignment. The actual title, recording and
+review fingerprint stay the same.
 
 **One public system:** A–H is the only book-complexity letter used in shelves,
 reader headings/details, shared reading, assignment/review pickers, daily book

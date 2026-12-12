@@ -1,9 +1,9 @@
 /** Token-scoped mock evidence uses its own RPC store, never practice/mastery. */
 // The server chooses a fully published version; existing sessions keep theirs.
 import { literacyMockBoundaryLimits } from '../policy/literacyMockBoundaryPolicy.js';
-import { isLiteracyMockBoundaryVersion, LITERACY_MOCK_EVIDENCE_VERSIONS, LITERACY_MOCK_ADAPTIVE_VERSION, LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_REVIEWED_VERSION, usesPairedLiteracyMockRouting, LITERACY_MOCK_CONTINUOUS_ROUTING, LITERACY_MOCK_VERSIONS } from '../policy/literacyMockVersions.js';
+import { isLiteracyMockBoundaryVersion, LITERACY_MOCK_EVIDENCE_VERSIONS, LITERACY_MOCK_ADAPTIVE_VERSION, LITERACY_MOCK_AREA_PACED_VERSION, LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_REVIEWED_VERSION, usesPairedLiteracyMockRouting, LITERACY_MOCK_CONTINUOUS_ROUTING, LITERACY_MOCK_VERSIONS } from '../policy/literacyMockVersions.js';
 import { literacyMockQuestionLimit } from '../policy/literacyMockQuestionLimit.js';
-export const LITERACY_MOCK_CONTENT_VERSION = LITERACY_MOCK_PACED_VERSION;
+export const LITERACY_MOCK_CONTENT_VERSION = LITERACY_MOCK_AREA_PACED_VERSION;
 export const LITERACY_MOCK_SUPPORTED_VERSIONS = LITERACY_MOCK_VERSIONS;
 
 export async function callMockRpc(client, name, args, signal) {
@@ -17,7 +17,8 @@ export async function callMockRpc(client, name, args, signal) {
 
 export async function getLiteracyMockAvailability({ client, signal, contentVersion = LITERACY_MOCK_CONTENT_VERSION } = {}) {
   try {
-    const rpc = contentVersion === LITERACY_MOCK_REVIEWED_VERSION
+    const rpc = contentVersion === LITERACY_MOCK_AREA_PACED_VERSION ? 'teacher_literacy_mock_v17_available'
+      : contentVersion === LITERACY_MOCK_REVIEWED_VERSION
       ? 'teacher_literacy_mock_v15_available' : 'teacher_literacy_mock_v16_available';
     return await callMockRpc(client, rpc, {}, signal) === true;
   } catch (error) {
@@ -27,7 +28,7 @@ export async function getLiteracyMockAvailability({ client, signal, contentVersi
 }
 
 export async function getAvailableLiteracyMockVersion({ client, signal } = {}) {
-  for (const contentVersion of [LITERACY_MOCK_CONTENT_VERSION, LITERACY_MOCK_REVIEWED_VERSION]) {
+  for (const contentVersion of [LITERACY_MOCK_CONTENT_VERSION, LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_REVIEWED_VERSION]) {
     if (await getLiteracyMockAvailability({ client, signal, contentVersion })) return contentVersion;
   }
   return null;

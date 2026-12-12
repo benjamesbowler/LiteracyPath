@@ -39,19 +39,9 @@ test.beforeEach(async ({ page }, testInfo) => {
 });
 
 test("Letter Sounds keeps the same lesson and cards mounted through full screen", async ({ page }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(HTMLElement.prototype, "requestFullscreen", {
-      configurable: true,
-      value: async function requestFullscreen() {}
-    });
-  });
-  await page.goto("/");
-  await page.getByRole("button", { name: "Try for free" }).click();
-  await page.getByRole("button", { name: "Start playing" }).click();
-  await page.getByRole("dialog", { name: "Choose your Little Literacy Guide" }).getByRole("button", { name: "Fluff Bob and Nan" }).click();
-  await page.locator("button").filter({ hasText: "Sounds and writing" }).click();
-  await page.getByRole("button", { name: /^Letter A(?:,|$)/ }).click();
-  await page.getByRole("button", { name: "Skip", exact: true }).click();
+  await page.goto("/preview/child-surfaces.html?surface=phonics");
+  await page.getByRole("button", { name: /^Letter A(?:,|$)/ }).tap();
+  await page.getByText("Help me trace", {exact:true}).tap();
 
   const next = page.getByRole("button", { name: "Next Step", exact: true });
   const accessibleTrace = page.getByRole("button", { name: /^Trace stroke/ });
@@ -71,10 +61,21 @@ test("Letter Sounds keeps the same lesson and cards mounted through full screen"
     ];
   });
 
-  const fullscreen = page.locator(".learn-fullscreen-toggle");
-  await expect(fullscreen).toHaveAttribute("aria-label", "Enter full screen");
-  await expect(fullscreen).toBeHidden();
-  await fullscreen.evaluate(button => button.click());
+  // StudentGlassShell responds to native fullscreen/viewport changes.
+  // Exercise the actual document API from a trusted touch gesture.
+  await page.evaluate(() => {
+    document.addEventListener("click", () => document.documentElement.requestFullscreen(), {once:true});
+  });
+  await cards.first().tap();
+  await expect.poll(()=>page.evaluate(()=>Boolean(document.fullscreenElement))).toBe(true);
+  // Chromium cannot resize a fullscreen host window. Rotate the emulated
+  // touch device itself so fullscreen stays active during the transition.
+  const orientation = await page.context().newCDPSession(page);
+  await orientation.send("Emulation.setDeviceMetricsOverride", {
+    width: 768, height: 1024, deviceScaleFactor: 2, mobile: true,
+    screenOrientation: { type: "portraitPrimary", angle: 0 }
+  });
+  await expect.poll(() => page.evaluate(() => innerHeight > innerWidth && Boolean(document.fullscreenElement))).toBe(true);
 
   await expect(cards).toHaveCount(4);
   await expect(page.locator(".phonics-is-for")).toHaveText("Words with A at the beginning");
@@ -82,8 +83,11 @@ test("Letter Sounds keeps the same lesson and cards mounted through full screen"
     window.__letterCardsBeforeFullscreen.every(card => card.isConnected)
   ))).toBe(true);
 
-  await expect(fullscreen).toHaveAttribute("aria-label", "Exit full screen");
-  await fullscreen.evaluate(button => button.click());
+  await page.evaluate(() => document.exitFullscreen());
+  await orientation.send("Emulation.clearDeviceMetricsOverride");
+  await orientation.detach();
+  await page.setViewportSize(IPAD_LANDSCAPE);
+  await expect.poll(()=>page.evaluate(()=>Boolean(document.fullscreenElement))).toBe(false);
   await expect(cards).toHaveCount(4);
   expect(await page.evaluate(() => (
     window.__letterCardsBeforeFullscreen.every(card => card.isConnected)
@@ -145,7 +149,7 @@ test("CVC keeps a placeholder visible while the next word picture loads", async 
   const batImageGate = new Promise(resolve => {
     releaseBatImage = resolve;
   });
-  await page.route("**/images/child-mode/cvc/bat.webp", async route => {
+  await page.route("**/images/**/bat.webp*", async route => {
     await batImageGate;
     await route.continue();
   });
@@ -161,7 +165,7 @@ test("CVC keeps a placeholder visible while the next word picture loads", async 
     && image.decoding === "async"
     && image.fetchPriority === "auto"
   )))).toBe(true);
-  await page.getByRole("button", { name: "at word nest", exact: true }).click();
+  await page.getByRole("button", { name: "at word family, Play", exact: true }).click();
 
   const pictureButton = page.getByRole("button", { name: "Hear cat", exact: true });
   await expect(pictureButton.locator("img")).toHaveAttribute("alt", "cat");
@@ -191,18 +195,18 @@ test("CVC keeps a placeholder visible while the next word picture loads", async 
   await expect(nextPictureButton.locator(".phonics-img-placeholder")).toHaveCount(0);
 });
 
-test("Letter Sounds matching cards keep their image and result faces separated", async ({ page }) => {
+test("Letter Sounds matching cards keep artwork visible, lock the saved answer and show a separate model", async ({ page }) => {
   await page.goto("/preview/child-surfaces.html?surface=phonics&step=3");
   await page.getByRole("button", { name: /^Letter A(?:,|$)/ }).click();
 
-  const tiles = page.locator(".phonics-word-tile");
-  await expect(tiles).toHaveCount(8);
+  const tiles = page.locator(".learning-guided-action");
+  await expect(tiles).toHaveCount(3);
 
   const opacitySamples = await page.evaluate(async () => {
     const samples = [];
     const startedAt = performance.now();
     while (performance.now() - startedAt < 1_200) {
-      samples.push([...document.querySelectorAll(".phonics-match-grid > div")]
+      samples.push([...document.querySelectorAll(".learning-guided-action")]
         .map(card => {
           let effectiveOpacity = 1;
           for (let element = card; element; element = element.parentElement) {
@@ -215,29 +219,23 @@ test("Letter Sounds matching cards keep their image and result faces separated",
     return samples;
   });
   expect(opacitySamples.length).toBeGreaterThan(20);
-  expect(opacitySamples.every(sample => sample.length === 8)).toBe(true);
+  expect(opacitySamples.every(sample => sample.length === 3)).toBe(true);
   expect(opacitySamples.flat().every(opacity => opacity >= 0.99)).toBe(true);
 
   await expect.poll(async () => tiles.locator("img").evaluateAll(images => (
-    images.length === 8 && images.every(image => image.complete && image.naturalWidth > 0)
+    images.length === 3 && images.every(image => image.complete && image.naturalWidth > 0)
   ))).toBe(true);
 
-  const faceStyles = await tiles.evaluateAll(elements => elements.map(tile => {
-    const inner = getComputedStyle(tile.querySelector(".phonics-word-tile-inner"));
-    const front = getComputedStyle(tile.querySelector(".phonics-word-tile-front"));
-    const back = getComputedStyle(tile.querySelector(".phonics-word-tile-back"));
-    return {
-      backBackfaceVisibility: back.backfaceVisibility,
-      frontBackfaceVisibility: front.backfaceVisibility,
-      frontTransform: front.transform,
-      innerTransformStyle: inner.transformStyle
-    };
-  }));
-
-  expect(faceStyles.every(styles => styles.innerTransformStyle === "preserve-3d")).toBe(true);
-  expect(faceStyles.every(styles => styles.frontBackfaceVisibility === "hidden")).toBe(true);
-  expect(faceStyles.every(styles => styles.backBackfaceVisibility === "hidden")).toBe(true);
-  expect(faceStyles.every(styles => styles.frontTransform !== "none")).toBe(true);
+  const wrong=page.locator('.learning-guided-action:not([aria-label="Choose apple"])').first();
+  await wrong.tap();
+  await expect(page.locator('[data-sibling-learning-task]')).toHaveAttribute('data-learning-phase','receipt');
+  await expect(page.locator('.learning-guided-action:disabled')).toHaveCount(3);
+  await expect(page.getByRole('button',{name:'Match apple',exact:true})).toBeVisible();
+  await expect(page.locator('[data-guided-model] img')).toBeVisible();
+  await page.getByRole('button',{name:'← Back to question'}).tap();
+  await expect(page.locator('[data-guided-model]')).toHaveCount(0);
+  await expect(page.locator('.learning-guided-action:disabled')).toHaveCount(3);
+  await expect(page.locator('.learning-guided-action[aria-pressed=true]')).toHaveCount(1);
 });
 
 test("Letter tracing keeps an iPad touch stroke captured without page movement", async ({ page }) => {
@@ -246,7 +244,7 @@ test("Letter tracing keeps an iPad touch stroke captured without page movement",
 
   await page.goto("/preview/child-surfaces.html?surface=phonics&step=1");
   await page.getByRole("button", { name: /^Letter A(?:,|$)/ }).click();
-  await page.getByRole("button", { name: "Skip", exact: true }).click();
+  await expect(page.getByRole("button",{name:"Show me",exact:true})).toBeEnabled();
 
   const activity = page.locator(".phonics-step-tracer");
   const traceBoundary = page.locator(".phonics-trace-wrap");

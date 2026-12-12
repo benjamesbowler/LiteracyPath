@@ -72,7 +72,10 @@ function buildLetterLeapChoicePlan(levelWords, worldKey, levelIndex, random = Ma
   const words = levelWords.map(value => String(value).toUpperCase());
   const taught = [...new Set(words.join(""))];
   return words.map((up, wordIndex) => Array.from(up, (target, order) => {
-    const pool = taught.filter(ch => ch !== target);
+    // A first-letter choice must survive the picture being named either way.
+    // Keep the same seed draws and layout when excluding a rival onset.
+    const rival = order === 0 && ({ CAN: 'T', TIN: 'C', DOG: 'P', PUP: 'D', CUP: 'M', MUG: 'C', JET: 'P', PLANE: 'J' })[up];
+    const pool = taught.filter(ch => ch !== target && ch !== rival);
     const decoy = pool[Math.floor(random() * pool.length)] || (target === "A" ? "T" : "A");
     const targetFirst = random() < 0.5;
     // Two separate encounters along the trail, with identical appearance and

@@ -132,7 +132,7 @@ test("audio reuse requires exact registered clip bytes, role and text; inventori
   const audio = collectWorldDiscoveryCohortAudio(source.books);
   const plan = buildWorldDiscoveryAudioPlan(cohort, source, audio);
   assert.equal(plan.required.length, 0);
-  assert.equal(plan.reused.length, 1702);
+  assert.equal(plan.reused.length, 1703);
   for (const change of [
     value => { value.reused.pop(); },
     value => { value.required.push(value.reused.pop()); },
@@ -153,19 +153,19 @@ test("registration rechecks actual files and rejects a changed evidence receipt 
   assert.equal(result.entries.length, manifest.cohorts.filter(cohort => cohort.active).length);
   const proof = result.entries[0].registration;
   assert.equal(proof.counts.illustrations, 490);
-  const expectedAudioFiles = { "01-10": 1702, "11-20": 1669, "21-30": 1823 };
+  const expectedAudioFiles = { "01-10": 1703, "11-20": 1670, "21-30": 1825 };
   assert.deepEqual(result.entries.map(entry => [entry.registration.cohortId, entry.registration.counts.audioFiles]),
     manifest.cohorts.filter(cohort => cohort.active).map(cohort => [cohort.id, expectedAudioFiles[cohort.id]]));
   const nonfiction = result.entries.find(entry => entry.cohort.id === "21-30");
   if (manifest.cohorts[2].active) {
     assert.ok(nonfiction);
     assert.deepEqual(nonfiction.registration.counts, {
-      books: 50, pages: 440, illustrations: 490, cards: 50, references: 51, audioFiles: 1823, screenedClips: 600
+      books: 50, pages: 440, illustrations: 490, cards: 50, references: 51, audioFiles: 1825, screenedClips: 604
     });
     const inventory = JSON.parse(fs.readFileSync(new URL(`../../${nonfiction.cohort.narrationInventory}`, import.meta.url)));
-    assert.equal(inventory.required.length, 600);
-    assert.equal(inventory.reused.length, 1223);
-    assert.equal(new Set([...inventory.required, ...inventory.reused].map(row => row.audioPath)).size, 1823);
+    assert.equal(inventory.required.length, 604);
+    assert.equal(inventory.reused.length, 1221);
+    assert.equal(new Set([...inventory.required, ...inventory.reused].map(row => row.audioPath)).size, 1825);
     // Topic maintenance adds current consumers while every originally
     // published recording and its screening partition remain preserved.
     const originalRegistration = JSON.parse(fs.readFileSync(new URL("../../src/content/world-discovery/registrations/21-30.json", import.meta.url)));
@@ -208,7 +208,12 @@ test("registration rechecks actual files and rejects a changed evidence receipt 
     assert.equal(previouslyRegistered.required.length, 584);
     assert.equal(previouslyRegistered.reused.length, 1279);
     const previousAudio = new Map(audioBytes(previouslyRegistered));
-    const newToCohort = [...inventory.required, ...inventory.reused].filter(row => !previousAudio.has(row.audioPath));
+    const novemberReading = JSON.parse(fs.readFileSync(new URL("../../source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-narration-inventory.json", import.meta.url)));
+    const novemberAudio = new Map(audioBytes(novemberReading));
+    assert.equal(novemberReading.required.length, 600);
+    assert.equal(novemberReading.reused.length, 1223);
+    assert.equal(novemberAudio.size, 1823);
+    const newToCohort = [...novemberReading.required, ...novemberReading.reused].filter(row => !previousAudio.has(row.audioPath));
     assert.equal(newToCohort.length, 78);
     assert.deepEqual(newToCohort.reduce((counts, row) => {
       counts[row.kind] = (counts[row.kind] || 0) + 1;
@@ -219,7 +224,23 @@ test("registration rechecks actual files and rejects a changed evidence receipt 
     const replacementBooks = readWorldDiscoveryCohort(nonfiction.cohort).books.filter(book => replacementIds.has(book.id));
     assert.equal(replacementBooks.length, 32);
     const replacementAudio = collectWorldDiscoveryCohortAudio(replacementBooks);
-    for (const row of newToCohort) {
+    const removed = [...novemberAudio].filter(([path]) => !currentAudio.has(path));
+    assert.equal(removed.length, 12);
+    for (const [path, digest] of novemberAudio) {
+      const bytes = fs.readFileSync(new URL(`../../public${path}`, import.meta.url));
+      assert.equal(createHash("sha256").update(bytes).digest("hex"), digest, path);
+      if (currentAudio.has(path)) assert.equal(currentAudio.get(path), digest, path);
+    }
+    const review = JSON.parse(fs.readFileSync(new URL("../../source-art/world-discovery/remediation/2026-12-12/reading-complete-book-review.json", import.meta.url)));
+    const books = readWorldDiscoveryCohort(nonfiction.cohort).books.filter(book => review.books.some(row => row.bookId === book.id));
+    assert.deepEqual(books.map(book => book.id), ["world-discovery-d-29"]);
+    const revisedAudio = collectWorldDiscoveryCohortAudio(books);
+    const additions = [...inventory.required, ...inventory.reused].filter(row => !novemberAudio.has(row.audioPath));
+    assert.equal(additions.length, 14);
+    assert.equal(additions.filter(row => row.kind === "page_or_title").length, 8);
+    assert.equal(additions.filter(row => row.kind === "word").length, 6);
+    for (const row of additions) assert.equal(revisedAudio.get(row.audioPath)?.audioSha256, row.audioSha256, row.audioPath);
+    for (const row of newToCohort.filter(row => currentAudio.has(row.audioPath))) {
       assert.equal(replacementAudio.get(row.audioPath)?.audioSha256, row.audioSha256, `${row.audioPath}: new cohort consumer must belong to a replacement book`);
     }
   } else assert.equal(nonfiction, undefined);

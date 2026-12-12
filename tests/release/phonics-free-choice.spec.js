@@ -50,7 +50,7 @@ for(const [name,width,height] of [['desktop',1366,900],['tablet',1024,768],['pho
     await letters.last().click();await expect(page.locator('.phonics-learning-flow')).toBeVisible();
     await page.goto('/preview/child-surfaces.html?surface=phonics&island=words');
     const families=page.locator('.cvc-family-card');
-    await expectPagedChoices(phonics, families, { pagerLabel: "Word family pages", expectedCount: 8, returnToFirst: false });
+    await expectPagedChoices(phonics, families, { pagerLabel: "Word family pages", expectedCount: 10, returnToFirst: false });
     await families.last().click();await expect(page.locator('.cvc-learning-flow')).toBeVisible();
     await page.goto('/preview/child-surfaces.html?surface=arcade');
     const arcade = page.locator('[data-child-surface=arcade]');

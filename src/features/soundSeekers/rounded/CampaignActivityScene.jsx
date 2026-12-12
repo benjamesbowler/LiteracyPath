@@ -1,7 +1,9 @@
 import { withRepairedImageVersion } from '../../../utils/repairedImageVersion.js';
 import { useEffect, useRef, useState } from 'react';
 import { CAST } from '../v3/content/cast.js';
-import { campaignDisplayChoices, campaignMotion } from './campaignPresentation.js';
+import { campaignRepairObject } from './campaignRestorations.js';
+import { campaignQuestionImage } from './campaignQuestionArt.js';
+import { campaignDisplayChoices, campaignMotion, campaignSceneDescriptor } from './campaignPresentation.js';
 import { campaignLayoutSeed, campaignMotorDrop, campaignPlayfieldLandscape, CAMPAIGN_PLAY } from './campaignPlayfield.js';
 import sceneArt from './campaignSceneArt.generated.json';
 import { projectCampaignScene } from './campaignActivitySceneState.js';
@@ -12,6 +14,10 @@ export function CampaignStageProp({ kind, className = '' }) {
   return prop ? <img className={`campaign-stage-prop ${className}`} src={withRepairedImageVersion(prop.source)} style={{ aspectRatio: prop.aspect }} alt="" draggable="false" /> : null;
 }
 
+function Item({ kind, className = '' }) {
+  return <img className={`campaign-stage-prop ${className}`} alt="" draggable="false"
+    src={withRepairedImageVersion(campaignQuestionImage({kind}))} />;
+}
 const Prop = CampaignStageProp;
 const SCENE_PROP_BACKGROUNDS = Object.freeze(Object.fromEntries(
   ['scene-stepping-stone', 'scene-bubble', 'basket', 'scene-plank', 'workbench', 'lantern'].map(kind => [
@@ -32,6 +38,13 @@ export default function CampaignActivityScene({ beat, state = {}, feedback, redu
   const assembly = ['word_forge', 'sentence_build'].includes(beat.mechanic);
   const paused = state.paused || false;
   const carry = ['deliver', 'route', 'sail', 'place'].includes(play.action) && !assembly && beat.mechanic !== 'sound_signpost';
+  // Never put a copy of a choice beside the resident as a hint.
+  const repair = campaignRepairObject(beat.missionId);
+  const showRepair = repair && repair !== beat.view.objectId &&
+    !choices.some(choice => campaignSceneDescriptor(beat, choice)?.kind === repair);
+  const parcel = className => play.action === 'sail' || !beat.view.objectId
+    ? <Prop className={className} kind={play.action === 'sail' ? 'raft' : 'scene-parcel'} />
+    : <Item className={className} kind={beat.view.objectId} />;
   const resident = CAST[residentId] || CAST.bouncy;
   const opened = state.playfield?.opened || [];
   const carrying = state.playfield?.carrying || play.action === 'sail' || play.action === 'route';
@@ -101,8 +114,8 @@ export default function CampaignActivityScene({ beat, state = {}, feedback, redu
     onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) cancelGesture(); }}
     onClickCapture={event => { rememberLanding(event.target.closest('[data-choice-id]')); if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); } }}>
     <img className="campaign-scene-landscape" src={withRepairedImageVersion(campaignPlayfieldLandscape(beat))} alt="" draggable="false" />
-    <div className="campaign-stage-set" aria-hidden="true"><Prop kind={play.tool} className="campaign-stage-landmark" /><Prop kind={seed % 2 ? 'hedge' : 'tree'} className="campaign-stage-edge" /></div>
-    <div className="campaign-scene-pal campaign-stage-hero" data-action-state={heroState} style={{ '--hero-x': `${heroX}%`, '--hero-lift': `${heroLift}%`, ...(scene.accepted && !assembly && landing?.id === motion.choiceId ? { bottom: landing.bottom } : {}) }} aria-hidden="true">{play.action === 'sail' && <Prop kind="raft" className="campaign-hero-raft" />}<img src={withRepairedImageVersion(CAST.bouncy.sprite)} alt="" draggable="false" />{carrying && ['deliver', 'place'].includes(play.action) && <Prop kind={sceneArt[beat.view.objectId] ? beat.view.objectId : 'scene-parcel'} className="campaign-hero-parcel" />}</div>
+    <div className="campaign-stage-set" aria-hidden="true">{showRepair ? <Item kind={repair} className="campaign-repair-object" /> : <Prop kind={play.tool} className="campaign-stage-landmark" />}<Prop kind={seed % 2 ? 'hedge' : 'tree'} className="campaign-stage-edge" /></div>
+    <div className="campaign-scene-pal campaign-stage-hero" data-action-state={heroState} style={{ '--hero-x': `${heroX}%`, '--hero-lift': `${heroLift}%`, ...(scene.accepted && !assembly && landing?.id === motion.choiceId ? { bottom: landing.bottom } : {}) }} aria-hidden="true">{play.action === 'sail' && <Prop kind="raft" className="campaign-hero-raft" />}<img src={withRepairedImageVersion(CAST.bouncy.sprite)} alt="" draggable="false" />{carrying && ['deliver', 'place'].includes(play.action) && parcel('campaign-hero-parcel')}</div>
     {residentId && residentId !== 'bouncy' && <div className="campaign-scene-pal campaign-stage-resident" aria-hidden="true"><img src={withRepairedImageVersion(resident.sprite)} alt="" draggable="false" /></div>}
     <div className="campaign-stage-content">{children}</div>
     {play.action === 'search' && beat.mechanic !== 'sound_signpost' && <div className="campaign-search-controls" role="group" aria-label="Explore the lanterns">
@@ -110,9 +123,9 @@ export default function CampaignActivityScene({ beat, state = {}, feedback, redu
         onClick={() => onAction?.({ type: 'PLAYFIELD', openId: choice.id })}><Prop kind="lantern" /><span>{opened.includes(choice.id) ? 'Open' : 'Look'} {index + 1}</span></button>)}
     </div>}
     {carry && <button type="button" className="campaign-carrier" data-carry-source="" aria-label={play.action === 'sail' ? 'Move the raft' : 'Pick up the parcel'} aria-pressed={Boolean(carrying)} disabled={paused || state.done || feedback?.locked}
-      onClick={() => onAction?.({ type: 'PLAYFIELD', carrying: !carrying })}><Prop kind={play.action === 'sail' ? 'raft' : beat.view.objectId && sceneArt[beat.view.objectId] ? beat.view.objectId : 'scene-parcel'} /><span>{play.action === 'sail' ? 'Sail' : carrying ? 'Carrying' : 'Pick up'}</span></button>}
+      onClick={() => onAction?.({ type: 'PLAYFIELD', carrying: !carrying })}>{parcel()}<span>{play.action === 'sail' ? 'Sail' : carrying ? 'Carrying' : 'Pick up'}</span></button>}
     {play.action === 'aim' && <div className="campaign-aim-tool" aria-hidden="true"><Prop kind="scene-bubble-machine" /><span className="campaign-nozzle" style={{ transform: `rotate(${aim?.angle || 0}deg)` }} /></div>}
-    {pointer && !paused && <div className="campaign-drag-ghost" aria-hidden="true" style={{ left: pointer.x, top: pointer.y }}>{pointer.label || <Prop kind={play.action === 'sail' ? 'raft' : 'scene-parcel'} />}</div>}
+    {pointer && !paused && <div className="campaign-drag-ghost" aria-hidden="true" style={{ left: pointer.x, top: pointer.y }}>{pointer.label || parcel()}</div>}
     <div className="campaign-stage-repair" aria-hidden="true" style={{ '--repair-progress': fraction }} />
     <p className="campaign-motor-hint">{beat.mechanic === 'sound_signpost' ? 'Meet the sound. Tap to hear it again.' : play.hint}</p>
   </div>;

@@ -40,3 +40,22 @@
 }
 /* Keep the life count visible above retry, even on a short landscape screen. */
 @media(max-height:440px) and (min-width:500px){.tower-tumble__retry-route{top:auto;bottom:76px;transform:translateX(-50%);width:min(480px,calc(100% - 32px));display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:4px;text-align:left}.tower-tumble__retry-route strong{grid-column:1;grid-row:1}.tower-tumble__retry-route>span{grid-column:1;grid-row:2}.tower-tumble__retry-route button{grid-column:2;grid-row:1 / span 2}}
+
+@media(max-height:440px) and (min-width:521px) {
+  .tower-tumble__control-guide .tower-tumble__status {
+    position:fixed; left:12px; top:148px; bottom:auto; right:auto;
+    max-width:calc(100% - 24px); min-height:24px; line-height:1.12; padding:3px 8px;
+  }
+}
+
+@media(max-height:440px) and (min-width:540px) {
+  .tower-tumble__hud {top:4px;left:134px;width:min(420px,calc(100% - 334px));min-width:0;padding:4px;gap:5px}
+  .tower-tumble__mission>strong {font-size:12px}
+  .tower-tumble__slots {gap:2px}
+  .tower-tumble__slots span {width:min(24px,20%);font-size:16px}
+  .tower-tumble__cue img {width:47px;height:48px}
+  .tower-tumble__hud>.tower-tumble__progress {position:absolute;right:-68px;top:68px;background:#f7faff;border-radius:8px}
+  .tower-tumble__progress small {display:none}
+  .tower-tumble__hud>button {position:absolute;left:-100px;top:64px}
+  .tower-tumble__control-guide .tower-tumble__status {top:75px;left:134px;max-width:calc(100% - 334px)}
+}

@@ -149,6 +149,19 @@ matching remains in practice. A review check omits a redundant question only whe
 questions still cover its assigned target and response construct.
 The app records the check revision when a child enters the check, so a learner
 resuming an older check finishes its original seeded questions.
+At the handover, a new check saves a versioned snapshot of the words,
+tasks and sound mappings encountered in completed practice, along with
+the check seed. A different taught example can replace a familiar one only
+with the same task, construct, sound position and spelling. Assigned word
+recognition stays intact. Unseen inventory never counts as exposure.
+Guided transfer provides no extra completion toward the 36-task minimum.
+
+Earlier checks without a snapshot keep their original order. A newer or
+unreadable snapshot is held for recovery. The on-screen teacher view
+separates scored items using words from practice from another word with
+the same mapping. The comparison comes from the client practice manifest.
+Missing media and supported answers stay outside both score counts.
+
 The last response is frozen before saving; retrying a failed save resends that
 same attempt. A saved result is announced only after the corresponding save
 succeeds. Children see a brief completion celebration; teachers retain the

@@ -27,8 +27,15 @@ for (const profile of STUDENT_DEVICE_PROFILES.filter(item => item.id !== "projec
     await expectInChildPane(letters.last());
     await surface.getByRole("button", { name: "Words", exact: true }).click();
     const families = surface.locator(".cvc-family-card");
-    const familyLabels = await expectPagedChoices(surface, families, { pagerLabel: "Word family pages", expectedCount: 8, returnToFirst: false });
+    const familyLabels = await expectPagedChoices(surface, families, { pagerLabel: "Word family pages", expectedCount: 10, returnToFirst: false });
     expect(familyLabels).toEqual(cvcWordFamilies.map(family => `${family.rime} word family, Play`));
+    const shown = await families.evaluateAll(cards => cards.map(card => card.dataset.pickerKey));
+    const examples = cvcWordFamilies.filter(family => shown.includes(family.id)).flatMap(family => family.buildWords);
+    const pictures = families.locator(".cvc-family-thumb img");
+    await expect(pictures).toHaveCount(examples.length);
+    await expect.poll(() => pictures.evaluateAll(images => images.filter(image => image.complete
+      && image.naturalWidth > 0 && image.classList.contains("is-loaded")).map(image => image.alt)),
+    { timeout: 30000 }).toEqual(examples);
     await page.screenshot({ path: info.outputPath(`words-${profile.id}.png`) });
     await families.last().click();
     await expect(surface.locator(".cvc-learning-flow")).toBeVisible();

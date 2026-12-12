@@ -124,6 +124,7 @@ export function GamePlayer({
   const [showGuide, setShowGuide] = useState(false);
   const [showPause, setShowPause] = useState(false);
   const [showTools, setShowTools] = useState(false);
+  const [gameToolsHost, setGameToolsHost] = useState(null);
   const [completed, setCompleted] = useState(false);
   const [completionResult, setCompletionResult] = useState(null);
   const [saveRecovery, setSaveRecovery] = useState(false);
@@ -613,6 +614,7 @@ export function GamePlayer({
           )}
           <SoundToggle enabled={soundEnabled} onToggle={() => onSoundEnabledChange(!soundEnabled)} />
           <MusicToggle className="lg-sound-toggle" enabled={musicEnabled} onToggle={() => onMusicEnabledChange?.(!musicEnabled)} />
+          {authoredPhysicalArt && game.id === "rally-pals" && <div ref={setGameToolsHost} className="rally-tools-host" />}
           </div>}
           <button
             type="button"
@@ -645,6 +647,7 @@ export function GamePlayer({
                 resumedCheckpoint={resumedCheckpoint}
                 checkpointContentVersion={game.id === 'word-bridge' ? checkpointContentVersion : undefined}
                 memoryStartBoard={memoryStartBoard}
+                gameToolsHost={gameToolsHost}
                 progressScopeKey={progressScopeKey}
                 onScoreUpdate={setScore}
                 onProgressUpdate={handleProgressUpdate}

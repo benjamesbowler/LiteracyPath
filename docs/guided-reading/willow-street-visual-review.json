@@ -3078,22 +3078,52 @@
       "assetType": "reading-page",
       "pageNumber": 8,
       "path": "/guided-reading/willow-street/nanis-chapati-lunch/page-08.webp",
-      "displayedText": "Maya opens the tin. Lunch for everyone fits inside!",
-      "textSha256": "45c0b6b4ba13552323b8d6cd02174ada8f14372cec132aedc48917ac734e1fda",
-      "visualBriefSha256": "081b0408cc070a7cca433c8fc72fee2b2e581cb1ddc44fbc4a6b3ec7265883dc",
+      "displayedText": "Maya lifts the lid. “Room for one more cucumber slice!”",
+      "textSha256": "d877ee68a2e6d8dfb446c6b258c9c771212230b534e19d37c0b39e5ba349a219",
+      "visualBriefSha256": "b58c202d4044251729211adbbfbaafbe7e0c5e6a07641a25e5d61ec2e3fb8d7d",
       "imageSha256": "ce14a34fbc803ae189798ed529d4d5b6e3cbabb1cd6738828389919e7931fda5",
       "visualTreatment": "willow-street-illustrated",
       "provenance": "self-created",
       "reviewer": "Codex direct original-detail visual review",
-      "reviewedAt": "2026-10-30T05:11:12Z",
+      "reviewedAt": "2026-12-12",
       "viewport": {
         "width": 1365,
         "height": 768,
         "detail": "original"
       },
       "disposition": "approved",
-      "notes": "Inspected all nine saved native WebPs and complete ordered 390px sequence. Maya keeps one high puff, mustard/cream/teal/plum outfit; Nani keeps silver-streaked low bun, plum kurta and cream apron. Same round cold table and cream/teal/terracotta kitchen, window left and adult stove right. Adult alone handles flat tawa on cover/page1, stove off thereafter. Flat round bread fills one steel tin on2–3 while lentil pot remains outside; Nani folds one triangle on4, Maya copies5; folded triangles left and small lentil pot inside right on6–8. Maya adds pre-cut cucumber with tongs7 and visibly lifts the same round lid8. Source-to-canon correction on8: ordinary family lunch with established Maya and Nani only, removing unrelated Carnival crowd and sash; no invented relatives. Whole heads, hands, feet and causal props safely inset, reading panel clear. Flat outlined backgrounds without paint/grain.",
-      "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json"
+      "notes": "Maya lifts the lid beside Nani. Cucumber slices sit on the folded chapatis with room for the lentil pot. The final exclamation pays off the space gained by folding.",
+      "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json",
+      "previousVersions": [
+        {
+          "supersededAt": "2026-12-12",
+          "reason": "retained-image-current-manuscript-review",
+          "recordSha256": "d50f0866e496862633451c99a46f1667430462ecbcd2ec19d230444c70bfa872",
+          "record": {
+            "bookId": "willow-street-nanis-chapati-lunch",
+            "title": "Nani's Chapati Lunch",
+            "assetType": "reading-page",
+            "pageNumber": 8,
+            "path": "/guided-reading/willow-street/nanis-chapati-lunch/page-08.webp",
+            "displayedText": "Maya opens the tin. Lunch for everyone fits inside!",
+            "textSha256": "45c0b6b4ba13552323b8d6cd02174ada8f14372cec132aedc48917ac734e1fda",
+            "visualBriefSha256": "081b0408cc070a7cca433c8fc72fee2b2e581cb1ddc44fbc4a6b3ec7265883dc",
+            "imageSha256": "ce14a34fbc803ae189798ed529d4d5b6e3cbabb1cd6738828389919e7931fda5",
+            "visualTreatment": "willow-street-illustrated",
+            "provenance": "self-created",
+            "reviewer": "Codex direct original-detail visual review",
+            "reviewedAt": "2026-10-30T05:11:12Z",
+            "viewport": {
+              "width": 1365,
+              "height": 768,
+              "detail": "original"
+            },
+            "disposition": "approved",
+            "notes": "Inspected all nine saved native WebPs and complete ordered 390px sequence. Maya keeps one high puff, mustard/cream/teal/plum outfit; Nani keeps silver-streaked low bun, plum kurta and cream apron. Same round cold table and cream/teal/terracotta kitchen, window left and adult stove right. Adult alone handles flat tawa on cover/page1, stove off thereafter. Flat round bread fills one steel tin on2–3 while lentil pot remains outside; Nani folds one triangle on4, Maya copies5; folded triangles left and small lentil pot inside right on6–8. Maya adds pre-cut cucumber with tongs7 and visibly lifts the same round lid8. Source-to-canon correction on8: ordinary family lunch with established Maya and Nani only, removing unrelated Carnival crowd and sash; no invented relatives. Whole heads, hands, feet and causal props safely inset, reading panel clear. Flat outlined backgrounds without paint/grain.",
+            "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json"
+          }
+        }
+      ]
     },
     {
       "bookId": "willow-street-the-garden-gate",
@@ -3538,22 +3568,52 @@
       "assetType": "reading-page",
       "pageNumber": 1,
       "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-01.webp",
-      "displayedText": "Maya opens her lunchbox and finds Samir's blue cup.",
-      "textSha256": "8618411eca22728c2fde9243fe4be83e5f842fbfd1e91b1262b66e441e9a89a0",
+      "displayedText": "“Samir, why is your blue cup in my lunch?”",
+      "textSha256": "34acee4ce4f98dc7967814fd48a54edd09868864c4e38dc943426a3ffd416f8c",
       "visualBriefSha256": "fe093a64c570601356b03c62b7077d68ad697e788accf1bf0d0c6e2d34520632",
       "imageSha256": "a304ffd9b7a79698d7912f5edcc2b6f7797f47d9f7adc5300bcb7da8a49c0d9d",
       "visualTreatment": "willow-street-illustrated",
       "provenance": "self-created",
       "reviewer": "Codex direct original-detail visual review",
-      "reviewedAt": "2026-10-30T05:11:12Z",
+      "reviewedAt": "2026-12-12",
       "viewport": {
         "width": 1365,
         "height": 768,
         "detail": "original"
       },
       "disposition": "approved",
-      "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained.",
-      "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json"
+      "notes": "Maya finds a blue cup in the yellow box. Samir’s green box contains a green apple.",
+      "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json",
+      "previousVersions": [
+        {
+          "supersededAt": "2026-12-12",
+          "reason": "retained-image-current-manuscript-review",
+          "recordSha256": "c1ace66696e5062ab54c003c290b3531593f8400b1553e293e4959524a6ae510",
+          "record": {
+            "bookId": "willow-street-the-lunchbox-mix-up",
+            "title": "The Lunchbox Mix-Up",
+            "assetType": "reading-page",
+            "pageNumber": 1,
+            "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-01.webp",
+            "displayedText": "Maya opens her lunchbox and finds Samir's blue cup.",
+            "textSha256": "8618411eca22728c2fde9243fe4be83e5f842fbfd1e91b1262b66e441e9a89a0",
+            "visualBriefSha256": "fe093a64c570601356b03c62b7077d68ad697e788accf1bf0d0c6e2d34520632",
+            "imageSha256": "a304ffd9b7a79698d7912f5edcc2b6f7797f47d9f7adc5300bcb7da8a49c0d9d",
+            "visualTreatment": "willow-street-illustrated",
+            "provenance": "self-created",
+            "reviewer": "Codex direct original-detail visual review",
+            "reviewedAt": "2026-10-30T05:11:12Z",
+            "viewport": {
+              "width": 1365,
+              "height": 768,
+              "detail": "original"
+            },
+            "disposition": "approved",
+            "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained.",
+            "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json"
+          }
+        }
+      ]
     },
     {
       "bookId": "willow-street-the-lunchbox-mix-up",
@@ -3561,21 +3621,21 @@
       "assetType": "reading-page",
       "pageNumber": 2,
       "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-02.webp",
-      "displayedText": "Maya has her yellow box. Samir has his green box.",
-      "textSha256": "c2ffddea1575626b39baa7f651d9d1a6ac89bfda8f8ae39a0ef59610ca256823",
+      "displayedText": "Maya checks her yellow box. Samir checks his green one.",
+      "textSha256": "09fe200d4c8a801a97c7fa2ee21b3d2285364db77db7d24409471cfa9316caf8",
       "visualBriefSha256": "b522a8847afa87ab548155a522bcdd039ff6699e2d2878d0a2405777387b9270",
       "imageSha256": "26583032686b8491e41ce566f3338e48941b097f916499d019fe52ebadfc5add",
       "visualTreatment": "willow-street-illustrated",
       "provenance": "self-created",
       "reviewer": "Codex direct original-detail visual review",
-      "reviewedAt": "2026-10-30T05:11:12Z",
+      "reviewedAt": "2026-12-12",
       "viewport": {
         "width": 1365,
         "height": 768,
         "detail": "original"
       },
       "disposition": "approved",
-      "notes": "2026-11-11 brief alignment for the installed illustration. Both boxes are open. Samir’s blue cup sits in Maya’s yellow box and her green apple sits in his green box. The inspection date and generation record apply to the same installed image. The prior note and brief are recorded in source-art/guided-reading-remediation/2026-11-11/willow-brief-bindings.json.",
+      "notes": "The two children hold up their own boxes. The spoon rests on the napkin between the boxes.",
       "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json",
       "editorialReview20261111": {
         "reviewedAt": "2026-11-11",
@@ -3592,7 +3652,53 @@
           "Gives visible color cues for each owner before the contents are exchanged."
         ],
         "priorTextSha256": "9dd7738bf6474d977c683ea3fa279b5afd29d7b4dd00f2ade784ebaaa88925ff"
-      }
+      },
+      "previousVersions": [
+        {
+          "supersededAt": "2026-12-12",
+          "reason": "retained-image-current-manuscript-review",
+          "recordSha256": "bf463cfa4f6acff2db6e97d37af2a13580f2a46af054d32eab6b631aeee9d31f",
+          "record": {
+            "bookId": "willow-street-the-lunchbox-mix-up",
+            "title": "The Lunchbox Mix-Up",
+            "assetType": "reading-page",
+            "pageNumber": 2,
+            "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-02.webp",
+            "displayedText": "Maya has her yellow box. Samir has his green box.",
+            "textSha256": "c2ffddea1575626b39baa7f651d9d1a6ac89bfda8f8ae39a0ef59610ca256823",
+            "visualBriefSha256": "b522a8847afa87ab548155a522bcdd039ff6699e2d2878d0a2405777387b9270",
+            "imageSha256": "26583032686b8491e41ce566f3338e48941b097f916499d019fe52ebadfc5add",
+            "visualTreatment": "willow-street-illustrated",
+            "provenance": "self-created",
+            "reviewer": "Codex direct original-detail visual review",
+            "reviewedAt": "2026-10-30T05:11:12Z",
+            "viewport": {
+              "width": 1365,
+              "height": 768,
+              "detail": "original"
+            },
+            "disposition": "approved",
+            "notes": "2026-11-11 brief alignment for the installed illustration. Both boxes are open. Samir’s blue cup sits in Maya’s yellow box and her green apple sits in his green box. The inspection date and generation record apply to the same installed image. The prior note and brief are recorded in source-art/guided-reading-remediation/2026-11-11/willow-brief-bindings.json.",
+            "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json",
+            "editorialReview20261111": {
+              "reviewedAt": "2026-11-11",
+              "method": "Original-detail review against the current wording and the complete ordered story.",
+              "notes": [
+                "Maya points to the patch on her yellow box; Samir holds his green box. Both patches are blank. The cup and apple remain in the wrong boxes."
+              ],
+              "priorTextSha256": "dd2aa19f4f536afc1330c8321f56e039518a6101fca146094f057489b8ebc870"
+            },
+            "editorialReview20261122": {
+              "reviewedAt": "2026-11-22",
+              "method": "The changed line was compared with the installed artwork in the ordered book sequence.",
+              "notes": [
+                "Gives visible color cues for each owner before the contents are exchanged."
+              ],
+              "priorTextSha256": "9dd7738bf6474d977c683ea3fa279b5afd29d7b4dd00f2ade784ebaaa88925ff"
+            }
+          }
+        }
+      ]
     },
     {
       "bookId": "willow-street-the-lunchbox-mix-up",
@@ -3600,21 +3706,21 @@
       "assetType": "reading-page",
       "pageNumber": 3,
       "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-03.webp",
-      "displayedText": "Samir spots Maya’s green apple inside his own lunchbox.",
-      "textSha256": "8c1110ea7becc4c1690ee922cf68521525f2fd524511482dd56049c93cc2de7d",
+      "displayedText": "“And here’s your green apple, Maya!”",
+      "textSha256": "d332181e0e655421fc7116fbd16cc3f30ee8f141d2e0de0432be670d65a901f6",
       "visualBriefSha256": "f77c85ac826b963a81deb7d9dc24a552ecac01d1273222f8e4838531314258e9",
       "imageSha256": "44380fb230d1c7b22a53a3526b2ee1ef6c1a29511675da9e96e4511f8e9f0b30",
       "visualTreatment": "willow-street-illustrated",
       "provenance": "self-created",
       "reviewer": "Codex direct original-detail visual review",
-      "reviewedAt": "2026-10-30T05:11:12Z",
+      "reviewedAt": "2026-12-12",
       "viewport": {
         "width": 1365,
         "height": 768,
         "detail": "original"
       },
       "disposition": "approved",
-      "notes": "2026-11-11 brief alignment for the installed illustration. Samir points to Maya’s apple inside his green box. His blue cup is still in her yellow box, with a spoon and orange napkin between them. The inspection date and generation record apply to the same installed image. The prior note and brief are recorded in source-art/guided-reading-remediation/2026-11-11/willow-brief-bindings.json.",
+      "notes": "Samir points at the apple. The cup is still in Maya’s yellow box.",
       "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json",
       "editorialReview20261111": {
         "reviewedAt": "2026-11-11",
@@ -3623,7 +3729,45 @@
           "Samir points to Maya’s apple in his own green lunchbox. Maya holds her yellow box with the blue cup inside. The spoon stays beside the napkin."
         ],
         "priorTextSha256": "bb23a11859a5f293b807425c49571fb8ed5b28d23ec5d70e03ef39f2830abab3"
-      }
+      },
+      "previousVersions": [
+        {
+          "supersededAt": "2026-12-12",
+          "reason": "retained-image-current-manuscript-review",
+          "recordSha256": "d07f57ad08707e4255fdf908d1035813a0dbc2d834495222c68c6cec83742379",
+          "record": {
+            "bookId": "willow-street-the-lunchbox-mix-up",
+            "title": "The Lunchbox Mix-Up",
+            "assetType": "reading-page",
+            "pageNumber": 3,
+            "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-03.webp",
+            "displayedText": "Samir spots Maya’s green apple inside his own lunchbox.",
+            "textSha256": "8c1110ea7becc4c1690ee922cf68521525f2fd524511482dd56049c93cc2de7d",
+            "visualBriefSha256": "f77c85ac826b963a81deb7d9dc24a552ecac01d1273222f8e4838531314258e9",
+            "imageSha256": "44380fb230d1c7b22a53a3526b2ee1ef6c1a29511675da9e96e4511f8e9f0b30",
+            "visualTreatment": "willow-street-illustrated",
+            "provenance": "self-created",
+            "reviewer": "Codex direct original-detail visual review",
+            "reviewedAt": "2026-10-30T05:11:12Z",
+            "viewport": {
+              "width": 1365,
+              "height": 768,
+              "detail": "original"
+            },
+            "disposition": "approved",
+            "notes": "2026-11-11 brief alignment for the installed illustration. Samir points to Maya’s apple inside his green box. His blue cup is still in her yellow box, with a spoon and orange napkin between them. The inspection date and generation record apply to the same installed image. The prior note and brief are recorded in source-art/guided-reading-remediation/2026-11-11/willow-brief-bindings.json.",
+            "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json",
+            "editorialReview20261111": {
+              "reviewedAt": "2026-11-11",
+              "method": "Original-detail review against the current wording and the complete ordered story.",
+              "notes": [
+                "Samir points to Maya’s apple in his own green lunchbox. Maya holds her yellow box with the blue cup inside. The spoon stays beside the napkin."
+              ],
+              "priorTextSha256": "bb23a11859a5f293b807425c49571fb8ed5b28d23ec5d70e03ef39f2830abab3"
+            }
+          }
+        }
+      ]
     },
     {
       "bookId": "willow-street-the-lunchbox-mix-up",
@@ -3631,21 +3775,21 @@
       "assetType": "reading-page",
       "pageNumber": 4,
       "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-04.webp",
-      "displayedText": "They trade the cup and apple. The spoon stays behind.",
-      "textSha256": "8a82861ed3b5b744613068f82db050df1305a7e2cdd09dc156de542c78b9ce38",
+      "displayedText": "Maya passes the cup. Samir passes the apple.",
+      "textSha256": "db67fff40863a5c4caf563170037a46efad160af93ada7afc38712e170a7ffcb",
       "visualBriefSha256": "a3eba2f7a2b1b77b48c80502293c9eda1a83fdeb72313525204ac858eababbce",
       "imageSha256": "a07bb1a4aa8b70d926af10779a9e8570b7d788858b605a45669236fe3df3510e",
       "visualTreatment": "willow-street-illustrated",
       "provenance": "self-created",
       "reviewer": "Codex direct original-detail visual review",
-      "reviewedAt": "2026-10-30T05:11:12Z",
+      "reviewedAt": "2026-12-12",
       "viewport": {
         "width": 1365,
         "height": 768,
         "detail": "original"
       },
       "disposition": "approved",
-      "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained.",
+      "notes": "The cup and apple cross the table. The spoon remains beside the orange napkin.",
       "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json",
       "editorialReview20261122": {
         "reviewedAt": "2026-11-22",
@@ -3654,7 +3798,45 @@
           "Names exactly what the children exchange and the object they missed."
         ],
         "priorTextSha256": "1ede808e18edc70b42f8241a7f7589687c03871091239eb28b3e27c0060b7936"
-      }
+      },
+      "previousVersions": [
+        {
+          "supersededAt": "2026-12-12",
+          "reason": "retained-image-current-manuscript-review",
+          "recordSha256": "b42b469d76dc2ab1a188f870cc5b2996d4b3c20a844bd292de2dd062f120ffa8",
+          "record": {
+            "bookId": "willow-street-the-lunchbox-mix-up",
+            "title": "The Lunchbox Mix-Up",
+            "assetType": "reading-page",
+            "pageNumber": 4,
+            "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-04.webp",
+            "displayedText": "They trade the cup and apple. The spoon stays behind.",
+            "textSha256": "8a82861ed3b5b744613068f82db050df1305a7e2cdd09dc156de542c78b9ce38",
+            "visualBriefSha256": "a3eba2f7a2b1b77b48c80502293c9eda1a83fdeb72313525204ac858eababbce",
+            "imageSha256": "a07bb1a4aa8b70d926af10779a9e8570b7d788858b605a45669236fe3df3510e",
+            "visualTreatment": "willow-street-illustrated",
+            "provenance": "self-created",
+            "reviewer": "Codex direct original-detail visual review",
+            "reviewedAt": "2026-10-30T05:11:12Z",
+            "viewport": {
+              "width": 1365,
+              "height": 768,
+              "detail": "original"
+            },
+            "disposition": "approved",
+            "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained.",
+            "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json",
+            "editorialReview20261122": {
+              "reviewedAt": "2026-11-22",
+              "method": "The changed line was compared with the installed artwork in the ordered book sequence.",
+              "notes": [
+                "Names exactly what the children exchange and the object they missed."
+              ],
+              "priorTextSha256": "1ede808e18edc70b42f8241a7f7589687c03871091239eb28b3e27c0060b7936"
+            }
+          }
+        }
+      ]
     },
     {
       "bookId": "willow-street-the-lunchbox-mix-up",
@@ -3662,22 +3844,52 @@
       "assetType": "reading-page",
       "pageNumber": 5,
       "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-05.webp",
-      "displayedText": "Maya sees the spoon beside Samir's folded napkin.",
-      "textSha256": "bddae8258fcdf95b0089cec87646f1de32e646b325d68f2db28ffc79af7eec33",
+      "displayedText": "“Wait,” says Maya. “Whose spoon is that?”",
+      "textSha256": "c93cfbcd316a08839ef80b927c035e82a5699314d0b0f0d5d37f290f3e84c449",
       "visualBriefSha256": "fa2d1bb6dd5a28927af734701a01b9bed31c07f8eaf9b4db28cd2628a659f0cf",
       "imageSha256": "8be1b6fb486e7a3702b8d9ab32db0918903b33194fac45177deec1ea7bc8337d",
       "visualTreatment": "willow-street-illustrated",
       "provenance": "self-created",
       "reviewer": "Codex direct original-detail visual review",
-      "reviewedAt": "2026-10-30T05:11:12Z",
+      "reviewedAt": "2026-12-12",
       "viewport": {
         "width": 1365,
         "height": 768,
         "detail": "original"
       },
       "disposition": "approved",
-      "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained.",
-      "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json"
+      "notes": "Maya points at the missed spoon. She has the apple and Samir holds the cup.",
+      "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json",
+      "previousVersions": [
+        {
+          "supersededAt": "2026-12-12",
+          "reason": "retained-image-current-manuscript-review",
+          "recordSha256": "d72213acb5e7a08189617cd23cae8d71e0d5da3c29fa14dc6d8d2cf327d19bd0",
+          "record": {
+            "bookId": "willow-street-the-lunchbox-mix-up",
+            "title": "The Lunchbox Mix-Up",
+            "assetType": "reading-page",
+            "pageNumber": 5,
+            "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-05.webp",
+            "displayedText": "Maya sees the spoon beside Samir's folded napkin.",
+            "textSha256": "bddae8258fcdf95b0089cec87646f1de32e646b325d68f2db28ffc79af7eec33",
+            "visualBriefSha256": "fa2d1bb6dd5a28927af734701a01b9bed31c07f8eaf9b4db28cd2628a659f0cf",
+            "imageSha256": "8be1b6fb486e7a3702b8d9ab32db0918903b33194fac45177deec1ea7bc8337d",
+            "visualTreatment": "willow-street-illustrated",
+            "provenance": "self-created",
+            "reviewer": "Codex direct original-detail visual review",
+            "reviewedAt": "2026-10-30T05:11:12Z",
+            "viewport": {
+              "width": 1365,
+              "height": 768,
+              "detail": "original"
+            },
+            "disposition": "approved",
+            "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained.",
+            "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json"
+          }
+        }
+      ]
     },
     {
       "bookId": "willow-street-the-lunchbox-mix-up",
@@ -3685,22 +3897,52 @@
       "assetType": "reading-page",
       "pageNumber": 6,
       "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-06.webp",
-      "displayedText": "Samir returns the spoon and thanks Maya.",
-      "textSha256": "101bf4d78c558644744bee4f52c989dbdeb5e4ef5f3cadf54358eb0df73ca636",
+      "displayedText": "“Yours!” Samir hands it back to Maya.",
+      "textSha256": "cdb7f979c5b2fd0d970f404848d009b9362eb0875b02eba23b9fdea038c491cb",
       "visualBriefSha256": "1c0688472dfe27487cfa1f586a27d12b98d8f8cbec877020ee940ba8fbd39a65",
       "imageSha256": "56909ea46d5a06ef2a1f3a58f949efb6020b7805988e6753d1827d49d426cfb0",
       "visualTreatment": "willow-street-illustrated",
       "provenance": "self-created",
       "reviewer": "Codex direct original-detail visual review",
-      "reviewedAt": "2026-10-30T05:11:12Z",
+      "reviewedAt": "2026-12-12",
       "viewport": {
         "width": 1365,
         "height": 768,
         "detail": "original"
       },
       "disposition": "approved",
-      "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained.",
-      "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json"
+      "notes": "Samir offers Maya the spoon. Their boxes are closed and the napkin stays on his side.",
+      "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json",
+      "previousVersions": [
+        {
+          "supersededAt": "2026-12-12",
+          "reason": "retained-image-current-manuscript-review",
+          "recordSha256": "901efed455121c4a733d7f0493ce8f41f34b99c38e760dac559e4e94ee24e340",
+          "record": {
+            "bookId": "willow-street-the-lunchbox-mix-up",
+            "title": "The Lunchbox Mix-Up",
+            "assetType": "reading-page",
+            "pageNumber": 6,
+            "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-06.webp",
+            "displayedText": "Samir returns the spoon and thanks Maya.",
+            "textSha256": "101bf4d78c558644744bee4f52c989dbdeb5e4ef5f3cadf54358eb0df73ca636",
+            "visualBriefSha256": "1c0688472dfe27487cfa1f586a27d12b98d8f8cbec877020ee940ba8fbd39a65",
+            "imageSha256": "56909ea46d5a06ef2a1f3a58f949efb6020b7805988e6753d1827d49d426cfb0",
+            "visualTreatment": "willow-street-illustrated",
+            "provenance": "self-created",
+            "reviewer": "Codex direct original-detail visual review",
+            "reviewedAt": "2026-10-30T05:11:12Z",
+            "viewport": {
+              "width": 1365,
+              "height": 768,
+              "detail": "original"
+            },
+            "disposition": "approved",
+            "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained.",
+            "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json"
+          }
+        }
+      ]
     },
     {
       "bookId": "willow-street-the-lunchbox-mix-up",
@@ -3708,22 +3950,52 @@
       "assetType": "reading-page",
       "pageNumber": 7,
       "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-07.webp",
-      "displayedText": "Now each lunchbox holds the right things.",
-      "textSha256": "16f7b9d71d0bc38f3eac418149aa0c758474d010a297a24925bbdfb2a68a2967",
-      "visualBriefSha256": "72559ddc808f68417b918aa9833a6778b231f8c59f2e3267f0bfdcba25f412c5",
+      "displayedText": "“Apple, spoon,” says Maya. “Cup,” says Samir.",
+      "textSha256": "a27eac484f9f6dba55ab46e8e46fa98a0a0eae55dc1bc692d503461880eda6a1",
+      "visualBriefSha256": "3f4d5ea65328b3998e6f2bbe8eb2332c8be8c89fcfac6f54b94c6299847aeb6f",
       "imageSha256": "d0904d5b62267a2b8386a6d7d4f75fa8e7bb3d5b34e350a25072d04515c6cfed",
       "visualTreatment": "willow-street-illustrated",
       "provenance": "self-created",
       "reviewer": "Codex direct original-detail visual review",
-      "reviewedAt": "2026-10-30T05:11:12Z",
+      "reviewedAt": "2026-12-12",
       "viewport": {
         "width": 1365,
         "height": 768,
         "detail": "original"
       },
       "disposition": "approved",
-      "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained.",
-      "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json"
+      "notes": "The open yellow box contains the apple and spoon. The blue cup and orange napkin are together in the green box.",
+      "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json",
+      "previousVersions": [
+        {
+          "supersededAt": "2026-12-12",
+          "reason": "retained-image-current-manuscript-review",
+          "recordSha256": "60e56af36dbc3529be9b2776ebf3e224d66b1e5aed31d524d442f957570bdeaa",
+          "record": {
+            "bookId": "willow-street-the-lunchbox-mix-up",
+            "title": "The Lunchbox Mix-Up",
+            "assetType": "reading-page",
+            "pageNumber": 7,
+            "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-07.webp",
+            "displayedText": "Now each lunchbox holds the right things.",
+            "textSha256": "16f7b9d71d0bc38f3eac418149aa0c758474d010a297a24925bbdfb2a68a2967",
+            "visualBriefSha256": "72559ddc808f68417b918aa9833a6778b231f8c59f2e3267f0bfdcba25f412c5",
+            "imageSha256": "d0904d5b62267a2b8386a6d7d4f75fa8e7bb3d5b34e350a25072d04515c6cfed",
+            "visualTreatment": "willow-street-illustrated",
+            "provenance": "self-created",
+            "reviewer": "Codex direct original-detail visual review",
+            "reviewedAt": "2026-10-30T05:11:12Z",
+            "viewport": {
+              "width": 1365,
+              "height": 768,
+              "detail": "original"
+            },
+            "disposition": "approved",
+            "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained.",
+            "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json"
+          }
+        }
+      ]
     },
     {
       "bookId": "willow-street-the-lunchbox-mix-up",
@@ -3731,22 +4003,52 @@
       "assetType": "reading-page",
       "pageNumber": 8,
       "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-08.webp",
-      "displayedText": "Maya and Samir eat lunch together at last.",
-      "textSha256": "69565bbcbf9c964281e13840854ea6f364e03f90c6e71e4813419de652bb55cc",
-      "visualBriefSha256": "ace9f12562c1dd10f7d3e162f86fb0977b2500f943a5b8650d5e01fa106a6457",
-      "imageSha256": "8e5e3e4b0285768fa99f658642723ac1736176b62a65df94ec06a0cb82513a46",
+      "displayedText": "“Now can we eat?” asks Samir.",
+      "textSha256": "425332662e585fc675d99182c236ab28551bc96a85e3ab242bc7f5e8394b0f59",
+      "visualBriefSha256": "b48391d3239da3e4ff762b055a9060bf97f8f9ad07eaa2a45c6c32f4125129bc",
+      "imageSha256": "bebbf9cd406e22c8b25471e386aed1e164fbfc8b220030a515b1d7238c0ca705",
       "visualTreatment": "willow-street-illustrated",
       "provenance": "self-created",
       "reviewer": "Codex direct original-detail visual review",
-      "reviewedAt": "2026-10-30T05:11:12Z",
+      "reviewedAt": "2026-12-12",
       "viewport": {
         "width": 1365,
         "height": 768,
         "detail": "original"
       },
       "disposition": "approved",
-      "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained.",
-      "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json"
+      "notes": "Maya holds the bitten green apple, and only the spoon remains in her yellow box. Samir holds the blue cup. Its lid and the orange napkin rest beside his empty green box. All four objects match page 7. Both children’s shoes are clear above the cream footer. Source PNG and delivered WebP checked at full size.",
+      "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json",
+      "previousVersions": [
+        {
+          "supersededAt": "2026-12-12",
+          "reason": "accepted-image-repair-and-current-manuscript-review",
+          "recordSha256": "3864f3f02f9e9613c8e0135c2c8fa330dbac8f3c9e10e70d3b55785d9ccb1010",
+          "record": {
+            "bookId": "willow-street-the-lunchbox-mix-up",
+            "title": "The Lunchbox Mix-Up",
+            "assetType": "reading-page",
+            "pageNumber": 8,
+            "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-08.webp",
+            "displayedText": "Maya and Samir eat lunch together at last.",
+            "textSha256": "69565bbcbf9c964281e13840854ea6f364e03f90c6e71e4813419de652bb55cc",
+            "visualBriefSha256": "ace9f12562c1dd10f7d3e162f86fb0977b2500f943a5b8650d5e01fa106a6457",
+            "imageSha256": "8e5e3e4b0285768fa99f658642723ac1736176b62a65df94ec06a0cb82513a46",
+            "visualTreatment": "willow-street-illustrated",
+            "provenance": "self-created",
+            "reviewer": "Codex direct original-detail visual review",
+            "reviewedAt": "2026-10-30T05:11:12Z",
+            "viewport": {
+              "width": 1365,
+              "height": 768,
+              "detail": "original"
+            },
+            "disposition": "approved",
+            "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained.",
+            "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json"
+          }
+        }
+      ]
     },
     {
       "bookId": "willow-street-the-puddle-plan",
@@ -4805,5 +5107,87 @@
     "changedTextBindings": 7,
     "completeBookEvidence": "source-art/guided-reading-remediation/2026-11-09/complete-book-review.json",
     "imageRepairEvidence": "source-art/guided-reading-remediation/2026-11-09/image-repairs.json"
+  },
+  "editorialRefresh20261212": {
+    "reviewedAt": "2026-12-12",
+    "scope": "Nine revised text bindings checked against the full delivered images and ordered sequences by Codex. Original image generation and image inspection metadata retained.",
+    "changedAssets": 9,
+    "changedImages": 1,
+    "changedTextBindings": 9,
+    "records": [
+      {
+        "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-01.webp",
+        "previousTextSha256": "8618411eca22728c2fde9243fe4be83e5f842fbfd1e91b1262b66e441e9a89a0",
+        "previousBriefSha256": "fe093a64c570601356b03c62b7077d68ad697e788accf1bf0d0c6e2d34520632",
+        "previousReviewedAt": "2026-10-30T05:11:12Z",
+        "imageSha256": "a304ffd9b7a79698d7912f5edcc2b6f7797f47d9f7adc5300bcb7da8a49c0d9d",
+        "note": "Maya finds a blue cup in the yellow box. Samir’s green box contains a green apple."
+      },
+      {
+        "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-02.webp",
+        "previousTextSha256": "c2ffddea1575626b39baa7f651d9d1a6ac89bfda8f8ae39a0ef59610ca256823",
+        "previousBriefSha256": "b522a8847afa87ab548155a522bcdd039ff6699e2d2878d0a2405777387b9270",
+        "previousReviewedAt": "2026-10-30T05:11:12Z",
+        "imageSha256": "26583032686b8491e41ce566f3338e48941b097f916499d019fe52ebadfc5add",
+        "note": "The two children hold up their own boxes. The spoon rests on the napkin between the boxes."
+      },
+      {
+        "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-03.webp",
+        "previousTextSha256": "8c1110ea7becc4c1690ee922cf68521525f2fd524511482dd56049c93cc2de7d",
+        "previousBriefSha256": "f77c85ac826b963a81deb7d9dc24a552ecac01d1273222f8e4838531314258e9",
+        "previousReviewedAt": "2026-10-30T05:11:12Z",
+        "imageSha256": "44380fb230d1c7b22a53a3526b2ee1ef6c1a29511675da9e96e4511f8e9f0b30",
+        "note": "Samir points at the apple. The cup is still in Maya’s yellow box."
+      },
+      {
+        "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-04.webp",
+        "previousTextSha256": "8a82861ed3b5b744613068f82db050df1305a7e2cdd09dc156de542c78b9ce38",
+        "previousBriefSha256": "a3eba2f7a2b1b77b48c80502293c9eda1a83fdeb72313525204ac858eababbce",
+        "previousReviewedAt": "2026-10-30T05:11:12Z",
+        "imageSha256": "a07bb1a4aa8b70d926af10779a9e8570b7d788858b605a45669236fe3df3510e",
+        "note": "The cup and apple cross the table. The spoon remains beside the orange napkin."
+      },
+      {
+        "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-05.webp",
+        "previousTextSha256": "bddae8258fcdf95b0089cec87646f1de32e646b325d68f2db28ffc79af7eec33",
+        "previousBriefSha256": "fa2d1bb6dd5a28927af734701a01b9bed31c07f8eaf9b4db28cd2628a659f0cf",
+        "previousReviewedAt": "2026-10-30T05:11:12Z",
+        "imageSha256": "8be1b6fb486e7a3702b8d9ab32db0918903b33194fac45177deec1ea7bc8337d",
+        "note": "Maya points at the missed spoon. She has the apple and Samir holds the cup."
+      },
+      {
+        "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-06.webp",
+        "previousTextSha256": "101bf4d78c558644744bee4f52c989dbdeb5e4ef5f3cadf54358eb0df73ca636",
+        "previousBriefSha256": "1c0688472dfe27487cfa1f586a27d12b98d8f8cbec877020ee940ba8fbd39a65",
+        "previousReviewedAt": "2026-10-30T05:11:12Z",
+        "imageSha256": "56909ea46d5a06ef2a1f3a58f949efb6020b7805988e6753d1827d49d426cfb0",
+        "note": "Samir offers Maya the spoon. Their boxes are closed and the napkin stays on his side."
+      },
+      {
+        "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-07.webp",
+        "previousTextSha256": "16f7b9d71d0bc38f3eac418149aa0c758474d010a297a24925bbdfb2a68a2967",
+        "previousBriefSha256": "72559ddc808f68417b918aa9833a6778b231f8c59f2e3267f0bfdcba25f412c5",
+        "previousReviewedAt": "2026-10-30T05:11:12Z",
+        "imageSha256": "d0904d5b62267a2b8386a6d7d4f75fa8e7bb3d5b34e350a25072d04515c6cfed",
+        "note": "The open yellow box contains the apple and spoon. The blue cup and orange napkin are together in the green box."
+      },
+      {
+        "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-08.webp",
+        "previousTextSha256": "69565bbcbf9c964281e13840854ea6f364e03f90c6e71e4813419de652bb55cc",
+        "previousBriefSha256": "ace9f12562c1dd10f7d3e162f86fb0977b2500f943a5b8650d5e01fa106a6457",
+        "previousReviewedAt": "2026-10-30T05:11:12Z",
+        "imageSha256": "bebbf9cd406e22c8b25471e386aed1e164fbfc8b220030a515b1d7238c0ca705",
+        "note": "Maya holds the bitten green apple, and only the spoon remains in her yellow box. Samir holds the blue cup. Its lid and the orange napkin rest beside his empty green box. All four objects match page 7. Both children’s shoes are clear above the cream footer. Source PNG and delivered WebP checked at full size."
+      },
+      {
+        "path": "/guided-reading/willow-street/nanis-chapati-lunch/page-08.webp",
+        "previousTextSha256": "45c0b6b4ba13552323b8d6cd02174ada8f14372cec132aedc48917ac734e1fda",
+        "previousBriefSha256": "081b0408cc070a7cca433c8fc72fee2b2e581cb1ddc44fbc4a6b3ec7265883dc",
+        "previousReviewedAt": "2026-10-30T05:11:12Z",
+        "imageSha256": "ce14a34fbc803ae189798ed529d4d5b6e3cbabb1cd6738828389919e7931fda5",
+        "note": "Maya lifts the lid beside Nani. Cucumber slices sit on the folded chapatis with room for the lentil pot. The final exclamation pays off the space gained by folding."
+      }
+    ],
+    "imageRepairEvidence": "source-art/guided-reading-remediation/2026-12-12/sequence-repairs.json"
   }
 }

@@ -4,6 +4,7 @@ import { waitPhysicalGameAssets, physicalGameActionTextures } from './physicalGa
 import { createRallyPalsRenderMotion } from './rallyPalsRenderMotion.js';
 import { createArcadeRenderGate, arcadeHeldAxes } from '../shared/arcadeFramePolicy.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { SpeakerHigh, ArrowClockwise, HandPalm, TennisBall, ArrowLeft, ArrowRight, ArrowUp, ArrowDown } from '@phosphor-icons/react';
 import { loadThree, createRenderer, createFrameLoop, attachResize, attachContextLossGuard, disposeObject, disposeRenderer, detectQualityTier, QUALITY_TIERS } from '../shared/threeShell.js';
 import { createPalFigure, animatePalFigure } from '../shared/physicalArcadeWorld.js';
@@ -247,7 +248,7 @@ function makeCanvasCourt(mount,difficulty,courtId='meadow',reduced=false) {
   return {draw,contactPoint,screenAim:(x,y)=>{const layout=presentation(),t=Math.sqrt(Math.max(0,(y*mount.clientHeight-layout.top)/layout.span));return{x:Math.max(-4.6,Math.min(4.6,(x-.5)/(.025+t*.05))),z:Math.max(-8.5,Math.min(-3.8,t*20-10))};},updateChoices:value=>{choices=value;},qualityStatus:()=>({tier:'canvas',reason:'webgl-unavailable',artPipeline:'clean-cartoon-depth-layers',authoredArtRetained:true,artDelivery:{...delivery},palDelivery:palDelivered?'delivered':'unavailable',palActionDelivery:physicalPalArtDelivery(theme.id),palAction,palFrame}),dispose:()=>{disposed=true;for(const image of Object.values(pictures)){image.onload=null;image.onerror=null;}canvas.remove();}};
 }
 
-export default function RallyPalsGame({ difficulty='easy',sessionSeed=0,journey,startLevel=0,resumedCheckpoint=false,
+export default function RallyPalsGame({ gameToolsHost, difficulty='easy',sessionSeed=0,journey,startLevel=0,resumedCheckpoint=false,
   progressScopeKey='default',isSoundEnabled=true,onScoreUpdate,onProgressUpdate,onCheckpoint,onComplete,onResultReady,onSessionStart,onEngineReady }) {
   const theme=physicalThemeForDifficulty(difficulty);
   const rounds=useMemo(()=>buildRallyPalsRounds(difficulty,sessionSeed,journey?.index||0),[difficulty,sessionSeed,journey?.index]);
@@ -255,6 +256,15 @@ export default function RallyPalsGame({ difficulty='easy',sessionSeed=0,journey,
   const [view,setView]=useState({paused:false,renderer:'loading',rally:0,contact:false,targetPhase:'serve'});
   const stageRef=useRef(null),cueImageRef=useRef(null),controllerRef=useRef(null),handlers=useRef({});
   const soundRef=useRef(isSoundEnabled);
+  const [compactCourt,setCompactCourt] = useState(false);
+  useEffect(()=>{
+    const stage = stageRef.current;
+    const resize = () => setCompactCourt(stage.clientHeight <= 420 && stage.clientWidth >= 521);
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(stage);
+    return ()=>observer.disconnect();
+  },[]);
   useEffect(()=>{handlers.current={onScoreUpdate,onProgressUpdate,onCheckpoint,onComplete,onResultReady,onSessionStart,onEngineReady};},[onScoreUpdate,onProgressUpdate,onCheckpoint,onComplete,onResultReady,onSessionStart,onEngineReady]);
   const round=rounds[game.index], hint=phonicsTargetHint(round.word,game.wrong);
 
@@ -507,6 +517,10 @@ export default function RallyPalsGame({ difficulty='easy',sessionSeed=0,journey,
     onLostPointerCapture={event=>controllerRef.current?.releaseHeld(`pointer-${event.pointerId}`)}
     onKeyDown={event=>{if([' ','Enter'].includes(event.key)){event.preventDefault();controllerRef.current?.beginHeld(direction,`button-${direction}`);}}}
     onKeyUp={()=>controllerRef.current?.releaseHeld(`button-${direction}`)} onBlur={()=>controllerRef.current?.releaseHeld(`button-${direction}`)}><Icon size={28} weight="bold"/></button>;
+  const supportButtons = <>
+    <button type="button" aria-pressed={game.assisted} onClick={()=>controllerRef.current?.toggleAssist()}><HandPalm size={19}/><span>Footwork {game.assisted?'on':'off'}</span></button>
+    <button type="button" aria-pressed={game.rallyPause} onClick={()=>controllerRef.current?.toggleHold()}><HandPalm size={19}/><span>Rally Hold</span></button>
+  </>;
   return <div className={`rally-pals-game ${view.paused?'is-paused':''}`} data-testid="rally-pals-game" data-pal-world={theme.id} data-hero={theme.hero} data-phase={game.mode==='targets'?(view.targetPhase==='serve'?'serve':'rally'):game.phase} data-mode={game.mode} data-renderer={view.renderer} data-index={game.index} data-aim={game.aim??''}>
     <div ref={stageRef} className="rally-pals-world" role="img" aria-label={`${theme.hero}'s ${theme.name} tennis court. Use movement, aim and swing controls to play.`} onPointerUp={event=>{
       if(event.target!==event.currentTarget&&!event.target.classList.contains('rally-pals-canvas'))return;
@@ -531,7 +545,8 @@ export default function RallyPalsGame({ difficulty='easy',sessionSeed=0,journey,
     <div className="rally-pals-feedback" role="status" aria-live="polite">{game.message}</div>
     <div className="rally-pals-controls">
       <div className="rally-pals-movement" role="group" aria-label={`Move ${theme.hero}`}>{moveButton('left',ArrowLeft,'Move left')}{moveButton('up',ArrowUp,'Move forward')}{moveButton('down',ArrowDown,'Move back')}{moveButton('right',ArrowRight,'Move right')}</div>
-      <div className="rally-pals-support"><button type="button" aria-pressed={game.assisted} onClick={()=>controllerRef.current?.toggleAssist()}><HandPalm size={19}/><span>Footwork {game.assisted?'on':'off'}</span></button><button type="button" aria-pressed={game.rallyPause} onClick={()=>controllerRef.current?.toggleHold()}><HandPalm size={19}/><span>Rally Hold</span></button></div>
+      {gameToolsHost ? createPortal(<div className="rally-pals-menu">{supportButtons}</div>,gameToolsHost)
+        : (!compactCourt || gameToolsHost === undefined) && <div className="rally-pals-support">{supportButtons}</div>}
       <div className="rally-pals-shots"><button type="button" className={`rally-pals-swing ${view.contact?'has-contact':''}`} onClick={()=>controllerRef.current?.swing(false)}><TennisBall size={27} weight="fill"/><span>{(game.mode==='targets'?view.targetPhase==='serve':game.phase==='serve')?'Serve':'Swing'}</span></button><button type="button" className="rally-pals-lob" onClick={()=>controllerRef.current?.swing(true)}><ArrowUp size={27} weight="bold"/><span>Lob</span></button></div>
     </div>
     {game.saveError&&<div className="rally-pals-save" role="alert"><p>Your game is waiting to save.</p><button type="button" onClick={()=>controllerRef.current?.retrySave()}><ArrowClockwise size={22}/>Try saving again</button></div>}

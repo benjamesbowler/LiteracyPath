@@ -2,7 +2,7 @@ import { mkdir } from 'node:fs/promises';
 import { devices, test, expect } from '@playwright/test';
 import { WORKSHOP_OBJECTS } from '../../src/utils/workshopObjects.js';
 
-const EVIDENCE='.artifacts/phonics-overhaul/building';
+const EVIDENCE='.artifacts/audit-repairs/games/building';
 const GAMES=['cvc-word-builder','blend-and-build','letter-garden'];
 test.use({...devices['iPad Mini landscape'],browserName:'webkit'});
 test.beforeAll(async()=>mkdir(EVIDENCE,{recursive:true}));
@@ -33,19 +33,24 @@ async function checkControls(page){
       const units=WORKSHOP_OBJECTS[target].units;
       const wrong=(await page.locator('[data-grapheme]').evaluateAll(nodes=>nodes.map(node=>node.dataset.grapheme))).find(part=>part!==units[0].grapheme);
       await page.getByRole('button',{name:`Place ${wrong}`,exact:true}).tap();
-      await expect(page.locator('.pb-feedback')).toContainText(`${wrong} is not the next sound in ${target}`);
+      await expect(page.locator('.pb-feedback')).toContainText(`${wrong} does not match the next sound.`);
+      await expect(page.locator('.pb-feedback')).not.toContainText(target);
       for(const unit of units)await page.getByRole('button',{name:`Place ${unit.grapheme}`,exact:true}).tap();
     }else if(game==='blend-and-build'){
       const rime=await page.locator('[data-rime]').getAttribute('data-rime'),expected=target.slice(0,-rime.length);
       const wrong=(await page.locator('[data-onset]').evaluateAll(nodes=>nodes.map(node=>node.dataset.onset))).find(part=>part!==expected);
       await page.getByRole('button',{name:`Join ${wrong} to ${rime}`,exact:true}).tap();
-      await expect(page.locator('.pb-feedback')).toContainText(`We need ${target}`);
+      await expect(page.locator('.pb-feedback')).toContainText(`${wrong} + ${rime} makes ${wrong + rime}`);
+      await expect(page.locator('.pb-family-display img')).toBeVisible();
+      await expect(page.locator('.pb-feedback')).not.toContainText(target);
       await page.getByRole('button',{name:`Join ${expected} to ${rime}`,exact:true}).tap();
     }else{
       const index=Number(await stage.getAttribute('data-change-index'));
       const wrong=(await page.locator('[data-seed]').evaluateAll(nodes=>nodes.map(node=>node.dataset.seed))).find(letter=>letter!==target[index]);
       await page.getByRole('button',{name:`Plant ${wrong}`,exact:true}).tap();
-      await expect(page.locator('.pb-feedback')).toContainText(`We need ${target}`);
+      await expect(page.locator('.pb-feedback')).toContainText(`You picked ${wrong}. Keep`);
+      await expect(page.locator('.pb-feedback')).not.toContainText(target);
+      await expect(page.locator('[data-seed=q]')).toHaveCount(0);
       await page.getByRole('button',{name:`Plant ${target[index]}`,exact:true}).tap();
       await expect(stage).toHaveAttribute('data-built','1');
     }

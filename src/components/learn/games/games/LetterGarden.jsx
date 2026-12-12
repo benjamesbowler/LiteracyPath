@@ -27,14 +27,15 @@ function GardenBed({ rounds, state, isSoundEnabled }) {
     // Three plausible seeds keep the direct choice readable on small phones.
     // Difficulty comes from the word/grapheme contrast, never smaller targets.
     const count = 3;
-    const chosen = new Set([expected, old, ...round.bank.filter(letter => letter !== expected && letter !== old).slice(0, count - 2)]);
+    const chosen = new Set([expected, old, ...round.bank.filter(letter => letter !== "q" && letter !== expected && letter !== old).slice(0, count - 2)]);
     return round.bank.filter(letter => chosen.has(letter));
   }, [round]);
   function plant(letter) {
     if (state.paused || solved) return;
     const next = [...round.sourceWord]; next[round.changeIndex] = letter;
     if (next.join("") !== round.word) {
-      setWrong(`${letter} makes ${next.join("")}. Listen again. Change letter ${round.changeIndex + 1}.`);
+      const keep = [round.sourceWord.slice(0, round.changeIndex), round.sourceWord.slice(round.changeIndex + 1)].filter(Boolean).join(" and ");
+      setWrong(`You picked ${letter}. Keep ${keep}. Try ${round.changeIndex === 0 ? "the first sound" : "letter " + (round.changeIndex + 1)} again.`);
       setMistakes(mistakes + 1);
       state.onWorldSnapshot?.({ ...state.worldSnapshot, gardenHintIndex: state.index, gardenHintMistakes: mistakes + 1 });
     }
@@ -49,7 +50,7 @@ function GardenBed({ rounds, state, isSoundEnabled }) {
     </header>
     <div className="pb-world">
       <div className="pb-garden-guide"><img src={CAST.woolly.heroSprite || CAST.woolly.sprite} alt={CAST.woolly.name} draggable="false" /></div>
-      <div className="pb-garden-goal"><span>Grow</span><WordPicture key={round.word} word={round.word} answerNeutral={!solved} />{solved && <strong>{round.word}</strong>}<PhonicsTargetHint word={round.word} mistakes={mistakes} solved={solved} /></div>
+      <div className="pb-garden-goal"><span>{round.word === "jet" && !solved ? "A fast plane" : "Grow"}</span><WordPicture key={round.word} word={round.word} answerNeutral={!solved} />{solved && <strong>{round.word}</strong>}<PhonicsTargetHint word={round.word} mistakes={mistakes} solved={solved} /></div>
       <div className="pb-word-bed">
         <div className="pb-garden-row" role="group" aria-label="Word garden"><div className="pb-garden-letters">{letters.map((letter, index) => <span className={`pb-garden-letter${index === round.changeIndex ? " is-changing" : ""}${solved ? " is-solved" : ""}`} key={index} aria-label={`${index === round.changeIndex ? "Change " : ""}letter ${index + 1}: ${letter}`}>{letter}<span className="pb-letter-marker" aria-hidden="true">{index === round.changeIndex ? solved ? "✓" : "↓" : ""}</span></span>)}</div><Flower grown={solved} kind={round.flower} /></div>
         <div className="pb-piece-bank pb-seed-bank" role="group" aria-label="Letter seeds">{seeds.map(letter => <button type="button" key={letter} className="pb-tile pb-seed" data-seed={letter} disabled={state.paused || solved} onClick={() => plant(letter)} aria-label={`Plant ${letter}`}>{letter}<span aria-hidden="true">✦</span></button>)}</div>

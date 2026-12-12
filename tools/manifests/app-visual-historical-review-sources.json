@@ -16,6 +16,8 @@
     "accepted-historical-map:literacy-mock-v15:mixed=true",
     "accepted-historical-map:literacy-mock-v16:mixed=false",
     "accepted-historical-map:literacy-mock-v16:mixed=true",
+    "accepted-historical-map:literacy-mock-v17:mixed=false",
+    "accepted-historical-map:literacy-mock-v17:mixed=true",
     "accepted-historical-map:literacy-mock-v1:mixed=false",
     "accepted-historical-map:literacy-mock-v2:mixed=false",
     "accepted-historical-map:literacy-mock-v3:mixed=false",
@@ -104,7 +106,7 @@
     },
     {
       "path": "src/content/assessments/v3/assessmentImageStyleDecisions.js",
-      "sha256": "e8867f497aaab2fac80a7dccd33cc54dc061131f1917596494d6fc9ccd41a1fd"
+      "sha256": "e227c10954b656be987b878847127f0908369caf93fa512ed3fd629aff29b963"
     },
     {
       "path": "src/content/assessments/v3/objectiveAssessmentImageStyleDecisions.generated.js",
@@ -136,7 +138,7 @@
     },
     {
       "path": "src/data/generated/mediaQaReviewItems.generated.js",
-      "sha256": "3e2c396e610408aaa5d0ee3937b7ee018b84b4fda84d0d0b9835422706f5043f"
+      "sha256": "692dd7c01f427e0c483e12927c06597d9eb6916f6789c7d977fbfe9fe12f1d47"
     },
     {
       "path": "src/data/generated/vocabularyRuntime.generated.js",

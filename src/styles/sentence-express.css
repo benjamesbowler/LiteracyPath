@@ -845,3 +845,37 @@ button.sx-carbox:active { transform: translateY(2px); }
   .sx-spurcars .sx-carbox { width: 100%; min-width: 0; height: 64px; }
   .sx-spurcars .sx-carword { font-size: clamp(16px, 5.5cqw, 22px); }
 }
+
+/* Keep the printed choice on the carriage body, clear of both wheelsets. */
+.sx-stage .sx-spurcars .sx-carbox:not(.sx-ghostbox) .sx-carword {
+  top:24%; left:8%; right:8%; line-height:1.1; padding:2px;
+  border-radius:6px; background:#fff9e6; color:#172f38; text-shadow:none;
+}
+.sx-stage .sx-model-switch {
+  min-width:56px; min-height:56px; padding:4px; font:inherit; font-size:14px; font-weight:800;
+  background:#fff9e6; color:#172f38; border:2px solid #8b7443; border-radius:9px;
+}
+@container(max-height:430px) {
+  .lg-game-player[data-authored-art] .sx-stage[data-phase="shunt"][data-task="build"] {
+    grid-template-rows:68px minmax(66px,1fr) auto;
+  }
+  .lg-game-player[data-authored-art] .sx-stage[data-task="build"] .sx-yard {
+    gap:4px 8px; grid-template-rows:auto 56px auto;
+  }
+  .lg-game-player[data-authored-art] .sx-instruction:has(.sx-hint) .sx-objective { font-size:14px; margin:0; }
+  .lg-game-player[data-authored-art] .sx-instruction .sx-hint { font-size:14px; margin:0; }
+  .lg-game-player[data-authored-art] .sx-stage[data-task="build"] .sx-sentence-cue .sx-target {
+    font-size:16px; line-height:1.12; margin:0; min-width:0; white-space:normal;
+  }
+  .sx-stage .sx-spurcars .sx-carbox:not(.sx-ghostbox) .sx-carword { top:18%; font-size:18px; }
+}
+
+@container (max-width:450px) and (min-height:431px) {
+  .lg-game-player[data-authored-art] .sx-stage[data-task="build"] {
+    grid-template-rows:104px minmax(80px,1fr) minmax(min(320px,calc(100cqh - 184px)),1fr);
+  }
+  .lg-game-player[data-authored-art] .sx-stage[data-task="build"] .sx-yard { gap:6px; padding:6px 8px; }
+  .sx-stage[data-task="build"] .sx-instruction:has(.sx-hint) .sx-step {display:none}
+  .lg-game-player[data-authored-art] .sx-stage[data-task="build"] .sx-objective {font-size:16px;margin:0}
+  .sx-stage[data-task="build"] .sx-workbench {padding-block:0}
+}

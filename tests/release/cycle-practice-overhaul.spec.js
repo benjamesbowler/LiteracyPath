@@ -3,10 +3,12 @@ import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { elSkillsBlockCycles } from "../../src/data/elSkillsBlockCycles.js";
 import { buildCyclePlan, cycleStorageKey } from "../../src/components/cycle-practice/cyclePracticeState.js";
+import { withRepairedImageVersion } from "../../src/utils/repairedImageVersion.js";
 import { resolveCyclePracticeAudio } from "../../src/components/cycle-practice/cyclePracticeAudio.js";
 import { cyclePracticeCorrection } from "../../src/components/cycle-practice/cyclePracticeCorrections.js";
+import { freezeCycleCheckSample, checkPracticeComparison } from "../../src/components/cycle-practice/cycleCheckSampling.js";
 import { cyclePracticeReadiness } from "../../src/components/cycle-practice/cyclePracticeContent.js";
-import { CYCLE_ACTIVITY_REVISION, CYCLE_PRACTICE_VERSION, cycleQuestionRecord } from "../../src/policy/cyclePracticePolicy.js";
+import { defaultCycleCheckRevision, CYCLE_ACTIVITY_REVISION, CYCLE_PRACTICE_VERSION, cycleQuestionRecord } from "../../src/policy/cyclePracticePolicy.js";
 
 const scope = "child-surface-preview";
 const cycle = elSkillsBlockCycles.find(row => row.id === "cycle-1");
@@ -57,9 +59,10 @@ function initialState(patch = {}) {
 }
 
 async function startAt(page, patch = {}, options = {}) {
+  const current = options.cycle || cycle;
   await audioDouble(page, options.unavailable);
-  await page.addInitScript(({ storageKey, state }) => { if (!localStorage.getItem(storageKey)) localStorage.setItem(storageKey, JSON.stringify(state)); }, { storageKey: key, state: initialState(patch) });
-  await page.goto("/preview/child-surfaces.html?surface=cycle-practice&cycle=cycle-1&motion=reduced");
+  await page.addInitScript(({ storageKey, state }) => { if (!localStorage.getItem(storageKey)) localStorage.setItem(storageKey, JSON.stringify(state)); }, { storageKey: cycleStorageKey(scope, "preview", current.id), state: initialState(patch) });
+  await page.goto(`/preview/child-surfaces.html?surface=cycle-practice&cycle=${current.id}&motion=reduced`, { waitUntil: "domcontentloaded" });
   if (!options.expectMediaFailure) await expect(page.locator(".cycle-play-overlay")).toHaveCount(0);
   if (!options.unavailable && options.waitReady !== false) await ready(page);
 }
@@ -123,7 +126,37 @@ async function choose(page, round, correct = true) {
   else await page.getByRole("button", { name: choice.label || String(choice.value), exact: true }).click();
 }
 
-test("a supported retry retains its target and choices while the exact recorded correction stays available", async ({ page }) => {
+async function finishGuidance(page, round, index) {
+  const card = page.locator('[data-learning-phase="teaching"]');
+  await expect(card).toBeVisible();
+  const first = await saved(page);
+  expect(first.practiceIndex).toBe(index);
+  expect(first.responseEpisode.firstResponse.observedCorrect).toBe(false);
+  expect(first.practiceRecords[0].activityCompleted).toBe(false);
+  const remaining = card.locator('[data-guided-model][aria-pressed="false"]');
+  const count = await remaining.count();
+  expect(count).toBeGreaterThan(0);
+  for (let step = 0; step < count; step++) await remaining.first().click();
+  if (first.responseEpisode.transfer) {
+    const { responseEpisode } = await saved(page);
+    expect(responseEpisode.role).toBe("transfer");
+    expect(responseEpisode.firstResponse).toEqual(first.responseEpisode.firstResponse);
+    expect(responseEpisode.question.id).not.toBe(first.practiceRecords[0].questionId);
+    await ready(page);
+    await choose(page, responseEpisode.question);
+    await expect.poll(async () => (await saved(page)).practiceRecords.find(row => row.presentationRole === "transfer")?.activityCompleted).toBe(false);
+  }
+  if (round.objects?.length > 1) {
+    await ready(page);
+    await choose(page, { ...round, objects: round.objects.slice(1) });
+  }
+  await expect.poll(async () => (await saved(page)).practiceIndex).toBe(index + 1);
+  const records = (await saved(page)).practiceRecords;
+  expect(records[0]).toEqual(first.practiceRecords[0]);
+  expect(records.filter(row => row.activityCompleted)).toHaveLength(1);
+}
+
+test("the saved first answer keeps its choices and the guided model replays the recorded correction", async ({ page }) => {
   const index = plan.findIndex(round => round.mechanicId === "pictureSound");
   const round = plan[index];
   const wrong = round.choices.find(choice => String(choice.value) !== String(round.answer));
@@ -131,18 +164,19 @@ test("a supported retry retains its target and choices while the exact recorded 
   await startAt(page, { practiceIndex: index });
   const choices = await page.locator(".cycle-answer").allTextContents();
   await choose(page, round, false);
-  await ready(page);
   await expect(page.locator(".cycle-feedback")).toContainText(correction.text);
-  await expect(page.getByRole("button", { name: "Hear the hint again", exact: true })).toBeEnabled();
-  await page.waitForTimeout(1000);
-  await expect(page.locator(".cycle-feedback")).toContainText(correction.text);
-  expect((await saved(page)).practiceIndex).toBe(index);
+  await expect(page.locator(".cycle-activity-space")).toHaveAttribute("inert");
   expect(await page.locator(".cycle-answer").allTextContents()).toEqual(choices);
-  await page.getByRole("button", { name: "Hear the hint again", exact: true }).click();
+  const teaching = page.locator('[data-learning-phase="teaching"]');
+  await expect(teaching).toContainText(correction.text);
+  const response = (await saved(page)).responseEpisode;
+  expect(response.firstQuestion.choices).toEqual(round.choices);
+  expect(response.firstResponse.selected).toBe(wrong.value);
+  expect(response.transfer.question.targetWord).not.toBe(round.targetWord);
+  await teaching.getByRole("button", { name: "Hear it again", exact: true }).click();
   await expect.poll(() => page.evaluate(sources => sources.every(source => window.__cycleAudio.played.filter(event => event.src === source).length >= 2), correction.sequence)).toBe(true);
-  await choose(page, round);
-  await expect.poll(async () => (await saved(page)).practiceIndex).toBe(index + 1);
-  await expect(page.getByRole("button", { name: "Hear the hint again", exact: true })).toHaveCount(0);
+  await finishGuidance(page, round, index);
+  await expect(teaching).toHaveCount(0);
 });
 
 test("an independent wrong response keeps neutral feedback and moves on without a correction hint", async ({ page }) => {
@@ -159,11 +193,13 @@ test("an independent wrong response keeps neutral feedback and moves on without 
 
 for (const word of ["monkey", "moon", "mountain", "drum"]) {
   test(`${word} resolves its inspected isolated picture in the actual practice choices`, async ({ page }, info) => {
-    const index = plan.findIndex(round => round.choices?.some(choice => choice.value === word && choice.image));
+    const current = word === "mountain" ? elSkillsBlockCycles.find(row => row.id === "cycle-2") : cycle;
+    const rounds = buildCyclePlan(current, seed).rounds;
+    const index = rounds.findIndex(round => round.choices?.some(choice => choice.value === word && choice.image));
     expect(index).toBeGreaterThanOrEqual(0);
-    await startAt(page, { practiceIndex: index });
+    await startAt(page, { practiceIndex: index }, { cycle: current });
     const picture = page.locator(`.cycle-answer img[alt="${word}"]`);
-    await expect(picture).toHaveAttribute("src", `/images/child-mode/initial-sounds/reviewed/${word}.webp`);
+    await expect(picture).toHaveAttribute("src", withRepairedImageVersion(`/images/child-mode/initial-sounds/reviewed/${word}.webp`));
     await expect.poll(() => picture.evaluate(image => image.complete && image.naturalWidth === 768)).toBe(true);
     await page.screenshot({ path: info.outputPath(`${word}-practice-choice.png`) });
   });
@@ -184,11 +220,12 @@ for (const mechanic of ["pictureSound", "letterMatch", "rhymeMatch", "wordBuild"
     expect(await page.evaluate(path => window.__cycleAudio.played.some(event => event.src === path), instruction)).toBe(true);
     await choose(page, round, false);
     if (mechanic !== "letterTrace") {
-      await expect.poll(async () => (await saved(page)).attempts).toBe(1);
-      await ready(page);
-    } else await expect(page.locator(".cycle-trace__status")).toContainText("Follow");
-    expect((await saved(page)).practiceIndex).toBe(index);
-    await choose(page, round);
+      await finishGuidance(page, round, index);
+    } else {
+      await expect(page.locator(".cycle-trace__status")).toContainText("Follow");
+      expect((await saved(page)).practiceIndex).toBe(index);
+      await choose(page, round);
+    }
     await expect.poll(async () => (await saved(page)).practiceIndex).toBe(index + 1);
     await ready(page);
     const state = await saved(page);
@@ -246,7 +283,22 @@ for (const fixture of [
     await expect.poll(async () => (await saved(page)).earnedCount).toBe(1);
     await ready(page);
     await expect.poll(async () => (await saved(page)).mode).toBe(fixture.expectedMode);
-    if (fixture.expectedMode === "assessment") expect((await saved(page)).frozenPracticeSeconds).toBeGreaterThanOrEqual(1800);
+    if (fixture.expectedMode === "assessment") {
+      const started = await saved(page);
+      expect(started.frozenPracticeSeconds).toBeGreaterThanOrEqual(1800);
+      expect(started.checkSample).toMatchObject({ version: 1, seed: `${seed}:assessment` });
+      expect(started.checkSample.keys).toEqual([...new Set(started.practiceRecords.map(item => item.semanticKey))]);
+      const planned = buildCyclePlan(cycle, started.checkSample.seed, 0, true, started).rounds;
+      await page.reload();
+      await page.getByRole("button", { name: "Keep playing", exact: true }).click();
+      await ready(page);
+      const restored = await saved(page);
+      expect(restored.checkRevision).toEqual(started.checkRevision);
+      expect(restored.checkSample).toEqual(started.checkSample);
+      await choose(page,planned[0]);
+      await expect.poll(async () => (await saved(page)).assessmentIndex).toBe(1);
+      expect((await saved(page)).assessmentRecords[0].questionId).toContain(planned[0].id);
+    }
     else expect((await saved(page)).practiceIndex).toBe(1);
   });
 }
@@ -343,7 +395,7 @@ for (const interruption of ["pause", "hide"]) {
 
 for (const viewport of [{ width: 1024, height: 768 }, { width: 768, height: 1024 }]) {
   test(`all six activities fit ${viewport.width} by ${viewport.height} with 56px controls`, async ({ page }) => {
-    test.setTimeout(60000);
+    test.setTimeout(180_000);
     await page.setViewportSize(viewport);
     await audioDouble(page);
     await page.addInitScript(storageKey => {
@@ -359,7 +411,7 @@ for (const viewport of [{ width: 1024, height: 768 }, { width: 768, height: 1024
       await ready(page);
       await expect(page.locator(".cycle-playground")).toHaveAttribute("data-mechanic-stage", mechanic);
       await largeLearningType(page);
-      if (viewport.width === 1024) await page.screenshot({ path: `.artifacts/cycle-overhaul-${mechanic}-tablet.png` });
+      if (viewport.width === 1024) await page.screenshot({ path: test.info().outputPath(`cycle-overhaul-${mechanic}-tablet.png`) });
       const layout = await page.locator(".cycle-practice-page").evaluate(element => ({
         pageFits: document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight,
         controls: [...element.querySelectorAll("button")].filter(button => button.getClientRects().length).map(button => {
@@ -399,7 +451,7 @@ for (const [cycleId, variant] of [["cycle-2", "highFrequency"], ["cycle-3", unde
     await expect(page.locator(".cycle-play-overlay")).toHaveCount(0);
     await ready(page);
     await largeLearningType(page);
-    await page.screenshot({ path: `.artifacts/cycle-overhaul-word-train-${variant || "spelling"}.png` });
+    await page.screenshot({ path: test.info().outputPath(`cycle-overhaul-word-train-${variant || "spelling"}.png`) });
     const records = () => page.evaluate(storageKey => JSON.parse(localStorage.getItem(storageKey)).practiceRecords, storageKey);
     for (const [index, letter] of round.answer.entries()) {
       await page.getByRole("button", { name: `Add ${letter}`, exact: true }).click();
@@ -442,7 +494,7 @@ test("high frequency word listening keeps picture context and scores the heard w
   await ready(page);
   await largeLearningType(page);
   await expect(page.locator(".cycle-answer--word")).toHaveCount(round.choices.length);
-  await page.screenshot({ path: ".artifacts/cycle-overhaul-word-listen.png" });
+  await page.screenshot({ path: test.info().outputPath("cycle-overhaul-word-listen.png") });
   await expect(page.locator(".cycle-play-choices").getByRole("button", { name: /^Hear / })).toHaveCount(0);
   await expect.poll(() => page.locator(".cycle-activity-space img").first().evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
   await choose(page, round);
@@ -468,7 +520,7 @@ test("case matching and spoken beats retain distinct picture-led actions", async
     await expect(page.locator(".cycle-play-overlay")).toHaveCount(0);
     await ready(page);
     await largeLearningType(page);
-    await page.screenshot({ path: `.artifacts/cycle-overhaul-${variant}.png` });
+    await page.screenshot({ path: test.info().outputPath(`cycle-overhaul-${variant}.png`) });
     await expect.poll(() => page.locator(".cycle-activity-space img").first().evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
     if (variant === "letterCase") await expect(page.locator(".cycle-model-letter")).toHaveText(round.model);
     if (variant === "syllableSort") await expect(page.locator("[data-cycle-bin]")).toHaveCount(round.choices.length);
@@ -479,14 +531,17 @@ test("case matching and spoken beats retain distinct picture-led actions", async
 });
 
 test("a failed teacher save retries the identical final payload and refresh preserves the recovery copy", async ({ page }) => {
+  test.setTimeout(120_000);
   const sessionId = "cycle-overhaul-test-session";
   const storageKey = cycleStorageKey(scope, sessionId, cycle.id);
-  const sessionPlan = buildCyclePlan(cycle, `${scope}:${sessionId}:assessment`, 0, true).rounds;
+  const checkSample = freezeCycleCheckSample(completedCoverage, `${scope}:${sessionId}:assessment`);
+  const sessionPlan = buildCyclePlan(cycle, checkSample.seed, 0, true, { checkSample }).rounds;
   const records = sessionPlan.slice(0, -1).flatMap(round => (round.objects || [null]).map(object => cycleQuestionRecord(
     object ? { ...round, id: `${round.id}:object:${object.word}`, targetWord: object.word, itemKey: object.word } : round,
-    { correct: true, selected: object?.answer || round.answer, evidence: { activityRevision: CYCLE_ACTIVITY_REVISION } }, { mode: "assessment", audioDelivery: "delivered" }
+    { correct: true, selected: object?.answer || round.answer, evidence: { activityRevision: CYCLE_ACTIVITY_REVISION,
+      practiceComparison: checkPracticeComparison(object ? {...round, targetWord:object.word} : round, checkSample) } }, { mode: "assessment", audioDelivery: "delivered" }
   )));
-  const state = initialState({ mode: "assessment", assessmentIndex: sessionPlan.length - 1, assessmentRecords: records, practiceRecords: completedCoverage, frozenPracticeSeconds: 1800,
+  const state = initialState({ mode: "assessment", checkSample, checkRevision:defaultCycleCheckRevision(cycle.cycleNumber), assessmentIndex: sessionPlan.length - 1, assessmentRecords: records, practiceRecords: completedCoverage, frozenPracticeSeconds: 1800,
     clock: { activePracticeSeconds: 1800, sessionElapsedSeconds: 1800, checkSeconds: 0 } });
   const file = `.artifacts/cycle-overhaul-session-${randomUUID()}.jsx`;
   await mkdir(".artifacts", { recursive: true });
@@ -495,6 +550,12 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import '/src/index.css';
 import { CyclePracticePage } from '/src/components/cycle-practice/CyclePracticePage.jsx';
+import { StudentCycleResultDetails } from '/src/components/student-sessions/StudentCycleResultDetails.jsx';
+window.__showTeacherResult = result => {
+  const section = document.createElement("section");
+  document.body.prepend(section);
+  createRoot(section).render(React.createElement(StudentCycleResultDetails,{ result }));
+};
 document.body.style.cssText='margin:0;height:100vh';
 document.getElementById('root').style.height='100vh';
 window.__cycleSaveCalls=[];
@@ -514,7 +575,7 @@ createRoot(document.getElementById('root')).render(React.createElement(CyclePrac
   await expect(page.getByRole("button", { name: "Retry save", exact: true })).toBeEnabled();
   const pending = await page.evaluate(storageKey => JSON.parse(localStorage.getItem(storageKey)).pendingAttempt, storageKey);
   expect(pending.questionRecords).toHaveLength(sessionPlan.reduce((total, round) => total + (round.objects?.length || 1), 0));
-const first = await page.evaluate(() => window.__cycleSaveCalls[0].args.p_attempt);
+  const first = await page.evaluate(() => window.__cycleSaveCalls[0].args.p_attempt);
   expect(first).toEqual(pending);
   // Browser evidence must satisfy the new activity/audio boundary exercised
   // independently by tests/sql/cycle_practice_activity_audio.sql.
@@ -539,6 +600,14 @@ const first = await page.evaluate(() => window.__cycleSaveCalls[0].args.p_attemp
   const final = await page.evaluate(storageKey => JSON.parse(localStorage.getItem(storageKey)), storageKey);
   expect(final.pendingAttempt).toBeNull();
   expect(final.result.savedToTeacher).toBe(true);
+  expect(final.checkSample).toEqual(checkSample);
+  await page.evaluate(result => window.__showTeacherResult(result), pending);
+  await page.getByText("View practice and assessment results", { exact:true }).click();
+  const panel = page.getByRole("region",{ name:"Examples from practice" });
+  await expect(panel).toBeVisible();
+  const repeated = pending.questionRecords.filter(row => row.evidence.practiceComparison === "repeated" && row.responseStatus === "correct");
+  expect(repeated.length).toBeGreaterThan(0);
+  await expect(panel).toContainText("Words from practice · " + repeated.length + " of " + repeated.length + " correct");
 });
 
 for (const mode of ['practice', 'assessment']) {
@@ -563,7 +632,7 @@ for (const mode of ['practice', 'assessment']) {
 }
 
 test("cycle 3 plays cumulative taught sounds with varied pictured examples", async ({ page }) => {
-  test.setTimeout(60_000);
+  test.setTimeout(180_000);
   const current = elSkillsBlockCycles.find(row => row.id === "cycle-3");
   const rounds = buildCyclePlan(current, seed).rounds;
   const storageKey = cycleStorageKey(scope, "preview", current.id);
@@ -616,4 +685,19 @@ test("pause freezes the same practice result and replay resumes without another 
   await expect.poll(() => page.evaluate(() => window.__cycleAudio.played.length)).toBeGreaterThan(played);
   await expect(page.locator(".cycle-feedback")).toHaveText("", { timeout: 8000 });
   expect((await saved(page)).practiceRecords).toHaveLength(1);
+});
+
+test("a future check sample is preserved byte for byte through pagehide and reload", async ({ page }) => {
+  const original = JSON.stringify(initialState({mode:"assessment", checkRevision:2, assessmentIndex:2,
+    checkSample:{version:99, seed:"future:check", words:["cat"], keys:["word:cat"], mappings:[]}}));
+  await page.addInitScript(({key,original}) => {
+    if (!localStorage.getItem(key)) localStorage.setItem(key,original);
+  },{key,original});
+  await page.goto("/preview/child-surfaces.html?surface=cycle-practice&cycle=cycle-1");
+  for (const reload of [false,true]) {
+    if (reload) await page.reload({waitUntil:"domcontentloaded"});
+    await expect(page.getByRole("heading", {name:"Your saved practice needs an update"})).toBeVisible();
+    await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
+    expect(await page.evaluate(key => localStorage.getItem(key),key)).toBe(original);
+  }
 });

@@ -38,3 +38,17 @@
 @media (prefers-reduced-motion: reduce) {
   .lg-sound-beat-replay:active { transform: none; }
 }
+
+.lg-sound-beat-build:not([hidden]) {
+  position:absolute; z-index:4; inset:76px 8px 8px; margin:auto;
+  background:#fff9ed; border:3px solid #284777; border-radius:18px; color:#18263e;
+  padding:8px; max-width:720px; max-height:360px; overflow:auto;
+  display:flex; flex-direction:column; gap:12px; align-items:center; justify-content:safe center;
+  font-size:clamp(18px,2.5vw,25px); text-align:center;
+}
+.lg-sound-beat-build > div { display:flex; gap:8px; align-items:center; justify-content:center; }
+.lg-sound-beat-build img { width:60px; height:60px; object-fit:contain; }
+.lg-sound-beat-parts { flex-wrap:wrap; }
+.lg-sound-beat-build button { font:inherit; padding:5px 8px; border:2px solid #3454c8; border-radius:14px;
+  background:white; color:#18263e; min-width:56px; min-height:56px; font-weight:800; touch-action:manipulation; }
+@media(min-width:768px) and (min-height:568px){ .lg-sound-beat-build button { min-width:72px; min-height:72px; } }

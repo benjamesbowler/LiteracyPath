@@ -132,7 +132,7 @@ export const SENTENCE_FIX = {
     { kind: "word", prompt: "Choose the best word.", display: "I ___ a red bus.", say: "I see a red bus.", answer: "see", options: ["see", "sit", "sun"] },
     { kind: "capital", prompt: "Which word starts the sentence?", display: "___ dog can dig.", say: "My dog can dig.", answer: "My", options: ["My", "my", "mY"] },
     { kind: "end", prompt: "Finish this calm telling sentence.", display: "The pig is in the mud___", say: "The pig is in the mud.", answer: ".", options: [".", "?", "!"] },
-    { kind: "word", prompt: "Choose the best word.", display: "The fox sat in the ___.", say: "The fox sat in the box.", answer: "box", options: ["box", "bus", "bat"] },
+    { kind: "word", prompt: "Choose the best word.", display: "The fox sat in the ___.", say: "The fox sat in the box.", answer: "box", options: ["box", "but", "bat"] },
     { kind: "end", prompt: "Finish this question.", display: "Is the bug on the rug___", say: "Is the bug on the rug?", answer: "?", options: [".", "?", "!"] }
   ],
   medium: [

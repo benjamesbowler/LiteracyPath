@@ -17,10 +17,13 @@ export function literacyMockWorkingSummary(pupil, { domains=null, now=Date.now()
   const source=(pupil?.responses || []).filter(row=>!domains || domains.includes(row.domainId));
   const independent=source.filter(row=>row.classification==='independent');
   const recent=independent.filter(row=>row.recent===true);
-  const boundaryAdaptive=pupil?.boundaryAdaptive===true || ['literacy-mock-v9','literacy-mock-v10','literacy-mock-v11','literacy-mock-v12','literacy-mock-v13','literacy-mock-v14','literacy-mock-v15','literacy-mock-v16'].includes(pupil?.contentVersion)
+  const boundaryAdaptive=pupil?.boundaryAdaptive===true || ['literacy-mock-v9','literacy-mock-v10','literacy-mock-v11','literacy-mock-v12','literacy-mock-v13','literacy-mock-v14','literacy-mock-v15','literacy-mock-v16','literacy-mock-v17'].includes(pupil?.contentVersion)
     || source.some(row=>row.itemSnapshot?.adaptiveAreaVersion===LITERACY_MOCK_V9_AREA_VERSION);
   const areaAdaptive=pupil?.areaAdaptive===true || boundaryAdaptive;
-  const boundaryStates=boundaryAdaptive ? literacyMockBoundaryStateV9(source,{contentVersion:pupil?.contentVersion}) : null;
+  // V17 uses the complete sequence to decide whether the Print area stops.
+  // A report filter changes the observations displayed, never that decision.
+  const routingHistory=pupil?.contentVersion==='literacy-mock-v17' ? pupil.responses || [] : source;
+  const boundaryStates=boundaryAdaptive ? literacyMockBoundaryStateV9(routingHistory,{contentVersion:pupil?.contentVersion}) : null;
   const sessionLimitReached = pupil?.run?.status === 'completed' && LITERACY_MOCK_SHORT_ITEM_COUNTS.includes(pupil?.maximumPlanned)
     && pupil?.run?.responses?.length >= pupil.maximumPlanned;
   const boundaryAreas=boundaryStates ? Object.entries(boundaryStates).filter(([id])=>!domains || domains.includes(id))

@@ -259,15 +259,15 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "ab-c-05::7": {
-    "displayedText": "Aiden checked his notes: warm spots, shiny things, interesting smells. Which clue could help?",
+    "displayedText": "Aiden studied his drawings. A ball. A bowl. A radiator. \"Where does Socks go when he's cold?\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "ab-c-05::8": {
-    "displayedText": "They still could not find Socks. Aiden sat on the step. Gray clouds covered the sky.",
+    "displayedText": "On the front step, Aiden pulled his knees in close. \"I bet he's curled up by somebody's radiator.\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "ab-c-05::9": {
-    "displayedText": "The phone rang. Mrs. Obi had found a small dog asleep beside her warm radiator.",
+    "displayedText": "The phone rang. \"He's here,\" said Mrs. Obi. \"Fast asleep by my radiator!\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "ab-c-06::1": {
@@ -543,15 +543,15 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "bob-and-nan-01::5": {
-    "displayedText": "Now Bob runs with Nan.",
+    "displayedText": "Run with me?",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "bob-and-nan-01::6": {
-    "displayedText": "They rest side by side.",
+    "displayedText": "Rest with me?",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "bob-and-nan-01::7": {
-    "displayedText": "Bob and Nan are pals!",
+    "displayedText": "Run again?",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "bob-and-nan-02-park::1": {
@@ -771,7 +771,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "bob-and-nan-09-read::3": {
-    "displayedText": "Nan helps Bob.",
+    "displayedText": "Nan points to the first letter.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "bob-and-nan-09-read::4": {
@@ -779,11 +779,11 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "bob-and-nan-09-read::5": {
-    "displayedText": "Bob reads one sentence.",
+    "displayedText": "The cat naps.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "bob-and-nan-09-read::6": {
-    "displayedText": "Bob reads the cat page!",
+    "displayedText": "Bob jumps up with the book!",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "bob-and-nan-09-read::7": {
@@ -2131,11 +2131,11 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "dino-pals-13-clumsy-to-the-rescue::11": {
-    "displayedText": "Dozy hugs the soggy pillow. His eyes close at once.",
+    "displayedText": "Dozy hugs the wet pillow. His eyes close. Clumsy keeps looking.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "dino-pals-13-clumsy-to-the-rescue::12": {
-    "displayedText": "Clumsy spots Wiggly's hat in the grass. \"I see it!\"",
+    "displayedText": "\"Wiggly, you forgot your hat!\" \"Where?\" \"Down there!\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "dino-pals-13-clumsy-to-the-rescue::2": {
@@ -3499,7 +3499,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-a-23-my-body::8": {
-    "displayedText": "My helmet protects my head. This body belongs to me.",
+    "displayedText": "I fasten my helmet. I'm ready to ride.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-a-24-rocks-and-pebbles::1": {
@@ -3591,7 +3591,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-level-a-01-colors::7": {
-    "displayedText": "We can see many colors!",
+    "displayedText": "Find two things the same color.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-level-a-02-farm-animals::1": {
@@ -3847,31 +3847,31 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-level-a-11-at-the-farm::1": {
-    "displayedText": "A red barn stands tall.",
+    "displayedText": "Who lives by the red barn?",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-level-a-11-at-the-farm::2": {
-    "displayedText": "A pig says oink.",
+    "displayedText": "Oink! A pig.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-level-a-11-at-the-farm::3": {
-    "displayedText": "A chick says peep.",
+    "displayedText": "Peep! A chick.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-level-a-11-at-the-farm::4": {
-    "displayedText": "A cow says moo.",
+    "displayedText": "Moo! A cow.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-level-a-11-at-the-farm::5": {
-    "displayedText": "This hay is food for animals.",
+    "displayedText": "The cow eats hay.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-level-a-11-at-the-farm::6": {
-    "displayedText": "A farm dog runs fast.",
+    "displayedText": "Here comes the farm dog!",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-level-a-11-at-the-farm::7": {
-    "displayedText": "These animals live on the farm.",
+    "displayedText": "Can you find four farm animals?",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-level-a-12-in-the-sea::1": {
@@ -4127,15 +4127,15 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-a-26::1": {
-    "displayedText": "A dog needs food, walks, and rest.",
+    "displayedText": "A dog needs food and a walk. Then it needs a rest.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-a-26::2": {
-    "displayedText": "A cat needs food, play, and quiet.",
+    "displayedText": "A cat needs food, time to play and a quiet bed.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-a-26::3": {
-    "displayedText": "A fish needs clean water and the right food.",
+    "displayedText": "A fish needs clean water. It needs fish food, too.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-a-26::4": {
@@ -4143,11 +4143,11 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-a-26::5": {
-    "displayedText": "A rabbit needs hay and space to hop.",
+    "displayedText": "A rabbit needs hay to eat and room to hop.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-a-26::6": {
-    "displayedText": "Different pets need different kinds of care.",
+    "displayedText": "A dog needs a walk. Does a fish?",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-a-27::1": {
@@ -4215,11 +4215,11 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-a-29::5": {
-    "displayedText": "My hands help me hold and make things.",
+    "displayedText": "I use both hands to stack the blocks.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-a-29::6": {
-    "displayedText": "I wash my hands with soap and water.",
+    "displayedText": "Now I wash my hands with soap and water.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-b-31::1": {
@@ -4939,7 +4939,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "james-and-anna-02-chips::3": {
-    "displayedText": "Chips grabs Dad's hat. Chomp! That is not grass.",
+    "displayedText": "Chips grabs Dad's hat. Chomp!",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "james-and-anna-02-chips::4": {
@@ -5455,19 +5455,19 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "level-c-nonfiction-10-frogs::6": {
-    "displayedText": "An adult frog flicks out its sticky tongue to catch a small insect.",
+    "displayedText": "The little frog grows. Soon it can flick out its sticky tongue and catch an insect.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "level-c-nonfiction-10-frogs::7": {
-    "displayedText": "A frog breathes with its lungs and through its moist skin.",
+    "displayedText": "A frog can breathe through its moist skin as well as its lungs.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "level-c-nonfiction-10-frogs::8": {
-    "displayedText": "Frogs have many skin colors. Some colors help frogs hide among leaves and plants.",
+    "displayedText": "Among the damp leaves, can you find the grown frogs?",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "level-c-nonfiction-10-frogs::9": {
-    "displayedText": "In spring, males call to females beside the pond. The life cycle can begin again.",
+    "displayedText": "In spring the males call beside the pond. Soon there may be eggs in the water again.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-01-muddy-has-a-bath::1": {
@@ -5815,15 +5815,15 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-10-giggly-has-the-hiccups::7": {
-    "displayedText": "The hiccups stop.",
+    "displayedText": "All quiet.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-10-giggly-has-the-hiccups::8": {
-    "displayedText": "Hic! One pops back out.",
+    "displayedText": "Hic!",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-10-giggly-has-the-hiccups::9": {
-    "displayedText": "One breath. The hiccups stop again!",
+    "displayedText": "Giggly takes one more slow breath.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-11-brave-climbs-the-hay-bale::1": {
@@ -6267,11 +6267,11 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-23-giggly-and-clucky-bake-a-cake::10": {
-    "displayedText": "They measure and bake again.",
+    "displayedText": "This time they measure the flour.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-23-giggly-and-clucky-bake-a-cake::11": {
-    "displayedText": "They share the tall cake.",
+    "displayedText": "A slice for each!",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-23-giggly-and-clucky-bake-a-cake::2": {
@@ -6283,11 +6283,11 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-23-giggly-and-clucky-bake-a-cake::4": {
-    "displayedText": "Giggly spills the flour.",
+    "displayedText": "Oops! Giggly spills the flour.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-23-giggly-and-clucky-bake-a-cake::5": {
-    "displayedText": "Giggly stops and cleans the mess.",
+    "displayedText": "Giggly wipes it up.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-23-giggly-and-clucky-bake-a-cake::7": {
@@ -6295,7 +6295,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-23-giggly-and-clucky-bake-a-cake::8": {
-    "displayedText": "A flat cake comes out.",
+    "displayedText": "Flat! Too little flour?",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-24-grumpys-secret::1": {
@@ -6703,7 +6703,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-01::10": {
-    "displayedText": "Pip hurried to Burrow and showed him the dull stone. \"Will I still be brave without its light?\" he asked. He remembered walking through the foggy marsh.",
+    "displayedText": "Pip hurried back to Burrow and turned the stone over in his palm. \"The light's gone,\" he said. \"Will I still be brave?\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-01::11": {
@@ -6715,11 +6715,11 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-01::2": {
-    "displayedText": "Pip knelt between the old roots and lifted the glowing stone carefully. Golden light warmed his fingers, and he wondered what kind of stone it could be.",
+    "displayedText": "Pip knelt between the roots and picked up the stone. It felt warm. He closed his hand, but gold light still shone between his fingers.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-01::3": {
-    "displayedText": "Burrow popped out of a nearby tunnel and peered closely at Pip's new discovery. \"Old stories call that a Bravery Stone,\" the mole explained.",
+    "displayedText": "Burrow poked his nose out of a tunnel. \"A Bravery Stone!\" Pip held it out. \"Will it work on somebody who's afraid of heights?\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-01::4": {
@@ -8003,7 +8003,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-28::10": {
-    "displayedText": "Luna's young owls walked beneath the arch, hooting as they went. The root hummed along and tightened its grip on the frame. Fern stepped through after the last owl.",
+    "displayedText": "\"Hoo!\" One little owl walked under the arch and the others followed, hooting one by one. By the fourth owl the root was humming along.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-28::2": {
@@ -8015,27 +8015,27 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-28::4": {
-    "displayedText": "Fern sang one calm note and waited for the root to relax. Instead, the root copied her sound by curling into one new loop. Fern stared.",
+    "displayedText": "Fern sang one long, soft note. As long as she held it, the root kept bending. The two ends met in a loop.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-28::5": {
-    "displayedText": "Fern tried three more soft notes, hoping a longer song would help. The silver root answered with three tight loops. They wrapped around the wooden rail.",
+    "displayedText": "Fern tried a tune instead. Three little notes, one after the other. Three tight loops wound round the rail. The owls were still stuck.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-28::6": {
-    "displayedText": "Fern stopped singing and waited until the clearing became completely quiet. With no new sound to copy, the silver root stopped moving.",
+    "displayedText": "Fern shut her mouth and the root went still. She waited. Up on the step, the little owls waited too. Nothing moved on the rail.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-28::7": {
-    "displayedText": "Beside the step stood an empty wooden frame. Fern gave it one quick tap. The root stretched toward the brief sound, then stopped before it could curl.",
+    "displayedText": "Fern touched the empty wooden frame beside the step with one finger. Tap! The root reached toward the sound and stopped. No loop.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-28::8": {
-    "displayedText": "Fern tapped the ground beside the frame. The root unwound from the rail and slid toward her finger. She waited for it to stop moving.",
+    "displayedText": "Fern crouched down and tapped the ground beside the frame. The root unwound from the rail and slid across the grass to her finger.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-28::9": {
-    "displayedText": "Fern tapped higher on the frame. The root climbed toward her finger and gripped the wood. Its last loose curve slid away from the step.",
+    "displayedText": "Fern reached as high as she could. One last tap. Up climbed the root, over the top and down the other side. The step was clear.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-29::1": {
@@ -8183,11 +8183,11 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-32::6": {
-    "displayedText": "Light entered one side of the crystal and left through two angled faces. One lantern beam became two. Now Flint understood the double shadows.",
+    "displayedText": "\"Look where the light goes in,\" said Pip. Flint could see one beam there. On the other side of the crystal he counted two.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-32::7": {
-    "displayedText": "Flint pulled the crystal free, but it slipped from his fingers. As it fell through the beam, two shadows jumped across the ground again. The crystal had caused them.",
+    "displayedText": "Flint pulled the crystal free. It slipped through his fingers and fell through the beam. Just for a moment, two shadows jumped across the path.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-32::8": {
@@ -8939,7 +8939,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "next-steps-22::4": {
-    "displayedText": "I lift the jug, but I do not dash. Dad is with me.",
+    "displayedText": "I lift the jug. \"Go out with me, moth!\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "next-steps-22::5": {
@@ -10211,7 +10211,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "willow-street-nanis-chapati-lunch::8": {
-    "displayedText": "Maya opens the tin. Lunch for everyone fits inside!",
+    "displayedText": "Maya lifts the lid. \"Room for one more cucumber slice!\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "willow-street-the-garden-gate::1": {
@@ -10279,35 +10279,35 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "willow-street-the-lunchbox-mix-up::1": {
-    "displayedText": "Maya opens her lunchbox and finds Samir's blue cup.",
+    "displayedText": "\"Samir, why is your blue cup in my lunch?\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "willow-street-the-lunchbox-mix-up::2": {
-    "displayedText": "Maya has her yellow box. Samir has his green box.",
+    "displayedText": "Maya checks her yellow box. Samir checks his green one.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "willow-street-the-lunchbox-mix-up::3": {
-    "displayedText": "Samir spots Maya's green apple inside his own lunchbox.",
+    "displayedText": "\"And here's your green apple, Maya!\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "willow-street-the-lunchbox-mix-up::4": {
-    "displayedText": "They trade the cup and apple. The spoon stays behind.",
+    "displayedText": "Maya passes the cup. Samir passes the apple.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "willow-street-the-lunchbox-mix-up::5": {
-    "displayedText": "Maya sees the spoon beside Samir's folded napkin.",
+    "displayedText": "\"Wait,\" says Maya. \"Whose spoon is that?\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "willow-street-the-lunchbox-mix-up::6": {
-    "displayedText": "Samir returns the spoon and thanks Maya.",
+    "displayedText": "\"Yours!\" Samir hands it back to Maya.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "willow-street-the-lunchbox-mix-up::7": {
-    "displayedText": "Now each lunchbox holds the right things.",
+    "displayedText": "\"Apple, spoon,\" says Maya. \"Cup,\" says Samir.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "willow-street-the-lunchbox-mix-up::8": {
-    "displayedText": "Maya and Samir eat lunch together at last.",
+    "displayedText": "\"Now can we eat?\" asks Samir.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "willow-street-the-puddle-plan::1": {
@@ -11555,7 +11555,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-b-05::8": {
-    "displayedText": "The water flows down the hill. It follows the river to the sea.",
+    "displayedText": "Start at the sea. Can you find the little stream?",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-b-06::1": {
@@ -12899,7 +12899,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-c-17::8": {
-    "displayedText": "The otter uses the stone to break the shell and reach its food. The stone is a tool.",
+    "displayedText": "One flat stone. One open clam. The otter used the stone as a tool.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-c-18::1": {
@@ -14439,11 +14439,11 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-d-29::1": {
-    "displayedText": "In our pretend shop, this ball costs six dollars. Kit has two dollars in play money.",
+    "displayedText": "Zoe runs our pretend shop. The ball costs six dollars. Kit has two play dollars.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-d-29::10": {
-    "displayedText": "Three groups of two dollars made six dollars. Kit saved enough to buy the ball.",
+    "displayedText": "Zoe counts the money in pairs. \"Two, four, six.\" Kit has the ball.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-d-29::2": {
@@ -14455,27 +14455,27 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-d-29::4": {
-    "displayedText": "On Wednesday, Zoe gives him two more play dollars. Kit adds them to the jar.",
+    "displayedText": "Kit helps in the shop on Wednesday. Zoe pays him two more play dollars.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-d-29::5": {
-    "displayedText": "Now he has four dollars. The price is still six dollars, so he needs two more.",
+    "displayedText": "Kit counts four dollars. The ball costs six.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-d-29::6": {
-    "displayedText": "Kit could spend some money on something else. Then he would have less saved for the ball.",
+    "displayedText": "Kit looks at the little red car. Then he looks back at the ball. \"I'll wait.\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-d-29::7": {
-    "displayedText": "He keeps the four dollars together. On Saturday, he adds two more play dollars.",
+    "displayedText": "On Saturday Kit adds two more dollars to his four.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-d-29::8": {
-    "displayedText": "Kit counts his savings: two, four, six. Now the saved amount matches the ball's price.",
+    "displayedText": "He counts in twos. \"Two, four, six. Just enough!\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-d-29::9": {
-    "displayedText": "He gives Zoe the six dollars and takes the ball. The jar is empty now.",
+    "displayedText": "\"One ball, please.\" Kit hands Zoe all six dollars.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-d-30::1": {

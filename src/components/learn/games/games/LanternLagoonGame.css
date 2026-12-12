@@ -140,3 +140,6 @@
 @media (prefers-reduced-motion: reduce) {
   .lantern-lagoon * { animation: none !important; transition: none !important; }
 }
+
+.lantern-message-actions .lantern-together { width:76px; font-size:0; }
+.lantern-message-actions .lantern-together > span { font-size:12px; line-height:1.15; }

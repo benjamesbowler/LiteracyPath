@@ -1,3 +1,4 @@
+import { discoveryTitle } from "../../utils/guidedReading/discoveryTitle.js";
 import { useEffect, useMemo, useState } from "react";
 
 import { startStudentFocusSession } from "../../data/studentFocusSessionCore.js";
@@ -454,7 +455,7 @@ export function StudentSessionSetup({
   const selectedActivityLabel = sessionActivityLabel(target);
   const chosenSkill = skillTree.find(skill => skill.id === resolvedCommonSkillId);
   const chosenContentLabel = target === STUDENT_FOCUS_TARGETS.ASSIGNED_BOOK
-    ? selectedBook?.title || ""
+    ? discoveryTitle(selectedBook)
     : target === STUDENT_FOCUS_TARGETS.ARCADE_GAME
       ? selectedGame?.title || ""
       : target === STUDENT_FOCUS_TARGETS.SKILLS_ASSESSMENT
@@ -730,7 +731,7 @@ export function StudentSessionSetup({
                   <option value="">Choose one available book</option>
                   {books.map(book => (
                     <option key={book.id} value={book.id}>
-                      {book.title} ({getPublicBookMetadata(book).levelLabel}, {guidedReadingModeLabel(book.readingMode)}, {book.pages.length} pages)
+                      {discoveryTitle(book)} ({getPublicBookMetadata(book).levelLabel}, {guidedReadingModeLabel(book.readingMode)}, {book.pages.length} pages)
                     </option>
                   ))}
                 </select>

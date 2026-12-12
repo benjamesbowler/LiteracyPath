@@ -122,7 +122,7 @@ for (const difficulty of ["easy", "medium", "hard"]) {
     const wrong = bins.find(bin => bin !== target);
     await expect(page.getByRole("button", { name: `Sort into ${wrong} chute`, exact: true })).toBeEnabled();
     await page.getByRole("button", { name: `Sort into ${wrong} chute`, exact: true }).click();
-    await expect(page.locator(".psw-feedback")).toHaveText("Listen again. Which starting sound do you hear?");
+    await expect(page.locator(".psw-feedback")).toHaveText(`${word} starts with ${target}. You chose ${wrong}. Try the ${target} chute.`);
     await expect(page.locator(".psw-factory-parcel")).not.toContainText(word);
     const choice = page.getByRole("button", { name: `Sort into ${target} chute`, exact: true });
     await expect(choice).toBeEnabled();

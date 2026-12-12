@@ -1,3 +1,4 @@
+import { selectCycleCheckExamples } from './cycleCheckSampling.js';
 import { getChildWordAsset } from '../../data/childAssets.js';
 import { curatedChildWordImageOverrides } from '../../data/childWordImageOverrides.js';
 import { findAssessmentMediaCandidates } from '../../data/assessmentMediaRegistry.js';
@@ -478,7 +479,7 @@ export function cyclePracticeSemanticKey(round) {
   return [round.mechanicId, round.variant || '', round.targetWord, round.targetGrapheme || '', Array.isArray(round.answer) ? round.answer.join('|') : round.answer].join(':');
 }
 
-export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, { includeSpellingTransfer = true, checkRevision = defaultCycleCheckRevision(cycle?.cycleNumber) } = {}) {
+export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, { includeSpellingTransfer = true, checkSample, checkRevision = defaultCycleCheckRevision(cycle?.cycleNumber) } = {}) {
   if (!cycle?.cycleNumber) return { rounds: [], unavailable: ['Cycle content'] };
   const lesson = longVowelLessonForPlan(cycle.cycleNumber, check, checkRevision);
   const extension = spellingExtensionForPlan(cycle, check, checkRevision);
@@ -663,7 +664,8 @@ export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, { i
       first.splice(redundant, 1);
     }
     const selectedIds = new Set(first.map(r => r.id));
-    rounds = [...first, ...rounds.filter(r => !selectedIds.has(r.id))].slice(0, Math.max(10, first.length));
+    const selected = [...first, ...rounds.filter(r => !selectedIds.has(r.id))].slice(0, Math.max(10, first.length));
+    rounds = selectCycleCheckExamples(selected, rounds, checkSample);
   }
   let previousAnswerPosition = -1;
   rounds = rounds.map((round, index) => {

@@ -517,6 +517,8 @@
   .woodland-activity .cycle-readiness, .woodland-activity .cycle-feedback.is-visible { font-size: 14px; }
 }
 @media (max-width: 540px) and (min-height: 561px) {
+  /* Keep the printed word clear of the replay button on portrait phones. */
+  .woodland-activity .cycle-build-target .cycle-copy-model + .cycle-picture-hear { position: static; }
   .woodland-activity .cycle-practice-topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; }
   .woodland-activity .cycle-practice-topbar__identity { min-width: 0; }
   .woodland-activity .cycle-practice-topbar__round { grid-column: 1; justify-items: start; }

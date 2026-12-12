@@ -106,7 +106,7 @@ test('every cycle resolves only the color picture reviewed against its current s
  for(const p of CYCLE_SHORTS){
   const picture=cycleShortPicture(p);assert.ok(picture,p.id);assert.ok(picture.alt.length>30);
   assert.equal(cycleShortPicture({...p,text:p.text+' Changed.'}),null);
-  assert.equal(picture.src, `/images/comprehension/cycle-shorts/${p.id}${p.sourcePassageId ? '-color' : ''}.webp`);
+  assert.equal(picture.src, `/images/comprehension/cycle-shorts/${p.id}${p.sourcePassageId ? '-color' : p.cycleNumber === 24 ? '-branch' : ''}.webp`);
  }
  assert.equal(cycleShortPicture(null),null);
  assert.equal(cycleShortPicture({id:'constructor',text:'unknown'}),null);
@@ -145,4 +145,55 @@ test('Cycle Shorts retains the exact shared recording when a phrase leaves the c
  assert.notEqual(optionIndex,-1);
  const {parts}=resolveComprehensionQuestionAudio(question);
  assert.equal(parts[2+optionIndex*2].path,'/audio/production/en-US/comprehension/041d03682e4a8adb117e.mp3');
+});
+
+import { initialPractice, priorReadingCount, readPractice, reducePractice, savePractice } from '../../src/content/comprehension/practice.js';
+import { rereadInvitation, shortReadingPurpose } from '../../src/content/comprehension/rereads.js';
+
+test('a visit carries between modes in either direction without exposing answers or crossing pupils', () => {
+ const reused = CYCLE_SHORTS.filter(p=>p.sourcePassageId);
+ assert.equal(reused.length,8);
+ for (const short of reused) {
+  const original = COMPREHENSION_PASSAGES.find(p=>p.id===short.sourcePassageId);
+  for (const [a,b] of [[original,short],[short,original]]) {
+   const data=new Map(), store={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+   const scope=p=>p===short?'class:one:cycle-shorts':'class:one';
+   const first=readPractice(store,scope(a),a);
+   const second=readPractice(store,scope(b),b);
+   assert.equal(priorReadingCount(store,scope(b),b,second),0);
+   const q=a.questions[0];
+   const answered=reducePractice(a,first,{type:'answer',questionId:q.id,value:q.answer});
+   assert.ok(savePractice(store,scope(a),a,answered));
+   assert.equal(priorReadingCount(store,scope(a),a,answered),0);
+   assert.equal(priorReadingCount(store,scope(b),b,second),1);
+   assert.deepEqual(readPractice(store,scope(b),b).responses,{});
+   assert.equal(priorReadingCount(store,scope(b)+':teacher-preview',b,second),0);
+   assert.equal(priorReadingCount(store,scope(b).replace('one','two'),b,second),0);
+   assert.equal(priorReadingCount(store,scope(b),{...b,text:'New edition'},second),0);
+   const saved=reducePractice(b,second,{type:'read',index:0});
+   savePractice(store,scope(b),b,saved);
+   savePractice(store,scope(b),b,saved);
+   assert.equal(priorReadingCount(store,scope(a),a,initialPractice(a)),2);
+   const turns=[0,1,2].map(i=>rereadInvitation(b,i));
+   assert.equal(new Set(turns.map(t=>t.prompt)).size,3);
+   for (const t of turns) {
+    assert.equal(t.scored,false);
+    assert.ok(!b.questions.some(q=>q.prompt===t.prompt));
+    assert.ok(t.evidence.length>=2 && t.evidence.every(e=>e&&b.sentences.includes(e)));
+   }
+  }
+ }
+});
+test('each supported story has five reading purposes and timing of the extra spelling examples respects instruction',()=>{
+ for (const p of CYCLE_SHORTS) {
+  const purposes=['monday','tuesday','wednesday','thursday','friday'].map(d=>shortReadingPurpose(p,d));
+  assert.equal(new Set(purposes).size,5);
+  if ([18,19].includes(p.cycleNumber)) {
+   const words=p.cycleNumber===18 ? ['boat','snow']:['moon','glue'];
+   for(const word of words) {
+    assert.ok(!purposes[0].toLowerCase().includes(word));
+    assert.ok(purposes[2].toLowerCase().includes(word));
+   }
+  }
+ }
 });

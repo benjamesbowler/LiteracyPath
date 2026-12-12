@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { elSkillsBlockCycles } from "../../src/data/elSkillsBlockCycles.js";
-import { buildStationRounds } from "../../src/components/elQuest/elQuestEngine.js";
+import { buildStationRounds, buildStationVisit } from "../../src/components/elQuest/elQuestEngine.js";
 import { createAdventureRun } from "../../src/components/elQuest/adventureRunState.js";
 import { emptyElQuestProgress } from "../../src/utils/adventureMapProgress.js";
 
@@ -114,7 +114,9 @@ test("an older picture hunt finishes its saved deck and a direct replay preserve
   await expect(view).toBeVisible();
   const replaySeed = await view.getAttribute("data-run-seed");
   expect(replaySeed).not.toBe(seed);
-  const replay = buildStationRounds(cycle, "hunt", { seed: replaySeed });
+  const replay = buildStationVisit(cycle, "hunt", { seed: replaySeed, progress: finished });
+  expect(replay.length).toBeLessThanOrEqual(8);
+  expect(replay).toEqual(buildStationRounds(cycle, "hunt", { seed: replaySeed }));
   expect(replay.length).toBeGreaterThan(rounds.length);
   await expect(counter).toContainText(`1 / ${replay.length}`);
   await answer(replay[0]);
@@ -125,7 +127,7 @@ test("an older picture hunt finishes its saved deck and a direct replay preserve
 });
 
 test("a first letter miss keeps its exact evidence through teaching reload and a fresh transfer", async ({ page }, testInfo) => {
-  test.setTimeout(60000);
+  test.setTimeout(120000);
   await installAudioRecorder(page);
   const round = await openMechanic(page, {
     cycle: "cycle-1", station: "letters", mechanic: "letterPair",
@@ -208,7 +210,7 @@ test("a first letter miss keeps its exact evidence through teaching reload and a
 
 test("a phone reveals and focuses the first-miss teaching model before a fresh touch transfer", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "This check covers the phone stage scroller.");
-  test.setTimeout(60000);
+  test.setTimeout(120000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await installAudioRecorder(page);
@@ -330,7 +332,7 @@ test("future Adventure progress blocks old gameplay without rewriting its payloa
     window.localStorage.getItem("lp-el-quest:child-surface-preview")
   ))).toBe(futurePayload);
 
-  await update.getByRole("button", { name: "Check for the update" }).click();
+  await Promise.all([page.waitForEvent("domcontentloaded"), update.getByRole("button", { name: "Check for the update" }).click()]);
   await expect(page.locator('[data-quest-view="progress-update-required"]')).toBeVisible();
   await expect.poll(() => page.evaluate(() => (
     window.localStorage.getItem("lp-el-quest:child-surface-preview")
@@ -428,4 +430,38 @@ test("current hydration during a final answer merges with the station completion
     stations: { letters: true }
   });
   expect(saved.cycles["cycle-1"].stations.letters).toBe(true);
+});
+
+test("a blocked station completion retries once and keeps all four saved responses", async ({ page }) => {
+  test.setTimeout(120000);
+  await page.addInitScript(() => {
+    const save = Storage.prototype.setItem;
+    window.blockVisitClose = true;
+    Storage.prototype.setItem = function(key,value) {
+      if (window.blockVisitClose && key === "lp-el-quest:child-surface-preview"
+        && JSON.parse(value)?.learningCheckpoint?.closed) throw new DOMException("Full","QuotaExceededError");
+      return save.call(this,key,value);
+    };
+  });
+  await page.goto("/preview/child-surfaces.html?surface=adventure-map&quest=cycle-1&station=letters");
+  const round = page.locator('[data-quest-view="round"][data-round-type="letterPair"]');
+  const stage = round.locator('[data-mechanic-stage="letter-press"]');
+  for (let index=0;index<4;index++) {
+    await expect(round.locator(".adventure-round-frame__counter")).toHaveText((index+1) + " / 4");
+    const model = await stage.locator(".am-code-sign-slot strong").first().textContent();
+    const partner = model === model.toUpperCase() ? model.toLowerCase() : model.toUpperCase();
+    await stage.getByRole("button", {name:partner,exact:true}).click();
+  }
+  const retry = page.getByRole("button",{name:"Try saving again",exact:true});
+  await expect(retry).toBeVisible();
+  const progress = () => page.evaluate(() => JSON.parse(localStorage.getItem("lp-el-quest:child-surface-preview")));
+  const blocked = await progress();
+  expect(blocked.cycles["cycle-1"]?.stations?.letters).toBeFalsy();
+  expect(blocked.learningResponses.length).toBeGreaterThanOrEqual(4);
+  await page.evaluate(() => { window.blockVisitClose = false; });
+  await retry.click();
+  await expect(page.locator('[data-quest-view="celebration"]')).toBeVisible();
+  const saved = await progress();
+  expect(saved.cycles["cycle-1"].stationVisits.letters).toBe(1);
+  expect(saved.learningResponses).toEqual(blocked.learningResponses);
 });

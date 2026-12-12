@@ -3,14 +3,18 @@ import { appReadingLevelLabel } from "./bookTextAnalysis.js";
 export function readingRecommendationReason(item, matchedFocusLabels = []) {
   const level = appReadingLevelLabel(item.readingLevel);
   const basis = item.readingLevelSource === "saved-reading"
-    ? `${level} is the same text band as the most recently opened levelled book${item.referenceBookTitle ? `, ${item.referenceBookTitle}` : ""}. Opening a book does not establish independent reading ability.`
+    ? `${level} is the same text band as the most recent levelled book with saved page progress${item.referenceBookTitle ? `, ${item.referenceBookTitle}` : ""}. Page progress does not establish independent reading ability.`
     : item.readingLevelSource === "teacher-selected-text"
       ? `${level} is the text band selected for browsing.`
       : `${level} is the simplest reviewed text band available in this selection. It is a starting suggestion, not a reading assessment.`;
+  const words = item.practiceWords?.map(word => word === "i" ? "I" : word).join(", ");
+  const shortReason = words
+    ? `After Cycle ${item.readingPurpose.prerequisiteCycle}, try ${words}.`
+    : "Suggested by text band.";
   return {
-    shortReason: matchedFocusLabels.length ? `Supports ${matchedFocusLabels.join(" and ")}.` : "Suggested by text band, with no specific skill match.",
+    shortReason,
     basis,
-    evidence: [...(matchedFocusLabels.length ? [`The book supports ${matchedFocusLabels.join(" and ")}.`] : []), ...(item.reasons || [])].join(" ")
+    evidence: [shortReason, ...(matchedFocusLabels.length ? [`The book supports ${matchedFocusLabels.join(" and ")}.`] : []), ...(item.reasons || [])].join(" ")
   };
 }
 

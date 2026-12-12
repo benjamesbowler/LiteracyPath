@@ -87,7 +87,7 @@ function DailyPresentPage({ classId, currentCycleId, onBack, onStartStudentSessi
       {initial.cycleId && cycleId !== currentCycleId && <button className="ws-ghost" type="button" disabled={exporting} onClick={() => { setCycleId(initial.cycleId); setDay(initial.day); setNotice(""); }}>Use current class lesson</button>}
     </TeacherFilterBar>
     {timing && <p className="ws-note" aria-live="polite">Estimated teaching time is <strong>about {Math.round(timing.estimatedMinutes)} minutes for the full lesson</strong>
-      {timing.extraSlideCount > 0 && <> or <strong>about {Math.round(timing.priorityEstimatedMinutes)} minutes for priority rounds</strong>. Extra practice is marked in Slides.</>}
+      {timing.extraSlideCount > 0 && <> or <strong>about {Math.round(timing.priorityEstimatedMinutes)} minutes for priority rounds</strong>. Next skips extra practice. Open Slides to use those rounds.</>}
       {!timing.extraSlideCount && "."}
     </p>}
     <p className="ws-note">Download a complete lesson with pictures, sound and clickable activities for offline PowerPoint Slide Show. Reading time and card comparisons are teacher-paced. Writing practice includes stroke direction arrows.</p>

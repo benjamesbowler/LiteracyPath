@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { wordMatchExample } from '../../src/components/learn/games/games/wordMatchExamples.js';
 import assert from 'node:assert/strict';
 import { elSkillsBlockCycles } from '../../src/data/elSkillsBlockCycles.js';
 import { longVowelCycle } from '../../src/data/longVowelCycles.js';
@@ -101,4 +102,14 @@ test('Adventure Map continuation opens only after every cycle, advances through 
   progressed.cycles['cycle-27'].wordMatchNextBoard = rounds.at(-1).wordMatchNextBoard;
   const merged = mergeElQuestProgress(progressed, completedCycles);
   assert.equal(adventureWordMatchOptions(merged).wordMatchStartBoard, WORD_MATCH_EXTENSION_START + 3);
+});
+
+test('every Word Match board has a two-word reading context for every pair',()=>{
+  for (const {word} of WORD_MATCH_WORDS) {
+    for (const board of [0, 1, 7, WORD_MATCH_BOARD_COUNT - 1]) {
+      const parts = wordMatchExample(word, board).split(' ');
+      assert.equal(parts.length, 2, word);
+      assert.ok(parts.some(part => part.toLowerCase() === word.toLowerCase()), word);
+    }
+  }
 });

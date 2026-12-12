@@ -135,7 +135,7 @@ immediately. Missing review metadata is not a publication queue.
 ## Product plans
 
 - [MAP preparation sources and historical evidence](product/MAP_PREPARATION.md) — retired standalone practice/rehearsal entry; preserves authored content provenance and historical exposure/reporting contracts. New MAP work uses the full teacher-launched Mock MAP below.
-- [Teacher-controlled Adaptive Literacy Test](product/LITERACY_MOCK_SESSIONS.md) — current 15/25/40-question K–2 Mock MAP, versioned catalogue, audio and locally paced adaptation for projected and pupil tests.
+- [Teacher-controlled Adaptive Literacy Test](product/LITERACY_MOCK_SESSIONS.md) — current 15/25/40-question K–2 Mock MAP, V17 catalogue, audio and area-specific pacing for projected and pupil tests.
 - [Actual task-demand ladder](product/LITERACY_MOCK_DEMAND_LADDER.md) — authored demand and evidence-based pacing across all eight literacy areas.
 - [MAP Growth fidelity review](product/LITERACY_MOCK_MAP_GROWTH_RESEARCH.md) — primary NWEA sources, public question types, V15 bank audit and the rationale for V16.
 - [Literacy mock illustration provenance](../source-art/assessment/literacy-mock/provenance.json) — exact original prompt, preserved source identity, WebP delivery hash and 23-object cell mapping.

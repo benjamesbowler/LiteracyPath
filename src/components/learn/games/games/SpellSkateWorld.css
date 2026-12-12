@@ -1,6 +1,10 @@
+/* Three can set the initial CSS pixel dimensions while it warms the scene.
+   Keep the visible canvas aligned with the live projection after rotation. */
+.spell-skate-park > canvas { width:100% !important; height:100% !important; }
 .gg-world-choice{box-sizing:border-box;position:absolute;white-space:nowrap;transform:translate(-50%,-50%);min-width:64px;min-height:56px;max-width:150px;padding:6px 12px;border:2px solid #3454C8;border-radius:14px;background:linear-gradient(#fffdf7,#E9EDF9);color:#18263E;box-shadow:0 4px 0 #18263E,0 6px 14px #18263E33;font-family:var(--kid-font-display,Fredoka,sans-serif);font-weight:800;font-size:clamp(18px,2.7vw,28px);line-height:1.1;z-index:4;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .gg-world-choice:focus-visible{outline:4px solid #3454C8;outline-offset:3px}
-.gg-world-choice[data-offscreen=true]::before{content:'↗ ';font-size:.7em}
+.gg-game-hud[data-presented=false] > :not(.gg-graphics-recovery){visibility:hidden}
+.gg-world-choice[data-offscreen=true]::before{content:attr(data-direction) ' ';font-size:.7em}
 @media(hover:hover){.gg-world-choice:hover{filter:brightness(1.08)}}
 .gg-game-hud [data-gg-panel=center]{top:88px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;display:grid;grid-template-columns:64px minmax(0,1fr) 72px;gap:4px 12px;width:min(580px,calc(100% - 32px))!important;min-width:0!important;padding:10px 14px!important;border-radius:18px;clip-path:none!important;background:#fffdf3ee!important;border:2px solid #3454C8!important;color:#18263E;text-shadow:none;box-shadow:0 4px 0 #18263E,0 8px 18px #18263E22!important}
 .gg-game-hud [data-gg=picture]{grid-column:1;grid-row:1/4;float:none!important;width:64px!important;height:64px!important;margin:0!important;align-self:center}

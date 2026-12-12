@@ -89,7 +89,7 @@ function PhonicsLearnContent({
   const narrowLandscape = useChildBrowseMedia("(max-width: 470px) and (orientation: landscape)");
   const shortPhone = useChildBrowseMedia("(max-width: 650px) and (max-height: 520px)");
   const phonicsPages = useChildBrowseMedia("(max-width: 650px) and (max-height: 710px), (max-height: 510px)");
-  const compactWordPages = useChildBrowseMedia("(max-width: 650px), (max-height: 550px)");
+  const compactWordPages = useChildBrowseMedia("(max-width: 820px), (max-height: 550px)");
   const shortWordPages = useChildBrowseMedia("(max-height: 650px)");
   const letterPageSize = shortLandscape ? (narrowLandscape ? 8 : 12) : shortPhone ? 8 : phonicsPages ? 12 : ALPHABET.length;
   const familyPageSize = compactWordPages ? (shortLandscape || shortWordPages ? 2 : 4) : cvcWordFamilies.length;
@@ -186,6 +186,7 @@ function PhonicsLearnContent({
       <CvcLearningFlow
         key={`${progressScopeKey}:${activeFamily.id}`}
         family={activeFamily}
+        progress={cvcProgress}
         progressScopeKey={progressScopeKey}
         initialStep={initialStep}
         onBack={handleBack}

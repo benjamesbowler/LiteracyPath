@@ -444,8 +444,26 @@ export function createElBenchmarkSession({
     grade: normalizedGrade,
     window: normalizedWindow,
     startMicrophase: route.startMicrophase || undefined,
-    formId: formSelection.formId
+    formId: formSelection.formId,
+    rotateEntry: !formSelection.resumeAttemptId || assessmentHistory.some(record =>
+      (record.attemptId || record.id) === formSelection.resumeAttemptId
+      && (record.planId || record.assessmentVersion)?.endsWith(":entry-order-2"))
   });
+
+  if (assessmentId === EL_BENCHMARK_IDS.DECODING) {
+    const seen = new Set();
+    for (const attempt of Array.isArray(assessmentHistory) ? assessmentHistory : []) {
+      if (attempt.studentId !== ownership.studentId || (attempt.assessmentType !== assessmentId && attempt.skillId !== assessmentId)) continue;
+      for (const row of attempt.questionRecords || []) {
+        if (!row.targetWord || row.responseStatus === "not_administered" || row.administrationStatus === "not_administered") continue;
+        if (["administered", "not_scorable"].includes(row.administrationStatus) ||
+            ["correct","incorrect","self_corrected","no_response","not_scorable"].includes(row.responseStatus)) {
+          seen.add(row.targetWord.toLowerCase());
+        }
+      }
+    }
+    for (const item of plan.items) item.previouslyOffered = seen.has(item.targetWord.toLowerCase());
+  }
 
   return {
     sessionId: `el_benchmark_session_${sessionToken}`,

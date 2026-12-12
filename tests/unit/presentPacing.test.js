@@ -28,8 +28,12 @@ test("launcher and daily deck agree on timings derived from every generated slid
     assert.equal(reading.filter(item => item.construct === "supported-reading-comprehension").length, 4);
     assert.ok(reading.filter(item => item.construct === "supported-reading-comprehension").every(item => item.priority === "core"));
 
+    assert.ok(timing.priorityEstimatedMinutes <= timing.budgetMinutes, cycle.id + " " + day);
+    assert.equal(timing.extraSlideCount, slides.filter(item => item.priority === "extra").length);
     if (day !== "friday") {
-      assert.equal(timing.extraSlideCount, 0);
+      for (const extra of slides.filter(item => item.priority === "extra")) {
+        assert.ok(["decoding","rhyme-recognition","supported-sentence-ordering","weekly-retrieval"].includes(extra.construct), extra.construct);
+      }
       continue;
     }
     assert.ok(timing.priorityEstimatedMinutes < timing.estimatedMinutes);
@@ -51,4 +55,24 @@ test("explicit timing allowances update the estimates while preserving the nomin
   assert.equal(timing.transitionSeconds, 0);
   assert.equal(timing.estimatedMinutes, Math.round(slides.reduce((turns, item) => turns + item.responseTurns, 0) * 15 / 6) / 10);
   assert.deepEqual(presentationLessonTiming("cycle-19", options.day, options), timing);
+});
+
+import { getRuntimeGuidedReadingBooks } from '../../src/utils/guidedReading/runtimeBooks.js';
+import { getElSkillsBlockCycle } from '../../src/data/elSkillsBlockCycles.js';
+test('each paired teaching suggestion opens the named, published edition and has a book-specific purpose',()=>{
+ const library = new Map(getRuntimeGuidedReadingBooks().map(book=>[book.id,book]));
+ const purposes=new Map();
+ for(let n=1;n<=27;n++){
+  const plan=getElSkillsBlockCycle('cycle-'+n).guidedReadingRecommendations;
+  for(const rec of [plan.fiction,plan.nonfiction]){
+   const book=library.get(rec.bookId);
+   assert.ok(book,rec.bookId);
+   assert.equal(rec.title,book.title);
+   assert.equal(rec.level,book.appReadingLevel,book.id);
+   assert.ok(rec.reason.length>25);
+   if(purposes.has(rec.reason))assert.equal(purposes.get(rec.reason),book.id);
+   purposes.set(rec.reason,book.id);
+  }
+ }
+ assert.equal(purposes.size,18);
 });

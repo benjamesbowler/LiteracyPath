@@ -107,20 +107,7 @@
   text-align: center;
   margin: 8px 0;
 }
-.student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board [data-learning-phase="teaching"].learning-teaching-card,
-.student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board [data-learning-phase="finish_teaching"].learning-teaching-card {
-  display: grid;
-  grid-template-columns: minmax(180px, 1fr) minmax(0, 1.5fr);
-  gap: 8px 24px;
-  align-items: center;
-}
 .phonics-practice-board .learning-teaching-card[data-learning-phase] > :is(h2, .learning-teaching-kicker) { grid-column: 1 / -1; }
-.phonics-practice-board .learning-teaching-card[data-learning-phase] > .learning-teaching-picture { grid-column: 1; grid-row: 3 / 7; justify-self: center; }
-.phonics-practice-board .learning-teaching-card[data-learning-phase] > :is(.learning-teaching-explanation, .learning-teaching-replay, .learning-guided-parts, p:not([class])) { grid-column: 2; margin: 0; }
-.phonics-practice-board .learning-teaching-card[data-learning-phase]:not(:has(> .learning-teaching-picture)) { grid-template-columns: minmax(0, 1fr); }
-.phonics-practice-board .learning-teaching-card[data-learning-phase]:not(:has(> .learning-teaching-picture)) > * { grid-column: 1; }
-.phonics-practice-board .learning-teaching-card[data-learning-phase] > .learning-teaching-model { display: none; }
-.phonics-practice-board .learning-teaching-card[data-learning-phase] > .learning-guided-parts { grid-template-columns: minmax(0, 1fr); }
 .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board [data-guided-model] { min-height: 110px; background: #e9edf9; border-color: #3454c8; }
 .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board [data-guided-model] img { height: 100px; }
 .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board [data-guided-model]:has(img) { font: 700 24px/1.2 var(--phonics-font-body); }
@@ -142,35 +129,101 @@
 .phonics-practice-board .learning-practice-stimulus:empty { display: none; }
 .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-practice-stimulus .learning-teaching-picture { width: 90px; height: 90px; }
 .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-practice-stimulus .learning-teaching-passage { margin: 0; padding: 0; background: transparent; font: 700 44px/1.2 'Andika', sans-serif; }
-@media (max-width: 600px) {
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-teaching-card { padding: 14px 10px; }
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-guided-parts { gap: 8px; }
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-guided-action { min-height: 112px; height: 112px; padding: 6px; font-size: 72px; }
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-guided-action.has-picture { min-height: 142px; height: 142px; font-size: 16px; }
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board [data-guided-model]:has(img) { height: auto; font-size: 18px; }
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-guided-action img { height: 96px; }
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-teaching-card[data-learning-phase] { grid-template-columns: 100px minmax(0,1fr); gap: 6px 8px; }
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-teaching-picture { width: 100px; height: 130px; }
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-teaching-explanation { font-size: 17px; line-height: 1.3; }
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board [data-guided-model] { min-height: 80px; }
-  .phonics-practice-board .learning-practice-navigation { flex-wrap: wrap; }
-  .phonics-practice-board .learning-practice-navigation p { font-size: 14px; text-align: left; }
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-teaching-card:not([data-learning-phase]) { gap: 6px 8px; }
-  .phonics-practice-board .learning-teaching-kicker.is-first-turn { display: none; }
-  .phonics-practice-board .learning-teaching-card:not([data-learning-phase]) > .learning-teaching-replay span { display: none; }
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-teaching-card:not([data-learning-phase]) > .learning-teaching-replay { width: 56px; padding: 8px; }
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-practice-stimulus .learning-teaching-picture { width: 48px; height: 48px; }
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-practice-stimulus .learning-teaching-passage { min-width: 0; font-size: 26px; overflow-wrap: anywhere; }
+/* Every phase keeps the same row of three choices. The worked example has
+   one action, with replay next to it and a separate read-only review. */
+.student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board {
+  & .learning-guided-action { flex-wrap: nowrap; }
+  & .learning-teaching-card[data-learning-phase] {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 12px;
+    & > :is(.learning-teaching-picture, .learning-teaching-instruction) { display: none; }
+    & > .learning-teaching-explanation { grid-column: 1 / -1; }
+    & > .learning-teaching-example { grid-column: 1; }
+    & > .learning-guided-parts { grid-column: 2; grid-template-columns: minmax(0, 1fr); margin: 0; }
+  }
+  & .learning-teaching-card:not([data-learning-phase]) {
+    & > .learning-teaching-kicker { grid-row: 1; }
+    & > .learning-practice-stimulus { grid-row: 3; }
+    & > .learning-guided-parts { grid-row: 4; }
+  }
+  & [role=status] { margin: 0; }
+  & [data-sibling-learning-task] > [role=alert] {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    & p { margin: 0; }
+    & button { min-height: 56px; min-width: 96px; font-size: 16px; }
+  }
+}
+/* Keep room for the saved-answer action on a short tablet or laptop. */
+@media (min-width: 601px) and (min-height: 681px) and (max-height: 800px) {
+  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board [data-question-review] {
+    & .learning-teaching-card { padding-block: 8px; row-gap: 4px; }
+    & .learning-guided-parts { margin-top: 0; }
+    & .learning-guided-action.has-picture { min-height: 156px; padding: 4px; }
+    & .learning-guided-action.has-picture img { height: 120px; }
+    & .learning-practice-stimulus .learning-teaching-picture { height: 58px; width: 58px; }
+  }
+}
+@media (max-width: 600px), (max-height: 680px) {
+  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board {
+    & [data-sibling-learning-task] { padding: 0; }
+    & .learning-teaching-card { padding: 6px; border-radius: 14px; }
+    & .learning-teaching-card h2 { font-size: 17px; margin: 0; line-height: 1.15; }
+    & .learning-teaching-kicker { margin: 0; font-size: 14px; line-height: 1.15; }
+    & .learning-teaching-kicker.is-first-turn { display: none; }
+    & [data-question-review] .learning-teaching-kicker { display: none; }
+    & [data-question-review] .learning-teaching-card { padding-block: 2px; }
+    & .learning-guided-parts { gap: 5px; margin: 0; }
+    & .learning-guided-action { min-height: 92px; height: 98px; padding: 3px; gap: 3px; font-size: 64px; border-radius: 12px; }
+    & .learning-guided-action.has-picture, & [data-guided-model]:has(img) { min-height: 106px; height: 106px; font-size: 14px; }
+    & .learning-guided-action img, & [data-guided-model] img { height: 74px; }
+    & .learning-teaching-card[data-learning-phase] {
+      gap: 3px 6px;
+      & .learning-teaching-kicker { display: none; }
+      & .learning-teaching-explanation { margin: 2px 0; font-size: 16px; line-height: 1.2; }
+      & .learning-teaching-example { gap: 4px; }
+      & .learning-teaching-model span { padding: 2px 4px; font-size: 22px; }
+    }
+    & .learning-practice-navigation { margin-top: 3px; justify-content: center; }
+    & .learning-practice-navigation p { display: none; }
+    & .learning-teaching-card:not([data-learning-phase]) { gap: 2px 6px; }
+    & .learning-teaching-card:not([data-learning-phase]) > .learning-teaching-replay span { display: none; }
+    & .learning-teaching-card:not([data-learning-phase]) > .learning-teaching-replay { width: 56px; padding: 8px; }
+    & .learning-practice-stimulus { gap: 4px; }
+    & .learning-practice-stimulus .learning-teaching-picture { width: 44px; height: 44px; }
+    & .learning-practice-stimulus .learning-teaching-passage { min-width: 0; font-size: 22px; overflow-wrap: anywhere; }
+    & [role=status] { font-size: 14px; line-height: 1.2; }
+  }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  /* The route already shows the letter and saved round. Give the very short
-     viewport to the task, keeping its question count available to readers. */
-  .student-mode-app .kg-stage .student-surface-phonics .phonics-learning-flow .phonics-practice-board { grid-template-rows: minmax(0, 1fr); }
-  .phonics-practice-board .phonics-practice-count { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-teaching-card { padding: 10px; }
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-guided-action { min-height: 90px; height: 100px; padding: 4px; gap: 4px; font-size: 56px; }
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-guided-action.has-picture,
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board [data-guided-model]:has(img) { min-height: 110px; height: 110px; }
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-guided-action img { height: 72px; }
-  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board .learning-teaching-card h2 { font-size: 20px; }
+  /* As in Word Workshop, the activity header owns the short landscape
+     strip. Putting the cue beside the cards keeps all three pictures,
+     feedback and the replay button above the fixed tabs without scrolling. */
+  .kg-stage:has(.phonics-practice-board) > .kg-header { display: none; }
+  .kg-stage .student-surface-phonics .phonics-learning-flow[data-letter-round]:has(.phonics-practice-board) { --kg-header-height: 0px; }
+  .student-mode-app .kg-stage .student-surface-phonics .woodland-letters.woodland-activity .phonics-practice-board {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    & .phonics-practice-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    & .learning-teaching-card { padding: 2px 5px; }
+    & .learning-teaching-card:not([data-learning-phase]) {
+      grid-template-columns: minmax(0, 1fr) 56px minmax(0, 2.4fr);
+      grid-template-rows: auto auto auto auto;
+      & > :is(h2, .learning-teaching-kicker, [role=status]) { grid-column: 1 / 3; }
+      & > h2 { grid-row: 2; text-align: center; }
+      & > .learning-practice-stimulus { grid-area: 3 / 1; }
+      & > .learning-teaching-replay { grid-area: 3 / 2; }
+      & > .learning-guided-parts { grid-area: 1 / 3 / -1 / 4; }
+      & > .learning-practice-stimulus .learning-teaching-passage { font-size: 17px; }
+      & > .learning-practice-stimulus:has(img) .learning-teaching-passage { font-size: 14px; }
+    }
+    & .learning-teaching-card[data-learning-phase] {
+      grid-template-columns: minmax(0, 1fr) 130px 132px;
+      & > h2 { grid-area: 1 / 1; }
+      & > .learning-teaching-explanation { grid-area: 2 / 1; }
+      & > .learning-teaching-example { grid-area: 1 / 2 / 3; }
+      & > .learning-guided-parts { grid-area: 1 / 3 / 3; }
+      & .learning-teaching-replay { padding: 4px 8px; }
+    }
+  }
 }

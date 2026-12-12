@@ -87,7 +87,12 @@ test("all 108 grade-window-domain-form plans are deterministic, distinct, and bl
           assert.equal(new Set(plan.items.map(item => item.id)).size, plan.items.length);
           assert.deepEqual(plan.items.map(item => item.kind), blueprint.items.map(item => item.kind));
           if (assessmentId !== EL_BENCHMARK_IDS.ENCODING) {
-            assert.deepEqual(plan.items.map(item => item.featureTags), blueprint.items.map(item => item.featureTags));
+            // Only the initial VC probes rotate. Keep every later position fixed.
+            const features = items => [
+              items.filter(item => item.sharedAnchor !== undefined).map(item => item.featureTags.join("-")).sort(),
+              items.filter(item => item.sharedAnchor === undefined).map(item => item.featureTags)
+            ];
+            assert.deepEqual(features(plan.items), features(blueprint.items));
           } else {
             assert.ok(plan.items.every(item => item.featureTags.length && item.featureGuidance.length), "Spelling uses the actual word’s feature tags, not copied tags from another form.");
           }
@@ -344,4 +349,41 @@ test("persistence retains form id, purpose, reason, exposure, and per-form conte
   assert.equal(saved.metadata.formEquatingStatus, "blueprint_matched_not_empirically_equated");
   assert.equal(saved.contentVersion, "2026.09.28-depth-v2");
   assert.equal(saved.benchmark.contentVersion, "2026.09.28-depth-v2");
+});
+
+test("the three entry lists preserve word-level features and never show an anchor twice in the same position", () => {
+  const lists = FORM_IDS.map(formId => getElBenchmarkPlan({
+    assessmentId: EL_BENCHMARK_IDS.DECODING, grade: "K", window: "BOY", formId
+  }).items);
+  for (let i = 0; i < 8; i++) {
+    assert.equal(new Set(lists.map(list => list[i].targetWord)).size, 3);
+    for (const list of lists) {
+      const item = list[i];
+      assert.equal(item.position, i + 1);
+      assert.equal(item.featureTags[0], i < 6 ? "vc" : "cvc");
+      assert.equal(item.featureTags[1], "short_" + item.targetWord.match(/[aiou]/)[0]);
+      assert.equal(item.sharedAnchor, ["if", "in", "it", "on", "up"].includes(item.targetWord));
+      assert.equal(item.targetWord, item.displayWord);
+    }
+  }
+});
+
+test("entry exposure follows actual offers for this pupil and stays in the snapshot", () => {
+  const assessmentId = EL_BENCHMARK_IDS.DECODING;
+  const partial = attempt({id:"previous", assessmentId, grade:"K", windowName:"BOY",
+    status:"stopped", updatedAt:"2026-01-01T00:00:00Z",
+    extra:{questionRecords:[
+      {targetWord:"ON", responseStatus:"incorrect"},
+      {targetWord:"up", responseStatus:"not_administered"},
+      {targetWord:"if", administrationStatus:"not_scorable"}
+    ]}});
+  const session = createElBenchmarkSession({assessmentId, grade:"K", window:"BOY",
+    ownership:{studentId:"student-1", classId:"c", teacherId:"t"},
+    startedAt:"2026-01-02T00:00:00Z", sessionToken:"next",
+    assessmentHistory:[partial, {...partial, attemptId:"other", studentId:"student-2",
+      questionRecords:[{targetWord:"it", responseStatus:"correct"}]}]});
+  assert.match(session.planId, /entry-order-2$/);
+  const shown = session.planSnapshot.items.filter(i => i.previouslyOffered).map(i=>i.targetWord);
+  assert.deepEqual(shown.sort(), ["if","on"]);
+  assert.ok(session.planSnapshot.items.every(i => typeof i.previouslyOffered === "boolean"));
 });

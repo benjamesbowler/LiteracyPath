@@ -1,3 +1,4 @@
+import { checkComparisonCounts, checkPracticeComparison, freezeCycleCheckSample } from "./cycleCheckSampling.js";
 import { createLearningDwell, LEARNING_PACE } from "../../utils/learningPace.js";
 import { logStudentActivity } from "../../utils/progressSync.js";
 import { markUsageItemReady, usageResponseTime, clearUsageItem } from "../../utils/usageObservation.js";
@@ -112,19 +113,21 @@ function CyclePracticeSession({
   const { mode, practiceIndex, assessmentIndex, attempts, result, paused } = state;
   const includeSpellingTransfer = !preservesSpellingPracticePass(state.activityRevision, activityRevision);
   const practice = useMemo(() => buildCyclePlan(cycle, seed, state.pass, false, { includeSpellingTransfer }), [cycle, seed, state.pass, includeSpellingTransfer]);
-  const check = useMemo(() => buildCyclePlan(cycle, `${sessionSeed}:assessment`, 0, true, { checkRevision }), [cycle, sessionSeed, checkRevision]);
+  const checkSampleForPlan = state.responseRecoveryIssue || state.pendingAttempt || state.result ? undefined : state.checkSample;
+  const check = useMemo(() => buildCyclePlan(cycle, checkSampleForPlan?.seed || `${sessionSeed}:assessment`, 0, true,
+    { checkRevision, checkSample: checkSampleForPlan }), [cycle, sessionSeed, checkRevision, checkSampleForPlan]);
   const practicePlan = practice.rounds;
   const assessmentPlan = check.rounds;
   const locked = Boolean(focusSession?.id);
-  const baseRound = mode === "assessment" ? assessmentPlan[assessmentIndex] : practicePlan[practiceIndex];
-  const episode = mode === "practice" ? state.responseEpisode : null;
+  const baseRound = state.responseRecoveryIssue ? undefined : mode === "assessment" ? assessmentPlan[assessmentIndex] : practicePlan[practiceIndex];
+  const episode = !state.responseRecoveryIssue && mode === "practice" ? state.responseEpisode : null;
   const currentRound = episode?.role === "transfer" ? episode.question : baseRound;
   const totalRounds = mode === "assessment" ? assessmentPlan.length : practicePlan.length;
   const currentRoundNumber = (mode === "assessment" ? assessmentIndex : practiceIndex) + 1;
   const roundKey = `${mode}:${state.pass}:${currentRound?.id}:${attempts}`;
   const roundRunKey = `${mode}:${state.pass}:${currentRound?.id}`;
   const currentObject = currentRound?.objects?.length
-    ? (subtarget?.roundRunKey === roundRunKey ? subtarget.object : currentRound.objects.find(object => !(mode === "assessment" ? state.assessmentRecords : state.practiceRecords).some(record => record.itemKey === object.word && (mode === "assessment" || record.evidence?.objectCorrect) && (mode === "assessment" || record.evidence?.practicePass === state.pass))))
+    ? (subtarget?.roundRunKey === roundRunKey ? subtarget.object : currentRound.objects.find(object => !(mode === "assessment" ? state.assessmentRecords : state.practiceRecords).some(record => record.questionId === `${currentRound.id}:object:${object.word}` && record.presentationRole !== "transfer" && (mode === "assessment" || record.evidence?.objectCorrect) && (mode === "assessment" || record.evidence?.practicePass === state.pass))))
     : null;
   const teachingRound = currentObject
     ? { ...currentRound, ...currentObject, targetWord: currentObject.word }
@@ -188,6 +191,7 @@ function CyclePracticeSession({
     return { snapshot, saved };
   }
   function update(patch) {
+    if (stateRef.current.responseRecoveryIssue) return false;
     if (["mode", "practiceIndex", "assessmentIndex", "pass", "attempts"].some(key =>
       Object.hasOwn(patch, key) && patch[key] !== stateRef.current[key])) invalidateTeaching();
     const { snapshot, saved } = persist({ ...stateRef.current, ...patch });
@@ -201,6 +205,7 @@ function CyclePracticeSession({
     setClockDisplay({ ...clockRef.current.values });
   }
   useEffect(() => {
+    if (stateRef.current.responseRecoveryIssue) return;
     const tick = () => {
       const current = stateRef.current;
       clockRef.current.tick(performance.now(), current.pendingAttempt || current.result ? "finished" : current.mode, document.visibilityState !== "hidden", current.paused);
@@ -401,11 +406,12 @@ function CyclePracticeSession({
     const responseRound = objectLearningQuestion(currentRound, currentObject);
     const record = cycleQuestionRecord(responseRound, { ...outcome, evidence: {
       ...outcome.evidence,
+      ...(mode === "assessment" && current.checkSample ? { practiceComparison: checkPracticeComparison(responseRound, current.checkSample) } : {}),
       ...((current.learningResponses || []).some(event => event.learningEpisode?.guidedActions?.some(action => learningStimulusSignature(action.question) === learningStimulusSignature(responseRound))
         || (event.learningEpisode?.guidedActions?.length && event.learningEpisode?.responses?.some(response => response.presentationRole === "transfer" && learningStimulusSignature(response.question) === learningStimulusSignature(responseRound))))
         ? { independent: false, supportUsed: [...(outcome.evidence?.supportUsed || []), "recent_transfer_teaching"] } : {}),
       practicePass: current.pass, activityRevision: current.activityRevision,
-      activityCompleted: Boolean(outcome.correct && !outcome.partial)
+      activityCompleted: Boolean(outcome.correct && !outcome.partial && episode?.role !== "transfer")
     } }, { mode, attempts: episode?.role === "transfer" ? 1 : current.attempts, audioDelivery: audioDelivery.current });
     Object.assign(record, { collectionVersion: 2, responseTimeMs: usageResponseTime(progressScopeKey, teachingOwner),
       answerEventId: createAttemptId(), attemptCount: current.attempts + 1 });
@@ -421,6 +427,9 @@ function CyclePracticeSession({
     setFeedbackRound(currentRound); setFeedbackKey(roundKey); setFeedbackActivityKey(roundRunKey);
     setFeedbackTone(outcome.correct ? "correct" : "incorrect");
     const correction = outcome.correct ? null : cyclePracticeCorrection(responseRound, outcome, mode);
+    if (correction && mode === "practice" && record.audioDelivery === "unavailable") {
+      correction.text = "Sound stopped. Your work is saved. Try the speaker again.";
+    }
     setFeedback(outcome.correct ? "That's right!" : correction.text);
     setFeedbackSequence(mode === "practice" ? correction?.sequence || [] : []);
     const release = () => {
@@ -435,8 +444,11 @@ function CyclePracticeSession({
       const nextEpisode = commitLearningResponse(fresh, { selected: outcome.selected, correct: outcome.correct,
         responseStatus: "answered", valid: record.responseStatus !== "media_failed",
         supported: record.responseStatus === "supported", supportUsed: record.evidence?.supportUsed || [],
-        responseTimeMs: record.responseTimeMs, media: { audioDelivery: audioDelivery.current } });
+        responseTimeMs: record.responseTimeMs, media: { audioDelivery: record.audioDelivery } });
       record.presentationRole = fresh.role;
+      // A transfer is another exposure inside the same curriculum slot.
+      // Only the original activity can count towards the 36-task minimum.
+      if (fresh.role === "transfer") record.activityCompleted = false;
       const savedResponse = update({ responseFeedbackRemainingMs: null, responseEpisode: nextEpisode, practiceRecords: [...current.practiceRecords, record],
         learningResponses: [...(current.learningResponses || []), learningResponseCompletionEvent(nextEpisode)] });
       if (!savedResponse) { resetFeedback(); setAnswerPending(false); return true; }
@@ -479,9 +491,22 @@ function CyclePracticeSession({
     });
   }
   function makeCycleEpisode(question, outcome) {
-    const candidates = Array.from({ length: 8 }, (_, index) => buildCyclePlan(cycle, `${seed}:transfer:${state.pass}:${index}`, state.pass + index + 1, false, { includeSpellingTransfer }).rounds).flat()
-      .flatMap(candidate => candidate.objects?.length ? candidate.objects.map(object => objectLearningQuestion(candidate, object)) : [candidate]);
-    const transferQuestion = selectFreshLearningTransfer(question, candidates, { excludedIds: practicePlan.map(item => item.id) });
+    // The first correct answer goes straight to its receipt. Build a
+    // transfer only after a miss, favouring a new example of the same sound.
+    let transferQuestion = null;
+    if (!outcome.correct) {
+      const seen = new Set(stateRef.current.practiceRecords.map(record => record.questionId));
+      const findExample = rounds => {
+        const candidates = rounds.flatMap(candidate => candidate.objects?.length
+          ? candidate.objects.map(object => objectLearningQuestion(candidate, object)) : [candidate])
+          .filter(item => !seen.has(item.id) && item.variant === question.variant && item.missingIndex === question.missingIndex && (!question.targetWord || item.targetWord !== question.targetWord));
+        const target = question.mechanicId === "soundSort" ? question.answer : question.targetGrapheme;
+        const sameSound = candidates.filter(item => (question.mechanicId === "soundSort" ? item.answer : item.targetGrapheme) === target);
+        return selectFreshLearningTransfer(question, sameSound) || selectFreshLearningTransfer(question, candidates);
+      };
+      transferQuestion = findExample(practicePlan.slice(practiceIndex + 2));
+      if (!transferQuestion) transferQuestion = findExample(buildCyclePlan(cycle, `${seed}:transfer:${state.pass}:${practiceIndex}`, state.pass + 1, false, { includeSpellingTransfer }).rounds);
+    }
     const created = createLearningResponseEpisode({ id: `${state.attemptId}:practice:${state.pass}:${practiceIndex}:${question.id}`, instrument: "cycle_practice",
       slotId: practiceIndex, question, expected: learningExpectedAnswer(question), transfer: transferQuestion ? { question: transferQuestion, expected: learningExpectedAnswer(transferQuestion) } : null });
     return { ...created, originalRound: baseRound, originalObject: currentObject, originalPartial: Boolean(outcome.partial) };
@@ -494,14 +519,15 @@ function CyclePracticeSession({
       const supportedRecord = cycleQuestionRecord(question, { correct: true, partial: completed.originalPartial, selected: completed.firstExpected, evidence: {
         independent: false, supportUsed: ["worked_model_and_transfer"], practicePass: current.pass, activityRevision: current.activityRevision,
         objectCorrect: Boolean(completed.originalObject), activityCompleted: !completed.originalPartial
-      } }, { mode: "practice", attempts: 1, audioDelivery: "delivered" });
+      } }, { mode: "practice", attempts: 1, audioDelivery: completed.firstResponse?.media?.audioDelivery || "not_played" });
       records = [...records, { ...supportedRecord, presentationRole: "guided", answerEventId: completed.completion.rewardId }];
     }
     const advance = !completed.originalPartial;
-    update({ modelNext: completed.completion?.unresolved === true, responseEpisode: null, learningResponses: [...(current.learningResponses || []), learningResponseCompletionEvent(completed)],
+    const saved = update({ modelNext: completed.completion?.unresolved === true, responseEpisode: null, learningResponses: [...(current.learningResponses || []), learningResponseCompletionEvent(completed)],
       practiceRecords: records, attempts: 0, responseRevision: (current.responseRevision || 0) + 1,
       ...(advance ? { earnedCount: (current.earnedCount || 0) + Number(completed.completion?.completed === true), ...nextCyclePracticeTurn(current, practicePlan.length, activityRevision) } : {}) });
     setSubtarget(null); invalidateTeaching(); resetFeedback(); setAnswerPending(false); commitGuard.current = false;
+    if (saved && advance) startAssessment();
   }
   useEffect(() => {
     if (state.responseEpisode || !state.attempts || mode !== "practice" || !currentRound || !usesLearningResponseEpisode(currentRound)) return;
@@ -552,7 +578,8 @@ function CyclePracticeSession({
     clockRef.current.tick(performance.now(), "assessment", document.visibilityState !== "hidden", false);
     clockRef.current.resetInput();
     resetFeedback(); setMessage("");
-    update({ mode: "assessment", checkRevision, assessmentIndex: 0, assessmentRecords: [], attempts: 0, frozenPracticeSeconds: clockRef.current.values.activePracticeSeconds });
+    const checkSample = freezeCycleCheckSample(stateRef.current.practiceRecords, `${sessionSeed}:assessment`);
+    update({ mode: "assessment", checkRevision, checkSample, modelNext: false, assessmentIndex: 0, assessmentRecords: [], attempts: 0, frozenPracticeSeconds: clockRef.current.values.activePracticeSeconds });
   }
   function freezeAttempt(records) {
     clockRef.current.tick(performance.now(), "finished", document.visibilityState !== "hidden", paused);
@@ -565,7 +592,11 @@ function CyclePracticeSession({
       sessionElapsedSeconds: Math.floor(clock.sessionElapsedSeconds), checkSeconds: Math.floor(clock.checkSeconds),
       ...summarizeCycleRecords(records), questionRecords: records,
       learningResponsePolicyVersion: "learning-response-v1", learningResponses: stateRef.current.learningResponses || [],
-      practiceManifest: [...practiceAreas].map(([construct, responses]) => ({ construct, responses })),
+      practiceManifest: [...practiceAreas].map(([construct, responses]) => ({
+        construct, responses, ...(stateRef.current.checkSample ? {
+          checkExamples: checkComparisonCounts(records.filter(row => row.construct === construct))
+        } : {})
+      })),
       checkManifest: records.map(({ questionId, construct, responseStatus }) => ({ questionId, construct, responseStatus })),
       assessmentVersion: CYCLE_PRACTICE_VERSION, contentVersion: CYCLE_PRACTICE_VERSION, policyVersion: CYCLE_PRACTICE_POLICY_VERSION,
       startedAt: stateRef.current.startedAt, completedAt: new Date().toISOString()
@@ -658,7 +689,7 @@ function CyclePracticeSession({
 
   const shownRound = feedbackRound || currentRound;
   const priorResponses = (mode === "assessment" ? state.assessmentRecords : state.practiceRecords).filter(record =>
-    record.questionId?.startsWith(`${shownRound.id}:object:`)
+    record.presentationRole !== "transfer" && record.questionId?.startsWith(`${shownRound.id}:object:`)
     && (mode === "assessment" || record.evidence?.practicePass === state.pass));
   const currentAudio = roundAudio(shownRound);
   const earned = state.earnedCount || 0;
@@ -750,6 +781,9 @@ function CyclePracticeSession({
               } });
             }}><SpeakerIcon /></ActivityButton>}
         </div>
+        {!frozen && !mediaFailed && soundBlocked && <div className="cycle-readiness" role="status" aria-label="Activity readiness">
+          <SpeakerIcon /><span>Sound stopped. Tap Listen to try again.</span>
+        </div>}
         {!frozen && !mediaFailed && !soundBlocked && <div className={`cycle-readiness${listening ? " cycle-readiness--listening" : ""}`} role="status" aria-label="Activity readiness">
           {listening ? <><SpeakerIcon /><span>Play while you listen</span><span className="cycle-audio-pulse" aria-hidden="true"><i /><i /><i /></span></> : !picturesReady ? <><CycleIcon name="retry" /><span>Loading pictures</span></> : <><CycleIcon name="tick" /><span>{shownRound.mechanicId === "letterTrace" ? "Your turn — trace" : "Your turn — tap"}</span></>}
         </div>}

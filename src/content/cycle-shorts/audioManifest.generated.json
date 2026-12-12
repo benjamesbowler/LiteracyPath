@@ -6,15 +6,15 @@
   "observation": "Exact text and byte provenance. Automated decoding and signal checks are separate from human listening.",
   "clips": [
     {
-      "text": "Muddy and the Ant\n\nI am Muddy. An ant is on my mat. I lift the ant. The ant is on a leaf.",
-      "textSha256": "a2364f185340fd56d17978ed157e490d07a1f22e66ea9579033f9b65634f470c",
+      "text": "Muddy and the Ant\n\nI am Muddy. An ant is on my mat. I lift the ant. It steps off my hoof onto a leaf.",
+      "textSha256": "668ed41b4bf6a28cb275b7d7a4b47748d20b2e50e98f6f788eb60fdc5c8344cc",
       "segments": [
         "Muddy and the Ant",
-        "I am Muddy. An ant is on my mat. I lift the ant. The ant is on a leaf."
+        "I am Muddy. An ant is on my mat. I lift the ant. It steps off my hoof onto a leaf."
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/5089fdb0f4c297f2fc2b.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/29ce3740fc8c53ec0811.mp3",
       "references": [
         {
           "passageId": "cycle-short-1",
@@ -24,10 +24,10 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.005Z",
+      "generatedAt": "2026-12-12T08:14:59.210Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "84c11121e61ad69de3bbecb9b4dda362d2ba41d659cbdc37a2d0bea583b8df8f"
+      "audioSha256": "e8c8a747e7dc954118dd183e0539c4c08c030f628be52b84bb9294ba8359cc37"
     },
     {
       "text": "Who is telling the story?",
@@ -579,15 +579,15 @@
       "audioSha256": "60ceb6a5733b55d50dde0f3a2e46ac3b099079bd0ebde27b455119bf07298d66"
     },
     {
-      "text": "The Mat Tips\n\nMuddy sits on a mat. The mat tips. Muddy gets off. The mat is flat.",
-      "textSha256": "54a3f914c1a5094a0677bd337ce71f4928a6848cbeca0dd66f2f0da01a78259e",
+      "text": "The Mat Tips\n\nMuddy sits on a mat. He slides to the edge. The mat tips up! Muddy hops off. Down goes the mat.",
+      "textSha256": "9259424c2ae6a48b695555e3bdb27d573dd739b7c7c3726c104713cce8285515",
       "segments": [
         "The Mat Tips",
-        "Muddy sits on a mat. The mat tips. Muddy gets off. The mat is flat."
+        "Muddy sits on a mat. He slides to the edge. The mat tips up! Muddy hops off. Down goes the mat."
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/49ad1d9a795e8aa0acbc.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/ee776ed9ad14592ab01e.mp3",
       "references": [
         {
           "passageId": "cycle-short-2",
@@ -597,10 +597,10 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.056Z",
+      "generatedAt": "2026-12-12T08:14:59.216Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "b743a36c5676b5151df3502748c63c123183b1c2d283a128aaa0af398c075a79"
+      "audioSha256": "9bcd9b9f61cbb65bbdde625f25daa33c32bafff7dd71c6633ba13ec9f23c9ad9"
     },
     {
       "text": "What does Muddy sit on?",
@@ -752,14 +752,14 @@
       "audioSha256": "b3ca78fa46e5a84e914f0be322512259409ae51d9c5d8f356d570dda8a6c0a34"
     },
     {
-      "text": "What happens to the mat?",
-      "textSha256": "eb7b57d2aa0746261e439d203bbe70d6385611ffed7547374bb6566696bc387f",
+      "text": "Why does the mat tip up?",
+      "textSha256": "b384103ef4905de3b124c3b651257b3696d0697a976c20a73f56934158c0ca5f",
       "segments": [
-        "What happens to the mat?"
+        "Why does the mat tip up?"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/7de9ad8e807a9d0b42c2.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/572193e5b224c30e3377.mp3",
       "references": [
         {
           "passageId": "cycle-short-2",
@@ -769,20 +769,20 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.060Z",
+      "generatedAt": "2026-12-12T08:14:59.216Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "fdff04549b8769ce69c5614778d5147aa603e56b0a1cc9d2194827546b5e3731"
+      "audioSha256": "7a5f6f830de3ea637d56155b0ab63687261e113094b8a4cc7a31e4feace111f0"
     },
     {
-      "text": "It tips",
-      "textSha256": "de7efe893e5ed594de7504e2624befec87a22ee8e0853943053d715cd8db378a",
+      "text": "Muddy sits near the edge",
+      "textSha256": "6d89441affe2dea68025e4cf7a8bfc98cefe80c1d7769e8a4463dc0f6a751992",
       "segments": [
-        "It tips"
+        "Muddy sits near the edge"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/b1a0cbeb8c6b2f4969bb.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/8aeead25774ba332c12c.mp3",
       "references": [
         {
           "passageId": "cycle-short-2",
@@ -793,86 +793,68 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.060Z",
+      "generatedAt": "2026-12-12T08:14:59.216Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "7eec301b2da08ca8cf19bf2f548dfd96bfd07e553cd796384296787c02072cea"
+      "audioSha256": "fcac5b25937d8cd19b1c29495f42f881995aa94d52aa0706ab76121df097a43e"
     },
     {
-      "text": "It rips",
-      "textSha256": "9dc54457d8ca92a63fe9b0f67f26668d8ddb15fa97f7bdd8cdca2fd49a7ff917",
+      "text": "The wind blows",
+      "textSha256": "3c26202911265365386e5b1c6923a45da519fd96844080e8366866126a0b7248",
       "segments": [
-        "It rips"
+        "The wind blows"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/7baae4b43cf782ebd651.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/c1ea046160dbd8dbf044.mp3",
       "references": [
         {
           "passageId": "cycle-short-2",
           "sourceId": "cycle-short-2-q2",
           "role": "question-option",
           "authoredIndex": 1
-        },
-        {
-          "passageId": "cycle-short-11",
-          "sourceId": "cycle-short-11-q2",
-          "role": "question-option",
-          "authoredIndex": 3
         }
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.060Z",
+      "generatedAt": "2026-12-12T08:14:59.216Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "01e811c684be39a5851827a61dd70c105d5268d70f0a3e3d3519596aef1eb5ee"
+      "audioSha256": "2b5a24e43a90e5cfab3baafb0ac0ef6d5164b1749f08c6a049131c725da09580"
     },
     {
-      "text": "It gets wet",
-      "textSha256": "ec5b3056dae8b842679c71e9fdebd92b0300d49f37a915ff56717e12143582f2",
+      "text": "An ant lifts it",
+      "textSha256": "c967e69caa88033dff7089bee408d7c54a5d8d79358e0c3f5e2eb0cde7f342b9",
       "segments": [
-        "It gets wet"
+        "An ant lifts it"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/comprehension/aface1e217ccb090ff95.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/06486b9ca8b3d95633ec.mp3",
       "references": [
         {
           "passageId": "cycle-short-2",
           "sourceId": "cycle-short-2-q2",
           "role": "question-option",
           "authoredIndex": 2
-        },
-        {
-          "passageId": "cycle-short-9",
-          "sourceId": "cycle-short-9-q2",
-          "role": "question-option",
-          "authoredIndex": 1
-        },
-        {
-          "passageId": "cycle-short-11",
-          "sourceId": "cycle-short-11-q2",
-          "role": "question-option",
-          "authoredIndex": 1
         }
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-10-30T01:50:01.849Z",
+      "generatedAt": "2026-12-12T08:14:59.216Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "0c260803b8cc9b952a5ee061e311d67ce7b366d9f6d008bdfe64d09815d77d64"
+      "audioSha256": "7e45f54678a8782fbf6f01327ca9e831e14357b2840cf2871e4a9c4ce83d6042"
     },
     {
-      "text": "It rolls away",
-      "textSha256": "c403ab32b30ab50dec8c41b96665cd9a3a28decb36251917ad510368967dadbc",
+      "text": "Muddy rolls it up",
+      "textSha256": "7db9fbb47b99ca6aea80b1e1af4f164f7b3ff74f3ad4f1c633c5227fd71be835",
       "segments": [
-        "It rolls away"
+        "Muddy rolls it up"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/comprehension/e35026f88a52e943ce44.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/bdf5039140faca28de96.mp3",
       "references": [
         {
           "passageId": "cycle-short-2",
@@ -883,10 +865,10 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-10-30T01:50:01.848Z",
+      "generatedAt": "2026-12-12T08:14:59.216Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "dd9cc6961a81793a9558f76607b8188190823cd87c8dece44addb097a598e1c7"
+      "audioSha256": "68096e78fbd821f9a25de9df80e3e8c60ba5bb7cc226059ac755164ab026c052"
     },
     {
       "text": "What does Muddy do when it tips?",
@@ -912,14 +894,14 @@
       "audioSha256": "efa6e338d0c6c397760854076d7adbce8f73453333f70628ec1848adb32339a5"
     },
     {
-      "text": "Gets off",
-      "textSha256": "eafc5bd078a050a7c80793ec8322109375c0bef82a23c6da3a001941f840e156",
+      "text": "Hops off",
+      "textSha256": "b481db4b4fa42a33d3b8f288970de277ac8e800cc1d1dc98f39810f4641cafa3",
       "segments": [
-        "Gets off"
+        "Hops off"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/ce490fa2735621158c65.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/a47331a62c04e77fd4dd.mp3",
       "references": [
         {
           "passageId": "cycle-short-2",
@@ -930,10 +912,10 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.071Z",
+      "generatedAt": "2026-12-12T08:14:59.216Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "fc3a864931c765ca4f4047c5799f2c27d1eaed228cbaa8701f54a32eae95e507"
+      "audioSha256": "8a1c3f197ae7a2be9c6ce682ab0b57db969769db648b33656db50b9a2c0db883"
     },
     {
       "text": "Gets a hat",
@@ -1674,15 +1656,15 @@
       "audioSha256": "cae77dbf6ca024799804f51bfdbe5cf343e0ad69a0118eb7d4241658a980e164"
     },
     {
-      "text": "The Log\n\nMuddy sits on a log. The log rolls. Muddy gets off. Muddy sits on the mat.",
-      "textSha256": "44c34b223ec026bb467a03816672cdc347e1f88d5bdbea012b40a9936410f804",
+      "text": "The Log\n\nMuddy sits on a log. The log rolls. Off he jumps! Muddy sits on the mat. This time it stays flat.",
+      "textSha256": "757fdb9f08f7ee3832361d1a1c0f765068a24a87e04ab9059c526addf0cc0246",
       "segments": [
         "The Log",
-        "Muddy sits on a log. The log rolls. Muddy gets off. Muddy sits on the mat."
+        "Muddy sits on a log. The log rolls. Off he jumps! Muddy sits on the mat. This time it stays flat."
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/0bf1b894d471d8863cf1.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/5cb02c1fecd796b7b2c3.mp3",
       "references": [
         {
           "passageId": "cycle-short-5",
@@ -1692,10 +1674,10 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-22T01:45:37.009Z",
+      "generatedAt": "2026-12-12T08:14:59.217Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "c806601397a498b8ee8c7383192f20459f572b6b275d90659f6392d3f54670a1"
+      "audioSha256": "ed4998aec004a3c9797d12496b8b5359a5913e6cc1c060a0713709de3bc51697"
     },
     {
       "text": "What does Muddy sit on first?",
@@ -2934,6 +2916,36 @@
       "audioSha256": "2884884c43332d2c82066b701046d3334ff3f3d2122478a3f4b6706f9f7bb0d7"
     },
     {
+      "text": "It gets wet",
+      "textSha256": "ec5b3056dae8b842679c71e9fdebd92b0300d49f37a915ff56717e12143582f2",
+      "segments": [
+        "It gets wet"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/comprehension/aface1e217ccb090ff95.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-9",
+          "sourceId": "cycle-short-9-q2",
+          "role": "question-option",
+          "authoredIndex": 1
+        },
+        {
+          "passageId": "cycle-short-11",
+          "sourceId": "cycle-short-11-q2",
+          "role": "question-option",
+          "authoredIndex": 1
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-10-30T01:50:01.849Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "0c260803b8cc9b952a5ee061e311d67ce7b366d9f6d008bdfe64d09815d77d64"
+    },
+    {
       "text": "It tears",
       "textSha256": "7f8941220833c536f1f65b2b87886349e5811a1f37df29491c46e9663485d202",
       "segments": [
@@ -3456,6 +3468,30 @@
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
       "audioSha256": "57dc10c720282001d5dcf10b4abb1b6cab7d73c8625d408801e86d2649fff4e8"
+    },
+    {
+      "text": "It rips",
+      "textSha256": "9dc54457d8ca92a63fe9b0f67f26668d8ddb15fa97f7bdd8cdca2fd49a7ff917",
+      "segments": [
+        "It rips"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/7baae4b43cf782ebd651.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-11",
+          "sourceId": "cycle-short-11-q2",
+          "role": "question-option",
+          "authoredIndex": 3
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.060Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "01e811c684be39a5851827a61dd70c105d5268d70f0a3e3d3519596aef1eb5ee"
     },
     {
       "text": "How does Splashy help?",
@@ -6852,15 +6888,15 @@
       "audioSha256": "c55c849a6bd856a37ee5c761d9e77a557076179d9da134d123868fd1618afea5"
     },
     {
-      "text": "The Pink Cup\n\nMuddy has a pink cup. Muddy puts it under the tap by the barn. Why does the sink fill up? A leaf blocks the hole. Muddy lifts out the leaf. The water goes down and the sink is empty.",
-      "textSha256": "09f2d4e6233dcaa95abe499225d959a7d594523ba66849ab12a77319831cc63a",
+      "text": "The Pink Cup\n\nMuddy fills his pink cup at the barn. He turns off the tap. The sink is still full. A leaf blocks the hole. Muddy lifts out the leaf. Down goes the water! Only the cup is full now.",
+      "textSha256": "8426145a897e93536278e44a3acd25e3c217170e79abc694db563c5b730f0bfd",
       "segments": [
         "The Pink Cup",
-        "Muddy has a pink cup. Muddy puts it under the tap by the barn. Why does the sink fill up? A leaf blocks the hole. Muddy lifts out the leaf. The water goes down and the sink is empty."
+        "Muddy fills his pink cup at the barn. He turns off the tap. The sink is still full. A leaf blocks the hole. Muddy lifts out the leaf. Down goes the water! Only the cup is full now."
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/f2b143fd64e77996bf1c.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/b45af098bcdaf3101466.mp3",
       "references": [
         {
           "passageId": "cycle-short-22",
@@ -6870,10 +6906,10 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-22T01:45:37.010Z",
+      "generatedAt": "2026-12-12T08:14:59.220Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "8a050bcbb292284a36b6327546b59fa1a62ff7650f75bf6f823f0eea84836482"
+      "audioSha256": "d68328c48072454afb76a15baf299609e67df2a0790ef062aef59d210b2d954a"
     },
     {
       "text": "What colour is the cup?",
@@ -6923,14 +6959,14 @@
       "audioSha256": "92794e5a75e96359f5ebab49105aad25a585f98356c2830d10278f2068ef3511"
     },
     {
-      "text": "Why does the sink fill up?",
-      "textSha256": "784edc00f246774dd9ce8866a7e276108bce352e828b488ea9fdb7ce35542388",
+      "text": "Why does the water stay in the sink?",
+      "textSha256": "7c323b4c5176e83fbe11122d532aee5be7adde6b9cfeb3f4d5efca43159be308",
       "segments": [
-        "Why does the sink fill up?"
+        "Why does the water stay in the sink?"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/cfc25ee295f7c02b47e7.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/6422faa85f67a6d205da.mp3",
       "references": [
         {
           "passageId": "cycle-short-22",
@@ -6940,10 +6976,10 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.158Z",
+      "generatedAt": "2026-12-12T08:14:59.220Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "38f95590673e839bdf3e12c994884972090fe5cf112c7ddd586564c0b6d39d32"
+      "audioSha256": "ccd6ef698bf3e6e1bffa3f5c658168b18f583e4e3922dc0c47b6ccb1e159973a"
     },
     {
       "text": "A leaf blocks the hole",
@@ -7042,14 +7078,14 @@
       "audioSha256": "d96374eae03a643b3ed32b259ecdbf5d10296e352a69bbee422263b24fe57901"
     },
     {
-      "text": "What does Muddy do?",
-      "textSha256": "8f227d6e9b65c7673cca2034539da3b1ace0d190cad289e0bef3eedb4f057bc0",
+      "text": "What makes the water go down?",
+      "textSha256": "35f722dd9881140565fa23bf44502f2c86652cb3b9c5b83655874b9b1831a413",
       "segments": [
-        "What does Muddy do?"
+        "What makes the water go down?"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/7a4a89a2a88d7ecd8837.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/738e0cdf25e1a356a791.mp3",
       "references": [
         {
           "passageId": "cycle-short-22",
@@ -7059,20 +7095,20 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.158Z",
+      "generatedAt": "2026-12-12T08:14:59.220Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "adc307dddc592bec51dc70fb9454e2ec2bbb9da050b08ccc136826b01eb9346c"
+      "audioSha256": "ab6aad280868838b16d5f3f30ac2ad03d3f927a4e7aaac1feb79eabf96cce11a"
     },
     {
-      "text": "Lifts out the leaf",
-      "textSha256": "b965083c14ed0726ee8063e5773e558af99c1543934005f034ec1738b8ed8113",
+      "text": "Muddy lifts out the leaf",
+      "textSha256": "a1bab1fcd7ac3c55a481a1469d463ebff41ed86260a9680260be1b53488566be",
       "segments": [
-        "Lifts out the leaf"
+        "Muddy lifts out the leaf"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/995a31b1cd3d42718786.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/208b53d463a918e4b17e.mp3",
       "references": [
         {
           "passageId": "cycle-short-22",
@@ -7083,20 +7119,20 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.160Z",
+      "generatedAt": "2026-12-12T08:14:59.220Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "3b09c1d65ea897e68a664b047ffd899ecce0659874b79e15f3987841329d14c7"
+      "audioSha256": "645c09003415d1bfcf9ba0c68064935928b9e231b16c98234663f3a0c09b55a6"
     },
     {
-      "text": "Adds more water",
-      "textSha256": "667834b53f07e3f7ad08c8e8fccda6d13a89b43da9d0e6dff5a9e361f7c4ac10",
+      "text": "Muddy fills the cup",
+      "textSha256": "275c36e2b8e121d9078160e16003c71629cd5f34559866ff554fc19651f3875a",
       "segments": [
-        "Adds more water"
+        "Muddy fills the cup"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/55421e898a51482578b6.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/8b04fa9c3df184cedd9f.mp3",
       "references": [
         {
           "passageId": "cycle-short-22",
@@ -7107,20 +7143,20 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.160Z",
+      "generatedAt": "2026-12-12T08:14:59.220Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "eeb187bf1281b846bdbba6b6549f792df027795ebe0285543fcca338d2e8a568"
+      "audioSha256": "6504b778c9b23795d00a46dc91d38652a56c0c3721b30c340053d1072438bc7a"
     },
     {
-      "text": "Gets another cup",
-      "textSha256": "25822edb6622135d5a6166b9bd50f7580745bf2ed6dac06ab1a999990a9edc31",
+      "text": "Muddy turns off the tap",
+      "textSha256": "ad4e6c35656499a1dda63859bef29d44bfa20ac0a1772f49f99df084a0bc815b",
       "segments": [
-        "Gets another cup"
+        "Muddy turns off the tap"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/b84c4d7cf86ce2a7b12c.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/13cbe160cd0bb99824ca.mp3",
       "references": [
         {
           "passageId": "cycle-short-22",
@@ -7131,20 +7167,20 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.160Z",
+      "generatedAt": "2026-12-12T08:14:59.220Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "34805ce544546e77e6ea6a7298a2cd4c42a026e85e03c6412aa7e0ca05fae2d3"
+      "audioSha256": "69099177ca732e3266f9917f233ab6749d4194626b97fc6d0afc8cbc4b9db96a"
     },
     {
-      "text": "Puts in a stick",
-      "textSha256": "e1193c658dbfcc0615be0b21a30b95a7f26104bf4483874a0aab284f556231b6",
+      "text": "Muddy puts in a stick",
+      "textSha256": "d553a14dbc6f8181f288a5c6c10434b5b4c66cc9e7d48139d536aac1a9c6ad09",
       "segments": [
-        "Puts in a stick"
+        "Muddy puts in a stick"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/9d4efe8de472d5d87e69.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/7237bb25085cf6799da5.mp3",
       "references": [
         {
           "passageId": "cycle-short-22",
@@ -7155,10 +7191,10 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.160Z",
+      "generatedAt": "2026-12-12T08:14:59.220Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "8963dd9fc997edaf46043dc470560d9dd469349b88183f514477b10b8ce70fbe"
+      "audioSha256": "d17f5f5e6e64f038f17f2c05c80afdf36f2b04516c1862291bedf65e0b370871"
     },
     {
       "text": "Muddy Hangs the Ring\n\nThe bell has a ring on top. Muddy threads a long string through that ring. The other end is tied round a low branch. Now the bell hangs just above the ground. Muddy pulls it over and lets go. It swings back with a sound.",
@@ -7542,15 +7578,15 @@
       "audioSha256": "32db784b214ac3d2a631ca32632282936b74e5cf163ea62b7be2bd403c49868c"
     },
     {
-      "text": "The Picnic Bell\n\nMuddy hears a buzz by the bell. “Which bug is it?” asks Muddy. A bee lands on the bell. Muddy must ring the bell or his friends may miss lunch. He waits for the bee to fly off. Then Muddy rings the bell for lunch.",
-      "textSha256": "0d04d2b97522ac6032c4107b26b8b1081588428188f8a09ef341c22839c351b4",
+      "text": "The Picnic Bell\n\nMuddy reaches for the bell on the branch. He hears a buzz. A bee lands on the bell. What if his friends miss lunch? He waits for the bee to fly off. Then he rings the bell.",
+      "textSha256": "dc35812dac2669b8e05d66097048b1b940e62d8116442b012b7240ea4cdcd037",
       "segments": [
         "The Picnic Bell",
-        "Muddy hears a buzz by the bell. “Which bug is it?” asks Muddy. A bee lands on the bell. Muddy must ring the bell or his friends may miss lunch. He waits for the bee to fly off. Then Muddy rings the bell for lunch."
+        "Muddy reaches for the bell on the branch. He hears a buzz. A bee lands on the bell. What if his friends miss lunch? He waits for the bee to fly off. Then he rings the bell."
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/e92810cca1a6fdb65c20.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/7f067aeb8d0e16ed8fb2.mp3",
       "references": [
         {
           "passageId": "cycle-short-24",
@@ -7560,10 +7596,10 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-22T01:45:37.010Z",
+      "generatedAt": "2026-12-12T08:14:59.220Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "85217668810f025bad1e817b703f98b07b2404afa1d3335e5eb7969c3bb670ba"
+      "audioSha256": "0170da53c94da63ce09ebcd7cd7b07d33086b82b980ce8c0ccec1b48e3c7b16d"
     },
     {
       "text": "What makes the buzz?",
@@ -8542,15 +8578,15 @@
       "audioSha256": "cbf11eaa509310f999043893fc2fc450f60176e9338042f745da38d9fc75a727"
     },
     {
-      "text": "Half for a Friend\n\nMuddy has a big apple for his friend Splashy. First he puts it on a flat log. The apple rolls into the grass. Muddy picks it up and washes it. Clucky cuts it in half. Muddy and Splashy each eat half by the pond.",
-      "textSha256": "7322ea4851e046c51aad3acc7107e42336a5079c8fb58c8e073a33c7b2f23fe6",
+      "text": "Half for a Friend\n\nMuddy has an apple for his friend Splashy. First he sets it on a log. It rolls into the grass. “There!” calls Clucky. Muddy picks it up and washes it. Clucky cuts it in half. Muddy and Splashy each eat half by the pond.",
+      "textSha256": "123308b5d5347b00e4218802461ee62f84afac8c05d75bf75dea26a4428dd9a8",
       "segments": [
         "Half for a Friend",
-        "Muddy has a big apple for his friend Splashy. First he puts it on a flat log. The apple rolls into the grass. Muddy picks it up and washes it. Clucky cuts it in half. Muddy and Splashy each eat half by the pond."
+        "Muddy has an apple for his friend Splashy. First he sets it on a log. It rolls into the grass. “There!” calls Clucky. Muddy picks it up and washes it. Clucky cuts it in half. Muddy and Splashy each eat half by the pond."
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/9d52e3785fe0a6fbeb20.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/529a2d35577a810adb5f.mp3",
       "references": [
         {
           "passageId": "cycle-short-27",
@@ -8560,10 +8596,10 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.188Z",
+      "generatedAt": "2026-12-12T08:14:59.222Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "8ca0ba800f9a3f27e792a06c8b98d91bb738ea6ae9c88b7ebd0bef9db11adc5d"
+      "audioSha256": "39601a6e8d0736f1845138eda52cfd787be155edf326e3b569d99cea508e53db"
     },
     {
       "text": "Who is the apple for?",
@@ -10140,6 +10176,363 @@
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
       "audioSha256": "a5fd98a1215fb33f2aa3e137a28b11c81c4c70ec321467aad9409de6754fe58d"
+    },
+    {
+      "text": "Muddy and the Ant\n\nI am Muddy. An ant is on my mat. I lift the ant. The ant is on a leaf.",
+      "textSha256": "a2364f185340fd56d17978ed157e490d07a1f22e66ea9579033f9b65634f470c",
+      "segments": [
+        "Muddy and the Ant",
+        "I am Muddy. An ant is on my mat. I lift the ant. The ant is on a leaf."
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/5089fdb0f4c297f2fc2b.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-1",
+          "sourceId": "cycle-short-1",
+          "role": "passage"
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.005Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "84c11121e61ad69de3bbecb9b4dda362d2ba41d659cbdc37a2d0bea583b8df8f"
+    },
+    {
+      "text": "The Mat Tips\n\nMuddy sits on a mat. The mat tips. Muddy gets off. The mat is flat.",
+      "textSha256": "54a3f914c1a5094a0677bd337ce71f4928a6848cbeca0dd66f2f0da01a78259e",
+      "segments": [
+        "The Mat Tips",
+        "Muddy sits on a mat. The mat tips. Muddy gets off. The mat is flat."
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/49ad1d9a795e8aa0acbc.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-2",
+          "sourceId": "cycle-short-2",
+          "role": "passage"
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.056Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "b743a36c5676b5151df3502748c63c123183b1c2d283a128aaa0af398c075a79"
+    },
+    {
+      "text": "What happens to the mat?",
+      "textSha256": "eb7b57d2aa0746261e439d203bbe70d6385611ffed7547374bb6566696bc387f",
+      "segments": [
+        "What happens to the mat?"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/7de9ad8e807a9d0b42c2.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-2",
+          "sourceId": "cycle-short-2-q2",
+          "role": "question-prompt"
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.060Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "fdff04549b8769ce69c5614778d5147aa603e56b0a1cc9d2194827546b5e3731"
+    },
+    {
+      "text": "It tips",
+      "textSha256": "de7efe893e5ed594de7504e2624befec87a22ee8e0853943053d715cd8db378a",
+      "segments": [
+        "It tips"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/b1a0cbeb8c6b2f4969bb.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-2",
+          "sourceId": "cycle-short-2-q2",
+          "role": "question-option",
+          "authoredIndex": 0
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.060Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "7eec301b2da08ca8cf19bf2f548dfd96bfd07e553cd796384296787c02072cea"
+    },
+    {
+      "text": "Gets off",
+      "textSha256": "eafc5bd078a050a7c80793ec8322109375c0bef82a23c6da3a001941f840e156",
+      "segments": [
+        "Gets off"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/ce490fa2735621158c65.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-2",
+          "sourceId": "cycle-short-2-q3",
+          "role": "question-option",
+          "authoredIndex": 0
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.071Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "fc3a864931c765ca4f4047c5799f2c27d1eaed228cbaa8701f54a32eae95e507"
+    },
+    {
+      "text": "The Log\n\nMuddy sits on a log. The log rolls. Muddy gets off. Muddy sits on the mat.",
+      "textSha256": "44c34b223ec026bb467a03816672cdc347e1f88d5bdbea012b40a9936410f804",
+      "segments": [
+        "The Log",
+        "Muddy sits on a log. The log rolls. Muddy gets off. Muddy sits on the mat."
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/0bf1b894d471d8863cf1.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-5",
+          "sourceId": "cycle-short-5",
+          "role": "passage"
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-22T01:45:37.009Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "c806601397a498b8ee8c7383192f20459f572b6b275d90659f6392d3f54670a1"
+    },
+    {
+      "text": "The Pink Cup\n\nMuddy has a pink cup. Muddy puts it under the tap by the barn. Why does the sink fill up? A leaf blocks the hole. Muddy lifts out the leaf. The water goes down and the sink is empty.",
+      "textSha256": "09f2d4e6233dcaa95abe499225d959a7d594523ba66849ab12a77319831cc63a",
+      "segments": [
+        "The Pink Cup",
+        "Muddy has a pink cup. Muddy puts it under the tap by the barn. Why does the sink fill up? A leaf blocks the hole. Muddy lifts out the leaf. The water goes down and the sink is empty."
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/f2b143fd64e77996bf1c.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-22",
+          "sourceId": "cycle-short-22",
+          "role": "passage"
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-22T01:45:37.010Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "8a050bcbb292284a36b6327546b59fa1a62ff7650f75bf6f823f0eea84836482"
+    },
+    {
+      "text": "Why does the sink fill up?",
+      "textSha256": "784edc00f246774dd9ce8866a7e276108bce352e828b488ea9fdb7ce35542388",
+      "segments": [
+        "Why does the sink fill up?"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/cfc25ee295f7c02b47e7.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-22",
+          "sourceId": "cycle-short-22-q2",
+          "role": "question-prompt"
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.158Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "38f95590673e839bdf3e12c994884972090fe5cf112c7ddd586564c0b6d39d32"
+    },
+    {
+      "text": "What does Muddy do?",
+      "textSha256": "8f227d6e9b65c7673cca2034539da3b1ace0d190cad289e0bef3eedb4f057bc0",
+      "segments": [
+        "What does Muddy do?"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/7a4a89a2a88d7ecd8837.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-22",
+          "sourceId": "cycle-short-22-q3",
+          "role": "question-prompt"
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.158Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "adc307dddc592bec51dc70fb9454e2ec2bbb9da050b08ccc136826b01eb9346c"
+    },
+    {
+      "text": "Lifts out the leaf",
+      "textSha256": "b965083c14ed0726ee8063e5773e558af99c1543934005f034ec1738b8ed8113",
+      "segments": [
+        "Lifts out the leaf"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/995a31b1cd3d42718786.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-22",
+          "sourceId": "cycle-short-22-q3",
+          "role": "question-option",
+          "authoredIndex": 0
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.160Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "3b09c1d65ea897e68a664b047ffd899ecce0659874b79e15f3987841329d14c7"
+    },
+    {
+      "text": "Adds more water",
+      "textSha256": "667834b53f07e3f7ad08c8e8fccda6d13a89b43da9d0e6dff5a9e361f7c4ac10",
+      "segments": [
+        "Adds more water"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/55421e898a51482578b6.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-22",
+          "sourceId": "cycle-short-22-q3",
+          "role": "question-option",
+          "authoredIndex": 1
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.160Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "eeb187bf1281b846bdbba6b6549f792df027795ebe0285543fcca338d2e8a568"
+    },
+    {
+      "text": "Gets another cup",
+      "textSha256": "25822edb6622135d5a6166b9bd50f7580745bf2ed6dac06ab1a999990a9edc31",
+      "segments": [
+        "Gets another cup"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/b84c4d7cf86ce2a7b12c.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-22",
+          "sourceId": "cycle-short-22-q3",
+          "role": "question-option",
+          "authoredIndex": 2
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.160Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "34805ce544546e77e6ea6a7298a2cd4c42a026e85e03c6412aa7e0ca05fae2d3"
+    },
+    {
+      "text": "Puts in a stick",
+      "textSha256": "e1193c658dbfcc0615be0b21a30b95a7f26104bf4483874a0aab284f556231b6",
+      "segments": [
+        "Puts in a stick"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/9d4efe8de472d5d87e69.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-22",
+          "sourceId": "cycle-short-22-q3",
+          "role": "question-option",
+          "authoredIndex": 3
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.160Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "8963dd9fc997edaf46043dc470560d9dd469349b88183f514477b10b8ce70fbe"
+    },
+    {
+      "text": "The Picnic Bell\n\nMuddy hears a buzz by the bell. “Which bug is it?” asks Muddy. A bee lands on the bell. Muddy must ring the bell or his friends may miss lunch. He waits for the bee to fly off. Then Muddy rings the bell for lunch.",
+      "textSha256": "0d04d2b97522ac6032c4107b26b8b1081588428188f8a09ef341c22839c351b4",
+      "segments": [
+        "The Picnic Bell",
+        "Muddy hears a buzz by the bell. “Which bug is it?” asks Muddy. A bee lands on the bell. Muddy must ring the bell or his friends may miss lunch. He waits for the bee to fly off. Then Muddy rings the bell for lunch."
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/e92810cca1a6fdb65c20.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-24",
+          "sourceId": "cycle-short-24",
+          "role": "passage"
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-22T01:45:37.010Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "85217668810f025bad1e817b703f98b07b2404afa1d3335e5eb7969c3bb670ba"
+    },
+    {
+      "text": "Half for a Friend\n\nMuddy has a big apple for his friend Splashy. First he puts it on a flat log. The apple rolls into the grass. Muddy picks it up and washes it. Clucky cuts it in half. Muddy and Splashy each eat half by the pond.",
+      "textSha256": "7322ea4851e046c51aad3acc7107e42336a5079c8fb58c8e073a33c7b2f23fe6",
+      "segments": [
+        "Half for a Friend",
+        "Muddy has a big apple for his friend Splashy. First he puts it on a flat log. The apple rolls into the grass. Muddy picks it up and washes it. Clucky cuts it in half. Muddy and Splashy each eat half by the pond."
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/9d52e3785fe0a6fbeb20.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-27",
+          "sourceId": "cycle-short-27",
+          "role": "passage"
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.188Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "8ca0ba800f9a3f27e792a06c8b98d91bb738ea6ae9c88b7ebd0bef9db11adc5d"
     }
   ]
 }

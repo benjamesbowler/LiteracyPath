@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
-import { initialGroupDraft, checkLine, readGroupCheck, checkDateAfter } from "../../utils/groupTeaching.js";
+import { groupRosterLabels, initialGroupDraft, checkLine, readGroupCheck, checkDateAfter } from "../../utils/groupTeaching.js";
 const GroupTeachingTools = lazy(() => import("./GroupTeachingTools.jsx"));
 import {
   buildInterventionTodayQueue,
@@ -252,6 +252,7 @@ function InterventionPlanner({
   const suffix = checkLine(draft.skillId, draft.checkOn);
   const maxActivity = 240 - suffix.length;
   const invalidCheck = withCheck && (!suffix || draft.checkOn <= draft.plannedFor || draft.activity.trim().length > maxActivity);
+  const labels = groupRosterLabels(rows);
   const eligibleIds = new Set(rows.filter(row => !row.archived_at).map(row => String(row.id)));
   const validIds = draft.studentIds.filter(id => eligibleIds.has(String(id)));
   const sequenceAudience = validIds.length === draft.studentIds.length ? validIds : [];
@@ -280,7 +281,7 @@ function InterventionPlanner({
       {group && <section className="report-empty-state">
         <strong>Why this group · {group.focus}</strong>
         <p>{group.period} · Recent {group.itemKey ? "item" : "skill"} results, correct out of scored</p>
-        <p>{group.members.map(member => member.name + " " + member.correct + "/" + member.scored).join(" · ")}</p>
+        <p>{group.members.map(member => (labels.get(member.id) || member.name) + " " + member.correct + "/" + member.scored).join(" · ")}</p>
         <p>Original suggestion only. Check the examples and pupil list before teaching.</p>
       </section>}
       <div className="teacher-intervention-form-grid">
@@ -338,7 +339,7 @@ function InterventionPlanner({
                 disabled={Boolean(row.archived_at)}
                 onChange={() => toggleStudent(row.id)}
               />
-              <span>{row.name}</span>
+              <span>{labels.get(row.id)}</span>
             </label>
           ))}
         </div>
@@ -367,7 +368,7 @@ function InterventionPlanner({
       {withCheck && <>
         {draft.activity.trim().length > maxActivity && <p role="alert">Shorten the activity to {maxActivity} characters to include the check.</p>}
         <Suspense fallback={<p role="status">Preparing teaching tools…</p>}>
-          <GroupTeachingTools plan={draft} client={client} ids={sequenceAudience} group={group}
+          <GroupTeachingTools plan={draft} rows={rows} client={client} ids={sequenceAudience} group={group}
             onPrepare={onPrepareSupportSession} setDraft={setDraft} />
         </Suspense>
       </>}

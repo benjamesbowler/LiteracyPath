@@ -252,6 +252,9 @@ export default function SentenceExpressGame({
   const [motion, setMotion] = useState("enter"); // enter -> idle -> out
   const [blast, setBlast] = useState(false);     // whistle steam burst
   const [comboToast, setComboToast] = useState("");
+  // The child sees the model before choosing to cover it. The record stays
+  // supported even on a successful attempt from memory.
+  const [coveredModel, setCoveredModel] = useState(null);
   const [hint, setHint] = useState(""); // one-line corrective hint after a miss
   const [engineTransfer, setEngineTransfer] = useState(null);
 
@@ -986,7 +989,12 @@ export default function SentenceExpressGame({
             )}
           </div>
           {!needsEngine && <div className="sx-sentence-cue">
-            <p className="sx-target">{targetSentence}</p>
+            <p className="sx-target">{task === "build" && coveredModel === train.id ? "Build it from memory." : targetSentence}</p>
+            {task === "build" && <button type="button" className="sx-model-switch"
+              aria-label={coveredModel === train.id ? "Show sentence" : "Cover sentence"}
+              onClick={() => setCoveredModel(coveredModel === train.id ? null : train.id)}>
+              {coveredModel === train.id ? "Show" : "Cover"}
+            </button>}
             <button type="button" className="sx-replay" onClick={announce} disabled={!isSoundEnabled}
               aria-label={isSoundEnabled ? "Hear the sentence again" : "Sentence replay unavailable while sound is off"}>
               <BellIcon /><span>{isSoundEnabled ? "Hear sentence" : "Sound off"}</span>

@@ -12,9 +12,11 @@ async function open(page, difficulty = 'medium', sound = false) {
 for (const [name, width, height] of [['phone',320,568], ['phone-landscape',568,320], ['tablet',1024,768], ['desktop',1280,900]]) {
   test(`Drum Trail ${name}: equal drum targets, no overlaps, complete keyboard/tap layout`, async ({ page }, testInfo) => {
     await page.setViewportSize({width,height}); await open(page,'hard');
-    await expect(page.locator('.drum-trail__supported-word')).toHaveText('Hear the word');
-    await expect(page.getByRole('img', { name: 'Word picture. Tap Hear for its name.', exact: true })).toBeVisible();
-    expect(await page.getByRole('img', { name: 'Word picture. Tap Hear for its name.', exact: true }).evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+    await expect(page.locator('.drum-trail__supported-word')).toHaveText('Say it together');
+    await expect(page.locator('.drum-trail__hear')).toBeDisabled();
+    await expect(page.locator('.drum-trail__prompt')).toContainText('Ask a grown-up');
+    await expect(page.getByRole('img', { name: 'Word picture. Say its name together.', exact: true })).toBeVisible();
+    expect(await page.getByRole('img', { name: 'Word picture. Say its name together.', exact: true }).evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
     const rectangles = await page.locator('.drum-trail__route').evaluateAll(buttons => buttons.map(button => {
       const rect=button.getBoundingClientRect(), style=getComputedStyle(button);
       return {x:rect.x,y:rect.y,width:rect.width,height:rect.height,right:rect.right,bottom:rect.bottom,touchAction:style.touchAction,userSelect:style.userSelect};
@@ -52,9 +54,38 @@ test('picture/audio keeps the spelling hidden, including a failed picture', asyn
   expect(answer.pictureDelivery).toBe('delivered');
   await page.route('**/media/**', request => request.abort());
   await page.route('**/images/child-mode/**', request => request.abort());
+  await page.route('**/images/assessment/**', request => request.abort());
   await expect.poll(async () => (await snapshot(page)).index).toBe(1);
   await expect(page.locator('.drum-trail__supported-word')).toHaveText('Hear the word');
   await expect(page.locator('.drum-trail__picture-missing')).toHaveText('Picture unavailable');
+});
+
+test('if picture and recording both fail, offer an equivalent word without accepting a guess', async ({page})=>{
+  const art = /\/(images\/(child-mode|assessment)|media\/(vocabulary|initial-sounds))\//;
+  const words = '**/audio/production/en-US/isolated_word/**';
+  const unavailable = route => route.abort();
+  await page.route(art, unavailable);
+  await page.route(words, unavailable);
+  await open(page, 'medium', true);
+  const initial = await snapshot(page);
+  const another = page.getByRole('button', {name:'New word', exact:true});
+  await expect(another).toBeEnabled();
+  await expect(route(page,initial.syllables)).toBeDisabled();
+  await expect(page.locator('.drum-trail__prompt')).not.toContainText('Tap Hear');
+  await page.unroute(art, unavailable);
+  await page.unroute(words, unavailable);
+  await another.click();
+  await expect.poll(async () => (await snapshot(page)).delivery).toBe('delivered');
+  const next = await snapshot(page);
+  expect(next.index).toBe(initial.index);
+  expect(next.word).not.toBe(initial.word);
+  expect(next.routes.map(row => row.drums)).toEqual(initial.routes.map(row => row.drums));
+  expect(next.evidence.firstResponses).toHaveLength(0);
+  await page.reload();
+  await page.getByRole('button', {name:'Continue', exact:true}).click();
+  await expect.poll(async () => (await snapshot(page))?.word).toBe(next.word);
+  await route(page,next.syllables).click();
+  await expect.poll(async () => (await snapshot(page)).evidence.firstResponses.length).toBe(1);
 });
 
 test('first wrong response keeps the same uncued word; second wrong models and a correct retry awards once',async({page})=>{

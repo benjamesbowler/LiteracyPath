@@ -126,3 +126,16 @@
 @media(max-height:460px) and (min-width:500px) and (max-width:519px){
  .burrow-builders--creative .burrow-builders__move{display:grid;grid-template-columns:repeat(3,56px);grid-template-areas:". up ." "left down right"}
 }
+
+/* Show a full row at rest. The swipe cue belongs to the instructions,
+   outside the scrolling tray so it never takes up a grapheme's place. */
+@media (max-width:520px) and (min-height:461px) {
+  .burrow-builders__rack {max-width:256px;scroll-snap-type:x proximity}
+  .burrow-builders__rack button {scroll-snap-align:start}
+  .burrow-builders:has(.burrow-builders__rack > :nth-child(5)) .burrow-builders__cue small::after {content:" · Slide →";font-weight:700}
+}
+@media (max-height:460px) and (min-width:500px) {
+  .burrow-builders__rack {max-height:68px;scroll-snap-type:y proximity}
+  .burrow-builders__rack button {scroll-snap-align:start}
+  .burrow-builders:has(.burrow-builders__rack > :nth-child(3)) .burrow-builders__cue small::after {content:" · Slide ↓";font-weight:700}
+}

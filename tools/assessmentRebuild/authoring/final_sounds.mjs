@@ -106,7 +106,8 @@ const wm = (u, lvl, ph, v, anchor, words, keyWord, rationales, note = "") => ({
 const bank = {
   skillId: "final_sounds",
   skillName: "Final Sounds",
-  imageResolver: resolver,
+  // A picture of a tail beside a storybook invites two competing names.
+  imageResolver: word => word === "tail" ? "/images/assessment/literacy-mock/clarity/tail-v1.webp" : resolver(word),
   items: [
     // ================= L1 phase 1: b d g l =================
     // ---- b

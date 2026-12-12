@@ -1944,6 +1944,11 @@
           "text": "More"
         },
         {
+          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
+          "pageId": "p08_thank_you_ending-word",
+          "text": "more"
+        },
+        {
           "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
           "pageId": "p06_grumpy_dry-word",
           "text": "more"
@@ -2256,7 +2261,7 @@
         },
         {
           "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p05_tiny_tracks-word",
+          "pageId": "p05_reeds_shake-word",
           "text": "A"
         },
         {
@@ -2416,6 +2421,11 @@
         },
         {
           "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p06_glow_cave-word",
+          "text": "A"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
           "pageId": "p07_glow_sleeps-word",
           "text": "a"
         },
@@ -2471,22 +2481,12 @@
         },
         {
           "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
-          "pageId": "p08_thank_you_ending-word",
-          "text": "a"
-        },
-        {
-          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
           "pageId": "p07_leaf_hat-word",
           "text": "a"
         },
         {
           "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
           "pageId": "p07_leaf_hat-word",
-          "text": "a"
-        },
-        {
-          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
-          "pageId": "p01_start-word",
           "text": "a"
         },
         {
@@ -2673,6 +2673,11 @@
         {
           "questId": "mw_ra_c_01_pip_stone_loud_thing",
           "pageId": "p01_start-word",
+          "text": "huge"
+        },
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p05_reeds_shake-word",
           "text": "huge"
         },
         {
@@ -2914,11 +2919,6 @@
         {
           "questId": "mp_ra_a_03_bouncy_speedy_fast_map",
           "pageId": "p02_bouncy-word",
-          "text": "and"
-        },
-        {
-          "questId": "mp_ra_a_03_bouncy_speedy_fast_map",
-          "pageId": "p04_map_caught-word",
           "text": "and"
         },
         {
@@ -3164,11 +3164,6 @@
           "text": "is"
         },
         {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p06_glow_cave-word",
-          "text": "is"
-        },
-        {
           "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
           "pageId": "p02_grumpy-word",
           "text": "is"
@@ -3222,6 +3217,11 @@
         {
           "questId": "mw_ra_c_01_pip_stone_loud_thing",
           "pageId": "p01_start-word",
+          "text": "out"
+        },
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p05_tiny_tracks-word",
           "text": "out"
         },
         {
@@ -3338,6 +3338,11 @@
         },
         {
           "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p05_tiny_tracks-word",
+          "text": "says"
+        },
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
           "pageId": "p06_mossy_stone-word",
           "text": "says"
         },
@@ -3414,11 +3419,6 @@
         {
           "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
           "pageId": "p03_water_whisper-word",
-          "text": "says"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p06_glow_cave-word",
           "text": "says"
         },
         {
@@ -3704,6 +3704,11 @@
         {
           "questId": "mw_ra_c_01_pip_stone_loud_thing",
           "pageId": "p05_tiny_tracks-word",
+          "text": "The"
+        },
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p05_tiny_tracks-word",
           "text": "the"
         },
         {
@@ -3932,6 +3937,11 @@
           "text": "the"
         },
         {
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p12_ending_calm-word",
+          "text": "the"
+        },
+        {
           "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
           "pageId": "p02_moon_map-word",
           "text": "the"
@@ -4099,7 +4109,12 @@
         {
           "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
           "pageId": "p06_glow_cave-word",
-          "text": "The"
+          "text": "the"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p06_glow_cave-word",
+          "text": "the"
         },
         {
           "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
@@ -4219,6 +4234,11 @@
         {
           "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
           "pageId": "p05_big_flat_rock-word",
+          "text": "the"
+        },
+        {
+          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
+          "pageId": "p08_thank_you_ending-word",
           "text": "the"
         },
         {
@@ -4961,11 +4981,6 @@
         },
         {
           "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p05_reeds_shake-word",
-          "text": "beside"
-        },
-        {
-          "questId": "mw_ra_c_01_pip_stone_loud_thing",
           "pageId": "p09_pip_covers_ears-word",
           "text": "beside"
         },
@@ -5218,324 +5233,108 @@
       ]
     },
     {
-      "key": "pip follows wet tracks to the rock. stone leans down. a tiny foot slips behind the moss",
-      "text": "Pip follows wet tracks to the rock. Stone leans down. A tiny foot slips behind the moss.",
-      "synthesisText": "Pip follows wet tracks to the rock. Stone leans down. A tiny foot slips behind the moss.",
-      "audioPath": "/audio/production/en-US/story_page/pip-follows-wet-tracks-to-the-rock-stone-leans-down-a-tiny-foot-slips-be-9b2ea86579.mp3",
-      "audioSha256": "a7dfa711cbe3e79757148176933b5bc26dc33e4895fe280e3cba849de3e2a2ba",
+      "key": "the wet tracks stop at the rock. \"look, stone!\" says pip. tiny toes stick out from under the moss",
+      "text": "The wet tracks stop at the rock. “Look, Stone!” says Pip. Tiny toes stick out from under the moss.",
+      "synthesisText": "The wet tracks stop at the rock. “Look, Stone!” says Pip. Tiny toes stick out from under the moss.",
+      "audioPath": "/audio/production/en-US/story_page/the-wet-tracks-stop-at-the-rock-look-stone-says-pip-tiny-toes-stick-out-a2607e2eef.mp3",
+      "audioSha256": "8d37bcc36edb0cd2751be2b7561704d86a8a11a6684080f0240e11f8a7605970",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "mw_ra_c_01_pip_stone_loud_thing",
           "pageId": "p05_tiny_tracks",
-          "text": "Pip follows wet tracks to the rock. Stone leans down. A tiny foot slips behind the moss."
+          "text": "The wet tracks stop at the rock. “Look, Stone!” says Pip. Tiny toes stick out from under the moss."
         }
       ]
     },
     {
-      "key": "follows",
-      "text": "follows",
-      "synthesisText": "follows",
-      "audioPath": "/audio/production/en-US/story_page/follows-3acf7bf6d5.mp3",
-      "audioSha256": "b1fcca0fe9fdbe171930545be44de5c51f12ba5b31453d392acc2275c6bd9139",
-      "voice": "en-US-Chirp3-HD-Leda",
-      "source": "Google Cloud Text-to-Speech",
-      "references": [
-        {
-          "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p05_tiny_tracks-word",
-          "text": "follows"
-        },
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p04_small_plant-word",
-          "text": "follows"
-        },
-        {
-          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
-          "pageId": "p04_burrow_digs-word",
-          "text": "follows"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p03_water_whisper-word",
-          "text": "follows"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p06_moth_path-word",
-          "text": "follows"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p09_glow_chooses-word",
-          "text": "follows"
-        }
-      ]
-    },
-    {
-      "key": "to",
-      "text": "to",
-      "synthesisText": "to",
-      "audioPath": "/audio/production/en-US/isolated_word/to-d85b2699ce.mp3",
-      "audioSha256": "5524334e59df7e7473e0c592fe959cd2b41a1596efd49f9a26ea6648d2113707",
+      "key": "stop",
+      "text": "stop",
+      "synthesisText": "stop",
+      "audioPath": "/audio/production/en-US/isolated_word/stop-5052fe0221.mp3",
+      "audioSha256": "112001426188193b861f14f0798a333a5265a5d8d05f665e8237838220583ec3",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "existing Leda word bank",
       "references": [
         {
           "questId": "mw_ra_c_01_pip_stone_loud_thing",
           "pageId": "p05_tiny_tracks-word",
-          "text": "to"
+          "text": "stop"
+        }
+      ]
+    },
+    {
+      "key": "at",
+      "text": "at",
+      "synthesisText": "at",
+      "audioPath": "/audio/production/en-US/isolated_word/at-a6d2db4ea6.mp3",
+      "audioSha256": "77cfd1df98c27ce8a54a383239f07225734f8e4fb3732f0707ea41d46af09404",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p05_tiny_tracks-word",
+          "text": "at"
+        },
+        {
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p10_garden_safe-word",
+          "text": "At"
+        },
+        {
+          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
+          "pageId": "p06_everyone_eats-word",
+          "text": "at"
+        },
+        {
+          "questId": "dp_ra_b_04_bouncy_big_bounce",
+          "pageId": "p08_quiet_rock_ending-word",
+          "text": "at"
+        }
+      ]
+    },
+    {
+      "key": "look",
+      "text": "Look",
+      "synthesisText": "Look",
+      "audioPath": "/audio/production/en-US/isolated_word/look-605b550012.mp3",
+      "audioSha256": "937c250b56e70f5d172fe97ede293b4d1133c38f581a0b8d35caf245b0828c0f",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p05_tiny_tracks-word",
+          "text": "Look"
         },
         {
           "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p09_pip_listens-word",
-          "text": "to"
-        },
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p03_pour_potion-word",
-          "text": "to"
-        },
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p08_almost_fixed-word",
-          "text": "to"
-        },
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p08_return_home-word",
-          "text": "to"
+          "pageId": "p05_reeds_shake-word",
+          "text": "Look"
         },
         {
           "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
-          "pageId": "p03_stream_path-word",
-          "text": "to"
-        },
-        {
-          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
-          "pageId": "p05_cross_stones-word",
-          "text": "to"
-        },
-        {
-          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
-          "pageId": "p07_door_opens-word",
-          "text": "to"
+          "pageId": "p01_start-word",
+          "text": "look"
         },
         {
           "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
           "pageId": "p09_gold_path-word",
-          "text": "to"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p06_moth_path-word",
-          "text": "to"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p06_quiet_tree-word",
-          "text": "to"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p07_glow_sleeps-word",
-          "text": "to"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p06_lantern_pop-word",
-          "text": "to"
-        },
-        {
-          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
-          "pageId": "p03_ask_sunny-word",
-          "text": "to"
-        },
-        {
-          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
-          "pageId": "p04_sunny_shares-word",
-          "text": "to"
-        },
-        {
-          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
-          "pageId": "p02_cave_door-word",
-          "text": "to"
-        },
-        {
-          "questId": "dp_ra_b_03_grumpy_almost_good_day",
-          "pageId": "p07_one_thing_done-word",
-          "text": "to"
-        },
-        {
-          "questId": "dp_ra_b_03_grumpy_almost_good_day",
-          "pageId": "p06_wiggly_splash-word",
-          "text": "to"
-        },
-        {
-          "questId": "dp_ra_b_03_grumpy_almost_good_day",
-          "pageId": "p04_tell_fancy-word",
-          "text": "to"
-        },
-        {
-          "questId": "dp_ra_b_04_bouncy_big_bounce",
-          "pageId": "p02_berry_corner-word",
-          "text": "to"
-        },
-        {
-          "questId": "dp_ra_b_04_bouncy_big_bounce",
-          "pageId": "p07_grumpy_nose-word",
-          "text": "to"
-        },
-        {
-          "questId": "dp_ra_b_04_bouncy_big_bounce",
-          "pageId": "p07_dozy_advice-word",
-          "text": "to"
-        },
-        {
-          "questId": "mp_ra_a_02_shy_cuddly_quiet_adventure",
-          "pageId": "p01_start-word",
-          "text": "to"
-        },
-        {
-          "questId": "mp_ra_a_02_shy_cuddly_quiet_adventure",
-          "pageId": "p06_go_to_tree-word",
-          "text": "to"
-        },
-        {
-          "questId": "mp_ra_a_03_bouncy_speedy_fast_map",
-          "pageId": "p01_start-word",
-          "text": "to"
-        },
-        {
-          "questId": "mp_ra_a_04_brave_tiny_big_little_rescue",
-          "pageId": "p06_tiny_helps-word",
-          "text": "to"
-        }
-      ]
-    },
-    {
-      "key": "leans",
-      "text": "leans",
-      "synthesisText": "leans",
-      "audioPath": "/audio/production/en-US/story_page/leans-cde7887b31.mp3",
-      "audioSha256": "177ca9dcc06a6723661e2648d0688a26678dcd9808b87f3d511ea75cc7153657",
-      "voice": "en-US-Chirp3-HD-Leda",
-      "source": "Google Cloud Text-to-Speech",
-      "references": [
-        {
-          "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p05_tiny_tracks-word",
-          "text": "leans"
-        },
-        {
-          "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p05_reeds_shake-word",
-          "text": "leans"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p08_crystal_moves-word",
-          "text": "leans"
-        },
-        {
-          "questId": "mp_ra_a_02_shy_cuddly_quiet_adventure",
-          "pageId": "p08_tree_hug-word",
-          "text": "leans"
-        },
-        {
-          "questId": "mp_ra_a_04_brave_tiny_big_little_rescue",
-          "pageId": "p04_hat_in_pot-word",
-          "text": "leans"
-        }
-      ]
-    },
-    {
-      "key": "down",
-      "text": "down",
-      "synthesisText": "down",
-      "audioPath": "/audio/production/en-US/isolated_word/down-03a3185781.mp3",
-      "audioSha256": "55184579a9d5c56cf0216bb15bb8788240d56b3f09ff227078b26a0c6885fcf1",
-      "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
-      "references": [
-        {
-          "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p05_tiny_tracks-word",
-          "text": "down"
-        },
-        {
-          "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p05_reeds_shake-word",
-          "text": "down"
-        },
-        {
-          "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p06_mossy_stone-word",
-          "text": "down"
-        },
-        {
-          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
-          "pageId": "p06_hidden_door-word",
-          "text": "down"
-        },
-        {
-          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
-          "pageId": "p08_map_inside-word",
-          "text": "down"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p07_heavy_crystal-word",
-          "text": "down"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p08_crystal_moves-word",
-          "text": "down"
-        },
-        {
-          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
-          "pageId": "p04_sunny_shares-word",
-          "text": "down"
+          "text": "look"
         },
         {
           "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
-          "pageId": "p03_dry_rock-word",
-          "text": "down"
-        },
-        {
-          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
-          "pageId": "p05_leaf_roof-word",
-          "text": "down"
-        },
-        {
-          "questId": "dp_ra_b_03_grumpy_almost_good_day",
-          "pageId": "p08_sunny_help_ending-word",
-          "text": "down"
-        },
-        {
-          "questId": "dp_ra_b_03_grumpy_almost_good_day",
-          "pageId": "p03_stones_fall-word",
-          "text": "down"
-        },
-        {
-          "questId": "dp_ra_b_04_bouncy_big_bounce",
-          "pageId": "p04_careful_bounce-word",
-          "text": "down"
-        },
-        {
-          "questId": "dp_ra_b_04_bouncy_big_bounce",
-          "pageId": "p05_cave_echo-word",
-          "text": "down"
+          "pageId": "p01_start-word",
+          "text": "look"
         }
       ]
     },
     {
       "key": "tiny",
-      "text": "tiny",
-      "synthesisText": "tiny",
+      "text": "Tiny",
+      "synthesisText": "Tiny",
       "audioPath": "/audio/production/en-US/isolated_word/tiny-71d08e0862.mp3",
       "audioSha256": "e27ca6733d31404d9af7cc21fb19df60c933a7b07d6a7007a184008f65208267",
       "voice": "en-US-Chirp3-HD-Leda",
@@ -5544,6 +5343,11 @@
         {
           "questId": "mw_ra_c_01_pip_stone_loud_thing",
           "pageId": "p05_tiny_tracks-word",
+          "text": "Tiny"
+        },
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p05_reeds_shake-word",
           "text": "tiny"
         },
         {
@@ -5559,6 +5363,11 @@
         {
           "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
           "pageId": "p06_quiet_tree-word",
+          "text": "tiny"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p06_glow_cave-word",
           "text": "tiny"
         },
         {
@@ -5594,110 +5403,171 @@
       ]
     },
     {
-      "key": "foot",
-      "text": "foot",
-      "synthesisText": "foot",
-      "audioPath": "/audio/production/en-US/isolated_word/foot-b8b8991284.mp3",
-      "audioSha256": "f20e9fa382d6c37d6bea82c5629783eb02a9942c7fc5391fa75d1add96e34cc0",
+      "key": "toes",
+      "text": "toes",
+      "synthesisText": "toes",
+      "audioPath": "/audio/production/en-US/isolated_word/toes-8fe53ccc79.mp3",
+      "audioSha256": "aa16302635d7e5b50726068f072d3e3f013ca1e1da30a0380923fc2b056edbde",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "existing Leda word bank",
       "references": [
         {
           "questId": "mw_ra_c_01_pip_stone_loud_thing",
           "pageId": "p05_tiny_tracks-word",
-          "text": "foot"
-        },
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p07_sing_softly-word",
-          "text": "foot"
-        },
-        {
-          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
-          "pageId": "p04_upstream-word",
-          "text": "foot"
-        },
-        {
-          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
-          "pageId": "p08_grumpy_laugh_ending-word",
-          "text": "foot"
-        },
-        {
-          "questId": "dp_ra_b_05_shys_snail_shade",
-          "pageId": "p06_fern_ending-word",
-          "text": "foot"
+          "text": "toes"
         }
       ]
     },
     {
-      "key": "slips",
-      "text": "slips",
-      "synthesisText": "slips",
-      "audioPath": "/audio/production/en-US/story_page/slips-05d1d0c260.mp3",
-      "audioSha256": "6d81512b17560020514e99f6de76361b1f69aca558044b6331814970e312f4dc",
+      "key": "stick",
+      "text": "stick",
+      "synthesisText": "stick",
+      "audioPath": "/audio/production/en-US/isolated_word/stick-1a6f073d1a.mp3",
+      "audioSha256": "33b353275045678c59c82ff6614b14639b071dcf9e7e671f24408dad4551971f",
       "voice": "en-US-Chirp3-HD-Leda",
-      "source": "Google Cloud Text-to-Speech",
+      "source": "existing Leda word bank",
       "references": [
         {
           "questId": "mw_ra_c_01_pip_stone_loud_thing",
           "pageId": "p05_tiny_tracks-word",
-          "text": "slips"
+          "text": "stick"
         },
         {
-          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
-          "pageId": "p04_upstream-word",
-          "text": "slips"
+          "questId": "mp_ra_a_01_muddy_splashy_missing_hat",
+          "pageId": "p04_stick-word",
+          "text": "stick"
+        }
+      ]
+    },
+    {
+      "key": "from",
+      "text": "from",
+      "synthesisText": "from",
+      "audioPath": "/audio/production/en-US/isolated_word/from-34a406011c.mp3",
+      "audioSha256": "376e3bce1dfe5a1ec4f22e8ab1335e2a218cdc2798447896308c37e912d5342f",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p05_tiny_tracks-word",
+          "text": "from"
+        },
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p06_mossy_stone-word",
+          "text": "from"
+        },
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p09_pip_listens-word",
+          "text": "from"
+        },
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p09_toadling_calls-word",
+          "text": "from"
+        },
+        {
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p03_pour_potion-word",
+          "text": "from"
         },
         {
           "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p06_lantern_pop-word",
-          "text": "slips"
+          "pageId": "p06_moth_path-word",
+          "text": "from"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p06_quiet_tree-word",
+          "text": "from"
+        },
+        {
+          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
+          "pageId": "p03_cozy_cave-word",
+          "text": "from"
+        },
+        {
+          "questId": "dp_ra_b_03_grumpy_almost_good_day",
+          "pageId": "p02_bush-word",
+          "text": "from"
+        },
+        {
+          "questId": "dp_ra_b_04_bouncy_big_bounce",
+          "pageId": "p01_start-word",
+          "text": "from"
+        },
+        {
+          "questId": "mp_ra_a_03_bouncy_speedy_fast_map",
+          "pageId": "p05_big_tree-word",
+          "text": "from"
+        }
+      ]
+    },
+    {
+      "key": "under",
+      "text": "under",
+      "synthesisText": "under",
+      "audioPath": "/audio/production/en-US/isolated_word/under-a45a93dbd1.mp3",
+      "audioSha256": "2daf01ebf01b376e578a27fec6cc02cfbe17878bc4da484e7c66127a86d1ab54",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p05_tiny_tracks-word",
+          "text": "under"
+        },
+        {
+          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
+          "pageId": "p04_burrow_digs-word",
+          "text": "under"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p04_deep_dark_edge-word",
+          "text": "under"
         },
         {
           "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
           "pageId": "p08_crystal_moves-word",
-          "text": "slips"
+          "text": "under"
         },
         {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p10_gentle_ending-word",
-          "text": "slips"
+          "questId": "dp_ra_b_03_grumpy_almost_good_day",
+          "pageId": "p02_bush-word",
+          "text": "under"
         },
         {
-          "questId": "mp_ra_a_04_brave_tiny_big_little_rescue",
-          "pageId": "p05_brave_stuck-word",
-          "text": "slips"
-        }
-      ]
-    },
-    {
-      "key": "behind",
-      "text": "behind",
-      "synthesisText": "behind",
-      "audioPath": "/audio/production/en-US/isolated_word/behind-37973db2b6.mp3",
-      "audioSha256": "0dbef867973154d94f79dd487e4090ea76b47af02b5177e157079e52deebbf05",
-      "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
-      "references": [
-        {
-          "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p05_tiny_tracks-word",
-          "text": "behind"
+          "questId": "dp_ra_b_03_grumpy_almost_good_day",
+          "pageId": "p03_list_making-word",
+          "text": "under"
         },
         {
-          "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p08_stone_calls-word",
-          "text": "behind"
-        },
-        {
-          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
-          "pageId": "p03_dry_rock-word",
-          "text": "behind"
+          "questId": "dp_ra_b_03_grumpy_almost_good_day",
+          "pageId": "p07_tower_rebuilt-word",
+          "text": "under"
         },
         {
           "questId": "dp_ra_b_05_shys_snail_shade",
-          "pageId": "p06_log_ending-word",
-          "text": "behind"
+          "pageId": "p02_leaf_failure-word",
+          "text": "under"
+        },
+        {
+          "questId": "dp_ra_b_05_shys_snail_shade",
+          "pageId": "p02_twig_failure-word",
+          "text": "under"
+        },
+        {
+          "questId": "dp_ra_b_05_shys_snail_shade",
+          "pageId": "p05_moss-word",
+          "text": "under"
+        },
+        {
+          "questId": "dp_ra_b_05_shys_snail_shade",
+          "pageId": "p06_fern_ending-word",
+          "text": "under"
         }
       ]
     },
@@ -5768,18 +5638,18 @@
       ]
     },
     {
-      "key": "pip parts the reeds beside the rock. stone leans down. something small opens a very wide mouth",
-      "text": "Pip parts the reeds beside the rock. Stone leans down. Something small opens a very wide mouth.",
-      "synthesisText": "Pip parts the reeds beside the rock. Stone leans down. Something small opens a very wide mouth.",
-      "audioPath": "/audio/production/en-US/story_page/pip-parts-the-reeds-beside-the-rock-stone-leans-down-something-small-ope-679254d336.mp3",
-      "audioSha256": "48989ca626c0c1862803c087bf84ac20641c14789e39b08c3ca09c7365f08b9b",
+      "key": "pip parts the shaking reeds by the rock. \"look, stone!\" a tiny green face opens a huge mouth",
+      "text": "Pip parts the shaking reeds by the rock. “Look, Stone!” A tiny green face opens a huge mouth.",
+      "synthesisText": "Pip parts the shaking reeds by the rock. “Look, Stone!” A tiny green face opens a huge mouth.",
+      "audioPath": "/audio/production/en-US/story_page/pip-parts-the-shaking-reeds-by-the-rock-look-stone-a-tiny-green-face-ope-edd6c54cd7.mp3",
+      "audioSha256": "c960bf9711a9a4ceff01369b193ed0ea41f6124dfa95812d290ea0290cfd3a22",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "mw_ra_c_01_pip_stone_loud_thing",
           "pageId": "p05_reeds_shake",
-          "text": "Pip parts the reeds beside the rock. Stone leans down. Something small opens a very wide mouth."
+          "text": "Pip parts the shaking reeds by the rock. “Look, Stone!” A tiny green face opens a huge mouth."
         }
       ]
     },
@@ -5800,64 +5670,121 @@
       ]
     },
     {
-      "key": "something",
-      "text": "Something",
-      "synthesisText": "Something",
-      "audioPath": "/audio/production/en-US/isolated_word/something-137905a599.mp3",
-      "audioSha256": "284ab1a8370ef30a4829ff045b1d01bb25083618ed32a68a9b3952fd83665616",
+      "key": "shaking",
+      "text": "shaking",
+      "synthesisText": "shaking",
+      "audioPath": "/audio/production/en-US/story_page/shaking-9f6caa5a62.mp3",
+      "audioSha256": "72df13d9217fed9f2f81c1f9e1e1f947be8fc2ac7729124e6859c5562ba0c7a0",
       "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
+      "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "mw_ra_c_01_pip_stone_loud_thing",
           "pageId": "p05_reeds_shake-word",
-          "text": "Something"
+          "text": "shaking"
         }
       ]
     },
     {
-      "key": "small",
-      "text": "small",
-      "synthesisText": "small",
-      "audioPath": "/audio/production/en-US/isolated_word/small-3448d636f6.mp3",
-      "audioSha256": "3732f67672b3b1265e801a481b08fa4de75cfaa623cc636f3e6a2b286c8f8d76",
+      "key": "by",
+      "text": "by",
+      "synthesisText": "by",
+      "audioPath": "/audio/production/en-US/isolated_word/by-c449cd76ea.mp3",
+      "audioSha256": "7c0de499fa7f9cefe7b66d5cbf5051e605662d2d76085376cb81376986890a6c",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "existing Leda word bank",
       "references": [
         {
           "questId": "mw_ra_c_01_pip_stone_loud_thing",
           "pageId": "p05_reeds_shake-word",
-          "text": "small"
-        },
-        {
-          "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p09_pip_listens-word",
-          "text": "small"
-        },
-        {
-          "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p09_toadling_calls-word",
-          "text": "Small"
-        },
-        {
-          "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p10_family_found-word",
-          "text": "small"
+          "text": "by"
         },
         {
           "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p04_small_plant-word",
-          "text": "small"
+          "pageId": "p08_return_home-word",
+          "text": "by"
+        },
+        {
+          "questId": "dp_ra_b_05_shys_snail_shade",
+          "pageId": "p05_bark-word",
+          "text": "by"
+        }
+      ]
+    },
+    {
+      "key": "green",
+      "text": "green",
+      "synthesisText": "green",
+      "audioPath": "/audio/production/en-US/isolated_word/green-c7a53f6178.mp3",
+      "audioSha256": "bfd76e6c1eda5869e63b3b312ae1e9306f274ee1c8252dc3f9e9fcb26749fb58",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p05_reeds_shake-word",
+          "text": "green"
+        },
+        {
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p01_start-word",
+          "text": "green"
+        },
+        {
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p02_recipe-word",
+          "text": "green"
+        },
+        {
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p03_pour_potion-word",
+          "text": "green"
+        },
+        {
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p09_plants_settle-word",
+          "text": "green"
         },
         {
           "questId": "mw_ra_c_02_fern_wren_walking_garden",
           "pageId": "p10_garden_safe-word",
-          "text": "small"
+          "text": "green"
         },
         {
-          "questId": "dp_ra_b_04_bouncy_big_bounce",
-          "pageId": "p04_careful_bounce-word",
-          "text": "small"
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p12_ending_calm-word",
+          "text": "green"
+        },
+        {
+          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
+          "pageId": "p06_grumpy_full-word",
+          "text": "green"
+        },
+        {
+          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
+          "pageId": "p05_big_flat_rock-word",
+          "text": "green"
+        },
+        {
+          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
+          "pageId": "p03_puddle-word",
+          "text": "green"
+        }
+      ]
+    },
+    {
+      "key": "face",
+      "text": "face",
+      "synthesisText": "face",
+      "audioPath": "/audio/production/en-US/isolated_word/face-54f8ff254c.mp3",
+      "audioSha256": "db8d08287be0c74a3b1ec0078ea17856c7f72cd26c031be82b0a66e60d0b3f8e",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p05_reeds_shake-word",
+          "text": "face"
         }
       ]
     },
@@ -5884,48 +5811,6 @@
           "questId": "dp_ra_b_04_bouncy_big_bounce",
           "pageId": "p04_pebble_trip-word",
           "text": "opens"
-        }
-      ]
-    },
-    {
-      "key": "very",
-      "text": "very",
-      "synthesisText": "very",
-      "audioPath": "/audio/production/en-US/isolated_word/very-1c3a2af5b2.mp3",
-      "audioSha256": "e0cdc390c8efd410e2f7d0dbd860dd29fe72885d1f9f5304f7ad9272e6037559",
-      "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
-      "references": [
-        {
-          "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p05_reeds_shake-word",
-          "text": "very"
-        },
-        {
-          "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p10_family_found-word",
-          "text": "very"
-        }
-      ]
-    },
-    {
-      "key": "wide",
-      "text": "wide",
-      "synthesisText": "wide",
-      "audioPath": "/audio/production/en-US/isolated_word/wide-06aafe8dc2.mp3",
-      "audioSha256": "5587db555ecb3ef0c91abec7786605c35e68e11cdcffe4e50fc651fe821e9c49",
-      "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
-      "references": [
-        {
-          "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p05_reeds_shake-word",
-          "text": "wide"
-        },
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p08_tiny_dance-word",
-          "text": "wide"
         }
       ]
     },
@@ -6047,11 +5932,6 @@
           "text": "gives"
         },
         {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p06_glow_cave-word",
-          "text": "gives"
-        },
-        {
           "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
           "pageId": "p01_start-word",
           "text": "gives"
@@ -6115,6 +5995,77 @@
       ]
     },
     {
+      "key": "down",
+      "text": "down",
+      "synthesisText": "down",
+      "audioPath": "/audio/production/en-US/isolated_word/down-03a3185781.mp3",
+      "audioSha256": "55184579a9d5c56cf0216bb15bb8788240d56b3f09ff227078b26a0c6885fcf1",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p06_mossy_stone-word",
+          "text": "down"
+        },
+        {
+          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
+          "pageId": "p06_hidden_door-word",
+          "text": "down"
+        },
+        {
+          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
+          "pageId": "p08_map_inside-word",
+          "text": "down"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p07_heavy_crystal-word",
+          "text": "down"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p08_crystal_moves-word",
+          "text": "down"
+        },
+        {
+          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
+          "pageId": "p04_sunny_shares-word",
+          "text": "down"
+        },
+        {
+          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
+          "pageId": "p03_dry_rock-word",
+          "text": "down"
+        },
+        {
+          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
+          "pageId": "p05_leaf_roof-word",
+          "text": "down"
+        },
+        {
+          "questId": "dp_ra_b_03_grumpy_almost_good_day",
+          "pageId": "p08_sunny_help_ending-word",
+          "text": "down"
+        },
+        {
+          "questId": "dp_ra_b_03_grumpy_almost_good_day",
+          "pageId": "p03_stones_fall-word",
+          "text": "down"
+        },
+        {
+          "questId": "dp_ra_b_04_bouncy_big_bounce",
+          "pageId": "p04_careful_bounce-word",
+          "text": "down"
+        },
+        {
+          "questId": "dp_ra_b_04_bouncy_big_bounce",
+          "pageId": "p05_cave_echo-word",
+          "text": "down"
+        }
+      ]
+    },
+    {
       "key": "with",
       "text": "with",
       "synthesisText": "with",
@@ -6136,11 +6087,6 @@
         {
           "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
           "pageId": "p07_door_opens-word",
-          "text": "with"
-        },
-        {
-          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
-          "pageId": "p10_door_open_ending-word",
           "text": "with"
         },
         {
@@ -6251,67 +6197,6 @@
           "questId": "mw_ra_c_01_pip_stone_loud_thing",
           "pageId": "p06_mossy_stone-word",
           "text": "noise"
-        }
-      ]
-    },
-    {
-      "key": "from",
-      "text": "from",
-      "synthesisText": "from",
-      "audioPath": "/audio/production/en-US/isolated_word/from-34a406011c.mp3",
-      "audioSha256": "376e3bce1dfe5a1ec4f22e8ab1335e2a218cdc2798447896308c37e912d5342f",
-      "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
-      "references": [
-        {
-          "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p06_mossy_stone-word",
-          "text": "from"
-        },
-        {
-          "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p09_pip_listens-word",
-          "text": "from"
-        },
-        {
-          "questId": "mw_ra_c_01_pip_stone_loud_thing",
-          "pageId": "p09_toadling_calls-word",
-          "text": "from"
-        },
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p03_pour_potion-word",
-          "text": "from"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p06_moth_path-word",
-          "text": "from"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p06_quiet_tree-word",
-          "text": "from"
-        },
-        {
-          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
-          "pageId": "p03_cozy_cave-word",
-          "text": "from"
-        },
-        {
-          "questId": "dp_ra_b_03_grumpy_almost_good_day",
-          "pageId": "p02_bush-word",
-          "text": "from"
-        },
-        {
-          "questId": "dp_ra_b_04_bouncy_big_bounce",
-          "pageId": "p01_start-word",
-          "text": "from"
-        },
-        {
-          "questId": "mp_ra_a_03_bouncy_speedy_fast_map",
-          "pageId": "p05_big_tree-word",
-          "text": "from"
         }
       ]
     },
@@ -6801,6 +6686,11 @@
         },
         {
           "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
+          "pageId": "p01_start-word",
+          "text": "his"
+        },
+        {
+          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
           "pageId": "p02_dozy-word",
           "text": "His"
         },
@@ -6961,6 +6851,32 @@
       ]
     },
     {
+      "key": "behind",
+      "text": "behind",
+      "synthesisText": "behind",
+      "audioPath": "/audio/production/en-US/isolated_word/behind-37973db2b6.mp3",
+      "audioSha256": "0dbef867973154d94f79dd487e4090ea76b47af02b5177e157079e52deebbf05",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p08_stone_calls-word",
+          "text": "behind"
+        },
+        {
+          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
+          "pageId": "p03_dry_rock-word",
+          "text": "behind"
+        },
+        {
+          "questId": "dp_ra_b_05_shys_snail_shade",
+          "pageId": "p06_log_ending-word",
+          "text": "behind"
+        }
+      ]
+    },
+    {
       "key": "root",
       "text": "root",
       "synthesisText": "root",
@@ -7106,6 +7022,11 @@
           "questId": "dp_ra_b_04_bouncy_big_bounce",
           "pageId": "p05_cave_echo-word",
           "text": "He"
+        },
+        {
+          "questId": "mp_ra_a_03_bouncy_speedy_fast_map",
+          "pageId": "p04_map_caught-word",
+          "text": "He"
         }
       ]
     },
@@ -7182,11 +7103,6 @@
         {
           "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
           "pageId": "p07_door_opens-word",
-          "text": "one"
-        },
-        {
-          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
-          "pageId": "p10_door_open_ending-word",
           "text": "one"
         },
         {
@@ -7472,6 +7388,47 @@
       ]
     },
     {
+      "key": "small",
+      "text": "small",
+      "synthesisText": "small",
+      "audioPath": "/audio/production/en-US/isolated_word/small-3448d636f6.mp3",
+      "audioSha256": "3732f67672b3b1265e801a481b08fa4de75cfaa623cc636f3e6a2b286c8f8d76",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p09_pip_listens-word",
+          "text": "small"
+        },
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p09_toadling_calls-word",
+          "text": "Small"
+        },
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p10_family_found-word",
+          "text": "small"
+        },
+        {
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p04_small_plant-word",
+          "text": "small"
+        },
+        {
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p10_garden_safe-word",
+          "text": "small"
+        },
+        {
+          "questId": "dp_ra_b_04_bouncy_big_bounce",
+          "pageId": "p04_careful_bounce-word",
+          "text": "small"
+        }
+      ]
+    },
+    {
       "key": "comes",
       "text": "comes",
       "synthesisText": "comes.",
@@ -7530,6 +7487,11 @@
         {
           "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
           "pageId": "p03_stream_path-word",
+          "text": "across"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p06_glow_cave-word",
           "text": "across"
         }
       ]
@@ -7618,6 +7580,142 @@
           "questId": "mw_ra_c_01_pip_stone_loud_thing",
           "pageId": "p11_toadling_answer-word",
           "text": "hops"
+        }
+      ]
+    },
+    {
+      "key": "to",
+      "text": "to",
+      "synthesisText": "to",
+      "audioPath": "/audio/production/en-US/isolated_word/to-d85b2699ce.mp3",
+      "audioSha256": "5524334e59df7e7473e0c592fe959cd2b41a1596efd49f9a26ea6648d2113707",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p09_pip_listens-word",
+          "text": "to"
+        },
+        {
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p03_pour_potion-word",
+          "text": "to"
+        },
+        {
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p08_almost_fixed-word",
+          "text": "to"
+        },
+        {
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p08_return_home-word",
+          "text": "to"
+        },
+        {
+          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
+          "pageId": "p03_stream_path-word",
+          "text": "to"
+        },
+        {
+          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
+          "pageId": "p05_cross_stones-word",
+          "text": "to"
+        },
+        {
+          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
+          "pageId": "p07_door_opens-word",
+          "text": "to"
+        },
+        {
+          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
+          "pageId": "p09_gold_path-word",
+          "text": "to"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p06_moth_path-word",
+          "text": "to"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p06_quiet_tree-word",
+          "text": "to"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p07_glow_sleeps-word",
+          "text": "to"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p06_lantern_pop-word",
+          "text": "to"
+        },
+        {
+          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
+          "pageId": "p03_ask_sunny-word",
+          "text": "to"
+        },
+        {
+          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
+          "pageId": "p04_sunny_shares-word",
+          "text": "to"
+        },
+        {
+          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
+          "pageId": "p02_cave_door-word",
+          "text": "to"
+        },
+        {
+          "questId": "dp_ra_b_03_grumpy_almost_good_day",
+          "pageId": "p07_one_thing_done-word",
+          "text": "to"
+        },
+        {
+          "questId": "dp_ra_b_03_grumpy_almost_good_day",
+          "pageId": "p06_wiggly_splash-word",
+          "text": "to"
+        },
+        {
+          "questId": "dp_ra_b_03_grumpy_almost_good_day",
+          "pageId": "p04_tell_fancy-word",
+          "text": "to"
+        },
+        {
+          "questId": "dp_ra_b_04_bouncy_big_bounce",
+          "pageId": "p02_berry_corner-word",
+          "text": "to"
+        },
+        {
+          "questId": "dp_ra_b_04_bouncy_big_bounce",
+          "pageId": "p07_grumpy_nose-word",
+          "text": "to"
+        },
+        {
+          "questId": "dp_ra_b_04_bouncy_big_bounce",
+          "pageId": "p07_dozy_advice-word",
+          "text": "to"
+        },
+        {
+          "questId": "mp_ra_a_02_shy_cuddly_quiet_adventure",
+          "pageId": "p01_start-word",
+          "text": "to"
+        },
+        {
+          "questId": "mp_ra_a_02_shy_cuddly_quiet_adventure",
+          "pageId": "p06_go_to_tree-word",
+          "text": "to"
+        },
+        {
+          "questId": "mp_ra_a_03_bouncy_speedy_fast_map",
+          "pageId": "p01_start-word",
+          "text": "to"
+        },
+        {
+          "questId": "mp_ra_a_04_brave_tiny_big_little_rescue",
+          "pageId": "p06_tiny_helps-word",
+          "text": "to"
         }
       ]
     },
@@ -8705,26 +8803,6 @@
           "text": "its"
         },
         {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p12_ending_calm-word",
-          "text": "Its"
-        },
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p12_ending_calm-word",
-          "text": "Its"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p06_glow_cave-word",
-          "text": "Its"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p06_glow_cave-word",
-          "text": "Its"
-        },
-        {
           "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
           "pageId": "p07_glow_sleeps-word",
           "text": "its"
@@ -8798,11 +8876,6 @@
         },
         {
           "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p06_glow_cave-word",
-          "text": "round"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
           "pageId": "p09_glow_chooses-word",
           "text": "round"
         },
@@ -8820,6 +8893,22 @@
           "questId": "dp_ra_b_04_bouncy_big_bounce",
           "pageId": "p04_quiet_exit-word",
           "text": "round"
+        }
+      ]
+    },
+    {
+      "key": "very",
+      "text": "very",
+      "synthesisText": "very",
+      "audioPath": "/audio/production/en-US/isolated_word/very-1c3a2af5b2.mp3",
+      "audioSha256": "e0cdc390c8efd410e2f7d0dbd860dd29fe72885d1f9f5304f7ad9272e6037559",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "mw_ra_c_01_pip_stone_loud_thing",
+          "pageId": "p10_family_found-word",
+          "text": "very"
         }
       ]
     },
@@ -9178,6 +9267,16 @@
           "text": "Two"
         },
         {
+          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
+          "pageId": "p10_door_open_ending-word",
+          "text": "Two"
+        },
+        {
+          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
+          "pageId": "p10_door_open_ending-word",
+          "text": "Two"
+        },
+        {
           "questId": "dp_ra_b_04_bouncy_big_bounce",
           "pageId": "p04_careful_bounce-word",
           "text": "two"
@@ -9207,62 +9306,6 @@
           "questId": "mw_ra_c_02_fern_wren_walking_garden",
           "pageId": "p01_start-word",
           "text": "bottles"
-        }
-      ]
-    },
-    {
-      "key": "green",
-      "text": "green",
-      "synthesisText": "green",
-      "audioPath": "/audio/production/en-US/isolated_word/green-c7a53f6178.mp3",
-      "audioSha256": "bfd76e6c1eda5869e63b3b312ae1e9306f274ee1c8252dc3f9e9fcb26749fb58",
-      "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
-      "references": [
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p01_start-word",
-          "text": "green"
-        },
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p02_recipe-word",
-          "text": "green"
-        },
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p03_pour_potion-word",
-          "text": "green"
-        },
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p09_plants_settle-word",
-          "text": "green"
-        },
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p10_garden_safe-word",
-          "text": "green"
-        },
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p12_ending_calm-word",
-          "text": "green"
-        },
-        {
-          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
-          "pageId": "p06_grumpy_full-word",
-          "text": "green"
-        },
-        {
-          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
-          "pageId": "p05_big_flat_rock-word",
-          "text": "green"
-        },
-        {
-          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
-          "pageId": "p03_puddle-word",
-          "text": "green"
         }
       ]
     },
@@ -9617,11 +9660,6 @@
         {
           "questId": "mw_ra_c_02_fern_wren_walking_garden",
           "pageId": "p09_silly_garden-word",
-          "text": "feet"
-        },
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p12_ending_calm-word",
           "text": "feet"
         },
         {
@@ -10394,6 +10432,11 @@
           "questId": "mw_ra_c_02_fern_wren_walking_garden",
           "pageId": "p04_all_walk-word",
           "text": "Pit"
+        },
+        {
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p12_ending_calm-word",
+          "text": "Pit"
         }
       ]
     },
@@ -10409,6 +10452,11 @@
         {
           "questId": "mw_ra_c_02_fern_wren_walking_garden",
           "pageId": "p04_all_walk-word",
+          "text": "pat"
+        },
+        {
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p12_ending_calm-word",
           "text": "pat"
         },
         {
@@ -10823,6 +10871,11 @@
         },
         {
           "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p06_glow_cave-word",
+          "text": "It"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
           "pageId": "p07_heavy_crystal-word",
           "text": "it"
         },
@@ -11067,6 +11120,11 @@
           "text": "empty"
         },
         {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p06_glow_cave-word",
+          "text": "empty"
+        },
+        {
           "questId": "dp_ra_b_04_bouncy_big_bounce",
           "pageId": "p01_start-word",
           "text": "empty"
@@ -11096,6 +11154,42 @@
           "questId": "mw_ra_c_02_fern_wren_walking_garden",
           "pageId": "p08_almost_fixed-word",
           "text": "cauldron"
+        }
+      ]
+    },
+    {
+      "key": "follows",
+      "text": "follows",
+      "synthesisText": "follows",
+      "audioPath": "/audio/production/en-US/story_page/follows-3acf7bf6d5.mp3",
+      "audioSha256": "b1fcca0fe9fdbe171930545be44de5c51f12ba5b31453d392acc2275c6bd9139",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "Google Cloud Text-to-Speech",
+      "references": [
+        {
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p04_small_plant-word",
+          "text": "follows"
+        },
+        {
+          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
+          "pageId": "p04_burrow_digs-word",
+          "text": "follows"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p03_water_whisper-word",
+          "text": "follows"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p06_moth_path-word",
+          "text": "follows"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p09_glow_chooses-word",
+          "text": "follows"
         }
       ]
     },
@@ -11453,11 +11547,6 @@
           "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
           "pageId": "p05_grumpy_tiny_smile-word",
           "text": "of"
-        },
-        {
-          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
-          "pageId": "p08_thank_you_ending-word",
-          "text": "of"
         }
       ]
     },
@@ -11552,6 +11641,37 @@
       ]
     },
     {
+      "key": "foot",
+      "text": "foot",
+      "synthesisText": "foot",
+      "audioPath": "/audio/production/en-US/isolated_word/foot-b8b8991284.mp3",
+      "audioSha256": "f20e9fa382d6c37d6bea82c5629783eb02a9942c7fc5391fa75d1add96e34cc0",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p07_sing_softly-word",
+          "text": "foot"
+        },
+        {
+          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
+          "pageId": "p04_upstream-word",
+          "text": "foot"
+        },
+        {
+          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
+          "pageId": "p08_grumpy_laugh_ending-word",
+          "text": "foot"
+        },
+        {
+          "questId": "dp_ra_b_05_shys_snail_shade",
+          "pageId": "p06_fern_ending-word",
+          "text": "foot"
+        }
+      ]
+    },
+    {
       "key": "fern steps backward toward the garden. the pots dance after her. wren holds the gate wide",
       "text": "Fern steps backward toward the garden. The pots dance after her. Wren holds the gate wide.",
       "synthesisText": "Fern steps backward toward the garden. The pots dance after her. Wren holds the gate wide.",
@@ -11617,6 +11737,22 @@
           "questId": "dp_ra_b_04_bouncy_big_bounce",
           "pageId": "p05_berries_fly-word",
           "text": "after"
+        }
+      ]
+    },
+    {
+      "key": "wide",
+      "text": "wide",
+      "synthesisText": "wide",
+      "audioPath": "/audio/production/en-US/isolated_word/wide-06aafe8dc2.mp3",
+      "audioSha256": "5587db555ecb3ef0c91abec7786605c35e68e11cdcffe4e50fc651fe821e9c49",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p08_tiny_dance-word",
+          "text": "wide"
         }
       ]
     },
@@ -11832,6 +11968,11 @@
           "text": "up"
         },
         {
+          "questId": "mw_ra_c_02_fern_wren_walking_garden",
+          "pageId": "p12_ending_calm-word",
+          "text": "Up"
+        },
+        {
           "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
           "pageId": "p05_burrow_repairs-word",
           "text": "up"
@@ -11860,27 +12001,6 @@
           "questId": "mp_ra_a_04_brave_tiny_big_little_rescue",
           "pageId": "p04_tiny_in_pot-word",
           "text": "up"
-        }
-      ]
-    },
-    {
-      "key": "by",
-      "text": "by",
-      "synthesisText": "by",
-      "audioPath": "/audio/production/en-US/isolated_word/by-c449cd76ea.mp3",
-      "audioSha256": "7c0de499fa7f9cefe7b66d5cbf5051e605662d2d76085376cb81376986890a6c",
-      "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
-      "references": [
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p08_return_home-word",
-          "text": "by"
-        },
-        {
-          "questId": "dp_ra_b_05_shys_snail_shade",
-          "pageId": "p05_bark-word",
-          "text": "by"
         }
       ]
     },
@@ -12175,32 +12295,6 @@
       ]
     },
     {
-      "key": "at",
-      "text": "At",
-      "synthesisText": "At",
-      "audioPath": "/audio/production/en-US/isolated_word/at-a6d2db4ea6.mp3",
-      "audioSha256": "77cfd1df98c27ce8a54a383239f07225734f8e4fb3732f0707ea41d46af09404",
-      "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
-      "references": [
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p10_garden_safe-word",
-          "text": "At"
-        },
-        {
-          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
-          "pageId": "p06_everyone_eats-word",
-          "text": "at"
-        },
-        {
-          "questId": "dp_ra_b_04_bouncy_big_bounce",
-          "pageId": "p08_quiet_rock_ending-word",
-          "text": "at"
-        }
-      ]
-    },
-    {
       "key": "last",
       "text": "last",
       "synthesisText": "last",
@@ -12259,18 +12353,18 @@
       ]
     },
     {
-      "key": "wren gives the dancer one green drop. its leaves lift. its feet keep tapping. \"leaves and feet!\" says wren",
-      "text": "Wren gives the dancer one green drop. Its leaves lift. Its feet keep tapping. \"Leaves and feet!\" says Wren.",
-      "synthesisText": "Wren gives the dancer one green drop. Its leaves lift. Its feet keep tapping. \"Leaves and feet!\" says Wren.",
-      "audioPath": "/audio/production/en-US/story_page/wren-gives-the-dancer-one-green-drop-its-leaves-lift-its-feet-keep-tappi-d65e47f77e.mp3",
-      "audioSha256": "a150df1eea526fdf163e93f7a96e7eac67e21aac82e825812529f4e5d15d0888",
+      "key": "wren gives the dancer one green drop. up go the leaves. pit-pat! \"leaves and feet!\" says wren",
+      "text": "Wren gives the dancer one green drop. Up go the leaves. Pit-pat! “Leaves and feet!” says Wren.",
+      "synthesisText": "Wren gives the dancer one green drop. Up go the leaves. Pit-pat! “Leaves and feet!” says Wren.",
+      "audioPath": "/audio/production/en-US/story_page/wren-gives-the-dancer-one-green-drop-up-go-the-leaves-pit-pat-leaves-and-133463df6a.mp3",
+      "audioSha256": "d455a526989dc878799b5f4790afde31a5cb6ac6e53e45cf35c87e31d0454503",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "mw_ra_c_02_fern_wren_walking_garden",
           "pageId": "p12_ending_calm",
-          "text": "Wren gives the dancer one green drop. Its leaves lift. Its feet keep tapping. \"Leaves and feet!\" says Wren."
+          "text": "Wren gives the dancer one green drop. Up go the leaves. Pit-pat! “Leaves and feet!” says Wren."
         }
       ]
     },
@@ -12344,50 +12438,18 @@
       ]
     },
     {
-      "key": "lift",
-      "text": "lift",
-      "synthesisText": "lift",
-      "audioPath": "/audio/production/en-US/isolated_word/lift-2953ea467e.mp3",
-      "audioSha256": "e1798edb31198c9ef2057fbc4b6fd221c562fe9c876242181c8a49afbd7cfff5",
+      "key": "go",
+      "text": "go",
+      "synthesisText": "go",
+      "audioPath": "/audio/production/en-US/isolated_word/go-64969fd10f.mp3",
+      "audioSha256": "d3781655276adb418ae1459d39c799e92a02334f8d8de53125a90ae4ebdcf1d7",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "existing Leda word bank",
       "references": [
         {
           "questId": "mw_ra_c_02_fern_wren_walking_garden",
           "pageId": "p12_ending_calm-word",
-          "text": "lift"
-        }
-      ]
-    },
-    {
-      "key": "keep",
-      "text": "keep",
-      "synthesisText": "keep",
-      "audioPath": "/audio/production/en-US/isolated_word/keep-18b3c1a1f0.mp3",
-      "audioSha256": "ec4496f66a54f22e703c58c96205d4bd4d0ba9717ed626bc0201e18ebeefb47d",
-      "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
-      "references": [
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p12_ending_calm-word",
-          "text": "keep"
-        }
-      ]
-    },
-    {
-      "key": "tapping",
-      "text": "tapping",
-      "synthesisText": "tapping",
-      "audioPath": "/audio/production/en-US/story_page/tapping-caade9f759.mp3",
-      "audioSha256": "09c223daab60218168993c92ce4c6ad98a578a5ce7038b818c2af5398a3b76f3",
-      "voice": "en-US-Chirp3-HD-Leda",
-      "source": "Google Cloud Text-to-Speech",
-      "references": [
-        {
-          "questId": "mw_ra_c_02_fern_wren_walking_garden",
-          "pageId": "p12_ending_calm-word",
-          "text": "tapping"
+          "text": "go"
         }
       ]
     },
@@ -12690,27 +12752,6 @@
           "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
           "pageId": "p01_start-word",
           "text": "Let’s"
-        }
-      ]
-    },
-    {
-      "key": "look",
-      "text": "look",
-      "synthesisText": "look",
-      "audioPath": "/audio/production/en-US/isolated_word/look-605b550012.mp3",
-      "audioSha256": "937c250b56e70f5d172fe97ede293b4d1133c38f581a0b8d35caf245b0828c0f",
-      "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
-      "references": [
-        {
-          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
-          "pageId": "p01_start-word",
-          "text": "look"
-        },
-        {
-          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
-          "pageId": "p09_gold_path-word",
-          "text": "look"
         }
       ]
     },
@@ -13401,6 +13442,42 @@
       ]
     },
     {
+      "key": "slips",
+      "text": "slips",
+      "synthesisText": "slips",
+      "audioPath": "/audio/production/en-US/story_page/slips-05d1d0c260.mp3",
+      "audioSha256": "6d81512b17560020514e99f6de76361b1f69aca558044b6331814970e312f4dc",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "Google Cloud Text-to-Speech",
+      "references": [
+        {
+          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
+          "pageId": "p04_upstream-word",
+          "text": "slips"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p06_lantern_pop-word",
+          "text": "slips"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p08_crystal_moves-word",
+          "text": "slips"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p10_gentle_ending-word",
+          "text": "slips"
+        },
+        {
+          "questId": "mp_ra_a_04_brave_tiny_big_little_rescue",
+          "pageId": "p05_brave_stuck-word",
+          "text": "slips"
+        }
+      ]
+    },
+    {
       "key": "strong",
       "text": "strong",
       "synthesisText": "strong",
@@ -13433,11 +13510,6 @@
         {
           "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
           "pageId": "p05_cross_stones-word",
-          "text": "wing"
-        },
-        {
-          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
-          "pageId": "p10_door_open_ending-word",
           "text": "wing"
         }
       ]
@@ -13486,11 +13558,6 @@
         {
           "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
           "pageId": "p05_cross_stones-word",
-          "text": "stops"
-        },
-        {
-          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
-          "pageId": "p08_thank_you_ending-word",
           "text": "stops"
         },
         {
@@ -13638,67 +13705,6 @@
           "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
           "pageId": "p04_burrow_digs-word",
           "text": "digs"
-        }
-      ]
-    },
-    {
-      "key": "under",
-      "text": "under",
-      "synthesisText": "under",
-      "audioPath": "/audio/production/en-US/isolated_word/under-a45a93dbd1.mp3",
-      "audioSha256": "2daf01ebf01b376e578a27fec6cc02cfbe17878bc4da484e7c66127a86d1ab54",
-      "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
-      "references": [
-        {
-          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
-          "pageId": "p04_burrow_digs-word",
-          "text": "under"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p04_deep_dark_edge-word",
-          "text": "under"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p08_crystal_moves-word",
-          "text": "under"
-        },
-        {
-          "questId": "dp_ra_b_03_grumpy_almost_good_day",
-          "pageId": "p02_bush-word",
-          "text": "under"
-        },
-        {
-          "questId": "dp_ra_b_03_grumpy_almost_good_day",
-          "pageId": "p03_list_making-word",
-          "text": "under"
-        },
-        {
-          "questId": "dp_ra_b_03_grumpy_almost_good_day",
-          "pageId": "p07_tower_rebuilt-word",
-          "text": "under"
-        },
-        {
-          "questId": "dp_ra_b_05_shys_snail_shade",
-          "pageId": "p02_leaf_failure-word",
-          "text": "under"
-        },
-        {
-          "questId": "dp_ra_b_05_shys_snail_shade",
-          "pageId": "p02_twig_failure-word",
-          "text": "under"
-        },
-        {
-          "questId": "dp_ra_b_05_shys_snail_shade",
-          "pageId": "p05_moss-word",
-          "text": "under"
-        },
-        {
-          "questId": "dp_ra_b_05_shys_snail_shade",
-          "pageId": "p06_fern_ending-word",
-          "text": "under"
         }
       ]
     },
@@ -14005,11 +14011,6 @@
         {
           "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
           "pageId": "p05_cracked_shell-word",
-          "text": "off"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p06_glow_cave-word",
           "text": "off"
         },
         {
@@ -14625,6 +14626,11 @@
           "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
           "pageId": "p08_map_inside-word",
           "text": "Blue"
+        },
+        {
+          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
+          "pageId": "p10_door_open_ending-word",
+          "text": "blue"
         }
       ]
     },
@@ -14760,6 +14766,11 @@
         },
         {
           "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
+          "pageId": "p04_sunny_shares-word",
+          "text": "sets"
+        },
+        {
+          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
           "pageId": "p02_cave_door-word",
           "text": "sets"
         },
@@ -14871,7 +14882,7 @@
         {
           "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
           "pageId": "p06_glow_cave-word",
-          "text": "gold"
+          "text": "Gold"
         },
         {
           "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
@@ -15017,18 +15028,18 @@
       ]
     },
     {
-      "key": "burrow draws the stars on his map. luna points with one wing. \"it's you, luna!\" says burrow",
-      "text": "Burrow draws the stars on his map. Luna points with one wing. \"It's you, Luna!\" says Burrow.",
-      "synthesisText": "Burrow draws the stars on his map. Luna points with one wing. \"It's you, Luna!\" says Burrow.",
-      "audioPath": "/audio/production/en-US/story_page/burrow-draws-the-stars-on-his-map-luna-points-with-one-wing-it-s-you-lun-4c765f775e.mp3",
-      "audioSha256": "40bc504888e8776e341813596c4d5dda7850bdbc9e410166ca671fc3a61f2eda",
+      "key": "burrow draws the blue stars on his map. luna points. two eyes. two wings. \"it's you, luna!\" says burrow",
+      "text": "Burrow draws the blue stars on his map. Luna points. Two eyes. Two wings. “It’s you, Luna!” says Burrow.",
+      "synthesisText": "Burrow draws the blue stars on his map. Luna points. Two eyes. Two wings. “It’s you, Luna!” says Burrow.",
+      "audioPath": "/audio/production/en-US/story_page/burrow-draws-the-blue-stars-on-his-map-luna-points-two-eyes-two-wings-it-49bf6530f7.mp3",
+      "audioSha256": "bb28dd1229b2538a8e149a7b5c42d2eaa18b276d30de615c36229e93989f7d87",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
           "pageId": "p10_door_open_ending",
-          "text": "Burrow draws the stars on his map. Luna points with one wing. \"It's you, Luna!\" says Burrow."
+          "text": "Burrow draws the blue stars on his map. Luna points. Two eyes. Two wings. “It’s you, Luna!” says Burrow."
         }
       ]
     },
@@ -15128,9 +15139,41 @@
       ]
     },
     {
+      "key": "eyes",
+      "text": "eyes",
+      "synthesisText": "eyes",
+      "audioPath": "/audio/production/en-US/isolated_word/eyes-ed0222b41c.mp3",
+      "audioSha256": "d4416be2f7afe27e4d96dd987cd2db6f0ebc72caba528686cdc935c0937efea4",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
+          "pageId": "p10_door_open_ending-word",
+          "text": "eyes"
+        }
+      ]
+    },
+    {
+      "key": "wings",
+      "text": "wings",
+      "synthesisText": "wings",
+      "audioPath": "/audio/production/en-US/isolated_word/wings-12e8ea2a5a.mp3",
+      "audioSha256": "65d60b6c0a9cacf329eae67495e91176fd7385f07800c5e293e91c055d3e8bfb",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
+          "pageId": "p10_door_open_ending-word",
+          "text": "wings"
+        }
+      ]
+    },
+    {
       "key": "it's",
-      "text": "It's",
-      "synthesisText": "It's",
+      "text": "It’s",
+      "synthesisText": "It’s",
       "audioPath": "/audio/production/en-US/isolated_word/it-s-a13a06dfdf.mp3",
       "audioSha256": "3f156a0b7d67f298215ad319a019c430e8cb24842c14595894bac9a62549fc89",
       "voice": "en-US-Chirp3-HD-Leda",
@@ -15139,7 +15182,7 @@
         {
           "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
           "pageId": "p10_door_open_ending-word",
-          "text": "It's"
+          "text": "It’s"
         }
       ]
     },
@@ -15497,16 +15540,6 @@
         {
           "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
           "pageId": "p06_glow_cave-word",
-          "text": "dry"
-        },
-        {
-          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
-          "pageId": "p06_glow_cave-word",
-          "text": "dry"
-        },
-        {
-          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
-          "pageId": "p01_start-word",
           "text": "dry"
         },
         {
@@ -15997,6 +16030,11 @@
           "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
           "pageId": "p06_quiet_tree-word",
           "text": "snore"
+        },
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p06_glow_cave-word",
+          "text": "snore"
         }
       ]
     },
@@ -16055,18 +16093,66 @@
       ]
     },
     {
-      "key": "the glow sleeps on dry moss. its round body gives off gold light. \"its stream is dry,\" says dewdrop",
-      "text": "The glow sleeps on dry moss. Its round body gives off gold light. \"Its stream is dry,\" says Dewdrop.",
-      "synthesisText": "The glow sleeps on dry moss. Its round body gives off gold light. \"Its stream is dry,\" says Dewdrop.",
-      "audioPath": "/audio/production/en-US/story_page/the-glow-sleeps-on-dry-moss-its-round-body-gives-off-gold-light-its-stre-c3c345a66e.mp3",
-      "audioSha256": "c44fd7519ce52a58cf4c2110ddaa768604bfa93932ee540b8c426089653d683b",
+      "key": "a tiny snore. dewdrop nods. \"that's our glow.\" it sleeps on the dry moss. gold light spills across the empty stream",
+      "text": "A tiny snore. Dewdrop nods. “That’s our glow.” It sleeps on the dry moss. Gold light spills across the empty stream.",
+      "synthesisText": "A tiny snore. Dewdrop nods. “That’s our glow.” It sleeps on the dry moss. Gold light spills across the empty stream.",
+      "audioPath": "/audio/production/en-US/story_page/a-tiny-snore-dewdrop-nods-that-s-our-glow-it-sleeps-on-the-dry-moss-gold-0937a2a4b2.mp3",
+      "audioSha256": "4b7b16a85fefb623ff4407caa70f51751c8ad24e43939fa079f3d30aa906ea71",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
           "pageId": "p06_glow_cave",
-          "text": "The glow sleeps on dry moss. Its round body gives off gold light. \"Its stream is dry,\" says Dewdrop."
+          "text": "A tiny snore. Dewdrop nods. “That’s our glow.” It sleeps on the dry moss. Gold light spills across the empty stream."
+        }
+      ]
+    },
+    {
+      "key": "nods",
+      "text": "nods",
+      "synthesisText": "nods",
+      "audioPath": "/audio/production/en-US/story_page/nods-5d3e92c0df.mp3",
+      "audioSha256": "5d9110e869ed81ec8f783109bf41d209d0f42a00c3da1cc69487fae0517c41fe",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "Google Cloud Text-to-Speech",
+      "references": [
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p06_glow_cave-word",
+          "text": "nods"
+        }
+      ]
+    },
+    {
+      "key": "that's",
+      "text": "That’s",
+      "synthesisText": "That’s",
+      "audioPath": "/audio/production/en-US/isolated_word/that-s-2a732739b4.mp3",
+      "audioSha256": "f9365a3cd2d00e311509e0c99ff880830bf99337bcf9297536806ccf3ba7f170",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p06_glow_cave-word",
+          "text": "That’s"
+        }
+      ]
+    },
+    {
+      "key": "our",
+      "text": "our",
+      "synthesisText": "our",
+      "audioPath": "/audio/production/en-US/isolated_word/our-adb397a330.mp3",
+      "audioSha256": "fe7767d0f2bec29c3541adeb07cf6266a59fd2b45915ce2f7d145c5a83e18a84",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p06_glow_cave-word",
+          "text": "our"
         }
       ]
     },
@@ -16097,18 +16183,18 @@
       ]
     },
     {
-      "key": "body",
-      "text": "body",
-      "synthesisText": "body",
-      "audioPath": "/audio/production/en-US/isolated_word/body-ecb7a0da93.mp3",
-      "audioSha256": "757f9cde2cea45cbe9d7a6deaaaca93b6e8eccfe651eed0d7e3b949f4d769b57",
+      "key": "spills",
+      "text": "spills",
+      "synthesisText": "spills",
+      "audioPath": "/audio/production/en-US/story_page/spills-f3ccd78ca4.mp3",
+      "audioSha256": "911a13ee99ce6ad18c912cdfc954232555ca37e6c7b2dd266d2054349b8137bc",
       "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
+      "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
           "pageId": "p06_glow_cave-word",
-          "text": "body"
+          "text": "spills"
         }
       ]
     },
@@ -16724,6 +16810,32 @@
       ]
     },
     {
+      "key": "leans",
+      "text": "leans",
+      "synthesisText": "leans",
+      "audioPath": "/audio/production/en-US/story_page/leans-cde7887b31.mp3",
+      "audioSha256": "177ca9dcc06a6723661e2648d0688a26678dcd9808b87f3d511ea75cc7153657",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "Google Cloud Text-to-Speech",
+      "references": [
+        {
+          "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
+          "pageId": "p08_crystal_moves-word",
+          "text": "leans"
+        },
+        {
+          "questId": "mp_ra_a_02_shy_cuddly_quiet_adventure",
+          "pageId": "p08_tree_hug-word",
+          "text": "leans"
+        },
+        {
+          "questId": "mp_ra_a_04_brave_tiny_big_little_rescue",
+          "pageId": "p04_hat_in_pot-word",
+          "text": "leans"
+        }
+      ]
+    },
+    {
       "key": "water trickles onto the moss. the glow opens one bright eye. it noses along the wet trail",
       "text": "Water trickles onto the moss. The glow opens one bright eye. It noses along the wet trail.",
       "synthesisText": "Water trickles onto the moss. The glow opens one bright eye. It noses along the wet trail.",
@@ -17224,11 +17336,6 @@
           "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
           "pageId": "p10_gentle_ending-word",
           "text": "puts"
-        },
-        {
-          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
-          "pageId": "p04_sunny_shares-word",
-          "text": "puts"
         }
       ]
     },
@@ -17544,6 +17651,11 @@
         },
         {
           "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
+          "pageId": "p08_thank_you_ending-word",
+          "text": "Chompy"
+        },
+        {
+          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
           "pageId": "p04_sunny_shares-word",
           "text": "Chompy"
         },
@@ -17703,11 +17815,6 @@
         },
         {
           "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
-          "pageId": "p04_sunny_shares-word",
-          "text": "picnic"
-        },
-        {
-          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
           "pageId": "p06_bouncy_lunch-word",
           "text": "picnic"
         },
@@ -17745,11 +17852,6 @@
         {
           "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
           "pageId": "p01_start-word",
-          "text": "tummy"
-        },
-        {
-          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
-          "pageId": "p08_thank_you_ending-word",
           "text": "tummy"
         }
       ]
@@ -17839,6 +17941,11 @@
         {
           "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
           "pageId": "p05_grumpy_tiny_smile-word",
+          "text": "berries"
+        },
+        {
+          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
+          "pageId": "p08_thank_you_ending-word",
           "text": "berries"
         },
         {
@@ -18562,6 +18669,11 @@
           "text": "No"
         },
         {
+          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
+          "pageId": "p08_thank_you_ending-word",
+          "text": "No"
+        },
+        {
           "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
           "pageId": "p06_grumpy_dry-word",
           "text": "No"
@@ -18643,6 +18755,11 @@
           "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
           "pageId": "p08_thank_you_ending-word",
           "text": "melon"
+        },
+        {
+          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
+          "pageId": "p04_sunny_shares-word",
+          "text": "Melon"
         }
       ]
     },
@@ -18880,6 +18997,11 @@
         {
           "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
           "pageId": "p05_big_flat_rock-word",
+          "text": "slices"
+        },
+        {
+          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
+          "pageId": "p04_sunny_shares-word",
           "text": "slices"
         }
       ]
@@ -19223,18 +19345,18 @@
       ]
     },
     {
-      "key": "grumpy takes a bite of melon. chompy's tummy stops rumbling",
-      "text": "Grumpy takes a bite of melon. Chompy’s tummy stops rumbling.",
-      "synthesisText": "Grumpy takes a bite of melon. Chompy’s tummy stops rumbling.",
-      "audioPath": "/audio/production/en-US/story_page/grumpy-takes-a-bite-of-melon-chompy-s-tummy-stops-rumbling-6c0e4acd0f.mp3",
-      "audioSha256": "cd9838fbabee155b04d01217e7de0893c73b67598c24b5ea88632b3be2a29b89",
+      "key": "grumpy bites the melon. chompy munches berries. no more rumbles",
+      "text": "Grumpy bites the melon. Chompy munches berries. No more rumbles!",
+      "synthesisText": "Grumpy bites the melon. Chompy munches berries. No more rumbles!",
+      "audioPath": "/audio/production/en-US/story_page/grumpy-bites-the-melon-chompy-munches-berries-no-more-rumbles-6913218a15.mp3",
+      "audioSha256": "294eadcf7990bef79afd268e72019fdae3c9b100949170186daa035b773bafdb",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
           "pageId": "p08_thank_you_ending",
-          "text": "Grumpy takes a bite of melon. Chompy’s tummy stops rumbling."
+          "text": "Grumpy bites the melon. Chompy munches berries. No more rumbles!"
         }
       ]
     },
@@ -19292,108 +19414,66 @@
       ]
     },
     {
-      "key": "takes",
-      "text": "takes",
-      "synthesisText": "takes.",
-      "repairRevision": "2026-09-29-clarity-1",
-      "audioPath": "/audio/production/en-US/story_page/takes-0c42f63907.mp3",
-      "audioSha256": "e059983001f26c96023e3a9a5e2b668deefb7eb5a9f91bf84c7d1b37ef676336",
+      "key": "bites",
+      "text": "bites",
+      "synthesisText": "bites",
+      "audioPath": "/audio/production/en-US/story_page/bites-c5ea55fee5.mp3",
+      "audioSha256": "89a17d95f28ad44d86d84e46c27346f7fd98f9ed918fd79d4f4f105cb3186e7b",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
           "pageId": "p08_thank_you_ending-word",
-          "text": "takes"
-        },
-        {
-          "questId": "dp_ra_b_04_bouncy_big_bounce",
-          "pageId": "p02_cozy_cave-word",
-          "text": "takes"
-        },
-        {
-          "questId": "mp_ra_a_01_muddy_splashy_missing_hat",
-          "pageId": "p07_clucky_muddy_hat-word",
-          "text": "takes"
-        },
-        {
-          "questId": "mp_ra_a_03_bouncy_speedy_fast_map",
-          "pageId": "p03_barn_fast-word",
-          "text": "takes"
+          "text": "bites"
         }
       ]
     },
     {
-      "key": "bite",
-      "text": "bite",
-      "synthesisText": "bite",
-      "audioPath": "/audio/production/en-US/isolated_word/bite-3784fdd141.mp3",
-      "audioSha256": "b163746a88fbf37de0c719e27ff02baa5fd9b1aacd940aaf69206b2a9871a272",
+      "key": "munches",
+      "text": "munches",
+      "synthesisText": "munches",
+      "audioPath": "/audio/production/en-US/story_page/munches-77a111fbda.mp3",
+      "audioSha256": "108c40580dd8b567269265b895d67cd85266eb4824f3c8331a1d772de460a635",
       "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
+      "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
           "pageId": "p08_thank_you_ending-word",
-          "text": "bite"
+          "text": "munches"
         }
       ]
     },
     {
-      "key": "chompy's",
-      "text": "Chompy’s",
-      "synthesisText": "Chompy’s",
-      "audioPath": "/audio/production/en-US/isolated_word/chompy-s-faafde9af9.mp3",
-      "audioSha256": "53d2e62ee3124367d6b15c2256570f32e627364801990cdff661d4efad57de93",
+      "key": "rumbles",
+      "text": "rumbles",
+      "synthesisText": "rumbles",
+      "audioPath": "/audio/production/en-US/story_page/rumbles-2a274f13b0.mp3",
+      "audioSha256": "cd4f513f948cb1601c88992513183f3398275a91300076beac8ab47c7d1a2e30",
       "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
+      "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
           "pageId": "p08_thank_you_ending-word",
-          "text": "Chompy’s"
-        },
-        {
-          "questId": "dp_ra_b_03_grumpy_almost_good_day",
-          "pageId": "p04_splash_chompy-word",
-          "text": "Chompy’s"
-        },
-        {
-          "questId": "dp_ra_b_04_bouncy_big_bounce",
-          "pageId": "p08_berry_ending-word",
-          "text": "Chompy’s"
+          "text": "rumbles"
         }
       ]
     },
     {
-      "key": "rumbling",
-      "text": "rumbling",
-      "synthesisText": "rumbling",
-      "audioPath": "/audio/production/en-US/isolated_word/rumbling-45d2e3b514.mp3",
-      "audioSha256": "a28279d4fc09c8bc36039f9188dc3febf296073f90e899bad7ea6a3a8388dcad",
-      "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
-      "references": [
-        {
-          "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
-          "pageId": "p08_thank_you_ending-word",
-          "text": "rumbling"
-        }
-      ]
-    },
-    {
-      "key": "sunny brings fruit to the picnic rock. chompy puts down his berry basket",
-      "text": "Sunny brings fruit to the picnic rock. Chompy puts down his berry basket.",
-      "synthesisText": "Sunny brings fruit to the picnic rock. Chompy puts down his berry basket.",
-      "audioPath": "/audio/production/en-US/story_page/sunny-brings-fruit-to-the-picnic-rock-chompy-puts-down-his-berry-basket-a49dd8930e.mp3",
-      "audioSha256": "a6727d66694eec9d5eae6cabec5454c4b2d58c0d606a80e192e562b2a565006d",
+      "key": "sunny brings fruit to the rock. melon slices! chompy sets down his berry basket",
+      "text": "Sunny brings fruit to the rock. Melon slices! Chompy sets down his berry basket.",
+      "synthesisText": "Sunny brings fruit to the rock. Melon slices! Chompy sets down his berry basket.",
+      "audioPath": "/audio/production/en-US/story_page/sunny-brings-fruit-to-the-rock-melon-slices-chompy-sets-down-his-berry-b-33c56086de.mp3",
+      "audioSha256": "772214620dc4e8c726ed286102b9f39614d5fc9c6759d25121c8205ac8b39869",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "dp_ra_b_01_chompy_big_lunch_hunt",
           "pageId": "p04_sunny_shares",
-          "text": "Sunny brings fruit to the picnic rock. Chompy puts down his berry basket."
+          "text": "Sunny brings fruit to the rock. Melon slices! Chompy sets down his berry basket."
         }
       ]
     },
@@ -19985,18 +20065,18 @@
       ]
     },
     {
-      "key": "cold rain soaks grumpy and dozy. sunny looks for a dry place",
-      "text": "Cold rain soaks Grumpy and Dozy. Sunny looks for a dry place.",
-      "synthesisText": "Cold rain soaks Grumpy and Dozy. Sunny looks for a dry place.",
-      "audioPath": "/audio/production/en-US/story_page/cold-rain-soaks-grumpy-and-dozy-sunny-looks-for-a-dry-place-247e8a06f3.mp3",
-      "audioSha256": "ccd8113d6224dffdcc78f9b6782a467540e2867523488e865cdfa514eea8c4de",
+      "key": "rain! grumpy and sunny look for shelter. dozy hugs his dripping pillow",
+      "text": "Rain! Grumpy and Sunny look for shelter. Dozy hugs his dripping pillow.",
+      "synthesisText": "Rain! Grumpy and Sunny look for shelter. Dozy hugs his dripping pillow.",
+      "audioPath": "/audio/production/en-US/story_page/rain-grumpy-and-sunny-look-for-shelter-dozy-hugs-his-dripping-pillow-5ccf3d0d23.mp3",
+      "audioSha256": "845ee7b1f519f6c140de2438f340fe11d273e289da942d24c54d285b9ba21553",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
           "pageId": "p01_start",
-          "text": "Cold rain soaks Grumpy and Dozy. Sunny looks for a dry place."
+          "text": "Rain! Grumpy and Sunny look for shelter. Dozy hugs his dripping pillow."
         }
       ]
     },
@@ -20161,25 +20241,9 @@
       ]
     },
     {
-      "key": "cold",
-      "text": "Cold",
-      "synthesisText": "Cold",
-      "audioPath": "/audio/production/en-US/isolated_word/cold-f4e9856da9.mp3",
-      "audioSha256": "c047afc1362352b7387192d343d64c7f72b688aea2881f7021a9e68b4c3c3c04",
-      "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
-      "references": [
-        {
-          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
-          "pageId": "p01_start-word",
-          "text": "Cold"
-        }
-      ]
-    },
-    {
       "key": "rain",
-      "text": "rain",
-      "synthesisText": "rain",
+      "text": "Rain",
+      "synthesisText": "Rain",
       "audioPath": "/audio/production/en-US/isolated_word/rain-77e7f4fa6e.mp3",
       "audioSha256": "ccfa12c1f5065264eb916caa74481bc65e54871631b7dd14a8021f949db7535c",
       "voice": "en-US-Chirp3-HD-Leda",
@@ -20188,7 +20252,7 @@
         {
           "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
           "pageId": "p01_start-word",
-          "text": "rain"
+          "text": "Rain"
         },
         {
           "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
@@ -20208,18 +20272,18 @@
       ]
     },
     {
-      "key": "soaks",
-      "text": "soaks",
-      "synthesisText": "soaks",
-      "audioPath": "/audio/production/en-US/isolated_word/soaks-f4e5de5427.mp3",
-      "audioSha256": "a919d46378d9e2820a6e7affd8340f006c62472b35f47f6959f9b5ee6e4daa71",
+      "key": "shelter",
+      "text": "shelter",
+      "synthesisText": "shelter",
+      "audioPath": "/audio/production/en-US/story_page/shelter-69035fbc14.mp3",
+      "audioSha256": "29cb9c2394ef06d996f5c4200c8d0e06ba000307f6d0d0818361f709782ec449",
       "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
+      "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
           "pageId": "p01_start-word",
-          "text": "soaks"
+          "text": "shelter"
         }
       ]
     },
@@ -20290,59 +20354,80 @@
       ]
     },
     {
-      "key": "looks",
-      "text": "looks",
-      "synthesisText": "looks",
-      "audioPath": "/audio/production/en-US/isolated_word/looks-2600318b4d.mp3",
-      "audioSha256": "c55fa10f8ed23b1cbe48f2490c8afbc2ad5c75a45de8dd81fe13cf085bd83b4a",
+      "key": "hugs",
+      "text": "hugs",
+      "synthesisText": "hugs",
+      "audioPath": "/audio/production/en-US/isolated_word/hugs-2df2867556.mp3",
+      "audioSha256": "31095b18554d242c15de9d7bdc437e91eaa5239add80b7ac64f78314d9f6e480",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "existing Leda word bank",
       "references": [
         {
           "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
           "pageId": "p01_start-word",
-          "text": "looks"
-        },
-        {
-          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
-          "pageId": "p03_dry_rock-word",
-          "text": "looks"
-        },
-        {
-          "questId": "dp_ra_b_05_shys_snail_shade",
-          "pageId": "p01_start-word",
-          "text": "looks"
-        },
-        {
-          "questId": "mp_ra_a_01_muddy_splashy_missing_hat",
-          "pageId": "p02_muddy-word",
-          "text": "looks"
-        },
-        {
-          "questId": "mp_ra_a_01_muddy_splashy_missing_hat",
-          "pageId": "p02_splashy-word",
-          "text": "looks"
+          "text": "hugs"
         }
       ]
     },
     {
-      "key": "place",
-      "text": "place",
-      "synthesisText": "place",
-      "audioPath": "/audio/production/en-US/isolated_word/place-3af37832e3.mp3",
-      "audioSha256": "64a5e6645adf0bf148ed90757045e6704cfa3d233e9b4af6df2cc38a93362ed6",
+      "key": "dripping",
+      "text": "dripping",
+      "synthesisText": "dripping",
+      "audioPath": "/audio/production/en-US/isolated_word/dripping-b5254c097b.mp3",
+      "audioSha256": "65a70faaf73af096c794575559bf8ad8f7b7768f7130496dd3c4e5b4b3e826dc",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "existing Leda word bank",
       "references": [
         {
           "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
           "pageId": "p01_start-word",
-          "text": "place"
+          "text": "dripping"
+        }
+      ]
+    },
+    {
+      "key": "pillow",
+      "text": "pillow",
+      "synthesisText": "pillow",
+      "audioPath": "/audio/production/en-US/isolated_word/pillow-14107ca9d1.mp3",
+      "audioSha256": "57c47cbd370142cdb17391259c5fb9c200b6039a9b71a09a2958dc9d0f88c152",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
+          "pageId": "p01_start-word",
+          "text": "pillow"
         },
         {
-          "questId": "dp_ra_b_03_grumpy_almost_good_day",
-          "pageId": "p02_stream-word",
-          "text": "place"
+          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
+          "pageId": "p02_dozy-word",
+          "text": "pillow"
+        },
+        {
+          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
+          "pageId": "p03_cozy_cave-word",
+          "text": "pillow"
+        },
+        {
+          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
+          "pageId": "p04_cave_grumpy-word",
+          "text": "pillow"
+        },
+        {
+          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
+          "pageId": "p06_dozy_dry-word",
+          "text": "pillow"
+        },
+        {
+          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
+          "pageId": "p06_grumpy_smile-word",
+          "text": "pillow"
+        },
+        {
+          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
+          "pageId": "p08_quiet_ending-word",
+          "text": "pillow"
         }
       ]
     },
@@ -20494,6 +20579,37 @@
           "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
           "pageId": "p03_dry_rock",
           "text": "Sunny looks behind the big rock. Rain splashes down both sides."
+        }
+      ]
+    },
+    {
+      "key": "looks",
+      "text": "looks",
+      "synthesisText": "looks",
+      "audioPath": "/audio/production/en-US/isolated_word/looks-2600318b4d.mp3",
+      "audioSha256": "c55fa10f8ed23b1cbe48f2490c8afbc2ad5c75a45de8dd81fe13cf085bd83b4a",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
+          "pageId": "p03_dry_rock-word",
+          "text": "looks"
+        },
+        {
+          "questId": "dp_ra_b_05_shys_snail_shade",
+          "pageId": "p01_start-word",
+          "text": "looks"
+        },
+        {
+          "questId": "mp_ra_a_01_muddy_splashy_missing_hat",
+          "pageId": "p02_muddy-word",
+          "text": "looks"
+        },
+        {
+          "questId": "mp_ra_a_01_muddy_splashy_missing_hat",
+          "pageId": "p02_splashy-word",
+          "text": "looks"
         }
       ]
     },
@@ -20653,47 +20769,6 @@
           "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
           "pageId": "p02_dozy",
           "text": "“My pillow drips,” says Dozy. His chin drips too."
-        }
-      ]
-    },
-    {
-      "key": "pillow",
-      "text": "pillow",
-      "synthesisText": "pillow",
-      "audioPath": "/audio/production/en-US/isolated_word/pillow-14107ca9d1.mp3",
-      "audioSha256": "57c47cbd370142cdb17391259c5fb9c200b6039a9b71a09a2958dc9d0f88c152",
-      "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
-      "references": [
-        {
-          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
-          "pageId": "p02_dozy-word",
-          "text": "pillow"
-        },
-        {
-          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
-          "pageId": "p03_cozy_cave-word",
-          "text": "pillow"
-        },
-        {
-          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
-          "pageId": "p04_cave_grumpy-word",
-          "text": "pillow"
-        },
-        {
-          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
-          "pageId": "p06_dozy_dry-word",
-          "text": "pillow"
-        },
-        {
-          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
-          "pageId": "p06_grumpy_smile-word",
-          "text": "pillow"
-        },
-        {
-          "questId": "dp_ra_b_02_sunnys_rainy_day_rescue",
-          "pageId": "p08_quiet_ending-word",
-          "text": "pillow"
         }
       ]
     },
@@ -22793,6 +22868,22 @@
       ]
     },
     {
+      "key": "place",
+      "text": "place",
+      "synthesisText": "place",
+      "audioPath": "/audio/production/en-US/isolated_word/place-3af37832e3.mp3",
+      "audioSha256": "64a5e6645adf0bf148ed90757045e6704cfa3d233e9b4af6df2cc38a93362ed6",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "dp_ra_b_03_grumpy_almost_good_day",
+          "pageId": "p02_stream-word",
+          "text": "place"
+        }
+      ]
+    },
+    {
       "key": "chompy wades into the stream. \"want a splash?\" he says",
       "text": "Chompy wades into the stream. “Want a splash?” he says.",
       "synthesisText": "Chompy wades into the stream. “Want a splash?” he says.",
@@ -23252,6 +23343,27 @@
           "questId": "dp_ra_b_03_grumpy_almost_good_day",
           "pageId": "p04_splash_chompy-word",
           "text": "shoots"
+        }
+      ]
+    },
+    {
+      "key": "chompy's",
+      "text": "Chompy’s",
+      "synthesisText": "Chompy’s",
+      "audioPath": "/audio/production/en-US/isolated_word/chompy-s-faafde9af9.mp3",
+      "audioSha256": "53d2e62ee3124367d6b15c2256570f32e627364801990cdff661d4efad57de93",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "dp_ra_b_03_grumpy_almost_good_day",
+          "pageId": "p04_splash_chompy-word",
+          "text": "Chompy’s"
+        },
+        {
+          "questId": "dp_ra_b_04_bouncy_big_bounce",
+          "pageId": "p08_berry_ending-word",
+          "text": "Chompy’s"
         }
       ]
     },
@@ -24586,6 +24698,33 @@
       ]
     },
     {
+      "key": "takes",
+      "text": "takes",
+      "synthesisText": "takes.",
+      "repairRevision": "2026-09-29-clarity-1",
+      "audioPath": "/audio/production/en-US/story_page/takes-0c42f63907.mp3",
+      "audioSha256": "e059983001f26c96023e3a9a5e2b668deefb7eb5a9f91bf84c7d1b37ef676336",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "Google Cloud Text-to-Speech",
+      "references": [
+        {
+          "questId": "dp_ra_b_04_bouncy_big_bounce",
+          "pageId": "p02_cozy_cave-word",
+          "text": "takes"
+        },
+        {
+          "questId": "mp_ra_a_01_muddy_splashy_missing_hat",
+          "pageId": "p07_clucky_muddy_hat-word",
+          "text": "takes"
+        },
+        {
+          "questId": "mp_ra_a_03_bouncy_speedy_fast_map",
+          "pageId": "p03_barn_fast-word",
+          "text": "takes"
+        }
+      ]
+    },
+    {
       "key": "walk",
       "text": "walk",
       "synthesisText": "walk",
@@ -25480,44 +25619,34 @@
       ]
     },
     {
-      "key": "what can lie flat? lay flat bark. lay damp moss",
-      "text": "What can lie flat? Lay flat bark. Lay damp moss.",
-      "synthesisText": "What can lie flat? Lay flat bark. Lay damp moss.",
-      "audioPath": "/audio/production/en-US/story_page/what-can-lie-flat-lay-flat-bark-lay-damp-moss-9e27fd18b0.mp3",
-      "audioSha256": "f27a2f079ea404161a8bc5dcfb2e12ff79b3c8265b3c96a281c2d50c09b2cd49",
+      "key": "the leaf tips. what can stay flat? lay flat bark. lay damp moss",
+      "text": "The leaf tips. What can stay flat? Lay flat bark. Lay damp moss.",
+      "synthesisText": "The leaf tips. What can stay flat? Lay flat bark. Lay damp moss.",
+      "audioPath": "/audio/production/en-US/story_page/the-leaf-tips-what-can-stay-flat-lay-flat-bark-lay-damp-moss-d306acb28d.mp3",
+      "audioSha256": "4835b55178de593a45e43c190a1625f4d7990a65cb4656f18ab356a13e84131a",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "dp_ra_b_05_shys_snail_shade",
           "pageId": "p02_leaf_failure-decision",
-          "text": "What can lie flat? Lay flat bark. Lay damp moss."
-        },
-        {
-          "questId": "dp_ra_b_05_shys_snail_shade",
-          "pageId": "p02_twig_failure-decision",
-          "text": "What can lie flat? Lay flat bark. Lay damp moss."
+          "text": "The leaf tips. What can stay flat? Lay flat bark. Lay damp moss."
         }
       ]
     },
     {
-      "key": "what can lie flat",
-      "text": "What can lie flat?",
-      "synthesisText": "What can lie flat?",
-      "audioPath": "/audio/production/en-US/story_page/what-can-lie-flat-35595f99a1.mp3",
-      "audioSha256": "00233ee9643527a6a97e773faa29ccbc63ab50315453ae6784df68c03efdfbad",
+      "key": "the leaf tips. what can stay flat",
+      "text": "The leaf tips. What can stay flat?",
+      "synthesisText": "The leaf tips. What can stay flat?",
+      "audioPath": "/audio/production/en-US/story_page/the-leaf-tips-what-can-stay-flat-65377956ad.mp3",
+      "audioSha256": "0f3d19a9e41554cb17fe54b4a05c82cc33c00f9da5bef56a1f33a2e053fcb67f",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "dp_ra_b_05_shys_snail_shade",
           "pageId": "p02_leaf_failure-control",
-          "text": "What can lie flat?"
-        },
-        {
-          "questId": "dp_ra_b_05_shys_snail_shade",
-          "pageId": "p02_twig_failure-control",
-          "text": "What can lie flat?"
+          "text": "The leaf tips. What can stay flat?"
         }
       ]
     },
@@ -25576,6 +25705,38 @@
           "questId": "dp_ra_b_05_shys_snail_shade",
           "pageId": "p02_twig_failure",
           "text": "The twig rolls under the snail. The snail pulls in its feelers."
+        }
+      ]
+    },
+    {
+      "key": "the twig rolls. what can stay still? lay flat bark. lay damp moss",
+      "text": "The twig rolls. What can stay still? Lay flat bark. Lay damp moss.",
+      "synthesisText": "The twig rolls. What can stay still? Lay flat bark. Lay damp moss.",
+      "audioPath": "/audio/production/en-US/story_page/the-twig-rolls-what-can-stay-still-lay-flat-bark-lay-damp-moss-7456475188.mp3",
+      "audioSha256": "0db4d8f2206582d8286d6e9d44c01dffb74426160ec3474af707df727a6b66eb",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "Google Cloud Text-to-Speech",
+      "references": [
+        {
+          "questId": "dp_ra_b_05_shys_snail_shade",
+          "pageId": "p02_twig_failure-decision",
+          "text": "The twig rolls. What can stay still? Lay flat bark. Lay damp moss."
+        }
+      ]
+    },
+    {
+      "key": "the twig rolls. what can stay still",
+      "text": "The twig rolls. What can stay still?",
+      "synthesisText": "The twig rolls. What can stay still?",
+      "audioPath": "/audio/production/en-US/story_page/the-twig-rolls-what-can-stay-still-f9ce0ddba2.mp3",
+      "audioSha256": "65aead71af07857ecffc3a25395932a9b7e67498bf6dbb3da35038f643e77a3e",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "Google Cloud Text-to-Speech",
+      "references": [
+        {
+          "questId": "dp_ra_b_05_shys_snail_shade",
+          "pageId": "p02_twig_failure-control",
+          "text": "The twig rolls. What can stay still?"
         }
       ]
     },
@@ -25866,11 +26027,6 @@
         {
           "questId": "dp_ra_b_05_shys_snail_shade",
           "pageId": "p05_bark-word",
-          "text": "ahead"
-        },
-        {
-          "questId": "mp_ra_a_03_bouncy_speedy_fast_map",
-          "pageId": "p04_map_caught-word",
           "text": "ahead"
         }
       ]
@@ -27677,22 +27833,6 @@
       ]
     },
     {
-      "key": "stick",
-      "text": "stick",
-      "synthesisText": "stick",
-      "audioPath": "/audio/production/en-US/isolated_word/stick-1a6f073d1a.mp3",
-      "audioSha256": "33b353275045678c59c82ff6614b14639b071dcf9e7e671f24408dad4551971f",
-      "voice": "en-US-Chirp3-HD-Leda",
-      "source": "existing Leda word bank",
-      "references": [
-        {
-          "questId": "mp_ra_a_01_muddy_splashy_missing_hat",
-          "pageId": "p04_stick-word",
-          "text": "stick"
-        }
-      ]
-    },
-    {
       "key": "muddy finds the muddy hat",
       "text": "Muddy finds the muddy hat.",
       "synthesisText": "Muddy finds the muddy hat.",
@@ -27969,18 +28109,18 @@
       ]
     },
     {
-      "key": "who gets to wear the hat? wear the hat. lend it to muddy",
-      "text": "Who gets to wear the hat? Wear the hat. Lend it to Muddy.",
-      "synthesisText": "Who gets to wear the hat? Wear the hat. Lend it to Muddy.",
-      "audioPath": "/audio/production/en-US/story_page/who-gets-to-wear-the-hat-wear-the-hat-lend-it-to-muddy-b7b80d0317.mp3",
-      "audioSha256": "18468e0c930d3f1df90c5ad1af9c2f8b500998da0257a9aa955e103a656b7f89",
+      "key": "who gets to wear the hat? clucky wears the hat. muddy wears the hat",
+      "text": "Who gets to wear the hat? Clucky wears the hat. Muddy wears the hat.",
+      "synthesisText": "Who gets to wear the hat? Clucky wears the hat. Muddy wears the hat.",
+      "audioPath": "/audio/production/en-US/story_page/who-gets-to-wear-the-hat-clucky-wears-the-hat-muddy-wears-the-hat-306074ecb6.mp3",
+      "audioSha256": "c14edca3189a0eecf0e309fbd37781db15c3b5d2966fdded8249275f24d5dca0",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "mp_ra_a_01_muddy_splashy_missing_hat",
           "pageId": "p07_clucky_muddy_hat-decision",
-          "text": "Who gets to wear the hat? Wear the hat. Lend it to Muddy."
+          "text": "Who gets to wear the hat? Clucky wears the hat. Muddy wears the hat."
         }
       ]
     },
@@ -28001,34 +28141,34 @@
       ]
     },
     {
-      "key": "wear the hat",
-      "text": "Wear the hat",
-      "synthesisText": "Wear the hat",
-      "audioPath": "/audio/production/en-US/story_page/wear-the-hat-148de764bf.mp3",
-      "audioSha256": "c76c8dac04eec194a07b7fee72ee2ccc3c60ac91c8c2a1d715b1845577cd7559",
+      "key": "clucky wears the hat",
+      "text": "Clucky wears the hat",
+      "synthesisText": "Clucky wears the hat",
+      "audioPath": "/audio/production/en-US/story_page/clucky-wears-the-hat-c3a10b7a36.mp3",
+      "audioSha256": "3f5c83fddc7a6eefa2c5bad1fe1158b41d2febc88b778d542d5ede951f0b5fca",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "mp_ra_a_01_muddy_splashy_missing_hat",
           "pageId": "p07_clucky_muddy_hat-control",
-          "text": "Wear the hat"
+          "text": "Clucky wears the hat"
         }
       ]
     },
     {
-      "key": "lend it to muddy",
-      "text": "Lend it to Muddy",
-      "synthesisText": "Lend it to Muddy",
-      "audioPath": "/audio/production/en-US/story_page/lend-it-to-muddy-e30fe96e18.mp3",
-      "audioSha256": "fbbe05a2156fb288522ae7100c8db6759050422035d7a6b30a97b75b08b2f51e",
+      "key": "muddy wears the hat",
+      "text": "Muddy wears the hat",
+      "synthesisText": "Muddy wears the hat",
+      "audioPath": "/audio/production/en-US/story_page/muddy-wears-the-hat-41f7caa95d.mp3",
+      "audioSha256": "8c003fe18b9062d3a689ebe5243eac429f747b7d67f0e01dd12aaf9d767de56b",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "mp_ra_a_01_muddy_splashy_missing_hat",
           "pageId": "p07_clucky_muddy_hat-control",
-          "text": "Lend it to Muddy"
+          "text": "Muddy wears the hat"
         }
       ]
     },
@@ -29436,8 +29576,8 @@
     },
     {
       "key": "bouncy springs up and catches it",
-      "text": "Bouncy springs up and catches it.",
-      "synthesisText": "Bouncy springs up and catches it.",
+      "text": "Bouncy springs up and catches it!",
+      "synthesisText": "Bouncy springs up and catches it!",
       "audioPath": "/audio/production/en-US/story_page/bouncy-springs-up-and-catches-it-381df69ae9.mp3",
       "audioSha256": "d6e4a7a31617d0fc1cc6f1dc2ad4f4b4d431b523687da91cf919431ad0fdead1",
       "voice": "en-US-Chirp3-HD-Leda",
@@ -29446,7 +29586,7 @@
         {
           "questId": "mp_ra_a_03_bouncy_speedy_fast_map",
           "pageId": "p02_bouncy",
-          "text": "Bouncy springs up and catches it."
+          "text": "Bouncy springs up and catches it!"
         }
       ]
     },
@@ -29467,18 +29607,34 @@
       ]
     },
     {
-      "key": "speedy runs ahead and catches it",
-      "text": "Speedy runs ahead and catches it.",
-      "synthesisText": "Speedy runs ahead and catches it.",
-      "audioPath": "/audio/production/en-US/story_page/speedy-runs-ahead-and-catches-it-5e24824571.mp3",
-      "audioSha256": "e2e62816f5feb9d93ba89d9127b575ea109eea9f87eb547bcbc07d8d28314fb8",
+      "key": "speedy runs. snap! he catches it",
+      "text": "Speedy runs. Snap! He catches it!",
+      "synthesisText": "Speedy runs. Snap! He catches it!",
+      "audioPath": "/audio/production/en-US/story_page/speedy-runs-snap-he-catches-it-8caeecf1ff.mp3",
+      "audioSha256": "e0dd2edd509e9ee75f6829404b71c17b5e2740b3d8880fca0dfdb1b8b8f14b49",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "mp_ra_a_03_bouncy_speedy_fast_map",
           "pageId": "p04_map_caught",
-          "text": "Speedy runs ahead and catches it."
+          "text": "Speedy runs. Snap! He catches it!"
+        }
+      ]
+    },
+    {
+      "key": "snap",
+      "text": "Snap",
+      "synthesisText": "Snap",
+      "audioPath": "/audio/production/en-US/isolated_word/snap-65fb48ac2f.mp3",
+      "audioSha256": "dd487944ac513e789a31819fa1b6cb9a7c1675e185820c8820bfc66ccfcdb2aa",
+      "voice": "en-US-Chirp3-HD-Leda",
+      "source": "existing Leda word bank",
+      "references": [
+        {
+          "questId": "mp_ra_a_03_bouncy_speedy_fast_map",
+          "pageId": "p04_map_caught-word",
+          "text": "Snap"
         }
       ]
     },
@@ -30585,34 +30741,34 @@
       ]
     },
     {
-      "key": "how will clucky thank them? share two feathers. let brave try it",
-      "text": "How will Clucky thank them? Share two feathers. Let Brave try it.",
-      "synthesisText": "How will Clucky thank them? Share two feathers. Let Brave try it.",
-      "audioPath": "/audio/production/en-US/story_page/how-will-clucky-thank-them-share-two-feathers-let-brave-try-it-d77c292bce.mp3",
-      "audioSha256": "bce3cb8e29596eb6253f5738d0bafc9ffda84562868bbb067ed274dba77c47fb",
+      "key": "two feathers or a turn in the hat? share two feathers. let brave try it",
+      "text": "Two feathers or a turn in the hat? Share two feathers. Let Brave try it.",
+      "synthesisText": "Two feathers or a turn in the hat? Share two feathers. Let Brave try it.",
+      "audioPath": "/audio/production/en-US/story_page/two-feathers-or-a-turn-in-the-hat-share-two-feathers-let-brave-try-it-00c0992222.mp3",
+      "audioSha256": "3a2ed4e9bf77181ab9416896f94fe8fc3d7944635e2013a760d534d35c32228e",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "mp_ra_a_04_brave_tiny_big_little_rescue",
           "pageId": "p07_clucky_happy-decision",
-          "text": "How will Clucky thank them? Share two feathers. Let Brave try it."
+          "text": "Two feathers or a turn in the hat? Share two feathers. Let Brave try it."
         }
       ]
     },
     {
-      "key": "how will clucky thank them",
-      "text": "How will Clucky thank them?",
-      "synthesisText": "How will Clucky thank them?",
-      "audioPath": "/audio/production/en-US/story_page/how-will-clucky-thank-them-62ae7e3c6c.mp3",
-      "audioSha256": "1ac27828a11d564238c3f36e7822c81438b6ea208c346fde165680c3c66fc1da",
+      "key": "two feathers or a turn in the hat",
+      "text": "Two feathers or a turn in the hat?",
+      "synthesisText": "Two feathers or a turn in the hat?",
+      "audioPath": "/audio/production/en-US/story_page/two-feathers-or-a-turn-in-the-hat-0dc4a3e1d3.mp3",
+      "audioSha256": "df1d50f075b338e4f9a075bab959648f8d8188b037fb054295531aa80927721d",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "Google Cloud Text-to-Speech",
       "references": [
         {
           "questId": "mp_ra_a_04_brave_tiny_big_little_rescue",
           "pageId": "p07_clucky_happy-control",
-          "text": "How will Clucky thank them?"
+          "text": "Two feathers or a turn in the hat?"
         }
       ]
     },

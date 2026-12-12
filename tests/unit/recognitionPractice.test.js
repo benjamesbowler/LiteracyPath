@@ -25,7 +25,8 @@ for (const [difficulty, level, pairs] of [['easy', 'level1', 32], ['medium', 'le
       assert.equal(options.length, 6);
       assert.equal(new Set(options).size, 6);
       assert.equal(options.filter(w => w === target).length, 1);
-      assert.ok(options.every(w => SIGHT_WORDS[level].includes(w)));
+      const printedTier = SIGHT_WORDS[level].map(word => word === 'i' ? 'I' : word);
+      assert.ok(options.every(w => printedTier.includes(w)));
       for (const group of [['to','too','two'], ['there','their'], ['no','know'], ['for','four'], ['here','hear']]) {
         if (group.includes(target)) assert.equal(options.filter(w => group.includes(w)).length, 1);
       }

@@ -1,10 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { mkdir } from 'node:fs/promises';
 import { elSkillsBlockCycles } from '../../src/data/elSkillsBlockCycles.js';
 import { buildCyclePlan, cycleStorageKey } from '../../src/components/cycle-practice/cyclePracticeState.js';
 import { CYCLE_ACTIVITY_REVISION, CYCLE_PRACTICE_VERSION } from '../../src/policy/cyclePracticePolicy.js';
 import { emptyElQuestProgress } from '../../src/utils/adventureMapProgress.js';
-import { buildStationRounds } from '../../src/components/elQuest/elQuestEngine.js';
+import { buildStationRounds, buildStationVisit } from '../../src/components/elQuest/elQuestEngine.js';
 
 const scope = 'child-surface-preview';
 const seed = `${scope}:preview`;
@@ -101,8 +100,7 @@ async function completeModel(page) {
   for (let step = 0; step < steps; step++) await remaining.first().tap();
 }
 async function saveImage(page, name) {
-  await mkdir('.artifacts/learning-depth/browser', { recursive: true });
-  await page.screenshot({ path: `.artifacts/learning-depth/browser/${name}.png` });
+  await page.screenshot({ path: test.info().outputPath(`${name}.png`) });
 }
 async function targetsFit(page, selector) {
   const rects = await page.locator(selector).evaluateAll(elements => elements.map(element => { const r = element.getBoundingClientRect(); return { left:r.left, right:r.right, top:r.top, bottom:r.bottom, width:r.width, height:r.height }; }));
@@ -159,7 +157,7 @@ for (const viewport of [{ width:1024, height:768 }, { width:768, height:1024 }])
   for (const kind of ['final-sound','cvc-recognition']) test(`${viewport.width}: map ${kind} retains error and automatically advances`, async ({page}) => {
     await page.setViewportSize(viewport); await audio(page);
     const station = kind === 'final-sound' ? 'hunt' : 'quick';
-    const rounds = buildStationRounds(cycle,station,{seed:`adventure:${cycle.id}:${station}:initial-v3`});
+    const rounds = buildStationVisit(cycle,station,{seed:`adventure:${cycle.id}:${station}:initial-v3`});
     const index = rounds.findIndex(round => kind === 'final-sound' ? round.variant === 'finalSound' : round.decodableWord);
     expect(index).toBeGreaterThanOrEqual(0);
     await page.goto(`/preview/child-surfaces.html?surface=adventure-map&quest=${cycle.id}&station=${station}&motion=reduced`, { waitUntil: 'domcontentloaded' });

@@ -4,6 +4,10 @@ import { CAMPAIGN_STAGES } from '../../src/features/soundSeekers/v3/content/camp
 import { getCampaignWorldLayout, campaignRoute } from '../../src/features/soundSeekers/rounded/campaignWorldLayouts.js';
 import { campaignCollisionLayout } from '../../src/features/soundSeekers/rounded/campaignWorld.js';
 
+// Run real WebGL in headless Chromium on macOS. The shell's CPU rasterizer
+// can take longer than a whole walk to present the first landscape frame.
+if (process.platform === 'darwin') test.use({ channel: 'chromium' });
+
 test.use({ viewport:{width:1280,height:860} });
 const HOST='#world',CANVAS='#world > canvas';
 async function open(page,stage='meadow-01',low=false) {
@@ -146,7 +150,9 @@ test('Fern Steps resident notices arrival, reacts to one real repair state and f
   await page.screenshot({path:info.outputPath('fern-resident-repair-reaction.png')});
   await page.getByRole('button',{name:'Resume',exact:true}).click();
   await expect(page.locator(CANVAS)).toHaveAttribute('data-resident-states',/woolly:greet:.*:Idle/);
-  await page.getByLabel('Reduced motion',{exact:true}).check();
+  // The setting invalidates one frame. Sample that rendered state before
+  // checking that the scene stays still.
+  await redraw(page,()=>page.getByLabel('Reduced motion',{exact:true}).check());
   const settled=await metrics(page);
   await page.waitForTimeout(200);
   expect((await metrics(page)).renderedFrames).toBe(settled.renderedFrames);

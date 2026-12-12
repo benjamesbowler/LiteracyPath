@@ -38,10 +38,15 @@ export function getLetterPracticeProgress(record) {
 export function letterPracticeSessionKey(scopeKey) {
   return `${localProgressStorageKey("phonics_letters", scopeKey)}:practice-session-v1`;
 }
+function unsupportedLetterSession(value) {
+  return value && (value.version !== LETTER_PRACTICE_VERSION
+    || ![undefined, 1, 2].includes(value.reviewSchedule) || responseIssue(value.checkpoint));
+}
+
 export function loadLetterPracticeSession(scopeKey, letter) {
   try {
     const value = JSON.parse(localStorage.getItem(letterPracticeSessionKey(scopeKey)) || "{}")[letter];
-    if (value && (value.version !== LETTER_PRACTICE_VERSION || responseIssue(value.checkpoint))) return { recoveryIssue: "unsupported_version" };
+    if (unsupportedLetterSession(value)) return { recoveryIssue: "unsupported_version" };
     return value?.version === LETTER_PRACTICE_VERSION && Number.isInteger(value.round)
       && value.round >= 1 && value.round <= LETTER_PRACTICE_ROUND_COUNT
       && ([1, 2, 3].includes(value.step) || value.step === "celebration" && value.completion?.id) && Array.isArray(value.evidence)
@@ -52,7 +57,7 @@ export function saveLetterPracticeSession(scopeKey, letter, session) {
   try {
     const key = letterPracticeSessionKey(scopeKey);
     const all = JSON.parse(localStorage.getItem(key) || "{}");
-    if (all[letter] && (all[letter].version !== LETTER_PRACTICE_VERSION || responseIssue(all[letter].checkpoint))) return false;
+    if (unsupportedLetterSession(all[letter])) return false;
     if (session) all[letter] = { ...session, version: LETTER_PRACTICE_VERSION };
     else delete all[letter];
     if (Object.keys(all).length) localStorage.setItem(key, JSON.stringify(all));
@@ -64,17 +69,23 @@ export function saveLetterPracticeSession(scopeKey, letter, session) {
 export function cvcPracticeSessionKey(scopeKey) {
   return `${localProgressStorageKey("cvc", scopeKey)}:practice-session-v1`;
 }
+function unsupportedCvcSession(value) {
+  return value && (value.v !== 1 || responseIssue(value.checkpoint)
+    || (value.visit !== undefined && (value.visit?.version !== 1
+      || typeof value.visit.contrast !== "boolean" || typeof value.visit.includeReturnWord !== "boolean")));
+}
+
 export function loadCvcPracticeSession(scopeKey, familyId) {
   try {
     const value = JSON.parse(localStorage.getItem(cvcPracticeSessionKey(scopeKey)) || "{}")[familyId];
-    if (value && (value.v !== 1 || responseIssue(value.checkpoint))) return { recoveryIssue: "unsupported_version" };
+    if (unsupportedCvcSession(value)) return { recoveryIssue: "unsupported_version" };
     return value?.v === 1 && value.familyId === familyId && ([1, 2, 3].includes(value.step) || value.step === "celebration" && value.completion?.id) && Array.isArray(value.evidence) ? value : null;
   } catch { return null; }
 }
 export function saveCvcPracticeSession(scopeKey, familyId, value) {
   try {
     const key = cvcPracticeSessionKey(scopeKey), all = JSON.parse(localStorage.getItem(key) || "{}");
-    if (all[familyId] && (all[familyId].v !== 1 || responseIssue(all[familyId].checkpoint))) return false;
+    if (unsupportedCvcSession(all[familyId])) return false;
     if (value) all[familyId] = { ...value, v: 1, familyId };
     else delete all[familyId];
     if (Object.keys(all).length) localStorage.setItem(key, JSON.stringify(all)); else localStorage.removeItem(key);

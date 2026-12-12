@@ -14,6 +14,14 @@
       "date": "2026-11-03",
       "method": "Actual generated comic panels inspected in labelled 900px-wide review sheets; Cycle 12 and corrected Cycle 27 also inspected individually.",
       "notes": "Clean outlined cartoon scene; ordered actions, named characters and essential props match the passage. No answer letters or story text embedded. Rendered fit checked separately in the Cycle Shorts browser suite."
+    },
+    "retainedImageReview": {
+      "date": "2026-12-12",
+      "reviewedText": "I am Muddy. An ant is on my mat. I lift the ant. It steps off my hoof onto a leaf.",
+      "reviewedTextSha256": "5bf8b7802289552c9b07e9c4cc7e0609395c62f3f097a2e9a96fa66cb37e26e5",
+      "sourceTextSha256": "865ac29e24496e3da4b986fa24e4e5ed40682e2291bf4eeff837c1664dc3543b",
+      "imageSha256": "915be1041e89d6c585c27c0662f0d844d58112de642027db8ab3e01a201bf12a",
+      "notes": "The ant goes from the striped mat to a lifted hoof, then onto a leaf."
     }
   },
   "cycle-short-2": {
@@ -31,6 +39,14 @@
       "date": "2026-11-03",
       "method": "Actual generated comic panels inspected in labelled 900px-wide review sheets; Cycle 12 and corrected Cycle 27 also inspected individually.",
       "notes": "Clean outlined cartoon scene; ordered actions, named characters and essential props match the passage. No answer letters or story text embedded. Rendered fit checked separately in the Cycle Shorts browser suite."
+    },
+    "retainedImageReview": {
+      "date": "2026-12-12",
+      "reviewedText": "Muddy sits on a mat. He slides to the edge. The mat tips up! Muddy hops off. Down goes the mat.",
+      "reviewedTextSha256": "78619a521c1292cabd56e9b3d5ce84962e3e7c25276abf721cc1ccaa1aaf95e6",
+      "sourceTextSha256": "f203732d7290e68d76b2dc82628aa52a5291a9ce2a060aaad85b1f8a46117997",
+      "imageSha256": "c51c4e6d04f4c1aa2d48a86d714f2ba27134c73f5dae151e8ddf3b4c60ebd9b1",
+      "notes": "The raised edge and movement off the mat explain why it tips. It lies flat again as Muddy stands beside it."
     }
   },
   "cycle-short-3": {
@@ -84,12 +100,12 @@
       "notes": "Clean outlined cartoon scene; ordered actions, named characters and essential props match the passage. No answer letters or story text embedded. Rendered fit checked separately in the Cycle Shorts browser suite."
     },
     "retainedImageReview": {
-      "date": "2026-11-22",
-      "reviewedText": "Muddy sits on a log. The log rolls. Muddy gets off. Muddy sits on the mat.",
-      "reviewedTextSha256": "dc3d5e63005dd0b5f6534425c324766d9c7683ad869a11c2f379e49110d231bc",
+      "date": "2026-12-12",
+      "reviewedText": "Muddy sits on a log. The log rolls. Off he jumps! Muddy sits on the mat. This time it stays flat.",
+      "reviewedTextSha256": "6157808fa507ec71da9aaeda5ba32ac001c4e8554a2190585e459450e3493755",
       "sourceTextSha256": "92dcca1e20ac54a2cba10ed583e4be92b5fe611f64034f04e4590ebaf363e3b1",
       "imageSha256": "349e155a9c252455f08a84bada6b4844ec922b368b42cda39678757f0eff58c6",
-      "notes": "The first panel places Muddy on the log. The next shows the log rolling and Muddy stepping off. The last shows him seated on the blue mat."
+      "notes": "The rolling log is behind Muddy as he jumps. The blue mat stays flat with him seated."
     }
   },
   "cycle-short-6": {
@@ -403,37 +419,31 @@
       "notes": "Clean outlined cartoon scene; ordered actions, named characters and essential props match the passage. No answer letters or story text embedded. Rendered fit checked separately in the Cycle Shorts browser suite."
     },
     "retainedImageReview": {
-      "date": "2026-11-22",
-      "reviewedText": "Muddy has a pink cup. Muddy puts it under the tap by the barn. Why does the sink fill up? A leaf blocks the hole. Muddy lifts out the leaf. The water goes down and the sink is empty.",
-      "reviewedTextSha256": "d31ae9f75b8d5f131150fb7cfb53ec3185f79d49858d658ff0d91db8923cf3e9",
+      "date": "2026-12-12",
+      "reviewedText": "Muddy fills his pink cup at the barn. He turns off the tap. The sink is still full. A leaf blocks the hole. Muddy lifts out the leaf. Down goes the water! Only the cup is full now.",
+      "reviewedTextSha256": "4f8741be99af9dc39b0f5e6e3de6f72044c8495e2a77e209ec139057b4a7fc80",
       "sourceTextSha256": "ea5516a69475c171cce48de7ba9dc501beeb93290674c369968d8e489252fc79",
       "imageSha256": "50fc0d442f576d50bc14aab9427ca65acbc2a2c9bedd4f9e91b93f09346d14e1",
-      "notes": "The cup starts at the tap. Muddy removes the leaf, and the sink drains."
+      "notes": "The leaf comes out and the water level falls. The cup stays on the rim and the tap is off."
     }
   },
   "cycle-short-24": {
-    "src": "/images/comprehension/cycle-shorts/cycle-short-24.webp",
-    "sourceSha256": "38ca2e0f098d7d90feff9219a1d6616e768da53dd4b9958d0251f9500b5aa53f",
-    "assetSha256": "cef623ae93f161fdc8d1568811495164fe55caebfd37e2fbd86b818e7182eb06",
-    "sourceText": "Muddy hears a buzz by the bell. Which bug is it? A bee lands on the bell. Muddy will miss the picnic call. He waits for the bee to fly off. Then Muddy rings the bell for lunch.",
-    "prompt": "One finished horizontal three-panel classroom story comic, read left to right. No text, labels, lettering, answer letters or decorative symbols. Bold, clean, clear 2D cartoon illustration with crisp continuous outlines, clear silhouettes, flat clean colors and a small number of smooth cel-shaded shapes. Keep the focal action readable at child-facing display size. Draw material details with simple outlined shapes and restrained flat marks. No painterly rendering, gouache, watercolor, brush daubs, patchy paint, visible brushwork, paper or canvas grain, embossed or impasto relief, pebbled surfaces, fuzzy edges or hyper-textured material rendering. Use neutral everyday settings and clothing with ordinary variation in skin tone and hair. No religious buildings, symbols or clothing, racial or ethnic caricatures or identity-themed costumes, or national, religious or political flags. Plain game-course pennants and checkered racing flags are allowed. Simple pale backgrounds, large clear actions, all faces and props within an 8% safe inset. One coherent moment per panel. World: Sunny Meadow Farm, daylight, same setting and props across the three panels. Reference image supplies only Muddy's identity, not its surrounding stars/leaves. MEADOW-MUDDY is a round pink pig with floppy triangular ears, oval snout, dark brown mud patches on both cheeks and belly, black hoof tips; no clothing unless the story introduces it. Exactly four limbs per mammal, with forehooves used to hold things, no added human arms. MEADOW-SPLASHY is a yellow duckling with orange beak and feet, half Muddy's height. MEADOW-CLUCKY is a russet hen with red comb, two wings and two legs, three quarters Muddy's height, no hat. MEADOW-TINY is a grey field mouse with pink nose and inner ears, thin grey tail, one quarter Muddy's height. MEADOW-SPEEDY is a black-and-white border collie, about Muddy's height. MEADOW-BRAVE is a small yellow chick with short orange beak and feet, one third Muddy's height; distinct from the duckling. Draw only characters named in these panels. Exact story: Muddy hears a buzz by the bell. Which bug is it? A bee lands on the bell. Muddy will miss the picnic call. He waits for the bee to fly off. Then Muddy rings the bell for lunch.\nPanel 1: Muddy looks at a bee flying beside a farm lunch bell.\nPanel 2: The bee lands on the bell; Muddy waits with his forehooves away from the bell.\nPanel 3: The bee has flown clear and Muddy rings the bell beside a picnic blanket.",
-    "referencePath": "/images/worksheets/muddy-colouring.webp",
-    "referenceSha256": "6e7e9d1338353261677a8e91a08939cadb47d36fee772511b8074b6f9471e577",
+    "src": "/images/comprehension/cycle-shorts/cycle-short-24-branch.webp",
+    "sourceSha256": "98c68863ed0eadaff3bcfd39974fda82551e5a33bd45881556d5d1f2de596bfa",
+    "assetSha256": "39cd016d158a6d11b07557c80a5bf456d8f79eacc748a8164a59ddec979e8afa",
+    "sourceText": "Muddy reaches for the bell on the branch. He hears a buzz. A bee lands on the bell. What if his friends miss lunch? He waits for the bee to fly off. Then he rings the bell.",
+    "prompt": "Draw a replacement for the SECOND reference's three panel wordless comic. Match the FIRST reference in every detail of character, prop and setting. A wide 2.8 to 1 landscape strip with exactly THREE equal square framed panels side by side. Three black frame lines around three panels with narrow white gutters like the first image. Bright, elementary children's book flat colors, decisive inked outlines, greens and sky blue, no texture. No letters, speech bubbles, captions, numbers or labels. Keep the SAME background, camera and action line in ALL three panels. In each panel the same smiling pink piglet Muddy with muddy cheeks and rump, two black hoof hands, two hoof feet, stands on left facing right, as in reference 1 panel 3. On the RIGHT of each panel is the EXACT SAME friendly green tree and its low horizontal branch. The same small gold bell hangs at Muddy's waist from one simple long ORANGE STRING tied round the tree branch, just as shown in panel 3 of the FIRST reference. No wooden post. No second bell. A little red picnic blanket with a wicker basket on the grass behind Muddy to left provides context, same picnic in all panels. STORY from left to right. LEFT PANEL: Muddy starts to reach his raised black hoof toward the bell, surprised, looking at ONE very visible little golden bee with black stripes and wings in the air just above the bell. His hoof has not touched the bell. MIDDLE PANEL: the single bee has landed visibly ON TOP OF THE GOLD BELL beside the string, Muddy patiently watches, forehooves folded against his belly away from the bell. RIGHT PANEL: the bee has flown away, NO BEE in this panel, Muddy smiles as his extended forehoof actually touches the edge of the bell, swinging it sideways, show short black motion arcs near the ringing gold bell. Keep the branch, long cord, contact and bell attachment physically coherent. Same character proportions and markings throughout.",
+    "referencePath": "/images/comprehension/cycle-shorts/cycle-short-23-color.webp",
+    "referenceSha256": "1fc2e19e7364d4ab459dc12866bf4359f913c6ab3449997a7d6e73b4be8a1965",
+    "original": "/images/comprehension/cycle-shorts/cycle-short-24.webp",
+    "originalSha256": "cef623ae93f161fdc8d1568811495164fe55caebfd37e2fbd86b818e7182eb06",
     "generator": "Built-in image_gen",
-    "generatedAt": "2026-11-03",
+    "generatedAt": "2026-12-12",
     "visualReview": {
       "reviewer": "Codex visual inspection",
-      "date": "2026-11-03",
-      "method": "Actual generated comic panels inspected in labelled 900px-wide review sheets; Cycle 12 and corrected Cycle 27 also inspected individually.",
-      "notes": "Clean outlined cartoon scene; ordered actions, named characters and essential props match the passage. No answer letters or story text embedded. Rendered fit checked separately in the Cycle Shorts browser suite."
-    },
-    "retainedImageReview": {
-      "date": "2026-11-22",
-      "reviewedText": "Muddy hears a buzz by the bell. “Which bug is it?” asks Muddy. A bee lands on the bell. Muddy must ring the bell or his friends may miss lunch. He waits for the bee to fly off. Then Muddy rings the bell for lunch.",
-      "reviewedTextSha256": "69123d35e3d54b95b31ab961b7849e1dd3b41a752d4d8901b0c75d5a0e55f567",
-      "sourceTextSha256": "eab157a73ed16e26eeb31f5ee881e23564ccd54fbe9478c53108b2fae5f9a5de",
-      "imageSha256": "cef623ae93f161fdc8d1568811495164fe55caebfd37e2fbd86b818e7182eb06",
-      "notes": "The same bell appears in all three panels. Muddy waits for the bee before ringing it."
+      "date": "2026-12-12",
+      "method": "Compared the three consecutive panels against week 23 and the revised passage.",
+      "notes": "The orange string and branch now carry through. The bee flies near the bell, rests on it while Muddy folds his hooves, and is gone when his hoof touches the rim."
     }
   },
   "cycle-short-26": {
@@ -476,6 +486,14 @@
       "date": "2026-11-03",
       "method": "Actual generated comic panels inspected in labelled 900px-wide review sheets; Cycle 12 and corrected Cycle 27 also inspected individually.",
       "notes": "Final replacement inspected individually: one apple in the grass, washing the same apple, exactly two held halves and an empty cutting board."
+    },
+    "retainedImageReview": {
+      "date": "2026-12-12",
+      "reviewedText": "Muddy has an apple for his friend Splashy. First he sets it on a log. It rolls into the grass. “There!” calls Clucky. Muddy picks it up and washes it. Clucky cuts it in half. Muddy and Splashy each eat half by the pond.",
+      "reviewedTextSha256": "a9fe729bfdea376ac3d978234c3d17c11271fa11b5c390d2d44604fb416e0064",
+      "sourceTextSha256": "e862ddc734da66d03aad4a8886e128594e00f1de787645a4594035de4b53e70d",
+      "imageSha256": "f4dfe1876838bcf21ee1db9918b9cfdd509995ae3937db825c20b5bbc47f666d",
+      "notes": "The apple rolls to the grass and is washed before sharing. Clucky calls from off panel and joins the friends for the final picture."
     }
   }
 }

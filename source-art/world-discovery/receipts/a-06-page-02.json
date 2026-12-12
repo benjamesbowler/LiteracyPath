@@ -2,33 +2,31 @@
   "bookId": "world-discovery-a-06",
   "slot": "page-02",
   "tool": "built-in image_gen",
-  "generatedAt": "2026-11-07T04:21:42.231Z",
-  "source": "/Users/benjaminbowler/.codex/generated_images/01a1b3f2-8a37-7903-ae68-4d9a4d952c0b/exec-e46d967e-15e7-4e33-a3d7-51de68ae5570.png",
-  "sourceSha256": "db19d4b2f1022bbce03d4ed2bc2028a34ed9ec9afc0c221ee844715958236489",
+  "generatedAt": "2026-12-12T07:13:17.666191Z",
+  "source": "/Users/benjaminbowler/.codex/generated_images/01a267e5-3fb9-7bd1-bf13-c7a4b4ad0438/exec-4ca9b746-b31d-4c0d-b471-f4d1a1a73e0e.png",
+  "sourceSha256": "5a5e44268c08914f8106f10d11ca2cb2f98fcd551ffce08ffbcf5deb7646d4a8",
   "output": "public/guided-reading/world-discovery/a-06/page-02.webp",
-  "outputSha256": "9520212b0a32e7ba28eaaa2e577127229b82a8652b0c8076e7ca5b1fc2699cdb",
+  "outputSha256": "28367dd48f9c4fe242ae08c4074deeec8b0c5962bb06c71f191d074e0570c9b5",
   "width": 1536,
   "height": 1024,
-  "prompt": "Use case: precise-object-edit. Correct ONLY the apparent Moon size: shrink the existing right-lit white half-Moon to about ONE THIRD its current height (around 30 pixels high in this 1536×1024 image). Keep its same sky position, straight vertical LEFT edge and curved RIGHT edge. It should be a small distant daytime Moon, not an enormous close object; keep the unlit half invisible against blue sky. Preserve everything else: same exact scene, cloud, Zoe, park, light and style. Also correct only the BACK of Zoe's overalls: remove the front bib pocket mistakenly drawn on her back; show two plum shoulder straps joining a plain upper back panel/waist. Her yellow T-shirt stays visible between straps; keep her pose/head/hands.",
+  "prompt": "Maintain Zoe and bench, lock camera, see 4 and 7. Small white half-Moon against a larger clear blue area of sky, readable at 320px.",
   "references": [
-    {
-      "path": "/Users/benjaminbowler/.codex/generated_images/01a1b3f2-8a37-7903-ae68-4d9a4d952c0b/exec-bca91d92-5ad6-499a-81d0-4a9ee734330a.png",
-      "sha256": "d52f5e8b19b032eadfa7339865d5d233ef0856e3aed9bfc91a4744295b1001a7"
-    }
+    "public/guided-reading/world-discovery/a-06/page-04.webp",
+    "public/guided-reading/world-discovery/a-06/page-05.webp",
+    "public/guided-reading/world-discovery/a-06/page-06.webp",
+    "public/guided-reading/world-discovery/a-06/page-07.webp"
   ],
   "visualReview": {
     "method": "codex-direct-image-inspection",
-    "reviewedAt": "2026-11-09",
-    "sha256": "9520212b0a32e7ba28eaaa2e577127229b82a8652b0c8076e7ca5b1fc2699cdb",
-    "note": "Over-shoulder gaze at same small half-Moon; cloud approaching from left; overalls back corrected to straps.",
-    "sequenceEvidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-    "limits": "Direct agent image/sequence inspection; not physical classroom observation."
+    "sha256": "28367dd48f9c4fe242ae08c4074deeec8b0c5962bb06c71f191d074e0570c9b5",
+    "note": "The white half Moon is easy to find above the bench and to the right of the cloud.",
+    "reviewedAt": "2026-12-12"
   },
   "reviewedManuscriptSource": {
     "path": "src/content/world-discovery/level-a.json",
     "bookId": "world-discovery-a-06",
     "sha256": "8f76b4fe70bff497c20945ef276fc9dc2075132e87a60f62134e4610987f4ac6",
-    "reviewedAt": "2026-11-09",
-    "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json"
+    "reviewedAt": "2026-12-12",
+    "evidence": "source-art/world-discovery/remediation/2026-12-12/complete-book-review.json"
   }
 }

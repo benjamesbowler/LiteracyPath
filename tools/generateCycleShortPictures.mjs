@@ -8,8 +8,13 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const manifestPath = 'docs/content/cycle-short-images/provenance.json';
 const colorManifestPath = 'docs/content/cycle-short-images/reused-passage-color.provenance.json';
 const modulePath = 'src/content/cycle-shorts/pictures.generated.js';
-const referencePath = '/images/worksheets/muddy-colouring.webp';
-const referenceSha256 = sha(await readFile(`public${referencePath}`));
+const references = async n => {
+  const referencePath = n === 24 ? '/images/comprehension/cycle-shorts/cycle-short-23-color.webp' : '/images/worksheets/muddy-colouring.webp';
+  const original = n === 24 ? '/images/comprehension/cycle-shorts/cycle-short-24.webp' : null;
+  return { referencePath, referenceSha256: sha(await readFile('public' + referencePath)),
+    ...(original ? { original, originalSha256: sha(await readFile('public' + original)) } : {}) };
+};
+const comicPath = p => `/images/comprehension/cycle-shorts/${p.id}${p.cycleNumber === 24 ? '-branch' : ''}.webp`;
 const check = process.argv.includes('--check');
 const useReviewedImages = check || process.argv.includes('--sync-reviewed');
 let entries;
@@ -22,9 +27,9 @@ if (useReviewedImages) {
   entries = {};
   for (const p of CYCLE_SHORTS.filter(p=>!p.sourcePassageId)) {
     const source = await readFile(sources[p.cycleNumber]);
-    const src = `/images/comprehension/cycle-shorts/${p.id}.webp`;
+    const src = comicPath(p);
     await sharp(source).resize({width:1800,withoutEnlargement:true}).webp({quality:85}).toFile(`public${src}`);
-    entries[p.id] = {src,sourceSha256:sha(source),assetSha256:sha(await readFile(`public${src}`)),sourceText:p.text,prompt:cycleShortPicturePrompt(p),referencePath,referenceSha256,generator:'Built-in image_gen',generatedAt:'2026-11-03',visualReview:null};
+    entries[p.id] = {src,sourceSha256:sha(source),assetSha256:sha(await readFile(`public${src}`)),sourceText:p.text,prompt:cycleShortPicturePrompt(p),...await references(p.cycleNumber),generator:'Built-in image_gen',generatedAt:new Date().toISOString().slice(0,10),visualReview:null};
   }
   await writeFile(manifestPath,JSON.stringify(entries,null,2)+'\n');
 }
@@ -33,7 +38,7 @@ for (const p of CYCLE_SHORTS.filter(p=>!p.sourcePassageId)) {
   const entry = entries[p.id];
   if (!entry || typeof entry.sourceText !== 'string' ||
       entry.prompt !== cycleShortPicturePrompt({ ...p, text: entry.sourceText }) ||
-      entry.referenceSha256 !== referenceSha256) {
+      entry.src !== comicPath(p) || Object.entries(await references(p.cycleNumber)).some(([key,value]) => entry[key] !== value)) {
     throw new Error(`${p.id}: stale generation provenance`);
   }
   // Keep the actual generation input when a later wording change still fits the installed comic.

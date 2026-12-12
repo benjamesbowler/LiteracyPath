@@ -10,6 +10,11 @@
 .campaign-stage-set { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
 .campaign-stage-prop { display: block; width: auto; height: 100%; object-fit: contain; }
 .campaign-stage-landmark { position: absolute; right: 1%; bottom: 15%; height: 74%; max-width: 22%; opacity: .9; }
+.campaign-repair-object {
+  position: absolute; right: 1%; bottom: min(36%, 130px); width: min(13%, 128px);
+  height: auto; filter: drop-shadow(0 4px 2px var(--rounded-ui-shadow));
+}
+.campaign-playfield[data-motion=accepted] .campaign-repair-object { transform: translateY(6%) scale(1.08); }
 .campaign-stage-edge { position: absolute; left: -5%; top: -10%; height: 78%; max-width: 20%; }
 .campaign-stage-content { position: relative; display: flex; align-items: center; justify-content: center; flex: 1; min-height: 0; width: 100%; padding: 16px 10% 108px; }
 .campaign-scene-pal { position: absolute; pointer-events: none; width: auto; aspect-ratio: .7; height: 98px; filter: drop-shadow(0 5px 2px var(--rounded-ui-shadow)); }
@@ -24,7 +29,7 @@
 .campaign-motor-hint { position: absolute; bottom: 5px; left: 15%; right: 15%; margin: 0; padding: 3px 8px; text-align: center; border-radius: 8px; font-size: 13px; font-weight: 800; color: var(--rounded-ui-ink); background: var(--rounded-fff9eae8); }
 .campaign-carrier, .campaign-aim-tool { position: absolute !important; left: 20%; bottom: 30px; width: 100px; height: 72px; z-index: 4; }
 .rounded-activity.rounded-activity .campaign-carrier { flex-direction: column; gap: 2px; background: var(--rounded-fff9eae0); border-radius: 20px; font-size: 12px; padding: 3px; touch-action: none; }
-.campaign-carrier .campaign-stage-prop { max-height: 40px; width: 75px; }
+.campaign-carrier .campaign-stage-prop { max-height: 46px; width: 75px; }
 .campaign-carrier[aria-pressed=true] { border-color: var(--rounded-ui-selected); transform: translateY(-6px); }
 .campaign-aim-tool { height: 85px; pointer-events: none; }
 .campaign-nozzle { position: absolute; top: 22%; left: 55%; width: 45%; height: 12px; border-radius: 8px; background: var(--rounded-ui-edge); transform-origin: left center; }
@@ -44,7 +49,7 @@
 .campaign-playfield[data-play-action=hop] .rounded-choice-pair:nth-child(even) { transform: translateY(20px); }
 .rounded-activity.rounded-activity .campaign-playfield[data-play-action=hop] .rounded-physical-choice { background: var(--campaign-scene-stepping-stone-image) center/100% 100% no-repeat; border: 0; box-shadow: none; min-height: 98px; padding: 20px; }
 .campaign-playfield[data-layout='1'][data-play-action=hop] .rounded-choice-pair:nth-child(even) { transform: translateY(-16px); }
-.rounded-activity.rounded-activity .campaign-playfield[data-play-action=aim] .rounded-physical-choice { border-radius: 50%; background: var(--campaign-scene-bubble-image) center/100% 100% no-repeat; border: 0; box-shadow: none; width: 132px; height: 132px; min-height: 132px; margin: auto; padding: 18px; }
+.rounded-activity.rounded-activity .campaign-playfield[data-play-action=aim] .rounded-physical-choice { border-radius: 50%; background: var(--campaign-scene-bubble-image) center/100% 100% no-repeat, var(--rounded-fff9eae8); border: 2px solid var(--rounded-ui-edge); box-shadow: 0 4px 0 var(--rounded-ui-shadow); width: 132px; height: 132px; min-height: 132px; margin: auto; padding: 18px; }
 .campaign-playfield[data-play-action=aim] .rounded-choice-pair:nth-child(even) { transform: translateY(-18px); }
 .campaign-playfield[data-play-action=aim] .rounded-physical-choice.is-settled { animation: campaign-pop .55s ease; }
 .campaign-playfield[data-play-action=climb] .rounded-choice-pair:nth-child(2) { transform: translateY(-18px); }
@@ -87,7 +92,7 @@
   .rounded-activity.rounded-activity .campaign-playfield[data-play-action=hop] .rounded-physical-choice { min-height: 70px; padding: 10px; }
   .campaign-playfield .rounded-physical-choice > .rounded-prop-art, .campaign-playfield .rounded-physical-choice .rounded-prop-figure > .rounded-prop-art { height: 96px; }
   .campaign-playfield .rounded-current-object { height: 52px; }
-  .campaign-playfield .rounded-current-object img { height: 52px; width: 56px; }
+  .campaign-playfield .rounded-current-object img { height: 64px; width: 72px; }
   .campaign-playfield .rounded-assembly { gap: 12px; }
   .campaign-playfield[data-play-action=build] .rounded-word-slot { min-height: 42px; }
   .campaign-playfield .rounded-teaching-card img { height: 68px; width: 86px; }

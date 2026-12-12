@@ -98,4 +98,26 @@ test('resume is learner-scoped and participates in reset and privacy cleanup', t
   assert.ok(localLearnerDataKeysForStudent('one').includes(letterPracticeSessionKey('one')));
   saveLetterPracticeSession('one','A',null);
   assert.equal(loadLetterPracticeSession('one','A'),null);
+  const unsupported = JSON.stringify({A:{...session, version:LETTER_PRACTICE_VERSION, reviewSchedule:3}});
+  values.set(letterPracticeSessionKey('one'),unsupported);
+  assert.equal(loadLetterPracticeSession('one','A').recoveryIssue,'unsupported_version');
+  assert.equal(saveLetterPracticeSession('one','A',null),false);
+  assert.equal(values.get(letterPracticeSessionKey('one')),unsupported);
+});
+
+test('a mixed visit teaches and revisits all four skills without changing older saved decks', () => {
+  const args = {letter:'T',round:5,step:2,seed:'review',reviewLetters:['A','M']};
+  const old = buildLetterPracticeQuestions({...args,reviewSchedule:1});
+  assert.equal(old.map(it=>it.targetLetter+':'+it.answer+':'+it.options.map(v=>v.id).join('-')).join(','),
+    'T:tiger:yo-yo-tiger-whale,A:a:e-a-t,T:T:J-T-P,M:m:m-n-d,T:tiger:tiger-tent-yo-yo,A:a:v-l-a,T:T:B-T-V,M:m:y-z-m,T:tiger:tent-umbrella-tiger,A:a:i-b-a,T:T:T-F-J,M:m:g-m-b');
+  for (const letter of getAllLetters()) for (const [round,step] of [[4,3],[5,2],[5,3]]) {
+    const deck=buildLetterPracticeQuestions({...args,letter,round,step,reviewLetters:getAllLetters()});
+    for (const mode of ['letter-sound','picture-word','word-letter','letter-pair']) {
+      const targets=deck.filter(row=>row.mode===mode).map(row=>row.targetLetter);
+      assert.ok(targets.includes(letter));
+      assert.ok(targets.some(value=>value!==letter));
+    }
+    const pictures=deck.filter(row=>row.mode==='picture-word'&&row.targetLetter===letter);
+    assert.equal(new Set(pictures.map(q=>q.answer)).size, pictures.length);
+  }
 });

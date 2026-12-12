@@ -917,21 +917,6 @@
       "reviewEvidence": "source-art/world-discovery/cohorts/21-30/narration-review.json"
     },
     {
-      "bookId": "world-discovery-d-29",
-      "pageNumber": 8,
-      "pageText": "Kit counts his savings: two, four, six. Now the saved amount matches the ball's price.",
-      "word": "ball's",
-      "pronunciation": "bɔlz",
-      "pronunciationEncoding": "PHONETIC_ENCODING_IPA",
-      "voiceName": "en-US-Chirp3-HD-Leda",
-      "audioPath": "/audio/production/en-US/isolated_word/ball-s-nf50-ed8288850f.mp3",
-      "audioSha256": "ed8288850fe185cd5a2ecc0c19baf058a3b281f2b54810127f2f88dc61771505",
-      "status": "reviewed",
-      "reviewedAt": "2026-11-09",
-      "reviewNote": "Exact-context Leda pronunciation/clarity repair. Full decoded signal, unprompted speech screens, any spelling-only disposition and original synthesis payload retained in cohort narration evidence. Automated evidence, not human listening.",
-      "reviewEvidence": "source-art/world-discovery/cohorts/21-30/narration-review.json"
-    },
-    {
       "bookId": "world-discovery-d-30",
       "pageNumber": 8,
       "pageText": "Different satellites use different orbits. Some travel close to Earth, while others travel much farther away.",

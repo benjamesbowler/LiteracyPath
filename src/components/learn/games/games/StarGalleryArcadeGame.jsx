@@ -248,15 +248,16 @@ function makeCollectibleTexture(label, theme) {
   let size = 230;
   const font = () => { ctx.font = `800 ${size}px Nunito, Trebuchet MS, sans-serif`; };
   font(); let metrics = ctx.measureText(text);
-  // Printed punctuation gets the same actual symbol height as letters. A
-  // period should remain visible as a mark, without a giant empty paper card.
-  if (/^[.,!?;:'"-]$/.test(text)) {
-    const inkHeight = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent;
-    if (inkHeight > 0) size *= 190 / inkHeight;
-    font(); metrics = ctx.measureText(text);
+  // Size a sentence mark against the same question-mark baseline. Scaling
+  // a full stop to cap height turns the punctuation into a large disc.
+  const punctuation = /^[.!?]$/.test(text);
+  if (punctuation) {
+    const cap=ctx.measureText('?').actualBoundingBoxAscent;
+    if(cap>0) size*=202/cap;
+    font(); metrics=ctx.measureText(text);
   }
   const left = metrics.actualBoundingBoxLeft, right = metrics.actualBoundingBoxRight;
-  canvas.width = Math.ceil(Math.max(256, left + right + 140));
+  canvas.width = punctuation ? 384 : Math.ceil(Math.max(256, left + right + 140));
   font(); metrics = ctx.measureText(text);
   const paper = ctx.createLinearGradient(0, 20, 0, 360);
   paper.addColorStop(0, "#fffcee"); paper.addColorStop(1, "#e8d7a5");
@@ -267,13 +268,13 @@ function makeCollectibleTexture(label, theme) {
   for (const x of [36, canvas.width - 36]) for (const y of [50, 310]) {
     ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
   }
-  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = "#223a2d";
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = "#18263e";
   ctx.fillText(text, (canvas.width - left - right) / 2 + left,
-    192 + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2);
+    punctuation ? 278 : 192 + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace; texture.needsUpdate = true;
   texture.userData.plaque = { aspect: canvas.width / canvas.height,
-    glyphFraction: (metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent) / canvas.height };
+    glyphFraction: (punctuation ? 202 : metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent) / canvas.height };
   return texture;
 }
 
@@ -1305,6 +1306,11 @@ function createStarGalleryEngine(mount, options) {
 
   function currentPrompt() {
     const repair = repairForState(state);
+    if (repair?.category === 'punctuation' && !state.gateLocked) {
+      // Keep the authored intent. "Stop" can take several marks without
+      // knowing whether the writer means a calm command or an exclamation.
+      return `${repair.prompt}. Pick a mark before you drive.`;
+    }
     return repair ? `${repair.prompt}` : "Hit the word that completes it";
   }
 

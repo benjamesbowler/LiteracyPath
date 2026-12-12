@@ -89,3 +89,20 @@ export function initialGroupDraft(seed) {
     activity: teachingExample(skillId, group.itemKey)?.activity || group.suggestedActivity || ""
   };
 }
+
+// Labels are private to the planner. Use the current class roster, including
+// pupils outside the selected group, so a change of selection cannot renumber them.
+export function groupRosterLabels(rows = []) {
+  const groups = new Map();
+  for (const row of rows) {
+    const key = String(row.name || "").trim().normalize("NFKC").toLowerCase();
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(row);
+  }
+  const labels = new Map();
+  for (const group of groups.values()) {
+    group.sort((a, b) => String(a.id).localeCompare(String(b.id), "en"));
+    group.forEach(({id,name}, index) => labels.set(id, group.length > 1 ? String(name || "Student").trim() + " (" + (index + 1) + ")" : name));
+  }
+  return labels;
+}

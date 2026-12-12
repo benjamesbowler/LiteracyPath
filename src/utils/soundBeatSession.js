@@ -1,3 +1,4 @@
+import { isSoundBeatAssembly } from './soundBeatAssembly.js';
 import { SOUND_BEAT_CONTENT_VERSION } from '../data/arcadeContentVersions.js';
 import { loadLearnGamesProgress, saveLearnGamesProgress } from './learnGamesProgress.js';
 
@@ -47,6 +48,14 @@ export function validateSoundBeatSession(value, { seed, stage, journeyIndex = 0,
     || value.supportReasons.some(reason => typeof reason !== 'string' || reason.length > 100)) return null;
   const evidence = value.evidence;
   if (!evidence || ['firstResponses', 'assistedRetries', 'acceptedResponses', 'completions', 'audioReceipts'].some(key => !Array.isArray(evidence[key]) || evidence[key].length > 5000)) return null;
+  // Sessions saved before the untimed turn have no assemblies. Never
+  // manufacture completed sequences when restoring those sessions.
+  if (value.assembly && (value.taskIndex !== ladder[stage].items.length - 1 ||
+      !isSoundBeatAssembly(value.assembly, current, stage, seed, false))) return null;
+  if (evidence.assemblies !== undefined && (!Array.isArray(evidence.assemblies) ||
+      evidence.assemblies.length > stage || new Set(evidence.assemblies.map(row => row?.stage)).size !== evidence.assemblies.length ||
+      !evidence.assemblies.every(row => integer(row?.stage, stage - 1) &&
+        isSoundBeatAssembly(row, ladder[row.stage].items.at(-1), row.stage, seed, true)))) return null;
   const itemFor = row => ladder[row?.stage]?.items[row?.task];
   const notFuture = row => row.stage < stage || (row.stage === stage && row.task <= value.taskIndex);
   const validRow = row => {

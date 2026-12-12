@@ -69,12 +69,25 @@
   .rally-pals-game[data-phase="rally"] .rally-pals-cue,.rally-pals-game[data-phase="point"] .rally-pals-cue{top:156px}
   /* Equal choices stay at the outer edge throughout play, leaving both
      actors visible and a full gap before the physical shot controls. */
+  .rally-pals-game[data-phase] .rally-pals-cue {top:150px;padding:4px;gap:5px}
+  .rally-pals-game[data-phase] .rally-pals-cue-copy > span:first-of-type {display:none}
   .rally-pals-game[data-phase] .rally-pals-lanes{top:242px;left:auto;right:12px;bottom:auto;width:56px;min-width:0;grid-template-columns:56px;gap:8px}
   .rally-pals-game[data-phase] .rally-pals-lanes button{width:56px;height:56px;min-width:56px;min-height:56px;font-size:22px}
   .rally-pals-game[data-phase] .rally-pals-feedback{left:10px;right:80px;bottom:136px;font-size:11px;padding:4px 8px}
 }
 @container (max-height:420px) and (min-width:521px){
   .rally-pals-topline{top:76px}
-  .rally-pals-cue{top:144px;max-width:47%}
-  .rally-pals-lanes{top:146px}
+  .rally-pals-cue{top:6px;left:118px;width:calc(100% - 322px);max-width:348px;padding:3px 6px}
+  .rally-pals-cue-copy{flex:1}
+  .rally-pals-cue-copy>span:first-of-type{display:none}
+  .rally-pals-game .rally-pals-lanes{top:119px;right:10px;max-width:200px}
+  .rally-pals-topline{align-items:flex-start}
+}
+
+.rally-tools-host { grid-column:1 / -1; }
+.rally-pals-menu { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.lg-game-player[data-authored-art] .lg-physical-tools .rally-pals-menu button { width:100%; font-size:13px; flex-direction:column; }
+.lg-game-player[data-authored-art] .lg-physical-tools .rally-pals-menu button[aria-pressed=true] { background:#dbeafe; border-color:#334e9e; }
+@container (max-height:420px) and (min-width:521px) {
+  .rally-pals-game .rally-pals-court-label { max-height:56px; }
 }

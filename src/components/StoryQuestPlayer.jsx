@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowBendDownRight, BookOpen, Ear, Eye, Footprints, HandHeart, HandTap, Hourglass, Signpost, Sparkle } from "@phosphor-icons/react";
 import { preloadMediaSet } from "../utils/preloadMedia.js";
 import { resolveStoryQuestResume } from "../utils/storyQuestProgress.js";
-import { encodeStoryQuestCheckpoint, isStoryQuestEnding, storyQuestEndingIds, storyQuestReplayFork } from "../utils/storyQuestRoutes.js";
+import { encodeStoryQuestCheckpoint, isStoryQuestEnding, storyQuestEndingIds, storyQuestPrintedTargets, storyQuestReplayOption } from "../utils/storyQuestRoutes.js";
 import { getLedaInstructionAudioPath } from "../data/ledaProductionAudio.js";
 import { getStoryQuestLedaAudioPath, getStoryQuestPageAudioUrl } from "../data/storyQuestLedaAudio.js";
 import {
@@ -245,9 +245,10 @@ export function StoryQuestPlayer({
     return endingPages.filter(page => saved.has(page.id)).map(page => page.id);
   }, [endingPages, initialProgress, sessionEndings]);
   const savedScenes = Array.isArray(initialProgress.exploredPageIds) ? initialProgress.exploredPageIds : [];
-  const replayFork = isComplete
-    ? storyQuestReplayFork([...history, currentPageId], foundEndingIds, [...savedScenes, ...sessionScenes], pageById)
-    : -1;
+  const replayOption = isComplete
+    ? storyQuestReplayOption([...history, currentPageId], foundEndingIds, [...savedScenes, ...sessionScenes], pageById)
+    : null;
+  const replayFork = replayOption?.index ?? -1;
   const visitedPageIds = useMemo(() => new Set([...history, currentPageId].filter(Boolean)), [currentPageId, history]);
   const initialWordSignature = (Array.isArray(initialProgress?.wordsFound)
     ? initialProgress.wordsFound
@@ -256,22 +257,9 @@ export function StoryQuestPlayer({
     .filter(Boolean)
     .sort()
     .join("\u0000");
-  const foundWords = useMemo(() => {
-    const targetWords = new Set((quest?.targetWords || []).map(word => word.toLowerCase()));
-    return Array.from(new Set(
-      [
-        ...(initialWordSignature ? initialWordSignature.split("\u0000") : []),
-        ...(quest?.pages || [])
-          .filter(page => visitedPageIds.has(page.id))
-          .flatMap(page => {
-            const printedWords = new Set((page.text || []).join(" ").toLowerCase().match(/[a-z]+(?:['’][a-z]+)*/g) || []);
-            return (page.skillTags || []).filter(tag => printedWords.has(String(tag).toLowerCase()));
-          })
-      ]
-        .map(tag => String(tag).toLowerCase())
-        .filter(tag => targetWords.has(tag))
-    ));
-  }, [initialWordSignature, quest, visitedPageIds]);
+  const foundWords = useMemo(() => storyQuestPrintedTargets(
+    quest, visitedPageIds, initialWordSignature ? initialWordSignature.split("\u0000") : []
+  ), [initialWordSignature, quest, visitedPageIds]);
   const progressSnapshot = useMemo(() => {
     const checkpoint = {
       contentRevision: quest?.contentRevision || "",
@@ -553,6 +541,7 @@ export function StoryQuestPlayer({
   const endingAudio = isComplete ? [
     storyQuestEndingText(currentPage),
     replayFork >= 0 && "Try another path",
+    replayOption?.label,
     "Read again",
     onExit && "Choose a story",
     endingCountText
@@ -639,7 +628,7 @@ export function StoryQuestPlayer({
                 </div>
                 {replayFork >= 0 && (
                   <button className="story-quest-choice-button story-quest-replay" type="button" onClick={tryAnotherPath}>
-                    <Signpost size={24} weight="duotone" aria-hidden="true" /> Try another path
+                    <Signpost size={24} weight="duotone" aria-hidden="true" /> Try another path · {replayOption.label}
                   </button>
                 )}
                 <div className="story-quest-choice-grid">

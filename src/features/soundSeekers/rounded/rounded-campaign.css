@@ -249,6 +249,7 @@
   line-height: 1.25;
 }
 
+.rc-repaired-kind { display: inline-block; width: 38px; height: 32px; vertical-align: middle; background: center / contain no-repeat; }
 .rc-repair-receipt > p { margin: 0; }
 .rc-repair-receipt > p > span { margin-right: 2px; }
 .rc-repair-receipt > button { padding-inline: 8px; box-shadow: none; }

@@ -1,3 +1,4 @@
+import { unfinishedAdventureVisit } from "../../src/policy/adventureContinuation.js";
 // THE SOUND TRAIL AND THE ADVENTURE MAP — phase C of the 2026-07-29 redesign.
 //
 // What these tests defend, in order of how badly it hurts when it breaks:
@@ -482,9 +483,14 @@ test("neither screen culls the mode it fronts", () => {
   // showing a second map of the same journey.
   assert.match(questSource, /initialCycleId = ""/);
   assert.match(questSource, /useState\(savedLearning\?\.cycleId \|\| initialCycleId \|\| null\)/);
-  assert.match(questSource, /!initialCycleId \|\| progress\.learningCheckpoint\.cycleId === initialCycleId/);
-  assert.match(questSource, /!lockedCycleId \|\| progress\.learningCheckpoint\.cycleId === lockedCycleId/);
-  assert.match(questSource, /!progress\.learningCheckpoint\?\.closed/);
+  assert.match(questSource, /unfinishedAdventureVisit\(progress\.learningCheckpoint, lockedCycleId \|\| initialCycleId\)/);
+  const saved = {schemaVersion: 1, cycleId: "cycle-3", stationId: "letters", roundIndex: 2};
+  assert.equal(unfinishedAdventureVisit(saved, ""), saved);
+  assert.equal(unfinishedAdventureVisit(saved, "cycle-3"), saved);
+  assert.equal(unfinishedAdventureVisit(saved, "cycle-2"), null);
+  assert.equal(unfinishedAdventureVisit({...saved, closed:true}, "cycle-3"), null);
+  const assigned = {...saved, cycleId:"cycle-2", stationId:"sounds"};
+  assert.equal(unfinishedAdventureVisit({...saved, pausedVisits:{"cycle-2:sounds":assigned}}, "cycle-2"), assigned);
 });
 
 test("nothing a child taps is under the 44px floor", () => {

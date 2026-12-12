@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LITERACY_MOCK_SHORT_ITEM_COUNTS } from '../../policy/literacyMockQuestionLimit.js';
-import { LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_ADAPTIVE_VERSION, LITERACY_MOCK_BALANCED_VERSION, LITERACY_MOCK_CONTINUOUS_ROUTING } from '../../policy/literacyMockVersions.js';
+import { LITERACY_MOCK_AREA_PACED_VERSION, LITERACY_MOCK_PACED_VERSION, LITERACY_MOCK_ADAPTIVE_VERSION, LITERACY_MOCK_BALANCED_VERSION, LITERACY_MOCK_CONTINUOUS_ROUTING } from '../../policy/literacyMockVersions.js';
 import { prepareLiteracyMockSession, controlLiteracyMockSession, listLiteracyMockHistoryPage, getLiteracyMockReport, getAvailableLiteracyMockVersion, resolveLiteracyMockSupport, prepareLiteracyMockFreshCheck, prepareLiteracyMockEntryCheck, requireLiteracyMockSuccess } from "../../data/literacyMockSessionCore.js";
 import { getLiteracyMockTeacherStatus } from "../../data/literacyMockTeacherStatus.js";
 import { buildLiteracyMockReport, literacyMockStudentName, literacyMockControlError } from "../../utils/literacyMockReport.js";
@@ -249,7 +249,9 @@ function TeacherLiteracyMockPanelBody({ client, teacherId, classId, className, s
       } else {
         setSessionId(result.session.id); setPhase("prepare"); setSetupOpen(false);
         onSessionPrepared?.(result);
-        const routing = args.contentVersion === LITERACY_MOCK_PACED_VERSION
+        const routing = args.contentVersion === LITERACY_MOCK_AREA_PACED_VERSION
+          ? "The test starts at Starter. After two independent misses in an area, it checks that area again at the same step or an easier one when possible."
+          : args.contentVersion === LITERACY_MOCK_PACED_VERSION
           ? "The test starts at Starter and adjusts gradually across areas using independent answers."
           : args.routingPolicy === LITERACY_MOCK_CONTINUOUS_ROUTING
           ? "The test starts at Starter and adjusts across areas with each independent answer."

@@ -1,3 +1,4 @@
+import { discoveryTitle } from "../../utils/guidedReading/discoveryTitle.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { startReadingSession, readingSessionMediaUrls } from "../../data/readingSession.js";
 import { warmQuestOfflineAssets } from "../../utils/offlineShell.js";
@@ -44,7 +45,7 @@ function ReadingSessionSetupBody({
   const [mode, setMode] = useState("");
   const [cursor, setCursor] = useState(initialBookId);
   const choices = useMemo(() => books.map(book => ({
-    book, key: titleKey(book.title),
+    book, key: titleKey(discoveryTitle(book)),
     level: getPublicBookMetadata(book).levelLabel,
     mode: guidedReadingModeLabel(book.readingMode)
   })), [books]);
@@ -159,7 +160,7 @@ function ReadingSessionSetupBody({
 
         <TeacherSessionFrame phase="prepare" protocol="reading" audience={`${selectedStudents.length} selected ${selectedStudents.length === 1 ? "student" : "students"}`} students={selectedStudents}>
         <TeacherFunnelStep
-          answer={selectedBook ? `${selectedBook.title} · ${getPublicBookMetadata(selectedBook).levelLabel} · ${guidedReadingBookModeLabel(selectedBook)}` : ""}
+          answer={selectedBook ? `${discoveryTitle(selectedBook)} · ${getPublicBookMetadata(selectedBook).levelLabel} · ${guidedReadingBookModeLabel(selectedBook)}` : ""}
           number="1"
           onChange={() => setStep(1)}
           open={step === 1}
@@ -194,13 +195,13 @@ function ReadingSessionSetupBody({
                 onClick={() => { setBookId(book.id); setCursor(book.id); }}
                 type="button"
               >
-                <strong>{book.title}</strong>
+                <strong>{discoveryTitle(book)}</strong>
                 <span>{getPublicBookMetadata(book).levelLabel} · {guidedReadingBookModeLabel(book)} · {book.pages.length} pages</span>
               </button>
             ))}
           </div>
           <div className="reading-session-selection">
-            <strong aria-live="polite">{selectedBook ? `Selected · ${selectedBook.title}` : "Choose one book"}</strong>
+            <strong aria-live="polite">{selectedBook ? `Selected · ${discoveryTitle(selectedBook)}` : "Choose one book"}</strong>
             <button className="lp-button lp-button-primary" disabled={!selectedBook}
               onClick={() => setStep(2)} type="button">Continue</button>
           </div>

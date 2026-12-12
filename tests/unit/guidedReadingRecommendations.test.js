@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { TEACHER_COPY } from "../../src/copy/teacherCopy.js";
 import { guidedReadingBooks } from "../../src/data/guidedReadingBooks.js";
-import { recommendBooksForStudent } from "../../src/utils/guidedReading/recommendBooksForStudent.js";
+import { prepareReadingRecommendationCatalogue, recommendBooksForStudent } from "../../src/utils/guidedReading/recommendBooksForStudent.js";
 import { getRuntimeGuidedReadingBooks } from "../../src/utils/guidedReading/runtimeBooks.js";
 import { getBookTextAnalysis, APP_READING_LEVELS } from "../../src/utils/guidedReading/bookTextAnalysis.js";
 import { readingRecommendationReason, readingRecommendationSummary } from "../../src/utils/guidedReading/recommendationExplanation.js";
@@ -116,7 +116,7 @@ test("remapped books use the same reviewed app band in selection, badge and reas
   const books = getRuntimeGuidedReadingBooks();
   const remapped = books.find(book => book.level === "B" && getBookTextAnalysis(book).appReadingLevel === "D");
   assert.ok(remapped);
-  const recommendations = recommendBooksForStudent({ books, readingHistory: { [remapped.id]: { lastReadAt: "2026-10-12T10:00:00Z" } } });
+  const recommendations = recommendBooksForStudent({ books, readingHistory: { [remapped.id]: { lastReadAt: "2026-10-12T10:00:00Z", completedPages: 2 } } });
   assert.ok(recommendations.length > 0);
   for (const item of recommendations) {
     assert.equal(item.readingLevel, "D");
@@ -144,4 +144,58 @@ test("stale or unreviewed text cannot gain a recommendation from its old instruc
   const book = getRuntimeGuidedReadingBooks()[0];
   assert.deepEqual(recommendBooksForStudent({ books: [{ ...book, title: `${book.title} changed` }] }), []);
   assert.deepEqual(recommendBooksForStudent({ books: [{ ...book, id: "unreviewed" }] }), []);
+});
+
+test("a new start or one automatic page visit keeps Continue separate from placement", () => {
+  const catalogue = prepareReadingRecommendationCatalogue(getRuntimeGuidedReadingBooks());
+  const earlier = catalogue.find(book => book.title === "A Cat on a Mat");
+  const later = catalogue.find(book => book.title === "How a Lock Lifts a Boat");
+  const readingHistory = {
+    [earlier.id]: { lastReadAt: "2026-12-01T09:00:00Z", completedPages: 2 },
+    [later.id]: { firstReadAt: "2026-12-02T09:00:00Z", completedPages: 1 }
+  };
+  const [first] = recommendBooksForStudent({ catalogue, readingHistory });
+  assert.equal(first.readingLevel, "B");
+  assert.equal(first.referenceBookTitle, earlier.title);
+  const [explicit] = recommendBooksForStudent({ catalogue, readingHistory, studentProgress: { appReadingLevel: "E" } });
+  assert.equal(explicit.readingLevel, "E");
+  readingHistory[earlier.id] = { updatedAt: "2026-12-01T09:00:00Z" };
+  assert.equal(recommendBooksForStudent({ catalogue, readingHistory })[0].readingLevelSource, "starting-text");
+});
+
+test("cycle practice comes before later lessons, with examples from this book and no mastery claim", () => {
+  const catalogue = prepareReadingRecommendationCatalogue(getRuntimeGuidedReadingBooks());
+  const studentProgress = { appReadingLevel: "A", currentSkillId: "high-frequency-words", elPlacement: { anchorCycle: 6 } };
+  const choices = recommendBooksForStudent({ catalogue, studentProgress });
+  const [first] = choices;
+  assert.equal(first.book.title, "In and On");
+  assert.equal(first.readingPurpose.id, "supported");
+  assert.equal(first.cyclePractice, true);
+  assert.equal(first.practiceWords.length, 2);
+  assert.match(readingRecommendationReason(first).shortReason, /Cycle 6/);
+  assert.ok(choices.some(item => item.readingPurpose.prerequisiteCycle > 6));
+  for (const item of choices.filter(row => row.readingPurpose.prerequisiteCycle > 6)) {
+    assert.equal(item.cyclePractice, false);
+    assert.deepEqual(item.matchedNeeds, []);
+  }
+  assert.ok(recommendBooksForStudent({ catalogue }).every(item => !item.cyclePractice));
+});
+
+test("a specific digraph only matches a reviewed unit in actual page words", () => {
+  const catalogue = prepareReadingRecommendationCatalogue(getRuntimeGuidedReadingBooks());
+  const choices = recommendBooksForStudent({ catalogue, studentProgress: {
+    appReadingLevel: "B", unmasteredPatterns: ["digraph-sh"], elAnchorCycle: 24
+  } });
+  const hits = choices.filter(item => item.matchedNeeds.includes("digraphs"));
+  assert.ok(hits.length);
+  for (const { book, practiceWords } of hits) {
+    assert.ok(practiceWords.length);
+    for (const word of practiceWords) {
+      assert.ok(book.decodableScope.wordRecords.some(row => row.word === word && row.graphemes.includes("sh")));
+      assert.ok(book.pages.some(page => page.text.toLowerCase().includes(word)));
+    }
+    if (book.decodableScope.additionalPrerequisites?.length) {
+      assert.equal(choices.find(item => item.book.id === book.id).cyclePractice, false);
+    }
+  }
 });

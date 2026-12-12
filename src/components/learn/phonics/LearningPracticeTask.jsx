@@ -30,7 +30,7 @@ function PracticeChoiceControl({ renderControl, fallback, ...props }) {
 /** Native practice adapters share an immutable response, saved cursor and bounded
  * teaching loop. Their completion callback closes ONE original curriculum slot. */
 export default function LearningPracticeTask({ id, instrument, question, expected, transfer, checkpoint, initialResponse, modelFirst = false, modelFirstReason = "previous_transfer_unresolved",
-  onCheckpoint, onComplete, onReplay, onModelReplay = onReplay, initialPlayback, explanation, paused = false, supportUsed = [], word, image, renderWorkedExample, renderChoiceControl, renderPractice, allowQuestionReview = false }) {
+  onCheckpoint, onComplete, onReplay, onModelReplay = onReplay, onResponseCue, initialPlayback, explanation, paused = false, supportUsed = [], word, image, renderWorkedExample, renderChoiceControl, renderPractice, allowQuestionReview = false }) {
   const [recoveryIssue] = useState(() => checkpoint?.episode ? learningResponseRecoveryIssue(checkpoint.episode) || (checkpoint.episode.id !== id ? "content_changed" : "") : "");
   const [saved, setSaved] = useState(() => {
     if (!recoveryIssue && checkpoint?.episode?.id === id) {
@@ -63,7 +63,7 @@ export default function LearningPracticeTask({ id, instrument, question, expecte
   useLayoutEffect(() => { if (!recoveryIssue) persist(owner.current); }, [persist, recoveryIssue]);
   const replay = useCallback(async model => {
     const ticket = ++voice.current, snapshot = owner.current, task = snapshot.episode.question;
-    persist({ ...snapshot, delivery: "pending" });
+    persist({ ...snapshot, delivery: "pending", ...(snapshot.feedbackDelivery === "pending" ? { feedbackDelivery: "interrupted" } : {}) });
     const media = (model ? callbacks.current.onModelReplay : callbacks.current.onReplay)?.(task);
     playback.current = media; const result = await media;
     if (ticket !== voice.current || owner.current.episode.question.id !== task.id) return result;
@@ -91,7 +91,8 @@ export default function LearningPracticeTask({ id, instrument, question, expecte
   }, [paused]);
   useEffect(() => {
     if (!recoveryIssue && episode.phase === "complete" && !saveFailed && !closed.current) {
-      const ok = callbacks.current.onComplete(episode) !== false; closed.current = ok; if (!ok) setSaveFailed(true);
+      const ok = callbacks.current.onComplete(owner.current.feedbackDelivery
+        ? { ...episode, feedbackDelivery: owner.current.feedbackDelivery } : episode) !== false; closed.current = ok; if (!ok) setSaveFailed(true);
     }
   }, [episode.phase, episode, saveFailed, recoveryIssue]);
   useEffect(() => {
@@ -115,15 +116,26 @@ export default function LearningPracticeTask({ id, instrument, question, expecte
       persist({ ...current, episode: commitLearningResponse(current.episode, { selected, correct: false, supported: true, supportUsed,
         media: { targetDelivery: current.delivery } }), draft: current.draft, encodingMistakes: (current.encodingMistakes || 0) + 1 }); return;
     }
-    persist({ ...current, episode: commitLearningResponse(current.episode, { selected, correct, supported: true,
+    const committed = commitLearningResponse(current.episode, { selected, correct, supported: true,
       supportUsed: current.episode.role === "transfer" ? [...supportUsed, "after_teaching"] : supportUsed,
-      media: { targetDelivery: current.delivery } }), draft: selected });
+      media: { targetDelivery: current.delivery } });
+    if (correct && onResponseCue) {
+      // Freeze the response first. A later replay can take the voice, but
+      // must never replace that first delivery or start the next word early.
+      const ticket = ++voice.current;
+      persist({ ...current, episode: committed, draft: selected, feedbackDelivery: "pending" });
+      const result = onResponseCue(current.episode.question, () => ticket === voice.current);
+      playback.current = result.then(({ audioDelivery }) => {
+        if (ticket === voice.current) persist({ ...owner.current, feedbackDelivery: audioDelivery });
+      });
+    } else persist({ ...current, episode: committed, draft: selected });
   }
   const task = episode.question, answers = Array.isArray(episode.expected) ? episode.expected : [episode.expected];
   const options = task.answerOptions || task.options || task.choices || task.letterTiles || [];
   const teaching = ["teaching", "finish_teaching"].includes(episode.phase);
   const encoding = concealsTarget(task, instrument);
-  const encodingHint = encoding ? phonicsTargetHint(task.target || task.word, saved.encodingMistakes || 0) : "";
+  const encodingHint = encoding && task.baseWord && saved.encodingMistakes > 1 ? task.letter : encoding ? phonicsTargetHint(task.target || task.word, saved.encodingMistakes || 0) : "";
+  const cvcEncoding = ["cvc_scaffolded_build", "cvc_word_magic"].includes(instrument);
   const reviewing = teaching && allowQuestionReview && questionReview;
   if (recoveryIssue) return <section role="alert" data-learning-recovery={recoveryIssue}><h2>Your saved practice is kept safe.</h2><p>This version cannot open that saved question. Ask a grown-up to update the app, then carry on.</p></section>;
   if (renderPractice && !saveFailed) return <section className="learning-scene-owner" data-sibling-learning-task={instrument} data-learning-episode={episode.id} data-learning-phase={episode.phase} data-practice-question={task.id} data-audio-delivery={saved.delivery}>
@@ -131,7 +143,7 @@ export default function LearningPracticeTask({ id, instrument, question, expecte
       presentation={saved.presentation || {}} onPresentationChange={next => {
         if (!paused && !saveFailed && !['receipt', 'complete'].includes(owner.current.episode.phase)) persist({ ...owner.current, presentation: next });
       }}
-      response={episode.responses.at(-1)} explanation={typeof explanation === "function" ? explanation(task) : explanation}
+      response={episode.responses.at(-1)} explanation={typeof explanation === "function" ? explanation(task, episode.responses.at(-1)?.selected) : explanation}
       encodingHint={encodingHint} modelValues={teaching ? answers : []} guidedCursor={teaching ? episode.guidedCursor || 0 : null}
       onReplay={() => { const played = replay(teaching); dwell.current?.waitFor(played); return played; }}
       onChoose={value => {
@@ -148,9 +160,9 @@ export default function LearningPracticeTask({ id, instrument, question, expecte
         } else choose(value);
       }} />
   </section>;
-  return <section data-sibling-learning-task={instrument} data-learning-episode={episode.id} data-learning-phase={episode.phase} data-practice-question={task.id} data-audio-delivery={saved.delivery} data-practice-mode={task.mode} data-question-review={reviewing || undefined}>
+  return <section data-sibling-learning-task={instrument} data-learning-episode={episode.id} data-learning-phase={episode.phase} data-practice-question={task.id} data-audio-delivery={saved.delivery} data-feedback-delivery={saved.feedbackDelivery} data-practice-mode={task.mode} data-question-review={reviewing || undefined}>
     {saveFailed && <div role="alert"><p>Your answer is kept here. Retry saving before continuing.</p><button type="button" disabled={paused} onClick={() => { if (!paused && !document.hidden) persist(owner.current); }}>Retry save</button></div>}
-    {teaching && !reviewing && !encoding ? <>{renderWorkedExample?.(task, episode.expected)}<LearningTeachingCard key={`${id}:${episode.phase}`} episode={episode} explanation={typeof explanation === "function" ? explanation(task) : explanation}
+    {teaching && !reviewing && !encoding ? <>{renderWorkedExample?.(task, episode.expected)}<LearningTeachingCard key={`${id}:${episode.phase}`} episode={episode} explanation={typeof explanation === "function" ? explanation(task, episode.responses.at(-1)?.selected) : explanation}
       word={task.word || task.targetWord?.word || word} image={task.image || task.targetWord?.image || image} passage={task.passage || task.sentence}
       disabled={paused || saveFailed} onReplay={() => replay(true)}
       onGuidedStep={index => {
@@ -163,14 +175,14 @@ export default function LearningPracticeTask({ id, instrument, question, expecte
       onGuided={selected => persist(guidedSnapshot(owner.current, recordLearningGuidedAction(owner.current.episode, selected)))} /></>
       : <div className="learning-teaching-card">
         <p className={`learning-teaching-kicker ${!reviewing && episode.role !== "transfer" ? "is-first-turn" : ""}`}>{reviewing ? "Your saved answer" : episode.role === "transfer" ? "Try a new one" : "Your turn"}</p>
-        <h2>{encoding ? task.baseWord ? `Change a letter in ${task.baseWord}.` : Array.isArray(episode.expected) ? "Build the word you hear." : "Find the word you hear." : task.prompt || task.instruction || "Choose the answer"}</h2>
+        <h2>{teaching && cvcEncoding ? task.baseWord ? `Change the first sound in ${task.baseWord}.` : `Find sound ${saved.draft.length + 1}. Keep the rest.` : encoding ? task.baseWord ? `Change a letter in ${task.baseWord}.` : Array.isArray(episode.expected) ? "Build the word you hear." : "Find the word you hear." : task.prompt || task.instruction || "Choose the answer"}</h2>
         <div className="learning-practice-stimulus">
         {(!task.hideStimulusModel || saved.delivery === "unavailable") && (task.image || task.targetWord?.image || image) && <img className="learning-teaching-picture" src={withRepairedImageVersion(task.image || task.targetWord?.image || image)} alt={encoding ? "Word picture. Listen for its name." : task.word || task.targetWord?.word || word || "Question picture"} />}
         {!encoding && (!task.hideStimulusModel || saved.delivery === "unavailable") && (task.sentence || task.passage || task.display || task.targetDisplay) && <p className="learning-teaching-passage">{task.sentence || task.passage || task.display || task.targetDisplay}</p>}
         {encoding && task.baseWord && <p className="learning-teaching-passage">{task.baseWord}</p>}
         {encodingHint && <p className="phonics-target-hint" role="status">Hint: <strong data-phonics-hint="">{encodingHint}</strong></p>}
         </div>
-        {onReplay && <button type="button" className="learning-teaching-replay" aria-label="Listen again" onClick={() => { const playback = replay(false); dwell.current?.waitFor(playback); }} disabled={paused}>
+        {onReplay && <button type="button" className="learning-teaching-replay" aria-label="Listen again" onClick={() => { const replaying = replay(teaching && cvcEncoding); dwell.current?.waitFor(replaying); }} disabled={paused}>
           {["letter_practice", "printed_letter_matching"].includes(instrument) && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 3a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" /></svg>}<span>Listen again</span>
         </button>}
         {Array.isArray(episode.expected) && <p aria-label="Built parts">{answers.map((part, index) => <span key={index}>{saved.draft[index] ? learningModelPart(saved.draft[index], task).label : "□"} </span>)}</p>}
@@ -182,13 +194,13 @@ export default function LearningPracticeTask({ id, instrument, question, expecte
           return renderChoiceControl ? <PracticeChoiceControl key={`${task.id}:${value}:${index}`} renderControl={renderChoiceControl} fallback={fallback}
             question={task} option={option} value={value} disabled={paused || saveFailed || episode.phase !== "answer" && !(encoding && teaching)} onChoose={() => choose(value)} /> : fallback;
         })}</div>
-        {episode.phase === "receipt" && <p role="status">{episode.responses.at(-1)?.observedCorrect ? "Correct. You found it." : encoding ? "Listen again and try another piece." : episode.responses.at(-1)?.observedCorrect === false ? "Not yet. Let's look together." : "Let's look together."}</p>}
+        {episode.phase === "receipt" && <p role="status">{episode.responses.at(-1)?.observedCorrect ? saved.feedbackDelivery === "unavailable" ? "Sound stopped. Your word is still built." : "Correct. You found it." : encoding ? saved.delivery === "unavailable" ? "Look at the picture. Try another piece." : "Listen again and try another piece." : episode.responses.at(-1)?.observedCorrect === false ? "Not yet. Let's look together." : "Let's look together."}</p>}
       </div>}
     {teaching && allowQuestionReview && <div className="learning-practice-navigation">
       <button type="button" className="learning-teaching-leave" disabled={paused} onClick={() => setQuestionReview(!reviewing)}>
         {reviewing ? "Learn together →" : "← Back to question"}
       </button>
-      <p>{reviewing ? "Your answer is saved. Let's learn, then try a new one." : "Match the example to carry on."}</p>
+      <p>{reviewing ? "Your answer is saved." : "Match the example to carry on."}</p>
     </div>}
   </section>;
 }

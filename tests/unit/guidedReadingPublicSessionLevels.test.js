@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { discoveryTitle } from "../../src/utils/guidedReading/discoveryTitle.js";
 import { parse } from "@babel/parser";
 import { getRuntimeGuidedReadingBooks } from "../../src/utils/guidedReading/runtimeBooks.js";
 
@@ -24,7 +25,7 @@ async function sourceLabels(path) {
   const dependencies = {};
   for (const declaration of ast.program.body) {
     if (declaration.type !== "ImportDeclaration"
-      || !/\/(?:guidedReadingCatalogPolicy|bookLevelMetadata)\.js$/.test(declaration.source.value)) continue;
+      || !/\/(?:guidedReadingCatalogPolicy|bookLevelMetadata|discoveryTitle)\.js$/.test(declaration.source.value)) continue;
     const module = await import(new URL(declaration.source.value, url));
     for (const specifier of declaration.specifiers) {
       dependencies[specifier.local.name] = module[specifier.imported.name];
@@ -108,4 +109,21 @@ test("live reading controls retain actual phonics prerequisites beside the publi
   const span = heading.children.find(child => child.type === "JSXElement").children
     .find(child => child.type === "JSXElement" && child.openingElement.name.name === "span");
   assert.equal(labels.text(span, book), "App level C · Decodable · after Cycle 15 + 1 blending lesson");
+});
+
+test("current books can be told apart by topic wherever teachers assign reading", async () => {
+  const books = getRuntimeGuidedReadingBooks();
+  const labels = books.map(discoveryTitle);
+  assert.equal(new Set(labels).size, books.length);
+  const titles = books.map(book => book.title);
+  for (const book of books) {
+    const repeated = titles.indexOf(book.title) !== titles.lastIndexOf(book.title);
+    if (repeated) assert.ok(discoveryTitle(book).startsWith(book.title + " · "), book.id);
+    else assert.equal(discoveryTitle(book), book.title, book.id);
+  }
+  const choice = await sourceLabels("student-sessions/StudentSessionSetup.jsx");
+  const option = choice.elements.find(node => node.openingElement.name.name === "option" && hasPageCount(node));
+  const moon = books.find(book => book.id === "level-c-nonfiction-04-the-moon");
+  assert.match(choice.text(option, moon), /The Moon · Rocks and craters/);
+  assert.equal(moon.title, "The Moon");
 });
