@@ -1,3 +1,4 @@
+import { tokenizeReadingText } from "../../src/utils/guidedReading/textMetrics.js";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
@@ -60,11 +61,24 @@ test("shared science reading never claims independent placement or advances a gr
 test("a recent shared read-aloud does not replace the graded text used for suggestions", () => {
   const library = getRuntimeGuidedReadingBooks();
   const previousBook = library.find(book => book.level === "B");
+  const completedAt = "2026-09-12T12:00:00Z";
+  const wordTexts = tokenizeReadingText(previousBook.pages[0].text);
+  const wordMarks = Object.fromEntries(wordTexts.map((_, index) => [index, "correct"]));
+  const shared = { lastReadAt: "2026-09-13T12:00:00Z", completedPages: 12 };
+  const browsing = recommendBooksForStudent({
+    books: library,
+    readingHistory: { [previousBook.id]: { lastReadAt: completedAt, completedPages: 2 }, [source.id]: shared }
+  });
+  assert.ok(browsing.length > 0);
+  assert.ok(browsing.every(item => item.readingLevelSource === "starting-text" && item.readingLevel === "A"));
   const recommendations = recommendBooksForStudent({
     books: library,
     readingHistory: {
-      [previousBook.id]: { lastReadAt: "2026-09-12T12:00:00Z", completedPages: 2 },
-      [source.id]: { lastReadAt: "2026-09-13T12:00:00Z", completedPages: 12 }
+      [previousBook.id]: {
+        lastReadAt: completedAt, completed: true, completedAt, completedPages: previousBook.pages.length,
+        pages: { 0: { wordTexts, wordMarks, updatedAt: completedAt } }
+      },
+      [source.id]: shared
     }
   });
   const previousTextBand = getBookTextAnalysis(previousBook).appReadingLevel;
@@ -74,7 +88,7 @@ test("a recent shared read-aloud does not replace the graded text used for sugge
   assert.ok(recommendations.every(item => item.referenceBookTitle === previousBook.title));
   const onlySharedHistory = recommendBooksForStudent({
     books: library,
-    readingHistory: { [source.id]: { lastReadAt: "2026-09-13T12:00:00Z", completedPages: 12 } }
+    readingHistory: { [source.id]: shared }
   });
   assert.ok(onlySharedHistory.length > 0);
   assert.ok(onlySharedHistory.every(item => item.readingLevelSource === "starting-text"));

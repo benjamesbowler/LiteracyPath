@@ -26,7 +26,7 @@ test('active workflow exposes the scoped runner without bypassing its local data
   assert.match(workflow, /node tools\/teacherSimplicityLinuxGate\.mjs --verify-only/);
   assert.match(workflow, /supabase db reset --local --no-seed/);
   assert.doesNotMatch(workflow.slice(workflow.indexOf('Install Supabase CLI'), workflow.indexOf('Refresh every reviewed Linux baseline')), /inputs\.scope != 'teacher-simplicity'/);
-  assert.match(workflow, /Install pinned audio verification tools for the full unit suite[\s\S]*?tools\/installVerificationFfmpeg\.sh/);
+  assert.match(workflow, /Install pinned audio verification tools for the full unit suite[\s\S]*?tools\/installFullUnitFfmpeg\.sh/);
   assert.match(workflow, /name: teacher-simplicity-linux-evidence-\$\{\{ github\.sha \}\}/);
 });
 
@@ -141,10 +141,19 @@ test('teacher scope enables pinned normalization tools and exercises them before
   const workflow = fs.readFileSync(new URL('../../.github/workflows/refresh-visual-baselines.yml', import.meta.url), 'utf8');
   const install = workflow.slice(workflow.indexOf('      - name: Install pinned audio verification tools for the full unit suite'), workflow.indexOf('      - name: Verify teacher simplicity on isolated Linux services'));
   assert.match(install, /if: inputs\.scope == 'teacher-simplicity'/);
-  assert.match(install, /apt-get install --yes --no-install-recommends pkg-config libmp3lame-dev/);
-  assert.match(install, /LP_VERIFICATION_FFMPEG_FULL_UNIT=1 bash tools\/installVerificationFfmpeg\.sh/);
+  const profile = fs.readFileSync(new URL('../../tools/installFullUnitFfmpeg.sh', import.meta.url), 'utf8');
+  assert.match(install, /bash tools\/installFullUnitFfmpeg\.sh/);
+  assert.match(profile, /apt-get install --yes --no-install-recommends pkg-config libmp3lame-dev/);
+  assert.match(profile, /LP_VERIFICATION_FFMPEG_FULL_UNIT=1 bash tools\/installVerificationFfmpeg\.sh/);
   assert.match(install, /name: Verify full-unit audio normalization capabilities[\s\S]*if: inputs\.scope == 'teacher-simplicity'[\s\S]*run: node --test tests\/unit\/assessmentLedaNormalization\.test\.js/);
-  assert.equal((workflow.match(/LP_VERIFICATION_FFMPEG_FULL_UNIT=1/g) || []).length, 1);
+  for (const job of ['phonics-regression', 'child-regression', 'arcade-regression']) {
+    const body = workflow.split('  ' + job + ':')[1].split(/\n {2}[a-z-]+:/)[0];
+    assert.match(body, /bash tools\/installFullUnitFfmpeg\.sh[\s\S]*npm test/);
+  }
+  for (const scope of ['hollow-blue-ui', 'skills-trail']) {
+    const runs = workflow.split('      - name: ').filter(step => step.includes("if: inputs.scope == '" + scope + "'")).join('\n');
+    assert.match(runs, /bash tools\/installFullUnitFfmpeg\.sh[\s\S]*(npm test|verify:task -- regression)/);
+  }
   const installer = fs.readFileSync(new URL('../../tools/installVerificationFfmpeg.sh', import.meta.url), 'utf8');
   assert.match(installer, /task_ffmpeg_version=8\.1\.2/);
   assert.match(installer, /task_ffmpeg_sha256=464beb5e7bf0c311e68b45ae2f04e9cc2af88851abb4082231742a74d97b524c/);
