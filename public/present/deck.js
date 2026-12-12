@@ -192,6 +192,8 @@
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var run = { preparedAt: performance.now() + 3000, pausedAt: 0, resume: null, readyPending: false, readyAudio: null, readyDeadline: 0 };
     writingRun = run;
+    var action = slide.querySelector('[data-replay] span');
+    if (action) action.textContent = 'Stop writing';
     stopAudio();
     if (slide.dataset.writingReadyAudio) {
       run.readyPending=true;run.readyDeadline=Infinity;
@@ -852,7 +854,11 @@
     if (target.closest('[data-model-blend]')) { guideBlend(slides[idx]); return; }
     if (target.closest('[data-track-next]')) { trackNext(slides[idx]); return; }
     if (target.closest('[data-track-reset]')) { resetTracking(slides[idx]); return; }
-    if (target.closest('[data-replay]')) { animateWriting(slides[idx]); return; }
+    if (target.closest('[data-replay]')) {
+      if (writingRun) stopWriting(slides[idx]);
+      else animateWriting(slides[idx]);
+      return;
+    }
     if (target.closest('[data-write-together]')) { animateWriting(slides[idx], true); return; }
     if (target.closest('[data-writing-stop]')) { stopWriting(slides[idx]); return; }
     var audio = target.closest('[data-play]'); if (audio) { cancelModel(); playAudio(audio.dataset.play); return; }

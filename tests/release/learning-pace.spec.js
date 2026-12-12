@@ -25,6 +25,14 @@ async function writing(page) {
   await page.locator(`[data-go-slide="${deck.slideIndex.find(slide => slide.cls === 'p-writing').index}"]`).click();
   return page.locator('.slide.active');
 }
+async function expectLowercaseWaiting(page) {
+  const lower = page.locator('.slide.active');
+  await expect(lower).toHaveAttribute('data-letter-case', 'lower');
+  await expect(lower.getByRole('button', { name: 'Start lowercase', exact: true })).toBeVisible();
+  const unstarted = await ink(lower);
+  expect(unstarted.length).toBeGreaterThan(0);
+  expect(unstarted.every(path => path.remaining > 0)).toBe(true);
+}
 async function ink(slide) {
   return slide.locator('[data-write-stroke]').evaluateAll(paths => paths.map(path => ({ length: path.getTotalLength(), remaining: Number(path.style.strokeDashoffset) })));
 }
@@ -34,12 +42,14 @@ for (const reduced of [false, true]) test(`Present holds preparation, ordered pe
   await page.clock.install();
   const slide = await writing(page);
   const initial = await ink(slide);
+  expect(initial.length).toBeGreaterThan(0);
   await page.clock.runFor(7000);
   expect(await ink(slide)).toEqual(initial);
-  await expect(slide.locator('[data-write-status]')).toContainText('Your teacher will start');
-  await slide.getByRole('button', { name: 'Write with me', exact: true }).click();
+  await expect(slide.locator('[data-write-status]')).toHaveText('Follow the numbered paths on screen, in the air or on your palm.');
+  await slide.getByRole('button', { name: 'Start uppercase', exact: true }).click();
   await page.clock.runFor(2900);
   expect(await ink(slide)).toEqual(initial);
+  await expect(slide.getByRole('button', { name: 'Stop writing', exact: true })).toBeVisible();
   await page.clock.runFor(900);
   const during = await ink(slide);
   if (!reduced) expect(during[0].remaining).toBeGreaterThan(0);
@@ -54,7 +64,7 @@ for (const reduced of [false, true]) test(`Present holds preparation, ordered pe
   expect(await ink(slide)).toEqual(initial);
   await page.locator('#next').click();
   await page.clock.runFor(20000);
-  await expect(page.locator('.slide.active')).not.toHaveClass(/p-writing/);
+  await expectLowercaseWaiting(page);
 });
 
 test('Present waits for the full spoken readiness cue, pauses it, and cancels repeat on teacher Stop', async ({ page }) => {
@@ -63,7 +73,7 @@ test('Present waits for the full spoken readiness cue, pauses it, and cancels re
   const slide = await writing(page);
   const initial = await ink(slide);
   await expect(slide).toHaveAttribute('data-writing-ready-audio', /get-your-air-writing-finger-ready-point-your-finger-/);
-  await slide.getByRole('button', { name: 'Watch the pencil', exact: true }).click();
+  await slide.getByRole('button', { name: 'Start uppercase', exact: true }).click();
   await page.clock.runFor(4000);
   expect(await ink(slide)).toEqual(initial);
   await expect(slide.locator('[data-write-status]')).toContainText('listen to the instruction');
@@ -89,5 +99,5 @@ test('Present waits for the full spoken readiness cue, pauses it, and cancels re
   await page.locator('#next').click();
   expect(await page.evaluate(() => window.__presentVoices.filter(audio => audio.src.includes('get-your-air-writing-finger-ready')).at(-1).paused)).toBe(true);
   await page.clock.runFor(10000);
-  await expect(page.locator('.slide.active')).not.toHaveClass(/p-writing/);
+  await expectLowercaseWaiting(page);
 });

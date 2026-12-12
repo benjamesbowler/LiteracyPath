@@ -95,3 +95,24 @@ for (const title of ["Pip and the Bravery Stone", "Beneath Our Street"]) {
     await expect(progress).toHaveText(/Page 2 of/);
   });
 }
+
+test("a guest title search has no extra page for the sample notice", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await button(page, "Try for free").click();
+  await button(page, "Start playing").click();
+  const chooser = page.getByRole("dialog", { name: "Choose your Little Literacy Guide" });
+  if (await chooser.isVisible()) await chooser.getByRole("button", { name: "Fluff Bob and Nan" }).click();
+  await button(page.getByRole("navigation", { name: "Where to go" }), "Books").click();
+  const library = page.locator('[data-sample-library="true"]');
+  const pager = page.getByRole("navigation", { name: "Books pages" });
+  await expect(pager).toBeVisible();
+  const pages = await library.getAttribute("data-book-pages");
+  await find(page, "A Streak in the Sky");
+  await expect(panel(page)).toHaveText("A Streak in the Sky");
+  await expect(library).toHaveAttribute("data-book-pages", "1");
+  await expect(pager).toHaveCount(0);
+  await button(page, "Clear title").click();
+  await expect(library).toHaveAttribute("data-book-pages", pages);
+  await expect(pager).toBeVisible();
+});

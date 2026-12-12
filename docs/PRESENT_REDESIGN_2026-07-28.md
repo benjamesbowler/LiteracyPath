@@ -207,8 +207,9 @@ explains and repairs before the teacher advances. Participation is unscored.
   Before a CVC is available, use a taught VC or sight word; the first Monday
   cannot use an untaught `m` merely to make `am`.
 - Uppercase and lowercase tracing use separate slides. Each has its own Start
-  and Clear. The teacher pauses between cases and deliberately starts the next
-  animation; the runtime never plays both consecutively. Existing numbered
+  and Clear. Start becomes Stop writing during the readiness cue and formation.
+  Stopping leaves the partial stroke visible. Watch again restarts from the
+  first stroke. The teacher chooses when to start the next case. Existing numbered
   formation paths for a multi-letter spelling also show and play one letter
   at a time. Next letter changes the model and waits for a fresh Start press;
   finishing a letter never selects or plays the next. The writing board flexes

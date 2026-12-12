@@ -384,10 +384,12 @@ export function StudentBooksPage({
   useEffect(() => stopStudentPrompt, [panelBook?.id]);
 
   const shelfItems = useMemo(() => {
-    if (!sampleLimitCopy || !shelf.books.length) return shelf.books;
+    // The sample notice belongs at the end of the shelf. A title search
+    // should page through matching books only.
+    if (query || !sampleLimitCopy || !shelf.books.length) return shelf.books;
     const remaining = (pageSize - shelf.books.length % pageSize) % pageSize;
     return [...shelf.books, ...Array(remaining).fill(null), { sampleNote: true }];
-  }, [shelf.books, pageSize, sampleLimitCopy]);
+  }, [shelf.books, pageSize, sampleLimitCopy, query]);
   const { visibleItems, pageIndex, pageCount, setPageIndex } = useChildPages(
     shelfItems, pageSize, JSON.stringify([shelfMode, bookType, collectionId, knowledgeJourneyId, appReadingLevel, search])
   );
