@@ -142,9 +142,13 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
     if (keyIndex < 0) return;
     held.current.set(id, token); setPressed([...held.current.values()]);
     const nextBank = Math.floor(keyIndex / 8);
+    // A typed note takes over from a focused touch key even in a single
+    // octave. Keep subsequent notes on the instrument as its keys change.
+    if ((source === 'computer' || source === 'midi' && nextBank !== s.bank)
+      && field.current?.querySelector('.soundkeys-keyboard :focus')) {
+      field.current.focus({ preventScroll: true });
+    }
     if (source !== 'pointer' && nextBank !== s.bank) {
-      const activeKey = field.current?.querySelector('.soundkeys-keyboard :focus');
-      if (activeKey) field.current.focus({ preventScroll: true });
       s.bank = nextBank;
       setBank(nextBank);
     }

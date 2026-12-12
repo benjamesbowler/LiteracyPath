@@ -83,3 +83,31 @@ test('every retained portrait choice becomes reachable by the real first moving 
     assert.deepEqual(identities.map(row => row.slot), [0, 1, 2, 3, 4, 5, 6]);
   }
 });
+
+test('every short landscape choice has a direct first-impact path even at the edges of the wind cycle', () => {
+  for (const [width, height] of [[520, 260], [568, 260], [520, 285], [568, 320], [740, 360], [844, 390]]) {
+    for (const count of [5, 6, 7]) for (const act of [0, 1, 2]) {
+      const layout = rhymePopStageLayout(width, height, count);
+      const level = { act, dropRate: .45 };
+      const rows = layout.slots.map((_, slot) => ({
+        id: slot + 1, slot, phase: (slot + 1) * 1.8 + act * .9, travel: 0, direction: slot % 2 ? -1 : 1, entering: false,
+      }));
+      const positions = time => rows.map(row => ({ ...row, ...stepRhymeBalloon(row, layout, level, time, 0) }));
+      const speed = Math.max(560, width * .7);
+      for (let time = 0; time < 10; time += .25) {
+        const moving = Array.from({ length: 48 }, (_, frame) => positions(time + .085 + (frame + 1) / 60));
+        for (const target of positions(time)) {
+          const { muzzle, direction } = rhymeLauncherGeometry(width, height, target);
+          const shot = { ...muzzle, vx: speed * direction.x, vy: speed * direction.y, r: 18 };
+          for (const balloons of moving) {
+            Object.assign(shot, stepRhymeProjectile(shot, 1 / 60, width, balloons));
+            if (shot.impact) break;
+          }
+          assert.equal(shot.impact?.balloon.id, target.id,
+            `${width}×${height}, wind ${act}, balloon ${target.id} of ${count} at ${time}s`);
+          assert.equal(shot.banks, 0);
+        }
+      }
+    }
+  }
+});

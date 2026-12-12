@@ -22,12 +22,16 @@ export function rhymePopStageLayout(width, height, count = 7) {
   const radius = clamp(width * .029, portrait && !short ? 32 : 30, 44);
   const rows = portrait ? 2 : 1;
   const firstCount = rows === 2 ? Math.ceil(count / 2) : count;
-  const fieldTop = portrait ? short ? 177 : 219 : short ? 150 : Math.max(194, height * .29);
+  const fieldTop = portrait ? short ? 177 : 219 : short ? clamp(123 + (height - 260) * .4, 123, 154) : Math.max(194, height * .29);
   const rowGap = short ? 64 : Math.max(72, height * .16);
   const slots = Array.from({ length: count }, (_, index) => {
     const row = index < firstCount ? 0 : 1, rowCount = row === 0 ? firstCount : count - firstCount;
     const column = row ? index - firstCount : index;
-    return { x: (column + .5) * width / rowCount, y: fieldTop + row * rowGap, r: radius };
+    // A flat row puts the outside words directly behind their neighbours
+    // on a short screen. Bow the ends down to give each its own line of sight.
+    const edge = Math.min(index, count - index - 1);
+    const drop = short && !portrait ? (edge === 0 ? 40 : edge === 1 ? 9 : 0) : 0;
+    return { x: (column + .5) * width / rowCount, y: fieldTop + row * rowGap + drop, r: radius };
   });
   return { width, height, slots, radius, portrait, short,
     heroHeight: portrait ? short ? clamp((height-286)*.95, 52, 128) : clamp(height * .22, 86, 128) : clamp(height * .28, 86, 225),

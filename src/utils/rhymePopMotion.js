@@ -8,8 +8,10 @@ export function rhymeLauncherGeometry(width, height, aim = {}) {
   const barrelLength = compact ? clamp((height-340)*.6+24, 24, 72)
     : portrait ? Math.min(clamp(height*.19, 54, width*.28), Math.max(24, (height-448)/2.5))
       : clamp(height * .19, 54, Math.min(132, width * .28));
+  // Keep the full word faces above the painted mouth on shallow screens.
+  const baseHeight = Math.min(clamp(height * .16, 32, 92), Math.max(30, height * .5 - 100));
   const pivot = { x: portrait ? width * (compact ? .67 : .77) : width * .5,
-    y: compact ? supportFloor - 20 : portrait ? supportFloor - clamp(height*.16, 32, 92) : height - clamp(height * .16, 32, 92) };
+    y: compact ? supportFloor - 20 : portrait ? supportFloor - clamp(height*.16, 32, 92) : height - baseHeight };
   const target = { x: clamp(Number(aim.x) || width * .5, 20, width - 20),
     y: clamp(Number(aim.y) || height * .36, 24, pivot.y - 24) };
   const angle = Math.atan2(target.y - pivot.y, target.x - pivot.x);
@@ -40,15 +42,16 @@ export function stepRhymeBalloon(balloon, layout, level, elapsed, dt) {
     }
     return { r: slot.r, x, y, travel, entering: progress < 1 };
   }
-  const sameRow = layout.slots.filter(row => row.y === slot.y).length;
-  const spacing = layout.width/sameRow;
-  const wind = layout.width < 520 ? 3 : Math.min(48, layout.width*.035);
-  const amplitude = Math.min(wind, Math.max(0, (spacing-slot.r*2-14)/2));
+  // All non-circulating slots share a row, including the lower outside pair.
+  const spacing = layout.width/layout.slots.length;
+  const wind = Math.min(48, layout.width*.035);
+  const amplitude = Math.min(wind, Math.max(0, (spacing-slot.r*2-14)/2)) * (layout.short ? .45 : 1);
+  const lift = layout.short ? (layout.height <= 300 ? 1.5 : 3) : 12;
   const speed = .8+level.dropRate+(level.act || 0)*.13;
   const wave = level.act === 0 ? Math.sin(elapsed*.9+balloon.phase) : level.act === 1
     ? Math.sin(elapsed*1.1+balloon.phase)*.7 : Math.sin(elapsed*.7+balloon.phase)+Math.sin(elapsed*.35)*.4;
   return { r: slot.r, x: slot.x+Math.sin(elapsed*speed+balloon.phase)*amplitude+balloon.direction*6*(1-progress),
-    y: slot.y+wave*(layout.height <= 420 ? 3 : 12)+6*(1-progress), travel, entering: progress < 1 };
+    y: slot.y+wave*lift+6*(1-progress), travel, entering: progress < 1 };
 }
 
 // Physical nearest impact along a frame's travel, rather than array order or
