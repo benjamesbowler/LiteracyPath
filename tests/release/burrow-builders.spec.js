@@ -685,32 +685,56 @@ test('piece and island drawers own input and Escape returns focus without editin
   expect((await snapshot(page)).evidence).toEqual(initial.evidence);
 });
 
+// Hold the game clock between actions so slow software graphics cannot
+// replace WebGL before a pointer or context-loss test reaches its target.
+// Quality and input timing cases still run with the real frame clock.
+async function openSteppedWebGL(page) {
+  await page.clock.install();
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+  await page.goto('/preview/game-overlay.html?game=burrow-builders&difficulty=easy&sound=0&music=0');
+  await expect.poll(async () => {
+    await page.clock.runFor(48);
+    return (await snapshot(page))?.rendering?.selectedCellScreen?.x;
+  }, { timeout: 20000 }).toBeGreaterThan(0);
+  const state = await snapshot(page);
+  expect(state.phase).toBe('ready');
+  expect(state.rendering.renderer).toBe('webgl');
+}
+
+test('the overhead map keeps its selected square and Place action through graphics loss', async ({ page }) => {
+  test.setTimeout(60000);
+  await openSteppedWebGL(page);
+  await page.getByRole('button', { name: 'Open island tools' }).click();
+  await page.getByRole('button', { name: 'Water the seeds' }).click();
+  const placeChannel = page.getByRole('button', { name: 'Place selected building piece', exact: true });
+  await expect(placeChannel).toBeEnabled();
+  const before = await snapshot(page);
+  expect(before.world.selectedPart).toBe('channel');
+  expect(before.seedBeds).toContainEqual({ x: 3, z: 5, wet: false });
+  await page.locator('.burrow-builders__world canvas').evaluate(node => node.dispatchEvent(new Event('webglcontextlost')));
+  await expect.poll(async () => {
+    await page.clock.runFor(48);
+    return (await snapshot(page)).rendering.renderer;
+  }).toBe('canvas');
+  await expect(page.locator('.burrow-builders')).toHaveAttribute('data-build-view', 'true');
+  const after = await snapshot(page);
+  expect(after.world.selection).toEqual(before.world.selection);
+  expect(after.world.blocks).toEqual(before.world.blocks);
+  await placeChannel.click();
+  expect((await snapshot(page)).seedBeds).toContainEqual({ x: 3, z: 5, wet: true });
+  await undo(page);
+  expect((await snapshot(page)).world.blocks).toEqual(before.world.blocks);
+  expect((await snapshot(page)).seedBeds).toContainEqual({ x: 3, z: 5, wet: false });
+});
+
 for (const renderer of ['webgl', 'canvas']) test(`direct ${renderer} taps build and remove with undo while drags and cancelled touches do not edit`, async ({ page }, testInfo) => {
   test.setTimeout(90000);
   await page.setViewportSize({ width: 1280, height: 900 });
-  // This case checks pointer picking in each real renderer. Step the game
-  // clock to keep slow software graphics from changing renderers mid-tap.
-  // The separate quality and input timing cases use the real frame clock.
-  if (renderer === 'webgl') {
-    await page.clock.install();
-    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
-  }
   const render = async () => { if (renderer === 'webgl') await page.clock.runFor(48); };
-  if (renderer === 'webgl') {
-    await page.goto('/preview/game-overlay.html?game=burrow-builders&difficulty=easy&sound=0&music=0');
-    await expect.poll(async () => {
-      await page.clock.runFor(100);
-      return (await snapshot(page))?.phase;
-    }, { timeout: 20000 }).toBe('ready');
-  } else await open(page, 'easy', false, { build: true });
+  if (renderer === 'webgl') await openSteppedWebGL(page);
+  else await open(page, 'easy', false, { build: true });
   const canvas = page.locator('.burrow-builders__world canvas');
   if (renderer === 'canvas') await canvas.evaluate(node => node.dispatchEvent(new Event('webglcontextlost')));
-  if (renderer === 'webgl') {
-    await expect.poll(async () => {
-      await render();
-      return (await snapshot(page)).rendering.selectedCellScreen?.x;
-    }, { timeout: 20000 }).toBeGreaterThan(0);
-  }
   await testInfo.attach('initial-rendering', { body: JSON.stringify((await snapshot(page)).rendering, null, 2), contentType: 'application/json' });
   await expect.poll(async () => (await snapshot(page)).rendering.renderer).toBe(renderer);
   await expect.poll(async () => (await snapshot(page)).rendering.selectedCellScreen?.x).toBeGreaterThan(0);

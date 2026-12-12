@@ -882,7 +882,10 @@ export default function BurrowBuildersGame({ picnicTrip = false, difficulty = 'e
     if (imageFailed || !mission.image) apiRef.current?.pictureUnavailable();
     else if (pictureRef.current?.complete && pictureRef.current.naturalWidth > 0) apiRef.current?.pictureDelivered();
   }, [creative, isReading, imageFailed, mission.image, game.cursor, game.phase]);
-  const onFallback = useMemo(() => value => { presented.current = null; setVisibleIsland(null); fallbackRef.current = value; setFallback(value); setBuildView(false); }, []);
+  // Only the world renderer changes. Keep an already presented island and
+  // the child's overhead map active, including a Place tap in progress.
+  // First presentation and island changes still wait for onPresented.
+  const onFallback = useMemo(() => value => { fallbackRef.current = value; setFallback(value); }, []);
 
   const openDrawer = kind => { if (stateRef.current.saveError) { rootRef.current?.querySelector('.burrow-builders__save-error button')?.focus(); return; } drawerRef.current = kind; apiRef.current?.releaseInput(); if (!stateRef.current.saveError) setDrawer(kind); };
   const closeDrawer = () => { drawerRef.current = null; setDrawer(null); rootRef.current?.focus(); };
