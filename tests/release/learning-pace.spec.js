@@ -23,6 +23,9 @@ async function writing(page) {
   await page.getByRole('button', { name: 'Start presentation', exact: true }).click();
   await page.getByRole('button', { name: 'Choose a slide', exact: true }).click();
   await page.locator(`[data-go-slide="${deck.slideIndex.find(slide => slide.cls === 'p-writing').index}"]`).click();
+  // Only runFor should advance the voice and the pen. On busy hosts the
+  // real time between two locator actions can exceed the remaining cue.
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
   return page.locator('.slide.active');
 }
 async function expectLowercaseWaiting(page) {
@@ -79,6 +82,7 @@ test('Present waits for the full spoken readiness cue, pauses it, and cancels re
   await expect(slide.locator('[data-write-status]')).toContainText('listen to the instruction');
   await page.locator('#blank-toggle').click();
   const remaining = await page.evaluate(() => window.__presentVoices.at(-1).remaining);
+  expect(remaining).toBe(3000);
   await page.clock.runFor(5000);
   expect(await ink(slide)).toEqual(initial);
   expect(await page.evaluate(() => window.__presentVoices.at(-1).remaining)).toBe(remaining);

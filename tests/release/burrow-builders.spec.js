@@ -145,6 +145,53 @@ test('tapping a visible physical grapheme brick commits that same choice through
   await page.screenshot({ path: testInfo.outputPath('world-grapheme-pick.png') });
 });
 
+test('a graphics change keeps every spelling letter under the same tap', async ({ page }, testInfo) => {
+  test.setTimeout(60000);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  // The automatic quality governor can replace WebGL before Playwright
+  // gets its first snapshot. Capture the real first workbench in the page.
+  await page.addInitScript(() => {
+    const inspect = () => {
+      const state = window.__arcadePreviewSnapshot?.();
+      if (state?.rendering?.workbenchBricks?.length && !state.freeBuilding) {
+        window.firstLetterFrame = state;
+        document.querySelector('.burrow-builders__world canvas').dispatchEvent(new Event('webglcontextlost'));
+        return;
+      }
+      const toggle = document.querySelector('.burrow-builders__utility button');
+      if (state?.freeBuilding && toggle?.textContent.trim() === 'Word kits' && !toggle.disabled) toggle.click();
+      requestAnimationFrame(inspect);
+    };
+    requestAnimationFrame(inspect);
+  });
+  await page.goto('/preview/game-overlay.html?game=burrow-builders&difficulty=easy&sound=0&music=0');
+  const canvas = page.locator('.burrow-builders__world canvas');
+  await page.waitForFunction(() => Boolean(window.firstLetterFrame));
+  const initial = await page.evaluate(() => window.firstLetterFrame);
+  expect(initial.choices.length).toBeGreaterThanOrEqual(8);
+  expect(initial.rendering.renderer).toBe('webgl');
+  const before = initial.rendering.workbenchBricks;
+  expect(before.map(tile => tile.chunk)).toEqual(initial.choices);
+  await expect.poll(async () => (await snapshot(page)).rendering.renderer).toBe('canvas');
+  await expect.poll(async () => (await snapshot(page)).rendering.workbenchBricks?.[0]?.width).toBeGreaterThan(0);
+  const after = (await snapshot(page)).rendering.workbenchBricks;
+  expect(after.map(tile => tile.chunk)).toEqual(initial.choices);
+  await page.screenshot({ path: testInfo.outputPath('tiles-canvas.png') });
+  const expected = buildBurrowMissions('easy', initial.seed, 0)[initial.cursor].chunks[0];
+  // Try every distractor before the correct tile so the first slot stays open.
+  const sequence = before.slice().sort((a, b) => Number(a.chunk === expected) - Number(b.chunk === expected));
+  for (const [i, tile] of sequence.entries()) {
+    const current = after.find(item => item.chunk === tile.chunk);
+    expect(Math.hypot(current.x - tile.x, current.y - tile.y)).toBeLessThan(1);
+    await canvas.click({ position: { x: tile.x, y: tile.y } });
+    const { evidence } = await snapshot(page);
+    expect(evidence.firstResponses).toHaveLength(1);
+    expect(evidence.assistedRetries).toHaveLength(i);
+    expect((evidence.assistedRetries.at(-1) ?? evidence.firstResponses[0]).selected).toBe(tile.chunk);
+  }
+  expect((await snapshot(page)).chunks).toEqual([expected]);
+});
+
 test('an unmuted delivered word cue supports a genuine first correct encoding response', async ({ page }, testInfo) => {
   await open(page, 'easy', true);
   // A real Hear gesture unlocks local browser playback before the first answer.
@@ -641,18 +688,40 @@ test('piece and island drawers own input and Escape returns focus without editin
 for (const renderer of ['webgl', 'canvas']) test(`direct ${renderer} taps build and remove with undo while drags and cancelled touches do not edit`, async ({ page }, testInfo) => {
   test.setTimeout(90000);
   await page.setViewportSize({ width: 1280, height: 900 });
-  await open(page, 'easy', false, { build: true });
+  // This case checks pointer picking in each real renderer. Step the game
+  // clock to keep slow software graphics from changing renderers mid-tap.
+  // The separate quality and input timing cases use the real frame clock.
+  if (renderer === 'webgl') {
+    await page.clock.install();
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+  }
+  const render = async () => { if (renderer === 'webgl') await page.clock.runFor(48); };
+  if (renderer === 'webgl') {
+    await page.goto('/preview/game-overlay.html?game=burrow-builders&difficulty=easy&sound=0&music=0');
+    await expect.poll(async () => {
+      await page.clock.runFor(100);
+      return (await snapshot(page))?.phase;
+    }, { timeout: 20000 }).toBe('ready');
+  } else await open(page, 'easy', false, { build: true });
   const canvas = page.locator('.burrow-builders__world canvas');
   if (renderer === 'canvas') await canvas.evaluate(node => node.dispatchEvent(new Event('webglcontextlost')));
+  if (renderer === 'webgl') {
+    await expect.poll(async () => {
+      await render();
+      return (await snapshot(page)).rendering.selectedCellScreen?.x;
+    }, { timeout: 20000 }).toBeGreaterThan(0);
+  }
   await testInfo.attach('initial-rendering', { body: JSON.stringify((await snapshot(page)).rendering, null, 2), contentType: 'application/json' });
   await expect.poll(async () => (await snapshot(page)).rendering.renderer).toBe(renderer);
   await expect.poll(async () => (await snapshot(page)).rendering.selectedCellScreen?.x).toBeGreaterThan(0);
   const initial = await snapshot(page);
   await page.getByRole('button', { name: 'Build with Stone', exact: true }).click();
   expect((await snapshot(page)).world.selectedPart).toBe('stone');
+  await render();
   const point = (await snapshot(page)).rendering.selectedCellScreen;
   await canvas.click({ position: point });
   await expect.poll(async () => (await snapshot(page)).world.blocks.length).toBe(initial.world.blocks.length + 1);
+  await render();
   const built = await snapshot(page);
   expect(built.world.blocks.at(-1).type).toBe('stone');
   expect(built.world.materials).toEqual(initial.world.materials);
@@ -661,15 +730,18 @@ for (const renderer of ['webgl', 'canvas']) test(`direct ${renderer} taps build 
   await undo(page);
   expect((await snapshot(page)).world.blocks).toEqual(initial.world.blocks);
   await page.getByRole('button', { name: 'Build with Wood', exact: true }).click();
+  await render();
   await expect.poll(async () => (await snapshot(page)).rendering.placementPreview?.y).toBe(0);
   await canvas.click({ position: (await snapshot(page)).rendering.selectedCellScreen });
   await expect.poll(async () => (await snapshot(page)).world.blocks.length).toBe(initial.world.blocks.length + 1);
+  await render();
   await page.getByRole('button', { name: 'Use remove tool', exact: true }).click();
   await canvas.click({ position: (await snapshot(page)).rendering.selectedCellScreen });
   await expect.poll(async () => (await snapshot(page)).world.blocks.length).toBe(initial.world.blocks.length);
   await undo(page);
   expect((await snapshot(page)).world.blocks.length).toBe(initial.world.blocks.length + 1);
   await page.getByRole('button', { name: 'Use build tool', exact: true }).click();
+  await render();
   const protectedState = await snapshot(page), frame = await canvas.boundingBox(), target = protectedState.rendering.selectedCellScreen;
   const x = frame.x + target.x, y = frame.y + target.y;
   await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + 35, y + 20, { steps: 3 }); await page.mouse.up();
@@ -683,6 +755,8 @@ for (const renderer of ['webgl', 'canvas']) test(`direct ${renderer} taps build 
   await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await expect.poll(async () => (await snapshot(page)).world.blocks.length).toBe(protectedState.world.blocks.length + 1);
   const saved = await snapshot(page);
+  expect(saved.rendering.renderer).toBe(renderer);
+  if (renderer === 'webgl') await page.clock.resume();
   expect(saved.score).toBe(0); expect(saved.evidence.firstResponses).toHaveLength(0);
   await page.reload(); await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(page.locator('.burrow-builders')).toBeVisible({ timeout: 30000 });
