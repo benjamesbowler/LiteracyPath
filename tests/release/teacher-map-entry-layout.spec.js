@@ -6,7 +6,10 @@ for (const width of [1600, 1366, 1024, 768, 390, 320]) {
     await page.goto('/preview/teacher-a11y.html?surface=resources&context=1');
     if (width < 700) await expect.poll(() => page.locator('.lg-sidebar').evaluate(element => Math.round(element.getBoundingClientRect().width))).toBe(52);
     const cards = page.locator('.teacher-resource-card');
-    await expect(cards).toHaveCount(4);
+    await expect(cards.locator('h3')).toHaveText([
+      'Present', 'Send practice', 'Cycles · Class practice', 'Mock MAP · Class test',
+      'Reading Comprehension', 'Worksheets', 'Read'
+    ]);
     await expect(page.getByRole('button', { name: 'Browse books', exact: true })).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     const rows = await cards.evaluateAll(elements => elements.map(card => {
@@ -49,7 +52,7 @@ test('an empty selected group keeps setup open without broadening to the whole c
 });
 
 for (const selected of ['', 'student-1', 'student-1,student-3']) {
-  test(`session launcher opens the full test with exact audience ${selected || 'whole class'}`, async ({ page }, testInfo) => {
+  test(`session launcher opens adaptive test setup with exact audience ${selected || 'whole class'}`, async ({ page }, testInfo) => {
     await page.goto(`/preview/teacher-session-simplicity.html?selected=${selected}`);
     await expect(page.getByRole('button', { name: 'Practise', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByRole('button', { name: /^Adaptive Literacy Test/ })).toHaveCount(0);
@@ -69,7 +72,9 @@ for (const selected of ['', 'student-1', 'student-1,student-3']) {
     expect(context.administration).toBe('student_independent');
     expect(context.studentIds).toEqual(selected ? selected.split(',') : []);
     expect(context.audience).toBe(selected ? 'selected_students' : 'whole_class');
-    await expect(page.locator('.literacy-mock-setup strong').filter({ hasText: '43 questions' })).toBeVisible();
+    const questions = page.getByRole('combobox', { name: 'Questions', exact: true });
+    await expect(questions).toHaveValue('25');
+    await expect(page.getByText('Adaptive test · up to 25 questions', { exact: true })).toBeVisible();
     if (selected) {
       await expect(page.getByRole('checkbox', { name: 'Ben', exact: true })).toBeChecked();
       await expect(page.getByRole('checkbox', { name: 'Amina', exact: true })).not.toBeChecked();

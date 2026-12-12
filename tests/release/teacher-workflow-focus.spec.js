@@ -1,4 +1,4 @@
-import { LITERACY_MOCK_RUNTIME_V14 as mockBank } from '../../src/data/generated/literacyMockRuntimeV14.generated.js';
+import { loadLiteracyMockRuntimeBank } from '../../src/data/literacyMockRuntimeBank.js';
 import { createWholeClassMockSession } from '../../src/components/teacher/wholeClassPracticeModel.js';
 import { fillMockQuestion } from './support/mockAnswer.js';
 import { expect, test } from "@playwright/test";
@@ -11,11 +11,11 @@ test.setTimeout(90000);
 
 test('whole-class practice recovers a missing picture and offers recovery when questions cannot load', async ({page}) => {
   await page.goto('/preview/teacher-a11y.html?surface=resources');
-  await page.route('**/literacyMockRuntimeV14.generated.js*', route=>route.abort());
+  await page.route('**/literacyMockRuntimeV*.generated.js*', route=>route.abort());
   await page.getByRole('button',{name:'Open Mock MAP class test',exact:true}).click();
   await expect(page.getByRole('alert')).toContainText('Questions could not load.');
   await expect(page.getByRole('button',{name:'Start class test',exact:true})).toBeDisabled();
-  await page.unroute('**/literacyMockRuntimeV14.generated.js*');
+  await page.unroute('**/literacyMockRuntimeV*.generated.js*');
   await page.getByRole('button',{name:'Reload Teach',exact:true}).click();
   await page.getByRole('button',{name:'Open Mock MAP class test',exact:true}).click();
   await expect(page.getByRole('button',{name:'Start class test',exact:true})).toBeEnabled();
@@ -82,7 +82,7 @@ test('class Cycles practice fits all activity families and retains accepted work
       await page.getByRole('button',{name:'Start class practice',exact:true}).click();
       await page.getByRole('button',{name:'Full screen',exact:true}).click();
       for(let i=0;i<plan.filter(round=>round.mechanicId===activity).length;i++)await page.getByRole('button',{name:'Next question',exact:true}).click();
-      await expect(page.getByText('End of these questions. Choose more practice when the class is ready.',{exact:true})).toBeVisible();
+      await expect(page.getByText('End of these questions.',{exact:true})).toBeVisible();
       await page.getByRole('button',{name:'Exit full screen',exact:true}).click();
       await page.getByRole('button',{name:'Choose practice',exact:true}).click();
       continue;
@@ -222,7 +222,8 @@ for(const width of [1920,1024])test(`MAP Mock class practice uses the pupil asse
   expect(await page.locator('.literacy-mock-class-screen').evaluate(el=>el.matches(':modal'))).toBe(true);
   const bounds = await page.locator('main.literacy-mock').boundingBox();
   expect(bounds).toEqual({x:0,y:0,width,height:1080});
-  const session = createWholeClassMockSession(mockBank.filter(item=>item.mediaReady),{sessionId:'teacher-whole-class-audit',itemCount:25});
+  const mockBank = await loadLiteracyMockRuntimeBank({ mixed: true });
+  const session = createWholeClassMockSession(mockBank,{sessionId:'teacher-whole-class-audit',itemCount:25});
   await fillMockQuestion(page,session.rounds[0],session.seed,true);
   const next=page.getByRole('button',{name:'Next question',exact:true});
   await expect(next).toBeEnabled({timeout:60000});

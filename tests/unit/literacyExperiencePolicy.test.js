@@ -26,6 +26,23 @@ function book(text, extra = {}) {
   };
 }
 
+test("an EL result saved without a placement leaves the prior confirmation in force", () => {
+  const unplaced = {
+    id: "new-score", studentId: "student-1", assessmentId: "el_encoding",
+    status: "completed", completedAt: "2026-12-12T10:00:00Z", confirmedPlacement: null,
+    candidatePlacement: { candidateMicrophase: "late_partial", anchorCycle: 26 }
+  };
+  const prior = {
+    ...unplaced, id: "prior", completedAt: "2026-12-11T10:00:00Z",
+    confirmedPlacement: { microphase: "early_partial", anchorCycle: 15 }
+  };
+  const resolve = assessmentHistory => resolveConfirmedElPlacement({ studentId: "student-1", assessmentHistory });
+  assert.equal(resolve([unplaced]), null);
+  assert.equal(resolve([unplaced, { ...prior, studentId: "student-2" }]), null);
+  assert.deepEqual(resolve([unplaced, prior]), resolve([prior]));
+  assert.equal(resolve([prior, unplaced]).sourceAttemptId, "prior");
+});
+
 test("only the latest completed teacher-confirmed EL placement is consumed", () => {
   const placement = resolveConfirmedElPlacement({
     studentId: "student-1",

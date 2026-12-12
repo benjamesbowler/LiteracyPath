@@ -98,11 +98,15 @@ test("Reports opens the selected student's Mock MAP stage and reload preserves i
   await expect(workspace.getByRole("combobox", { name: "Students", exact: true })).toHaveValue(AARAV_ID);
   await expectCurrentTeacherClass(page, "Audit Class A");
   await workspace.getByRole("button", { name: "Prepare", exact: true }).click();
-  if (!(await workspace.getByText("Full test · 43 questions", { exact: true }).isVisible())) {
-    await workspace.getByText("Prepare a new session", { exact: true }).click();
-  }
-  await expect(workspace.getByText("Full test · 43 questions", { exact: true })).toBeVisible();
-  await expect(workspace.getByRole("combobox", { name: "Assessment length" })).toHaveCount(0);
+  await expect(workspace).toHaveAttribute("data-session-phase", "prepare");
+  const questions = workspace.getByRole("combobox", { name: "Questions", exact: true });
+  await expect(questions).toHaveValue("25");
+  await expect(questions.locator("option")).toHaveText([
+    "Up to 15 questions", "Up to 25 questions", "Up to 40 questions"
+  ]);
+  await questions.selectOption("40");
+  await expect(workspace.getByText("Adaptive test · up to 40 questions", { exact: true })).toBeVisible();
+  await expect(workspace.getByRole("button", { name: "Prepare for 1 student", exact: true })).toBeEnabled();
   await expect(workspace.getByRole("combobox", { name: "Window behavior" })).toHaveCount(0);
   await workspace.getByRole("button", { name: "Back to Reports", exact: true }).click();
   await expect(page.getByRole("heading", { name: "How is your class doing?", exact: true })).toBeVisible();
@@ -687,7 +691,9 @@ test("@teacher-persistent-context @teacher-student-preview preserves the selecte
   const firstQuest = storyQuestSurface.locator(".kg-quest-card").first();
   await expect(firstQuest).toBeVisible();
   await firstQuest.click();
-  await expect(page.getByText("Student progress is not saved", { exact: true })).toBeVisible();
+  await expect(previewBanner.getByRole("status")).toHaveText(
+    "Preview mode is read-only. Activity will not be saved to this student."
+  );
   await expect(page.getByRole("button", { name: "Back to Story Quests", exact: true })).toBeVisible();
   const previewStorageKeys = await page.evaluate(() => Object.keys(window.localStorage)
     .filter(key => key.startsWith("literacyPath.storyQuestProgress.v1.teacher-preview")));

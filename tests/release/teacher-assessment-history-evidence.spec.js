@@ -130,10 +130,9 @@ test("@assessment-history-completeness @teacher-assessment-hub blocks a formal l
     await reasonReview.getByRole("button", { name: /Recent classroom work/ }).click();
     await reasonReview.getByRole("button", { name: "Begin Spelling", exact: true }).click();
   }
-  await expect(page.getByRole("heading", {
-    name: "Word Encoding and Spelling",
-    exact: true
-  })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Spelling", level: 1, exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Item 1 of 12", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Correct spelling", exact: true })).toBeEnabled();
 });
 
 test("@assessment-history-completeness @official-class-export keeps formal class output blocked until a complete real retry", async ({
