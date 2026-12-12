@@ -56,11 +56,11 @@
 .lantern-front-pen { position: absolute; width: var(--prop-size); height: calc(var(--prop-size) * .46); left: 50%; bottom: var(--object-bottom); transform: translateX(-50%); border-top: 5px solid #a98d61; border-bottom: 5px solid #a98d61; background: repeating-linear-gradient(90deg, #856b48 0 5px, transparent 5px 24%); z-index: 4; pointer-events: none; }
 .lantern-mini-bridge { display: block; width: 100%; height: 100%; }
 .lantern-mini-bridge > :is(img, svg), .lantern-bridge > :is(img, svg) { width: 100%; height: 100%; display: block; }
-.lantern-island.has-companion { --actor-size: 56px; --mini-width: min(160px, calc(100% - 60px)); }
-.lantern-island.has-companion .lantern-landmark { bottom: 0; width: var(--mini-width); height: 88px; left: calc(var(--mini-width) / 2); }
+.lantern-island.has-companion { container-type: size; --mini-height: min(88px, 61cqh); --actor-size: min(56px, 44cqh); --mini-width: min(160px, calc(100% - 60px)); }
+.lantern-island.has-companion .lantern-landmark { bottom: 0; width: var(--mini-width); height: var(--mini-height); left: calc(var(--mini-width) / 2); }
 .lantern-island.has-companion .lantern-actor { width: 100%; height: 100%; left: 0; bottom: 0; transform: none; }
-.lantern-island.has-companion .lantern-actor > :is(.lantern-animal-art,.lantern-animal-fallback) { position: absolute; width: 56px; height: 56px; left: calc(var(--mini-width) / 2 - 28px); bottom: 0; }
-.lantern-island.has-companion.relation-on .lantern-actor > :is(.lantern-animal-art,.lantern-animal-fallback) { bottom: calc(88px * (1 - 20 / 180)); }
+.lantern-island.has-companion .lantern-actor > :is(.lantern-animal-art,.lantern-animal-fallback) { position: absolute; width: var(--actor-size); height: var(--actor-size); left: calc((var(--mini-width) - var(--actor-size)) / 2); bottom: 0; }
+.lantern-island.has-companion.relation-on .lantern-actor > :is(.lantern-animal-art,.lantern-animal-fallback) { bottom: calc(var(--mini-height) * (1 - 20 / 180)); }
 .lantern-island.has-companion .lantern-actor::before { border-radius: 18px; }
 .lantern-island.has-companion .lantern-choice-mark { right: 4px; top: 4px; bottom: auto; }
 .lantern-companion { --companion-width: clamp(52px, 28cqw, 100px); --companion-art: calc(var(--companion-width) * .48); position: absolute; right: 0; bottom: 0; width: var(--companion-width); height: 82px; z-index: 5; pointer-events: none; }
@@ -112,7 +112,6 @@
   .lantern-island-ground { height: 65%; }
   .lantern-islands.has-paired-scenes { inset: 0 4%; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
   .has-paired-scenes > .lantern-island:last-child { grid-column: 1 / -1; width: calc((100% - 12px) / 2); justify-self: center; }
-  .lantern-island.has-companion { --actor-size: 56px; }
   .lantern-feedback { padding: 8px; align-items: flex-start; font-size: .8rem; }
   .lantern-feedback > span { max-width: 44px; }
 }
@@ -145,3 +144,11 @@
 
 .lantern-message-actions .lantern-together { width:76px; font-size:0; }
 .lantern-message-actions .lantern-together > span { font-size:12px; line-height:1.15; }
+
+/* A completed animal belongs to the route, outside both parts of a live
+   answer. Keep a dedicated strip even when the frame has very little sky. */
+.lantern-islands.has-paired-scenes { bottom: max(37px, 12%); }
+.has-paired-scenes ~ .lantern-stepping-route { bottom: 5px; }
+.has-paired-scenes ~ .lantern-stepping-route i { max-width: 30px; }
+.has-paired-scenes ~ .lantern-stepping-route .is-open :is(img,svg) { max-height: 21px; }
+.has-paired-scenes ~ .lantern-traveller { bottom: 2px; max-height: 27px; }

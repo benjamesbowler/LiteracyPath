@@ -65,6 +65,18 @@ async function contained(page) {
     const world = document.querySelector('.lantern-world').getBoundingClientRect();
     const boxes = nodes.map(node => node.getBoundingClientRect());
     const issues = [];
+    const pairs = document.querySelector('.lantern-islands.has-paired-scenes');
+    if (pairs) {
+      const pieces = document.querySelectorAll('.lantern-stepping-route i, .lantern-stepping-route :is(img,svg), .lantern-traveller');
+      const routeTop = Math.min(...Array.from(pieces, item => item.getBoundingClientRect().top));
+      const animals = pairs.querySelectorAll('.lantern-animal-art, .lantern-animal-fallback');
+      const base = Math.max(...boxes.map(box => box.bottom), ...Array.from(animals, animal => animal.getBoundingClientRect().bottom));
+      if (base > routeTop) issues.push({ kind: 'route covers a choice', base, routeTop });
+      for (const animal of pairs.querySelectorAll('.lantern-actor > :is(img,svg)')) {
+        const art = animal.getBoundingClientRect();
+        if (art.top < world.top - .1) issues.push({ kind: 'clipped animal', top: art.top, edge: world.top });
+      }
+    }
     boxes.forEach((box, index) => {
       if (box.width < 55.9 || box.height < 55.9) issues.push({ index, kind: 'small', width: box.width, height: box.height });
       if (box.left < world.left - .1 || box.top < world.top - .1 || box.right > world.right + .1 || box.bottom > world.bottom + .1) issues.push({ index, kind: 'outside', box: box.toJSON(), world: world.toJSON() });
@@ -452,7 +464,14 @@ for (const [name, viewport] of Object.entries({ portrait: { width: 320, height: 
     await page.route('**/images/arcade/lantern-lagoon/*.webp', route => route.abort());
     const { seed, index } = curatedPlans.find(item => item.scene.id === 'duck-two-clauses');
     await open(page, `cycle=12&sound=off&mode=together&difficulty=hard&seed=${seed}&start=${index}`, viewport);
-    await expect(page.locator('.lantern-animal-fallback')).toHaveCount(6);
+    // Three live pairs and a separate animal on every completed route step.
+    await expect(page.locator('.lantern-island .lantern-animal-fallback')).toHaveCount(6);
+    for (const island of await page.locator('.lantern-island').all()) {
+      await expect(island.locator('.lantern-actor > .lantern-animal-fallback')).toBeVisible();
+      await expect(island.locator('.lantern-companion > .lantern-animal-fallback')).toBeVisible();
+    }
+    await expect(page.locator('.lantern-stepping-route .lantern-animal-fallback')).toHaveCount(index);
+    await expect(page.locator('.lantern-animal-fallback')).toHaveCount(6 + index);
     await expect(page.locator('.lantern-traveller > .lantern-prop-fallback')).toBeVisible();
     expect(await page.locator('.lantern-lagoon img').count()).toBe(0);
     await contained(page);
