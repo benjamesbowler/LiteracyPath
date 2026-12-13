@@ -238,6 +238,17 @@ function AutoFitReadingText({
       frame.toggleAttribute("data-more-above", content.scrollTop > 1);
       frame.toggleAttribute("data-more-below", content.scrollHeight - content.clientHeight - content.scrollTop > 1);
     };
+    // A font or viewport refit can interrupt the browser's animated Home/End
+    // scroll. Snap the focused text pane to the requested edge before refitting.
+    const jumpToEdge = event => {
+      if (event.target !== content || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== "Home" && event.key !== "End") return;
+      if (content.scrollHeight <= content.clientHeight) return;
+      event.preventDefault();
+      content.scrollTo({ top: event.key === "Home" ? 0 : content.scrollHeight, behavior: "instant" });
+      showScrollCues();
+    };
+    content.addEventListener("keydown", jumpToEdge);
     content.addEventListener("scroll", showScrollCues, { passive: true });
 
     const fitText = (trigger = "layout") => {
@@ -351,6 +362,7 @@ function AutoFitReadingText({
       cancelled = true;
       rafIds.forEach(id => window.cancelAnimationFrame(id));
       timerIds.forEach(id => window.clearTimeout(id));
+      content.removeEventListener("keydown", jumpToEdge);
       content.removeEventListener("scroll", showScrollCues);
       if (frameObserver) frameObserver.disconnect();
       if (parentObserver) parentObserver.disconnect();

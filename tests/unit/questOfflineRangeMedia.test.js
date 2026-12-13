@@ -498,3 +498,50 @@ test("the installed worker reads pinned image and activity tables on a cold offl
   }
   assert.equal(lookups.filter(path => files.has(path)).length, 2, 'each table loaded once');
 });
+
+test('a full offline preview installs the exact campaign once within the worker size budget', async () => {
+  const emitted = [];
+  const files = Array.from({ length: 500 }, (_, i) => 'assets/scene-companion-' + i + '-a1b2c3d4.js');
+  const entry = 'assets/SoundSeekersRoute-a1b2c3d4.js';
+  const chunk = fileName => ({ fileName, type: 'chunk', imports: [], dynamicImports: [], code: '' });
+  questOfflinePlugin({ includeQuestPreview: true }).generateBundle.handler.call(
+    { emitFile: item => emitted.push(item) }, {}, {
+      [entry]: { ...chunk(entry), dynamicImports: files },
+      ...Object.fromEntries(files.map(file => [file, chunk(file)]))
+    }
+  );
+  const content = path => emitted.find(item => '/' + item.fileName === path)?.source;
+  const shell = content('/sw.js');
+  const build = JSON.parse(content('/offline-build.json'));
+  assert.equal(build.questExecutable.assets.length, files.length + 1);
+  assert.ok(Buffer.byteLength(shell) <= 16_000, 'full campaign exceeded 16 KB');
+  const listeners = new Map(), writes = [], messages = [], fetched = [];
+  const origin = 'https://literacy.guide';
+  const cache = {
+    async match() { return undefined; },
+    async put(url) { writes.push(url); }
+  };
+  runInNewContext(shell, {
+    URL, caches: { async open() { return cache; } },
+    Request: class extends Request {
+      constructor(url, options) { super(new URL(url, origin), options); }
+    },
+    async fetch(request) {
+      const path = new URL(request.url).pathname;
+      fetched.push(path);
+      const body = content(path);
+      if (path.startsWith('/assets/offline-')) {
+        assert.equal(request.integrity, 'sha256-' + createHash('sha256').update(body).digest('base64'));
+      }
+      return new Response(body || 'executable');
+    },
+    self: { location: { origin }, addEventListener: (type, handler) => listeners.set(type, handler) }
+  });
+  let installing;
+  listeners.get('install')({ waitUntil: work => { installing = work; } });
+  await installing;
+  assert.deepEqual(fetched.sort(), build.precache);
+  assert.deepEqual(writes.sort(), build.precache);
+  listeners.get('message')({ data: { type: 'LP_OFFLINE_STATUS' }, source: { postMessage: m => messages.push(m) } });
+  assert.equal(messages[0].precached, build.precache.length);
+});
