@@ -180,7 +180,20 @@ test('the complete easy railway reaches all ten stations, keeps totals through r
  expect(result.highScore).toBe(450);
  await page.getByRole('button',{name:'Replay level',exact:true}).click();
  await expect(page.locator('.sx-stage')).toHaveAttribute('data-train-id','easy-l0-t0');
- await expect(page.locator('.sx-train .sx-ghostbox')).toHaveCount(3);
+ // Replay reshuffles the deck. A fresh first train can have more cars than the original.
+ const replay = await page.evaluate(() => window.__arcadePreviewSnapshot({ history: true }));
+ const seed = replay.practice.metadata.sessionSeed;
+ expect(Number.isInteger(seed)).toBe(true);
+ expect(seed).not.toBe(0);
+ const first = buildLevel('easy', 0, seed).trains[0];
+ expect(replay.physical.coupled).toEqual([]);
+ expect(replay.practice.evidence.sends).toEqual([]);
+ await expect(page.locator('.sx-train .sx-ghostbox')).toHaveCount(first.words.length);
+ const cars = page.getByRole('group', { name: 'Words to finish the sentence' }).getByRole('button');
+ await expect(cars).toHaveCount(first.words.length);
+ for (const [slot, index] of first.sidingOrder.entries()) {
+  await expect(cars.nth(slot)).toHaveAccessibleName(`couple ${first.words[index]}`);
+ }
 });
 
 test('sound can be silenced during readback without halting travel or leaking stale clips into the next train',async({page})=>{
