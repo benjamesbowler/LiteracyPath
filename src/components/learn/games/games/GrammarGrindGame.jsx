@@ -1060,11 +1060,6 @@ function startGame(mount, opts) {
       mount.dataset.skateTravelLog=JSON.stringify(assistTravelLog);
       saveCurrentSession();
     });
-    button.addEventListener("keydown", event => {
-      if (!event.key.startsWith("Arrow")) return;
-      event.stopPropagation();
-      onKeyDown(event, true);
-    });
     mount.appendChild(button);return button;
   }
 
@@ -2032,8 +2027,8 @@ function startGame(mount, opts) {
     [" ", "jump"], ["enter", "jump"]
   ]);
 
-  function onKeyDown(event, fromFlag = false) {
-    if (!fromFlag && isInteractiveKeyTarget(event.target, event.key)) return;
+  function onKeyDown(event) {
+    if (isInteractiveKeyTarget(event.target, event.key)) return;
     const key = event.key.toLowerCase();
     const action = keyboardActions.get(key);
     if (!action || paused || completed || document.hidden || (!presented && !changingRenderer)) return;

@@ -4,7 +4,7 @@ import { curatedChildWordImageOverrides } from '../../data/childWordImageOverrid
 import { findAssessmentMediaCandidates } from '../../data/assessmentMediaRegistry.js';
 import { assessmentImageStyleBlockedPaths } from '../../data/assessmentImageStyleBlocklist.js';
 import { imageQaReviewBlockedPaths } from '../../data/generated/imageQaReviewBlocklist.generated.js';
-import { getCyclePracticeWordAudio } from './cyclePracticeAudio.js';
+import { getCyclePracticeWordAudio, publishedCycleCheckRound } from './cyclePracticeAudio.js';
 import { getPreferredPhonemeAudioPath } from '../../data/phonemeAudioBank.js';
 import { getApprovedPhonemeAudioPath } from '../../data/approvedPhonemeAudio.js';
 import { longVowelCycle, longVowelSpellingAppearsInWord, previousLongVowelCycle } from '../../data/longVowelCycles.js';
@@ -755,7 +755,8 @@ export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, { i
       if (correctIndex === previousAnswerPosition) { choices = [...choices.slice(1), choices[0]]; correctIndex = choices.findIndex(choice => choice.value === round.answer); }
       previousAnswerPosition = correctIndex;
     }
-    return { ...round, ...(choices ? { choices } : {}), ...(check ? { stationId: 'check', stationTitle: 'Cycle Check' } : {}) };
+    const ordered = choices ? { ...round, choices } : round;
+    return check ? publishedCycleCheckRound({ ...ordered, stationId: 'check', stationTitle: 'Cycle Check' }) : ordered;
   });
   return { rounds, unavailable: rounds.length ? [] : ['Cycle content'], ...(!check ? { blueprint: cyclePracticeSessionBlueprint(cycle, rounds) } : {}) };
 }

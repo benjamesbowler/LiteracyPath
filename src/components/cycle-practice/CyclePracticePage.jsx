@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { elSkillsBlockCycles } from "../../data/elSkillsBlockCycles.js";
 import { longVowelCycle } from "../../data/longVowelCycles.js";
 import { saveStudentFocusCyclePracticeAttempt } from "../../data/studentFocusSessionCore.js";
-import { resolveCyclePracticeAudio, getCyclePracticeFeedbackAudio, getCyclePracticeWordAudio } from "./cyclePracticeAudio.js";
+import { playableCycleCheckRound, resolveCyclePracticeAudio, getCyclePracticeFeedbackAudio, getCyclePracticeWordAudio } from "./cyclePracticeAudio.js";
 import { CycleActivityRenderer, CycleIcon } from "./CycleActivityRenderer.jsx";
 import { cyclePracticeCorrection } from "./cyclePracticeCorrections.js";
 import { SpeakerIcon } from "../elQuest/AdventureRoundFrame.jsx";
@@ -117,7 +117,7 @@ function CyclePracticeSession({
   const check = useMemo(() => buildCyclePlan(cycle, checkSampleForPlan?.seed || `${sessionSeed}:assessment`, 0, true,
     { checkRevision, checkSample: checkSampleForPlan }), [cycle, sessionSeed, checkRevision, checkSampleForPlan]);
   const practicePlan = practice.rounds;
-  const assessmentPlan = check.rounds;
+  const assessmentPlan = useMemo(() => check.rounds.map(playableCycleCheckRound), [check.rounds]);
   const locked = Boolean(focusSession?.id);
   const baseRound = state.responseRecoveryIssue ? undefined : mode === "assessment" ? assessmentPlan[assessmentIndex] : practicePlan[practiceIndex];
   const episode = !state.responseRecoveryIssue && mode === "practice" ? state.responseEpisode : null;

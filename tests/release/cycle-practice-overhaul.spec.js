@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 import { elSkillsBlockCycles } from "../../src/data/elSkillsBlockCycles.js";
 import { buildCyclePlan, cycleStorageKey } from "../../src/components/cycle-practice/cyclePracticeState.js";
 import { withRepairedImageVersion } from "../../src/utils/repairedImageVersion.js";
-import { resolveCyclePracticeAudio } from "../../src/components/cycle-practice/cyclePracticeAudio.js";
+import { getCyclePracticeWordAudio, resolveCyclePracticeAudio } from "../../src/components/cycle-practice/cyclePracticeAudio.js";
 import { cyclePracticeCorrection } from "../../src/components/cycle-practice/cyclePracticeCorrections.js";
 import { freezeCycleCheckSample, checkPracticeComparison } from "../../src/components/cycle-practice/cycleCheckSampling.js";
 import { cyclePracticeReadiness } from "../../src/components/cycle-practice/cyclePracticeContent.js";
@@ -180,6 +180,36 @@ test("the saved first answer keeps its choices and the guided model replays the 
   await finishGuidance(page, round, index);
   await expect(teaching).toHaveCount(0);
 });
+
+for (const [cycleNumber, word, checkSeed] of [[9, "me", "check-contract"], [16, "call", "lesson1"], [27, "hill", "check-contract"]]) {
+  test(`resumed Cycle Check plays repaired ${word} and records the published question`, async ({ page }) => {
+    const current = elSkillsBlockCycles.find(item => item.cycleNumber === cycleNumber);
+    const checkSample = freezeCycleCheckSample([], checkSeed);
+    const checkRevision = defaultCycleCheckRevision(cycleNumber);
+    const rounds = buildCyclePlan(current, checkSeed, 0, true, { checkSample, checkRevision }).rounds;
+    const index = rounds.findIndex(item => item.targetWord === word && resolveCyclePracticeAudio(item).sequence.includes(item.audio));
+    expect(index).toBeGreaterThanOrEqual(0);
+    const round = rounds[index];
+    const repaired = getCyclePracticeWordAudio(word);
+    expect(repaired).not.toEqual(round.audio);
+    await startAt(page, { mode: "assessment", assessmentIndex: index, checkRevision, checkSample,
+      frozenPracticeSeconds: 1800, clock: { activePracticeSeconds: 1800, sessionElapsedSeconds: 1800, checkSeconds: 0 } }, { cycle: current });
+    await page.reload();
+    await page.getByRole("button", { name: "Keep playing", exact: true }).click();
+    await ready(page);
+    const expected = resolveCyclePracticeAudio(round).sequence.map(path => path === round.audio ? repaired : path);
+    await expect.poll(() => page.evaluate(() => window.__cycleAudio.played.map(entry => entry.src))).toEqual(expected);
+    await choose(page, round);
+    const storageKey = cycleStorageKey(scope, "preview", current.id);
+    const currentState = () => page.evaluate(k => JSON.parse(localStorage.getItem(k)), storageKey);
+    await expect.poll(async () => (await currentState()).assessmentIndex).toBe(index + 1);
+    const state = await currentState();
+    expect(state.checkSample).toEqual(checkSample);
+    expect(state.assessmentRecords).toHaveLength(1);
+    expect(state.assessmentRecords[0].questionId).toContain(round.id);
+    expect(state.assessmentRecords[0]).toMatchObject({ targetWord: word, responseStatus: "correct" });
+  });
+}
 
 for (const [cycleNumber, targetWord, checkSeed] of [[2, "sat", "lesson0"], [24, "buzz", "lesson5"]]) {
   test(`a fresh Cycle Check keeps ${targetWord} through reload, delivery and scoring`, async ({ page }) => {
