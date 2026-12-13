@@ -335,6 +335,10 @@
   box-shadow: none;
 }
 
+.guided-reading-reader-open .guided-reader-shell.picture-book .guided-page-listening .guided-page-text-frame:not(:has(.follow-along-active)) {
+  box-shadow: 0 0 0 2px #c78f24;
+}
+
 .guided-reading-reader-open .guided-reader-shell.picture-book .guided-page-text {
   height: auto;
   max-height: 100%;

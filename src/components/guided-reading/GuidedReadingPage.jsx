@@ -50,7 +50,8 @@ import {
 import { GUIDED_READING_SENTENCE_TIMINGS } from "../../data/guidedReadingSentenceTimings.js";
 import {
   guidedReadingSentenceAtTime,
-  matchingGuidedReadingSentenceIntervals
+  matchingGuidedReadingSentenceIntervals,
+  observeGuidedReadingClock
 } from "../../utils/guidedReading/followAlong.js";
 import {
   DECODING_SUPPORT_STAGES,
@@ -191,10 +192,22 @@ function GuidedReadingImage({
 
 const DEBUG_AUTOFIT = false;
 
+function revealNarratedSentence(content) {
+  if (content.scrollHeight <= content.clientHeight + 1) return;
+  const sentence = content.querySelector(".guided-sentence--narrating");
+  if (!sentence) return;
+  // Move only the text pane, without scrolling the book or moving keyboard focus.
+  const pane = content.getBoundingClientRect();
+  const cue = sentence.getBoundingClientRect();
+  if (cue.top < pane.top || cue.height > pane.height) content.scrollTop += cue.top - pane.top;
+  else if (cue.bottom > pane.bottom) content.scrollTop += cue.bottom - pane.bottom;
+}
+
 function AutoFitReadingText({
   children,
   className = "",
   text = "",
+  narratingSentence,
   layoutVersion = 0,
   maxFontSize = 30,
   minFontSize = 16,
@@ -205,6 +218,10 @@ function AutoFitReadingText({
   const contentRef = useRef(null);
   const [isOverflowing, setIsOverflowing] = useState(false);
   const [fitReady, setFitReady] = useState(false);
+
+  useLayoutEffect(() => {
+    if (narratingSentence != null) revealNarratedSentence(contentRef.current);
+  }, [narratingSentence]);
 
   useLayoutEffect(() => {
     const frame = frameRef.current;
@@ -256,13 +273,13 @@ function AutoFitReadingText({
       // A late font or Safari layout adjustment must never make the last
       // words unreachable. Auto adds no scrollbar while the page fits.
       content.style.overflowY = "auto";
-      showScrollCues();
-      // Removing the cue margin to measure can temporarily shorten the page.
-      // Keep a child at the same line through a late font or layout pass.
-      if (stillOverflowing && previousTop > 0) {
-        content.scrollTop = previousTop;
-        showScrollCues();
+      // Restore the child's reading position after refitting. If Follow along
+      // is active, bring the spoken line into view before updating the arrows.
+      if (stillOverflowing) {
+        if (previousTop > 0) content.scrollTop = previousTop;
+        revealNarratedSentence(content);
       }
+      showScrollCues();
       setIsOverflowing(stillOverflowing);
       fitCompleted = true;
       setFitReady(true);
@@ -924,6 +941,20 @@ export function GuidedReadingPage({
   const currentNarrationCue = followAlongEnabled && isPageAudioPlaying && narrationCue?.intervals === followAlongIntervals
     ? narrationCue
     : null;
+  useLayoutEffect(() => {
+    const audio = pageAudioRef.current;
+    if (!followAlongEnabled || !isPageAudioPlaying || !followAlongIntervals || !audio) return undefined;
+    const expectedUrl = new URL(currentPageAudioPath, document.baseURI).href;
+    let lastSentence;
+    return observeGuidedReadingClock(audio, time => {
+      if (pageAudioRef.current !== audio || (audio.currentSrc || audio.src) !== expectedUrl) return;
+      const sentenceIndex = guidedReadingSentenceAtTime(followAlongIntervals, time);
+      if (sentenceIndex === lastSentence) return;
+      lastSentence = sentenceIndex;
+      setNarrationCue({ intervals: followAlongIntervals, sentenceIndex });
+    });
+  }, [currentPageAudioPath, followAlongEnabled, followAlongIntervals, isPageAudioPlaying]);
+
   const followAlongControl = followAlongIntervals ? (
     <button
       aria-pressed={followAlongEnabled}
@@ -1450,22 +1481,6 @@ export function GuidedReadingPage({
     else goToPreviousPage();
   }
 
-  function trackPageNarrationCues(audio, readingPage, audioPath, ownsPlayback) {
-    const intervals = getFollowAlongIntervals(selectedBook, readingPage, audioPath);
-    const expectedUrl = intervals && new URL(audioPath, document.baseURI).href;
-    // Keep the position available when Follow along is enabled during playback or a pause.
-    const syncSentence = intervals ? () => {
-      if (!ownsPlayback() || (audio.currentSrc || audio.src) !== expectedUrl) return;
-      const sentenceIndex = guidedReadingSentenceAtTime(intervals, audio.currentTime);
-      setNarrationCue(previous => previous?.intervals === intervals && previous.sentenceIndex === sentenceIndex
-        ? previous
-        : { intervals, sentenceIndex });
-    } : null;
-    audio.ontimeupdate = syncSentence;
-    audio.onseeked = syncSentence;
-    return syncSentence;
-  }
-
   function setAudioNotice(message) {
     setAudioFeedback(message ? { message } : null);
   }
@@ -1550,11 +1565,8 @@ export function GuidedReadingPage({
       pageAudioRef.current = audio;
       setIsReadAloudPaused(false);
       const ownsPlayback = () => pageAudioRef.current === audio;
-      const syncSentence = trackPageNarrationCues(audio, page, currentPageAudioPath, ownsPlayback);
       audio.onplaying = () => {
-        if (!ownsPlayback()) return;
-        markNarrationPlaying();
-        syncSentence?.();
+        if (ownsPlayback()) markNarrationPlaying();
       };
       audio.onended = () => {
         if (pageAudioRef.current !== audio) return;
@@ -1683,20 +1695,19 @@ export function GuidedReadingPage({
       wholeBookSequenceAudioRef.current = audio;
       pageAudioRef.current = audio;
       const ownsPlayback = () => pageAudioRef.current === audio && wholeBookAbortRef.current === controller;
-      const syncSentence = trackPageNarrationCues(audio, readingPage, audioPath, ownsPlayback);
       audio.onplaying = () => {
-        if (!ownsPlayback()) return;
-        markNarrationPlaying();
-        syncSentence?.();
+        if (ownsPlayback()) markNarrationPlaying();
       };
       audio.onended = async () => {
         if (!ownsPlayback()) return;
+        // Reuse the authorized element via wholeBookSequenceAudioRef, but
+        // never resume the finished page during the pause between pages.
+        pageAudioRef.current = null;
         setNarrationCue(null);
         setIsPageAudioPlaying(false);
         setIsReadAloudPaused(false);
         const hasNextPage = autoAdvanceReadAloudRef.current
           && startIndex < selectedBook.pages.length - 1;
-        if (!hasNextPage && pageAudioRef.current === audio) pageAudioRef.current = null;
         setIsReadAloudLoading(hasNextPage);
 
         const readyToAdvance = await waitForGuidedReadingPause(
@@ -2762,7 +2773,7 @@ export function GuidedReadingPage({
                         : readerCopy.readWholeBook}
                   </button>
                   {!isReaderFullscreen && (isPageAudioPlaying || isWholeBookReading) && (
-                    <button className="lp-button lp-button-secondary" onClick={toggleReadAloudPause} type="button">
+                    <button className="lp-button lp-button-secondary" disabled={isReadAloudLoading || !isPageAudioPlaying} onClick={toggleReadAloudPause} type="button">
                       {isReadAloudPaused ? "Resume" : "Pause"}
                     </button>
                   )}
@@ -3005,6 +3016,7 @@ export function GuidedReadingPage({
                     aria-label="Page text"
                     className={`guided-page-text ${readerInteractionMode} ${lineFocusEnabled ? "line-focus-enabled" : ""}${currentNarrationCue ? " follow-along-active" : ""}`}
                     layoutVersion={readerLayoutVersion}
+                    narratingSentence={currentNarrationCue?.sentenceIndex}
                     lineHeight={readingMeasure.lineHeight}
                     maxFontSize={readingMeasure.maxFontSizePx}
                     minFontSize={isPictureBookReader ? Math.max(18, readingMeasure.minFontSizePx) : readingMeasure.minFontSizePx}
