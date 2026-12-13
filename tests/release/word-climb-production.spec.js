@@ -118,7 +118,13 @@ test("pausing freezes the physical ascent and the authored character pose togeth
 
 test("leaving during active climbing restores the same physical route and held input is released",async({page})=>{
  await openClimb(page);const game=page.locator('.word-climb');await game.focus();await page.keyboard.down('ArrowUp');await page.waitForTimeout(900);await page.keyboard.up('ArrowUp');
- const height=Number(await game.getAttribute('data-world-height'));expect(height).toBeGreaterThan(25);
+ // Key release can precede the React commit for the last physics step.
+ // Check both the visible position and the checkpoint against that same step.
+ const released = await page.evaluate(() => window.__arcadePreviewSnapshot({ motionOnly: true }));
+ expect(released.held).toEqual({ left: false, right: false, up: false });
+ const height = released.world.y;
+ expect(height).toBeGreaterThan(25);
+ await expect(game).toHaveAttribute('data-world-height', height.toFixed(2));
  await expect.poll(async()=>(await readClimbSnapshot(page))?.world.y).toBeCloseTo(height,1);
  const before=await readClimbSnapshot(page);
  await page.reload();await awaitClimbReady(page);

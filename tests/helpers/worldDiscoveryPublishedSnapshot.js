@@ -26,7 +26,7 @@ export const PUBLISHED_WORLD_DISCOVERY_IDS = Object.freeze([..."abcde"].flatMap(
 // This is a measurement helper, not an approval/fixture regeneration command.
 // Compare it with the fixed reviewed production snapshot. Shared registries may
 // grow; only the original books' rows and all media they consume are frozen.
-export function collectPublishedWorldDiscoverySnapshot() {
+export function collectPublishedWorldDiscoverySnapshot({ mapWordPath = (_word, audioPath) => audioPath } = {}) {
   const ids = new Set(PUBLISHED_WORLD_DISCOVERY_IDS);
   const books = getRuntimeGuidedReadingBooks().filter(book => ids.has(book.id));
   const categories = { illustrations: new Set(), cards: new Set(), pageAudio: new Set(), wordAudio: new Set(), references: new Set(["source-art/world-discovery/cast-v1.png"]), receipts: new Set(), productionReviews: new Set(["source-art/world-discovery/card-cover-review.json", "source-art/world-discovery/narration-review.json"]) };
@@ -48,7 +48,7 @@ export function collectPublishedWorldDiscoverySnapshot() {
       const audio = getGuidedReadingPageAudioPath(page);
       categories.pageAudio.add(publicFile(audio));
       const wordAudio = [...new Set(words(page.text))].sort().map(word => {
-        const audioPath = getGuidedReadingWordProductionAudioPath(word, { bookId: book.id, page });
+        const audioPath = mapWordPath(word, getGuidedReadingWordProductionAudioPath(word, { bookId: book.id, page }));
         categories.wordAudio.add(publicFile(audioPath));
         return [word, audioPath];
       });

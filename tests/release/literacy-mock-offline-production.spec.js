@@ -1,3 +1,4 @@
+import { resolveLiteracyMockAudioPath } from '../../src/data/literacyMockAudioDelivery.js';
 import { expect,test } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { loadLiteracyMockBank } from '../../src/data/literacyMockBank.js';
@@ -16,7 +17,9 @@ function retainedMediaPaths(bank, ids) {
   const reserve = new Set(ids);
   return [...new Set(bank.filter(item => reserve.has(item.id)).flatMap(item =>
     [...item.requiredAudioPaths, ...item.requiredImagePaths].map(path =>
-      withRepairedImageVersion(resolveLiteracyMockImagePath(path.split('#')[0]))
+      path.startsWith('/audio/')
+        ? resolveLiteracyMockAudioPath(path.split('#')[0])
+        : withRepairedImageVersion(resolveLiteracyMockImagePath(path.split('#')[0]))
     )
   ))];
 }

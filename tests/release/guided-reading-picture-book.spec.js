@@ -39,6 +39,13 @@ async function expectScrollableStory(reader) {
   await expect(frame).not.toHaveAttribute("data-more-below", "");
   await expect.poll(() => frame.evaluate(node => getComputedStyle(node, "::before").content)).toBe('""');
   await expect(text.locator(".guided-word").last()).toBeInViewport({ ratio: 1 });
+  // A late refit must not pull the last line back under the bottom edge.
+  await text.evaluate(async () => {
+    window.dispatchEvent(new Event("orientationchange"));
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+  await expect(frame).not.toHaveAttribute("data-more-below", "");
+  await expect(text.locator(".guided-word").last()).toBeInViewport({ ratio: 1 });
   await text.press("Home");
   await expect(frame).not.toHaveAttribute("data-more-above", "");
   await expect(text.locator(".guided-word").first()).toBeInViewport({ ratio: 1 });

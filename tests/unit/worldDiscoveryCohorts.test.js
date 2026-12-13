@@ -268,7 +268,7 @@ test("the December page review changes only the seven approved recordings and th
   for (const { id, from, size, books, newWords } of expected) {
     const cohort = manifest.cohorts.find(row => row.id === id);
     const prior = bindings(JSON.parse(fs.readFileSync(new URL(`../../source-art/world-discovery/remediation/2026-12-12/${from}-narration-inventory.json`, import.meta.url))));
-    const current = bindings(JSON.parse(fs.readFileSync(new URL(`../../${cohort.narrationInventory}`, import.meta.url))));
+    const current = bindings(JSON.parse(fs.readFileSync(new URL(`../../source-art/world-discovery/remediation/2026-12-13/${id}-page-review-narration-inventory.json`, import.meta.url))));
     assert.equal(prior.length, size);
     const priorByPath = new Map(prior.map(row => [row.audioPath, row]));
     const currentByPath = new Map(current.map(row => [row.audioPath, row]));
@@ -355,4 +355,33 @@ for (const [label, change] of [
     value => change(value.books.find(row => row.bookId === receipt.bookId)));
   await assert.rejects(auditWorldDiscoveryCohort(manifest.cohorts[0]), /complete-book inspection does not bind current text and image/);
   assert.ok(reads() > 0);
+});
+
+test("the subsequent word repair preserves all other bindings and historical recordings", () => {
+  const read = file => fs.readFileSync(new URL(`../../${file}`, import.meta.url));
+  const bindings = file => {
+    const plan = JSON.parse(read(file));
+    return new Map([...plan.required, ...plan.reused].map(row => [row.audioPath, row]));
+  };
+  for (const cohort of manifest.cohorts) {
+    const before = bindings(`source-art/world-discovery/remediation/2026-12-13/${cohort.id}-page-review-narration-inventory.json`);
+    const after = bindings(cohort.narrationInventory);
+    const consumers = collectWorldDiscoveryCohortAudio(readWorldDiscoveryCohort(cohort).books);
+    const expected = cohort.id === "21-30" ? ["head", "too"] : ["head", "hill", "me", "too"];
+    for (const [first, second] of [[before, after], [after, before]]) {
+      const changes = [];
+      for (const [path, row] of first) {
+        if (second.has(path)) {
+          assert.deepEqual(row, second.get(path), path);
+          continue;
+        }
+        assert.equal(row.kind, "word");
+        assert.equal(row.texts.length, 1);
+        assert.equal(createHash("sha256").update(read(`public${path}`)).digest("hex"), row.audioSha256, path);
+        if (first === after) assert.equal(consumers.get(path)?.audioSha256, row.audioSha256, path);
+        changes.push(row.texts[0]);
+      }
+      assert.deepEqual(changes.sort(), expected);
+    }
+  }
 });

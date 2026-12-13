@@ -576,6 +576,9 @@ function startGame(mount, opts) {
     park.add(group);
   }
 
+  // The bowl is present in every park. Its rim needs a rideable approach
+  // even when the beginner route omits the more difficult jumps.
+  addRamp(-51, -14, Math.PI, 12, 18, 3.6);
   if (difficulty === "easy") {
     // Actual gentle side banks are visible from the opening and stay clear of
     // the teaching corridor and the existing planted furniture islands.
@@ -585,7 +588,6 @@ function startGame(mount, opts) {
     addSkillSign(-31, 28, Math.PI * 0.04, "LISTEN");
     addSkillSign(31, -8, -Math.PI * 0.04, "BUILD");
   } else {
-    addRamp(-51, -14, Math.PI, 12, 18, 3.6);
     addRamp(24, -24, Math.PI * 1.18, 20, 22, 5.2);
     addRamp(-2, 56, Math.PI, 32, 18, 4.1);
     addRamp(44, -46, -Math.PI * 0.38, 16, 18, 3.8);
@@ -919,6 +921,10 @@ function startGame(mount, opts) {
   graphicsNotice.setAttribute('role','status');overlay.appendChild(graphicsNotice);
   const movementControls = overlay.querySelectorAll('[data-gg-btn]');
   let presented = false;
+  // The fallback renderer replaces the canvas, not the keyboard. Keep only
+  // physical keys that are still down when the replacement frame appears.
+  const heldKeys = new Map();
+  let changingRenderer = false;
   const setMovementReady = ready => {
     if (!ready) presented = false;
     overlay.dataset.presented = String(presented);
@@ -941,7 +947,16 @@ function startGame(mount, opts) {
     if ([...movementControls].includes(document.activeElement)) {
       mount.closest('.lg-game-player-main')?.focus({ preventScroll: true });
     }
-    graphicsLoading=true;releaseControls();setMovementReady(false);physicsClock.reset();frameTelemetry.reset();
+    changingRenderer = presented;
+    graphicsLoading = true;
+    const active = new Set(heldKeys.values());
+    for (const key of Object.keys(keys)) {
+      if (!active.has(key === "jumpPressed" ? "jump" : key)) keys[key] = false;
+    }
+    movementControls.forEach(button => { button.style.transform = ""; });
+    setMovementReady(false);
+    physicsClock.reset();
+    frameTelemetry.reset();
     detachContextGuard();premiumRender.destroy();presentationHost.switchCanvas(reason);
     renderer.setPixelRatio(arcadePixelRatio(1.5));renderer.setSize(mount.clientWidth||960,mount.clientHeight||560,false);
     canvasPresentation=createSkateCanvasPresentation({world:theme.world,renderer,camera,sceneData:gardenWorld.canvasScene(),ramps:rampZones,platforms:platformZones,rails:railZones,heroScale:skater.scale.y});
@@ -1045,7 +1060,11 @@ function startGame(mount, opts) {
       mount.dataset.skateTravelLog=JSON.stringify(assistTravelLog);
       saveCurrentSession();
     });
-    button.addEventListener("keydown",event=>{const key={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"push",ArrowDown:"brake"}[event.key];if(key){event.preventDefault();setKey(key,true);}});
+    button.addEventListener("keydown", event => {
+      if (!event.key.startsWith("Arrow")) return;
+      event.stopPropagation();
+      onKeyDown(event, true);
+    });
     mount.appendChild(button);return button;
   }
 
@@ -1974,6 +1993,12 @@ function startGame(mount, opts) {
       presented=true;
       graphicsNotice.hidden=true;
       setMovementReady(true);
+      if (changingRenderer) {
+        changingRenderer = false;
+        for (const action of new Set(heldKeys.values())) {
+          if (!keys[action]) setKey(action, true);
+        }
+      }
       updateWorldChoices();
     }
     if (renderedTier !== 'canvas' && renderedTier !== qualityTier) {
@@ -2001,24 +2026,29 @@ function startGame(mount, opts) {
     keys[key] = value;
   }
 
-  function onKeyDown(event) {
-    if (isInteractiveKeyTarget(event.target, event.key)) return;
-    if (["ArrowLeft", "a", "A"].includes(event.key)) setKey("left", true);
-    else if (["ArrowRight", "d", "D"].includes(event.key)) setKey("right", true);
-    else if (["ArrowUp", "w", "W"].includes(event.key)) setKey("push", true);
-    else if (["ArrowDown", "s", "S"].includes(event.key)) setKey("brake", true);
-    else if (event.key === " " || event.key === "Enter") setKey("jump", true);
-    else return;
+  const keyboardActions = new Map([
+    ["arrowleft", "left"], ["a", "left"], ["arrowright", "right"], ["d", "right"],
+    ["arrowup", "push"], ["w", "push"], ["arrowdown", "brake"], ["s", "brake"],
+    [" ", "jump"], ["enter", "jump"]
+  ]);
+
+  function onKeyDown(event, fromFlag = false) {
+    if (!fromFlag && isInteractiveKeyTarget(event.target, event.key)) return;
+    const key = event.key.toLowerCase();
+    const action = keyboardActions.get(key);
+    if (!action || paused || completed || document.hidden || (!presented && !changingRenderer)) return;
     event.preventDefault();
+    if (event.repeat || heldKeys.has(key)) return;
+    heldKeys.set(key, action);
+    if (!changingRenderer) setKey(action, true);
   }
 
   function onKeyUp(event) {
-    if (["ArrowLeft", "a", "A"].includes(event.key)) setKey("left", false);
-    else if (["ArrowRight", "d", "D"].includes(event.key)) setKey("right", false);
-    else if (["ArrowUp", "w", "W"].includes(event.key)) setKey("push", false);
-    else if (["ArrowDown", "s", "S"].includes(event.key)) setKey("brake", false);
-    else if (event.key === " " || event.key === "Enter") setKey("jump", false);
-    else return;
+    const key = event.key.toLowerCase();
+    const action = heldKeys.get(key);
+    if (!action) return;
+    heldKeys.delete(key);
+    if (![...heldKeys.values()].includes(action)) setKey(action, false);
     if (!isInteractiveKeyTarget(event.target)) event.preventDefault();
   }
 
@@ -2047,6 +2077,8 @@ function startGame(mount, opts) {
   }
 
   function releaseControls() {
+    heldKeys.clear();
+    changingRenderer = false;
     Object.keys(keys).forEach(key => { keys[key] = false; });
     overlay.querySelectorAll('[data-gg-btn]').forEach(button => { button.style.transform = ""; });
   }
@@ -2165,6 +2197,7 @@ function startGame(mount, opts) {
         wordDelivery,wordReceipt:wordReceipt?{...wordReceipt}:null,picture:{source:pictureUrl,delivery:pictureDelivery},supportReasons:[...supportReasons],evidence:structuredClone(evidence),
         position: { x: player.pos.x, z: player.pos.z },
         heading: player.yaw, speed: player.speed, height: player.air,
+        heldActions: [...new Set(heldKeys.values())],
         grounded: player.onGround, stun: player.stun, grind: player.grind,
         motorRecoveries: player.motorRecoveries, landingRecoveries: player.landingRecoveries, lastContact: player.lastContact?structuredClone(player.lastContact):null, activeSeconds: activeSimulationSeconds,
         assistRoute: assistRoute.map(point => ({ ...point })),

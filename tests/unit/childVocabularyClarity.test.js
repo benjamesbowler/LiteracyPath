@@ -1,3 +1,4 @@
+import { getStoryQuestLedaAudioPath } from "../../src/data/storyQuestLedaAudio.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -74,4 +75,15 @@ test("every word-audio resolver and compound part uses the corrected ribbon bow"
     }
   }
   assert.ok(rainbows > 0);
+});
+
+test("word help and Story Quests share the corrected exact recordings", () => {
+  for (const word of ["call", "knocks", "fit", "listens", "that's", "head", "me", "too", "plip", "hill"]) {
+    const corrected = CHILD_WORD_AUDIO_OVERRIDES[word];
+    assert.ok(corrected && fs.existsSync(new URL(`../../public${corrected}`, import.meta.url)), word);
+    assert.equal(getLedaWordAudioPath(word), corrected, word);
+    assert.equal(LEDA_WORD_AUDIO[word], corrected, word);
+    assert.equal(getStoryQuestLedaAudioPath(word), corrected, word);
+  }
+  assert.equal(getStoryQuestLedaAudioPath("Listen near Dozy"), "/audio/production/en-US/story_page/listen-near-dozy-6a6b997d21.mp3");
 });

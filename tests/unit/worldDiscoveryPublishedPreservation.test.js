@@ -41,8 +41,10 @@ test("the original first-fifty release fixture remains immutable after the autho
   assert.equal(createHash("sha256").update(decemberBytes).digest("hex"), pageFixture.priorFixtureSha256);
   const pageEvidence = fs.readFileSync(new URL(`../../${pageFixture.completeBookReview}`, import.meta.url));
   assert.equal(createHash("sha256").update(pageEvidence).digest("hex"), pageFixture.completeBookReviewSha256);
-  assert.equal(pageFixture.registration, currentRegistration);
-  const registrationBytes = fs.readFileSync(new URL(`../../${currentRegistration}`, import.meta.url));
+  assert.equal(currentRegistration, "src/content/world-discovery/registrations/2026-12-13/01-10-word-clarity.json");
+  const wordEvidence = fs.readFileSync(new URL(`../../${currentRegistration}`, import.meta.url));
+  assert.equal(createHash("sha256").update(wordEvidence).digest("hex"), "ceaf8c6aa97494f0ecec5025da669bb8094bec785a30a373378708b0960a4526");
+  const registrationBytes = fs.readFileSync(new URL(`../../${pageFixture.registration}`, import.meta.url));
   assert.equal(createHash("sha256").update(registrationBytes).digest("hex"), pageFixture.registrationSha256);
   for (const row of wardrobeFixture.archivedDeliveries) {
     const archivedBytes = fs.readFileSync(new URL(`../../${row.path}`, import.meta.url));
@@ -56,7 +58,30 @@ test("the original first-fifty release fixture remains immutable after the autho
 });
 
 test("the current first-fifty review binds the D04 art and exact approved prose and audio changes", () => {
-  const current = collectPublishedWorldDiscoverySnapshot();
+  // Check both sides of the word-only repair. Reconstruct the previous
+  // first-fifty snapshot only after checking each live file and digest.
+  const changedWords = new Map([
+    ["head", ["head-13ceeb862f.mp3", "head-38a7334566.mp3", "b0179f4d94f4ac86f3d1e00ac0c854d5585c88deb6a5500adcf2e489b5f3152a"]],
+    ["me", ["me-54f7634f80.mp3", "me-423ee6465b.mp3", "6d28d6f163f5b49a040a7fa1fc5ac4f5dd7d5afe1320a4d62892af85e8b77aaf"]],
+    ["too", ["too-70df696dd3.mp3", "too-a04c4dfc1f.mp3", "753290539964c085d56437c9df7a88f3e80618cee6518317013e5d6dfbda084a"]],
+    ["hill", ["hill-16bddeb667.mp3", "hill-a1f16f4dd0.mp3", "31004a2a92249c3acd52e544066d7da185e0a45f0abb1b78d09dd7f0dd30ce2a"]],
+  ]);
+  const checked = new Set();
+  const current = collectPublishedWorldDiscoverySnapshot({
+    mapWordPath(word, path) {
+      const key = word.toLowerCase();
+      if (!changedWords.has(key)) return path;
+      const [previous, replacement, sha256] = changedWords.get(key);
+      assert.equal(path, `/audio/production/en-US/isolated_word/${replacement}`);
+      if (!checked.has(key)) {
+        const bytes = fs.readFileSync(new URL(`../../public${path}`, import.meta.url));
+        assert.equal(createHash("sha256").update(bytes).digest("hex"), sha256);
+        checked.add(key);
+      }
+      return `/audio/production/en-US/isolated_word/${previous}`;
+    }
+  });
+  assert.deepEqual(checked, new Set(changedWords.keys()));
   assert.deepEqual(current.runtimeOrder, PUBLISHED_WORLD_DISCOVERY_IDS);
   const { delta } = groundingFixture;
   assert.deepEqual(Object.keys(delta).sort(), ["assets", "runtimeBindings", "sharedReviewRows", "sourceFiles"]);

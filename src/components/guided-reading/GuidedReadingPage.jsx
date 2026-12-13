@@ -255,6 +255,8 @@ function AutoFitReadingText({
       if (cancelled) return false;
       if (!frame.clientWidth || !frame.clientHeight) return false;
       const previousTop = content.scrollTop;
+      const wasAtEnd = previousTop > 0
+        && content.scrollHeight - content.clientHeight - previousTop <= 1;
 
       content.style.fontSize = `${maxFontSize}px`;
       content.style.lineHeight = String(lineHeight);
@@ -287,7 +289,11 @@ function AutoFitReadingText({
       // Restore the child's reading position after refitting. If Follow along
       // is active, bring the spoken line into view before updating the arrows.
       if (stillOverflowing) {
-        if (previousTop > 0) content.scrollTop = previousTop;
+        // The arrow margin can add a line. Restore it before positioning
+        // the text so the browser doesn't clamp the child's place to the
+        // shorter, uncued layout during a font or orientation change.
+        frame.setAttribute("data-more-below", "");
+        content.scrollTop = wasAtEnd ? content.scrollHeight : previousTop;
         revealNarratedSentence(content);
       }
       showScrollCues();

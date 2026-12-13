@@ -6455,8 +6455,8 @@
       "key": "call",
       "text": "call",
       "synthesisText": "call",
-      "audioPath": "/audio/production/en-US/isolated_word/call-2f95d30428.mp3",
-      "audioSha256": "0da1c8e483215a6c92028eb611eeee7fec22e1830dc49e0a12ab7f34ca559718",
+      "audioPath": "/audio/production/en-US/isolated_word/call-5bd8ab40ad.mp3",
+      "audioSha256": "248611c66cfd0a2c1f1143b0a1c0a0010c21e056703451ef75aeff745e306bd6",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "existing Leda word bank",
       "references": [
@@ -11239,10 +11239,10 @@
       "key": "knocks",
       "text": "knocks",
       "synthesisText": "knocks",
-      "audioPath": "/audio/production/en-US/story_page/knocks-2144c2b287.mp3",
-      "audioSha256": "17aba141630f46fdcd912cdd38467be2ff7797fa028870667293f66f400ac24b",
+      "audioPath": "/audio/production/en-US/isolated_word/knocks-f949405e06.mp3",
+      "audioSha256": "0dc029d4d7089bba45aa1c6befa52c7924260594a5b23d5179ae74d1800577b8",
       "voice": "en-US-Chirp3-HD-Leda",
-      "source": "Google Cloud Text-to-Speech",
+      "source": "existing Leda word bank",
       "references": [
         {
           "questId": "mw_ra_c_02_fern_wren_walking_garden",
@@ -14312,12 +14312,11 @@
     {
       "key": "fit",
       "text": "fit",
-      "synthesisText": "fit.",
-      "repairRevision": "2026-09-29-clarity-1",
-      "audioPath": "/audio/production/en-US/story_page/fit-41d93fd638.mp3",
-      "audioSha256": "8f5d8a3ac13aafebe72609ca31b6f852f7e85788d97ba7486d3d4ba48f3b2801",
+      "synthesisText": "fit",
+      "audioPath": "/audio/production/en-US/isolated_word/fit-77a429110b.mp3",
+      "audioSha256": "84ea2a055f43b780690a54e69733d663c386c7da5518a58e7c082978a947587a",
       "voice": "en-US-Chirp3-HD-Leda",
-      "source": "Google Cloud Text-to-Speech",
+      "source": "existing Leda word bank",
       "references": [
         {
           "questId": "mw_ra_c_03_luna_burrow_star_shell_door",
@@ -16057,12 +16056,11 @@
     {
       "key": "listens",
       "text": "listens",
-      "synthesisText": "listens.",
-      "repairRevision": "2026-09-29-clarity-1",
-      "audioPath": "/audio/production/en-US/story_page/listens-8f9f850a2f.mp3",
-      "audioSha256": "ad3e65d151de32dc14ade2f5ad97b9c960bed14389b28532990462f0eb58f68e",
+      "synthesisText": "listens",
+      "audioPath": "/audio/production/en-US/isolated_word/listens-39c2c9d713.mp3",
+      "audioSha256": "acb2e4faeede2ce1dabd296372274b4feb5325be9f9c7d1cb2f08e5b07f97c28",
       "voice": "en-US-Chirp3-HD-Leda",
-      "source": "Google Cloud Text-to-Speech",
+      "source": "existing Leda word bank",
       "references": [
         {
           "questId": "mw_ra_c_04_dewdrop_flint_lost_glow",
@@ -16128,8 +16126,8 @@
       "key": "that's",
       "text": "That’s",
       "synthesisText": "That’s",
-      "audioPath": "/audio/production/en-US/isolated_word/that-s-2a732739b4.mp3",
-      "audioSha256": "f9365a3cd2d00e311509e0c99ff880830bf99337bcf9297536806ccf3ba7f170",
+      "audioPath": "/audio/production/en-US/isolated_word/that-s-6d557d0673.mp3",
+      "audioSha256": "38a113244e8844a349bb376b9f924c3680b44e3700b24af83d983ded658d98f7",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "existing Leda word bank",
       "references": [
@@ -18557,8 +18555,8 @@
       "key": "head",
       "text": "head",
       "synthesisText": "head",
-      "audioPath": "/audio/production/en-US/isolated_word/head-13ceeb862f.mp3",
-      "audioSha256": "92a7cc0ff05a2cd15e525c36c3ae7167b0742112dd871c498b9f7cac26610ae1",
+      "audioPath": "/audio/production/en-US/isolated_word/head-38a7334566.mp3",
+      "audioSha256": "b0179f4d94f4ac86f3d1e00ac0c854d5585c88deb6a5500adcf2e489b5f3152a",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "existing Leda word bank",
       "references": [
@@ -18689,8 +18687,8 @@
       "key": "me",
       "text": "me",
       "synthesisText": "me",
-      "audioPath": "/audio/production/en-US/isolated_word/me-54f7634f80.mp3",
-      "audioSha256": "cfd636f8dea473b74e9bf1d9e9ccf76fb66c078b06321d5f0f52ebee6b6a3bb5",
+      "audioPath": "/audio/production/en-US/isolated_word/me-423ee6465b.mp3",
+      "audioSha256": "6d28d6f163f5b49a040a7fa1fc5ac4f5dd7d5afe1320a4d62892af85e8b77aaf",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "existing Leda word bank",
       "references": [
@@ -20797,8 +20795,8 @@
       "key": "too",
       "text": "too",
       "synthesisText": "too",
-      "audioPath": "/audio/production/en-US/isolated_word/too-70df696dd3.mp3",
-      "audioSha256": "daeaf8fed9fc0f91d3e2cec702a22b7c43470c57988a91ccf8be3ade48e531ed",
+      "audioPath": "/audio/production/en-US/isolated_word/too-a04c4dfc1f.mp3",
+      "audioSha256": "753290539964c085d56437c9df7a88f3e80618cee6518317013e5d6dfbda084a",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "existing Leda word bank",
       "references": [
@@ -23169,10 +23167,10 @@
       "key": "plip",
       "text": "Plip",
       "synthesisText": "Plip",
-      "audioPath": "/audio/production/en-US/story_page/plip-21fb41b1f2.mp3",
-      "audioSha256": "fc6861e67886efc313dc94527d891f5fd6d054c0fa393863f9d6f7e9f43d4e3f",
+      "audioPath": "/audio/production/en-US/isolated_word/plip-0e61784934.mp3",
+      "audioSha256": "80c1e52099ef832675a02469ecf18d52893e13ee670408509742010fd4ec921b",
       "voice": "en-US-Chirp3-HD-Leda",
-      "source": "Google Cloud Text-to-Speech",
+      "source": "existing Leda word bank",
       "references": [
         {
           "questId": "dp_ra_b_03_grumpy_almost_good_day",
@@ -24748,12 +24746,11 @@
     {
       "key": "hill",
       "text": "hill",
-      "synthesisText": "hill.",
-      "repairRevision": "2026-09-29-clarity-1",
-      "audioPath": "/audio/production/en-US/story_page/hill-52089e4898.mp3",
-      "audioSha256": "26d75bc03760f076290627c5b4a36c17d27aee5ada2b76bc3ef79c114787bac1",
+      "synthesisText": "hill",
+      "audioPath": "/audio/production/en-US/isolated_word/hill-a1f16f4dd0.mp3",
+      "audioSha256": "31004a2a92249c3acd52e544066d7da185e0a45f0abb1b78d09dd7f0dd30ce2a",
       "voice": "en-US-Chirp3-HD-Leda",
-      "source": "Google Cloud Text-to-Speech",
+      "source": "existing Leda word bank",
       "references": [
         {
           "questId": "dp_ra_b_04_bouncy_big_bounce",
@@ -24910,8 +24907,13 @@
       "key": "listen near dozy",
       "text": "Listen near Dozy",
       "synthesisText": "Listen near Dozy",
-      "audioPath": "/audio/production/en-US/story_page/listen-near-dozy-2d2f1260d0.mp3",
-      "audioSha256": "473e78172c9966bdeb0e085b3a1accbc0089ba6d787fbb761ba6157912c2b457",
+      "pronunciation": {
+        "ssml": "<speak>Listen near <phoneme alphabet=\"ipa\" ph=\"ˈdoʊzi\">Dozy</phoneme>.</speak>",
+        "speakingRate": 0.88,
+        "take": 1
+      },
+      "audioPath": "/audio/production/en-US/story_page/listen-near-dozy-6a6b997d21.mp3",
+      "audioSha256": "14082d8e511e5885e9f03ec707bb0bd7a7c3576bd5d8a8dce630706b78a963f1",
       "voice": "en-US-Chirp3-HD-Leda",
       "source": "Google Cloud Text-to-Speech",
       "references": [

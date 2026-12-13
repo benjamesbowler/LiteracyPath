@@ -39,6 +39,7 @@ async function open(page, difficulty = 'easy', sound = false) {
   });
   await page.waitForFunction(()=>window.__arcadePreviewSnapshot?.()?.assetsLoading===false,null,{timeout:45000});
   await page.waitForFunction(()=>{const state=window.__arcadePreviewSnapshot?.();return state&&!state.graphicsLoading&&state.phase==='playing';},null,{timeout:45000,polling:250});
+  await expect(world.locator('.gg-game-hud')).toHaveAttribute('data-presented', 'true', {timeout: 20000});
   return world;
 }
 async function skate(page, value, kind = 'part') {
@@ -46,7 +47,13 @@ async function skate(page, value, kind = 'part') {
   await expect(button).toBeVisible();
   // Projected labels follow their physical destination, so dispatch a real pointer
   // at their current centre without waiting for the moving label to become still.
-  const box = await button.boundingBox();
+  // A renderer transition can briefly hide the projected button after its
+  // first visible frame. Only send one real pointer action at a live centre.
+  let box;
+  await expect.poll(async () => {
+    box = await button.boundingBox();
+    return Boolean(box && box.width && box.height);
+  }, {timeout: 15000}).toBe(true);
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await expect(page.locator('[data-skater-asset]')).toHaveAttribute('data-skate-destination',value);
 }
@@ -277,6 +284,20 @@ async function poseFixture(page, x, z, yaw = Math.PI) {
     await route.fulfill({response,body:patched});
   });
 }
+test('holding a second steering key keeps moving until release or focus loss', async ({page}) => {
+  await open(page);
+  const flag = page.locator('[data-skate-choice=part]').first();
+  await flag.focus();
+  await page.keyboard.down('ArrowUp');
+  await page.keyboard.down('w');
+  await page.keyboard.up('ArrowUp');
+  await expect.poll(async () => (await snapshot(page)).heldActions).toEqual(['push']);
+  await expect.poll(async () => (await snapshot(page)).speed, {timeout: 10000}).toBeGreaterThan(5);
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  expect((await snapshot(page)).heldActions).toEqual([]);
+  await page.keyboard.up('w');
+});
+
 test('native steering rides the authored bowl entrance and remains on its solid surface', async ({
   page
 }) => {
@@ -284,7 +305,12 @@ test('native steering rides the authored bowl entrance and remains on its solid 
   await poseFixture(page, -51, -3);
   const world = await open(page);
   await page.keyboard.down('ArrowUp');
-  await expect.poll(async()=>Number(await world.getAttribute('data-skater-height')),{timeout:10000}).toBeGreaterThan(2);
+  // The skater crosses the lip between slow polling intervals. Check height
+  // and contact on the same rendered frame, before the descent into the bowl.
+  await page.waitForFunction(() => {
+    const skater = document.querySelector('[data-skater-asset]');
+    return Number(skater?.dataset.skaterHeight) > 2 && skater.dataset.skaterGrounded === 'true';
+  }, null, { polling: 'raf', timeout: 10000 });
   await page.keyboard.up('ArrowUp');
   await expect(world).toHaveAttribute('data-skater-grounded', 'true');
   await page.screenshot({
