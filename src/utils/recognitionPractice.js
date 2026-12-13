@@ -32,7 +32,8 @@ const SAME_SPOKEN_WORD = [
   ["whole", "hole"], ["some", "sum"], ["blue", "blew"], ["would", "wood"],
   ["made", "maid"], ["meet", "meat"], ["week", "weak"], ["wear", "where", "ware"],
   ["piece", "peace"], ["plain", "plane"], ["pair", "pear", "pare"],
-  ["break", "brake"], ["flower", "flour"]
+  ["break", "brake"], ["flower", "flour"], ["site", "sight"], ["passed", "past"],
+  ["wait", "weight"], ["weather", "whether"], ["cents", "sense"], ["lead", "led"]
 ];
 
 export function sightWordPool(difficulty = "easy") {
@@ -42,9 +43,21 @@ export function sightWordPool(difficulty = "easy") {
     .map(word => word === 'i' ? 'I' : word);
 }
 
+function sameSpokenWords(normalized) {
+  return new Set(SAME_SPOKEN_WORD.filter(group => group.includes(normalized)).flat());
+}
+
+// A saved balloon board can predate the spoken-word filter. Keep the old
+// choices in place and switch that turn to a supported printed match.
+export function hasSpokenFoil(target, options) {
+  const normalized = target.toLowerCase();
+  const ambiguous = sameSpokenWords(normalized);
+  return options.some(word => word.toLowerCase() !== normalized && ambiguous.has(word.toLowerCase()));
+}
+
 export function hfwOptions(target, pool, random = Math.random, foilCount = 5) {
   const normalized = target.toLowerCase();
-  const ambiguous = new Set(SAME_SPOKEN_WORD.filter(group => group.includes(normalized)).flat());
+  const ambiguous = sameSpokenWords(normalized);
   const neighbours = new Set(WORD_NEIGHBOURS.filter(group => group.includes(normalized)).flat());
   const candidates = shuffled([...new Set(pool)], random)
     .filter(word => word.toLowerCase() !== normalized && !ambiguous.has(word.toLowerCase()));

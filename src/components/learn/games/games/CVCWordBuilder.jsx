@@ -12,7 +12,7 @@ import { WorkshopObjectAction } from "../shared/WorkshopObjectAction.jsx";
 import { PlayHero, WordPicture, PhonicsTargetHint } from "./PhonicsPlayShared.jsx";
 import { useStageSnapshot, useResumeTransition } from "./phonicsSession.js";
 import { practiceEvidence } from "./phonicsPlayModel.js";
-import { shuffleBuildingChoices } from "./phonicsBuildingRounds.js";
+import { buildWorkshopTiles } from "./phonicsBuildingRounds.js";
 import "./phonics-building.css";
 
 const helpers = [CAST.speedy, CAST.chompy, CAST.pip];
@@ -23,13 +23,13 @@ export function BuildingScene({ scene, kind, difficulty = "easy", prompt, instru
     <header className="pb-hud">
       <div><strong>{prompt}</strong><p>{instruction}</p></div>
       {scene && <button className="pb-switch" type="button" aria-label={`Change helper, now ${pal.name}`} disabled={paused || solved}
-        onClick={() => scene.setHelper((scene.helper + 1) % helpers.length)}><img src={pal.heroSprite} alt="" /><span>↻</span></button>}
+        onClick={() => scene.setHelper((scene.helper + 1) % helpers.length)}><img key={pal.name} onError={event => { event.currentTarget.style.display = "none"; }} src={pal.heroSprite} alt="" /><span>↻</span></button>}
       <span className="pb-progress" aria-label={`${progress} of ${total} completed`}>{progress}/{total}</span>
       <button type="button" className="pb-replay" disabled={paused || !canHear} onClick={replay} aria-label="Hear target word"><span aria-hidden="true">♪</span></button>
     </header>
     <div className="pb-world">
       <div className={`pb-picture-card${kind === "family" ? " pb-family-object is-current" : ""}`}><WordPicture key={target} word={target} answerNeutral={!solved} />{solved && <strong>{target}</strong>}<PhonicsTargetHint word={target} mistakes={mistakes} solved={solved} /></div>
-      {scene ? <img src={pal.heroSprite} className="pp-hero pb-host" alt={pal.name} /> : <PlayHero difficulty={difficulty} className="pb-host" />}
+      {scene ? <img key={pal.name} onError={event => { event.currentTarget.style.display = "none"; }} src={pal.heroSprite} className="pp-hero pb-host" alt={pal.name} /> : <PlayHero difficulty={difficulty} className="pb-host" />}
       {children}
     </div>
     <p className="pb-feedback" role="status" aria-live="polite">{feedback}</p>
@@ -47,16 +47,12 @@ export function CvcWorkshopStage({ scene, state, round, setRound, correct, setCo
   const [hintMistakes, setHintMistakes] = useState(resume?.attempts || 0);
   const [done, setDone] = useState(Boolean(resume?.done));
   const placedRef = useRef(placed), solvedRef = useRef(Boolean(resume?.done)), attempts = useRef(resume?.attempts || 0);
-  const [bankSeed] = useState(() => resume?.bankSeed ?? Math.random());
+  const [bankSeed] = useState(() => resume?.bankSeed ?? (state.sessionSeed || Math.random()));
   const nextSlot = placed.findIndex(piece => !piece);
   const tiles = useMemo(() => {
     if (nextSlot < 0) return [];
-    const candidates = [...new Set(state.rounds.flatMap(item => item.units.map(unit => unit.grapheme)))];
     const random = gameRandom(`${target.id}:${state.rerollKey || 0}:${bankSeed}:${nextSlot}:tile-bank`);
-    const shuffle = values => shuffleBuildingChoices(values, random);
-    const expected = target.units[nextSlot].grapheme;
-    const decoys = shuffle(candidates.filter(grapheme => grapheme !== expected)).slice(0, 2);
-    return shuffle([expected, ...decoys]);
+    return buildWorkshopTiles(state.rounds, target.units[nextSlot], random);
   }, [target, state, bankSeed, nextSlot]);
   const { canHear, replay } = useRecordedPracticeCue(target.word, isSoundEnabled && !paused, true, ownReplay);
   const modelling = useRef(null);

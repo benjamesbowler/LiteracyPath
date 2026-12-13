@@ -13,6 +13,16 @@ async function open(page, game, difficulty = "easy", sound = 0) {
   await page.goto(`/preview/game-overlay.html?game=${game}&difficulty=${difficulty}&sound=${sound}`);
   await expect(page.locator(".psw-game")).toBeVisible();
 }
+test("tablet Hopscotch character clears the sentence even with a short playfield", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 668 });
+  await open(page, "word-hopscotch");
+  const hero = page.locator(".psw-hop-hero");
+  await expect(hero).toBeVisible();
+  const text = await page.locator(".psw-sentence-model").boundingBox();
+  const character = await hero.boundingBox();
+  expect(character.y).toBeGreaterThanOrEqual(text.y + text.height);
+});
+
 async function pausedRetry(page, title, action) {
   await page.getByRole("button", { name: `Pause ${title}`, exact: true }).click();
   await expect(page.getByRole("dialog", { name: `${title} paused`, exact: true })).toBeVisible();
@@ -122,7 +132,12 @@ for (const difficulty of ["easy", "medium", "hard"]) {
     const wrong = bins.find(bin => bin !== target);
     await expect(page.getByRole("button", { name: `Sort into ${wrong} chute`, exact: true })).toBeEnabled();
     await page.getByRole("button", { name: `Sort into ${wrong} chute`, exact: true }).click();
-    await expect(page.locator(".psw-feedback")).toHaveText(`${word} starts with ${target}. You chose ${wrong}. Try the ${target} chute.`);
+    const cue = word.startsWith(wrong) ? "Both fit. Pick the longer group."
+      : wrong.startsWith(target) ? "Only the first letter fits. Try again."
+        : "Say the word slowly. Check the first letter.";
+    await expect(page.locator(".psw-feedback")).toHaveText(`You chose ${wrong}. ${cue}`);
+    await expect(page.locator(".psw-feedback")).not.toContainText(new RegExp(`\\b${word}\\b`, "i"));
+    await expect(page.locator(".psw-letters")).toHaveCount(0);
     await expect(page.locator(".psw-factory-parcel")).not.toContainText(word);
     const choice = page.getByRole("button", { name: `Sort into ${target} chute`, exact: true });
     await expect(choice).toBeEnabled();

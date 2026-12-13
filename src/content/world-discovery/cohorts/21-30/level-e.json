@@ -1232,10 +1232,10 @@
       },
       {
         "pageNumber": 6,
-        "text": "Workers dye the woven cloth pale blue. Then they cut out the pieces for a shirt.",
-        "imageBrief": "A pale-blue cloth roll emerges at a finishing stage. Same plain weave; blue color consistent with final shirt; no untreated cotton bolls mixed into fabric.",
-        "imageAlt": "A pale-blue cloth roll emerges at a finishing stage.",
-        "pageDescription": "A pale-blue cloth roll emerges at a finishing stage.",
+        "text": "Workers dye the woven cloth pale blue. The cloth winds onto a roll.",
+        "imageBrief": "A wide sheet of pale blue cloth comes out of the machine and wraps around a roll. Same plain weave; blue color consistent with final shirt; no untreated cotton bolls mixed into fabric.",
+        "imageAlt": "A wide sheet of pale blue cloth comes out of the machine and wraps around a roll.",
+        "pageDescription": "A wide sheet of pale blue cloth comes out of the machine and wraps around a roll.",
         "state": "Same plain weave; blue color consistent with final shirt; no untreated cotton bolls mixed into fabric.",
         "embeddedImageText": ""
       },
@@ -1288,7 +1288,7 @@
         "lookFor": "One set runs across the other, alternating over and under."
       }
     },
-    "levelRationale": "Candidate E: Track material through separating, aligning, twisting, weaving, finishing, cutting and sewing. The connected explanation uses concrete clauses and supported topic words. Independent placement and media review remain pending.",
+    "levelRationale": "A sustained account follows fibers through spinning, weaving, dyeing and sewing. The final magnification asks readers to recognize the starting material after several changes of scale.",
     "languagePrep": [
       {
         "word": "fiber",
@@ -1607,10 +1607,10 @@
       },
       {
         "pageNumber": 10,
-        "text": "The same shirt came clean two ways. Both times, it still had to dry before someone could wear it.",
-        "imageBrief": "The washboard and washer stand beside the clean dry shirt in the teaching display. Modern neutral setting; no ranking of people or suggestion everyone once or now uses the same method.",
-        "imageAlt": "The washboard and washer stand beside the clean dry shirt in the teaching display.",
-        "pageDescription": "The washboard and washer stand beside the clean dry shirt in the teaching display.",
+        "text": "She turned the handle to squeeze out water. The washer spun the shirt to do the same job.",
+        "imageBrief": "The woman stands beside the washboard and its rollers. The yellow shirt hangs between the washboard and the washing machine. Modern neutral setting; no ranking of people or suggestion everyone once or now uses the same method.",
+        "imageAlt": "The woman stands beside the washboard and its rollers. The yellow shirt hangs between the washboard and the washing machine.",
+        "pageDescription": "The woman stands beside the washboard and its rollers. The yellow shirt hangs between the washboard and the washing machine.",
         "state": "Modern neutral setting; no ranking of people or suggestion everyone once or now uses the same method.",
         "embeddedImageText": ""
       }
@@ -1626,7 +1626,7 @@
         "lookFor": "The adult turns the handle by hand."
       }
     },
-    "levelRationale": "Candidate E: Compare an illustrative washboard-and-hand-wringer demonstration with a later automatic wash of the same shirt. The connected explanation uses concrete clauses and supported topic words. Independent placement and media review remain pending.",
+    "levelRationale": "The reader returns to the first washday to match each action to a machine function. The damp shirt in both sequences supports the distinction between removing excess water and drying.",
     "languagePrep": [
       {
         "word": "wringer",

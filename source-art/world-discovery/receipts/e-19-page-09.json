@@ -34,8 +34,8 @@
   "reviewedManuscriptSource": {
     "path": "src/content/world-discovery/cohorts/11-20/level-e.json",
     "bookId": "world-discovery-e-19",
-    "sha256": "0448cc7a72de4817f959ae9e7b5dde6d50158b7626bb8f96e57b7272e8d4b6e0",
-    "reviewedAt": "2026-11-09",
-    "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json"
+    "sha256": "7aca8e691f3eb40ad724e7a78b9091264f1f3fcbb6fa11cdc29004e6cc73ef02",
+    "reviewedAt": "2026-12-13",
+    "evidence": "source-art/world-discovery/remediation/2026-12-13/11-20-page-review-books.json"
   }
 }

@@ -57,7 +57,7 @@ export const GUIDED_READING_HUMAN_FICTION_REWRITES = Object.freeze({
       "Chips pulls free. He tugs at a rose bush.",
       "Anna pulls the rose away. Chips licks her nose.",
       "At home, James fills his bowl. Chips leaves the flowers alone.",
-      "The bowl is empty. Chips looks at James’s sweater.",
+      "James sets down his sweater. Chips eyes the sleeve. His bowl is empty.",
       "Chomp! Chips pulls the sleeve. James holds out his hand.",
       "“Drop!” says James. Down goes the sweater. Jingle, jingle!"
     ]
@@ -96,7 +96,7 @@ export const GUIDED_READING_HUMAN_FICTION_REWRITES = Object.freeze({
       "Mom kneels beside them. “I’m coming in with you.”",
       "Anna holds James’s hand. He frowns all the way.",
       "Bright fish zip through the waiting-room tank.",
-      "Anna finds a shark book. She smiles and starts to read.",
+      "Anna finds a shark book. She opens it and starts to read.",
       "The chair moves up. James grips both armrests.",
       "He breathes in. He opens wide. The check is quick!",
       "James runs back smiling. “It doesn’t hurt, Anna!”",
@@ -121,7 +121,7 @@ export const GUIDED_READING_HUMAN_FICTION_REWRITES = Object.freeze({
       "Step, step, stomp! The new floor stays firm.",
       "Dad cuts the wood for the window. James and Anna watch.",
       "James paints blue. Anna paints yellow. Chips steals the paint lid.",
-      "They rescue the lid and move the paint high. Up goes the flag!",
+      "They grab the lid and move the paint high. Up goes the flag!",
       "“Can we sleep up there?” James asks Dad.",
       "They climb up. They can see the garden through the window.",
       "Mom sends juice and cookies up on a rope.",
@@ -144,9 +144,9 @@ export const GUIDED_READING_HUMAN_FICTION_REWRITES = Object.freeze({
       "Bang! Percy the pig escapes. Hens flap across the yard.",
       "James runs left. Anna runs right. Percy zigzags between them!",
       "Grandma shuts Percy’s gate. Then they spot Chips in the beans.",
-      "“Out, Chips!” Anna points. Grandma leads him from the beans.",
+      "“Out, Chips!” calls Anna. Grandma leads him out and shuts the gate.",
       "Grandma cooks garden soup and James’s eggs. Every bowl is empty.",
-      "Crunch! Chips bites the fence. James holds out hay. Chips turns."
+      "Chips eyes the fence. James offers him hay. Crunch!"
     ]
   }),
 
@@ -319,7 +319,7 @@ export const GUIDED_READING_HUMAN_FICTION_REWRITES = Object.freeze({
       "“Hide shiny things. Shut the closet with the towels,” Uncle Eddie warned. Socks listened from his mat.",
       "At dinner, Dad dropped his napkin. Socks carried it to his mat—then fetched Uncle Eddie's slipper.",
       "Dad made a cozy kitchen crate. By morning, Socks was asleep beside Aiden's flashlight instead.",
-      "Next morning, Aiden crouched beside Socks. This time, Socks came close enough for both children to stroke him.",
+      "When Aiden got up, he crouched beside Socks. This time, Socks came close enough for both children to stroke him.",
       "Socks collected pegs, ribbon, and Betty's hair ties. Betty traded him a chew ring. Drop!",
       "Mom measured his food while Socks waited calmly on his mat.",
       "Aiden drew Socks beside his flashlight. Socks settled on his blanket, close enough to hear the scratch of Aiden’s pencil."
@@ -446,7 +446,7 @@ export const GUIDED_READING_HUMAN_FICTION_REWRITES = Object.freeze({
     pages: [
       "Dad showed them a castle picture. “I'm filling a page with clues,” Aiden said. Betty grabbed a guidebook.",
       "On Saturday, the castle rose above the hill. “There!” Aiden pressed close to the car window.",
-      "They crossed the wooden bridge. “This water is a moat,” Aiden wrote. “It helped keep people out.”",
+      "They crossed the wooden bridge. “This water is a moat,” Aiden said. “It helped keep people out.”",
       "Inside the great hall, the floor stones were worn smooth. Many people had walked on them.",
       "Betty opened her map. “Armor room next, then the tower.” Aiden followed.",
       "The guide showed plate armor. Aiden lifted one metal glove. “Heavy!”",

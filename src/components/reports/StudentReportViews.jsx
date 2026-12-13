@@ -309,6 +309,10 @@ export function OtherLearningReportView({ report = {} }) {
 
       {(adventureRows.length > 0 || adventure.learningEpisodes?.length > 0) && (
         <ReportSection title="Adventure Map" description={adventure.note}>
+          {adventure.followUp && <p>
+            <strong>Practise “{adventure.followUp.target}” together.</strong>{" "}
+            The first try was incorrect in {adventure.followUp.checks} recent practice checks. {adventure.followUp.instruction}
+          </p>}
           {adventure.learningEpisodes?.length > 0 && <details><summary>First answers, teaching and fresh practice</summary>
             <p>Saved practice details. Modeled work and immediate transfer do not change the original score.</p>
             {adventure.learningEpisodes.map(episode => <article key={episode.id}>

@@ -1,6 +1,7 @@
+import { publishedAssessmentAudioPath } from './literacyMockAudioDelivery.js';
 import { loadLiteracyPracticeBank, literacyPracticeAudioCues, LITERACY_PRACTICE_SKILLS } from './literacyPracticeBank.js';
 import { loadLiteracyMockItems } from './literacyMockItems.js';
-import { getLedaInstructionAudioPath, getLedaWordAudioPath } from './ledaProductionAudio.js';
+import { getLedaInstructionAudioPath, getPublishedAssessmentWordPath } from './ledaProductionAudio.js';
 import { retainPublishedMockSkillsSources } from './literacyMockSkillsSourceHistory.js';
 import { buildLiteracyMockDepthItems } from './literacyMockDepthItems.js';
 import { buildLiteracyMockComprehensionDepthItems } from './literacyMockComprehensionDepth.js';
@@ -66,7 +67,7 @@ function correctLiteracyMockComprehensionLabels(source) {
     answer: replace(source.answer), correctAnswer: replace(source.correctAnswer),
     requiredAudioCues: (source.requiredAudioCues || literacyPracticeAudioCues(source)).map(cue =>
       cue.role === 'choice' && cue.text === previous ? { ...cue, text: label, value: label,
-        path: getLedaWordAudioPath(label) || getLedaInstructionAudioPath(label) } : cue),
+        path: getPublishedAssessmentWordPath(label) || getLedaInstructionAudioPath(label) } : cue),
   };
 }
 
@@ -119,7 +120,7 @@ export function normalizeLiteracyMockItem(source, { contentVersion = LITERACY_MO
       ...cue, text: source.prompt,
       path: cue.text === source.prompt ? cue.path : getLedaInstructionAudioPath(source.prompt),
     };
-    return { ...cue };
+    return cue.path ? { ...cue, path: publishedAssessmentAudioPath(cue.path) } : { ...cue };
   });
   const choices = rawChoices.map((value, index) => {
     const label = stringValue(value);

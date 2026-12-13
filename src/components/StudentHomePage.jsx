@@ -56,11 +56,9 @@ import { campaignHomeSummary } from '../features/soundSeekers/rounded/campaignSu
 import { createCampaignStorage } from '../features/soundSeekers/v3/campaignStorage.js';
 import { readElQuestLocalProgress } from "../utils/adventureMapLocalProgress.js";
 import { CoinIcon } from "./shared/CurrencyIcons.jsx";
-import { skillBlueprints } from "../content/blueprints/skillBlueprints.js";
-import { TRANSFER_MISSIONS } from "../content/transfer/transferMissionRegistry.js";
 import { TransferMissionRunner } from "./transfer/TransferMissionRunner.jsx";
 import { readTransferMissionProgress } from "../policy/transferMissionPolicy.js";
-import { selectTransferMission } from "../utils/transfer/selectTransferMission.js";
+import { taughtTransferTargets, transferMissionForHome } from "../utils/transfer/selectTransferMission.js";
 import {
   buildStudentHomeCardState,
   buildStudentHomeContinuation,
@@ -289,7 +287,8 @@ export function StudentHomePage({
   // The approval allowlist. The mission deep-links by id, so it must use the
   // same fail-closed publication set as the library shelf.
   quarantinedBookIds,
-  taughtTargetKeys = [],
+  readingAnchorCycle,
+  confirmedTransferPlacement = null,
   onOpenRewards,
   onLogout,
   speakText,
@@ -305,8 +304,8 @@ export function StudentHomePage({
   // the mission state fresh after each activity.
   const [status, setStatus] = useState(() => getMissionStatus(progressScopeKey));
   const mission = useMemo(
-    () => buildDailyMission(progressScopeKey, quarantinedBookIds),
-    [progressScopeKey, quarantinedBookIds]
+    () => buildDailyMission(progressScopeKey, quarantinedBookIds, readingAnchorCycle),
+    [progressScopeKey, quarantinedBookIds, readingAnchorCycle]
   );
   const [celebration, setCelebration] = useState(null);
   const [companion, setCompanionState] = useState(() => getCompanion(progressScopeKey));
@@ -338,20 +337,17 @@ export function StudentHomePage({
   const [welcomeMode, setWelcomeMode] = useState(() => (
     studentGuideRequested ? "tour" : "none"
   ));
-  const [transferProgress,setTransferProgress]=useState(()=>readTransferMissionProgress(progressScopeKey));
-  const [openTransferMission,setOpenTransferMission]=useState(null);
-  const transferMission=useMemo(()=>{
-    const activeMission=TRANSFER_MISSIONS.find(candidate=>(
-      candidate.id===transferProgress.active?.missionId
-      && candidate.contentVersion===transferProgress.active?.contentVersion
-      && candidate.review?.status==="approved"
-    ));
-    if(activeMission)return activeMission;
-    const today=new Date().toISOString().slice(0,10);
-    const supportedFormats=taughtTargetKeys.flatMap(key=>Object.values(skillBlueprints[key]?.formatsByLevel||{}).flat());
-    const todaysOffers=transferProgress.offers.filter(offer=>String(offer.offeredAt||"").startsWith(today)).length;
-    return selectTransferMission({candidateMissions:TRANSFER_MISSIONS,taughtTargetKeys,completedMissionIds:transferProgress.completed,supportedFormats,offeredToday:todaysOffers,recentContexts:transferProgress.offers.slice(-2).map(offer=>offer.context)});
-  },[taughtTargetKeys,transferProgress]);
+  const [transferUpdate, setTransferUpdate] = useState(null);
+  const [openChallenge, setOpenChallenge] = useState(null);
+  const transferProgress = useMemo(() => (
+    transferUpdate?.scopeKey === progressScopeKey && transferUpdate.hydrationTick === hydrationTick
+      ? transferUpdate.progress
+      : readTransferMissionProgress(progressScopeKey)
+  ), [progressScopeKey, transferUpdate, hydrationTick]);
+  const taughtTargetKeys = useMemo(() => taughtTransferTargets(confirmedTransferPlacement), [confirmedTransferPlacement]);
+  const transferMission = transferMissionForHome(transferProgress, taughtTargetKeys);
+  const openTransferMission = openChallenge?.scopeKey === progressScopeKey
+    && taughtTargetKeys.includes(openChallenge.mission.targetKey) ? openChallenge.mission : null;
 
   useEffect(() => {
     return warmStudentAssets(worldForScope(progressScopeKey));
@@ -636,7 +632,14 @@ export function StudentHomePage({
 
   const optionalHomeActions = (
     <div className="kg-home-optional-actions">
-      {transferMission && <button type="button" className="kg-home-guide-choice" onClick={() => setOpenTransferMission(transferMission)}>Try a new challenge</button>}
+      {transferMission && (
+        <button type="button" className="kg-home-guide-choice"
+          onClick={() => setOpenChallenge({ scopeKey: progressScopeKey, mission: transferMission })}>
+          {transferProgress.active?.missionId === transferMission.id
+            && transferProgress.active.contentVersion === transferMission.contentVersion
+            ? "Continue challenge" : "Try a new challenge"}
+        </button>
+      )}
       {!companion && <button ref={companionTriggerRef} type="button" className="kg-home-guide-choice" onClick={() => setCompanionPickerOpen(true)}>Choose your Guide</button>}
     </div>
   );
@@ -902,7 +905,16 @@ export function StudentHomePage({
 
         <span className="kg-speech" role="status" aria-live="polite">{speechStatus}</span>
       </div>
-      {openTransferMission&&<TransferMissionRunner mission={openTransferMission} scopeKey={progressScopeKey} progress={transferProgress} onProgress={setTransferProgress} onComplete={setTransferProgress} onClose={()=>setOpenTransferMission(null)}/>}
+      {openTransferMission && (
+        <TransferMissionRunner
+          key={progressScopeKey}
+          mission={openTransferMission}
+          scopeKey={progressScopeKey}
+          progress={transferProgress}
+          onProgress={progress => setTransferUpdate({ scopeKey: progressScopeKey, progress, hydrationTick })}
+          onClose={() => setOpenChallenge(null)}
+        />
+      )}
 
       {overlays}
     </StudentGlassShell>

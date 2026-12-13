@@ -242,6 +242,7 @@ test('sound-off unknown placement and failed assets keep supported evidence and 
   await page.route('**/images/arcade/lantern-lagoon/*.webp', route => route.abort());
   await open(page, 'sound=off');
   await expect(page.locator('.lantern-lagoon')).toHaveAttribute('data-mode', 'listening');
+  await expect(page.locator('.lantern-mode')).toHaveText('Read together');
   await expect(page.locator('.lantern-audio-notice')).toContainText('Sound is off');
   await expect(page.locator('.lantern-animal-fallback')).toHaveCount(3);
   await expect(page.locator('.lantern-traveller > .lantern-prop-fallback')).toBeVisible();

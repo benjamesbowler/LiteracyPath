@@ -233,22 +233,31 @@ function currentQuest(scope) {
 
 // Use only reviewed vocabulary that can actually be found on the page.
 // A bare initial letter is not proof of a particular pronunciation.
-function hasTarget(book, review) {
-  const word = review.targetWord?.toLowerCase();
-  const sound = review.targetSound?.toLowerCase();
-  const contrast = review.selectedAnswer?.toLowerCase();
+function targetExamples(book, review) {
+  const word = typeof review.targetWord === "string" ? review.targetWord.toLowerCase() : "";
+  const sound = typeof review.targetSound === "string" ? review.targetSound.toLowerCase() : "";
+  const contrast = typeof review.selectedAnswer === "string" ? review.selectedAnswer.toLowerCase() : "";
   if (review.mechanicId === "soundChoice" && ["bw", "wb"].includes(sound + contrast)) {
-    return book.practiceWords?.some(value => /^b/u.test(value)) && book.practiceWords.some(value => /^w[aeiou]/u.test(value));
+    const choices = book.practiceWords || [];
+    return choices.some(value => /^b/u.test(value)) && choices.some(value => /^w[aeiou]/u.test(value)) ? choices : [];
   }
-  return book.practiceWords?.some(value => word ? value === word
-    : /^[bdfhlmnprstvwyz]$/u.test(sound) && value.startsWith(sound));
+  if (!sound) return (book.practiceWords || []).filter(value => value === word);
+  const final = /^(?:final_|ending_|heard_ending)/u.test(review.construct || "");
+  const medial = review.construct === "medial_vowel_completion";
+  const initial = /^(?:initial_)|^heard_phoneme_grapheme_mapping$/u.test(review.construct || "");
+  return (book.practiceCode || []).filter(([, code]) => {
+    if (final) return code.at(-1) === sound;
+    if (medial) return code.slice(1, -1).includes(sound);
+    if (initial || !review.construct) return code[0] === sound;
+    return false;
+  }).map(([text]) => text);
 }
 
 /**
  * `quarantinedBookIds` is the reported-defect blocklist. It has to be applied
  * here as well as on the shelf because the mission tile deep-links to a book.
  */
-function nextBook(scope, quarantinedBookIds, quest, savedId) {
+function nextBook(scope, quarantinedBookIds, quest, savedId, readingAnchorCycle) {
   const records = readJson(`literacyPath.guidedReadingRecords.${encodeURIComponent(scope)}`, {});
   const ordered = filterPublishedGuidedReadingBooks(
     filterSample("books", [...GUIDED_READING_BOOK_INDEX]),
@@ -261,19 +270,25 @@ function nextBook(scope, quarantinedBookIds, quest, savedId) {
       || String(a.id).localeCompare(String(b.id))
     );
   if (!ordered.length) return null;
-  const eligible = book => (!book.afterCycle || quest.completed >= book.afterCycle) && !book.additionalPrerequisites?.length;
+  // A known instructional placement takes priority over local map progress.
+  // Stars remain a conservative fallback for an unplaced local player.
+  const through = Number.isInteger(readingAnchorCycle) && readingAnchorCycle > 0 && readingAnchorCycle <= 27
+    ? readingAnchorCycle : quest.completed;
+  const eligible = book => (!book.afterCycle || through >= book.afterCycle) && !book.additionalPrerequisites?.length;
   const available = ordered.filter(eligible);
   const open = pickContinueBook({ books: available, records });
   if (open) return open.book;
   const saved = available.find(book => book.id === savedId);
-  if (saved) return saved;
+  if (saved) return { ...saved, focusWord: quest.review ? targetExamples(saved, quest.review)[0] : undefined };
   const unread = available.filter(book => !getCurrentGuidedReadingRecord(book, records).completed);
   const pool = unread.length ? unread : available;
   if (!pool.length) return null;
   if (quest.review?.targetWord || quest.review?.targetSound) {
-    const matched = pool.filter(book => hasTarget(book, quest.review));
+    const matched = pool.filter(book => targetExamples(book, quest.review).length);
     if (!matched.length) return null; // Let the child choose from the approved shelf.
-    return matched[hashString(todayKey() + scope) % matched.length];
+    const firstBand = matched.filter(book => book.appReadingLevel === matched[0].appReadingLevel);
+    const chosen = firstBand[hashString(todayKey() + scope) % firstBand.length];
+    return { ...chosen, focusWord: targetExamples(chosen, quest.review)[0] };
   }
   // Use the lowest reviewed App band with unread books. This orders book
   // complexity from reading history; it does not assess the child's level.
@@ -314,12 +329,12 @@ export function rememberDailySuggestions(scope, mission) {
   catch { /* A blocked save must not prevent opening an activity. */ }
 }
 
-export function buildDailyMission(scope, quarantinedBookIds) {
+export function buildDailyMission(scope, quarantinedBookIds, readingAnchorCycle) {
   const quest = currentQuest(scope);
   const cycle = quest.cycle || {};
   const saved = loadMissionState(scope).suggestions || {};
   const hasSpellingLesson = longVowelCycle(cycle.cycleNumber) || cycleSpellingExtension(cycle.cycleNumber);
-  const book = nextBook(scope, quarantinedBookIds, quest, saved.bookId);
+  const book = nextBook(scope, quarantinedBookIds, quest, saved.bookId, readingAnchorCycle);
   const game = todaysGame(scope, quest.review, saved.gameId) || {};
 
   return {
@@ -332,7 +347,8 @@ export function buildDailyMission(scope, quarantinedBookIds) {
     book: {
       title: book?.title || STUDENT_HOME_COPY.fallbackBookTitle,
       detail: book ? appReadingLevelLabel(book.appReadingLevel) : "",
-      why: book ? `An ${appReadingLevelLabel(book.appReadingLevel)} book for today's reading.` : "Choose any book you like.",
+      why: book?.focusWord ? `Look for “${book.focusWord}” in this ${appReadingLevelLabel(book.appReadingLevel)} book.`
+        : book ? `An ${appReadingLevelLabel(book.appReadingLevel)} book for today's reading.` : "Choose any book you like.",
       bookId: book?.id || ""
     },
     game: {

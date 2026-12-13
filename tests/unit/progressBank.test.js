@@ -145,3 +145,18 @@ test('known passage exposure excludes the whole public source family and deplete
   const depleted = PROGRESS_BANK.items.filter(row => row.trackId === 'listening_stories' && row.difficultyTier === 0).slice(0,17).map(row => ({ stimulusFamilyId: row.stimulusFamilyId }));
   assert.throws(() => createProgressTestRun({ bank: PROGRESS_BANK, studentId: 'exposure-test', planKind: 'focused', trackId: 'listening_stories', knownExposures: depleted }), /Not enough fresh question families/);
 });
+
+test('shared pronunciation repairs keep the historical progress bank and change only target playback', () => {
+  assert.equal(PROGRESS_BANK.version, 'progress-2026-10-02.1-1edfb1409c13');
+  for (const [word, oldFile, newFile] of [
+    ['me', 'me-54f7634f80.mp3', 'me-423ee6465b.mp3'],
+    ['too', 'too-70df696dd3.mp3', 'too-a04c4dfc1f.mp3']
+  ]) {
+    const item = PROGRESS_BANK.items.find(row => row.audio.target?.text === word);
+    const cue = progressAudioCues(item).find(row => row.role === 'target');
+    assert.equal(cue.path, '/audio/production/en-US/isolated_word/' + newFile);
+    assert.equal(cue.text, word);
+    assert.equal(item.audio.target.path, '/audio/production/en-US/isolated_word/' + oldFile);
+    assert.ok(cue.required);
+  }
+});

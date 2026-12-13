@@ -1,8 +1,10 @@
+import { resolveLiteracyMockAudioPath } from '../../src/data/literacyMockAudioDelivery.js';
 import { expect,test } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { loadLiteracyMockBank } from '../../src/data/literacyMockBank.js';
 import { mockChoices } from '../../src/utils/literacyMockPlanner.js';
 import { resolveLiteracyMockImagePath } from '../../src/data/literacyMockImageDelivery.js';
+import { literacyMockBoundaryState } from '../../src/policy/literacyMockBoundaryPolicy.js';
 import { fillMockQuestion } from './support/mockAnswer.js';
 import { LITERACY_MOCK_AREA_MAX } from '../../src/policy/literacyMockAdaptivePolicy.js';
 import { withRepairedImageVersion } from '../../src/utils/repairedImageVersion.js';
@@ -15,7 +17,9 @@ function retainedMediaPaths(bank, ids) {
   const reserve = new Set(ids);
   return [...new Set(bank.filter(item => reserve.has(item.id)).flatMap(item =>
     [...item.requiredAudioPaths, ...item.requiredImagePaths].map(path =>
-      withRepairedImageVersion(resolveLiteracyMockImagePath(path.split('#')[0]))
+      path.startsWith('/audio/')
+        ? resolveLiteracyMockAudioPath(path.split('#')[0])
+        : withRepairedImageVersion(resolveLiteracyMockImagePath(path.split('#')[0]))
     )
   ))];
 }
@@ -97,27 +101,40 @@ async function answerOne(page,n) {
  await expect.poll(()=>page.evaluate(()=>window.__literacyMock.device().run.responses.length)).toBe(n);
 }
 
-test.describe('V14 short sittings through the production offline shell', () => {
+for (const edition of ['v14', 'v18']) test.describe(edition.toUpperCase() + ' short sittings through the production offline shell', () => {
+  const legacy = edition === 'v14';
   test.describe.configure({ mode: 'parallel' });
-  for (const count of [15, 25, 40]) test(`${count} questions prepare, recover offline and collect`, async ({ page, context }, info) => {
+  for (const count of [15, 25, 40]) test(`${count} questions ${legacy ? 'resume' : 'prepare'}, recover offline and collect`, async ({ page, context }, info) => {
     await simulatedAudio(page, 5);
     await page.setViewportSize({ width: 1024, height: 768 });
-    const fixture = `${root}?case=${encodeURIComponent(info.testId)}&version=literacy-mock-v14&device=1&warmup=1&count=${count}`;
+    const fixture = `${root}?case=${encodeURIComponent(info.testId)}&version=literacy-mock-${edition}&policy=continuous-v1&device=1&warmup=1&count=${count}`;
     const metadataResponse = await page.request.get('/offline-build.json');
     expect(metadataResponse.ok()).toBe(true);
     const metadata = await metadataResponse.json();
     expect(metadata.mockExecutable.mixedByVersion['literacy-mock-v14'].some(path => /RuntimeV14/i.test(path))).toBe(true);
     expect(metadata.mockExecutable.mixedByVersion['literacy-mock-v12'].some(path => /RuntimeV12/i.test(path))).toBe(true);
-    await page.goto(`${fixture}&mode=teacher`);
-    await page.getByRole('combobox', { name: 'Questions' }).selectOption(String(count));
-    await page.getByRole('button', { name: 'Prepare for 2 students' }).click();
-    await expect.poll(() => page.evaluate(() => window.__literacyMock.state().session.id)).toMatch(/^prepared-session-/);
+    expect(metadata.mockExecutable.mixedByVersion['literacy-mock-v18'].some(path => /RuntimeV18/i.test(path))).toBe(true);
+    // Earlier prepared sessions can resume. The teacher creates new sessions on V18.
+    if (legacy) {
+      await page.goto(fixture + '&mode=teacher&session=mock-session&phase=live');
+      await expect.poll(() => page.evaluate(() => window.__literacyMock?.state().session.id)).toBe('mock-session');
+    } else {
+      await page.goto(fixture + '&mode=teacher');
+      await page.getByRole('button', { name: 'Prepare', exact: true }).click();
+      const setup = page.locator('.literacy-mock-setup');
+      if (!await setup.evaluate(node => node.open)) await setup.locator(':scope > summary').click();
+      await page.getByRole('combobox', { name: 'Questions' }).selectOption(String(count));
+      await page.getByRole('button', { name: 'Prepare for 2 students' }).click();
+      await expect.poll(() => page.evaluate(() => window.__literacyMock.state().session.id)).toMatch(/^prepared-session-/);
+    }
     await expect.poll(() => page.evaluate(() => window.__literacyMock.state().session.mock.item_count)).toBe(count);
     await page.getByRole('button', { name: 'Start assessment', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Pause assessment', exact: true })).toBeEnabled();
     const assignmentId = await page.evaluate(() => window.__literacyMock.state().session.id);
-    const prepare = await page.evaluate(() => window.__literacyMock.state().calls.find(call => call.name === 'teacher_prepare_literacy_mock_continuous_session'));
-    expect(prepare.args.p_item_count).toBe(count);
+    const prepare = await page.evaluate(() => window.__literacyMock.state().calls
+      .filter(call => call.name.startsWith('teacher_prepare_literacy_mock'))
+      .map(call => [call.name, call.args.p_item_count]));
+    expect(prepare).toEqual(legacy ? [] : [['teacher_prepare_literacy_mock_session_v18', count]]);
 
     await page.goto(fixture);
     await page.getByRole('button', { name: 'Circle', exact: true }).click({ timeout: 30000 });
@@ -134,7 +151,7 @@ test.describe('V14 short sittings through the production offline shell', () => {
     await answerOne(page, 1);
     await answerOne(page, 2);
     const before = await page.evaluate(() => window.__literacyMock.device());
-    expect(before.run.contentVersion).toBe('literacy-mock-v14');
+    expect(before.run.contentVersion).toBe('literacy-mock-' + edition);
     expect(before.mock.routing_policy).toBe('continuous-v1');
     const expectedScores=[true,true];
     const bank = await loadLiteracyMockBank({ contentVersion: before.run.contentVersion });
@@ -163,9 +180,16 @@ test.describe('V14 short sittings through the production offline shell', () => {
       expect(current).toBeTruthy();
       const prior=box.run.responses.at(-1), previous=prior.itemSnapshot;
       const maximum=LITERACY_MOCK_AREA_MAX[current.domainId];
-      const position=previous.adaptiveAreaBand * maximum / LITERACY_MOCK_AREA_MAX[previous.domainId];
-      const next=prior.isCorrect ? Math.min(maximum,Math.floor(position)+1) : Math.max(0,Math.ceil(position)-1);
-      expect(current.adaptiveAreaBand).toBe(next);
+      if (legacy) {
+        const position=previous.adaptiveAreaBand * maximum / LITERACY_MOCK_AREA_MAX[previous.domainId];
+        const next=prior.isCorrect ? Math.min(maximum,Math.floor(position)+1) : Math.max(0,Math.ceil(position)-1);
+        expect(current.adaptiveAreaBand).toBe(next);
+      } else {
+        const state = literacyMockBoundaryState(box.run.responses, { bank, contentVersion: before.run.contentVersion });
+        expect(state[current.domainId].stopReason).toBeFalsy();
+        expect(current.adaptiveAreaBand).toBeGreaterThanOrEqual(0);
+        expect(current.adaptiveAreaBand).toBeLessThanOrEqual(maximum);
+      }
       const correct=current.adaptiveAreaBand / maximum < 0.55;
       expectedScores.push(correct);
       await fillMockQuestion(page,current,box.run.plan.seed,correct);
@@ -279,6 +303,7 @@ test('the installed production shell, assessment code, bank and media survive a 
  // Full disconnected sittings require the complete reserve, while question one
  // now opens as soon as its own exact media is retained.
  const initialBox=await page.evaluate(()=>window.__literacyMock.device());
+ expect(initialBox.run.contentVersion).toBe('literacy-mock-v4');
  const reserveBank=await loadLiteracyMockBank({contentVersion:initialBox.run.contentVersion});
  const paths=retainedMediaPaths(reserveBank,initialBox.mediaItemIds);
  await expect.poll(()=>page.evaluate(async paths=>{const cache=await caches.open('lp-mock-public-media-v1');return (await Promise.all(paths.map(path=>cache.match(path)))).every(response=>response?.ok);},paths),{timeout:90000}).toBe(true);
@@ -305,7 +330,7 @@ test('the installed production shell, assessment code, bank and media survive a 
  expect(boxes.length).toBeGreaterThan(0);
  expect(boxes.every(box=>box.width>=1 && box.style==='solid' && box.display==='flex')).toBe(true);
  await page.screenshot({path:info.outputPath('actual-app-offline-resume.png')});
- const bank=await loadLiteracyMockBank();
+ const bank=reserveBank;
  const device=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lp-mock-outbox:student-a:mock-session')));
  for(let n=4;n<=43;n++) {
   const box=await device(),current=bank.find(item=>item.id===box.run.plan.itemIds[n-1]);expect(current).toBeTruthy();

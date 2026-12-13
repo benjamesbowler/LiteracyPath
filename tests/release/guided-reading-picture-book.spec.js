@@ -27,6 +27,30 @@ async function geometry(reader) {
   });
 }
 
+async function expectScrollableStory(reader) {
+  const text = reader.locator(".guided-page-text");
+  const frame = reader.locator(".guided-page-text-frame");
+  await expect(text).toHaveCSS("overflow-y", "auto");
+  await expect(text).toHaveAccessibleDescription("Scroll to read the rest of the page.");
+  await expect(frame).toHaveAttribute("data-more-below", "");
+  await expect.poll(() => frame.evaluate(node => getComputedStyle(node, "::after").content)).toBe('""');
+  await text.press("End");
+  await expect(frame).toHaveAttribute("data-more-above", "");
+  await expect(frame).not.toHaveAttribute("data-more-below", "");
+  await expect.poll(() => frame.evaluate(node => getComputedStyle(node, "::before").content)).toBe('""');
+  await expect(text.locator(".guided-word").last()).toBeInViewport({ ratio: 1 });
+  // A late refit must not pull the last line back under the bottom edge.
+  await text.evaluate(async () => {
+    window.dispatchEvent(new Event("orientationchange"));
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+  await expect(frame).not.toHaveAttribute("data-more-below", "");
+  await expect(text.locator(".guided-word").last()).toBeInViewport({ ratio: 1 });
+  await text.press("Home");
+  await expect(frame).not.toHaveAttribute("data-more-above", "");
+  await expect(text.locator(".guided-word").first()).toBeInViewport({ ratio: 1 });
+}
+
 for (const viewport of [
   { width: 1467, height: 885 },
   { width: 1920, height: 1080 },
@@ -76,8 +100,7 @@ for (const viewport of [
       if (viewport.width >= 768) expect(measured.textOverflow, `page ${pageNumber} text fits`).toBe(false);
       else if (measured.textOverflow) {
         expect(measured.textScroll).toBe("auto");
-        await reader.locator(".guided-word").last().scrollIntoViewIfNeeded();
-        await expect(reader.locator(".guided-word").last()).toBeInViewport();
+        await expectScrollableStory(reader);
       }
       if (viewport.width > viewport.height && viewport.width >= 1024) {
         expect(measured.image.width).toBeGreaterThan(viewport.width * 0.65);
@@ -101,6 +124,31 @@ for (const viewport of [
   });
 }
 
+for (const viewport of [{ width: 320, height: 568 }, { width: 568, height: 320 }]) {
+  test("dialogue keeps its paragraphs and reachable words at " + viewport.width + "x" + viewport.height, async ({ page }, info) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(bookUrl);
+    const reader = page.locator(".guided-reader-shell");
+    const spread = reader.locator(".guided-page-layout");
+    for (let number = 1; number <= 12; number++) {
+      await expect(spread).toHaveAttribute("data-page-number", String(number));
+      await expect(spread).toHaveAttribute("data-text-layout", "long");
+      await expect(spread.locator(".guided-page-text")).toHaveClass(/is-ready/);
+      await expect(spread.locator(".guided-story-paragraph").nth(1)).toBeVisible();
+      await expect.poll(async () => (await geometry(reader)).imageLoaded).toBe(true);
+      const measured = await geometry(reader);
+      expect(measured.font).toBeGreaterThanOrEqual(18);
+      expect(measured.objectFit).toBe("contain");
+      expect(measured.documentWidth).toBe(viewport.width);
+      if (number === 10) await page.screenshot({ path: info.outputPath("dialogue.png") });
+      if (measured.textOverflow) await expectScrollableStory(reader);
+      if (number < 12) await reader.getByRole("button", { name: "Next page", exact: true }).click();
+    }
+  });
+}
+
 test("whole-class prose reads naturally and stays balanced beside its illustration", async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1467, height: 885 });
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -119,15 +167,24 @@ test("whole-class prose reads naturally and stays balanced beside its illustrati
     const wordBox = word.getBoundingClientRect();
     const textBox = text.getBoundingClientRect();
     const frame = element.querySelector(".guided-page-text-frame").getBoundingClientRect();
-    const watch = [...text.querySelectorAll("button")].find(button => button.textContent === "watch");
+    // Punctuation is part of the tap target. Compare the printed comma with
+    // its word so the check still detects a stranded mark on the next line.
+    const watch = [...text.querySelectorAll("button")].find(button => button.textContent === "watch,");
+    const printed = watch.querySelector("span");
+    const last = printed.lastChild;
     const punctuation = document.createRange();
-    punctuation.selectNodeContents(watch.nextElementSibling);
+    punctuation.setStart(last, last.length - 1);
+    punctuation.setEnd(last, last.length);
+    const stem = document.createRange();
+    stem.setStart(printed.firstChild, 0);
+    stem.setEnd(last, last.length - 1);
     return {
       wordExtraWidth: wordBox.width - range.getBoundingClientRect().width,
       textCentre: textBox.top + textBox.height / 2,
       frameCentre: frame.top + frame.height / 2,
+      punctuation: punctuation.toString(),
       punctuationTop: punctuation.getBoundingClientRect().top,
-      wordTop: watch.getBoundingClientRect().top,
+      wordTop: stem.getBoundingClientRect().top,
       fits: text.scrollHeight <= text.clientHeight + 1
     };
   });
@@ -135,6 +192,7 @@ test("whole-class prose reads naturally and stays balanced beside its illustrati
   expect(layout.wordExtraWidth).toBeLessThan(3);
   expect(layout.textCentre).toBeCloseTo(layout.frameCentre, 0);
   expect(layout.fits).toBe(true);
+  expect(layout.punctuation).toBe(",");
   expect(Math.abs(layout.punctuationTop - layout.wordTop)).toBeLessThan(5);
   await page.screenshot({ path: testInfo.outputPath("socks-desktop.png") });
   await reader.getByRole("button", { name: "Get reading help for Socks", exact: true }).click();

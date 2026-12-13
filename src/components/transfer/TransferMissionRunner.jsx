@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { createTransferEvidencePayload } from "../../utils/transfer/scoreTransferEvidence.js";
+import { LEDA_WORD_AUDIO } from "../../data/generated/ledaWordAudio.generated.js";
+import { normalizeLedaAudioText } from "../../data/normalizeLedaAudioText.js";
+import { playCueAudio, stopCueAudio } from "../../utils/audio/cuePlayer.js";
+import { answerTransferItem } from "../../utils/transfer/scoreTransferEvidence.js";
 import {
-  appendTransferCompletion,
   beginTransferMission,
   saveTransferMissionStep
 } from "../../policy/transferMissionPolicy.js";
@@ -14,18 +16,18 @@ import "../../styles/transfer-missions.css";
 export function TransferMissionRunner({ mission, scopeKey, progress, onProgress, onComplete, onClose }) {
   const dialogRef = useRef(null);
   const onCloseRef = useRef(onClose);
-  const resumable = progress.active?.missionId === mission.id
-    && progress.active?.contentVersion === mission.contentVersion
-    ? progress.active
-    : null;
-  const [currentProgress, setCurrentProgress] = useState(() => beginTransferMission(progress, mission));
-  const [rehearsed, setRehearsed] = useState(Boolean(resumable?.rehearsed));
-  const [results, setResults] = useState(() => resumable?.itemResults || []);
-  const [attempts, setAttempts] = useState(0);
-  const [feedback, setFeedback] = useState("");
-  const [finished, setFinished] = useState(false);
-  const index = Math.min(results.length, mission.items.length - 1);
-  const item = mission.items[index];
+  const [started] = useState(() => beginTransferMission(progress, mission));
+  const [practiceHelp, setPracticeHelp] = useState(false);
+  const [audioFailed, setAudioFailed] = useState(false);
+  const opened = useRef(false);
+  const finished = progress.completed.includes(mission.id);
+  const resumed = progress.active?.missionId === mission.id
+    && progress.active.contentVersion === mission.contentVersion;
+  const currentProgress = resumed ? progress : started;
+  const { pending, itemResults, rehearsed } = currentProgress.active;
+  const index = itemResults.length;
+  const item = rehearsed ? mission.items[index] : mission.mechanicRehearsal;
+  const showingModel = rehearsed ? Boolean(pending?.firstResponse) : practiceHelp;
 
   useEffect(() => { onCloseRef.current = onClose; }, [onClose]);
 
@@ -37,7 +39,7 @@ export function TransferMissionRunner({ mission, scopeKey, progress, onProgress,
     const backgroundState = background.map(element => ({ element, inert: element.inert, ariaHidden: element.getAttribute("aria-hidden") }));
     background.forEach(element => { element.inert = true; element.setAttribute("aria-hidden", "true"); });
     const focusable = () => [...dialog.querySelectorAll("button:not([disabled]), [href], [tabindex]:not([tabindex='-1'])")];
-    (dialog.querySelector("[data-autofocus]") || focusable()[0] || dialog).focus();
+    if (finished) (focusable()[0] || dialog).focus();
     function onKeyDown(event) {
       if (event.key === "Escape") {
         event.preventDefault();
@@ -57,12 +59,21 @@ export function TransferMissionRunner({ mission, scopeKey, progress, onProgress,
         element.inert = inert;
         if (ariaHidden === null) element.removeAttribute("aria-hidden"); else element.setAttribute("aria-hidden", ariaHidden);
       });
-      if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected) previouslyFocused.focus();
+      const returnTarget = previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected
+        ? previouslyFocused : document.querySelector("[data-child-primary]");
+      returnTarget?.focus();
     };
-  }, [finished, rehearsed]);
+  }, [finished]);
 
-  function persist(next) {
-    setCurrentProgress(next);
+  useEffect(() => {
+    if (finished) return;
+    if (showingModel) dialogRef.current?.querySelector("[data-worked-answer]")?.focus();
+    else dialogRef.current?.querySelector("h2")?.focus();
+  }, [finished, item, showingModel]);
+
+  useEffect(() => () => stopCueAudio(), []);
+
+  const persist = useCallback(next => {
     try {
       window.localStorage.setItem(
         localProgressStorageKey("transfer_missions", scopeKey),
@@ -73,58 +84,76 @@ export function TransferMissionRunner({ mission, scopeKey, progress, onProgress,
     }
     queueProgressSave("transfer_missions", "__all__", next, { scopeKey });
     onProgress?.(next);
-  }
+  }, [scopeKey, onProgress]);
 
-  function finishRehearsal(response) {
-    if (response !== mission.mechanicRehearsal.answer) {
-      setFeedback(mission.mechanicRehearsal.incorrectFeedback);
-      return;
-    }
-    const next = saveTransferMissionStep(currentProgress, mission, {
-      rehearsed: true,
-      itemResults: results
-    });
-    setRehearsed(true);
-    setFeedback("");
-    persist(next);
-  }
+  // Even leaving the rehearsal is one offer. StrictMode replays mount effects.
+  useEffect(() => {
+    if (opened.current) return;
+    opened.current = true;
+    if (!finished && !resumed) persist(started);
+  }, [finished, resumed, started, persist]);
 
-  function answer(response) {
-    const correct = response === item.answer;
-    setAttempts(count => count + 1);
-    if (!correct) {
-      setFeedback(item.incorrectFeedback || "That one does not match yet. Look at the middle sound and try again.");
-      return;
-    }
-    const nextResults = [
-      ...results,
-      { itemId: item.id, state: attempts === 0 ? "correct" : "correct_after_support", response, attempts: attempts + 1 }
-    ];
-    if (nextResults.length < mission.items.length) {
-      setResults(nextResults);
-      setAttempts(0);
-      setFeedback("Good checking. Now try the next one.");
+  function hearWord() {
+    setAudioFailed(false);
+    if (rehearsed && !pending?.wordCueRequested) {
       persist(saveTransferMissionStep(currentProgress, mission, {
-        rehearsed: true,
-        itemResults: nextResults
+        rehearsed, itemResults,
+        pending: { ...pending, itemId: item.id, wordCueRequested: true }
       }));
-      return;
     }
-    const evidence = createTransferEvidencePayload({
-      mission,
-      itemResults: nextResults,
-      supportState: nextResults.some(result => result.attempts > 1) ? "corrective_feedback" : "none",
-      mechanicRehearsalCompleted: true
+    playCueAudio(LEDA_WORD_AUDIO[normalizeLedaAudioText(item.completedWord)], {
+      onUnavailable: () => setAudioFailed(true)
     });
-    const updated = appendTransferCompletion(currentProgress, evidence);
-    persist(updated);
-    logStudentActivity("transfer_missions", mission.id, "completed", evidence);
-    setFinished(true);
-    onComplete?.(updated);
   }
 
-  const overlay = finished
-    ? <div ref={dialogRef} tabIndex={-1} className="transfer-overlay" role="dialog" aria-modal="true" aria-label="Transfer mission result"><TransferMissionResult mission={mission} onClose={onClose} /></div>
-    : <div ref={dialogRef} tabIndex={-1} className="transfer-overlay" role="dialog" aria-modal="true" aria-labelledby="transfer-runner-title" aria-describedby="transfer-runner-help"><section className="transfer-runner"><button data-autofocus type="button" onClick={onClose}>Leave for now</button><span>{rehearsed ? `Step ${index + 1} of ${mission.items.length}` : "Practice first — this does not count"}</span><h2 id="transfer-runner-title">{rehearsed ? item.prompt : mission.mechanicRehearsal.prompt}</h2><div>{(rehearsed ? item.choices : mission.mechanicRehearsal.choices).map(choice => <button type="button" key={choice} onClick={() => rehearsed ? answer(choice) : finishRehearsal(choice)}>{choice}</button>)}</div><p id="transfer-runner-help" className={feedback ? "transfer-feedback" : ""} role="status">{feedback || (rehearsed ? "Take your time. There is no speed score." : mission.mechanicRehearsal.help)}</p></section></div>;
+  function choose(response) {
+    stopCueAudio();
+    setAudioFailed(false);
+    if (!rehearsed) {
+      if (response !== item.answer) {
+        setPracticeHelp(true);
+        return;
+      }
+      persist(saveTransferMissionStep(currentProgress, mission, { rehearsed: true, itemResults: [] }));
+      return;
+    }
+    const next = answerTransferItem(currentProgress, mission, response);
+    persist(next.progress);
+    if (next.evidence) {
+      logStudentActivity("transfer_missions", mission.id, "completed", next.evidence);
+      onComplete?.(next.progress);
+    }
+  }
+
+  const overlay = (
+    <div ref={dialogRef} tabIndex={-1} className="transfer-overlay" role="dialog" aria-modal="true"
+      aria-label={finished ? "Transfer mission result" : undefined}
+      aria-labelledby={finished ? undefined : "transfer-runner-title"}>
+      {finished ? <TransferMissionResult mission={mission} onClose={onClose} /> : (
+        <section className="transfer-runner">
+          <header>
+            <button type="button" onClick={onClose}>Leave for now</button>
+            <span>{rehearsed ? `Step ${index + 1} of ${mission.items.length}` : "Practice first"}</span>
+          </header>
+          <p>{rehearsed ? mission.instruction : "Let’s try one together. This one doesn’t count."}</p>
+          <h2 id="transfer-runner-title" tabIndex={-1}>{item.prompt}</h2>
+          {item.listen && <button className="transfer-listen" type="button" onClick={hearWord}>Hear the word</button>}
+          <div className="transfer-choices">
+            {item.choices.map(choice => (
+              <button key={choice} type="button"
+                disabled={showingModel && choice !== item.answer}
+                data-worked-answer={showingModel && choice === item.answer ? "" : undefined}
+                aria-describedby={showingModel && choice === item.answer ? "transfer-feedback" : undefined}
+                onClick={() => choose(choice)}>{choice}</button>
+            ))}
+          </div>
+          <div role="status" id="transfer-feedback" className={showingModel ? "transfer-feedback" : ""}>
+            {showingModel && item.incorrectFeedback}
+            {audioFailed && <p>Read the clue or try the sound again.</p>}
+          </div>
+        </section>
+      )}
+    </div>
+  );
   return typeof document === "undefined" ? overlay : createPortal(overlay, document.body);
 }

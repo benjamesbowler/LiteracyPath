@@ -141,8 +141,14 @@ test("failed warmup does not report old unversioned pictures as ready for a new 
 test("five replaced books and the accepted sibling repairs deliver exact full-resolution reviewed bytes", async () => {
   const rows = await buildGuidedReadingReplacementImages({ check: true });
   const additional = await reviewedSiblingImageDeliveries();
-  assert.equal(additional.length, 43);
-  assert.equal(rows.length, 94);
+  const continuity = JSON.parse(await fs.readFile(new URL("../../source-art/guided-reading-remediation/2026-12-13/continuity.json", import.meta.url)));
+  assert.equal(continuity.length, 56);
+  assert.equal(additional.length, 43 + continuity.length);
+  assert.equal(rows.length, 94 + continuity.length);
+  for (const image of continuity) {
+    assert.notEqual(image.sha256, image.previousSha256);
+    assert.equal(additional.find(row => row.path === image.path)?.sha256, image.sha256, image.path);
+  }
   const sequence = JSON.parse(await fs.readFile(new URL("../../source-art/guided-reading-remediation/2026-12-12/sequence-repairs.json", import.meta.url)));
   const reading = sequence.filter(entry => entry.path.startsWith("/guided-reading/"));
   assert.equal(reading.length, 15);

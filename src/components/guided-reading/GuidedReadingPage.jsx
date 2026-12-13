@@ -234,35 +234,69 @@ function AutoFitReadingText({
     const timerIds = [];
     setFitReady(false);
 
+    const showScrollCues = () => {
+      frame.toggleAttribute("data-more-above", content.scrollTop > 1);
+      frame.toggleAttribute("data-more-below", content.scrollHeight - content.clientHeight - content.scrollTop > 1);
+    };
+    // A font or viewport refit can interrupt the browser's animated Home/End
+    // scroll. Snap the focused text pane to the requested edge before refitting.
+    const jumpToEdge = event => {
+      if (event.target !== content || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== "Home" && event.key !== "End") return;
+      if (content.scrollHeight <= content.clientHeight) return;
+      event.preventDefault();
+      content.scrollTo({ top: event.key === "Home" ? 0 : content.scrollHeight, behavior: "instant" });
+      showScrollCues();
+    };
+    content.addEventListener("keydown", jumpToEdge);
+    content.addEventListener("scroll", showScrollCues, { passive: true });
+
     const fitText = (trigger = "layout") => {
       if (cancelled) return false;
       if (!frame.clientWidth || !frame.clientHeight) return false;
+      const previousTop = content.scrollTop;
+      const wasAtEnd = previousTop > 0
+        && content.scrollHeight - content.clientHeight - previousTop <= 1;
 
       content.style.fontSize = `${maxFontSize}px`;
       content.style.lineHeight = String(lineHeight);
       content.style.overflowY = "hidden";
 
-      let fittedSize = maxFontSize;
-      for (let size = maxFontSize; size >= minFontSize; size -= 1) {
-        content.style.fontSize = `${size}px`;
-        fittedSize = size;
-        if (
-          content.scrollHeight <= frame.clientHeight + 1 &&
-          content.scrollWidth <= frame.clientWidth + 1
-        ) {
-          break;
+      const overflows = () => content.scrollHeight > frame.clientHeight + 1
+        || content.scrollWidth > frame.clientWidth + 1;
+      const fitWords = () => {
+        for (let size = maxFontSize; size >= minFontSize; size -= 1) {
+          content.style.fontSize = `${size}px`;
+          if (!overflows()) return;
         }
+      };
+      // Keep normal beginner targets whenever the whole page fits. On a
+      // cramped spread, reclaim spare padding before allowing any scrolling.
+      // A previous scroll cue must not reserve space after a rotation.
+      frame.removeAttribute("data-more-above");
+      frame.removeAttribute("data-more-below");
+      content.removeAttribute("data-compact-word-targets");
+      fitWords();
+      if (overflows() && content.closest('[data-reading-flow="word-targets"]')) {
+        content.setAttribute("data-compact-word-targets", "");
+        fitWords();
       }
+      const stillOverflowing = overflows();
 
-      const stillOverflowing =
-        content.scrollHeight > frame.clientHeight + 1 ||
-        content.scrollWidth > frame.clientWidth + 1;
-
-      content.style.fontSize = `${fittedSize}px`;
       // A late font or Safari layout adjustment must never make the last
       // words unreachable. Auto adds no scrollbar while the page fits.
       content.style.overflowY = "auto";
-      if (stillOverflowing) revealNarratedSentence(content);
+      // Restore the child's reading position after refitting. If Follow along
+      // is active, bring the spoken line into view before updating the arrows.
+      if (stillOverflowing) {
+        // The arrow margin can add a line. Restore it before positioning
+        // the text so the browser doesn't clamp the child's place to the
+        // shorter, uncued layout during a font or orientation change.
+        frame.setAttribute("data-more-below", "");
+        content.scrollTop = wasAtEnd ? content.scrollHeight : previousTop;
+        revealNarratedSentence(content);
+      }
+      showScrollCues();
       setIsOverflowing(stillOverflowing);
       fitCompleted = true;
       setFitReady(true);
@@ -273,7 +307,7 @@ function AutoFitReadingText({
           textLength: String(text || "").length,
           frameWidth: frame.clientWidth,
           frameHeight: frame.clientHeight,
-          fontSize: fittedSize,
+          fontSize: Number.parseFloat(content.style.fontSize),
           scrollHeight: content.scrollHeight,
           clientHeight: frame.clientHeight,
           overflow: stillOverflowing
@@ -334,6 +368,8 @@ function AutoFitReadingText({
       cancelled = true;
       rafIds.forEach(id => window.cancelAnimationFrame(id));
       timerIds.forEach(id => window.clearTimeout(id));
+      content.removeEventListener("keydown", jumpToEdge);
+      content.removeEventListener("scroll", showScrollCues);
       if (frameObserver) frameObserver.disconnect();
       if (parentObserver) parentObserver.disconnect();
       if (!frameObserver) window.removeEventListener("resize", scheduleFit);
@@ -345,6 +381,9 @@ function AutoFitReadingText({
     <div className={isOverflowing ? "guided-page-text-frame overflowing" : "guided-page-text-frame"} ref={frameRef}>
       <div
         {...props}
+        role={isOverflowing ? "region" : undefined}
+        aria-description={isOverflowing ? "Scroll to read the rest of the page." : undefined}
+        tabIndex={isOverflowing ? 0 : undefined}
         className={[
           className,
           "auto-fit-reading-text",
@@ -711,14 +750,12 @@ export function GuidedReadingPage({
   const isPictureBookReader = !activeGroupSession && (
     isReaderFullscreen || isClassMode || (isStudentMode && selectedBook?.readingBandProfile === "read-aloud")
   );
-  // Longer pages need connected sentence flow. Fixed square word targets are
-  // useful for short beginner texts, but would force a story to scroll or
-  // shrink on a phone. Choose once per book so its pages stay consistent.
+  // Class reading, extended stories and read-alouds retain inline prose.
+  // A longer page in a standard graded book must not turn off the larger
+  // word-help targets across the entire book.
   const usesProseReadingFlow = (isClassMode && !activeGroupSession)
     || selectedBook?.readingBandProfile === "read-aloud"
-    || (isPictureBookReader && selectedBook?.pages?.some(readingPage => (
-      String(readingPage.text || "").trim().split(/\s+/).filter(Boolean).length > 14
-    )));
+    || (isPictureBookReader && selectedBook?.readingBandProfile === "extended");
   const readingMeasure = getGuidedReadingMeasure(
     selectedBook?.level, selectedBook?.readingBandProfile, isPictureBookReader ? "picture-book" : "standard"
   );
@@ -1397,8 +1434,9 @@ export function GuidedReadingPage({
   }
 
   useEffect(() => {
-    if (readerOpen && isStudentMode && isReaderFullscreen) {
-      void requestBrowserFullscreen(guidedReaderShellRef.current);
+    const shell = guidedReaderShellRef.current;
+    if (readerOpen && isStudentMode && isReaderFullscreen && shell && getBrowserFullscreenElement(document) !== shell) {
+      void requestBrowserFullscreen(shell);
     }
   }, [readerOpen, isStudentMode, isReaderFullscreen]);
 
@@ -2961,7 +2999,8 @@ export function GuidedReadingPage({
                 animate={{ opacity: 1, x: 0 }}
                 className="guided-page-layout"
                 data-page-number={pageIndex + 1}
-                data-text-layout={String(page.text || "").trim().split(/\s+/).filter(Boolean).length <= 35 ? "short" : "long"}
+                data-text-layout={selectedBook.readingBandProfile === "read-aloud"
+                  || String(page.text || "").trim().split(/\s+/).filter(Boolean).length > 35 ? "long" : "short"}
                 data-reading-level={isStudentMode ? undefined : readingMeasure.level}
                 data-reading-template={readingMeasure.templateId}
                 exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -18 }}

@@ -100,3 +100,34 @@ test('each paired teaching suggestion opens the named, published edition and has
  }
  assert.equal(purposes.size,18);
 });
+
+test("discussion protects a minute for repairs at 18 seconds per response across all 135 lessons", () => {
+  let count = 0;
+  for (const { id } of presentationCycleOptions().filter(cycle => cycle.type !== "assessment")) {
+    for (const { value: day } of PRESENTATION_DAYS) {
+      const { slides, timing } = buildCyclePresentation(id, { day, discussion: true }).manifest;
+      const original = buildCyclePresentation(id, { day }).manifest.slides;
+      const label = id + " " + day;
+      assert.deepEqual(presentationLessonTiming(id, day, { discussion: true }), timing, label);
+      const core = slides.filter(s => s.priority === "core");
+      const seconds = core.reduce((total, s) => total + s.responseTurns * 18 + 20, 0);
+      assert.equal(seconds, timing.priorityWithWaitSeconds, label);
+      assert.ok(seconds + 60 <= timing.budgetMinutes * 60, label);
+      const prompts = items => items.map(s => [s.target, s.construct, s.responseTurns]);
+      assert.deepEqual(prompts(slides), prompts(original), label);
+      const protectedSlide = s => s.priority === "core" && (s.newTargets?.length || s.oralRound === 1 ||
+        ["grapheme-phoneme", "long-vowel-spelling", "high-frequency-word", "spelling-extension",
+         "cumulative-retrieval", "round-up", "encoding", "supported-reading-comprehension",
+         "weekly-retrieval"].includes(s.construct) || s.letterCase === "lower");
+      assert.deepEqual(prompts(slides.filter(protectedSlide)), prompts(original.filter(protectedSlide)), label);
+      assert.ok(core.some(item => item.block === "blend"), label);
+      const reading = core.filter(s => s.construct === "supported-shared-reading" && !s.reread);
+      const language = core.filter(s => ["supported-basic-grammar", "supported-print-conventions"].includes(s.construct));
+      assert.ok(reading.length, label);
+      assert.deepEqual(reading.map(s => s.target), language.map(s => s.target), label);
+      assert.ok(core.slice(-4).every(s => s.construct === "supported-reading-comprehension"), label);
+      count++;
+    }
+  }
+  assert.equal(count, 135);
+});

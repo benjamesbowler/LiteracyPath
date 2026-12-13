@@ -165,7 +165,7 @@ visual source of truth wherever one exists.
 
 Keep each character's body plan through every pose. A quadruped has four limbs
 total: a raised or prop-holding forefoot replaces a planted forefoot. Do not add
-arms to four standing legs. Bossy's two wings are his forelimbs; their wrist
+arms to four standing legs. Bossy's two wings are her forelimbs. Their wrist
 claws can grip a prop, without separate arms below the wings. Occlusion may hide
 a limb but must not conceal an extra one. Check these connections in the native
 image as well as the complete book sequence.

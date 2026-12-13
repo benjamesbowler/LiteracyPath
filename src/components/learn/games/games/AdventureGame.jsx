@@ -59,10 +59,10 @@ export function AdventureGame({ Review, title, mode, stageComponents = {}, round
     () => {
       if (version === 0 && saved) return saved.roundSet;
       const random = sessionSeed ? gameRandom(`${sessionSeed}:${version}`) : Math.random;
-      const rounds = buildAdventureRoundSet(mode, difficulty, version, random);
-      if (mode === "garden" && gardenRoundBuilder) rounds.garden = gardenRoundBuilder(difficulty, random);
-      if (mode === "sort" && sortRoundBuilder) rounds.sort = sortRoundBuilder(difficulty, random);
-      return rounds;
+      return buildAdventureRoundSet(mode, difficulty, version, random, {
+        garden: gardenRoundBuilder,
+        sort: sortRoundBuilder
+      });
     },
     [mode, difficulty, version, saved, sessionSeed, gardenRoundBuilder, sortRoundBuilder]
   );

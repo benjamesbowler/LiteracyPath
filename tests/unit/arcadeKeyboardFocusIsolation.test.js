@@ -197,9 +197,22 @@ test("held movement keys still release after focus moves to a control", async ()
     "utf8"
   );
   const grammarKeyUp = readFunction(grammarSource, "onKeyUp");
-  assert.match(grammarKeyUp, /setKey\("left", false\)/);
-  assert.match(grammarKeyUp, /if \(!isInteractiveKeyTarget\(event\.target(?:, event\.key)?\)\) event\.preventDefault\(\)/);
-  assert.doesNotMatch(grammarKeyUp, /if \(isInteractiveKeyTarget\(event\.target(?:, event\.key)?\)\) return/);
+  const heldKeys = new Map([["a", "left"], ["arrowleft", "left"], ["d", "right"]]);
+  const releases = [];
+  const release = new Function("heldKeys", "setKey", "isInteractiveKeyTarget",
+    `${grammarKeyUp}; return onKeyUp;`)(heldKeys, (...args) => releases.push(args), isInteractiveKeyTarget);
+  let prevented = 0;
+  const keyUp = (key, target) => release({ key, target, preventDefault() { prevented++; } });
+  keyUp("A", interactiveTarget());
+  assert.deepEqual(releases, [], "the second steering key still holds left");
+  keyUp("ArrowLeft", interactiveTarget());
+  assert.deepEqual(releases, [["left", false]], "focus changes must not leave the skater turning");
+  keyUp("Enter", interactiveTarget());
+  assert.equal(prevented, 0, "preserve native focused controls");
+  keyUp("d", gameSurfaceTarget());
+  assert.equal(prevented, 1);
+  assert.deepEqual(releases, [["left", false], ["right", false]]);
+  assert.equal(heldKeys.size, 0);
 
   const groveSource = await readFile(
     new URL("../../src/components/learn/games/games/StarGalleryArcadeGame.jsx", import.meta.url),

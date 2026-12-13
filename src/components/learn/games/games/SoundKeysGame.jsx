@@ -10,7 +10,7 @@ import { speakPhoneme, speakWord } from "../../../../utils/learnGamesAudio.js";
 import { createSoundKeysWorld } from './soundKeysWorld.js';
 import { createSoundKeysCueQueue } from '../../../../utils/audio/soundKeysCueQueue.js';
 import { SOUNDKEYS_CONTENT_VERSION, SOUNDKEYS_CONSTRUCT, newSoundKeysEvidence, soundKeysModel, soundKeysResponse, completeSoundKeysWord, loadSoundKeysSession, saveSoundKeysSession } from '../../../../utils/soundKeysSession.js';
-import { phonicsTargetHint } from '../../../../utils/phonicsTargetPresentation.js';
+import { phonicsPictureClue } from '../../../../utils/phonicsPicturePrompts.js';
 import { soundKeysOctave, soundKeyPicture, soundKeyPictureClue } from "./soundKeysOctave.js";
 import "./SoundKeysGame.css";
 
@@ -67,6 +67,9 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
     [freePlay, fullKeyboard, target, seed, round]);
   const clue = !freePlay && !celebrating ? soundKeyPictureClue(target.id) : "";
   const picture = celebrating ? target.id : soundKeyPicture(target.id);
+  const [missingPicture, setMissingPicture] = useState("");
+  const pictureDescription = clue || phonicsPictureClue(target.id);
+  const missingClue = !freePlay && !celebrating && missingPicture === target.id ? pictureDescription : "";
   const banks = Math.ceil(availableKeys.length / 8);
   const visibleKeys = availableKeys.slice(bank * 8, bank * 8 + 8);
   useEffect(() => { keyboardKeys.current = visibleKeys; }, [visibleKeys]);
@@ -314,20 +317,20 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
   return <section ref={field} tabIndex={-1} className={`soundkeys-game sk-stage band-${band}${celebrating ? ' is-celebrating' : ''}`}
     aria-label="SoundKeys instrument" data-child-surface="soundkeys" data-round={round} data-target={target.id}>
     <div className="sk-cue">
-      <button type="button" className="sk-picture-replay" aria-label={isSoundEnabled ? 'Hear target word again' : 'Word replay unavailable while sound is off'}
+      <button type="button" className="sk-picture-replay" aria-description={freePlay || celebrating ? undefined : pictureDescription} aria-label={isSoundEnabled ? 'Hear target word again' : 'Word replay unavailable while sound is off'}
         disabled={!isSoundEnabled || freePlay} onClick={() => { speak(target.id, false, { manual: true }); persistRef.current?.(); field.current?.focus({ preventScroll: true }); }}>
-        {picture === 'room' && !celebrating
-          ? <img className="sk-word-image" src="/media/initial-sounds/images/k/kitchen.webp" alt="Part of a home" draggable="false" onError={event => { event.currentTarget.hidden = true; }} />
-          : <WordPicture key={target.id} word={picture} className="sk-word-image" answerNeutral={!celebrating} />}<span>{isSoundEnabled ? 'Hear' : 'Sound off'}</span>
+        {missingPicture === target.id ? <span aria-hidden="true" className="sk-missing-picture">?</span> : picture === 'room' && !celebrating
+          ? <img className="sk-word-image" src="/images/sound-seekers/questions/room-1hgohme-17z7pta.webp" alt="Part of a home" draggable="false" onError={() => setMissingPicture(target.id)} />
+          : <WordPicture key={target.id} word={picture} className="sk-word-image" answerNeutral={!celebrating} onMissing={() => setMissingPicture(target.id)} />}<span>{isSoundEnabled ? 'Hear' : 'Sound off'}</span>
       </button>
       <div className="sk-cue-copy">
         <div className="sk-progress" data-child-progress><strong>{freePlay ? 'Free play' : `${round + 1} / ${ROUNDS}`}</strong><span>{BANDS[band]}</span></div>
-        <h2 data-child-instruction><span className="sk-instruction-long">{freePlay ? (isSoundEnabled ? 'Play your own music' : 'Explore the keys.') : celebrating ? target.display : isSoundEnabled ? 'Play sounds. Build the word.' : 'Use the keys to build the word.'}</span><span className="sk-instruction-short">{freePlay ? (isSoundEnabled ? 'Play music.' : 'Try the keys.') : celebrating ? target.display : hintMistakes ? 'Try again.' : clue || 'Build word.'}{!freePlay && !celebrating && hintMistakes >= 2 && <> <strong aria-label="Spelling hint" data-phonics-hint="">{phonicsTargetHint(target.id, hintMistakes)}</strong></>}</span></h2>
+        <h2 data-child-instruction><span className="sk-instruction-long">{freePlay ? (isSoundEnabled ? 'Play your own music' : 'Explore the keys.') : celebrating ? target.display : missingClue || (isSoundEnabled ? 'Play sounds. Build the word.' : 'Use the keys to build the word.')}</span><span className="sk-instruction-short">{freePlay ? (isSoundEnabled ? 'Play music.' : 'Try the keys.') : celebrating ? target.display : missingClue || (hintMistakes ? 'Try again.' : clue || 'Build word.')}</span></h2>
         <div className="soundkeys-token-row" aria-label="Sounds selected">{target.tokens.map((token, i) => <span key={i} data-model={Boolean(modelled && i === palUnit)} aria-label={modelled && i === palUnit ? `Pal played ${tokens[i]}` : undefined} className={tokens[i] ? 'is-filled' : i === tokens.length ? 'is-next' : ''}>{tokens[i] || '·'}</span>)}</div>
         <PhonicsTargetHint word={target.id} mistakes={hintMistakes} solved={celebrating || freePlay} />
       </div>
     </div>
-    <div className="sk-feedback" role="status">{feedback || midiMessage || duetCue || clue || (freePlay ? 'Your word is saved. Explore every sound.' : `Keys ${bank * 8 + 1}–${Math.min((bank + 1) * 8, availableKeys.length)} · Type letters or press 1–8`)}</div>
+    <div className="sk-feedback" role="status">{feedback || midiMessage || duetCue || (!missingClue && clue) || (freePlay ? 'Your word is saved. Explore every sound.' : `Keys ${bank * 8 + 1}–${Math.min((bank + 1) * 8, availableKeys.length)} · Type letters or press 1–8`)}</div>
     <div className="soundkeys-keyboard" role="group" aria-label="Onscreen sound keys" data-child-choices data-child-primary>{visibleKeys.map((token, i) => <button type="button" key={token}
       className={pressed.includes(token) ? 'is-down' : ''} aria-label={`Play ${token}`} data-token={token}
       onPointerEnter={() => { state.current.hoverIndex = i; }} onPointerLeave={() => { state.current.hoverIndex = null; }}
@@ -360,6 +363,7 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
       <button type="button" onClick={() => { setSettings(false); field.current?.focus({ preventScroll: true }); }}>Back to keys</button>
     </div>}
     {saveError && <button type="button" className="sk-save-retry" onClick={() => persistRef.current?.()}>Try saving again</button>}
-    {delivery && [...Object.values(delivery.assets || {}), ...Object.values(delivery.actions || {})].includes('unavailable') && <button type="button" className="sk-art-retry" onClick={() => setArtEpoch(value => value + 1)}>Reload stage art</button>}
+    {(missingPicture === target.id || (delivery && [...Object.values(delivery.assets || {}), ...Object.values(delivery.actions || {})].includes('unavailable'))) &&
+      <button type="button" className="sk-art-retry" onClick={() => { setMissingPicture(""); setArtEpoch(value => value + 1); }}>Reload stage art</button>}
   </section>;
 }

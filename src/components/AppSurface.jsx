@@ -1611,7 +1611,8 @@ export function AppSurface({ surface }) {
             studentName={studentName}
             progressScopeKey={childProgressScopeKey}
             quarantinedBookIds={quarantinedReadingBookIds}
-            taughtTargetKeys={Object.entries(mastery).filter(([,record])=>Number(record?.attempts||0)>0).map(([skillId])=>skillId)}
+            readingAnchorCycle={guidedReadingStudentProgress?.elPlacement?.anchorCycle}
+            confirmedTransferPlacement={selectedStudentEvidenceReady ? confirmedElPlacement : null}
             onOpenPhonicsLearn={() => {
               setStudentLearnIsland("letters");
               setStudentArcadeOpen(false);

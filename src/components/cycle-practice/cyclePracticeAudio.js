@@ -5,6 +5,8 @@ import {
 import { CYCLE_PRACTICE_INSTRUCTION_AUDIO, CYCLE_PRACTICE_WORD_AUDIO } from "../../data/generated/cyclePracticeInstructionAudio.generated.js";
 import { getLedaInstructionAudioPath, getLedaWordAudioPath, normalizeLedaAudioText } from "../../data/ledaProductionAudio.js";
 
+import { publishedAssessmentAudioPath, resolveAssessmentAudioPath } from "../../data/literacyMockAudioDelivery.js";
+
 export { CYCLE_PRACTICE_INSTRUCTIONS, CYCLE_PRACTICE_FEEDBACK, CYCLE_PRACTICE_AUDIO_TEXTS } from "./cyclePracticeAudioScripts.js";
 
 export function getCyclePracticeInstructionAudio(text = "") {
@@ -22,6 +24,20 @@ export function getCyclePracticeWordAudio(word = "") {
     || CYCLE_PRACTICE_WORD_AUDIO[normalizeLedaAudioText(word)]
     || "";
 }
+
+// The seeded check includes cue paths in its saved identity. Apply retakes
+// to a separate playback view so preload, replay, sorting and feedback agree.
+function mapCheckAudio(round, mapPath) {
+  const withAudio = item => item?.audio ? { ...item, audio: mapPath(item.audio) } : item;
+  return {
+    ...withAudio(round),
+    ...(round.choices && { choices: round.choices.map(withAudio) }),
+    ...(round.objects && { objects: round.objects.map(withAudio) })
+  };
+}
+
+export const publishedCycleCheckRound = round => mapCheckAudio(round, publishedAssessmentAudioPath);
+export const playableCycleCheckRound = round => mapCheckAudio(round, resolveAssessmentAudioPath);
 
 function uniqueAudio(paths) {
   return [...new Set(paths.filter(path => typeof path === "string" && path.trim()))];
@@ -71,6 +87,8 @@ export function resolveCyclePracticeAudio(round = {}) {
     targetAudio,
     contentAudio,
     choiceAudio,
-    sequence: uniqueAudio([instructionAudio, contentAudio, ...targetAudio])
+    // A bee can be named "bee" or "buzz". Name ALL options in their
+    // displayed order for this check. Never cue the correct picture alone.
+    sequence: uniqueAudio([instructionAudio, contentAudio, ...targetAudio, ...(round.nameEveryPicture ? choiceAudio : [])])
   };
 }

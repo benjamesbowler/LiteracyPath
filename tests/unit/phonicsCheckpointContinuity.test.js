@@ -14,8 +14,8 @@ test('all nine seeded practice games preserve first-question support and partial
     assert.deepEqual(readPlayerCheckpoint({[game]:{checkpoints:{easy:{level:2,totalLevels:10}}}},game,'easy'),{level:2,totalLevels:10},`${game} legacy checkpoint`);
   }
 });
-test('rescue and factory fresh rounds replay their recorded seed',()=>{
-  for(const mode of ['rescue','sort'])for(const difficulty of ['easy','medium','hard']){
+test('rescue, garden and factory fresh rounds replay their recorded seed',()=>{
+  for(const mode of ['rescue','sort','garden'])for(const difficulty of ['easy','medium','hard']){
     const first=buildAdventureRoundSet(mode,difficulty,0,gameRandom('known run'));
     assert.deepEqual(buildAdventureRoundSet(mode,difficulty,0,gameRandom('known run')),first);
     assert.notDeepEqual(buildAdventureRoundSet(mode,difficulty,0,gameRandom('different run')),first);

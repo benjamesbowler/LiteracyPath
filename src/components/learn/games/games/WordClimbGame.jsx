@@ -139,9 +139,12 @@ export default function WordClimbGame({ gameToolsHost, difficulty = "easy", star
       addWordClimbMotorEvent(practice,"jumps");
       safeSfx(callbacks.current.isSoundEnabled, playTapSound);
       announce("Up we go!");
+      // Save the launch independently of the later language response. A
+      // short flight may finish before the next periodic checkpoint.
+      persist();
       setFrame(n => n + 1);
     }
-  }, [world,announce,practice,renderMetrics]);
+  }, [world,announce,practice,renderMetrics,persist]);
 
   useEffect(() => {
     const pause = () => { externalPause.current=true;simulation.current?.reset();completionDwell.current?.pause();pauseWordClimbWorld(world,true);presentation.reset();inputLatch.clear();input.current={left:false,right:false,up:false};crossingDestination.current=null;guideClimb(false);cue.stop();setFrame(n=>n+1); };

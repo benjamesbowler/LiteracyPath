@@ -926,7 +926,7 @@
     "discussion": {
       "oral": {
         "prompt": "What changes during the Moon’s ordinary phases, and what stays the same?",
-        "listenFor": "Our view of its sunlit half changes as it orbits; the Moon remains a whole sphere. Earth’s shadow is an eclipse."
+        "listenFor": "The Moon stays round. As it orbits Earth, we see different amounts of its sunlit half. A lunar eclipse happens when the Moon moves into Earth’s shadow."
       },
       "visual": {
         "page": 7,
@@ -1594,18 +1594,18 @@
       },
       {
         "pageNumber": 10,
-        "text": "Under the straw, the soil stays damp. The plants have water, so the children leave the watering can by the gate.",
-        "imageBrief": "Final wide garden view shows healthy leafy vegetables, even straw cover, dry path and blue can resting at gate. Exact continuity: No miraculous overnight growth; adult gardener nearby; conservation supported by observed soil state.",
-        "imageAlt": "Final wide garden view shows healthy leafy vegetables, even straw cover, dry path and blue can resting at gate.",
-        "pageDescription": "Final wide garden view shows healthy leafy vegetables, even straw cover, dry path and blue can resting at gate.",
-        "state": "No miraculous overnight growth; adult gardener nearby; conservation supported by observed soil state.",
+        "text": "“It looks dry up here,” Zoe says. “But feel the soil under the straw!”",
+        "imageBrief": "Zoe reaches into the straw beside a plant. Kit and the gardener lean closer. The blue can is by the gate. The soil under the straw is damp. All three are beside the planted bed and the can stays at the gate.",
+        "imageAlt": "Zoe reaches into the straw beside a plant. Kit and the gardener lean closer. The blue can is by the gate.",
+        "pageDescription": "Zoe reaches into the straw beside a plant. Kit and the gardener lean closer. The blue can is by the gate.",
+        "state": "The soil under the straw is damp. All three are beside the planted bed and the can stays at the gate.",
         "embeddedImageText": ""
       }
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why do the children check under the soil or mulch before watering?",
-        "listenFor": "Surface color can mislead; soil near roots may already be moist. Checking helps avoid unnecessary watering."
+        "prompt": "Why do the children check the soil under the straw before watering?",
+        "listenFor": "The top can look dry while the soil around the roots is still damp. Checking helps them decide whether to water."
       },
       "visual": {
         "page": 9,

@@ -1,5 +1,5 @@
 import {getLiteracyMockAudioV11Path} from './literacyMockAudioV11.js';
-import { getLedaInstructionAudioPath, getLedaWordAudioPath } from './ledaProductionAudio.js';
+import { getLedaInstructionAudioPath, getPublishedAssessmentWordPath } from './ledaProductionAudio.js';
 import { curatedChildWordImageOverrides } from './childWordImageOverrides.js';
 import { isLiteracyMockWorkedTutorialTarget } from '../policy/literacyMockDemandV8.js';
 
@@ -77,7 +77,7 @@ export function buildLiteracyMockPhonicsCapacityV11(base,normalize){
   if(used.has(word))continue;
   if(isLiteracyMockWorkedTutorialTarget({targetWord:word}))throw Error(`Worked tutorial target cannot add scored capacity: ${word}`);
   const {image,sourceId,mediaDecision}=pictured?pictureFor(word,base):{image:'',sourceId:'src/data/ledaProductionAudio.js',mediaDecision:{}};
-  const targetAudio=getLedaWordAudioPath(word);
+  const targetAudio=getPublishedAssessmentWordPath(word);
   if(!targetAudio)throw Error(`Missing exact V11 CVC target recording: ${word}`);
   const sounds=PHONEMES[word].split(' '),vowel=VOWELS[sounds[1]];
   const choices=[word,...foils].map((label,index)=>({id:`c${index}`,label}));

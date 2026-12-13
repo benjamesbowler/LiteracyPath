@@ -1,5 +1,21 @@
 # Current system cleanup — 31 July 2026
 
+## 13 December 2026 · Lesson pacing, reading and classroom evidence
+
+[Present](PRESENT_REDESIGN_2026-07-28.md) supplies the core lesson and
+optional extensions. Keep the complete deck available for teaching and export.
+[Cycle Checks](product/CYCLE_PRACTICE.md) use sample version 3 for new
+attempts. Retain the original selections for earlier versions and saved work.
+[New adaptive sittings](product/LITERACY_MOCK_SESSIONS.md) prefer V18.
+The teacher report describes the tasks and reconstructs answer positions
+only when the saved question and order support that comparison. It does
+not change scores or infer guessing.
+
+The [illustration record](../source-art/guided-reading-remediation/2026-12-13/continuity.json)
+identifies the corrected pages and source digests. The active reader index,
+versioned media and narration records follow the revised text and pictures.
+Keep earlier media required by existing readers and historical sessions.
+
 ## 12 December 2026 · Adaptive test and reading revisions
 
 [New adaptive sessions](product/LITERACY_MOCK_SESSIONS.md) use the V17

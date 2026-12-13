@@ -33,19 +33,19 @@
       {
         "pageNumber": 1,
         "text": "Kit wants a picnic under the tree. He will bring the mat, two cups, and their red ball.",
-        "imageBrief": "Kit stands at the garden door pointing toward the tree; the folded mat, stacked yellow cups and red ball are visible together on a low kitchen shelf. Continuity: All three item types remain indoors; Zoe stands by the table with a blank card.",
-        "imageAlt": "Kit stands at the garden door pointing toward the tree; the folded mat, stacked yellow cups and red ball are visible together on a low kitchen shelf.",
-        "pageDescription": "Kit stands at the garden door pointing toward the tree; the folded mat, stacked yellow cups and red ball are visible together on a low kitchen shelf.",
-        "state": "All three item types remain indoors; Zoe stands by the table with a blank card.",
+        "imageBrief": "Kit points through the open door toward a tree. A blue mat, two stacked yellow cups and a red ball sit on the kitchen shelf. The three kinds of picnic things are indoors. Zoe sits at the table with the blank card.",
+        "imageAlt": "Kit points through the open door toward a tree. A blue mat, two stacked yellow cups and a red ball sit on the kitchen shelf.",
+        "pageDescription": "Kit points through the open door toward a tree. A blue mat, two stacked yellow cups and a red ball sit on the kitchen shelf.",
+        "state": "The three kinds of picnic things are indoors. Zoe sits at the table with the blank card.",
         "embeddedImageText": ""
       },
       {
         "pageNumber": 2,
         "text": "Zoe draws what they need. Kit looks at her picture, leaves it on the table, and walks to the shelf.",
-        "imageBrief": "Zoe’s card now shows the folded mat, stacked cups and ball. Kit looks closely before turning toward the kitchen shelf. Continuity: Picture card stays with Zoe; no printed checklist; exact two cups shown in its drawing.",
-        "imageAlt": "Zoe’s card now shows the folded mat, stacked cups and ball. Kit looks closely before turning toward the kitchen shelf.",
-        "pageDescription": "Zoe’s card now shows the folded mat, stacked cups and ball. Kit looks closely before turning toward the kitchen shelf.",
-        "state": "Picture card stays with Zoe; no printed checklist; exact two cups shown in its drawing.",
+        "imageBrief": "Zoe’s picture shows the blue mat, two yellow cups and red ball. Kit walks toward the shelf. The card on the table shows two separate yellow cups. The real cups are stacked on the shelf.",
+        "imageAlt": "Zoe’s picture shows the blue mat, two yellow cups and red ball. Kit walks toward the shelf.",
+        "pageDescription": "Zoe’s picture shows the blue mat, two yellow cups and red ball. Kit walks toward the shelf.",
+        "state": "The card on the table shows two separate yellow cups. The real cups are stacked on the shelf.",
         "embeddedImageText": ""
       },
       {
@@ -59,29 +59,29 @@
       },
       {
         "pageNumber": 4,
-        "text": "Kit closes his eyes and tries to remember the picture. “I cannot remember all the things,” he says.",
-        "imageBrief": "Kit pauses with eyes just reopening beside the doorway. Zoe waits with the card at her side rather than handing him the answer immediately. Continuity: No new objects moved; his attempted mental picture has not supplied a reliable check.",
-        "imageAlt": "Kit pauses with eyes just reopening beside the doorway. Zoe waits with the card at her side rather than handing him the answer immediately.",
-        "pageDescription": "Kit pauses with eyes just reopening beside the doorway. Zoe waits with the card at her side rather than handing him the answer immediately.",
-        "state": "No new objects moved; his attempted mental picture has not supplied a reliable check.",
+        "text": "Kit tries to remember Zoe’s picture. “I can’t remember everything,” he says.",
+        "imageBrief": "Kit looks at Zoe with one hand at his chin. She holds the picture down by her side. The blue mat is still on the shelf. Kit is back in the kitchen. The mat is on the shelf. The cups and ball are outside. Zoe holds the card.",
+        "imageAlt": "Kit looks at Zoe with one hand at his chin. She holds the picture down by her side. The blue mat is still on the shelf.",
+        "pageDescription": "Kit looks at Zoe with one hand at his chin. She holds the picture down by her side. The blue mat is still on the shelf.",
+        "state": "Kit is back in the kitchen. The mat is on the shelf. The cups and ball are outside. Zoe holds the card.",
         "embeddedImageText": ""
       },
       {
         "pageNumber": 5,
         "text": "He taps three fingers. “Mat, cups, ball.” Then he says it again, with a little beat.",
-        "imageBrief": "Kit taps thumb to three fingers in order while speaking. Zoe watches; the picture card remains lowered. Continuity: He creates a short spoken reminder; no music notes, magical glow or brain diagram.",
-        "imageAlt": "Kit taps thumb to three fingers in order while speaking. Zoe watches; the picture card remains lowered.",
-        "pageDescription": "Kit taps thumb to three fingers in order while speaking. Zoe watches; the picture card remains lowered.",
-        "state": "He creates a short spoken reminder; no music notes, magical glow or brain diagram.",
+        "imageBrief": "Kit taps his fingers as Zoe watches. Her picture is on the table. The cups and ball are on the grass outside. The card is on the table as Kit makes his spoken list. The mat remains on the shelf.",
+        "imageAlt": "Kit taps his fingers as Zoe watches. Her picture is on the table. The cups and ball are on the grass outside.",
+        "pageDescription": "Kit taps his fingers as Zoe watches. Her picture is on the table. The cups and ball are on the grass outside.",
+        "state": "The card is on the table as Kit makes his spoken list. The mat remains on the shelf.",
         "embeddedImageText": ""
       },
       {
         "pageNumber": 6,
         "text": "“Mat, cups, ball.” Kit points to the cups and ball. “The mat!” He runs back to the shelf.",
-        "imageBrief": "Kit points at the two present objects, then turns toward the shelf visible through the door, where the blue mat still lies. Continuity: Spoken list is used to check, not assumed to cure all forgetting; missing object identified.",
-        "imageAlt": "Kit points at the two present objects, then turns toward the shelf visible through the door, where the blue mat still lies.",
-        "pageDescription": "Kit points at the two present objects, then turns toward the shelf visible through the door, where the blue mat still lies.",
-        "state": "Spoken list is used to check, not assumed to cure all forgetting; missing object identified.",
+        "imageBrief": "Kit points to the yellow cups and red ball on the grass. The folded blue mat is on the shelf behind him. Kit uses his list to notice the missing mat before he fetches it.",
+        "imageAlt": "Kit points to the yellow cups and red ball on the grass. The folded blue mat is on the shelf behind him.",
+        "pageDescription": "Kit points to the yellow cups and red ball on the grass. The folded blue mat is on the shelf behind him.",
+        "state": "Kit uses his list to notice the missing mat before he fetches it.",
         "embeddedImageText": ""
       },
       {

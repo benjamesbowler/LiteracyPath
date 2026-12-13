@@ -381782,7 +381782,7 @@ export const mediaQaReviewItems = [
     "audioVoice": "en-US-Chirp3-HD-Leda",
     "audioSource": "Google Cloud Text-to-Speech",
     "narrationGenerator": "tools/generateStoryQuestLedaAudio.mjs",
-    "mediaFingerprint": "ddb10e48087cde648e1b0471fd0af37e8ba63f56e5a29837cf62c6ab4ef774ec",
+    "mediaFingerprint": "6dbe55c40fa1a4efa74cfcd12b443a535a1902c9997eff229528249dd061bf2d",
     "status": "accepted",
     "reviewedAt": "",
     "notes": "Synchronized from current runtime text and exact media hashes; no new visual or human-listening observation recorded.",

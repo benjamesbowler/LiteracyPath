@@ -1,11 +1,11 @@
 {
   "schemaVersion": "2.0",
-  "auditDate": "2026-12-12",
+  "auditDate": "2026-12-13",
   "status": "complete",
   "gateSemantics": {
     "mode": "fail-closed",
     "rule": "Every active page must have an exact displayed-text hash, image path, image-file hash and approved/replace decision. Any changed text, path or image bytes invalidate this audit record and require re-audit.",
-    "releaseFingerprintSha256": "503e67c751a3cafb09540e4aaddcca01cf19ba5f75cd39b3a363755aa7f31954"
+    "releaseFingerprintSha256": "1dd0721a5c69d32604d6ed3b2902cb2b4e3f5b2eef5af068d842a464d9867540"
   },
   "scope": {
     "activeBooksAudited": 446,
@@ -969,11 +969,11 @@
       "displayedText": "Aiden filled his field notebook with tide-pool creatures and careful labels.",
       "imagePath": "/guided-reading/series/aiden-and-betty/book-03/page-006.webp",
       "textSha256": "e669a2de1ed888e0a967d0040d99eb7803de03e108307a95cb04d972de6b0ec6",
-      "imageSha256": "e5cc8f7da50c8d1cf4f887c108e489cfe9fcf7359a3a33680395a15bef32435e",
+      "imageSha256": "70d0750ff641cefee943b1d23ebbcadd20f3becee91fa8c89611bedee4080083",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Aiden now holds a magnifier and one blue pen with the point on the paper and cap on top. His mouth is clear of the duplicate pen. The drawings labelled ‘crab’ and ‘fish’ match the animals below him in the pool. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "ab-c-03",
@@ -1320,14 +1320,14 @@
       "title": "Aiden and Betty and Socks",
       "level": "F",
       "pageNumber": 11,
-      "displayedText": "Next morning, Aiden crouched beside Socks. This time, Socks came close enough for both children to stroke him.",
+      "displayedText": "When Aiden got up, he crouched beside Socks. This time, Socks came close enough for both children to stroke him.",
       "imagePath": "/guided-reading/series/aiden-and-betty/book-04/page-011.webp",
-      "textSha256": "1278f58411f5e957649f279768c33309ef8b39dc5738b86ec37e6aab3196b97b",
+      "textSha256": "bbda4d69b5368748ad2484fa0f26e1eb73f5766caee10edae4983c2459feeeb2",
       "imageSha256": "688efadc957db7f3f07e3e1c57e76b73f90dce3f7172aab3bf269e8e4c614ab8",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -1545,11 +1545,11 @@
       "displayedText": "They ran to Mrs. Obi’s house. They could hear crunching from her kitchen.",
       "imagePath": "/guided-reading/series/aiden-and-betty/book-05/page-010.webp",
       "textSha256": "f74be7879dfdcd45ff9466c748b79b052fa68d5cd56c532bccac1c05b19a6997",
-      "imageSha256": "c3b13ec319e71b01968b45bac4e530a34760a04b8aeea47c10ed1010863fd44f",
+      "imageSha256": "77bcffeec0844b4b9e156f6ca864807401f7d2bbb99eb688c9917f29d0c5883c",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · The four family members run toward the open brick house in the same shoes as their walk home. The street has orange and yellow tree crowns and scattered fallen leaves, with no early glimpse of Socks. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "ab-c-05",
@@ -2829,14 +2829,14 @@
       "title": "Aiden and Betty and the Castle",
       "level": "F",
       "pageNumber": 3,
-      "displayedText": "They crossed the wooden bridge. “This water is a moat,” Aiden wrote. “It helped keep people out.”",
+      "displayedText": "They crossed the wooden bridge. “This water is a moat,” Aiden said. “It helped keep people out.”",
       "imagePath": "/guided-reading/series/aiden-and-betty/book-10/page-003.webp",
-      "textSha256": "f78d41e033a15fc987cb651cae52c549cb8bedba39785085dbb6231a49abb8c0",
+      "textSha256": "6c1adf9167bf0d68db4f3a8ffb6995891123e615f620ba04b6af4919c7bd1677",
       "imageSha256": "d7033a39b5a4c29c1d2455d9673c5183f7e97143ebe1e84b5deaaf8ded2f61a6",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "ab-c-10",
@@ -3096,11 +3096,11 @@
       "displayedText": "Nan wants a running pal.",
       "imagePath": "/guided-reading/series/bob-and-nan/book-01/page-003.webp",
       "textSha256": "607e6778309030869535ebf86ed8c563183dd309d94de45d9c61e78a6250b60b",
-      "imageSha256": "a1bfe814d8d6da63d815c2bbd8b896fb905bccce4edde2021cc37304c58f9fd5",
+      "imageSha256": "0a804cfe16a0f99de4e1aaacf3f5a42c2422832fb995df0ee979216f857c1c29",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Nan stands alone on the left, both shoes and top of hair safely inside the frame. Her small white two-lobed collar, red dress, yellow socks and green strap shoes match p5. The right side remains open for her inviting gesture. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "bob-and-nan-01",
@@ -3110,11 +3110,11 @@
       "displayedText": "Nan runs alone.",
       "imagePath": "/guided-reading/series/bob-and-nan/book-01/page-004.webp",
       "textSha256": "4eff1d8db5596fcb1dc7fdb2d614104fed48c8553c09d8893c1304f4e7b8896b",
-      "imageSha256": "8240848c7470d5899594bb89f8561fc5a11514df4a3cd10c101872159f4396fd",
+      "imageSha256": "57ba1f14346fc585d797b7860d90e8df46774235592483bd5cf81060f6069abc",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · The white two-lobed collar remains visible with the red dress. Running to the left past the blossoming tree, Nan has two complete green shoes off the ground, flowing yellow hair, and the same fence and garden. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "bob-and-nan-01",
@@ -3663,11 +3663,11 @@
       "displayedText": "Bob holds his bag.",
       "imagePath": "/guided-reading/series/bob-and-nan/book-05/page-002.webp",
       "textSha256": "8df3046fb60bcc0e6d27e2aa2eff35d8743b1b184677a1544e931216ee57aaa2",
-      "imageSha256": "c17ea7fade0609228c7c8d82dd614fb12177cecff4596eb82a6554a7fcfbe3f8",
+      "imageSha256": "ae975c34f265d0e654dc08373c3a65ea5a92fa565f280ff3d633880fcfe0cafe",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · The orange tree, fence and pavement now extend into both formerly blank strips. Bob’s shoes, short black hair, worried eyebrows and blue bag with a rocket are in full view. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "bob-and-nan-05-school",
@@ -5695,11 +5695,11 @@
       "displayedText": "Sam follows the pattern.\nA pebble goes beside a leaf.",
       "imagePath": "/guided-reading/bright-ideas/book-07/page-08.webp",
       "textSha256": "13496950b077462f66fc1216a66af0c0941f40790affe1080206a01896545f73",
-      "imageSha256": "c219dc264eddfe21758646b569f5a724ab4c969aa3f701f5f15dc1235a4aa676",
+      "imageSha256": "ae59438e46d60a673b99c37a3bc44d070d96e305b67cb020ca8384d2b05d82c0",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Sam places the middle pebble along the right edge. The alternating ring now has the same six gray pebbles and six orange leaves as page 9. Pup, the ball and the garden stay in place. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json.",
       "editorialReview20261029": {
         "reviewer": "Codex producer native inspection and independent ordered sequence review",
         "note": "Cover and all10 pages independently compared in ordered sequence. Six pebbles and six leaves alternate aroundfourflowers. Exactlytwopebbles+oneleaf displaced, wrong adjacentpebbles thenalternatingrepair. Oneblueball moves onpath, latergameongrass. Wholegarden crisperoutlinedflatshapes afterproducerstylecorrections.",
@@ -6154,14 +6154,14 @@
       "title": "How Much Rain?",
       "level": "D",
       "pageNumber": 10,
-      "displayedText": "The roof gave us a sound.\nThe gauge gave us amounts we could compare.",
+      "displayedText": "Which shower left more rain?\nWe couldn’t tell by listening. The gauge showed us.",
       "imagePath": "/guided-reading/bright-ideas/book-09/page-10.webp",
-      "textSha256": "4ffcce617f356a18ebf75294e50ef5e74955db802c0db27a88306efa9ad9d396",
+      "textSha256": "888423719597af81bb094a30116cbaa19c7eeb9f824b769c493ec34542602302",
       "imageSha256": "f438141505febcc43c0ab2a2ddfbf33143ef0ed5ee61776dcfacf65f8a24b693",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20261029": {
         "reviewer": "Codex producer native inspection and independent ordered sequence review",
         "note": "Cover and all10 pages independently compared. Same removable open measuring tube and fixedpost. Accurate equallyspaced15/10/5/0scale, zero at innerfloor, water5thenemptiedfromloweredopenrim, water10thencomparisonwithfirstrecord5. Page9empty reset explanation; page10closedclipboard/roofdripsremote. No funnel or invented thirdmeasurement.",
@@ -9222,11 +9222,11 @@
       "displayedText": "Grumpy, Dozy, and Wiggly huddle under broad leaves.",
       "imagePath": "/guided-reading/series/dino-pals/book-02/page-002.webp",
       "textSha256": "8998f7ba35a05aca9fc9a575c1b79e40f5b1bfd52644bb834ed1114a931ea65c",
-      "imageSha256": "23e46482921aa53f2ed4b2d1ee99a0b76fc9916926bf0e5251196f5ba276f473",
+      "imageSha256": "1ade04071befbddc44f38161b9c126dff2c9dff44e19c643d60015548a6d0a10",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Three worried friends huddle under the dripping leaf. The ground, three muddy pools, orange-tipped volcano and storm clouds match pp1 and 3. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -11193,14 +11193,14 @@
       "title": "Fancy's Bad Day",
       "level": "D",
       "pageNumber": 11,
-      "displayedText": "The fan is flat again. Fancy dips it in the pool and smiles.",
+      "displayedText": "Fancy dips the flat fan in the pool. Now, a thank-you for Wiggly!",
       "imagePath": "/guided-reading/series/dino-pals/book-12/page-011.webp",
-      "textSha256": "3379b96d18f60299bab485247d486b167f28e4353243dbbd978948214c442214",
+      "textSha256": "cb822db155c43628700c7715311c9c95ae88aa412ba0315afbf6943f8864583c",
       "imageSha256": "a509b8a16296db5f5a9f88b05615da5e9badf06e80fb8f5845e9b8e24e5af868",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "22 November ordered manuscript and illustration check for current text, pictured action, and continuity.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -11264,11 +11264,11 @@
       "displayedText": "Dozy cannot find his blue pillow.",
       "imagePath": "/guided-reading/series/dino-pals/book-13/page-001.webp",
       "textSha256": "bd2da244ef5fb7ecf3b823630dce33879495566826c2716aac62ef385cbcfd68",
-      "imageSha256": "6424ee53028b35121f227d1ea2a8d212e72e39c431960e1be35aeeb3997f7912",
+      "imageSha256": "5621c91f9f4d29536f0dc109c0b2a04c603a5c57996b1c08fc02577665fc4feb",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Dozy starts on the path by the waterfall. No pillow in sight. The blue range and orange caps now match his return visit on p11. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "dino-pals-13-clumsy-to-the-rescue",
@@ -11278,11 +11278,11 @@
       "displayedText": "Bouncy, Zippy, and Cheeky search all low spots.",
       "imagePath": "/guided-reading/series/dino-pals/book-13/page-002.webp",
       "textSha256": "8fcc872811e8d2d3912f28f948b323b361f24fe43df792ee0bc72b1ad95e651c",
-      "imageSha256": "f7a972bb06fe962706ee61e1933de7329b53b551c47418595d407a4ff5dffa9c",
+      "imageSha256": "833441dfee320af35d44cf1c5d42058447af81379d4eeed13696aa7604be82e2",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · The three friends still search the bush, fern and rock. Bouncy stands on two coiled springs. The twin peaks match pp1 and 4. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "dino-pals-13-clumsy-to-the-rescue",
@@ -11292,11 +11292,11 @@
       "displayedText": "Bossy marks the map. \"We've looked everywhere!\"",
       "imagePath": "/guided-reading/series/dino-pals/book-13/page-003.webp",
       "textSha256": "cde845d43fde42554df81b043db45fd560cba5fd19fe1f22789405d0c1924704",
-      "imageSha256": "ab8472ebf87c8196699c1317dc4a782d20286697f9d13a18bb8f52a50d150563",
+      "imageSha256": "6e95de8c5db5b0373292f7e519c5d82d1f76c4c63f55ac7a1b9a2d46e9dc694a",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Bossy stands on the rock and holds her three-mark map and pencil with her wing claws. The blue and orange peaks and outlined clouds match pp2 and 4. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -11427,28 +11427,28 @@
       "title": "Clumsy to the Rescue",
       "level": "D",
       "pageNumber": 10,
-      "displayedText": "Wiggly bends low and lifts the pillow.",
+      "displayedText": "Wiggly bends low and hooks the pillow with his tail.",
       "imagePath": "/guided-reading/series/dino-pals/book-13/page-010.webp",
-      "textSha256": "27db9e27a1d364bdc45b2437101f0f7e500222dd5fd3240846efc03cf39e25f9",
-      "imageSha256": "1a5805a26ff4b776f9230fe3f9b571250b645e17926417d470bb47fe00be9a44",
+      "textSha256": "249f5aaaec2543dd67e2422ed9128b90c1c18ea42218a33be66b04474b6bacf5",
+      "imageSha256": "0305f7794a1968f8b0f960f7dd92e5421a50b47c8f6139d5f39bee17ad4ebe1b",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Pillow held by the upper corner with Wiggly's long pale blue tail. Both dinosaurs stand on the bank. The blue mountain range and clouds match the adjoining pages. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "dino-pals-13-clumsy-to-the-rescue",
       "title": "Clumsy to the Rescue",
       "level": "D",
       "pageNumber": 11,
-      "displayedText": "Dozy hugs the wet pillow. His eyes close. Clumsy keeps looking.",
+      "displayedText": "Dozy hugs his wet pillow. Clumsy spots something green below.",
       "imagePath": "/guided-reading/series/dino-pals/book-13/page-011.webp",
-      "textSha256": "40c71bc3d00ecca851186820a763bcdbb49765af8cdc6e4ba9493aebafca1aec",
-      "imageSha256": "8bf2ec4d3aefad24b95f3f18c1404c1fa2a5a9571899d231c23f36b9a785dfe0",
+      "textSha256": "bfc66a2c06de2f1a99af59bf4a65110a1531b0b92d1b9b46fd59c5d2df02351e",
+      "imageSha256": "f1391e0e30d08322a87da28e6081c94762fa97493b376a14287858e9f7779ac2",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "2026-12-12 · Text revision checked against the delivered illustration and surrounding pages. Dozy is already asleep with the wet pillow. Clumsy’s gaze turns to Wiggly’s hat in the grass.",
+      "regenerationBrief": "2026-12-13 · Dozy hugs the dripping pillow with his eyes shut. The blue peaks and waterfall retain their shapes behind him. The puddle has formed on the grass. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -11475,14 +11475,14 @@
       "title": "Clumsy to the Rescue",
       "level": "D",
       "pageNumber": 12,
-      "displayedText": "“Wiggly, you forgot your hat!” “Where?” “Down there!”",
+      "displayedText": "“Wiggly, your hat!” “Where?” “Right by your feet!”",
       "imagePath": "/guided-reading/series/dino-pals/book-13/page-012.webp",
-      "textSha256": "dade1220d20343abd5f4556a38410a384af319c62ea4f71858224d9e190cb419",
+      "textSha256": "42881a465addb70de96e8d541d3130f6ea4efd72e141f39f5bcbef229022ea4b",
       "imageSha256": "517dd477deeae80a0c4e4828ebad463eea4d2fdfc0dd35d70c14b15cb0062893",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "2026-12-12 · Text revision checked against the delivered illustration and surrounding pages. Dozy is already asleep with the wet pillow. Clumsy’s gaze turns to Wiggly’s hat in the grass."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "dino-pals-14-what-is-flappy",
@@ -11690,11 +11690,11 @@
       "displayedText": "An insect drifts past. Flappy spreads both wings and glides after it.",
       "imagePath": "/guided-reading/series/dino-pals/book-14/page-008.webp",
       "textSha256": "1145943cac27eccf63c2eab38b58b190a83562da1a31cc3f05d1bf6d5907cc4a",
-      "imageSha256": "226bf465fe0deaf271e48b234a9efda8ed2b6538871f132f46fe30415a12ce43",
+      "imageSha256": "ede52ce5d59587c35cb227e6ed66b87c11a21f78d2ecca61ac883080a8529c23",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Flappy glides toward the dragonfly. The nest now sits on the lower bough, matching pp7 and 9–12. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -11758,11 +11758,11 @@
       "displayedText": "Grumpy looks up. \"You built that nest.\"",
       "imagePath": "/guided-reading/series/dino-pals/book-14/page-010.webp",
       "textSha256": "ad68d2151deeeb81f8dec45d7cb616ce3cec4556574b430df160e2952da6a64a",
-      "imageSha256": "76c8035cf9fbb7d64732ee2b6acc276839214817dc12c95c1d3150ac9bac59d9",
+      "imageSha256": "c5cb85a6972a2817918de6e3398875e87b0b7a762d8147638c3e0625e1f5afe0",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Grumpy looks up at Flappy climbing the trunk. The nest sits on the lower fork and the upper branch is ready for takeoff. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "dino-pals-14-what-is-flappy",
@@ -13366,11 +13366,11 @@
       "displayedText": "Wiggly clears the rock with one long sweep.",
       "imagePath": "/guided-reading/series/dino-pals/book-20/page-007.webp",
       "textSha256": "0f438244d4f00f08fad242e5acbb06742c73052008071fe3d9ab92d52950f5e4",
-      "imageSha256": "2794202838e1072464494f0d59746784e0d60421b8deba8d8f6bf74f7cd0de01",
+      "imageSha256": "49e4271a4ffd08fa03b44a443ce3f7ee54c87450548af9903f813f872c796fed",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Wiggly now has four grounded feet and a single pale blue spotted tail emerging from his rear and sweeping the leaves off the rock toward the right. His colors match pp12 and book 118 p10. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -13549,14 +13549,14 @@
       "title": "Fancy's Moonleaf Arch",
       "level": "C",
       "pageNumber": 4,
-      "displayedText": "Fancy studies the pieces. The round stones roll.",
+      "displayedText": "Fancy looks at the stones. “Our arch needs flat feet!”",
       "imagePath": "/guided-reading/series/dino-pals/book-21/page-004.webp",
-      "textSha256": "f0967ed58fd933c4b0249d85938f800b51d4f0e0d23225438460e0b0fc45e847",
+      "textSha256": "9c3db9c9a7228a1917051f86fbea5a9860846a333559f58b0a672d6d9220b62e",
       "imageSha256": "41feaee14b6eab9134f1e910e2c33cb02e803e9ea859b6d4aeec773d7ca9112c",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20261028": {
         "reviewer": "Codex direct manuscript and pixel review",
         "note": "Accepted: round rolling stones retained in study scene, Fancy and fallen arch unchanged.",
@@ -14077,14 +14077,14 @@
       "title": "Clumsy's Steady Bowls",
       "level": "C",
       "pageNumber": 5,
-      "displayedText": "The big bowl lands on Big Flat Rock.",
+      "displayedText": "The big bowl sits on Big Flat Rock.",
       "imagePath": "/guided-reading/series/dino-pals/book-24/page-005.webp",
-      "textSha256": "c71a04765bbf9993f7e59801a1277548b00076a72df3f324ff989a4329081b5f",
+      "textSha256": "3524ffad6d2ab7bba948c7c09ca712b1588f679e5b4224d3c6bb9797a1dd4614",
       "imageSha256": "a4777ed944fcbb5c9a441f837079fbf36297517a32a45c6595008fa964842258",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -14112,14 +14112,14 @@
       "title": "Clumsy's Steady Bowls",
       "level": "C",
       "pageNumber": 6,
-      "displayedText": "The small bowls bump into roots and stop.",
+      "displayedText": "The small bowls are stuck between the roots.",
       "imagePath": "/guided-reading/series/dino-pals/book-24/page-006.webp",
-      "textSha256": "0712d65d5cc0de16a56bdf47a0e34ea9736bb2db18e3a06c6690270260742934",
+      "textSha256": "3363e0b6a6babcc00f49698b4d6e89763d119700e4384b53da07453817387cb8",
       "imageSha256": "5cd3e175115948e66a4cf117e4b63d4d6f224abaab7f789c2eec2949f21ce9e0",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "22 November ordered manuscript and illustration check for current text, pictured action, and continuity.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -14430,14 +14430,14 @@
       "title": "Sunny's Two-Part Picnic",
       "level": "C",
       "pageNumber": 6,
-      "displayedText": "She places Grumpy's mat on the cool half.",
+      "displayedText": "She leaves Grumpy’s mat in the shade.",
       "imagePath": "/guided-reading/series/dino-pals/book-26/page-006.webp",
-      "textSha256": "3376479d69095aff6908a1fb3c51fb2983f190ee3e2edfefa24b09cf184f84d3",
+      "textSha256": "76c70728fc54b3dbcd2f1bc8a750fb32d1cd402c2513e633a469969ef84fdb40",
       "imageSha256": "0613a8a37c6c40a848d83e2043f79efe994f11fad204bd3c3a7c80526e975c2f",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "dino-pals-26-sunnys-two-part-picnic",
@@ -14520,11 +14520,11 @@
       "displayedText": "Zippy hops from stone to stone without a splash.",
       "imagePath": "/guided-reading/series/dino-pals/book-27/page-002.webp",
       "textSha256": "8bc9c3ef2d6290cdbfb769d76d302e661be368b91190453f4ca1213934468514",
-      "imageSha256": "e2d118572d14081e9cee9398b659b224f596765fbe23cbb298b6d2f7d2090994",
+      "imageSha256": "b45a46f21541d95c5d7b43427dd8d7df2362ed9cc9c035da42ca22148bf85ecb",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Grumpy now has one club tail joined to his hindquarters, four grounded feet and a clear face. The row contains five stones and scarfed Zippy is airborne. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -14569,11 +14569,11 @@
       "displayedText": "Zippy waits on the bank. Grumpy stares at the gap.",
       "imagePath": "/guided-reading/series/dino-pals/book-27/page-004.webp",
       "textSha256": "810a825442e6b2a858b3c32cff4464962fb28a194df19708ee79eab8a868d108",
-      "imageSha256": "b561c5701e9bdec70f886b62fb590923f4575a4e943ff2db474ce8af38e45a54",
+      "imageSha256": "692d9ace3d2fbce4fc738b3f139ebed3c545016a7bd43b207e4828b7f3ffadde",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Both eyes are clear, Grumpy looks toward the gap and his four feet now fit on the middle stone. Five distinct stones remain. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -14674,11 +14674,11 @@
       "displayedText": "Bossy draws all three paths on the clipboard.",
       "imagePath": "/guided-reading/series/dino-pals/book-27/page-007.webp",
       "textSha256": "a4d3bd52291f1705e5feb603f3fb198b7b9fcdbc38f7087fc568d4d9c8048446",
-      "imageSha256": "0543a4fada14a82e819f1b028b181939fd0b5f6a6159eebc67c971dce86d76ff",
+      "imageSha256": "737e80dc1bb8f66fdfaeee929ad7957998a7b1111bf472220ab9443eb5d47746",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "22 November ordered manuscript and illustration check for current text, pictured action, and continuity."
+      "regenerationBrief": "2026-12-13 · Seven round marks in groups of three, one and three match seven actual stones. The branch and the oval route are clear on both the sheet and in the scene. Bossy holds up the complete drawing with both wing claws. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "dino-pals-27-bossys-three-paths",
@@ -14688,11 +14688,11 @@
       "displayedText": "Grumpy steps across. Zippy hops. No one splashes!",
       "imagePath": "/guided-reading/series/dino-pals/book-27/page-008.webp",
       "textSha256": "97431f926507c8fedbe2ab60a8b4e8033ac89986f12ef1aefc788ebc56328494",
-      "imageSha256": "ebc3e148007cfe28567feb92ad39b30c870b21f0a4a5c5dd193ffa0bc66438a7",
+      "imageSha256": "be3c07e77fdfd96de05848a3a6bc764d8737d954c07f22f30ab01d4ff61f7edf",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · The leaf back of the clipboard faces the viewer. Grumpy rests all four feet across two close stones. Seven stones are present with one partly hidden behind the striped crest dinosaur’s tail. Three routes remain distinct. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -22958,14 +22958,14 @@
       "title": "Shapes",
       "level": "C",
       "pageNumber": 3,
-      "displayedText": "This roof edge makes a triangle.",
+      "displayedText": "Trace the edges of this roof. Can you see a triangle?",
       "imagePath": "/guided-reading/regen/pages/gr-c-39-page-03.webp",
-      "textSha256": "ed891770ddfbbf8bfebc98f4ead075fc0b1c8a2c095f5b1ead6d7364915bb7fb",
+      "textSha256": "d51d1362fef08c7eb9dd04205567902a8335585090e7dae4b4817ec3ec39a12f",
       "imageSha256": "2055839c8ee7a53014cb1a3be77f5bd426e394533462137521fd8d8ca27fb76d",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -24685,14 +24685,14 @@
       "title": "Clothes",
       "level": "C",
       "pageNumber": 6,
-      "displayedText": "I wear my jacket to play outside.",
+      "displayedText": "We wear jackets to play outside.",
       "imagePath": "/guided-reading/regen/pages/gr-e-49-page-06.webp",
-      "textSha256": "4b333dc92095c09a1398da33998931e44e8c7f4e91eaaf0e7aba098b0d7176f0",
+      "textSha256": "cdc62120c878bd926f63102d617ea805005beac82e6e43ad4e8129ddbfbfc1e8",
       "imageSha256": "656906dd9826447110e52f72914dec78a8147bac389ebba546fd84b0ba06ea9e",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -25042,14 +25042,14 @@
       "title": "James and Anna visit Grandma's Farm",
       "level": "D",
       "pageNumber": 10,
-      "displayedText": "“Out, Chips!” Anna points. Grandma leads him from the beans.",
+      "displayedText": "“Out, Chips!” calls Anna. Grandma leads him out and shuts the gate.",
       "imagePath": "/guided-reading/series/james-and-anna/book-06/page-010.webp",
-      "textSha256": "158243e6ed0cf5c09055163a0c48e92c12874563c942237db14d8055cabe7a1c",
+      "textSha256": "c0bf2977cbab4853de3f4a71759150c69f296474cec0c3d31753bc02b44567b4",
       "imageSha256": "05877df82d390445a1f5f9910f13f4b1a7fecb83f0bc7917ce3ad599e552d046",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "ja-b-06",
@@ -25070,14 +25070,14 @@
       "title": "James and Anna visit Grandma's Farm",
       "level": "D",
       "pageNumber": 12,
-      "displayedText": "Crunch! Chips bites the fence. James holds out hay. Chips turns.",
+      "displayedText": "Chips eyes the fence. James offers him hay. Crunch!",
       "imagePath": "/guided-reading/series/james-and-anna/book-06/page-012.webp",
-      "textSha256": "4aa83a631a2d4949a1c58c0b285dd1ec9ba43a67ae7431f03fae857ce2ea00be",
+      "textSha256": "818b6db0f4698bb50e515a2d6509a1262a1829c718db5bfd41d49e22a91a52a2",
       "imageSha256": "5a648c2cc62374f065195047e67add982e0a3258c7324c6fb6f169498ba65769",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "ja-b-07",
@@ -25171,11 +25171,11 @@
       "displayedText": "Play night! James wears green scales and a red mask.",
       "imagePath": "/guided-reading/series/james-and-anna/book-07/page-007.webp",
       "textSha256": "8e226a3b096ce0b8eeda5ec4d6d06f5d4b013aabbe6c7d8451a7eac6f95e28f5",
-      "imageSha256": "9a239d312ef7832ccd30781c6425c4f05f44ef8fd858d61ff179d14e9b3a8d29",
+      "imageSha256": "d0a8520b7b1fde272667dcfd6e5d5fb114af91ba257713cbc1db74b9c12349e1",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Both the standing boy and his reflection wear the same red dragon head, two green wings and matching green spines. James smiles at the mirror with his hands raised to the sides of the mask. The dark curtains and lit wings locate him backstage. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "ja-b-07",
@@ -25185,11 +25185,11 @@
       "displayedText": "The lights come on. James sees the crowd. His knees shake.",
       "imagePath": "/guided-reading/series/james-and-anna/book-07/page-008.webp",
       "textSha256": "1bed2db482a699f9d7500da99034c0396647c08d608d418790475f525abeae1b",
-      "imageSha256": "2e60db84340f240045b2afbf84b4b7c2ebe90b537b79b4a88eeb724946c2855f",
+      "imageSha256": "11e0372d530fcefc4eacbdda05044480b6093d99f8c8a4d594561fcfc3024261",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · The audience fills the hall beyond the stage. James’s whole green dragon suit and red hat are visible in one spotlight. His bent knees, short shake marks and worried face convey the words. A second edit kept the back all green and the floating scenery is gone. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "ja-b-07",
@@ -25199,11 +25199,11 @@
       "displayedText": "James forgets what to say. Anna smiles and gives him a thumbs-up.",
       "imagePath": "/guided-reading/series/james-and-anna/book-07/page-009.webp",
       "textSha256": "2b557da3aaa3f14287792f433ea41568692c7d84204ec490ad293d4fe3c43739",
-      "imageSha256": "c18cc3e5cc4fdddb4f7e019ea7bf6605659986c4d46ec58c61c373178f9a1156",
+      "imageSha256": "4857cfc756dd1414d961abef9475ae16a18f7ac73f589d0fad39f73b823aff7a",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Worried eyes and mouth are now visible under the same red headpiece as p10. James looks toward Anna’s raised thumb at the curtain, with her painted sunset and castle clearly behind him. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "ja-b-07",
@@ -25849,11 +25849,11 @@
       "displayedText": "Sunlight shines through a hole Chips chewed in the tent.",
       "imagePath": "/guided-reading/series/james-and-anna/book-10/page-012.webp",
       "textSha256": "f8dc15710c8805df0debc8b0513cb44814f9c0ae6694e9be90ff8ddedb3d1439",
-      "imageSha256": "21dc5190f8f06687306c9f790987e8b3f49d3661918068bb12348c12c91b9612",
+      "imageSha256": "8944efe0e4967634f09a3733e1024d8fec6557c7e5fa2a0c048351af4ccba90c",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · A bright beam extends onto the grass through the single small ragged hole at the lower left of the tent flap, exactly where Anna adds her patch on p14. Both children kneel outside. Dad and Chips stand on the right. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "ja-b-10",
@@ -26223,11 +26223,11 @@
       "displayedText": "This is Chips. James wants to teach him “Drop!”",
       "imagePath": "/guided-reading/series/james-and-anna/book-02/page-001.webp",
       "textSha256": "01a757ac3635efd02979c47b1cf159f6b2f399e4f7ab3a3a3df28cfbbf8e32c6",
-      "imageSha256": "985e310925e82fc3f2944186297516a10427ff71c7c4443d355cc66dcce0c2c2",
+      "imageSha256": "ca533ae40a85bc3b1c3ea8f85273930ee64698d48d36d0e4ca3ab98fc70e17f6",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · The blue sky, picket fence and grass extend right to both edges. James and Anna keep their striped shirt and star shirt, with one brown and white goat in the middle wearing a blue collar and bell. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -26526,14 +26526,14 @@
       "title": "James and Anna and Chips",
       "level": "D",
       "pageNumber": 10,
-      "displayedText": "The bowl is empty. Chips looks at James’s sweater.",
+      "displayedText": "James sets down his sweater. Chips eyes the sleeve. His bowl is empty.",
       "imagePath": "/guided-reading/series/james-and-anna/book-02/page-010.webp",
-      "textSha256": "4bbdb511aace03ff4d36dcc5aa10ba2e8ee49eba26bedd6df6e2400bd56658e7",
-      "imageSha256": "76945e5173f765ae49542ce47fcaa986b5d2ebd2d11972cb033d53cfe7a86a17",
+      "textSha256": "abd9b4e817074a917c2d0aadf05fce02e81183325a6a86cd900e6ad6dca088b3",
+      "imageSha256": "913660aec0498b5abf1809f8681143f92fdb6831ed94556d78334f818b839778",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · James rests both hands on the green sweater on the low wooden bench. Both red shoes are visible beside it. Chips sits beside the empty bowl and looks towards the sleeve, mouth closed, before taking it on p11. Anna watches. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "james-and-anna-02-chips",
@@ -26892,14 +26892,14 @@
       "title": "James and Anna go to the Dentist",
       "level": "D",
       "pageNumber": 6,
-      "displayedText": "Anna finds a shark book. She smiles and starts to read.",
+      "displayedText": "Anna finds a shark book. She opens it and starts to read.",
       "imagePath": "/guided-reading/series/james-and-anna/book-04/page-006.webp",
-      "textSha256": "3f28072075328ac019ccf1091fa5fb024c70164c804e6f407b54126a8b4f0ca6",
+      "textSha256": "c814b9b79609c0a99cf477ba1a493d58556eb78e30557d1abe12f0cf1197ca86",
       "imageSha256": "971c8ce0afab1a386862ecd982d52d1565b3344cd71050d8ea5c0b6450d9ea1e",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "james-and-anna-04-dentist",
@@ -27079,11 +27079,11 @@
       "displayedText": "Dad climbs the ladder. James passes up the hammer.",
       "imagePath": "/guided-reading/series/james-and-anna/book-05/page-005.webp",
       "textSha256": "f94dd4e0816d3e836c93e2b40822989d388d24b6da5d4e56611ae951ddb39ffb",
-      "imageSha256": "6821bed97accab22ebd2f7ba5f7ce1df1a772c03a86ee7464dc0aa0ef103e1df",
+      "imageSha256": "4df59ffb0b17e5f35d70a49d9c74d14b3f464884ffab394aef4eae9f1ee12986",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · James holds up the only hammer toward Dad’s open hand from below the ladder. Anna’s two hands support her plank. James’s stripes, Anna’s star shirt and Dad’s grey shirt stay intact. No duplicate hammers or loose saws on the lawn. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -27172,14 +27172,14 @@
       "title": "James and Anna build a Tree House",
       "level": "D",
       "pageNumber": 10,
-      "displayedText": "They rescue the lid and move the paint high. Up goes the flag!",
+      "displayedText": "They grab the lid and move the paint high. Up goes the flag!",
       "imagePath": "/guided-reading/series/james-and-anna/book-05/page-010.webp",
-      "textSha256": "ead7c66f69ab5cd395146c3f59c49245caed181d6fc24cd141970eac3d8ca501",
+      "textSha256": "14f863c5609ec90799113477bfd393969cb623c3db51301a4a3af4562fb2667c",
       "imageSha256": "45bc4f0d4f503b4c1b443ed5b5f0f139a967813ecf5b4cbdca35da1fbd7930b6",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "james-and-anna-05-tree-house",
@@ -27374,14 +27374,14 @@
       "title": "Honeybees and Pollination",
       "level": "E",
       "pageNumber": 9,
-      "displayedText": "Honeybees make food for other bees. They also carry pollen between flowers.",
+      "displayedText": "Which bees made the honey? The honeybees did. They carried pollen from flower to flower, too.",
       "imagePath": "/guided-reading/nonfiction/level-c/book-01/page-009.webp",
-      "textSha256": "f9539825c5ac554f0f9f405ff9ea2019ebdbe9335a9938835bb5b76b576d3a6c",
+      "textSha256": "13a9ac56d22d13942bf71a0ccb024375c0ee6c7be761a8947d6ad890290ac068",
       "imageSha256": "3eb5446ff5413d2df2c99555a8105188eede25e6abef8d6c3db32563314342ab",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "level-c-nonfiction-02-volcanoes",
@@ -27932,14 +27932,14 @@
       "title": "The Moon",
       "level": "F",
       "pageNumber": 9,
-      "displayedText": "Telescopes show the Moon’s surface. Astronauts brought back Moon rocks. Scientists study the rocks to learn more about the Moon.",
+      "displayedText": "Look up tonight. Can you spot a dark patch on the Moon? What would you look for with a telescope?",
       "imagePath": "/guided-reading/nonfiction/level-c/book-04/page-009.webp",
-      "textSha256": "117de6a90d2fdbe34b7c50426940d4b2086ca369be70c270594e0c05362bd816",
+      "textSha256": "8ea0cbc2086c401e1030f595da5dcc84a2abef79b3a7a32b74420277df74e5a2",
       "imageSha256": "3bc9d23e841b91e055f270fcff11449f24dc1bc79a5f72a48083901b1ddfd6ad",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -28847,11 +28847,11 @@
       "displayedText": "It is time to eat.",
       "imagePath": "/guided-reading/series/meadow-pals/book-01/page-002.webp",
       "textSha256": "b015b3c0b96e06d4b01b781150d936cadff59a01c7c8b99d3f78984c45bfdf05",
-      "imageSha256": "bea23ca7f6b8d415615cbf518b107a08eca6be75f7d45a63c477edd1522dcce9",
+      "imageSha256": "b4b949b835d444e027396a2746372767467905e89737ba8e9d7fd591ef8f7cf6",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Muddy is still sitting in the mud. Clucky gestures toward the rectangular table with the same two cups, bowls, bread, greens and carrots as on p9. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "meadow-pals-01-muddy-has-a-bath",
@@ -29077,11 +29077,11 @@
       "displayedText": "She lies in the straw.",
       "imagePath": "/guided-reading/series/meadow-pals/book-02/page-008.webp",
       "textSha256": "53261131e5a3a0b3371b2d7722180f967ac5c42a66f26d5d0c9896cd3b5fd5c4",
-      "imageSha256": "d38ec0b7e17b9e8e73d69e61682e230a7ce0eceda00eabc8541ad6bbe9a9c572",
+      "imageSha256": "cdd335e84a5846959bfb46041db67c800cb39667cee7c01eabc09024cf0b79f6",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · The curtain hangs from its rod at the left edge of the moonlit window. Woolly’s eyes are half shut and both red bows remain. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -29111,11 +29111,11 @@
       "displayedText": "Woolly falls asleep.",
       "imagePath": "/guided-reading/series/meadow-pals/book-02/page-009.webp",
       "textSha256": "144083ba9d592ed2535cfc3ac078937bc44f7bfb629a65ceca16d8ffeac10f1a",
-      "imageSha256": "ae130887550007ce3e91d4620a719fcb835d6860ced6a2b5a7b2d315ce6dfde0",
+      "imageSha256": "f646aadba7c3971b85491e0266ce870f810e9d6a4937bd4d706c439a631b80dc",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Woolly lies asleep with her chin down and eyes closed. The red ribbon and second bow on her side now match p8. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "meadow-pals-03-clucky-lays-an-egg",
@@ -29544,11 +29544,11 @@
       "displayedText": "Grumpy does not want noise.",
       "imagePath": "/guided-reading/series/meadow-pals/book-05/page-002.webp",
       "textSha256": "f681eb5fda46cfa8140eb74c0aeabc3770fc3189f820b007fa069c160d3fac3c",
-      "imageSha256": "fd419822f746235b9f3e7a8eb17c632ac149b0e80d6a985de285f29e8d79ee1d",
+      "imageSha256": "f3065431ff3a629f618df963229fbcc50217c321edebd9d5bf78b7cfcfb70315",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Grumpy stands on all four hooves, with the extra foreleg removed. He scowls at Tiny across the berry cake and two party hats. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "meadow-pals-05-grumpy-gets-a-surprise",
@@ -29558,11 +29558,11 @@
       "displayedText": "He pushes the hats away.",
       "imagePath": "/guided-reading/series/meadow-pals/book-05/page-003.webp",
       "textSha256": "f1a6c139ccdc56fc93c60196de1a730190d9300d31365a4d1031ad842b72f0c3",
-      "imageSha256": "17c3c529376ee2d3db5cd581488e4aa25f18ae67ac372b21548ee6518c9df199",
+      "imageSha256": "7b5544ab5f9c63ed672eac497e272fdf4ddb1449ba6ba1a2f1f3f691e5adc92b",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Three hooves stand on the ground. The fourth pushes the red spotted hat against the striped hat, next to the same berry cake as on pp1–2. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "meadow-pals-05-grumpy-gets-a-surprise",
@@ -29670,11 +29670,11 @@
       "displayedText": "Hot toast is on the table.",
       "imagePath": "/guided-reading/series/meadow-pals/book-06/page-001.webp",
       "textSha256": "e29b7fc7bd7dcf4ddae27348ebe2a8ae22d54ecbabad8581bf9fe4868c3eb4ec",
-      "imageSha256": "1d0d6cc8738b9640283343f66804d44a06dc9c51de7fae15c9436e6a55004b1b",
+      "imageSha256": "231e29876c0db2575b73d81e34c53e961c38d68a75852d91cdc3496e1b0cd719",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Sleepy sleeps alone with his red bow and green blanket. The two slices of toast steam on one plate at the low round table seen again on p8. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "meadow-pals-06-sleepy-cant-wake-up",
@@ -30698,11 +30698,11 @@
       "displayedText": "Grumpy gets wet. He scowls.",
       "imagePath": "/guided-reading/series/meadow-pals/book-13/page-006.webp",
       "textSha256": "2b0c230193638916d4fb1b615bfc2d2e8c9b37fceecac27c9e553efcfe11baa3",
-      "imageSha256": "9d05858246dfcc52448f167b8ed9c0610bcc46bd805a864746bcfb501a16f805",
+      "imageSha256": "52ad267daa13988c3657dcb4a42c84ebbf2b03321b14abe4e8f2d8d2eec4e6e4",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Splash and puddle are both brown. The scowling, wet goat has two straight horns and white beard. The seated duck has two orange feet and raised wings. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "meadow-pals-13-splashy-finds-a-puddle",
@@ -30859,11 +30859,11 @@
       "displayedText": "Speedy cannot find home.",
       "imagePath": "/guided-reading/series/meadow-pals/book-14/page-007.webp",
       "textSha256": "93017c46d7aa362e4f29695278ba95ff22bdd0f2e705cd5535415ede240738ee",
-      "imageSha256": "88bde30ac7776796f6b58e5b90fe1e446ecb1d5e30f90cc41447600d28f68f9d",
+      "imageSha256": "f963a585a7382fe18aca882ec2310f3233fefd3d2dfcd6d04f7222ba86870a67",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · The worried dog stands alone on four white paws at the clear fork. No building or fence gives away home before the call. Both distant paths run out of sight. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "meadow-pals-14-speedy-slows-down",
@@ -30873,11 +30873,11 @@
       "displayedText": "Speedy stops and listens.",
       "imagePath": "/guided-reading/series/meadow-pals/book-14/page-008.webp",
       "textSha256": "df6894ea2bfbf4c4ecad0d7a37f3a26c8408bbde56c382f8284a17a91c24fe58",
-      "imageSha256": "5325cfd6658731681e6c41724440060a181cf6638d8eea9703e04265359aa173",
+      "imageSha256": "164636444f16d05f85536f77265f996a97091463e5a219122ac0cb5a96207e19",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · The dog turns to listen, one forepaw raised and other three placed on the path. Mouse on stump and red barn to the left match pp9–10. Speedy’s white socks and tail tip persist. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "meadow-pals-14-speedy-slows-down",
@@ -31024,14 +31024,14 @@
       "title": "Cuddly Wants a Hug",
       "level": "B",
       "pageNumber": 9,
-      "displayedText": "She asks for one more.",
+      "displayedText": "Cuddly asks for one more.",
       "imagePath": "/guided-reading/series/meadow-pals/book-15/page-009.webp",
-      "textSha256": "fb13692129185516b6cb1c0f271d1bbb6844ecd63ad2ac59eb9f366267c04b6d",
+      "textSha256": "2fc06e010ad2249998888fe0a3603a1e4c2a1157a076e371c044adb3f333a4a5",
       "imageSha256": "8ee0e16417c560ceefbd675c71df61f216dc49e21f59349614b78dc7b8e3a1b3",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "meadow-pals-15-cuddly-wants-a-hug",
@@ -31430,14 +31430,14 @@
       "title": "Noisy Wakes Everyone Up",
       "level": "B",
       "pageNumber": 9,
-      "displayedText": "They frown. Noisy waits for dawn.",
+      "displayedText": "Four frowns. Noisy waits for dawn.",
       "imagePath": "/guided-reading/series/meadow-pals/book-18/page-009.webp",
-      "textSha256": "c15392db67210ad7d73d8cff7bbe469604ca8c3cafcfa2b2b121cfd951981506",
+      "textSha256": "f127d771bd58243abd0baacf6d6f7827b927bed0faee9a05982cf9f4db9a56f6",
       "imageSha256": "7cbc3df698702b33c1bec8b71f0954c15759d78591870f9e9a58335a3e24ffcb",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "retainedWorkingRepair20261029": {
         "previousImageSha256": "fed654850d58843b78a635c5b658ba11726c48c3c381c0c00b0d430c3a96b5d4",
         "provenance": "Existing clean working repair; source hash verified against frozen A/B full visual audit; adopted into isolated release branch. No new image generation.",
@@ -31858,11 +31858,11 @@
       "displayedText": "A race starts in his dream.",
       "imagePath": "/guided-reading/series/meadow-pals/book-22/page-002.webp",
       "textSha256": "b65822d6acda925ca9565bed45ff8741abdee8442c0ef7848c1d6f92979ea09f",
-      "imageSha256": "000f234237cace1936e83549713de73210d4d6c8d20d122116db00ea29f4c13f",
+      "imageSha256": "5930d006c959d05e0ec97d12e6e09cca0a4ee4bbee6c00ca53afe3279d6d7be1",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Sleepy now sleeps on the blue polka-dot pillow with his red hair bow and matching barn, straw, lantern and dark window. The bubble shows him with the same bow running on a purple track that leads into p3. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "meadow-pals-22-sleepys-big-dream",
@@ -32023,14 +32023,14 @@
       "title": "Giggly and Clucky Bake a Cake",
       "level": "B",
       "pageNumber": 7,
-      "displayedText": "The cake goes in the oven.",
+      "displayedText": "They mix and bake the cake.",
       "imagePath": "/guided-reading/series/meadow-pals/book-23/page-007.webp",
-      "textSha256": "45d1856b7bcfa72d2cbf0dc64131b146fd1f5db1a9d6f7333db8766b0fa8bacb",
+      "textSha256": "b73be524fe59c2a0e2cf4f75655d346ba80e68c23bcb192d45178e26426181c4",
       "imageSha256": "9fc333910b72e428a0dc2c37b472a4f38fd9f549a48699cf6d132af9f9010709",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "meadow-pals-23-giggly-and-clucky-bake-a-cake",
@@ -32065,14 +32065,14 @@
       "title": "Giggly and Clucky Bake a Cake",
       "level": "B",
       "pageNumber": 11,
-      "displayedText": "A slice for each!",
+      "displayedText": "A tall cake to share!",
       "imagePath": "/guided-reading/series/meadow-pals/book-23/page-011.webp",
-      "textSha256": "052d1b8917b2c71bc2caca497da751a4dcbc8f2a9a31221c7bcf6a098c4bbe7c",
+      "textSha256": "1156650bce62dad79535ee9eb3409aeea3e4349b598342d3a8accdc1512060e5",
       "imageSha256": "3245a9dacae02c200fe039f4c79d18893a8cac971cfc3650c32c29583415d5a7",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "2026-12-12 · Text revision checked against the delivered illustration and surrounding pages. The flour mound becomes a wipe with a cloth. A thin first cake contrasts with the measured second attempt and the two cut slices."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "meadow-pals-24-grumpys-secret",
@@ -32093,14 +32093,14 @@
       "title": "Grumpy's Secret",
       "level": "B",
       "pageNumber": 2,
-      "displayedText": "Tiny looks for him.",
+      "displayedText": "Tiny asks where he went.",
       "imagePath": "/guided-reading/series/meadow-pals/book-24/page-002.webp",
-      "textSha256": "836d46ab61ce20e8d4d557c911cf37dcdc105329930e41866ea23adb7566e6b6",
+      "textSha256": "937df5ce71815f1314635514a94006e0b0b6924cfcceb444d949a8cfd9e34935",
       "imageSha256": "5bab96fe24d98b1b3f66483e75550cbe5b67331364fc82b499cc929d7515142d",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "meadow-pals-24-grumpys-secret",
@@ -32191,14 +32191,14 @@
       "title": "Grumpy's Secret",
       "level": "B",
       "pageNumber": 10,
-      "displayedText": "Grumpy shows his friends weeks later.",
+      "displayedText": "Weeks pass. His friends see flowers!",
       "imagePath": "/guided-reading/series/meadow-pals/book-24/page-010.webp",
-      "textSha256": "9fae4507bdaba93648f748cd72ed778989c068849a93e5e2a4bc53832dc70a80",
+      "textSha256": "f930e4c2239a14d42526f333e49c8a01e4546b6cbdddcb1e35bca7d7a2537079",
       "imageSha256": "929a643ada6573f938034971bcce80dd163b26bcae526fc5b0bafaab8715bd86",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialMerge20261029": {
         "reason": "Preserve main current approved artwork and exact corrected current text, independently native checked together.",
         "evidence": ".artifacts/guided-reading-expansion-50-2026-10-28/root-main-hybrid-native-review.json",
@@ -32604,14 +32604,14 @@
       "title": "Woolly's Wool Cloud",
       "level": "B",
       "pageNumber": 2,
-      "displayedText": "She gathers tufts of soft wool.",
+      "displayedText": "She gathers wool for the board.",
       "imagePath": "/guided-reading/series/meadow-pals/book-28/page-002.webp",
-      "textSha256": "966647d8a99fe3fd0a76400aebbb7b4a1fa2ea4f4b698dd5ba28ecf8009b0ca2",
+      "textSha256": "76c036d9cef881b2c1bbbacba786c90fe114c09d1aff9bba40237f71c5913aa2",
       "imageSha256": "fa7009ccfa6c56fa25024d7cf1dbddeb24cfba780fc96d89fbf91bf8c60939b4",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -32992,11 +32992,11 @@
       "displayedText": "Bouncy stacks hay for Woolly.",
       "imagePath": "/guided-reading/series/meadow-pals/book-31/page-001.webp",
       "textSha256": "4e1ba6d3a7c12b44b18d7e7aeeb90ce45d85b2bec695b751ef76ea54461a62b9",
-      "imageSha256": "1648700e425e0614b55b7d5eff052685076266af0852fccfcbda34ce4792c80f",
+      "imageSha256": "d7469228c45f196d4ca300a16b31b24f8b4905ed8f940880be85fc1c55c5e551",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Bouncy holds the fifth bale with both hands. Her two orange split hooves sit flat and her two extended springs and Woolly’s four feet are clear. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "meadow-pals-31-bouncys-hay-lift",
@@ -33006,11 +33006,11 @@
       "displayedText": "One bale must go on top.",
       "imagePath": "/guided-reading/series/meadow-pals/book-31/page-002.webp",
       "textSha256": "36b1a621f8729b74c5406b7780eebf16acd9a2253bbccbea6363999f26405c78",
-      "imageSha256": "5d64790ac3acfe79aadfd6345b30c457be156646a25cdd9700bbbd83d72d8f5d",
+      "imageSha256": "514e9f3025bce61a9f07ddbef5e7c743765eb1bac4c116621cdb739c2ff5c4ac",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Two orange split hooves and extended springs match p1. The loose bale and white dotted gap above the four stacked bales remain clear. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "meadow-pals-31-bouncys-hay-lift",
@@ -33020,11 +33020,11 @@
       "displayedText": "Bouncy springs with one bale.",
       "imagePath": "/guided-reading/series/meadow-pals/book-31/page-003.webp",
       "textSha256": "b60a374c45dac433e5c7c2b40349feb2df877674064f6170a6f6dad7862febae",
-      "imageSha256": "1f2c5aca56f439205fd1679604d6315eadcf4f91ad4c3218c6c8ba50e45c0b82",
+      "imageSha256": "1c59cc3907224ab271e88f56b586dcecdb210cdc0bd9a85302a6af04aca1955c",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · The high jump leaves a large gap under the two orange split hooves. Both arms grip the loose bale and four bales stay stacked clear of the jump. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "meadow-pals-31-bouncys-hay-lift",
@@ -33034,11 +33034,11 @@
       "displayedText": "Whoops! The bale flies past.",
       "imagePath": "/guided-reading/series/meadow-pals/book-31/page-004.webp",
       "textSha256": "499c7a4bcff07d5d1d1bf62880d02398ef5549f226538e2ede5e66a644517456",
-      "imageSha256": "0623bf36954d5fd9d26e71c01e64e644d408054c92f1df68bcb72d13b423555c",
+      "imageSha256": "e4a4e504d6cbb8f3cd7de404541507e080235eeb48e2327fffddbc3928880222",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Both orange hooves have one cleft and touch the ground beneath separate coils. Bouncy reaches out as the fifth bale arcs above the empty cart. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "meadow-pals-31-bouncys-hay-lift",
@@ -33048,11 +33048,11 @@
       "displayedText": "It lands inside the cart.",
       "imagePath": "/guided-reading/series/meadow-pals/book-31/page-005.webp",
       "textSha256": "c691bd76760a24c9a93bd79b3b664a45d903f8d0676673c267436591f0fd919b",
-      "imageSha256": "479a3a98316ab6473ef8d06f413b1a6ad86f6ecfcacfce8eb2940718fabdf2e2",
+      "imageSha256": "6ecb4206179ddfe8a5bb22167fe34a9e8701f7ef39ba920b0fc63bc5d4a44c0e",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · The bale is now inside the cart. Two long spring legs end in single-split orange hooves, with four stacked bales remaining and both friends smiling. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "meadow-pals-31-bouncys-hay-lift",
@@ -33062,11 +33062,11 @@
       "displayedText": "Bouncy presses her springs down.",
       "imagePath": "/guided-reading/series/meadow-pals/book-31/page-006.webp",
       "textSha256": "ecb0cf10a798be9fe0005b2ec2330f98302459b1a3fdd22b40143a0ee82a4184",
-      "imageSha256": "649d54332058e51d06798bb1872bc6d7cb57f4d8b79b43d2b47afbf0d2c39952",
+      "imageSha256": "aeb5b56292d10e810c2fe525a9ca45d9fb80cb60906cfd431b7487d208355fcc",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Exactly two compressed springs rest on two orange hooves, each with one split. The fifth bale is held, the central four remain stacked two by two, and the cart is empty. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "meadow-pals-31-bouncys-hay-lift",
@@ -33076,11 +33076,11 @@
       "displayedText": "Now she makes a small bounce.",
       "imagePath": "/guided-reading/series/meadow-pals/book-31/page-007.webp",
       "textSha256": "5cdd2cd89c64a37577292c377e88f5c49506e2f32a49395b25abfbcf08aeba8e",
-      "imageSha256": "c49d56c361bebffbd566e194191c117914a566858ffdaec335a9110b43960466",
+      "imageSha256": "9f15a50fdc3283bef09b7dd8db8ec06bb07ba21ebb16511cc5d3ad12a25cf545",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Two separate springs lift Bouncy only a little way this time, shown by the short gap and motion marks beneath both cloven hooves. Empty cart, one bale carried and four stacked. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "meadow-pals-31-bouncys-hay-lift",
@@ -33090,11 +33090,11 @@
       "displayedText": "The last bale fits!",
       "imagePath": "/guided-reading/series/meadow-pals/book-31/page-008.webp",
       "textSha256": "7e707a1d9d5a4d95f1e3fd57f7e830354ab7600e7a5de3f595b04664e845b655",
-      "imageSha256": "aa0f238b334c251f796bc1c4b96ecc50a149f1bad0cea847adde9af1659c07fc",
+      "imageSha256": "a5f743305eed148a5d36135dd44c3597f98df0dac742260f3872e621203c2afa",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Five bales finish the stack in rows of two, two and one. Two spring legs meet split hooves and both of Bouncy’s hands are up by her chin. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "meadow-pals-32-tinys-giant-berry",
@@ -34351,14 +34351,14 @@
       "title": "Stone Crosses the Bridge",
       "level": "E",
       "pageNumber": 8,
-      "displayedText": "At the middle, the boards swayed and the stream flashed below Stone. He watched Pip's clear hand signal instead and took another careful step.",
+      "displayedText": "Pip had crossed ahead to wait with Burrow. He waved from the far bank. Stone looked up at Pip and took another careful step.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-03/page-008.webp",
-      "textSha256": "5c594afbc84fc2d95847b5156627dbc6a53be910033b09b120e47d5d5de0c9ab",
-      "imageSha256": "38a100b1fc437bfad0e0940a55db2b4b96ea292badd2be1016b5d476c51b130b",
+      "textSha256": "9a39f5e7e0589c978effe3eb2e47a6379d3564e83c864c69a96ec5fd955fddfe",
+      "imageSha256": "04c13b5ad85812c8cf8fd8fc47a8bf1b9e75b7f7bcf0c370397648a8db87b769",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Pip waves high from the far bank, where Burrow stands close behind in his orange waistcoat, cream shirt and round gold glasses. Stone grips the side ropes while looking up toward Pip. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "moonwood-tales-c-03",
@@ -34685,11 +34685,11 @@
       "displayedText": "Beside Crystal Stream, Glimmer made ten careful tries while Pip counted the stones. Each breath brought smoke, cinnamon warmth, or a spark that faded.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-04/page-007.webp",
       "textSha256": "a879c0ea1c0389a99b09eeacaf0f5942bfc666e04c8bc942a4b3219cfc1e8984",
-      "imageSha256": "404d3f6c0731f53b9b76fff5e66d42b65ee744ec991abff25a739808d7e8a057",
+      "imageSha256": "55545e14e5adffbf11d13d18899be3ba41996ae474668560c71ea3a1875049a1",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Glimmer turns away from Pip to blow a tiny puff. Pip counts the row of ten separate stones beside the stream, clear of the smoke. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "moonwood-tales-c-04",
@@ -34914,14 +34914,14 @@
       "title": "Wren and the Backwards Spell",
       "level": "G",
       "pageNumber": 5,
-      "displayedText": "Wren climbed onto the open spell book and studied the shining marks again. A small arrow beside the words pointed in the opposite direction.",
+      "displayedText": "Wren climbed the stack of books to the desk. On the open page, a tiny arrow beside the shining words pointed the other way.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-05/page-005.webp",
-      "textSha256": "e04a023840dc31cd68578ec1eb53321c48b7cf2485c4d1acb176e0247fc5ae80",
+      "textSha256": "eaadf289213afdc8e0b785ec1e07ab78fad135d8809f6dff393043ca923d539a",
       "imageSha256": "64d3bc5cfbe1df1da1250710d5061a8527c60ce1cbbac347bf8d362cedf48136",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "moonwood-tales-c-05",
@@ -35144,14 +35144,14 @@
       "title": "Flint Makes a Map",
       "level": "G",
       "pageNumber": 5,
-      "displayedText": "Flint lowered the map and looked at the forest around him. The nearby trees stood in different places from the ones in his careful drawing.",
+      "displayedText": "The next morning, Flint lowered his map and looked around. The trees stood in different places from the ones in his drawing.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-06/page-005.webp",
-      "textSha256": "a47bbd40c5ae5732052cf9a36f1aa88c92243cd7f27dc6004e1072161faa74f1",
+      "textSha256": "7db865441c8e159f478f6d17c671929a88e6fb5e2c5c45d17688d9308726be01",
       "imageSha256": "9324d8441d0dd5ff6d29a1731cb45ac2d35e4b8a73abda2307508e885586556f",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "moonwood-tales-c-06",
@@ -36052,28 +36052,28 @@
       "title": "Spark's Very Big Sneeze",
       "level": "G",
       "pageNumber": 7,
-      "displayedText": "Fern saw the dangerous glow and pointed Spark away from Crystal Stream. She brought a soft cloth, but the trapped sneeze was already too powerful.",
+      "displayedText": "Fern saw the glow. “Turn away from the stream, Spark!” She held out a soft cloth. Spark took one last, enormous breath.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-09/page-007.webp",
-      "textSha256": "4179feee06c8b1e2e3502bb1791bf049c45bff0df8dcbe46048338253a22c12d",
+      "textSha256": "9d5ebb14f6b99a745054124e566583c1d104fdde7ee57f82efeaf5fc971d6b94",
       "imageSha256": "ba49939599514c4502172cfa8cce778cf44b95872bdb329e1611c3857bbb6ab1",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "moonwood-tales-c-09",
       "title": "Spark's Very Big Sneeze",
       "level": "G",
       "pageNumber": 8,
-      "displayedText": "The sneeze burst free just as Spark turned beside the water. A wide wave of gold magic raced across the stream before anyone could stop it.",
+      "displayedText": "Before Spark could turn, the sneeze burst out. A wave of gold magic flew over the bank and raced across Crystal Stream.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-09/page-008.webp",
-      "textSha256": "ee267d073d4c21acc64ecbf10ba1d34d898ee1cfa355658fb780a3f884bca6ee",
+      "textSha256": "e220160f609d5f53235d48cf285820bf3ca693c3bca860941071721a48f4a30d",
       "imageSha256": "d18d9731c7227274437540896fedd1f7d72903b33d77a7e4a809399bedf2ddbf",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "moonwood-tales-c-09",
@@ -36544,14 +36544,14 @@
       "title": "What Luna Forgot",
       "level": "F",
       "pageNumber": 13,
-      "displayedText": "Before sunset, the friends planted all twelve seeds in a wide ring around Hollow Oak. They covered each hole gently and watered the dark soil.",
+      "displayedText": "Before sunset, the friends planted all twelve seeds in a wide ring in front of Hollow Oak. They covered each hole gently and watered the dark soil.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-10/page-013.webp",
-      "textSha256": "b1b292e71f18d904a78f233e31c8bc86da8554edc3ec15e87fdce8ac889597a5",
+      "textSha256": "500c4d9dc21cce78f88311a5a778ea0d8c772a978d4cd3d889a92bdd2726e9ab",
       "imageSha256": "7f5365fc89c35f13d6015981c0b15524e2bc2479aca876bdfec4348d7a5cede0",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "11 November 2026: installed replacement natively inspected and checked in its complete ordered book sequence against the unchanged manuscript. See dated image repair provenance."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "moonwood-tales-c-10",
@@ -37430,14 +37430,14 @@
       "title": "Wren and Flint Get Lost",
       "level": "F",
       "pageNumber": 2,
-      "displayedText": "At the first fork, Flint's map said left while Wren's glowing arrow pointed right. They argued, chose the middle path, and marched straight into the trees.",
+      "displayedText": "At the first fork, Flint pointed left. Wren pointed right. They argued, chose the middle path, and marched straight into the trees.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-14/page-002.webp",
-      "textSha256": "eebb3013bec2998d74a4232ad9c6119a977a93ccbf3b1006bf1c26d7e4ccb2c8",
+      "textSha256": "af8dbca9da61473dcbeec6d1596d9e46a70ce5765b7f70061da459077578fff9",
       "imageSha256": "331584a8dd81af6cda0cfea95a1f78b87fede0911a5e29ae83c5826713363c2e",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "moonwood-tales-c-14",
@@ -37806,14 +37806,14 @@
       "title": "Burrow and Luna and the Old Secret",
       "level": "G",
       "pageNumber": 9,
-      "displayedText": "Luna pointed to a carved rabbit beside a fallen acorn. \"The first oak seed rolled into this rabbit's doorway.\" Burrow leaned closer. \"I see what happened next.\"",
+      "displayedText": "“Look even earlier,” said Luna. She pointed to a fallen acorn. “The first oak seed rolled into this rabbit’s doorway.” Burrow leaned closer.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-15/page-009.webp",
-      "textSha256": "bccb84aad534fc790d90fb9740a287d876198c5091073379e4d2ddef94706d46",
+      "textSha256": "8006c824a89635d4942886cce536eeccf84580e372de480cadc8dccae97d7e56",
       "imageSha256": "3ac880154dc8fc3f2e69696d2870f3d1c77ce3fd7f6846d938a0319648874fe6",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -38084,14 +38084,14 @@
       "title": "Pip and Glimmer and the Night Watch",
       "level": "F",
       "pageNumber": 10,
-      "displayedText": "Burrow leaned against the mushroom and began to snore. Pip gathered the boots beside him. Glimmer kept watch while Pip moved the biscuit bowl out of reach.",
+      "displayedText": "Burrow leaned against the mushroom and began to snore. His boots lay beside him. Glimmer kept watch while Pip moved the biscuit bowl out of reach.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-16/page-010.webp",
-      "textSha256": "ac92f5b3aa9511e882bf73f9ae121e98997e6af0ef0d94f4734a1fc064ed7517",
+      "textSha256": "678413eb59a430818651cfa2acffe912070e76f71d6e19d6541c42eda9426276",
       "imageSha256": "a091788404ef5220b4a893c269d893d1ac7d3cd4de0263b8a95760e8f0632812",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -38893,14 +38893,14 @@
       "title": "The Missing Magic Seeds",
       "level": "G",
       "pageNumber": 3,
-      "displayedText": "Pip and Flint went outside to look for the seeds. Rain had washed gold dust from the box into several trails. Pip followed one of them.",
+      "displayedText": "Pip and Flint set off to look for the seeds. Rain had washed gold dust from the box into several trails. Pip followed one of them.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-19/page-003.webp",
-      "textSha256": "b2d26c7c76c92b73adf38145c02d81e5533252e0456f2967ddcd148fc409b942",
+      "textSha256": "f33e51b8fb79b7b65098e8ea11903565180c36448ae7f54d3a3edc87683bb4b5",
       "imageSha256": "edf8bb36d7da2c5c74b88d5c36f2a115c0b1c49bf2e8a9ed67f84f0341543887",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "22 November ordered manuscript and illustration check for current text, pictured action, and continuity.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20261028": {
         "reviewer": "Codex direct manuscript and pixel review",
         "note": "Restored giant Stone in rear-view departure scene; preserved all ten friends, branching paths, and Luna carrying the closed box.",
@@ -38951,14 +38951,14 @@
       "title": "The Missing Magic Seeds",
       "level": "G",
       "pageNumber": 5,
-      "displayedText": "Wren and Spark tried search spells beside the empty box. Both arrows pointed at the wizards' dusty sleeves. \"Seed dust,\" said Wren, brushing it off with a sigh.",
+      "displayedText": "Wren and Spark tried search spells beside the empty box. Both arrows pointed straight at their dusty sleeves. “Seed dust,” said Wren, brushing it off with a sigh.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-19/page-005.webp",
-      "textSha256": "db2f165a568d8337d883b61b1056e59218a2ec12c79c0b761da4de780c3dda4b",
+      "textSha256": "b5185ee40d75a829e60b70045e65b7cfb9900f5a5937f0b2482f99385954efac",
       "imageSha256": "a0c7a404d64977d9cdd1aad6ce83ce5f0a515446fec26ea26af05593771f8691",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -39525,28 +39525,28 @@
       "title": "Something Lives in the Hollow Oak",
       "level": "F",
       "pageNumber": 7,
-      "displayedText": "The hidden room felt warm and cozy. Acorns, buttons, feathers, and other collected objects filled its shelves, while a small creature searched each pile.",
+      "displayedText": "The hidden room felt warm and cozy. Acorns, buttons and feathers filled the shelves. A small brown mouse was searching through each pile.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-21/page-007.webp",
-      "textSha256": "cd9837db39db6b828c77811a259ff6fbda1fdf378e86f065b536bed29a32d175",
+      "textSha256": "7370c569c8156dfae75d998c85f7097572c290b4877a65c3a0067dcc2faad92e",
       "imageSha256": "0b5d02965b829ee9a2407523f04a235655765763c13863401edceaf4d879a2b4",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "moonwood-tales-c-21",
       "title": "Something Lives in the Hollow Oak",
       "level": "F",
       "pageNumber": 8,
-      "displayedText": "The creature introduced herself as Twig. She had searched for her glasses for three days and asked Fern to check the crowded shelves.",
+      "displayedText": "“I’m Twig,” said the mouse. “I’ve been looking for my glasses for three days. Will you help me check all these shelves?”",
       "imagePath": "/guided-reading/series/moonwood-tales/book-21/page-008.webp",
-      "textSha256": "5cf7b572565a5c61dbf99c8ead5d9255470c04d396f8bb558b7f2183221adbae",
+      "textSha256": "25ca22265f53d07ae150619a3767f8edb3e85711c7161848b3ee9eb6c85ecd70",
       "imageSha256": "c33e8150a11e7404ea051492ca8f89bcae1e762ae314270e312c1e58f732558e",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "moonwood-tales-c-21",
@@ -41051,14 +41051,14 @@
       "title": "Fern and the Humming Root",
       "level": "G",
       "pageNumber": 1,
-      "displayedText": "At sunrise, Fern found a silver root curled across Hollow Oak's front step. One loose curve stretched from side to side, blocking every stair. Nobody could pass.",
+      "displayedText": "At sunrise, Fern found a silver root curled across Hollow Oak’s side steps. One loose curve stretched from side to side, blocking every stair. Nobody could pass.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-28/page-001.webp",
-      "textSha256": "08c4d95aa61599b0810f328fe9c10f034d11b2612b15db4e7e0ab56e2f4099c4",
+      "textSha256": "1b3d2402ceb43149102d618904959332df23252473438dce1f05b64d8ed03633",
       "imageSha256": "bf4713afb395f0b726cd73782f5fd55031607727e91a683bc928e3a6d7a0e381",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "moonwood-tales-c-28",
@@ -41347,14 +41347,14 @@
       "title": "Wren's One-Object Pocket",
       "level": "G",
       "pageNumber": 5,
-      "displayedText": "Each new berry pushed the previous one out of the magic pocket. Plop after plop, moonberries landed safely on the path behind Wren. She never noticed.",
+      "displayedText": "The pocket could hold just one thing. With each step, a moonberry popped out. Plop, plop, plop! Wren left a trail behind her without noticing.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-29/page-005.webp",
-      "textSha256": "701eb9d94335bdde27144d9af34c57ed59aa795bbf10d4093e6807d69c3270e0",
+      "textSha256": "46b56c521dcda34f8343ad48069ce6e8c5cf5009b16ef922a3a2c05ffc56c388",
       "imageSha256": "e7ac256fa3fd40fb7527a2abe346a4fb914cca965da692070db9d871b7481a6f",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "moonwood-tales-c-29",
@@ -42332,11 +42332,11 @@
       "displayedText": "Spark hung the waiting lantern from the glowing copied hook and began to count. For nine counts, the hook held firmly. Luna watched from below.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-34/page-003.webp",
       "textSha256": "ead528adcb64815010fe6776a3299f1f358f072c757b2ec962eb9484169bb0d5",
-      "imageSha256": "a4b14d2b0c4f5bf5827d77ef29f20f685facf5f23c36bf79c230b2706ab19167",
+      "imageSha256": "3b5b4eae7504fd75e8d4b33c0f453d7fecd0ad2d8c96214429bdbf7387dcd91c",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · The copied golden hook on the lower rail holds the second lantern clear of the ground. Spark counts and Luna looks up. The upper lantern remains on its original hook. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "moonwood-tales-c-34",
@@ -42346,11 +42346,11 @@
       "displayedText": "When Spark called \"ten,\" the golden hook vanished, just as it always did. The lantern dropped, but Luna caught it. Spark stared at the empty rail.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-34/page-004.webp",
       "textSha256": "9e3e259e6f544bbb8730a2d96ae1cc44e71e739132d5225533382bb7ce7348c1",
-      "imageSha256": "fa7b469f2463c0cbb432199bf8ce60bf34bad16cfb0ac876144d13700e909c32",
+      "imageSha256": "14250f339c0bb067714c8b0e45ad921fe4c02a771ccba41ec54a3328ae1d947a",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · The lower hook has vanished and Luna catches the falling lantern by its ring with her talons. The original upper hook and lamp remain in place. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -42380,11 +42380,11 @@
       "displayedText": "Spark cast the copy spell again, hoping the second hook might last longer. He counted without hanging the lantern. At ten, that hook vanished too.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-34/page-005.webp",
       "textSha256": "8f0963d0395c1746638893cf31dfbeaf21f27113c016f209c90f7948541f01bb",
-      "imageSha256": "100cf4458f842ecf78f91365db22da88ff08c70988a11703a01452eca05090db",
+      "imageSha256": "85457c0949accf670e46b4f989b099753d585fbedf39f0a51234b714c29fbf32",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · A curve of sparks marks the bare lower rail. The wizard frowns and the second lantern sits on the ground. The original lamp remains on its high hook. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "moonwood-tales-c-34",
@@ -42500,11 +42500,11 @@
       "displayedText": "Spark hung the lantern on the new root-fiber hook, then counted aloud. \"Ten, eleven, twelve!\" The hook stayed firm, and the lantern kept shining.",
       "imagePath": "/guided-reading/series/moonwood-tales/book-34/page-010.webp",
       "textSha256": "488f3eda81741204176a0e8ed621d3565f73e44cc6c98a68db41f55c98049a1f",
-      "imageSha256": "3fad9125ce18ad263187ebec2cf53dfa61a9587986c8b585cafa8a7714146bc5",
+      "imageSha256": "a4043d484050a4f3462b614e1bba643cbebe37a2bcbc47e84252f64eac01b853",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · The brown braided hook passes around the same lower rail and through the second lantern ring. The upper lamp remains. Spark holds three fingers aloft. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json.",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -44362,14 +44362,14 @@
       "title": "A Job for Me",
       "level": "A",
       "pageNumber": 4,
-      "displayedText": "I see no cup for me.",
+      "displayedText": "No cup for me?",
       "imagePath": "/guided-reading/next-steps/book-11/page-04.webp",
-      "textSha256": "4fa5f090868dfaf53de2cfd236f329c11ab8c66aaee153925ebd92bd2a14fcd9",
+      "textSha256": "e682ea596169fc551bfa6f2a2ed9687eb58fe498878bd6d55357ceebde763c5e",
       "imageSha256": "78a96c48bd28ceccec90a73325ded7926ba22bd1dc890991efdd3dea3fd17acf",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20261029": {
         "reviewer": "Codex producer native inspection and independent ordered sequence review",
         "note": "Nine installed native assets and both ordered sheets viewed. Exactly green mug/Dad, red cup/Dot and yellow cup/Sam; tray empties in order, yellow remains on tray while Sam notices empty place, correct sipping order. Full purple Dot trousers, natural anatomy. Crisp bounded garden leaves, tree silhouette and grass shapes with smooth cel fills.",
@@ -45223,14 +45223,14 @@
       "title": "A Dash and a Hop",
       "level": "C",
       "pageNumber": 5,
-      "displayedText": "I dash to the hut.\nDot is last at the hut.",
+      "displayedText": "I dash to the hut. Dot is last.\nI dash to the log.",
       "imagePath": "/guided-reading/next-steps/book-16/page-05.webp",
-      "textSha256": "b31b258466b8568e8436a63233fc36c50c543adfbf0dc4a5a1ecbb490f523afe",
+      "textSha256": "6368ca4988c78a086f9021798bf539fd01a765db1d0552297a9f318aada86dcc",
       "imageSha256": "dd7c1953ba65b8aeabad56c6b569a39912a1732471625230af2ea41a661f0be9",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20261029": {
         "reviewer": "Codex producer native inspection and independent ordered sequence review",
         "note": "Current cover and pages 1–8 viewed natively, then all nine in order. Background foliage is now broad outlined flat green clusters. Log remains LEFT and hut RIGHT through fast/last contrast, shared hop/run arrival, unsuccessful second dash and final Dot-first result. Page 6 uses the accepted corrected ledger: both return to the log, Sam raises his knee and points toward the hut for the next trial. Final calf rub/rest and consistent cast/anatomy pass.",
@@ -45370,14 +45370,14 @@
       "title": "A Tall Wall",
       "level": "B",
       "pageNumber": 4,
-      "displayedText": "I set a cup and a cup\non the mat.",
+      "displayedText": "I set the cups on the mat.",
       "imagePath": "/guided-reading/next-steps/book-17/page-04.webp",
-      "textSha256": "f4f2073b721827b3f9c19bcf07c2e5fd80988e223d250f13a25fc60c42278676",
+      "textSha256": "fc84967a800c4954e9a08f07cb035def9ab7d9cd954a304490c6eb2bee1c58fd",
       "imageSha256": "ac5b3bd5f36e41a967d13ca5d1351e4839d5bc37a9eaeb647fa492a2dd396301",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20261029": {
         "reviewer": "Codex producer native inspection and independent ordered sequence review",
         "note": "Native7 plus ordered sequence. Correct physical alternating orientations preserve tall unstable wall versus wide stable pyramid. Exactly3 identical cups, Dot only, fixed rectangular green mat. Window foliage uses a few flat silhouettes rather than painted/patchy texture; room and foreground clean.",
@@ -45601,14 +45601,14 @@
       "title": "A Job for Each",
       "level": "C",
       "pageNumber": 3,
-      "displayedText": "Dot got the dish to the hut.\nThen Dot sat.\nThe cup was not in the hut.",
+      "displayedText": "Dot got the dish to the hut.\nThen Dot sat. No cups!",
       "imagePath": "/guided-reading/next-steps/book-19/page-03.webp",
-      "textSha256": "d39774ad48273f95c51c6dff266da761a4adcfc15cc7babc0aa831eb67f8395b",
+      "textSha256": "0b265e45f656a905a64bf0ecfd4a53d30fc3a97db85083859aa28e9cff30543f",
       "imageSha256": "af1fc02792ee5e39c40c1bede313367ed96bbdd0746aa3222e9c40f6571aae70",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20261029": {
         "reviewer": "Codex producer native inspection and independent ordered sequence review",
         "note": "Current cover and pages 1–8 viewed natively, then all nine in order. Background foliage is now broad outlined flat clusters. Supply table stays LEFT, hut/red rug RIGHT; one yellow jug and cream dish are delivered before the three blue cups and three buns. No cup appears at the hut early. Dot/Sam division of work, three-person serving and final sip match the exact story; cast, counts and natural hands pass.",
@@ -45811,14 +45811,14 @@
       "title": "Cut and Fit",
       "level": "B",
       "pageNumber": 5,
-      "displayedText": "I get a red bit.\nDad and I fit it in.",
+      "displayedText": "I get a bit.\nDad and I fit the red path.",
       "imagePath": "/guided-reading/next-steps/book-20/page-05.webp",
-      "textSha256": "2f4cab621c48641f3bbde76073db30ef9def6de136042aac6ee8181a7527c117",
+      "textSha256": "3a15e048900290e4b3ad002431943d6e78d830a9e1c48ef116908e5efb06c6f9",
       "imageSha256": "e55531982eabc7fd6b6592a23de3a51bbdd7870697923e97334eb28c145456bb",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20261029": {
         "reviewer": "Codex producer native inspection and independent ordered sequence review",
         "note": "Native9 plus sequence. Four irregular strip pieces keep hut/red path/log, blue border and end/middle shapes. Nonadjacent failure precedes path joining and completed rectangle. Child-safe scissors remain beside supervising Dad. Clean room/table and cast.",
@@ -45916,14 +45916,14 @@
       "title": "A Big Tug",
       "level": "B",
       "pageNumber": 2,
-      "displayedText": "I tug and tug.\nThe rag is with Dad.",
+      "displayedText": "I tug and tug.\nDad can tug!",
       "imagePath": "/guided-reading/next-steps/book-21/page-02.webp",
-      "textSha256": "b383aa1455c585b2fe079c07bcb21b0f59b9129424e590f608da8812f467d079",
+      "textSha256": "c483f2ed665da6e447b60312232f91a00b1aa47cd9d9410e247fa747fe5f0767",
       "imageSha256": "0aefb51625aced763ddfe094a5409b9c8aa233b0ed317bcb694ec7b2c1bcc8c2",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20261029": {
         "reviewer": "Codex producer native inspection and independent ordered sequence review",
         "note": "Native7 plus sequence. Broad orange cloth, no knots/body loops; low safe balanced poses at green mat. Dot-alone failure, Sam joining, Dad rising/releasing and shared rest clear. Background outer foliage clusters outlined with broad flat cel shapes, foreground/room free of grain.",
@@ -47081,14 +47081,14 @@
       "title": "The King",
       "level": "C",
       "pageNumber": 6,
-      "displayedText": "\"A bun for you,\" said Sam.\nDot set a cup on the rug for Sam.",
+      "displayedText": "\"A bun for you,\" said Sam.\nDot set a cup on the rug.",
       "imagePath": "/guided-reading/next-steps/book-28/page-06.webp",
-      "textSha256": "4f624f86868c1a9f6caefcf17110f730e5465f18b5936551a2d367e14279962d",
+      "textSha256": "adf7cc1b974fdcd9b6dc8ac206eeaf0bc53cf0d907de94e9a581a053ca2f7c4e",
       "imageSha256": "6af96d90d0dfbedf538d6ff30e7f605bce66059f704ca82a6cf128848b80a8a3",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20261029": {
         "reviewer": "Codex producer native inspection and independent ordered sequence review",
         "note": "Native9 plus sequence. Sam/Dot only; pretend paper hat and red rug,2 blue cups/2 buns remain consistent. Dot calmly declines command, Sam fetches both buns; cooperation and bun-as-king ending readable. Wide open hat safely holds bun on rug; clear overhead final confirms counts. Clean graphic room.",
@@ -49547,14 +49547,14 @@
       "title": "A Ball in the Hall",
       "level": "B",
       "pageNumber": 6,
-      "displayedText": "I sit. The ball is in the tin.",
+      "displayedText": "I sit. Can I fit in the tin?",
       "imagePath": "/guided-reading/small-steps/book-12/page-06.webp",
-      "textSha256": "49195ec04eb772121453b7e735a672fc8196898616ce42a6564dabae2b660a4f",
+      "textSha256": "dd3a14e8746a011eb9b62976c0ca526e8cf95d560379748737c4545c4dea1497",
       "imageSha256": "94059df47cc011e7171983453e9ee340142be96ecbe921edac032f2b464b1db3",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20261028": {
         "reviewer": "Codex native detail and independent ordered sequence review",
         "note": "Complete ordered sequence plus native cover/page6 review: small red ball balanced on open tin rim falls to blue mat, Sam tries placing it inside and rests. One ball/tin/mat with stable scale, no lid, consistent hall.",
@@ -50747,14 +50747,14 @@
       "title": "Sing a Song",
       "level": "B",
       "pageNumber": 4,
-      "displayedText": "“Hush, Sam! Sing the song!”",
+      "displayedText": "“Hush, pan! Sing, Sam, sing!”",
       "imagePath": "/guided-reading/small-steps/book-19/page-04.webp",
-      "textSha256": "9de6572a317c24fa60196c59840fcd7630dafdf69b20cedb4aca68858a04d36c",
+      "textSha256": "97adf54a638d120b4af39fb32103208605899416bd1c5edf9dfe9259f2f249ed",
       "imageSha256": "49e361643a8b26cc39a5eecf32401226745c5026ff7786da1ce8ef43aeb2a74d",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence.",
       "editorialReview20261028": {
         "reviewer": "Codex native detail and independent ordered sequence review",
         "note": "Complete nine-image sequence: loud pan drives Cat into box, Sam changes to gentle singing, Dad joins, Cat returns to sit on now silent inverted pan. Pan remains bottom-up after set-down; one Cat/box, stable room and cast.",
@@ -52517,14 +52517,14 @@
       "title": "Nani's Chapati Lunch",
       "level": "C",
       "pageNumber": 2,
-      "displayedText": "Maya stacks them inside the round steel tin.",
+      "displayedText": "Maya stacks the chapatis inside the round steel tin.",
       "imagePath": "/guided-reading/willow-street/nanis-chapati-lunch/page-02.webp",
-      "textSha256": "a0f476ed06f3a6929833913bb7c9103ed70371c8799cf05ce5bd6da2f6d1a107",
+      "textSha256": "3b3ba618daba12f00f385fd192fe864fa949c5166d7db86f86d9bf7fdf99b97d",
       "imageSha256": "289123a64f2cf5991905e720547dc752eb0cd8b273c8778d020a77b0f8ca0a6b",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "willow-street-nanis-chapati-lunch",
@@ -52713,14 +52713,14 @@
       "title": "The Garden Gate",
       "level": "C",
       "pageNumber": 8,
-      "displayedText": "They carry the watering can into the garden.",
+      "displayedText": "Together they carry the watering can through the gate.",
       "imagePath": "/guided-reading/willow-street/the-garden-gate/page-08.webp",
-      "textSha256": "7bf75ce99294914321117fcd3b566827abfb6d22c2a2db1dffaa1935ee821ada",
+      "textSha256": "9c3fcfe96940b9790bca898e5dab88ccf84de99347268cb79a6c8f569582dd04",
       "imageSha256": "697fdfcdcf70d9ab582c88429c3c2248227a186748405ac90d4c9f74ebe212ba",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence."
     },
     {
       "bookId": "willow-street-the-lost-library-book",
@@ -52800,11 +52800,11 @@
       "displayedText": "Leo remembers the bench. They ask the librarian.",
       "imagePath": "/guided-reading/willow-street/the-lost-library-book/page-06.webp",
       "textSha256": "bcc4905ea20b4f4459d5491998232818d7a7703ba23bfa61ec0421f471ba0dc0",
-      "imageSha256": "4a20764b0c141f2a1d53fea7f28761b749cca50b975249c08dbcc754ae40d3f9",
+      "imageSha256": "9fbadd0474c04d8192a145eb330e905e4199cd195e3d0624b61eec0d1dde26ad",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · The librarian’s short salt-and-pepper curls, cream shirt and teal cardigan match pp7–8. Leo points outside to the bench. Zoe still has the blue bag and the green book has yet to appear. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "willow-street-the-lost-library-book",
@@ -53096,11 +53096,11 @@
       "displayedText": "The wheel squeaks when Zoe pushes the garden cart.",
       "imagePath": "/guided-reading/willow-street/the-squeaky-wheel/page-01.webp",
       "textSha256": "44775c1c82f5d30264ddb96ce24531b6904a7929092252ef4cabba9706fd1a4a",
-      "imageSha256": "c2c45a4eebc79745f081efdf01142e8ea63ee7bc85d6a95ad52c3f325997ef2d",
+      "imageSha256": "43a69f14655d79a0c2af13a3cd75e843e823370804b660329387c9c1fe5f6873",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Zoe pushes the flat cart. Samir looks at the marked front wheel and the gardener behind Zoe now matches the clean-shaven face and buttoned apron on pp2–3. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "willow-street-the-squeaky-wheel",
@@ -53138,11 +53138,11 @@
       "displayedText": "They stop the cart and ask the gardener.",
       "imagePath": "/guided-reading/willow-street/the-squeaky-wheel/page-04.webp",
       "textSha256": "79734ed4f160881ea777ee8d4f0a84123e88f46b50c097641c7cf8e892ebee28",
-      "imageSha256": "7736c8a03b1664b700ac8326c299dabc8f0f13ca596edb9eae9d6a286bd5f32d",
+      "imageSha256": "ce9bfa254dacf51121c606e94ee1622b046adff962f0420be2df55c6996ec98f",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Both friends face the now consistent gardener and ask for help across the same low, flat, four-wheeled cart. No raised box rim or load appears. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "willow-street-the-squeaky-wheel",
@@ -53152,11 +53152,11 @@
       "displayedText": "The gardener drips oil onto the wheel’s axle.",
       "imagePath": "/guided-reading/willow-street/the-squeaky-wheel/page-05.webp",
       "textSha256": "4ff2954ce55b979384de8f5d2fe092446000a3f80c839f1e511f5ed931428d03",
-      "imageSha256": "b35af54ed15bb6a4568f5f61bcd6c678138111564854daa2fa395c0410e13864",
+      "imageSha256": "1dd02298119ed4ac963b5cdc2d79a9ebdf4377296bff1f8fed611d66e4cfcd07",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · The gardener steadies the flat four-wheeled cart while touching the red oil can’s spout to the center of the front wheel. No stray drip. The children stand aside. The T handle remains attached. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "willow-street-the-squeaky-wheel",
@@ -53166,11 +53166,11 @@
       "displayedText": "The gardener turns the wheel several times.",
       "imagePath": "/guided-reading/willow-street/the-squeaky-wheel/page-06.webp",
       "textSha256": "d5155404c2bbd6d9ab2b5749b6e013407d9a071e6c3e9823c32d13e7724be91f",
-      "imageSha256": "89106088cbf201b7604eced444ae3787d1ffed92eba9ccdd70fd96d59343efe2",
+      "imageSha256": "6cd8aa6113d0d7c61fd1446dd767b6f8d4d0eb9610961c0ab640885b9f20b9d1",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · The gardener now lifts the near end of the cart from beneath while turning a front wheel that is clear of the ground. Both children watch from the opposite side and the red oil can sits beside him. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "willow-street-the-squeaky-wheel",
@@ -53180,11 +53180,11 @@
       "displayedText": "The wheel rolls quietly along the path.",
       "imagePath": "/guided-reading/willow-street/the-squeaky-wheel/page-07.webp",
       "textSha256": "4f95dcf08999081813c9704c501eb7fe90553a9e7f946acc7958737b3599e226",
-      "imageSha256": "c1089cb4647a4134abf6136d16505927e03f220180b98769b95915ef399a1e88",
+      "imageSha256": "8a98bb05f4b78cb615a715bfd8dfb9bafdc7c10cad8f85ffff32637054f12272",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · The shared green handle now joins the cart with a visible hinge. Children push the empty four-wheeled cart while the clean-shaven gardener in his buttoned apron watches. Review and source hashes in source-art/guided-reading-remediation/2026-12-13/continuity.json."
     },
     {
       "bookId": "willow-street-the-squeaky-wheel",
@@ -61318,14 +61318,14 @@
       "title": "A Way to Remember",
       "level": "C",
       "pageNumber": 4,
-      "displayedText": "Kit closes his eyes and tries to remember the picture. “I cannot remember all the things,” he says.",
+      "displayedText": "Kit tries to remember Zoe’s picture. “I can’t remember everything,” he says.",
       "imagePath": "/guided-reading/world-discovery/c-11/page-04.webp",
-      "textSha256": "a833fc53a2bb0ab757c116a5179d1dea56a907e80de3764930a7185efb802369",
+      "textSha256": "b59c171833c3c6da7cb56bc491e633f6bc594a251741e82d8f9c3e3c703f948f",
       "imageSha256": "f711aa6cf087c66b53c0c312a32ed090e76638f5a5ad29da1391a2eda92239ba",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence. Kit looks toward Zoe with his hand at his chin. His words express uncertainty without assigning an eye movement."
     },
     {
       "bookId": "world-discovery-c-11",
@@ -64898,14 +64898,14 @@
       "title": "Sunlight After Sunset",
       "level": "D",
       "pageNumber": 9,
-      "displayedText": "People make the lamp and battery from materials such as metal and plastic. Switching the lamp off saves stored energy.",
+      "displayedText": "That night, the lamp lights up the first stone on the path. Where did the light get its energy?",
       "imagePath": "/guided-reading/world-discovery/d-10/page-09.webp",
-      "textSha256": "6c1723d1d50f781242a1d0d15505749c86d34a758874b0bc9379c5c6126bf003",
+      "textSha256": "5466650fe665817805d1101867308ace22b0f2c8571538c0f461fcc04e7b6946",
       "imageSha256": "1c364d7090c5e6679531815c32b5c3bd3f4f6d6410974ce47d028946bacb62fa",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence. A lit stone gives the question a visible subject. The answer on page 10 follows the storage sequence on pages 2–6."
     },
     {
       "bookId": "world-discovery-d-10",
@@ -69132,14 +69132,14 @@
       "title": "Keep the Water in the Garden",
       "level": "E",
       "pageNumber": 10,
-      "displayedText": "Under the straw, the soil stays damp. The plants have water, so the children leave the watering can by the gate.",
+      "displayedText": "“It looks dry up here,” Zoe says. “But feel the soil under the straw!”",
       "imagePath": "/guided-reading/world-discovery/e-10/page-10.webp",
-      "textSha256": "eb1c2fde92485eab7100de34c9be2cebbb0973545537d1ae261cca7e626520b9",
+      "textSha256": "df23aa30fa383600264159e6fda8568aa0ef22b4625d3e0d9a6a5480381360af",
       "imageSha256": "ca0f21fada269c4721745095ac878a55d6f51a4bd05fd8efc6b67b2559c9318c",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence. Zoe invites a second check under the straw. Page 9 already shows why the can stays by the gate."
     },
     {
       "bookId": "world-discovery-e-11",
@@ -69244,14 +69244,14 @@
       "title": "The Part I Keep",
       "level": "E",
       "pageNumber": 8,
-      "displayedText": "Zoe draws the swimmer blowing bubbles on a fresh sheet. She gives the swimmer a big smile.",
+      "displayedText": "Above the bubbles, Zoe draws a swimmer with a big smile.",
       "imagePath": "/guided-reading/world-discovery/e-11/page-08.webp",
-      "textSha256": "24cad793960d3773db11782de710357ecb5bf735a934db7129b0b62ca84fec62",
+      "textSha256": "818390661444a5b695587dbdd4fe342cfe3acc130999e9b741fecc7c28a753e1",
       "imageSha256": "108b1c918f27427751f5a4a952a56d8400bd5f39ff1d5bcb9f9b8d8591ce6bc8",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "22 November ordered manuscript and illustration check for current text, pictured action, and continuity."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence. Zoe draws the smile above the bubbles on the sheet she started on page 7. The first drawing stays face down."
     },
     {
       "bookId": "world-discovery-e-11",
@@ -69930,14 +69930,14 @@
       "title": "Stars That Look Close",
       "level": "E",
       "pageNumber": 7,
-      "displayedText": "Real stars are much farther away than these cards. A walk across our yard cannot show their distances like this.",
+      "displayedText": "Real stars are much farther away than our model stars. A walk across the yard cannot show how far apart they are.",
       "imagePath": "/guided-reading/world-discovery/e-16/page-07.webp",
-      "textSha256": "1d16fb549e3bb6882131a8a281cfbd842f48f90d65ab130c7d8d4ed1d2beb03d",
+      "textSha256": "b3ef95a0b7c2252801793c25cc776af322ea8ecc79668cedbbe73e7f23392810",
       "imageSha256": "2d67ea9c06d8fe1b0f1c8e719f03698d4628cd0d0365cdf18a37b5dc8e342fb6",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence. The return outdoors names the model stars from page 6. The change in scale explains why the children cannot get a second view by walking across the yard."
     },
     {
       "bookId": "world-discovery-e-16",
@@ -71456,14 +71456,14 @@
       "title": "From Cotton to Shirt",
       "level": "E",
       "pageNumber": 6,
-      "displayedText": "Workers dye the woven cloth pale blue. Then they cut out the pieces for a shirt.",
+      "displayedText": "Workers dye the woven cloth pale blue. The cloth winds onto a roll.",
       "imagePath": "/guided-reading/world-discovery/e-27/page-06.webp",
-      "textSha256": "ce38f07a5b725759349f4db55c59b7eec75d37b0e2dc53940440c35c700cec2a",
+      "textSha256": "29fc27a583198d6ea5675dd7cd0bbce5458559a11cd2701b2c4202e81fd30781",
       "imageSha256": "11dae6b27fc14b3c32c4a7c75d9d4cb8fd0140a60898de655457e3e8d0c472d1",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "22 November ordered manuscript and illustration check for current text, pictured action, and continuity."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence. The roll of dyed cloth joins weaving to the cutting on page 7. Each stage now advances the process."
     },
     {
       "bookId": "world-discovery-e-27",
@@ -71792,14 +71792,14 @@
       "title": "One Shirt, Two Washdays",
       "level": "E",
       "pageNumber": 10,
-      "displayedText": "The same shirt came clean two ways. Both times, it still had to dry before someone could wear it.",
+      "displayedText": "She turned the handle to squeeze out water. The washer spun the shirt to do the same job.",
       "imagePath": "/guided-reading/world-discovery/e-29/page-10.webp",
-      "textSha256": "ebe4a29978bd70760a70ce4ef1298fb0642e9412dc00ffc395581f461625ee54",
+      "textSha256": "5bfc2e02d0bb5676d64c5ccb2eb1be876775627fb5184f3b35b399f72070f501",
       "imageSha256": "1aa0aa5b0e37e14d25b6dc1b49af376b2f58e1dbed2414ee81968fb2d3b60459",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "22 November ordered manuscript and illustration check for current text, pictured action, and continuity."
+      "regenerationBrief": "2026-12-13 · Checked revised wording against the illustration and the complete page sequence. The final comparison pairs turning the handle with spinning the shirt. Page 9 has already explained drying."
     },
     {
       "bookId": "world-discovery-e-30",

@@ -14,8 +14,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WILLOW = Object.freeze({
     "Finds Maya's green apple and spoon together, plus Samir's blue cup and orange napkin."
   ),
   "willow-street-the-lost-library-book": record(
-    "Why did the dry leaf give Leo a better idea than searching another shelf?",
-    "Explains that the leaf came from the outside bench where Zoe left the book.",
+    "What does the dry leaf remind Leo of? How does that help?",
+    "Leo remembers the bench. The children ask the librarian, who found Zoe’s book there.",
     5,
     "What small clue falls from Zoe's blue bag on page 5?",
     "Points to the dry brown leaf dropping beside the empty bag."
@@ -29,17 +29,17 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WILLOW = Object.freeze({
   ),
   "willow-street-the-puddle-plan": record(
     "What does Leo’s muddy shoe show them about the first route?",
-    "The edge is soft. Samir tests the stones, and the friends use the firm route to the shed.",
+    "His shoe sinks into soft mud. Samir tests the stones and finds a firm way across.",
     6,
-    "Follow the safe path marked on page 6 from puddle to shed.",
-    "Traces the curved dry stones between the two orange cones and the shed."
+    "Can you trace a way across the puddle between the orange cones?",
+    "Leo’s cones mark a line of stepping stones across the water."
   ),
   "willow-street-the-squeaky-wheel": record(
     "Why does the cart need more than another push?",
     "Pushing does not fix the squeak. The gardener puts oil on the dry axle so the wheel turns quietly.",
     5,
-    "Where does the gardener place the single oil drop on page 5?",
-    "Finds the oil-can spout touching the axle hub at the center of the near front wheel."
+    "Where on the wheel is the gardener putting the oil?",
+    "The drop falls onto the axle at the center of the wheel."
   ),
   "willow-street-the-garden-gate": record(
     "How did looking underneath change Maya and Leo's gate plan?",
@@ -67,7 +67,7 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WILLOW = Object.freeze({
     "He listens for the call to finish before playing the answer.",
     5,
     "How can you tell Leo is waiting for his turn?",
-    "Mr. Baptiste is still playing. Leo watches and waits with his hands off the drum."
+    "Leo watches Mr. Baptiste. He holds the rim of his drum with one hand and keeps the other hand raised."
   ),
   "willow-street-a-morning-with-friends": record(
     "Why did holding the cups fail to solve the table problem?",
@@ -84,22 +84,22 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WILLOW = Object.freeze({
     "Finds the white root pointing down and pale green shoot curving up."
   ),
   "willow-street-make-a-paper-kite": record(
-    "Why does Samir inspect three connections before flying the kite?",
-    "Explains how secure tape, tail, and centered line keep the kite together and balanced.",
+    "Why does Samir check the kite before he flies it?",
+    "Tight tape keeps the sticks in place. The line and tail help the kite balance.",
     6,
-    "Which parts does Samir inspect on page 6 before leaving?",
-    "Locates the flat tape strips, tied ribbon tail, centered line, and unbroken paper."
+    "Can you point to the three parts of the kite Samir checks?",
+    "Find the tape on the sticks, the ribbon tail and the line tied where the sticks cross."
   ),
   "willow-street-build-a-cardboard-ramp": record(
     "How can adding one book change the toy car's journey?",
     "Predicts that a slightly higher stable ramp can change how far the released car rolls.",
     8,
     "Point to both marks. Which one is farther from the ramp?",
-    "Points to the first blue mark and second yellow mark at the two stopping places."
+    "In this test, the yellow mark is farther from the bottom of the ramp than the blue mark."
   ),
   "willow-street-make-fruit-and-yoghurt-cups": record(
-    "Which actions keep the fruit-and-yogurt cups safe, clean, and cold?",
-    "Recalls the allergy check, hand and fruit washing, adult cutting, clean spoons, lids, and refrigeration.",
+    "How do you keep the fruit clean and the yogurt cold?",
+    "Listen for rinsing the fruit and chilling the covered cups until snack time.",
     6,
     "How do the clear cups on page 6 reveal the layer order?",
     "Traces yogurt, fruit, then the second yogurt layer through each cup."
@@ -116,14 +116,14 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WILLOW = Object.freeze({
     "Distinguishes soaking into loose soil from running over hard sloping surfaces.",
     4,
     "Which parts in this picture collect or carry rainwater?",
-    "Identifies the gutter along the roof, the black pipes, the covered water butt, and the drain beside it."
+    "The gutter collects rain along the roof. Children may also point to the black pipes or the covered rain barrel."
   ),
   "willow-street-inside-a-fire-station": record(
-    "What work makes a fire crew ready before and after emergencies?",
-    "Combines equipment checks, protective clothing, teamwork, cleaning, and repeated training.",
+    "What do firefighters do before they leave and when they get back?",
+    "They check equipment or put on protective clothing before leaving. Back at the station they clean and check their tools.",
     4,
     "Which pieces of equipment can you find on the fire engine?",
-    "Finds hoses, water controls, hand tools, and the ladders on the roof."
+    "Look for a hose, a tool in an open compartment or a ladder on the roof."
   ),
   "willow-street-how-paper-is-recycled": record(
     "How does water help old paper become usable fibers again?",
@@ -134,16 +134,16 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WILLOW = Object.freeze({
   ),
   "willow-street-a-snail-comes-out-at-night": record(
     "How does a damp night help the snail move and feed?",
-    "Links moisture with emerging, gliding on mucus, finding food, and avoiding dry air.",
+    "Damp air helps the snail stay moist while it looks for food. Slime helps it glide over rough ground.",
     4,
     "Where are the snail's tiny eyes visible on page 4?",
     "Finds one dark eye spot at the tip of each longer upper tentacle."
   ),
   "willow-street-how-a-book-is-made": record(
-    "How do different people's jobs build one finished book?",
-    "Orders writing, editing, illustrating, designing, printing, folding, binding, and delivery.",
+    "Pick two people who help make a book. How does one person’s work help the other?",
+    "Listen for a link between jobs. An editor checks the author’s words, or a designer fits the illustrator’s pictures beside the words.",
     7,
-    "Which parts are joined to form the book on page 7?",
-    "Identifies folded page groups fixed at the spine inside the sturdy cover."
+    "What will the worker do with the thread and the cover?",
+    "The worker sews the folded pages together with thread. The cover is ready to go around them."
   )
 });

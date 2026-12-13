@@ -161,7 +161,7 @@ export const CYCLE_SHORTS_LEDA_AUDIO = Object.freeze({
   "Pulls out the jam": "/audio/production/en-US/cycle-shorts/d419b8106bdfceb87c21.mp3",
   "Gets a new jar": "/audio/production/en-US/cycle-shorts/6bbc7ac1896ea2fce396.mp3",
   "Muddy Finds a Lid\n\nSteam rose from Muddy's pot of soup. A small lid lay by the sink. Muddy tried it on the pot. Part of the soup still showed around the edge. On the shelf was a bigger lid. That one was a good fit and covered all the soup.": "/audio/production/en-US/comprehension/8c3854aac7d91c49c5b1.mp3",
-  "Where was the first lid?": "/audio/production/en-US/comprehension/dfbf0f08aff034ec52c2.mp3",
+  "Where did Muddy find the small lid?": "/audio/production/en-US/comprehension/0e95eea944cd93ef99c2.mp3",
   "By the sink": "/audio/production/en-US/comprehension/395deb882fd7b6590842.mp3",
   "On the shelf": "/audio/production/en-US/comprehension/33dbf95c2acfa1bc3c78.mp3",
   "Under the pot": "/audio/production/en-US/comprehension/84160960b886b7dfaa70.mp3",

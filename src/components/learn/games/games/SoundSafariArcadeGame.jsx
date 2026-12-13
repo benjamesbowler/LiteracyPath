@@ -4,6 +4,7 @@ import { createSoundSafariRenderMotion } from './soundSafariRenderMotion.js';
 import { createArcadeRenderGate } from '../shared/arcadeFramePolicy.js';
 import { isAppleTouchDevice } from '../shared/arcadeRenderBudget.js';
 import { phonicsTargetHint } from "../../../../utils/phonicsTargetPresentation.js";
+import { phonicsPictureClue } from "../../../../utils/phonicsPicturePrompts.js";
 import { createLearningDwell, LEARNING_PACE } from "../../../../utils/learningPace.js";
 import { createBlenderWorldSprite } from '../shared/arcadeBlenderWorlds.js';
 import { useEffect, useRef } from "react";
@@ -712,10 +713,12 @@ function drawFieldGuide(ctx, task, theme, w, h, showNeeded, coach = "", muted = 
   const box = fieldGuideReplayBox(w, h);
   psxPanel(ctx, box.x, box.y, box.w, box.h, "rgba(255,249,224,.97)", "#929DAF", 14);
   const label = "Build the word";
-  const clue = muted ? safariPictureClues[task.item.word] || 'Name the picture.' : '';
+  const hasPicture = task.picture?.complete && task.picture.naturalWidth;
+  const clue = !hasPicture ? phonicsPictureClue(task.item.word)
+    : muted ? safariPictureClues[task.item.word] || 'Name the picture.' : '';
   const caption = h < 360 && coach ? coach : showNeeded ? `Hint: ${phonicsTargetHint(task.item.word, task.attempts)}` : clue;
   const picture = task.picture;
-  if (picture?.complete && picture.naturalWidth) {
+  if (hasPicture) {
     const size = Math.min(80, box.h + 6);
     ctx.drawImage(picture, box.x + 3, box.y + (box.h - size) / 2, size, size);
   }

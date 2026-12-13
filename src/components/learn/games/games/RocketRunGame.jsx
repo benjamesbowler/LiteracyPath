@@ -76,7 +76,7 @@ function rocketRenderTierForViewport(requestedTier, cssWidth, cssHeight, deviceP
 // every release path clears the repeat timer. The wide side-tap zones retain
 // swipe-aware release handling through `attachSteerZones` below.
 function attachRocketPressControl(element, onActivate) {
-  if (!element) return () => {};
+  if (!element) return { release() {}, detach() {} };
   let pointerId = null;
   let repeatDelay = 0;
   let repeatTimer = 0;
@@ -107,9 +107,12 @@ function attachRocketPressControl(element, onActivate) {
     element.dataset.pressed = "true";
     element.setPointerCapture?.(event.pointerId);
     onActivate();
+    // Schedule the first repeat directly. Starting a second timer after a
+    // delayed frame used to lose the lane change even on a long press.
     repeatDelay = window.setTimeout(() => {
       repeatTimer = window.setInterval(() => onActivate(true), 220);
-    }, 360);
+      onActivate(true);
+    }, 580);
   };
   const onClick = event => {
     // Enter/Space produce a zero-detail native click. Pointer movement already
@@ -122,14 +125,15 @@ function attachRocketPressControl(element, onActivate) {
   element.addEventListener("pointercancel", release);
   element.addEventListener("lostpointercapture", release);
   element.addEventListener("click", onClick);
-  return () => {
-    clearRepeat();
+  function detach() {
+    release();
     element.removeEventListener("pointerdown", onPointerDown);
     element.removeEventListener("pointerup", release);
     element.removeEventListener("pointercancel", release);
     element.removeEventListener("lostpointercapture", release);
     element.removeEventListener("click", onClick);
-  };
+  }
+  return { release, detach };
 }
 
 // Locally authored Blender landmarks. Static geometry is merged by material,
@@ -1563,13 +1567,18 @@ function startGame(THREE, mount, opts) {
   const cancelPress = () => { pressedCarrier=selected=null; };
   hud.addEventListener("pointerdown", rememberPress,true);
   hud.addEventListener("pointercancel",cancelPress,true);
-  window.addEventListener("blur",clearChoice);
-  document.addEventListener("visibilitychange",clearChoice);
   const onLeft = () => moveLane(-1,pressedCarrier);
   const onRight = () => moveLane(1,pressedCarrier);
   const detachSteerZones = attachSteerZones({ left: el("left-zone"), right: el("right-zone"), onLeft, onRight });
-  const detachLeftControl = attachRocketPressControl(el("left-control"), repeat=>moveLane(-1,repeat ? selected : readable));
-  const detachRightControl = attachRocketPressControl(el("right-control"), repeat=>moveLane(1,repeat ? selected : readable));
+  const leftSteering = attachRocketPressControl(el("left-control"), repeat=>moveLane(-1,repeat ? selected : readable));
+  const rightSteering = attachRocketPressControl(el("right-control"), repeat=>moveLane(1,repeat ? selected : readable));
+  function cancelSteering() {
+    leftSteering.release();
+    rightSteering.release();
+    clearChoice();
+  }
+  window.addEventListener("blur", cancelSteering);
+  document.addEventListener("visibilitychange", cancelSteering);
   const onKey = event => {
     if(event.repeat && ["Enter"," "].includes(event.key) && event.target?.matches?.("[data-rr-steer-control]")) {
       event.preventDefault();
@@ -1819,7 +1828,7 @@ function startGame(THREE, mount, opts) {
 
   let paused = false, savedRunning = false, introActive = false;
   function pause() {
-    clearChoice();
+    cancelSteering();
     if (paused) return;
     paused = true;
     savedRunning = running;
@@ -1862,16 +1871,16 @@ function startGame(THREE, mount, opts) {
     clearApproachCue();
     loop.stop();
     detachContextGuard();
-    document.removeEventListener("visibilitychange",clearChoice);
-    window.removeEventListener("blur",clearChoice);
+    document.removeEventListener("visibilitychange", cancelSteering);
+    window.removeEventListener("blur", cancelSteering);
     hud.removeEventListener("pointerdown",rememberPress,true);
     hud.removeEventListener("pointercancel",cancelPress,true);
     renderer.domElement.removeEventListener("pointerdown",rememberPress);
     station.dispose();
     flight.dispose();
     detachSteerZones();
-    detachLeftControl();
-    detachRightControl();
+    leftSteering.detach();
+    rightSteering.detach();
     detachSwipeSteer();
     motionQuery?.removeEventListener?.("change", syncMotionPreference);
     window.removeEventListener("keydown", onKey);

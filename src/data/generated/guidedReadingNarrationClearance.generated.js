@@ -167,7 +167,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "ab-c-04::11": {
-    "displayedText": "Next morning, Aiden crouched beside Socks. This time, Socks came close enough for both children to stroke him.",
+    "displayedText": "When Aiden got up, he crouched beside Socks. This time, Socks came close enough for both children to stroke him.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "ab-c-04::12": {
@@ -499,7 +499,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "ab-c-10::3": {
-    "displayedText": "They crossed the wooden bridge. \"This water is a moat,\" Aiden wrote. \"It helped keep people out.\"",
+    "displayedText": "They crossed the wooden bridge. \"This water is a moat,\" Aiden said. \"It helped keep people out.\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "ab-c-10::4": {
@@ -1119,7 +1119,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "bright-ideas-09::10": {
-    "displayedText": "The roof gave us a sound. The gauge gave us amounts we could compare.",
+    "displayedText": "Which shower left more rain? We couldn't tell by listening. The gauge showed us.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "bright-ideas-09::2": {
@@ -2083,7 +2083,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "dino-pals-12-fancys-bad-day::11": {
-    "displayedText": "The fan is flat again. Fancy dips it in the pool and smiles.",
+    "displayedText": "Fancy dips the flat fan in the pool. Now, a thank-you for Wiggly!",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "dino-pals-12-fancys-bad-day::12": {
@@ -2127,15 +2127,15 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "dino-pals-13-clumsy-to-the-rescue::10": {
-    "displayedText": "Wiggly bends low and lifts the pillow.",
+    "displayedText": "Wiggly bends low and hooks the pillow with his tail.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "dino-pals-13-clumsy-to-the-rescue::11": {
-    "displayedText": "Dozy hugs the wet pillow. His eyes close. Clumsy keeps looking.",
+    "displayedText": "Dozy hugs his wet pillow. Clumsy spots something green below.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "dino-pals-13-clumsy-to-the-rescue::12": {
-    "displayedText": "\"Wiggly, you forgot your hat!\" \"Where?\" \"Down there!\"",
+    "displayedText": "\"Wiggly, your hat!\" \"Where?\" \"Right by your feet!\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "dino-pals-13-clumsy-to-the-rescue::2": {
@@ -2519,7 +2519,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "dino-pals-21-fancys-moonleaf-arch::4": {
-    "displayedText": "Fancy studies the pieces. The round stones roll.",
+    "displayedText": "Fancy looks at the stones. \"Our arch needs flat feet!\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "dino-pals-21-fancys-moonleaf-arch::5": {
@@ -2619,11 +2619,11 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "dino-pals-24-clumsys-steady-bowls::5": {
-    "displayedText": "The big bowl lands on Big Flat Rock.",
+    "displayedText": "The big bowl sits on Big Flat Rock.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "dino-pals-24-clumsys-steady-bowls::6": {
-    "displayedText": "The small bowls bump into roots and stop.",
+    "displayedText": "The small bowls are stuck between the roots.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "dino-pals-24-clumsys-steady-bowls::7": {
@@ -2687,7 +2687,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "dino-pals-26-sunnys-two-part-picnic::6": {
-    "displayedText": "She places Grumpy's mat on the cool half.",
+    "displayedText": "She leaves Grumpy's mat in the shade.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "dino-pals-26-sunnys-two-part-picnic::7": {
@@ -4399,7 +4399,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-c-39::3": {
-    "displayedText": "This roof edge makes a triangle.",
+    "displayedText": "Trace the edges of this roof. Can you see a triangle?",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-c-39::4": {
@@ -4603,7 +4603,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-e-49::6": {
-    "displayedText": "I wear my jacket to play outside.",
+    "displayedText": "We wear jackets to play outside.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-e-50::1": {
@@ -4635,7 +4635,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "ja-b-06::10": {
-    "displayedText": "\"Out, Chips!\" Anna points. Grandma leads him from the beans.",
+    "displayedText": "\"Out, Chips!\" calls Anna. Grandma leads him out and shuts the gate.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "ja-b-06::11": {
@@ -4643,7 +4643,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "ja-b-06::12": {
-    "displayedText": "Crunch! Chips bites the fence. James holds out hay. Chips turns.",
+    "displayedText": "Chips eyes the fence. James offers him hay. Crunch!",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "ja-b-06::2": {
@@ -4923,7 +4923,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "james-and-anna-02-chips::10": {
-    "displayedText": "The bowl is empty. Chips looks at James's sweater.",
+    "displayedText": "James sets down his sweater. Chips eyes the sleeve. His bowl is empty.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "james-and-anna-02-chips::11": {
@@ -5047,7 +5047,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "james-and-anna-04-dentist::6": {
-    "displayedText": "Anna finds a shark book. She smiles and starts to read.",
+    "displayedText": "Anna finds a shark book. She opens it and starts to read.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "james-and-anna-04-dentist::7": {
@@ -5067,7 +5067,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "james-and-anna-05-tree-house::10": {
-    "displayedText": "They rescue the lid and move the paint high. Up goes the flag!",
+    "displayedText": "They grab the lid and move the paint high. Up goes the flag!",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "james-and-anna-05-tree-house::11": {
@@ -5143,7 +5143,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "level-c-nonfiction-01-bees::9": {
-    "displayedText": "Honeybees make food for other bees. They also carry pollen between flowers.",
+    "displayedText": "Which bees made the honey? The honeybees did. They carried pollen from flower to flower, too.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "level-c-nonfiction-02-volcanoes::1": {
@@ -5251,7 +5251,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "level-c-nonfiction-04-the-moon::9": {
-    "displayedText": "Telescopes show the Moon's surface. Astronauts brought back Moon rocks. Scientists study the rocks to learn more about the Moon.",
+    "displayedText": "Look up tonight. Can you spot a dark patch on the Moon? What would you look for with a telescope?",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "level-c-nonfiction-05-how-seeds-grow::1": {
@@ -6003,7 +6003,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-15-cuddly-wants-a-hug::9": {
-    "displayedText": "She asks for one more.",
+    "displayedText": "Cuddly asks for one more.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-16-muddy-and-splashy-make-a-mess::1": {
@@ -6115,7 +6115,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-18-noisy-wakes-everyone-up::9": {
-    "displayedText": "They frown. Noisy waits for dawn.",
+    "displayedText": "Four frowns. Noisy waits for dawn.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-19-tiny-and-brave-go-on-an-adventure::1": {
@@ -6271,7 +6271,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-23-giggly-and-clucky-bake-a-cake::11": {
-    "displayedText": "A slice for each!",
+    "displayedText": "A tall cake to share!",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-23-giggly-and-clucky-bake-a-cake::2": {
@@ -6291,7 +6291,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-23-giggly-and-clucky-bake-a-cake::7": {
-    "displayedText": "The cake goes in the oven.",
+    "displayedText": "They mix and bake the cake.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-23-giggly-and-clucky-bake-a-cake::8": {
@@ -6303,7 +6303,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-24-grumpys-secret::10": {
-    "displayedText": "Grumpy shows his friends weeks later.",
+    "displayedText": "Weeks pass. His friends see flowers!",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-24-grumpys-secret::11": {
@@ -6311,7 +6311,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-24-grumpys-secret::2": {
-    "displayedText": "Tiny looks for him.",
+    "displayedText": "Tiny asks where he went.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-24-grumpys-secret::3": {
@@ -6447,7 +6447,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-28-woollys-wool-cloud::2": {
-    "displayedText": "She gathers tufts of soft wool.",
+    "displayedText": "She gathers wool for the board.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "meadow-pals-28-woollys-wool-cloud::3": {
@@ -6835,7 +6835,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-03::8": {
-    "displayedText": "At the middle, the boards swayed and the stream flashed below Stone. He watched Pip's clear hand signal instead and took another careful step.",
+    "displayedText": "Pip had crossed ahead to wait with Burrow. He waved from the far bank. Stone looked up at Pip and took another careful step.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-03::9": {
@@ -6919,7 +6919,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-05::5": {
-    "displayedText": "Wren climbed onto the open spell book and studied the shining marks again. A small arrow beside the words pointed in the opposite direction.",
+    "displayedText": "Wren climbed the stack of books to the desk. On the open page, a tiny arrow beside the shining words pointed the other way.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-05::6": {
@@ -6967,7 +6967,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-06::5": {
-    "displayedText": "Flint lowered the map and looked at the forest around him. The nearby trees stood in different places from the ones in his careful drawing.",
+    "displayedText": "The next morning, Flint lowered his map and looked around. The trees stood in different places from the ones in his drawing.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-06::6": {
@@ -7131,11 +7131,11 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-09::7": {
-    "displayedText": "Fern saw the dangerous glow and pointed Spark away from Crystal Stream. She brought a soft cloth, but the trapped sneeze was already too powerful.",
+    "displayedText": "Fern saw the glow. \"Turn away from the stream, Spark!\" She held out a soft cloth. Spark took one last, enormous breath.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-09::8": {
-    "displayedText": "The sneeze burst free just as Spark turned beside the water. A wide wave of gold magic raced across the stream before anyone could stop it.",
+    "displayedText": "Before Spark could turn, the sneeze burst out. A wave of gold magic flew over the bank and raced across Crystal Stream.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-09::9": {
@@ -7159,7 +7159,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-10::13": {
-    "displayedText": "Before sunset, the friends planted all twelve seeds in a wide ring around Hollow Oak. They covered each hole gently and watered the dark soil.",
+    "displayedText": "Before sunset, the friends planted all twelve seeds in a wide ring in front of Hollow Oak. They covered each hole gently and watered the dark soil.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-10::14": {
@@ -7359,7 +7359,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-14::2": {
-    "displayedText": "At the first fork, Flint's map said left while Wren's glowing arrow pointed right. They argued, chose the middle path, and marched straight into the trees.",
+    "displayedText": "At the first fork, Flint pointed left. Wren pointed right. They argued, chose the middle path, and marched straight into the trees.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-14::3": {
@@ -7435,7 +7435,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-15::9": {
-    "displayedText": "Luna pointed to a carved rabbit beside a fallen acorn. \"The first oak seed rolled into this rabbit's doorway.\" Burrow leaned closer. \"I see what happened next.\"",
+    "displayedText": "\"Look even earlier,\" said Luna. She pointed to a fallen acorn. \"The first oak seed rolled into this rabbit's doorway.\" Burrow leaned closer.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-16::1": {
@@ -7443,7 +7443,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-16::10": {
-    "displayedText": "Burrow leaned against the mushroom and began to snore. Pip gathered the boots beside him. Glimmer kept watch while Pip moved the biscuit bowl out of reach.",
+    "displayedText": "Burrow leaned against the mushroom and began to snore. His boots lay beside him. Glimmer kept watch while Pip moved the biscuit bowl out of reach.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-16::11": {
@@ -7603,7 +7603,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-19::3": {
-    "displayedText": "Pip and Flint went outside to look for the seeds. Rain had washed gold dust from the box into several trails. Pip followed one of them.",
+    "displayedText": "Pip and Flint set off to look for the seeds. Rain had washed gold dust from the box into several trails. Pip followed one of them.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-19::4": {
@@ -7611,7 +7611,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-19::5": {
-    "displayedText": "Wren and Spark tried search spells beside the empty box. Both arrows pointed at the wizards' dusty sleeves. \"Seed dust,\" said Wren, brushing it off with a sigh.",
+    "displayedText": "Wren and Spark tried search spells beside the empty box. Both arrows pointed straight at their dusty sleeves. \"Seed dust,\" said Wren, brushing it off with a sigh.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-19::6": {
@@ -7715,11 +7715,11 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-21::7": {
-    "displayedText": "The hidden room felt warm and cozy. Acorns, buttons, feathers, and other collected objects filled its shelves, while a small creature searched each pile.",
+    "displayedText": "The hidden room felt warm and cozy. Acorns, buttons and feathers filled the shelves. A small brown mouse was searching through each pile.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-21::8": {
-    "displayedText": "The creature introduced herself as Twig. She had searched for her glasses for three days and asked Fern to check the crowded shelves.",
+    "displayedText": "\"I'm Twig,\" said the mouse. \"I've been looking for my glasses for three days. Will you help me check all these shelves?\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-21::9": {
@@ -7999,7 +7999,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-28::1": {
-    "displayedText": "At sunrise, Fern found a silver root curled across Hollow Oak's front step. One loose curve stretched from side to side, blocking every stair. Nobody could pass.",
+    "displayedText": "At sunrise, Fern found a silver root curled across Hollow Oak's side steps. One loose curve stretched from side to side, blocking every stair. Nobody could pass.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-28::10": {
@@ -8059,7 +8059,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-29::5": {
-    "displayedText": "Each new berry pushed the previous one out of the magic pocket. Plop after plop, moonberries landed safely on the path behind Wren. She never noticed.",
+    "displayedText": "The pocket could hold just one thing. With each step, a moonberry popped out. Plop, plop, plop! Wren left a trail behind her without noticing.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "moonwood-tales-c-29::6": {
@@ -8611,7 +8611,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "next-steps-11::4": {
-    "displayedText": "I see no cup for me.",
+    "displayedText": "No cup for me?",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "next-steps-11::5": {
@@ -8775,7 +8775,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "next-steps-16::5": {
-    "displayedText": "I dash to the hut. Dot is last at the hut.",
+    "displayedText": "I dash to the hut. Dot is last. I dash to the log.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "next-steps-16::6": {
@@ -8803,7 +8803,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "next-steps-17::4": {
-    "displayedText": "I set a cup and a cup on the mat.",
+    "displayedText": "I set the cups on the mat.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "next-steps-17::5": {
@@ -8847,7 +8847,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "next-steps-19::3": {
-    "displayedText": "Dot got the dish to the hut. Then Dot sat. The cup was not in the hut.",
+    "displayedText": "Dot got the dish to the hut. Then Dot sat. No cups!",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "next-steps-19::4": {
@@ -8887,7 +8887,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "next-steps-20::5": {
-    "displayedText": "I get a red bit. Dad and I fit it in.",
+    "displayedText": "I get a bit. Dad and I fit the red path.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "next-steps-20::6": {
@@ -8907,7 +8907,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "next-steps-21::2": {
-    "displayedText": "I tug and tug. The rag is with Dad.",
+    "displayedText": "I tug and tug. Dad can tug!",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "next-steps-21::3": {
@@ -9127,7 +9127,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "next-steps-28::6": {
-    "displayedText": "\"A bun for you,\" said Sam. Dot set a cup on the rug for Sam.",
+    "displayedText": "\"A bun for you,\" said Sam. Dot set a cup on the rug.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "next-steps-28::7": {
@@ -9547,7 +9547,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "small-steps-12::6": {
-    "displayedText": "I sit. The ball is in the tin.",
+    "displayedText": "I sit. Can I fit in the tin?",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "small-steps-13::1": {
@@ -9747,7 +9747,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "small-steps-19::4": {
-    "displayedText": "\"Hush, Sam! Sing the song!\"",
+    "displayedText": "\"Hush, pan! Sing, Sam, sing!\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "small-steps-19::5": {
@@ -10187,7 +10187,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "willow-street-nanis-chapati-lunch::2": {
-    "displayedText": "Maya stacks them inside the round steel tin.",
+    "displayedText": "Maya stacks the chapatis inside the round steel tin.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "willow-street-nanis-chapati-lunch::3": {
@@ -10243,7 +10243,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "willow-street-the-garden-gate::8": {
-    "displayedText": "They carry the watering can into the garden.",
+    "displayedText": "Together they carry the watering can through the gate.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "willow-street-the-lost-library-book::1": {
@@ -12691,7 +12691,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-c-11::4": {
-    "displayedText": "Kit closes his eyes and tries to remember the picture. \"I cannot remember all the things,\" he says.",
+    "displayedText": "Kit tries to remember Zoe's picture. \"I can't remember everything,\" he says.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-c-11::5": {
@@ -13715,7 +13715,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-d-10::9": {
-    "displayedText": "People make the lamp and battery from materials such as metal and plastic. Switching the lamp off saves stored energy.",
+    "displayedText": "That night, the lamp lights up the first stone on the path. Where did the light get its energy?",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-d-11::1": {
@@ -14883,7 +14883,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-e-10::10": {
-    "displayedText": "Under the straw, the soil stays damp. The plants have water, so the children leave the watering can by the gate.",
+    "displayedText": "\"It looks dry up here,\" Zoe says. \"But feel the soil under the straw!\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-e-10::2": {
@@ -14951,7 +14951,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-e-11::8": {
-    "displayedText": "Zoe draws the swimmer blowing bubbles on a fresh sheet. She gives the swimmer a big smile.",
+    "displayedText": "Above the bubbles, Zoe draws a swimmer with a big smile.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-e-11::9": {
@@ -15147,7 +15147,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-e-16::7": {
-    "displayedText": "Real stars are much farther away than these cards. A walk across our yard cannot show their distances like this.",
+    "displayedText": "Real stars are much farther away than our model stars. A walk across the yard cannot show how far apart they are.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-e-16::8": {
@@ -15583,7 +15583,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-e-27::6": {
-    "displayedText": "Workers dye the woven cloth pale blue. Then they cut out the pieces for a shirt.",
+    "displayedText": "Workers dye the woven cloth pale blue. The cloth winds onto a roll.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-e-27::7": {
@@ -15643,7 +15643,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-e-29::10": {
-    "displayedText": "The same shirt came clean two ways. Both times, it still had to dry before someone could wear it.",
+    "displayedText": "She turned the handle to squeeze out water. The washer spun the shirt to do the same job.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-e-29::2": {

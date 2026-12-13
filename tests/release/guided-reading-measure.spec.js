@@ -218,6 +218,10 @@ for (const levelCase of LEVEL_CASES) {
     await expect(pageText.locator(".guided-sentence").nth(1)).toHaveClass(/line-focused/);
     await expect(pageText.locator(".guided-sentence").first()).not.toHaveClass(/line-focused/);
 
+    // Capture the settled sentence focus. The transient word highlight is
+    // tied to playback and may otherwise appear on only some machines.
+    await expect(reader.locator(".guided-decoding-support")).toContainText("Reading help 1 of 3");
+    await expect(pageText.locator(".guided-word.heard, .guided-word.audio-feedback-loading")).toHaveCount(0);
     await expect(reader.locator(".guided-reader-card")).toHaveScreenshot(
       `guided-reading-measure-level-${levelCase.level.toLowerCase()}.png`,
       {

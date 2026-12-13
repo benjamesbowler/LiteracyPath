@@ -128,3 +128,26 @@ for (const [cycle, day] of [["cycle-6", "wednesday"], ["cycle-14", "friday"], ["
     await expect(projector.locator(".slide.active")).toHaveAttribute("data-lesson-priority","extra");
   });
 }
+
+test("teachers can switch between discussion and the longer practice route", async ({ page }) => {
+  await page.goto("/preview/teacher-a11y.html?surface=present");
+  await page.getByLabel("Cycle", { exact: true }).selectOption("cycle-14");
+  await page.getByLabel("Day", { exact: true }).selectOption("friday");
+  const discussion = page.getByRole("checkbox", { name: "Leave time to talk and try again" });
+  const time = page.getByText("Estimated teaching time is", {exact:false});
+  await expect(discussion).toBeChecked();
+  await expect(time).toContainText("18 seconds per turn");
+  const launch = async () => {
+    const popup = page.waitForEvent("popup");
+    await page.getByRole("button", { name: "Present", exact: true }).click();
+    const projector = await popup;
+    await projector.getByRole("button", {name:"Start presentation"}).click();
+    const core = await projector.locator('.slide[data-lesson-priority="core"]').count();
+    await projector.close();
+    return core;
+  };
+  const short = await launch();
+  await discussion.uncheck();
+  await expect(time).toContainText("14 seconds per turn");
+  expect(await launch()).toBeGreaterThan(short);
+});

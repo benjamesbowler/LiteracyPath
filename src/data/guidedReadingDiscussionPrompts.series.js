@@ -136,12 +136,12 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   "james-and-anna-03-shopping": Object.freeze({
     oral: Object.freeze({
       prompt: "Why does Mom say “Check first” when they find the cakes?",
-      listenFor: "They need to make sure every item on the shopping list is in the cart before choosing treats."
+      listenFor: "They check that they have everything on Mom’s list before they choose a treat."
     }),
     visual: Object.freeze({
       page: 12,
-      prompt: "What silent message does Anna give when James reaches toward the bread?",
-      lookFor: "Reads Anna's warning look and James's stopped hand beside the shopping bag."
+      prompt: "What does Anna’s frown tell James when he reaches for the bread?",
+      lookFor: "Anna frowns as James reaches into the bag for the loaf. She wants him to wait."
     })
   }),
   "james-and-anna-04-dentist": Object.freeze({
@@ -162,19 +162,19 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
     }),
     visual: Object.freeze({
       page: 11,
-      prompt: "Which finished details came from James and Anna's early planning?",
-      lookFor: "Matches the blue walls, yellow door, red-star flag, and rope ladder to their design choices."
+      prompt: "Which parts of James’s drawing can you find in the finished tree house?",
+      lookFor: "The door, window, flag and ladder were all in the plan. James and Anna chose the paint colors later."
     })
   }),
   "ja-b-06": Object.freeze({
     oral: Object.freeze({
-      prompt: "How do Grandma and James get Chips away from things he should not eat?",
-      listenFor: "Grandma leads Chips out of the beans. Later, James offers hay when Chips bites the fence."
+      prompt: "How do Anna and Grandma get Chips out of the beans?",
+      listenFor: "Anna calls to Chips. Grandma leads him out of the bean patch and shuts the gate."
     }),
     visual: Object.freeze({
-      page: 9,
-      prompt: "What gives away what Chips has been doing in the vegetable patch?",
-      lookFor: "Spots the half-eaten bean plants and the long green bean hanging from Chips's mouth."
+      page: 10,
+      prompt: "Where is Chips now? What is Grandma doing at the gate?",
+      lookFor: "Chips stands beside Grandma, outside the bean patch. Grandma holds his lead as she closes the gate."
     })
   }),
   "ja-b-07": Object.freeze({
@@ -239,8 +239,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
     }),
     visual: Object.freeze({
       page: 13,
-      prompt: "What suggests Nelly is different from the other things left after the sale?",
-      lookFor: "Focuses on Aiden holding the stuffed elephant for a long moment before carrying her indoors."
+      prompt: "What tells you how Aiden feels about Nelly?",
+      lookFor: "Aiden hugs the toy elephant close beside the reading tent."
     })
   }),
   "ab-c-03": Object.freeze({
@@ -272,8 +272,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
     }),
     visual: Object.freeze({
       page: 12,
-      prompt: "How does the cat flap scene solve the mystery of Socks's visits?",
-      lookFor: "Connects the small opening with old muddy pawprints as Mrs Obi points it out."
+      prompt: "What clue by the cat flap shows how Socks got inside?",
+      lookFor: "Muddy pawprints lead from the flap into Mrs. Obi’s house."
     })
   }),
   "ab-c-06": Object.freeze({
@@ -294,8 +294,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
     }),
     visual: Object.freeze({
       page: 5,
-      prompt: "Which things in the picture help Betty spot and record the bird?",
-      lookFor: "Finds the binoculars, the open logbook and Betty's pencil, with the blue-and-orange kingfisher outside."
+      prompt: "What does Betty use to record the kingfisher?",
+      lookFor: "Betty has a pencil and an open book. Aiden holds the binoculars."
     })
   }),
   "ab-c-08": Object.freeze({
@@ -350,7 +350,7 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
     visual: Object.freeze({
       page: 6,
       prompt: "Who steps into the puddle with Sunny?",
-      lookFor: "Follows the dinosaurs entering the puddles one by one around Sunny."
+      lookFor: "Wiggly steps into the pool beside Sunny. Grumpy and Dozy are still sheltering under the leaf."
     })
   }),
   "dino-pals-03-dozy-wont-wake-up": Object.freeze({
@@ -367,12 +367,12 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   "dino-pals-04-grumpy-needs-help": Object.freeze({
     oral: Object.freeze({
       prompt: "What changes Grumpy's mind about accepting help with the rock?",
-      listenFor: "Points to his repeated pulling, the tail staying trapped, and the Pals succeeding together."
+      listenFor: "When Grumpy pulls, the rock sinks deeper. He needs help to push it from the side."
     }),
     visual: Object.freeze({
       page: 7,
-      prompt: "How are the Dino Pals able to free Grumpy's tail on this page?",
-      lookFor: "Describes everyone pushing the large rock together as the trapped tail springs loose."
+      prompt: "Who pushes the rock when Grumpy calls for help?",
+      lookFor: "Sunny and Dozy push together while the others watch. Grumpy’s tail springs free."
     })
   }),
   "dino-pals-05-bossy-makes-a-plan": Object.freeze({
@@ -381,9 +381,9 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
       listenFor: "Names the trouble with the first jobs and explains how the Pals show jobs they can do."
     }),
     visual: Object.freeze({
-      page: 8,
-      prompt: "What new jobs can Bossy put on her board?",
-      lookFor: "Connects the finished picnic with Sunny spreading leaves, Wiggly bringing a basket and Chompy fetching fruit."
+      page: 7,
+      prompt: "What job is each Pal doing for the picnic?",
+      lookFor: "Sunny spreads leaves, Wiggly brings the basket and Chompy fetches fruit."
     })
   }),
   "dino-pals-06-bouncy-bumps-into-everything": Object.freeze({
@@ -416,7 +416,7 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
     visual: Object.freeze({
       page: 5,
       prompt: "Which flowers does Zippy remember seeing before?",
-      lookFor: "Finds the small flowers beneath the wide blue sky while Zippy stands still."
+      lookFor: "Three blue flowers with yellow centers grow beside the bent tree."
     })
   }),
   "dino-pals-09-honkys-inside-voice": Object.freeze({
@@ -466,12 +466,12 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   "dino-pals-13-clumsy-to-the-rescue": Object.freeze({
     oral: Object.freeze({
       prompt: "Why are Clumsy and Wiggly both needed to rescue Dozy's pillow?",
-      listenFor: "Separates Clumsy's high view for locating it from Wiggly's long reach into the waterfall pool."
+      listenFor: "Clumsy spots the pillow from high above the ferns. Wiggly reaches it with his long tail."
     }),
     visual: Object.freeze({
       page: 10,
-      prompt: "What can Wiggly reach even though the deep pool stops the other Pals?",
-      lookFor: "Follows Wiggly reaching the blue pillow in the waterfall pool and lifting it out."
+      prompt: "How does Wiggly lift the pillow out of the pool?",
+      lookFor: "Wiggly bends low and uses the tip of his long tail to lift Dozy’s blue pillow."
     })
   }),
   "dino-pals-14-what-is-flappy": Object.freeze({
@@ -536,14 +536,14 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
     }),
     visual: Object.freeze({
       page: 10,
-      prompt: "What is different about Zippy after the second runner comes over?",
-      lookFor: "Notices Zippy breathing hard while calmly sharing respect with the runner who nearly matched him."
+      prompt: "How do the two runners greet each other after the race?",
+      lookFor: "Both runners have stopped. They face each other and smile."
     })
   }),
   "dino-pals-20-the-big-storm": Object.freeze({
     oral: Object.freeze({
-      prompt: "How does each Pal help the others get ready for the storm?",
-      listenFor: "Connects Clumsy's view, Sneezy's warning, Honky's call, Wiggly's sweep, Zippy's speed, Bouncy's reach, and Shy's route."
+      prompt: "Pick one Dino Pal. How does that friend help before the storm?",
+      listenFor: "Listen for one job and how it helps. Honky calls the scattered Pals back, or Shy leads them to shelter in Cozy Cave."
     }),
     visual: Object.freeze({
       page: 11,

@@ -1403,6 +1403,7 @@ test('an older pending V14 preparation resumes through its original service afte
 });
 
 for (const scenario of [
+  { name: 'V18', query: '&version=literacy-mock-v18', rpc: 'teacher_prepare_literacy_mock_session_v18', copy: 'After three independent misses on the same task at the same step' },
   { name: 'V17', query: '&version=literacy-mock-v17', rpc: 'teacher_prepare_literacy_mock_session_v17', copy: 'After two independent misses in an area' },
   { name: 'V16', query: '&version=literacy-mock-v16', rpc: 'teacher_prepare_literacy_mock_session_v16', copy: 'The test starts at Starter and adjusts gradually' },
   { name: 'V15', query: '&version=literacy-mock-v15', rpc: 'teacher_prepare_literacy_mock_session_v15', copy: 'The test starts at Starter and adjusts across areas' },
@@ -1420,7 +1421,7 @@ for (const scenario of [
 });
 
 
-for (const version of ['v14', 'v16', 'v17']) test(`${version} timed pupil chooses the same adaptive items after losing its cached reserve and reloading`, async ({page}) => {
+for (const version of ['v14', 'v16', 'v17', 'v18']) test(`${version} timed pupil chooses the same adaptive items after losing its cached reserve and reloading`, async ({page}) => {
   test.setTimeout(120000);
   const { loadLiteracyMockRuntimeBank } = await import('../../src/data/literacyMockRuntimeBank.js');
   const contentVersion = `literacy-mock-${version}`;
@@ -1451,4 +1452,44 @@ for (const version of ['v14', 'v16', 'v17']) test(`${version} timed pupil choose
   const final=(await server(page)).run;
   expect(final.plan.itemIds[4]).toBe(teacher.rounds[4].id);
   expect(final.responses.map(row=>row.isCorrect)).toEqual([true,true,false,true]);
+});
+
+test('a timed V18 pupil can resume with only the original plan and receive a fresh task at the required demand', async ({page}) => {
+  test.setTimeout(120000);
+  const { loadLiteracyMockRuntimeBank } = await import('../../src/data/literacyMockRuntimeBank.js');
+  const { createWholeClassMockSession, submitWholeClassMockAnswer } = await import('../../src/components/teacher/wholeClassPracticeModel.js');
+  const { fillMockQuestion } = await import('./support/mockAnswer.js');
+  const contentVersion = 'literacy-mock-v18';
+  const bank = await loadLiteracyMockRuntimeBank({contentVersion, mixed:true});
+  const teacher = createWholeClassMockSession(bank, {
+    sessionId:'mock-session', studentId:'student-a', itemCount:15, routingPolicy:'continuous-v1'
+  });
+  const poolKey = 'lp-mock-pool:student-a:mock-session';
+  await simulatedAudio(page);
+  await open(page, '&version=literacy-mock-v18&policy=continuous-v1&timed=1&count=15');
+  const question = number => page.getByRole('region',{name:'Question '+number,exact:true});
+  await expect(question(1)).toBeVisible({timeout:45000});
+  const before = (await server(page)).run;
+  await page.evaluate(([key, ids]) => localStorage.setItem(key, JSON.stringify(ids)), [poolKey, before.plan.itemIds]);
+  await page.reload();
+  await expect(question(1)).toBeVisible({timeout:45000});
+  const first = teacher.rounds[0];
+  expect((await server(page)).run.plan.itemIds[0]).toBe(first.id);
+  const selected = await fillMockQuestion(page, first, teacher.seed, true);
+  const expected = submitWholeClassMockAnswer(teacher, first, {questionId:first.id,selected,responseStatus:'answered'});
+  expect(before.plan.itemIds).not.toContain(expected.rounds[1].id);
+  await forwardAction(page).click();
+  await expect(question(2)).toBeVisible({timeout:30000});
+  const run = (await server(page)).run;
+  expect(run.responses.map(row => row.questionId)).toEqual([first.id]);
+  const next = teacher.byId.get(run.plan.itemIds[1]);
+  expect(next.domainId).toBe(expected.rounds[1].domainId);
+  expect(next.adaptiveAreaBand).toBe(expected.rounds[1].adaptiveAreaBand);
+  expect(before.plan.itemIds).not.toContain(next.id);
+  await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key)), poolKey)).toContain(next.id);
+  await page.reload();
+  await expect(question(2)).toBeVisible({timeout:45000});
+  const restored = (await server(page)).run;
+  expect(restored.plan.itemIds[1]).toBe(next.id);
+  expect(restored.responses).toEqual(run.responses);
 });

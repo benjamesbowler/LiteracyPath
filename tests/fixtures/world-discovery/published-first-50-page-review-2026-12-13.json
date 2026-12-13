@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "scope": "World Discovery first 50. D10 p9 and E10 p10 prose, descriptions and narration. E06 lunar eclipse discussion and E10 watering question.",
+  "priorFixtureSha256": "a462b9f576b2a127733d1a5ca8ac27d654d472ff4ef05b6f0af4e0f8da58ebd7",
+  "completeBookReview": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-books.json",
+  "completeBookReviewSha256": "590721c676bb42493c69f87643afff0ea9a78ab6734341a35cd1aee7db57a595",
+  "registration": "src/content/world-discovery/registrations/2026-12-13/01-10-page-review.json",
+  "registrationSha256": "18f0d8176b9045c42daf218be0113ae95329f27e56e5ebb6cb8544876993c4ae",
+  "delta": {
+    "sourceFiles": {
+      "src/content/world-discovery/level-d.json": "6ee0872073628d89a748e022078a8379915664a97bb26de5e3f061839b25d555",
+      "src/content/world-discovery/level-e.json": "fc3aaafa06ce941eb5bdc2c097b00523dcd2f351a413d6d2e1187ff799422f3a",
+      "src/content/world-discovery/reviews.json": "26e90e20efb5da393843707d2e531171101e586d972670104876415fe3e5ffb4"
+    },
+    "runtimeBindings": {
+      "world-discovery-d-10": "b614de1f641751fe1dd6367cbc596df746456cada1fac4e850ba48bc45ca3c93",
+      "world-discovery-e-06": "043eacecea9b0b822f671f461f4a98037691018585aea0e4aa3fed5bac73f5ee",
+      "world-discovery-e-10": "aec8b4b776a6d8e1739e8290a7d964f4ccc838e172c0a278f3a3d6965eafc63a"
+    },
+    "assets": {
+      "pageAudio": {
+        "count": 490,
+        "pathAndByteManifestSha256": "8ad7983295da0710006c220b3578d3a3a5d9dcf1948535cea7e761344dbbbc70"
+      },
+      "wordAudio": {
+        "count": 1208,
+        "pathAndByteManifestSha256": "0b3e1ab03bac71148e3e84eea0e56ed93e7eaec3d378a937916a712c53a66467"
+      },
+      "receipts": {
+        "count": 540,
+        "pathAndByteManifestSha256": "821baad839f1934ada84a2cf07c0474f52c9413cf5d12e4da80d766bdac88a1c"
+      }
+    },
+    "sharedReviewRows": {
+      "narrationClearance": {
+        "count": 440,
+        "sha256": "ebf26270e1c8fd5962dc78d8a9b8ac0a5be0acee4ce37ee49cedbfaa3e265756"
+      },
+      "pageAlignment": {
+        "count": 440,
+        "sha256": "2ce571123d5ca59d7e10dff5a7ea0b97696881235eaaad0a00ed858c846753e5"
+      }
+    }
+  }
+}

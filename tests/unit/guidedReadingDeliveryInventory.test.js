@@ -20,7 +20,7 @@ test('visual inventory covers all current immutable reader deliveries and preser
   for (const cover of meadowCovers) {
     assert.ok(expected.has(cover), `${cover}: missing the reviewed Meadow Bouncy delivery`);
   }
-  assert.equal(expected.size, 90 + meadowCovers.length, 'Keep the previous replacements plus the four reviewed Meadow covers.');
+  assert.equal(expected.size, 146 + meadowCovers.length, 'Keep the previous replacements plus the four reviewed Meadow covers.');
   // Disabling source literals proves these are discovered from actual runtime
   // delivery selection, rather than accidentally from a review registry string.
   const inventory=new Map(collectAppVisualReviewInventory(root,{includeSourceLiterals:false}).map(row=>[row.path,row]));

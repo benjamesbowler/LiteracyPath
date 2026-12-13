@@ -102,12 +102,21 @@ sound sorting, six picture readings (two fresh and four labelled rereads from
 Monday–Thursday), and four language choices. Short early spelling banks may
 reuse their few taught words; pictures and oral language still vary.
 
-The chooser estimates time from the selected deck's planned response turns and
-transitions. Next and Back follow the priority route. Open Slides to revisit
-extra practice. The chooser also shows the time needed on the priority route
-with two additional seconds for every response. The base estimate still uses
-12 seconds per response and 20 seconds per transition. The added time is a
-planning allowance. Children respond at their own pace.
+The chooser opens with **Leave time to talk and try again** selected.
+Next and Back follow the priority route. Slides opens any optional activity.
+For discussion, plan 16 seconds per response plus 2 seconds to think, 20
+seconds per slide and at least one minute left for a repair or explanation.
+The displayed time includes thinking time. The remaining minute is spare.
+Teachers can turn this option off for more practice at 12 seconds plus 2
+seconds to think and the same transition allowance. These are planning
+estimates. No timer advances the class.
+
+For discussion, move familiar rereads and repeated practice into Slides as
+needed. Keep at least one fresh sentence and its own language task together,
+alternating punctuation and grammar through the week. Where necessary, move
+familiar capital traces or uppercase spelling strings into Slides while
+retaining lowercase modelling. Keep new teaching, cumulative review, a blend,
+the first oral round, the round-up and the story with all three questions.
 
 Keep the first round of each oral activity and the individual round-up.
 Where time is tight, save a second same-week example for optional practice

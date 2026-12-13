@@ -1,3 +1,4 @@
+import { resolveLiteracyMockAudioPath } from '../../src/data/literacyMockAudioDelivery.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
@@ -58,7 +59,9 @@ test('every V10 deliverable media path retains real local bytes through the actu
     };
     const online = await prepareMockOfflineMedia(batch, options);
     assert.equal(online.assets, batch.length);
-    const transports = batch.map(path => withRepairedImageVersion(resolveLiteracyMockImagePath(path)));
+    const transports = batch.map(path => path.startsWith('/audio/')
+      ? resolveLiteracyMockAudioPath(path)
+      : withRepairedImageVersion(resolveLiteracyMockImagePath(path)));
     assert.deepEqual(new Set(fetched), new Set(transports));
     assert.equal(created,0,'Preparation retains bytes without allocating a live URL for every future question.');
     for(const path of batch)assert.match(online.resolve(path),/^blob:v10-local-/);

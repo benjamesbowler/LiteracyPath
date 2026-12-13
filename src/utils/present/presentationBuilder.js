@@ -1148,7 +1148,7 @@ function dailyReadingSlides(cycle, world, day) {
 
 
 
-function assembleDailySlides(cycle, world, plan) {
+function assembleDailySlides(cycle, world, plan, discussion) {
   const { day } = plan;
   const index = Object.keys(DAY_LABELS).indexOf(day);
   const cards = cardsAvailableOn(cycle, day);
@@ -1211,7 +1211,8 @@ function assembleDailySlides(cycle, world, plan) {
         .replace("</section>", `<p class="p-pacing">${start}–${elapsed} min · ${esc(block.label)}</p></section>`);
     });
   });
-  return reserveThinkingTime(assembled, plan.minutes, fullWritingBlock);
+  const priority = reserveThinkingTime(assembled, plan.minutes, fullWritingBlock);
+  return discussion ? makeDiscussionRoute(priority, plan, index) : priority;
 }
 
 const DEFAULT_RESPONSE_SECONDS = 12;
@@ -1248,9 +1249,65 @@ function reserveThinkingTime(slides, minutes, fullWritingBlock) {
   return slides;
 }
 
-function assembleSlides(cycle, world, plan) {
+// Keep each discussion and its stimulus together. A teacher can still open
+// individual extensions in Slides, or choose the longer route at launch.
+const DISCUSSION_RESPONSE_SECONDS = 16;
+const DISCUSSION_RESERVE_SECONDS = 60;
+function makeDiscussionRoute(slides, plan, dayIndex) {
+  const groups = new Map();
+  const friday = plan.day === "friday";
+  let time = DISCUSSION_RESERVE_SECONDS;
+  let sentences = 0;
+  let blends = 0;
+  function offer(key, rank, index, cost) {
+    if (!groups.has(key)) groups.set(key, { rank, indices: [], seconds: 0 });
+    const group = groups.get(key);
+    group.indices.push(index);
+    group.seconds += cost;
+  }
+  slides.forEach((html, index) => {
+    const record = readTeachingRecord(html);
+    const { priority, block, responseTurns } = readSlidePacing(html, record);
+    if (priority !== "core") return;
+    const cost = responseTurns * (DISCUSSION_RESPONSE_SECONDS + EXTRA_THINKING_SECONDS) + DEFAULT_TRANSITION_SECONDS;
+    time += cost;
+    const { construct, target, oralRound } = record;
+    if (construct === "supported-shared-reading") {
+      sentences++;
+      if (sentences > 2) offer("reread-" + index, 1, index, cost);
+      else if (sentences === 2 - dayIndex % 2) offer("sentence", 4, index, cost);
+    } else if (["supported-basic-grammar", "supported-print-conventions"].includes(construct)) {
+      if (sentences === 2 - dayIndex % 2) offer("sentence", 4, index, cost);
+    } else if (block === "games" && oralRound > 1) {
+      offer("oral-" + index, oralRound === 2 ? 2 : 5, index, cost);
+    } else if (block === "blend" && ++blends > 1) {
+      offer("blend-" + index, 6, index, cost);
+    } else if (construct === "high-frequency-word-matching" && (friday || plan.day === "thursday")) {
+      offer("pairs", 7, index, cost);
+    } else if (construct === "letter-formation" && record.letterCase === "upper"
+        && (target?.length > 1 || dayIndex >= 2)) {
+      // Rehearse the lowercase spelling in the text. Capital traces for
+      // familiar letters and letter strings can be practised afterwards.
+      offer("capital-traces", 8, index, cost);
+    } else if (block === "games" && plan.day === "tuesday" && construct === "initial-phoneme") {
+      offer("sort", 9, index, cost);
+    } else if (friday && construct === "supported-sentence-picture-comparison") {
+      offer("detective", 9, index, cost);
+    }
+  });
+  for (const group of [...groups.values()].sort((a, b) => a.rank - b.rank)) {
+    if (time <= plan.minutes * 60) break;
+    for (const i of group.indices) {
+      slides[i] = slides[i].replace('data-lesson-priority="core"', 'data-lesson-priority="extra"');
+    }
+    time -= group.seconds;
+  }
+  return slides;
+}
+
+function assembleSlides(cycle, world, plan, discussion) {
   if (cycle.type === "assessment") return [titleSlide(cycle,world),routinesSlide(cycle,world),endSlide(cycle,world)];
-  return assembleDailySlides(cycle, world, plan);
+  return assembleDailySlides(cycle, world, plan, discussion);
 }
 
 function plainText(html = "") {
@@ -1365,11 +1422,12 @@ function timingForSlides(slides, plan, {
   };
 }
 
-export function presentationLessonTiming(cycleId, day, { format, planningBudgetMinutes, timingAllowances } = {}) {
+export function presentationLessonTiming(cycleId, day, { format, discussion = false, planningBudgetMinutes, timingAllowances } = {}) {
   const cycle = getPresentationCycle(cycleId);
   if (!cycle || cycle.type === "assessment") return null;
   const plan = presentationDayPlan(cycleId, day, { format });
-  const slides = assembleDailySlides(cycle, presentationWorldFor(cycle), plan);
+  const slides = assembleDailySlides(cycle, presentationWorldFor(cycle), plan, discussion);
+  if (discussion) timingAllowances = { responseSeconds: DISCUSSION_RESPONSE_SECONDS, ...timingAllowances };
   return timingForSlides(slides.map(html => readSlidePacing(html)), plan, { planningBudgetMinutes, timingAllowances });
 }
 
@@ -1496,7 +1554,7 @@ export function buildPresentationPrintHtml(cycleId, options = {}) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(deck.title)} · exact lesson materials</title><style>${fontFaces()}body{font-family:Andika,Arial,sans-serif;color:#201e1d;margin:20mm}h1{font-size:24px}h2{font-size:21px}.material{break-after:page}.boxes,.tiles{display:flex;gap:8mm;flex-wrap:wrap;margin:12mm 0}.boxes span{width:35mm;height:35mm;border:2px solid #201e1d}.tiles span{min-width:22mm;padding:5mm;border:2px dashed #201e1d;font-size:34px}img{height:45mm;width:55mm;object-fit:contain}.writing-lines{height:60mm;background:repeating-linear-gradient(white 0,white 14mm,#82796a 14.4mm,white 15mm)}.sort-headings,.print-cards{display:flex;gap:8mm;flex-wrap:wrap}.sort-headings span{border:2px solid #201e1d;padding:8mm;flex:1}.print-cards figure{border:2px dashed #201e1d;padding:4mm;margin:0;display:flex;flex-direction:column;font-size:24px}.teacher{break-before:page}.teacher li{margin:5mm 0}@page{size:A4;margin:15mm}</style></head><body><h1>${esc(deck.title)}</h1><p>Use these exact selected activity materials. Children respond before the teacher model. Planning budget: ${deck.manifest.timing.budgetMinutes} minutes; estimate: ${deck.manifest.timing.estimatedMinutes} minutes. ${esc(deck.manifest.timing.estimateBasis)}</p>${pages}<section class="teacher"><h1>Teacher key and preparation</h1><p>Keep this portion private. Supported participation is not a formal Cycle Check.</p><ol>${deck.manifest.slides.map(item=>`<li><strong>${esc(item.title)} · ${esc(item.target)}</strong>${item.answer ? `<p>Model: ${esc(item.answer)}</p>`:''}<p>${esc(item.teacher.model)}</p></li>`).join('')}</ol></section></body></html>`;
 }
 
-export function buildCyclePresentation(cycleId, { day = "", format = "core", startIndex = 0, sessionId = "", reviewPolicy = {}, quiet = true, speech = true, retrievalMode = "retrieval", sortMode = "auto", planningBudgetMinutes = null, timingAllowances = {}, returnHash = "#teacher/teach" } = {}) {
+export function buildCyclePresentation(cycleId, { day = "", format = "core", discussion = false, startIndex = 0, sessionId = "", reviewPolicy = {}, quiet = true, speech = true, retrievalMode = "retrieval", sortMode = "auto", planningBudgetMinutes = null, timingAllowances = {}, returnHash = "#teacher/teach" } = {}) {
   const cycle = getPresentationCycle(cycleId);
   if (!cycle) throw new Error("Unknown cycle");
   const requestedDay = normalizeDay(day);
@@ -1504,7 +1562,8 @@ export function buildCyclePresentation(cycleId, { day = "", format = "core", sta
   const formatKey = normalizeFormat(format);
   const world = presentationWorldFor(cycle);
   const dayPlan = dayKey ? presentationDayPlan(cycleId, dayKey, { format: formatKey }) : null;
-  const slides = assembleSlides(cycle, world, dayPlan);
+  const slides = assembleSlides(cycle, world, dayPlan, discussion);
+  if (discussion) timingAllowances = { responseSeconds: DISCUSSION_RESPONSE_SECONDS, ...timingAllowances };
   const slideIndex = indexSlides(slides);
   const projectedSlides = slides.map(html => html.replace(/<template data-teacher-(?:note|record)>[\s\S]*?<\/template>/g, ""));
   const initial = Number.isFinite(Number(startIndex)) ? Math.max(0, Math.min(slides.length - 1, Math.trunc(Number(startIndex)))) : 0;
@@ -1512,7 +1571,7 @@ export function buildCyclePresentation(cycleId, { day = "", format = "core", sta
   const title = dayKey ? `${baseTitle} - ${DAY_LABELS[dayKey]} - ${PRESENTATION_FORMATS.find(item => item.value === formatKey).label}` : baseTitle;
   const deckScriptUrl = assetUrl("/present/deck.js");
   const railLabel = dayKey ? `${railTitle(cycle)} · ${DAY_LABELS[dayKey]}` : railTitle(cycle);
-  const deckKey = `${cycleId}:${dayKey}:${formatKey}:${reviewPolicy.mode || "full-cumulative"}:${(reviewPolicy.graphemes || []).join(',')}:${(reviewPolicy.words || []).join(',')}:${retrievalMode}:${sortMode}`;
+  const deckKey = `${cycleId}:${dayKey}:${formatKey}:${reviewPolicy.mode || "full-cumulative"}:${(reviewPolicy.graphemes || []).join(',')}:${(reviewPolicy.words || []).join(',')}:${retrievalMode}:${sortMode}${discussion ? ":discussion" : ""}`;
   const manifest = manifestForSlides(cycle, slides, slideIndex, {
     day: dayKey, format: formatKey, reviewPolicy, deckKey, sortMode, planningBudgetMinutes, timingAllowances, dayPlan
   });

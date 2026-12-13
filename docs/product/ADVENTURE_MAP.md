@@ -86,8 +86,12 @@ Pattern, Chain, Spell and Hunt. Completed stops count toward the route.
 Extras retain their rewards. The locked check names a remaining stop.
 Previously earned stars and older four-game unlocks remain valid.
 
-A missed or supported response on the previous check can guide the next
-station and example. When the child confuses b and w, Sound Match offers
+Practice looks back over the three most recent available cycle checks.
+A difficulty on two recorded checks takes priority over a single miss.
+An independent success on that same task and target retires the suggestion.
+Picture recognition cannot clear a print or sound-to-letter difficulty.
+Supported attempts may suggest practice. Only distinct dated misses from
+verified map checks trigger a teacher follow-up with another-day guidance. When the child confuses b and w, Sound Match offers
 the pair if both have been taught and Picture Sounds prioritises a matching
 initial sound when available. The check and its stars remain separate from
 these practice opportunities. A child can choose another game at any time.
@@ -98,7 +102,8 @@ Held visits, the normal next station and Stop for now remain available.
 Home uses the same map continuation. Daily book and Arcade choices stay
 with the learner for the day while still eligible. An interrupted book
 comes first. A targeted suggestion requires confirmed printed vocabulary,
-the taught cycles and full access. When no eligible match exists Home
+the taught cycles and full access. A sound match must also appear in a
+regular word at the relevant position in an eligible decodable text. When no eligible match exists Home
 offers book choice. A completed shelf does not establish a reading level.
 
 ## Curriculum and evidence

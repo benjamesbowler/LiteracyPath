@@ -17,6 +17,7 @@ import { buildBurrowMissions, BURROW_BUILDERS_VERSION, BUILD_ISLANDS, BUILD_PART
 import { effectiveBurrowTerrain, burrowShelteredBeds, growBurrowGardens, burrowWaterCells, burrowSeedBeds, picnicCrossing } from '../../../../utils/burrowBuildersRules.js';
 import { loadBurrowSession, loadBurrowSavedWorlds, saveBurrowSession } from '../../../../utils/burrowBuildersSession.js';
 import { phonicsTargetHint } from '../../../../utils/phonicsTargetPresentation.js';
+import { phonicsPictureClue } from '../../../../utils/phonicsPicturePrompts.js';
 import { createDrumTrailVoice } from '../../../../utils/drumTrailVoice.js';
 import { loadThree, createRenderer, disposeObject, disposeRenderer, detectQualityTier, QUALITY_TIERS } from '../shared/threeShell.js';
 import { createPalFigure, animatePalFigure, createWorldTree, createGraphemeTexture, createWoodMaterial } from '../shared/physicalArcadeWorld.js';
@@ -1001,10 +1002,10 @@ export default function BurrowBuildersGame({ picnicTrip: trip = false, difficult
     <div className="burrow-builders__play" inert={Boolean(drawer)}>
     <header className="burrow-builders__hud" data-picture-prompt={!creative && !isReading}>
       {!creative && !isReading && <div className="burrow-builders__picture">
-        {imageFailed || !mission.image ? <span>Picture unavailable<br />{isSoundEnabled ? 'Tap Hear' : 'Try another kit'}</span> : <img ref={pictureRef} src={mission.image} alt={isSoundEnabled ? "Building picture. Hear its word." : "Building picture. Say its name."} onLoad={() => apiRef.current?.pictureDelivered()} onError={() => setImageFailed(true)} />}
+        {imageFailed || !mission.image ? <span>Picture unavailable</span> : <img ref={pictureRef} src={mission.image} alt={isSoundEnabled ? "Building picture. Hear its word." : "Building picture. Say its name."} onLoad={() => apiRef.current?.pictureDelivered()} onError={() => setImageFailed(true)} />}
       </div>}
       <div className="burrow-builders__cue">
-        <strong>{creative ? editMode === 'remove' ? 'Tap a piece to remove it.' : picnicTrip ? picnicCrossing(world) ? 'Your train can cross!' : 'Bridge the stream.' : millOrder || (trip==='valley' ? 'Build the watermill.' : 'Tap the island to build.') : isReading ? mission.instruction : <><span className="burrow-builders__full-cue">{isSoundEnabled ? 'Listen. ' : ''}Pick each sound.</span><span className="burrow-builders__compact-cue">Pick each sound.</span></>}</strong>
+        <strong>{creative ? editMode === 'remove' ? 'Tap a piece to remove it.' : picnicTrip ? picnicCrossing(world) ? 'Your train can cross!' : 'Bridge the stream.' : millOrder || (trip==='valley' ? 'Build the watermill.' : 'Tap the island to build.') : isReading ? mission.instruction : imageFailed || !mission.image ? phonicsPictureClue(mission.word) : <><span className="burrow-builders__full-cue">{isSoundEnabled && game.delivery !== 'unavailable' ? 'Listen. ' : ''}Pick each sound.</span><span className="burrow-builders__compact-cue">Pick each sound.</span></>}</strong>
         {!creative && !isReading && <div className="burrow-builders__slots" aria-label="Blueprint sound slots">{mission.chunks.map((_, index) => <span key={index} aria-label={`Sound slot ${index + 1}${game.chunks[index] ? `: ${game.chunks[index]}` : ': empty'}`}>{game.chunks[index] || '·'}</span>)}</div>}
         <small>{creative ? `${PART_NAMES[world.selectedPart]} · ${world.blocks.length} pieces on your island` : `${game.evidence.completions.length} of ${missions.length} kits built`}</small>
         {creative && <small className="burrow-builders__keyboard-guide"><kbd>↑←↓→</kbd> walk · <kbd>E</kbd> {editMode === 'remove' ? 'pick up' : 'place'} · <kbd>Q</kbd> turn</small>}

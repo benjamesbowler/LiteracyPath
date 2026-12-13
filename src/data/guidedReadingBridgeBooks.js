@@ -221,7 +221,7 @@ export const GUIDED_READING_BRIDGE_BOOKS = Object.freeze([
       ["Leo lifts the loose stone with both hands.", "Leo uses both hands to lift the small manageable stone from the path while Maya holds a garden bucket nearby; posture is safe, and the gate remains fully closed."],
       ["Maya sweeps the gritty path beneath the gate.", "Maya uses a child-size brush to sweep loose grit from the gate's swing path into a small pan; Leo places the stone beside the garden border, not on the path."],
       ["The gate swings open without catching now.", "Maya opens the green gate smoothly from the handle while Leo watches the clear lower rail; the swept path and relocated stone make the repair visually understandable."],
-      ["They carry the watering can into the garden.", "Resolved morning garden scene: Maya and Leo walk through the fully open gate together carrying one blue watering can between them; flowers, path, and gate details remain consistent." ]
+      ["Together they carry the watering can through the gate.", "Resolved morning garden scene: Maya and Leo walk through the fully open gate together carrying one blue watering can between them; flowers, path, and gate details remain consistent." ]
     ]
   }),
   makeBook({
@@ -241,7 +241,7 @@ export const GUIDED_READING_BRIDGE_BOOKS = Object.freeze([
     ),
     rows: [
       ["Nani makes warm chapatis for Maya's family lunch.", "Illustrated family kitchen: Nani, wearing a plain plum long-sleeved top and cream apron, cooks one round chapati on a flat tawa at the adult stove while Maya watches from the table; safe distance is clear."],
-      ["Maya stacks them inside the round steel tin.", "At the kitchen table away from heat, Maya places a stack of cooked chapatis into the lower round steel tiffin; Nani sets a covered bowl nearby and steam is gentle."],
+      ["Maya stacks the chapatis inside the round steel tin.", "At the kitchen table away from heat, Maya places a stack of cooked chapatis into the lower round steel tiffin; Nani sets a covered bowl nearby and steam is gentle."],
       ["The flat chapatis leave no room for lentils.", "Overhead view of the open tiffin: flat chapatis fill the lower tier while a small sealed lentil container cannot fit; Maya compares the spaces with a puzzled expression."],
       ["Nani folds one chapati into a neat triangle.", "Close view of Nani's hands folding a cooled round chapati once and then again into a triangle on a clean plate; Maya watches closely, with the hot stove distant."],
       ["Nani folds another, and Maya copies carefully.", "Maya folds a second cooled chapati into the same triangle beside Nani's completed one; their hands and the two shapes are clearly distinct and the table remains tidy."],

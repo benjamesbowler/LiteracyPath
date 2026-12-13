@@ -40,16 +40,39 @@ export function campaignHelpMissionId(snapshot) {
 // If the HUD covers a beacon, keep a keyboard focus stop near the HUD.
 // Pointer taps outside the physical target must still reach the world.
 export function campaignMissionMarkerPositions(missions, bounds, blocked) {
-  const padding = 38; // up to a 68px button plus clearance for its focus ring
+  const visible = missions.filter(item => item.visible);
+  const roomy = placeMissionTargets(visible, bounds, blocked, 38);
+  if (roomy.length === visible.length && roomy.every(item => !item.displaced)) return roomy;
+
+  // A Pal below a second beacon can crowd it against the objective. Give the
+  // upper target space first, then try 56px controls with a 2px gap. Never
+  // sacrifice a usable tap or change the order of keyboard navigation.
+  const topFirst = [...visible].sort((a, b) => a.y - b.y);
+  const compact = placeMissionTargets(topFirst, bounds, blocked, 29, true);
+  const byId = new Map(compact.map(item => [item.missionId, item]));
+  if (compact.length !== visible.length
+    || roomy.some(item => !item.displaced && byId.get(item.missionId)?.displaced)
+    || compact.filter(item => !item.displaced).length <= roomy.filter(item => !item.displaced).length) return roomy;
+  return visible.map(item => ({ ...byId.get(item.missionId), compact: true }));
+}
+
+function placeMissionTargets(missions, bounds, blocked, padding, compact = false) {
   const occupied = blocked.filter(box => box.right > box.left && box.bottom > box.top);
   const result = [];
-  for (const marker of missions.filter(item => item.visible)) {
+  for (const [index, marker] of missions.entries()) {
     const left = padding, right = bounds.width - padding, top = padding, bottom = bounds.height - padding;
     if (right < left || bottom < top) break;
-    const x = Math.max(left, Math.min(marker.x, right)), y = Math.max(top, Math.min(marker.y, bottom));
+    // Split the overlap between neighbouring beacons on short screens.
+    // Test centres against expanded bounds so fractional projections that
+    // touch an edge stay clear after floating-point arithmetic.
+    const next = missions[index + 1];
+    const lift = compact && next && Math.abs(next.x - marker.x) < 2 * padding
+      ? Math.max(0, padding - (next.y - marker.y) / 2) : 0;
+    const x = Math.max(left, Math.min(marker.x, right));
+    const y = Math.max(top, Math.min(marker.y - lift, bottom));
     const clear = (cx, cy) => !occupied.some(box =>
-      cx + padding > box.left && cx - padding < box.right &&
-      cy + padding > box.top && cy - padding < box.bottom);
+      cx > box.left - padding && cx < box.right + padding &&
+      cy > box.top - padding && cy < box.bottom + padding);
     let best = clear(x, y) ? { x, y } : null;
     if (!best) {
       // The nearest free point lies on an edge or a corner of an obstruction.

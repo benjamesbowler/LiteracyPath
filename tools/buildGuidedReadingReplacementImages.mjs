@@ -3,6 +3,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
+import { REPAIRED_IMAGE_REVISIONS } from "../src/data/generated/repairedImageRevisions.generated.js";
 import { GUIDED_READING_IMAGE_REVISIONS } from "../src/data/generated/guidedReadingImageRevisions.generated.js";
 import { guidedReadingReplacementImagePath } from "../src/utils/guidedReading/mediaVersion.js";
 
@@ -44,7 +45,8 @@ export async function reviewedSiblingImageDeliveries() {
   }
   const sequence = await read("source-art/guided-reading-remediation/2026-12-12/sequence-repairs.json");
   const closeReading = await read("source-art/guided-reading-remediation/2026-12-12/close-reading-repairs.json");
-  for (const {path, sha256, observation} of [...sequence, ...closeReading]) {
+  const continuity = await read("source-art/guided-reading-remediation/2026-12-13/continuity.json");
+  for (const {path, sha256, observation} of [...sequence, ...closeReading, ...continuity]) {
     if (!observation?.trim()) throw Error("Missing sequence review for " + path);
     if (path.startsWith("/guided-reading/")) images.push({path, sha256});
   }
@@ -94,13 +96,42 @@ export async function buildGuidedReadingReplacementImages({ publicRoot = path.jo
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
-  if (args.length > 1 || args.some(arg => arg !== "--check")) throw Error("Usage: buildGuidedReadingReplacementImages.mjs [--check]");
+  if (args.length > 1 || args.some(arg => !["--check", "--refresh-reviewed-revisions"].includes(arg))) throw Error("Usage: buildGuidedReadingReplacementImages.mjs [--check | --refresh-reviewed-revisions]");
   const additionalImages = await reviewedSiblingImageDeliveries();
   const expectedScope = scopeSource(additionalImages);
   if (args.includes("--check")) {
     if (await fs.readFile(scopeModule, "utf8") !== expectedScope) throw Error("Sibling immutable delivery scope is stale");
   }
-  const results = await buildGuidedReadingReplacementImages({ additionalImages, check: args.includes("--check") });
-  if (!args.includes("--check")) await fs.writeFile(scopeModule, expectedScope);
+  // Only accepted receipts can update an image revision. Verify their complete
+  // digests before writing either the revisions or the delivery manifest.
+  const revisions = { ...GUIDED_READING_IMAGE_REVISIONS };
+  if (args.includes("--refresh-reviewed-revisions")) {
+    for (const image of additionalImages) revisions[image.path] = image.sha256.slice(0, 12);
+  }
+  const results = await buildGuidedReadingReplacementImages({ additionalImages, revisions, check: args.includes("--check") });
+  if (args.includes("--refresh-reviewed-revisions")) {
+    // Installed workers may look up the same canonical page through the
+    // general image registry. Refresh only overlapping, digest-verified pages.
+    const repaired = { ...REPAIRED_IMAGE_REVISIONS };
+    for (const {path: canonical} of additionalImages) {
+      if (Object.hasOwn(repaired, canonical)) repaired[canonical] = revisions[canonical];
+    }
+    if (Object.keys(repaired).some(key => repaired[key] !== REPAIRED_IMAGE_REVISIONS[key])) {
+      await fs.writeFile(path.join(root, "src/data/generated/repairedImageRevisions.generated.js"),
+        "// Exact reviewed replacement bytes; canonical catalogue paths are unchanged.\n" +
+        "export const REPAIRED_IMAGE_REVISIONS = Object.freeze(" + JSON.stringify(repaired, null, 2) + ");\n");
+    }
+    const ordered = Object.fromEntries(Object.entries(revisions).sort(([a], [b]) => a.localeCompare(b)));
+    await fs.writeFile(path.join(root, "src/data/generated/guidedReadingImageRevisions.generated.js"),
+      "// Exact reviewed replacement bytes; canonical catalogue paths are unchanged.\n"
+      + "export const GUIDED_READING_IMAGE_REVISIONS = Object.freeze(" + JSON.stringify(ordered, null, 2) + ");\n");
+  }
+  if (args.includes("--check")) {
+    for (const {path: canonical} of additionalImages) {
+      if (Object.hasOwn(REPAIRED_IMAGE_REVISIONS, canonical) && REPAIRED_IMAGE_REVISIONS[canonical] !== revisions[canonical]) {
+        throw Error("Reader and offline revisions differ: " + canonical);
+      }
+    }
+  } else await fs.writeFile(scopeModule, expectedScope);
   console.log(`${args.includes("--check") ? "Verified" : "Prepared"} ${results.length} exact full-resolution replacement image deliveries (${results.reduce((sum, row) => sum + row.bytes, 0)} bytes).`);
 }

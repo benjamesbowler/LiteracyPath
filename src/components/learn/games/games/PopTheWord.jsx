@@ -4,7 +4,7 @@ import { ParadeEncore } from "./ValleyEncore.jsx";
 import { ArcadePracticeGame } from "./ArcadePracticeGame.jsx";
 import { CAST } from "../../../../features/soundSeekers/v3/content/cast.js";
 import { gameRandom } from "../../../../utils/gameReplay.js";
-import { hfwOptions } from "../../../../utils/recognitionPractice.js";
+import { hasSpokenFoil, hfwOptions } from "../../../../utils/recognitionPractice.js";
 import { hasRecordedSpeech, speakWord } from "../../../../utils/learnGamesAudio.js";
 import { selectFreshLearningTransfer } from "../../../../utils/learningResponseState.js";
 import { playPopSound } from "../../../../utils/audio/gameSfx.js";
@@ -53,14 +53,15 @@ export function FestivalWordStage({ scene, state, round, setRound, correct, miss
   const nativeResumeAttempted = useRef(false);
   const attempts = useRef(resume?.attempts || 0);
   const { canHear, replay, unavailable, delivered } = useRecordedPracticeCue(target, isSoundEnabled && !paused && !recovery, true, ownReplay);
-  const spokenCueAvailable = canHear && !unavailable;
+  const audioAvailable = canHear && !unavailable;
+  const spokenCueAvailable = audioAvailable && !hasSpokenFoil(target, options);
   const lessonWord = recovery?.task?.episode.question.word || target;
   const lessonPhase = recovery?.task?.episode.phase;
   const freshTurn = recovery?.task?.episode.role === "transfer" && ["answer", "receipt"].includes(lessonPhase);
   const { replay: replayLesson } = useRecordedPracticeCue(lessonWord, isSoundEnabled && !paused && Boolean(recovery), false);
   const lesson = useMemo(() => {
     const questionFor = (word, id, answers) => ({ id, formatType: "word_recognition", construct: "high_frequency_word_recognition", word, display: word,
-      hideStimulusModel: isSoundEnabled && hasRecordedSpeech(word), prompt: "Find the word.", answerOptions: answers.map(label => ({ id: label, label })) });
+      hideStimulusModel: isSoundEnabled && hasRecordedSpeech(word) && !hasSpokenFoil(word, answers), prompt: "Find the word.", answerOptions: answers.map(label => ({ id: label, label })) });
     const question = questionFor(target, `pop:${round}:${target}`, options);
     const planned = new Set(state.words.map(wordForm));
     const candidates = pool.filter(word => !planned.has(word))
@@ -101,7 +102,7 @@ export function FestivalWordStage({ scene, state, round, setRound, correct, miss
     const support = spokenCueAvailable ? delivered ? "recorded_word_cue" : "word_cue_pending" : "printed_target";
     recordFirstResponse({ ...practiceEvidence("high_frequency_word_recognition", [support]),
       game: "pop-the-word", round, target, response: word, correct: word === target,
-      audioDelivery: !spokenCueAvailable ? "unavailable" : delivered ? "delivered" : "requested" });
+      audioDelivery: !audioAvailable ? "unavailable" : delivered ? "delivered" : "requested" });
     if (word !== target) {
       solved.current = true;
       attempts.current += 1;

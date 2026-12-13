@@ -125,20 +125,20 @@ export function buildBlendMissions(difficulty = "easy") {
 
 export const GARDEN_FLOWERS = Object.freeze(GARDEN_TRANSFORMS.map(round => round.flower));
 
-export function buildGrowingGardenRounds() {
+export function buildGrowingGardenRounds(random = Math.random) {
   const alphabet = "abcdefghijklmnopqrstuvwxyz";
   // Use the same reviewed contrast in both directions, separated into two
   // passes so the reverse is not the immediately following answer.
-  const forward = shuffle(GARDEN_TRANSFORMS);
+  const forward = shuffle(GARDEN_TRANSFORMS, random);
   const reverse = forward.map(round => ({...round, sourceWord:round.word, word:round.sourceWord}));
   return [...forward, ...reverse].map((round, index) => {
-    const decoys = shuffle([...alphabet].filter(letter => !round.word.includes(letter))).slice(0, 3);
+    const decoys = shuffle([...alphabet].filter(letter => !round.word.includes(letter)), random).slice(0, 3);
     return {
       ...round,
       id: `garden-${index}-${round.sourceWord}-${round.word}`,
       targetLabel: OBJECT_LABELS[round.word] || `A ${round.word}`,
       changeIndex: [...round.sourceWord].findIndex((letter, letterIndex) => letter !== round.word[letterIndex]),
-      bank: shuffle([...new Set([...round.word, ...decoys])])
+      bank: shuffle([...new Set([...round.word, ...decoys])], random)
     };
   });
 }

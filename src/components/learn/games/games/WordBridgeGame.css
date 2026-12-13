@@ -31,13 +31,14 @@
  .lg-game-player[data-authored-art] .word-bridge-world [data-wb=world],.lg-game-player[data-authored-art] .word-bridge-world [data-wb=patience]{display:none}
  .lg-game-player[data-authored-art] .word-bridge-world [data-wb-panel=status]{top:160px!important;padding:3px 6px!important}
 }
+/* Leave the title clear even while the wider fallback font is in use. */
 @media(max-height:500px) and (min-width:701px){
- .lg-game-player[data-authored-art] .word-bridge-world [data-wb-panel=target]{top:8px!important;left:156px!important;right:230px!important;width:auto;max-width:none;transform:none}
+ .lg-game-player[data-authored-art] .word-bridge-world [data-wb-panel=target]{top:8px!important;left:clamp(184px, calc(68px + 13vw), 250px)!important;right:230px!important;width:auto;max-width:none;transform:none}
  .lg-game-player[data-authored-art] .word-bridge-world [data-wb=level]{display:none!important}
  .lg-game-player[data-authored-art] .word-bridge-world [data-wb-panel=status]{top:88px!important;left:18px!important;right:auto!important}
 }
 @media(max-height:500px) and (max-width:700px){
- .lg-game-player[data-authored-art] .word-bridge-world [data-wb-panel=target]{top:8px!important;left:132px!important;right:200px!important;width:auto;max-width:none;transform:none;gap:4px!important;padding:3px 4px!important}
+ .lg-game-player[data-authored-art] .word-bridge-world [data-wb-panel=target]{top:8px!important;left:136px!important;right:200px!important;width:auto;max-width:none;transform:none;gap:4px!important;padding:3px 4px!important}
  .lg-game-player[data-authored-art] .word-bridge-world [data-wb=target]{gap:4px!important}
  .lg-game-player[data-authored-art] .word-bridge-world [data-wb=target]>div{width:28px!important;font-size:1rem!important}
  .lg-game-player[data-authored-art] .word-bridge-world [data-wb-panel=status]{top:80px!important;left:8px!important;right:auto!important}

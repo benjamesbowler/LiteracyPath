@@ -1,23 +1,29 @@
 import { useState } from 'react';
 import { CAST, HEROES } from '../../../../features/soundSeekers/v3/content/cast.js';
-import { getChildWordAsset } from '../../../../data/childAssets.js';
+import { phonicsPicture, phonicsPictureClue } from '../../../../utils/phonicsPicturePrompts.js';
 import { hasRecordedSpeech, speak } from '../../../../utils/learnGamesAudio.js';
 import { phonicsTargetHint } from '../../../../utils/phonicsTargetPresentation.js';
 import './phonics-play.css';
 
 
-export function WordPicture({ word, label, className = '', secret = false, answerNeutral = false }) {
-  const asset = getChildWordAsset(word);
+export function WordPicture({ word, label, className = '', secret = false, answerNeutral = false, onMissing }) {
+  const asset = phonicsPicture(word);
+  const clue = answerNeutral && (phonicsPictureClue(word) || 'Turn on sound for a clue.');
   const [failed, setFailed] = useState([]);
-  const src = [asset?.image, asset?.fallbackImage].find(candidate => candidate && !failed.includes(candidate));
-  if (!src) return secret ? null : <span className={`pp-picture-fallback ${className}`}>{answerNeutral ? 'Picture unavailable. Tap Hear.' : word}</span>;
-  return <img className={`pp-word-picture ${className}`} src={src} alt={secret ? '' : answerNeutral ? 'Word picture. Tap Hear for its name.' : label || asset.alt || word} draggable="false" onError={() => setFailed(previous => [...new Set([...previous, src])])} />;
+  const [src, backup] = [...new Set([asset?.image, asset?.fallbackImage])].filter(candidate => candidate && !failed.includes(candidate));
+  if (!src) return secret ? null : <span className={`pp-picture-fallback ${className}`}>{clue || word}</span>;
+  return <img className={`pp-word-picture ${className}`} src={src} alt={secret ? '' : clue || label || asset?.alt || word} draggable="false" onError={() => {
+    setFailed(previous => [...new Set([...previous, src])]);
+    if (!backup) onMissing?.();
+  }} />;
 }
 
 export function PlayHero({ difficulty = 'easy', className = '', style }) {
   const land = difficulty === 'hard' ? 'moonwood' : difficulty === 'medium' ? 'dino' : 'meadow';
   const hero = CAST[HEROES.find(item => item.land === land).id];
-  return <img className={`pp-hero ${className}`} src={hero.heroSprite} alt={hero.name} style={style} draggable="false" />;
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  return <img className={`pp-hero ${className}`} src={hero.heroSprite} alt={hero.name} style={style} draggable="false" onError={() => setFailed(true)} />;
 }
 
 export function PhonicsPlayScene({ mode, children, prompt, cue, isSoundEnabled, progress, total, discovered = [], paused = false, className = '', tools, onReplay, canHearCue }) {
