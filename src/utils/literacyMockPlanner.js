@@ -39,7 +39,22 @@ export function shuffleLiteracyMock(values, seed) {
 
 export function mockChoices(item, seed) {
   if (item.format === 'select_text') return [...item.choices];
-  return shuffleLiteracyMock(item.choices, `${seed}:${item.id}:choices`);
+  const key = `${seed}:${item.id}:choices`;
+  let choices = shuffleLiteracyMock(item.choices, key);
+  if (item.format !== 'order' || item.tutorialOnly || choices.length < 2 || item.answer?.length !== choices.length) return choices;
+
+  // The speakers follow the tile order. Reject only a complete worked answer,
+  // keeping every other seeded layout stable on replay and resume.
+  const solved = () => choices.every((choice, index) => choice.id === item.answer[index]);
+  for (let retry = 1; retry <= 8 && solved(); retry++) {
+    choices = shuffleLiteracyMock(item.choices, `${key}:retry:${retry}`);
+  }
+  if (solved()) {
+    // Bound rejection even for small sets by exchanging two distinct tiles.
+    const other = 1 + Math.floor(randomFor(`${key}:swap`)() * (choices.length - 1));
+    [choices[0], choices[other]] = [choices[other], choices[0]];
+  }
+  return choices;
 }
 
 const stimulus = item => item.stimulusKey || item.id;

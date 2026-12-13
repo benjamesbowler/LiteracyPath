@@ -249,7 +249,11 @@ export function literacyEvidenceConditions(response = {}) {
   const audio = mode === "listening" || mode === "audio" || access === "audio_only";
   const textAndAudio = access === "text_and_audio" || snapshot.evidenceModality === 'audio+text' || snapshot.oralLanguageAccess === true || snapshot.passageAudioUsed === true
     || (Boolean(snapshot.passage) && snapshot.displayPassageDuringResponse === true && audio);
-  const modality = textAndAudio ? "Text and audio" : audio ? "Audio" : snapshot.passage ? "Printed text" : mode || "Access mode not recorded";
+  // A hidden sentence may be the recorded context for a dictated word.
+  // Keeping its transcript in the snapshot does not make it printed evidence.
+  const spokenPassage = snapshot.displayPassageDuringResponse === false
+    && snapshot.requiredAudioCues?.some(cue => cue.role === 'passage');
+  const modality = spokenPassage ? "Audio" : textAndAudio ? "Text and audio" : audio ? "Audio" : snapshot.passage ? "Printed text" : mode || "Access mode not recorded";
   const choiceNarration = choiceNarrationCondition(snapshot, response);
   return {
     construct: snapshot.constructClaim || response.constructClaim || response.skillId || "Construct not recorded",

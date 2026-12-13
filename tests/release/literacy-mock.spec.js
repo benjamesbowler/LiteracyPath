@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { STUDENT_MINIMUM_TARGET_PX } from '../../src/policy/studentDeviceMatrix.js';
+import { fillMockQuestion } from './support/mockAnswer.js';
+import { LITERACY_MOCK_RUNTIME_V18 } from '../../src/data/generated/literacyMockRuntimeV18.generated.js';
 
 const url = '/tests/fixtures/literacy-mock.html';
 test.describe.configure({ timeout: 60000 });
@@ -54,6 +56,8 @@ async function chooseAnswer(page, current = null) {
       await byId(current.answer[i]).click();
       await page.getByRole('button', { name: new RegExp(`^Space ${i + 1} for`) }).click();
     }
+  } else if (current.alphabetSpelling) {
+    await page.getByRole('textbox', { name:'Your spelling' }).fill(current.answer);
   } else if (current.format === 'build_word') {
     function compose(text, choices) {
       if (!text) return [];
@@ -250,6 +254,125 @@ test('teacher start, sound check, pause and resume preserve the current selectio
   expect(await page.locator('[aria-pressed="true"]').allTextContents()).toEqual(selected);
   await next(page);
   await expect.poll(async () => (await server(page)).run.responses.length).toBe(1);
+});
+
+test('V18 practice recovers, teaches real spelling controls and keeps its five attempts outside a full adaptive sitting', async ({ page }, info) => {
+  test.setTimeout(240000);
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await simulatedAudio(page);
+  const options = '&version=literacy-mock-v18&count=15&policy=continuous-v1&warmup=1';
+  await open(page, options + '&mode=teacher');
+  await openPreparation(page);
+  await page.getByRole('combobox', { name: 'Questions', exact: true }).selectOption('15');
+  await page.getByRole('button', { name: 'Prepare for 2 students' }).click();
+  await page.getByRole('button', { name: 'Start assessment', exact: true }).click();
+  await expect.poll(async () => (await server(page)).session.mock.state).toBe('running');
+  expect((await server(page)).calls.some(call => call.name === 'teacher_prepare_literacy_mock_session_v18')).toBe(true);
+  await open(page, options);
+  await page.getByRole('button', { name:'Circle', exact:true }).click();
+  await page.getByRole('button', { name:'Check my sound' }).click();
+  await next(page);
+  const tutorials = await page.evaluate(() => window.__literacyMock.tutorials());
+  for (const [index, example] of tutorials.entries()) {
+    await expect(page.locator('[data-child-progress]')).toHaveText(`Button practice ${index + 1} of 5`);
+    if (example.format === 'build_word') {
+      const input = page.getByRole('textbox', { name:'Your spelling' });
+      const keys = page.getByRole('group', { name:'Alphabet' });
+      await expect(keys.getByRole('button')).toHaveCount(26);
+      await input.fill('cap');
+      await next(page);
+      await expect(page.getByText(/try the buttons again/)).toBeVisible();
+      await page.getByRole('button', { name:'Erase a letter' }).click();
+      await keys.getByRole('button', { name:'t', exact:true }).click();
+      await expect(input).toHaveValue('cat');
+      await expect(page.getByText(/try the buttons again/)).toHaveCount(0);
+      const sizes = await keys.getByRole('button').evaluateAll(buttons => buttons.map(b => b.getBoundingClientRect().width));
+      expect(Math.min(...sizes)).toBeGreaterThanOrEqual(44);
+      await page.screenshot({ path:info.outputPath('spelling-practice.png') });
+    } else {
+      if (example.format === 'multi_select') {
+        await page.locator('.literacy-mock-choice img').first().dispatchEvent('error');
+        await expect(page.getByText('Go to another question')).toHaveCount(0);
+        await page.getByRole('button', { name:'Try the example again' }).click();
+      }
+      await chooseAnswer(page, example);
+    }
+    expect((await server(page)).run).toBeNull();
+    await next(page, 30000);
+  }
+  const outcomes = [];
+  for (let i = 0; i < 15; i++) {
+    await expect(page.getByRole('region', { name:`Question ${i + 1}`, exact:true })).toBeVisible({ timeout:30000 });
+    const current = await item(page);
+    const correct = i % 4 !== 2;
+    const seed = (await server(page)).run.plan.seed;
+    await fillMockQuestion(page, current, seed, correct);
+    await next(page, 30000);
+    outcomes.push(correct);
+    await expect.poll(async () => (await server(page)).run.responses.length).toBe(i + 1);
+    if (i === 5) await page.reload();
+  }
+  await expect(page.getByText('All done. Thank you!')).toBeVisible();
+  const { run } = await server(page);
+  expect(run.responses.map(row => row.isCorrect)).toEqual(outcomes);
+  expect(new Set(run.responses.map(row => row.domainId)).size).toBe(8);
+  expect(run.mediaFailures).toHaveLength(0);
+});
+
+test('V18 optional spelling practice returns to the saved draft without answering', async ({page}) => {
+  await simulatedAudio(page);
+  const word = LITERACY_MOCK_RUNTIME_V18.find(q => q.alphabetSpelling && q.answer !== 'cat');
+  await open(page, `&version=literacy-mock-v18&policy=continuous-v1&count=15&presented=1&item=${encodeURIComponent(word.id)}`);
+  const input = page.getByRole('textbox', { name:'Your spelling' });
+  await input.fill('fox');
+  await page.getByRole('button', { name:'Practice the buttons' }).click();
+  await expect(page.getByLabel('Worked example')).toContainText('cat');
+  await expect(input).toHaveValue('');
+  await input.fill('ca');
+  await page.getByRole('button', { name:'Back to my question' }).click();
+  await expect(input).toHaveValue('fox');
+  expect((await server(page)).run.responses).toHaveLength(0);
+});
+
+test('V18 phone spelling keeps the typed word visible at the last letter', async ({page}, info) => {
+  await simulatedAudio(page);
+  await page.setViewportSize({ width:320, height:568 });
+  const word = LITERACY_MOCK_RUNTIME_V18.find(q => q.alphabetSpelling && q.image && q.answer !== 'disk');
+  await open(page, `&mode=format&version=literacy-mock-v18&item=${encodeURIComponent(word.id)}`);
+  const input = page.getByRole('textbox', { name:'Your spelling' });
+  const keys = page.getByRole('group', { name:'Alphabet' });
+  await page.locator('.literacy-mock-question').evaluate(el => { el.scrollTop = el.scrollHeight; });
+  await keys.getByRole('button', { name:'z', exact:true }).click();
+  await expect(input).toHaveValue('z');
+  await expect(input).toBeInViewport({ ratio:1 });
+  await expect(page.getByRole('button', { name:'Erase a letter' })).toBeInViewport({ ratio:1 });
+  await expect.poll(() => keys.evaluate(group => [...group.children].every(button => {
+    const box = button.getBoundingClientRect();
+    return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === button;
+  }))).toBe(true);
+  await page.screenshot({ path:info.outputPath('phone-spelling.png') });
+  await keys.getByRole('button', { name:'a', exact:true }).click();
+  await expect(input).toHaveValue('za');
+});
+
+test('V18 printed lines stay intact even on the smallest phone', async ({page}, info) => {
+  test.setTimeout(180000);
+  await simulatedAudio(page);
+  await page.setViewportSize({ width:320, height:568 });
+  const passages = LITERACY_MOCK_RUNTIME_V18.filter(q => q.domainId === 'print' && q.passage.includes('\n'));
+  expect(passages).toHaveLength(27);
+  for (const q of passages) {
+    await open(page, `&mode=format&version=literacy-mock-v18&item=${encodeURIComponent(q.id)}`);
+    const lines = page.locator('.literacy-mock-print-lines');
+    await expect(lines).toHaveText(q.passage);
+    const measured = await lines.evaluate(container => {
+      const text = container.querySelector('p');
+      return { rows:Math.round(text.offsetHeight / parseFloat(getComputedStyle(text).lineHeight)),
+        fits:container.scrollWidth <= container.clientWidth && container.scrollHeight <= container.clientHeight };
+    });
+    expect(measured, q.id).toEqual({ rows:q.passage.split('\n').length, fits:true });
+    if (q.id.includes('flowerpot')) await page.screenshot({ path:info.outputPath('print-lines.png') });
+  }
 });
 
 test('a lost answer receipt survives reload and retries exactly once without duplicating evidence', async ({ page }) => {
@@ -1403,6 +1526,7 @@ test('an older pending V14 preparation resumes through its original service afte
 });
 
 for (const scenario of [
+  { name: 'V18', query: '&version=literacy-mock-v18', rpc: 'teacher_prepare_literacy_mock_session_v18', copy: 'After three independent misses on the same task at the same step' },
   { name: 'V17', query: '&version=literacy-mock-v17', rpc: 'teacher_prepare_literacy_mock_session_v17', copy: 'After two independent misses in an area' },
   { name: 'V16', query: '&version=literacy-mock-v16', rpc: 'teacher_prepare_literacy_mock_session_v16', copy: 'The test starts at Starter and adjusts gradually' },
   { name: 'V15', query: '&version=literacy-mock-v15', rpc: 'teacher_prepare_literacy_mock_session_v15', copy: 'The test starts at Starter and adjusts across areas' },
@@ -1410,6 +1534,7 @@ for (const scenario of [
   { name: 'a transport failure', query: '&availability=network', rpc: null, copy: 'Test availability could not be checked.' }
 ]) test(`mock preparation shows the actual route for ${scenario.name}`, async ({ page }) => {
   await open(page, `&mode=teacher${scenario.query}`);
+  await openPreparation(page);
   await page.getByLabel('Questions', { exact: true }).selectOption('15');
   await expect(page.getByText('Expect one or two First steps questions per area.', { exact: false })).toHaveCount(0);
   await page.getByRole('button', { name: 'Prepare for 2 students', exact: true }).click();
@@ -1420,7 +1545,7 @@ for (const scenario of [
 });
 
 
-for (const version of ['v14', 'v16', 'v17']) test(`${version} timed pupil chooses the same adaptive items after losing its cached reserve and reloading`, async ({page}) => {
+for (const version of ['v14', 'v16', 'v17', 'v18']) test(`${version} timed pupil chooses the same adaptive items after losing its cached reserve and reloading`, async ({page}) => {
   test.setTimeout(120000);
   const { loadLiteracyMockRuntimeBank } = await import('../../src/data/literacyMockRuntimeBank.js');
   const contentVersion = `literacy-mock-${version}`;

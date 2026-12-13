@@ -1,6 +1,6 @@
 import { allocateIndependentItems, shuffleLiteracyMock } from './literacyMockPlanner.js';
 import { buildLiteracyExposureIndex, getLiteracyExposure, canonicalLiteracyIdentity, isEligibleLiteracyResponse } from './literacyEvidence.js';
-import { isLiteracyItemEligible } from '../policy/literacyItemEligibility.js';
+import { isLiteracyItemEligible, literacyMockReviewIssue } from '../policy/literacyItemEligibility.js';
 import { LITERACY_MOCK_AREA_MAX, LITERACY_MOCK_AREA_ORDER } from '../policy/literacyMockAdaptivePolicy.js';
 import { literacyMockBoundaryState, literacyMockBoundarySchedule, literacyMockBoundaryLimits,
   literacyMockBoundaryPlaceholderBand, literacyMockFirstPossibleOrdinal } from '../policy/literacyMockBoundaryPolicy.js';
@@ -31,8 +31,15 @@ function usable(bank, failures = [], routingPolicy) {
   const tutorials = new Set(bank.filter(item => item.tutorialOnly).map(item => item.stimulusKey));
   const failed = blocked(failures);
   const continuous = continuousRouting(contentVersion, routingPolicy);
+  // Only the editions offered for new sittings use this selection review.
+  // Earlier plans need their original pools to reconstruct a retake offline.
+  const reviewNewItems = contentVersion === LITERACY_MOCK_REVIEWED_VERSION
+    || contentVersion === LITERACY_MOCK_PACED_VERSION || usesAreaPacing(contentVersion);
   return bank.filter(item => item.contentVersion === contentVersion && item.mediaReady !== false
     && !(continuous && continuousExclusions.has(item.id))
+    // The paper-kite story never says Pia flew the kite. Its first-event
+    // key remains valid, but new plans should use four real events.
+    && !(reviewNewItems && (item.id === 'mock.v14.read.paper-kite' || literacyMockReviewIssue(item)))
     && !item.tutorialOnly && !tutorials.has(item.stimulusKey) && isLiteracyItemEligible(item)
     && item.adaptiveMixedEligible === true && item.adaptiveDemand?.operation
     && item.adaptiveAreaVersion === literacyMockBoundaryLimits(contentVersion).areaVersion
@@ -155,7 +162,8 @@ function balancedOfflinePool(candidates, plan, byId, limit, version, routingPoli
   if (usesPairedLiteracyMockRouting(version)) {
     // Media reuse alone would discard less common interactions. Keep a fresh
     // representative of each response format at each reachable area/demand.
-    const key = item => JSON.stringify([item.domainId, band(item), item.format]);
+    const key = item => JSON.stringify([item.domainId, band(item), item.format,
+      usesAreaPacing(version) && starterComparison(item)]);
     const held = new Set(reserved.map(key));
     const reachable = new Set(reserved.map(item => JSON.stringify([item.domainId, band(item)])));
     for (const item of shuffleLiteracyMock(candidates, `${plan.seed}:formats`)) {
@@ -180,6 +188,10 @@ function balancedOfflinePool(candidates, plan, byId, limit, version, routingPoli
     if (alternative && (!known.length || known.every(item => overlap(item) > overlap(alternative)))) keep([alternative]);
   }
   return reserved.map(item => item.id);
+}
+
+function starterComparison(item) {
+  return item?.adaptiveDemand?.operation === 'relate_word_meanings' && item.level === 1 && item.format === 'choice';
 }
 
 function allocateBoundarySlots(slots, candidates, seed, continuous) {
@@ -268,6 +280,14 @@ export function adaptLiteracyMockBoundaryPlan(bank, plan, responses = [], failur
     for (const item of candidates) repeatedFoils.set(item.id, foilLabels(item).filter(label => recentFoils.has(label)).length);
   }
   const taughtLessonCount = frozen.filter(isLesson).length;
+  // The same vocabulary band contains spoken comparisons, picture sorts
+  // and three simultaneous silent reading matches. Format variety alone
+  // must not promote a picture sort into a harder printed word comparison.
+  const preferStarterWords = usesAreaPacing(version) && !responses.some(row => {
+    const task = byId.get(row.questionId);
+    return task.adaptiveDemand?.operation === 'relate_word_meanings' && row.isCorrect
+      && (!row.classification || row.classification === 'independent') && isEligibleLiteracyResponse(row);
+  });
   const domainOrdinals = {};
   const slots = [];
   for (let index = 0; index < schedule.length; index++) {
@@ -285,8 +305,10 @@ export function adaptLiteracyMockBoundaryPlan(bank, plan, responses = [], failur
     // Share the story-shape allowance across listening and print. An exact
     // band with only lesson items left can still serve an independent task.
     const preferVariety = usesAreaPacing(version) && taughtLessonCount >= 2;
+    const firstComparison = preferStarterWords && domain === 'vocabulary' && demand === 2;
     pool.sort((left, right) =>
       (preferVariety ? Number(isLesson(left)) - Number(isLesson(right)) : 0)
+      || (firstComparison ? left.level - right.level || Number(left.format === 'match') - Number(right.format === 'match') : 0)
       || (formatCounts.get(left.format) || 0) - (formatCounts.get(right.format) || 0)
       || (counts.get(left.skillId) || 0) - (counts.get(right.skillId) || 0)
       || (repeatedFoils.get(left.id) || 0) - (repeatedFoils.get(right.id) || 0)

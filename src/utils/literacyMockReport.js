@@ -5,7 +5,7 @@ import { LITERACY_DOMAINS, LITERACY_CORE_SKILLS } from "../policy/literacyPracti
 import { LITERACY_EXTENSION_SKILLS } from "../data/literacyPracticeExtensions.js";
 import { evaluateEvidenceSufficiency, REPORTING_BIBLE_POLICY } from "../policy/reportingBible.js";
 import { literacyMockFocus, literacyMockTaskKey } from './literacyMockConditions.js';
-import { literacyItemQualityIssue } from '../policy/literacyItemEligibility.js';
+import { literacyItemQualityIssue, literacyMockReviewIssue } from '../policy/literacyItemEligibility.js';
 import { LITERACY_MOCK_V12_COMPETING_TENSE_IMAGES, LITERACY_MOCK_V13_WITHDRAWN } from '../data/literacyMockV13.js';
 
 export const LITERACY_MOCK_REPORT_AREAS = Object.freeze([
@@ -29,7 +29,13 @@ const administrationKey = response => JSON.stringify([
   response.administration || response.itemSnapshot?.administration || null,
   windowMode(response.sourceWindowMode), durationSeconds(response.sourceDurationSeconds), extensionCount(response.sourceTimeExtensionCount),
 ]);
-const comparableKey = response => JSON.stringify([literacyMockTaskKey(response), Number(response.level), response.itemSnapshot?.adaptiveAreaBand ?? null, administrationKey(response)]);
+// A single construct can ask for a main idea or for two details supporting it.
+// Only pool evidence for the same operation and way of answering.
+const comparableKey = response => JSON.stringify([
+  literacyMockTaskKey(response), Number(response.level), response.itemSnapshot?.adaptiveAreaBand ?? null,
+  response.itemSnapshot?.adaptiveDemand?.operation ?? null, response.itemSnapshot?.format ?? null,
+  administrationKey(response),
+]);
 
 export function literacyMockReportConditions(response) {
   const conditions = literacyEvidenceConditions(response);
@@ -39,7 +45,8 @@ export function literacyMockReportConditions(response) {
   const duration = seconds ? `${seconds / 60}-minute initial ${mode === 'timed_sample' ? 'limit' : 'break window'}` : 'initial duration not recorded';
   const extensionLabel = extensions === null ? 'Time extensions not recorded'
     : extensions === 0 ? 'No time extensions' : `${extensions} time ${extensions === 1 ? 'extension' : 'extensions'} recorded`;
-  return { ...conditions, administration: mode === 'timed_sample' ? `Timed sample · ${duration} · ${extensionLabel}`
+  return { ...conditions, operation: response.itemSnapshot?.adaptiveDemand?.operation, format: response.itemSnapshot?.format,
+    administration: mode === 'timed_sample' ? `Timed sample · ${duration} · ${extensionLabel}`
     : mode === 'untimed' ? 'Teacher-led assessment · No time limit' : mode === 'pause_at_window_end' ? `Teacher-resumable rehearsal · ${duration} · ${extensionLabel}` : `${conditions.administration} · Window behavior not recorded` };
 }
 
@@ -69,7 +76,10 @@ export function literacyMockAnswerText(value) {
 }
 
 export function literacyMockResponseText(value, snapshot = {}) {
-  const choices = new Map((snapshot.choices || []).map(choice => [choice.id, choice.label]));
+  // Use the pupil's passage order. Several tokens can spell the same word.
+  const words = snapshot.format === 'select_text';
+  const options = words ? [...(snapshot.choices || [])].sort((a, b) => a.tokenIndex - b.tokenIndex) : snapshot.choices || [];
+  const choices = new Map(options.map((choice, index) => [choice.id, words ? `${choice.label} (word ${index + 1})` : choice.label]));
   const resolve = answer => literacyMockAnswerText(choices.get(answer) ?? answer);
   if (Array.isArray(value)) {
     if (snapshot.format === "match") return value.map((answer, index) => `${literacyMockAnswerText(snapshot.matchTargets?.[index]?.label)} → ${resolve(answer)}`).join("; ");
@@ -79,7 +89,7 @@ export function literacyMockResponseText(value, snapshot = {}) {
 }
 
 function reportContentIssue(value, version) {
-  const existing = literacyItemQualityIssue(value);
+  const existing = literacyItemQualityIssue(value) || literacyMockReviewIssue(value);
   if (existing || (value.itemSnapshot?.contentVersion || version) !== 'literacy-mock-v12') return existing;
   const id = value.questionId;
   if (Object.hasOwn(LITERACY_MOCK_V12_COMPETING_TENSE_IMAGES, id)) {

@@ -4,6 +4,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 import { buildLiteracyMockReport } from '../../src/utils/literacyMockReport.js';
+import { loadLiteracyMockRuntimeBank } from '../../src/data/literacyMockRuntimeBank.js';
 import { LITERACY_MOCK_DEMAND_LADDERS } from '../../src/policy/literacyMockDemandV6.js';
 
 let vite, LiteracyMockReport;
@@ -46,6 +47,30 @@ test('a missing independent sample stays unmeasured while helped answers remain 
   assert.doesNotMatch(html,/0 of 0 independent answers correct/);
   assert.doesNotMatch(html,/Tasks sampled \(/);
   assert.match(html,/Skills without a recorded question in this sitting/);
+});
+
+test('V18 class and pupil headings identify each task, and word answers show their positions', async () => {
+  const version = 'literacy-mock-v18';
+  const bank = await loadLiteracyMockRuntimeBank({ contentVersion: version, mixed: true });
+  const rows = [
+    ['mock.v4.comprehension.main_idea.mostly_about_info.l2.roots.v11', 'c1'],
+    ['mock.v8.comprehension.reading.main_idea.lunchbox.b4.v11', ['c1', 'c2']],
+    ['literacy.punctuation.sentence-fix-hard-2.v11', 'w1'],
+    ['literacy.punctuation.sentence-fix-hard-11.v11', 'c1'],
+  ].map(([id, selected]) => {
+    const q = bank.find(item => item.id === id);
+    return response(id, { skillId: q.skillId, domainId: q.domainId, level: q.level,
+      serverReceivedAt: '2026-10-16T12:00:00Z', isCorrect: false, selected, itemSnapshot: q.itemSnapshot });
+  });
+  const classHtml = renderToStaticMarkup(React.createElement(LiteracyMockReport, { report: report(rows, version) }));
+  const pupilHtml = render(rows, version);
+  for (const task of ['Choose the main idea', 'Choose two supporting details', 'Select a word in the text', 'Choose one answer']) {
+    assert.ok(classHtml.includes(' · ' + task + ' <span>'), task);
+    assert.ok(pupilHtml.includes(' · ' + task + '</h4>'), task);
+  }
+  for (const html of [classHtml, pupilHtml]) {
+    assert.ok(html.includes('Response:</strong> the (word 2) · <strong>Expected:</strong> the (word 9)'));
+  }
 });
 
 test('V9 reports the observed boundary counts and keeps higher unsampled demands missing',()=>{

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { isEligibleLiteracyResponse, buildLiteracyExposureIndex, getLiteracyExposure, recordLiteracyExposures, readLiteracyExposures, literacyEvidenceConditions, literacyExposureIdentities } from "../../src/utils/literacyEvidence.js";
 import { loadLiteracyMockBank } from '../../src/data/literacyMockBank.js';
+import { loadLiteracyMockRuntimeBank } from '../../src/data/literacyMockRuntimeBank.js';
 import { literacyMockTaskKey } from '../../src/utils/literacyMockConditions.js';
 
 test("public and mock routing exclude the same helped, familiar, invalid and incomplete responses", () => {
@@ -142,6 +143,17 @@ test("report conditions distinguish text and audio from print-only and listening
   assert.equal(literacyEvidenceConditions({ itemSnapshot: { passage: "Text", passageAccess: "text_and_audio" } }).modality, "Text and audio");
   assert.equal(literacyEvidenceConditions({ itemSnapshot: { passage: "Text", passageAccess: "text_only" } }).modality, "Printed text");
   assert.equal(literacyEvidenceConditions({ itemSnapshot: { modality: "listening" } }).modality, "Audio");
+});
+
+test("spoken context for spelling is not reported as a printed passage", async () => {
+  const bank = await loadLiteracyMockRuntimeBank({ contentVersion: 'literacy-mock-v18', mixed: true });
+  const items = bank.filter(q => q.adaptiveMixedEligible && q.format === 'build_word' && q.passage
+    && q.displayPassageDuringResponse === false && q.requiredAudioCues.some(cue => cue.role === 'passage'));
+  assert.ok(items.some(q => q.id === 'mock.v9.phonics.build.b4.plane'));
+  assert.ok(items.some(q => q.id === 'mock.capacity.foundation.cluster-build.short_u.audio-print.plum'));
+  for (const q of items) {
+    assert.equal(literacyEvidenceConditions({ itemSnapshot: q.itemSnapshot }).modality, 'Audio', q.id);
+  }
 });
 
 test("oral writing access keeps its authored construct without calling it comprehension", () => {

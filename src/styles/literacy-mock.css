@@ -79,6 +79,12 @@
 .literacy-mock-reading-text .literacy-mock-passage,
 .literacy-mock-passage-measure { margin:0; max-width:none; font:24px/1.45 Arial,sans-serif; white-space:pre-line; overflow-wrap:break-word; }
 .literacy-mock-passage-measure { position:absolute; top:0; left:0; width:100%; visibility:hidden; pointer-events:none; }
+/* In print tracking, the line break itself is assessed. Keep all authored
+   lines together and fit their type to the passage, including on phones. */
+.literacy-mock-print-lines { container-type:inline-size; overflow:auto; }
+.literacy-mock-print-lines .literacy-mock-passage {
+  white-space:pre; overflow-wrap:normal; font-size:clamp(16px, 6.5cqi, 24px);
+}
 .literacy-mock-passage-parts { display:flex; align-items:center; justify-content:space-between; flex:0 0 52px; gap:8px; margin-top:8px; font-size:14px; }
 .literacy-mock-passage-parts button { min-height:44px; padding:8px 10px; border:1px solid #377697; border-radius:8px; background:white; color:#244961; }
 @media (min-width:701px) and (min-height:560px) {
@@ -264,10 +270,13 @@
 }
 .literacy-mock-drag-preview .literacy-mock-art { width:64px; height:64px; }
 
-.literacy-mock .has-alphabet { display:flex; flex-direction:column; align-items:stretch; }
+.literacy-mock .has-alphabet:not(.is-demonstration) { display:flex; flex-direction:column; align-items:stretch; }
+@media (min-width:701px) and (min-height:560px) {
+  .literacy-mock .has-alphabet.is-demonstration { grid-template-columns:minmax(150px, 1fr) minmax(0, 3fr); align-items:stretch; }
+}
 .literacy-mock .has-alphabet .literacy-mock-stimulus { align-self:center; }
 .literacy-mock-spelling {
-  position:relative; border:1px solid #d5d9dc; background:white;
+  position:relative; border:1px solid #d5d9dc; background:white; container-type:inline-size;
 }
 .literacy-mock-spelling label {
   display:flex; flex-wrap:wrap; align-items:center; gap:12px;
@@ -291,8 +300,25 @@
   background:white; color:#234b65; border:1px solid #7897a4; margin:4px 6px 4px auto;
 }
 .literacy-mock-backspace svg { width:26px; height:26px; }
-@media(max-width:700px) { .literacy-mock-alphabet { grid-template-columns:repeat(7,minmax(0,1fr)); } }
-@media(max-width:375px) { .literacy-mock-alphabet { grid-template-columns:repeat(6,minmax(0,1fr)); } }
+@container (width < 608px) {
+  .literacy-mock-alphabet { grid-template-columns:repeat(auto-fit,minmax(44px,1fr)); }
+}
+/* Keep the child's word and erase button in view while reaching the last
+   row on a phone. Leave space above focused keys for that sticky row. */
+@media (max-width:700px), (max-height:559px) {
+  .has-alphabet > .literacy-mock-access { min-height:0; margin:0; }
+  .literacy-mock-spelling { display:grid; grid-template-columns:minmax(0,1fr) 56px; }
+  .literacy-mock-spelling label {
+    position:sticky; top:0; z-index:1; background:white;
+    flex-wrap:nowrap; padding:4px 6px; gap:6px;
+  }
+  .literacy-mock-spelling input { flex:1; min-width:0; font-size:24px; }
+  .literacy-mock .literacy-mock-backspace {
+    grid-area:1/2; position:sticky; top:4px; z-index:1; margin:4px; padding:0; height:48px;
+  }
+  .literacy-mock-alphabet { grid-column:1/-1; grid-row:2; padding-block:4px; }
+  .literacy-mock .literacy-mock-alphabet button { min-height:44px; scroll-margin-top:58px; }
+}
 
 /* The projected test owns the viewport and focus even inside the teacher shell. */
 .literacy-mock-class-screen[open] {

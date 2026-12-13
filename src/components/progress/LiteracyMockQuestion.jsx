@@ -10,7 +10,7 @@ import { AssessmentTextFeature } from '../assessment/AssessmentTextFeature.jsx';
 import { LiteracyMockPassage } from './LiteracyMockPassage.jsx';
 import { literacyMockNarrationCues, literacyMockLetterReference, literacyMockReadingInstructionPath } from '../../utils/literacyMockNarration.js';
 
-export function LiteracyMockQuestion({ item, seed, index, total, studentName, studentId, disabled = false, onSubmit, demonstration = false, demonstrationMessage = '', exposure = {}, onPresented, onHelpRequest, helpRequest, helpPending = false, onMechanicReminder, legacyHelpEnabled = false, blockPendingHelp = false, resolveMedia, persistDraft = true, includeLayoutInstruction = true }) {
+export function LiteracyMockQuestion({ item, seed, index, total, studentName, studentId, disabled = false, onSubmit, demonstration = false, demonstrationMessage = '', onRetryExample, onCloseExample, exposure = {}, onPresented, onHelpRequest, helpRequest, helpPending = false, onMechanicReminder, legacyHelpEnabled = false, blockPendingHelp = false, resolveMedia, persistDraft = true, includeLayoutInstruction = true }) {
   const question = useRef(null);
   useEffect(() => { question.current?.focus({ preventScroll: true }); }, [item.id]);
   const choices = useMemo(() => mockChoices(item, seed), [item, seed]);
@@ -33,6 +33,7 @@ export function LiteracyMockQuestion({ item, seed, index, total, studentName, st
   const [recordPresentation] = useState(() => onPresented);
   useEffect(() => { recordPresentation?.(); }, [recordPresentation]);
   const [selection, setSelection] = useState(draft.selection);
+  const [checkedExample, setCheckedExample] = useState(null);
   // Preserve any already-recorded legacy help flag. V3 assistance is resolved
   // by the teacher and overlaid by the server, never inferred from a request.
   const [legacySupportUsed, setLegacySupportUsed] = useState(draft.supportUsed === true);
@@ -132,6 +133,7 @@ export function LiteracyMockQuestion({ item, seed, index, total, studentName, st
   function submit(responseStatus = 'answered') {
     if (disabled || blockPendingHelp && helpRequest?.status === 'pending' || (responseStatus === 'answered' && (!ready || mediaFailed || !mockResponseComplete(item, selection)))) return;
     audio.stop();
+    if (demonstration) setCheckedExample(selection);
     onSubmit({ questionId: item.id, selected: responseStatus === 'answered' ? mockResponseValue(item, selection) : null,
       responseStatus, audioDelivery: Object.fromEntries(Object.entries(audio.delivery).filter(([path]) => path !== readingInstructionPath || item.requiredAudioPaths.includes(path))), supportUsed: legacySupportUsed, responseTimeMs: Math.min(7200000, Date.now() - startedAt), knownFamiliar,
       ...(responseStatus === 'media_failed' ? { failedMediaPaths: [...new Set([
@@ -168,12 +170,16 @@ export function LiteracyMockQuestion({ item, seed, index, total, studentName, st
           {item.format === 'order' && n < modelChoices.length - 1 && ' → '}
         </span>)}</div>
         {item.image && <div className="literacy-mock-stimulus">{picture(item.image, item.imageAlt, 'stimulus')}</div>}
-        <p>Try this answer below. This practice does not count.</p>
-        {demonstrationMessage && <p role="status">{demonstrationMessage}</p>}
+        <p>{item.alphabetSpelling ? 'Tap the letters or type the word.' : 'Try this answer.'} This practice does not count.</p>
+        {onCloseExample && <button type="button" className="literacy-mock-reminder" disabled={disabled} onClick={onCloseExample}>Back to my question</button>}
+        {demonstrationMessage && checkedExample === selection && <p role="status">{demonstrationMessage}</p>}
       </aside>}
       {showPassage && <section className="literacy-mock-reading-text" aria-label="Passage">
         <h2>{item.modality === 'reading' ? 'Read this' : 'The passage'}</h2>
-        {item.textFeature ? <AssessmentTextFeature feature={item.textFeature}/> : <LiteracyMockPassage key={item.id} text={item.passage} instruction={item.constructClaim === 'match_competing_contextual_meanings' ? 'Read both uses, then match their meanings.' : undefined}/>}
+        {item.textFeature ? <AssessmentTextFeature feature={item.textFeature}/>
+          : item.domainId === 'print' && item.passage.includes('\n')
+            ? <div className="literacy-mock-print-lines"><p className="literacy-mock-passage">{item.passage}</p></div>
+            : <LiteracyMockPassage key={item.id} text={item.passage} instruction={item.constructClaim === 'match_competing_contextual_meanings' ? 'Read both uses, then match their meanings.' : undefined}/>}
       </section>}
       <div className="literacy-mock-stem">
         <button type="button" className="literacy-mock-speaker" aria-label={listeningPassage ? "Listen to the passage and question" : "Listen to the question"} disabled={disabled} onClick={() => audio.play()}><SpeakerHigh weight="fill" aria-hidden="true"/></button>
@@ -217,7 +223,10 @@ export function LiteracyMockQuestion({ item, seed, index, total, studentName, st
       </span>}
       <div className="literacy-mock-access" aria-live="polite">
         {audio.blocked && <p role="status">Tap the speaker to listen.</p>}
-        {mediaFailed ? <><p>A picture or recording did not load. This question will not count.</p>{item.requiredAudioPaths.some(path=>audio.delivery[path]==='failed') && <button type="button" disabled={disabled || audio.speaking} onClick={()=>audio.play()}>Try sound again</button>}<button type="button" disabled={disabled || blockPendingHelp && helpRequest?.status === 'pending'} onClick={() => submit('media_failed')}>Go to another question</button></> : !ready && !audio.blocked ? <p>{audio.speaking ? 'Listen…' : listeningPassage ? 'Listen to the passage and question before Next.' : 'Listen to the whole question before Next.'}</p> : null}
+        {mediaFailed && onRetryExample ? <>
+          <p>A picture or recording did not load.</p>
+          <button type="button" className="literacy-mock-reminder" disabled={disabled} onClick={onRetryExample}>Try the example again</button>
+        </> : mediaFailed ? <><p>A picture or recording did not load. This question will not count.</p>{item.requiredAudioPaths.some(path=>audio.delivery[path]==='failed') && <button type="button" disabled={disabled || audio.speaking} onClick={()=>audio.play()}>Try sound again</button>}<button type="button" disabled={disabled || blockPendingHelp && helpRequest?.status === 'pending'} onClick={() => submit('media_failed')}>Go to another question</button></> : !ready && !audio.blocked ? <p>{audio.speaking ? 'Listen…' : listeningPassage ? 'Listen to the passage and question before Next.' : 'Listen to the whole question before Next.'}</p> : null}
         {helpRequest?.status === 'pending' && <p>{helpRequest.localOnly ? 'Ask your teacher for help.' : 'Your teacher has been asked to help.'} <button type="button" disabled={disabled || helpPending} onClick={() => onHelpRequest?.('help_cancelled')}>Cancel request</button></p>}
         {helpRequest?.assistanceType === 'access' && <p>Your teacher helped with the controls.</p>}
         {helpRequest?.assistanceType === 'answer' && <p>Your teacher helped with this answer.</p>}
