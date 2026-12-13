@@ -44,7 +44,9 @@ for (const game of games) {
         return draw.call(this, text, ...args);
       };
     }, game);
-    await page.route('**/*', route => route.request().resourceType() === 'image' ? route.abort() : route.continue());
+    // Fallback fonts can make the title wider just when the text clue is essential.
+    const blocked = ['word-bridge', 'tower-tumble'].includes(game) ? ['image', 'font'] : ['image'];
+    await page.route('**/*', route => blocked.includes(route.request().resourceType()) ? route.abort() : route.continue());
     await page.goto(`/preview/game-overlay.html?game=${game}&difficulty=easy&sound=0&music=0`);
     let word, prompt;
     if (game === 'letter-leap') {
@@ -90,6 +92,18 @@ for (const game of games) {
     } else {
       await page.waitForFunction(() => window.__arcadePreviewSnapshot?.()?.currentTask?.item?.word);
       word = (await snapshot(page)).currentTask.item.word;
+    }
+    if (game === 'word-bridge' || game === 'tower-tumble') {
+      const panel = page.locator(game === 'word-bridge' ? '[data-wb-panel="target"]' : '.tower-tumble__hud');
+      for (const [width, height] of [[568, 320], [701, 390], [932, 430], [844, 390]]) {
+        await page.setViewportSize({ width, height });
+        await expect.poll(() => panel.evaluate(node => {
+          const box = node.getBoundingClientRect();
+          const title = document.querySelector('.lg-game-title-chip').getBoundingClientRect();
+          const controls = document.querySelector('.lg-game-player-actions').getBoundingClientRect();
+          return box.left >= title.right + 4 && box.right <= controls.left - 4;
+        })).toBe(true);
+      }
     }
     const clue = phonicsPictureClue(word);
     expect(clue).toBeTruthy();
