@@ -505,8 +505,8 @@ const POSE_RENDERER_IDS = deepFreeze(Object.fromEntries(
 const CHARACTER_ENRICHMENTS = deepFreeze({
   Bouncy: {
     bodyShapeId: "body-shape-kite",
-    paletteTokenId: "biome-seedwake",
-    featureIds: ["feature-long-ears", "feature-spring-tail", "feature-lantern-freckles"],
+    paletteTokenId: "focus-gold",
+    featureIds: ["feature-lamb-ears", "feature-wool-crown", "feature-red-scarf"],
     rolePropId: "role-prop-seed-lantern"
   },
   Moss: {
@@ -803,8 +803,11 @@ function characterSlug(value) {
 
 const AUTHORED_SILHOUETTES = deepFreeze({
   Bouncy: {
-    headPath: "M -48 7 Q -49 -37 -8 -48 Q 38 -53 50 -6 Q 55 37 8 49 Q -39 48 -48 7 Z",
-    accentPaths: ["M -31 -34 Q -65 -92 -43 -105 Q -12 -79 -14 -38 Z M 28 -36 Q 61 -94 45 -106 Q 13 -82 13 -39 Z", "M 36 16 Q 78 2 80 40 Q 72 65 43 43 Z"]
+    headPath: "M -45 0 C -45 -61 44 -61 45 0 C 52 65 -52 65 -45 0 Z",
+    accentPaths: [
+      "M -38 -25 C -66 -31 -93 -7 -80 22 Q -61 38 -38 -4 Z",
+      "M 38 -25 C 66 -31 93 -7 80 22 Q 61 38 38 -4 Z"
+    ]
   },
   Moss: {
     headPath: "M -45 4 Q -38 -49 2 -51 Q 42 -48 46 3 Q 39 47 0 46 Q -40 48 -45 4 Z",

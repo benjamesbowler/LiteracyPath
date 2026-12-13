@@ -77,7 +77,7 @@ export function getGameAudioTime() {
   return audioContext?.state === "running" ? audioContext.currentTime : null;
 }
 
-export function startSoundBeatMusic({ bpm = 96, volume = 0.14, beatAt = performance.now() / 1000, arrangement, world = 'meadow' } = {}) {
+export function startSoundBeatMusic({ bpm = 96, volume = 0.14, beatAt = performance.now() / 1000, arrangement, world = 'meadow', leader = "together" } = {}) {
   const context = getAudioContext();
   if (!context) return null;
   if (activeMusic) activeMusic.stop();
@@ -109,7 +109,7 @@ export function startSoundBeatMusic({ bpm = 96, volume = 0.14, beatAt = performa
 
   function scheduleStep(step, start) {
     if (score ? score.kick.includes(step) : step % 4 === 0) {
-      pulseOscillator(context, master, { frequency: 70, endFrequency: 36, start, duration: 0.16, type: "sine", volume: 0.28 });
+      pulseOscillator(context, master, { frequency: 70, endFrequency: 36, start, duration: 0.16, type: "sine", volume: leader === "bass" ? 0.15 : 0.28 });
     }
     if (score ? score.clap.includes(step) : step % 8 === 4) {
       pulseNoise(context, master, { start, duration: 0.12, volume: 0.13, filter: 1100 });
@@ -123,7 +123,7 @@ export function startSoundBeatMusic({ bpm = 96, volume = 0.14, beatAt = performa
       start,
       duration: 0.11,
       type: score?.bassType || "sawtooth",
-      volume: step % 4 === 0 ? 0.075 : 0.045
+      volume: (step % 4 === 0 ? 0.075 : 0.045) * (leader === "drums" ? 0.44 : 1)
     });
     const leadFrequency = score ? score.lead[step] : lead[step];
     if (leadFrequency && (score || step % 2 === 0)) {

@@ -1,0 +1,118 @@
+/* The deck and gap are painted at 42.5–57.5% across the mill plate. */
+.pr-rescue .pr-riverside {
+  position: absolute; inset: 0;
+  background: url("/game-assets/phonics-valley/mill.webp") center/100% 100% no-repeat;
+}
+.pr-rescue .pr-riverside::after { content:none; }
+.pr-rescue .pr-objective, .pr-rescue .pr-rescue-footer {
+  position:absolute; left:50%; transform:translateX(-50%); border:0;
+}
+.pr-rescue .pr-objective {
+  top:3%; z-index:7; width:max-content; max-width:calc(100% - 280px);
+  min-height:0; padding:4px clamp(12px,2cqw,32px) 4px 6px;
+  background:#fff8dd; border:3px solid #18263e; border-radius:48px;
+  box-shadow:0 3px 0 #18263e44; gap:6px;
+}
+.pr-rescue .pr-objective::after {
+  content:''; position:absolute; top:100%; left:50%; width:16px; height:16px;
+  background:#fff8dd; border:solid #18263e; border-width:0 3px 3px 0;
+  transform:translate(-50%,-45%) rotate(45deg);
+}
+.pr-rescue .pr-objective strong { font-size:clamp(19px,4cqw,44px); white-space:nowrap; }
+.pr-rescue .pr-replay { display:grid; place-items:center; background:none; border:0; color:#1775b8; }
+.pr-rescue .pr-replay:disabled { display:none; }
+.pr-rescue .pr-objective:has(.pr-replay:disabled) { padding:12px 20px; }
+.pr-rescue .pr-bridge-sign, .pr-rescue .pr-next-place {
+  position:absolute; inset:3% auto auto 2%; z-index:6; padding:6px 10px; font-size:clamp(14px,1.8cqw,20px);
+  color:#18263e; border:2px solid #60381e; background:#fff4c4; border-radius:16px; box-shadow:0 3px #60381e;
+}
+.pr-rescue .pr-bridge-sign span { display:flex; gap:3px; margin-top:4px; }
+.pr-bridge-sign i { flex:1; min-width:7px; height:11px; border-radius:3px; background:#c4a277; border:1px solid #60381e; }
+.pr-bridge-sign i.filled { background:#3454C8; }
+.pr-rescue .pr-next-place { left:auto; right:2%; min-height:56px; font-size:clamp(13px,1.6cqw,18px); }
+.pr-landing { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.pr-rescue .pr-word-bridge {
+  bottom:auto; top:45%; left:42%; right:42%; height:8%; min-height:18px;
+  border:clamp(2px,.4cqw,5px) dashed #fffbe5; transform:none; background:#18263e38; border-radius:6px;
+}
+.pr-rescue .pr-word-bridge.is-aimed { background:#fffc; box-shadow:0 0 22px #fff8dd; }
+.pr-rescue .pr-word-bridge.is-laid { border:0; }
+.pr-rescue .pr-left-bank,.pr-rescue .pr-right-bank {
+  z-index:2; top:46%; width:2%; height:6%; border-radius:24%; border:2px solid #754625;
+  background:#58341e; box-shadow:0 3px #ffce7e,inset 0 4px 3px #251208;
+}
+.pr-rescue .pr-left-bank { left:41%; }
+.pr-rescue .pr-right-bank { right:41%; }
+.pr-rescue .pr-bridge-plank[hidden] { display:none; }
+.pr-rescue .pr-bridge-plank.is-built {
+  width:100%; background:linear-gradient(#ffdc90,#f1a34d); border:2px solid #66391b;
+  writing-mode:horizontal-tb; font-size:clamp(13px,2.2cqw,26px); animation:pr-paw 1.15s both;
+}
+.pr-rescue .pr-rescue-hero, .pr-rescue .pr-rescue-friend {
+  z-index:4; top:auto; bottom:45.5%; height:auto; width:min(26cqw,42cqh); max-height:none;
+  aspect-ratio:1; transform:translateX(-50%); pointer-events:none;
+}
+.pr-rescue .pr-rescue-friend { width:min(18cqw,29cqh); transition:left .42s .45s ease; }
+.pr-rescue-hero>i,.pr-rescue-friend>i {
+  display:block; width:100%; height:100%; filter:drop-shadow(0 4px 2px #27180055);
+  background:url("/game-assets/sound-seekers/campaign/heroes/speedy-walk.png") 0 0 /400% 200% no-repeat;
+}
+.pr-rescue-friend>i { transform:scaleX(-1); background-image:url("/game-assets/sound-seekers/campaign/heroes/splashy-walk.png"); background-size:200% 200%; }
+.pr-rescue-hero.is-delivering>i { animation:pr-trot .32s steps(4) 3; }
+.pr-riverside:has(.is-delivering) .pr-rescue-friend>i { animation:pr-waddle .21s .45s steps(2) 2; }
+.pr-rescue .pr-carried-word {
+  position:absolute; top:42%; left:58%; font-size:clamp(14px,2cqw,28px); padding:3px 12px;
+  background:#ffdc90; border:2px solid #59361a; border-radius:8px; animation:pr-set .75s ease-in forwards;
+}
+.pr-rescue .pr-rescue-footer {
+  z-index:5; bottom:21%; width:94%; padding:0; justify-content:space-between; background:none; pointer-events:none;
+}
+.pr-rescue .pr-feedback {
+  max-width:70%; flex:none; padding:6px 14px; min-height:0; border-radius:20px;
+  background:#fffbe8f2; box-shadow:0 2px 0 #18263e4d; text-wrap:balance;
+}
+.pr-rescue .pr-walk { pointer-events:auto; border:2px solid #55331c; border-radius:50%; background:#fff8dd; }
+.pr-rescue .pr-plank-rack { z-index:6; bottom:5%; left:5%; right:5%; gap:3%; padding:0; }
+.pr-rescue .pr-answer-plank {
+  flex:1; width:auto; height:12cqh; min-height:56px; padding:0 4px; color:#122642;
+  background:linear-gradient(173deg,#ffe896,#ffbf5a 48%,#f5a044); border:clamp(2px,.4cqw,4px) solid #653718;
+  outline-offset:4px; box-shadow:0 6px #a65c24,0 9px #512c11,0 14px 7px #271f1644,inset 0 3px #fff6bb,inset 0 -3px #d2762a;
+  border-radius:10% / 24%; font-size:clamp(19px,5cqw,56px)!important; touch-action:none; user-select:none;
+  transition:transform .22s ease-out; position:relative;
+}
+.pr-rescue .pr-answer-plank::before,.pr-rescue .pr-answer-plank::after {
+  content:""; position:absolute; left:5%; top:13%; width:clamp(4px,1cqw,10px); aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle at 60% 40%,#fff8cb,#b9662c 60%,#643318 70%); box-shadow:0 max(34px,7cqh) #a25827;
+}
+.pr-rescue .pr-answer-plank::after { left:auto; right:5%; }
+.pr-rescue .pr-answer-plank.is-sliding { transition:none; z-index:10; }
+.pr-rescue .pr-answer-plank.is-chosen { opacity:.65; }
+.pr-rescue .pr-answer-plank.is-wrong { outline:3px solid #fff6c6; }
+.pr-answer-plank mark { background:#fff8cd; color:#793110; text-decoration:underline; text-underline-offset:.1em; }
+@keyframes pr-trot { to { background-position:133.333% 0; } }
+@keyframes pr-waddle { to { background-position:200% 0; } }
+@keyframes pr-paw { 0%,63% { transform:translateY(-10px); opacity:0; } 70%,100% { transform:none; opacity:1; } 83% { transform:translateY(4px) rotate(-2deg); } }
+@keyframes pr-set { 0%,80% { opacity:1; } 100% { transform:translateY(55%); opacity:0; } }
+@container (max-width:560px) {
+  .pr-rescue .pr-bridge-sign,.pr-rescue .pr-next-place { top:18%; font-size:12px; padding:4px; }
+  .pr-rescue .pr-objective { max-width:96%; top:1%; }
+  .pr-rescue .pr-rescue-hero { width:32cqw; }
+  .pr-rescue .pr-rescue-friend { width:25cqw; }
+  .pr-rescue .pr-feedback { max-width:calc(100% - 126px); font-size:13px; padding:6px; }
+  .pr-rescue .pr-word-bridge { left:39%; right:39%; }
+  .pr-rescue .pr-answer-plank { font-size:clamp(16px,4.8cqw,23px)!important; }
+  .pr-rescue .pr-plank-rack { left:2.5%; right:2.5%; }
+}
+@container (max-height:345px) {
+  .pr-rescue .pr-objective { top:2%; padding:0 8px; border-width:1px; max-width:calc(100% - 235px); }
+  .pr-rescue .pr-objective:has(.pr-replay:disabled) { padding:6px 9px; }
+  .pr-rescue .pr-objective strong { font-size:17px; }
+  .pr-rescue .pr-bridge-sign,.pr-rescue .pr-next-place { top:2%; font-size:12px; padding:4px; }
+  .pr-rescue .pr-rescue-footer { bottom:28%; width:98%; }
+  .pr-rescue .pr-feedback { font-size:12px; padding:3px 8px; max-width:69%; }
+  .pr-rescue .pr-plank-rack { bottom:4%; }
+  .pr-rescue .pr-answer-plank { font-size:23px!important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .pr-rescue .pr-carried-word { display:none; }
+}

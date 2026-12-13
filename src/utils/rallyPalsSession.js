@@ -20,6 +20,7 @@ export function loadRallyPalsSession(scope, difficulty, seed, cursor, rounds) {
     || state.seed !== seed || state.cursor !== cursor || state.index !== cursor
     || !Number.isInteger(state.index) || state.index < 0 || state.index >= rounds.length
     || state.roundId !== rounds[state.index].roundId || !['serve','rally','point','complete'].includes(state.phase)
+    || (state.partner!==undefined&&!['coop','first','second','steady'].includes(state.partner))
     || (state.mode!==undefined&&!['match','coop','targets'].includes(state.mode))
     || (state.targetHits!==undefined&&(!Number.isInteger(state.targetHits)||state.targetHits<0||state.targetHits>10000))
     || (state.targetShots!==undefined&&(!Number.isInteger(state.targetShots)||state.targetShots<0||state.targetShots>10000||state.targetHits>state.targetShots))

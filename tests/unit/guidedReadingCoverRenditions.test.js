@@ -35,6 +35,26 @@ test("every runtime cover has a decoded, current, bounded rendition of its exact
   }
 });
 
+test("Meadow Bouncy uses the reviewed four covers, and retired Farm Party poses stay out of the reader", async () => {
+  const file = new URL("../../source-art/guided-reading-remediation/2026-12-13/meadow-bouncy.json", import.meta.url);
+  const { sources } = JSON.parse(await fs.readFile(file, "utf8"));
+  const books = getRuntimeGuidedReadingBooks();
+  assert.deepEqual(sources.map(entry => entry.source), ["04","06","10","17"].map(n => `/guided-reading/series/meadow-pals/book-${n}/cover.webp`));
+  for (const { source, outputSha256 } of sources) {
+    assert.ok(books.some(book => bookCoverSources(book)[0] === source));
+    const rendition = GUIDED_READING_COVER_RENDITIONS[source];
+    assert.equal(rendition.sourceSha256, outputSha256);
+    const [small, full] = bookCoverDeliverySources([source]);
+    assert.equal(small, rendition.src);
+    assert.equal(digest(await fs.readFile(publicFile(full))), outputSha256);
+  }
+  const party = books.find(book => book.id === "meadow-pals-25-the-big-farm-party");
+  assert.ok(party.pages.length);
+  for (const image of [...bookCoverSources(party), ...party.pages.map(page => page.image)]) {
+    assert.doesNotMatch(image, /book-25\/page-0(?:05|12)\./);
+  }
+});
+
 test("card delivery keeps canonical and same-book fallback order after source retirement", () => {
   const book = getRuntimeGuidedReadingBooks().find(item => item.id === "ab-c-09");
   const sources = bookCoverSources(book);

@@ -1,0 +1,34 @@
+.lg-game-player:not([data-fullbleed]) .lg-game-player-main:has(> .pr-game, > .psw-game) { padding:0; overflow:hidden; }
+.psw-hud .psw-speaker { flex-shrink:0; display:flex; align-items:center; justify-content:center; padding:4px; }
+.psw-speaker img { width:32px; height:40px; object-fit:contain; }
+.lg-game-complete:has(.ve-encore) { overflow-y:auto; max-height:100%; align-content:safe center; overscroll-behavior:contain; }
+.lg-game-complete:has(.ve-encore [aria-expanded="true"]) > :is(.kid-cheer,.kid-coins-earned) { display:none; }
+.ve-encore { max-width:100%; margin:6px auto 12px; color:#18263e; text-align:center; }
+.ve-encore button, .pr-game .pr-float-choice, .psw-hud .psw-speaker {
+  min-height:56px; min-width:56px; padding:6px 10px; border:2px solid #785332; background:#fff4ca;
+  border-radius:16px; color:#18263e; font:600 17px/1.15 var(--kid-font-display,Fredoka,sans-serif);
+  box-shadow:0 3px 0 #785332; cursor:pointer; touch-action:manipulation;
+}
+.ve-encore button[aria-pressed="true"], .ve-encore button:focus-visible { outline:3px solid #3454c8; outline-offset:2px; }
+.ve-play, .ve-play > div { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; align-items:center; }
+.ve-play { flex-direction:column; margin-top:10px; padding:12px; border-radius:18px; background:#fffdf6; }
+.ve-play p { margin:0; }
+.ve-play img { display:block; width:56px; height:56px; margin:auto; object-fit:contain; }
+.ve-play .ve-join { gap:0; }
+.ve-join > * { font-size:29px; width:65px; }
+.ve-join b:first-child { text-align:right; animation:ve-snap .24s ease-out; }
+.ve-join b:nth-child(2) { text-align:left; }
+.ve-window,.ve-gate { width:100%; border-radius:14px; padding:8px; background:#233e68; color:#fff4ca; font-size:24px; }
+.ve-gate { background:#28436c; }
+.ve-gate img,.ve-window img { margin:0; }
+.ve-window { background:#243958 url("/game-assets/phonics-valley/lanterns.webp") center 42%/cover; color:#fffce6; text-shadow:0 2px 4px #10182b,0 1px 2px #10182b; }
+.ve-find img { visibility:hidden; animation:ve-flight .66s ease both; }
+@keyframes ve-flight { from { visibility:visible; transform:none; } 90% { visibility:visible; transform:translate(48px,-12px) scale(.7); } to { visibility:hidden; } }
+.lg-game-complete:has(.ve-encore [aria-expanded="true"]) { align-content:start; gap:8px; padding-block:14px; }
+.lg-game-complete:has(.ve-encore [aria-expanded="true"]) > :is(.lg-progress-stars,p) { display:none; }
+.lg-game-complete .ve-encore { grid-column:1 / -1; }
+.ve-encore .ve-play button:active { translate:0 2px; }
+.ve-move img:last-child { animation:ve-hop .5s ease 2; }
+@keyframes ve-snap { from { transform:translateX(-13px); } }
+@keyframes ve-hop { 50% { transform:translateY(-10px) rotate(5deg); } }
+@media (prefers-reduced-motion:reduce) { .ve-play * { animation:none!important; } }

@@ -63,9 +63,16 @@ export function createMeadowTree(THREE, { height = 3.4, variant = 0 } = {}) {
   return tree;
 }
 
+// The two ends of each helix bury into fleece and hoof, even at full extension.
+const HIP_Y = .705;
+const HOOF_Y = .10;
+const ANKLE_Y = .17;
+const SPRING_LENGTH = HIP_Y - ANKLE_Y;
+
 export function createBouncyFigure(THREE, { scale = 1 } = {}) {
   const root = new THREE.Group(); root.name = 'Bouncy';
   root.userData.characterId = 'bouncy';
+  const upper = new THREE.Group(); root.add(upper);
   const fleece = new THREE.MeshStandardMaterial({ color: '#ffd254', roughness: .88 });
   const face = new THREE.MeshStandardMaterial({ color: '#ffe0a0', roughness: .86 });
   const innerEar = new THREE.MeshStandardMaterial({ color: '#efaf84', roughness: .9 });
@@ -75,10 +82,10 @@ export function createBouncyFigure(THREE, { scale = 1 } = {}) {
   const scarf = new THREE.MeshStandardMaterial({ color: '#e34738', roughness: .8, side: THREE.DoubleSide });
   const metal = new THREE.MeshStandardMaterial({ color: '#bec9cf', metalness: .75, roughness: .3 });
   const sphere = new THREE.SphereGeometry(1, 12, 9);
-  const orb = (material, x, y, z, sx, sy = sx, sz = sx, parent = root) => {
+  const orb = (material, x, y, z, sx, sy = sx, sz = sx, parent = upper) => {
     const mesh = new THREE.Mesh(sphere, material); mesh.position.set(x, y, z); mesh.scale.set(sx, sy, sz); mesh.castShadow = true; parent.add(mesh); return mesh;
   };
-  const body = new THREE.Group(); body.position.y = 1.07; root.add(body);
+  const body = new THREE.Group(); body.position.y = 1.07; upper.add(body);
   orb(fleece, 0, 0, 0, .41, .48, .33, body);
   const bodyCurls = [];
   for (let row = 0; row < 4; row += 1) for (let index = 0; index < 8; index += 1) {
@@ -87,7 +94,7 @@ export function createBouncyFigure(THREE, { scale = 1 } = {}) {
     bodyCurls.push([Math.sin(angle) * radius, -.32 + row * .21, Math.cos(angle) * radius * .8, .13 + (index % 3) * .01, .14, .13]);
   }
   clusteredOrbs(THREE, sphere, fleece, bodyCurls, body);
-  const head = new THREE.Group(); head.position.set(0, 1.75, .06); root.add(head);
+  const head = new THREE.Group(); head.position.set(0, 1.75, .06); upper.add(head);
   orb(face, 0, 0, .10, .31, .36, .28, head);
   orb(face, 0, -.17, .34, .20, .135, .12, head);
   orb(brown, 0, -.11, .442, .064, .041, .029, head);
@@ -108,29 +115,35 @@ export function createBouncyFigure(THREE, { scale = 1 } = {}) {
   clusteredOrbs(THREE, sphere, fleece, headCurls, head);
   const mouthPoints = [new THREE.Vector3(-.085,-.209,.412),new THREE.Vector3(0,-.24,.435),new THREE.Vector3(.09,-.203,.412)];
   const smile = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(mouthPoints), 8, .008, 5, false), brown); head.add(smile);
-  const collar = new THREE.Mesh(new THREE.TorusGeometry(.235,.037,6,18), scarf); collar.rotation.x = Math.PI / 2; collar.position.set(0,1.44,.04); root.add(collar);
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(.235,.037,6,18), scarf); collar.rotation.x = Math.PI / 2; collar.position.set(0,1.44,.04); upper.add(collar);
   const knot = orb(scarf, .16, 1.43, .253, .073, .069, .06);
   const tailShape = new THREE.Shape(); tailShape.moveTo(0,0); tailShape.quadraticCurveTo(.13,-.14,.16,-.30); tailShape.quadraticCurveTo(-.04,-.27,-.06,-.02); tailShape.closePath();
-  const neckerchief = new THREE.Mesh(new THREE.ShapeGeometry(tailShape), scarf); neckerchief.position.set(.15,1.40,.24); neckerchief.rotation.z = -.22; root.add(neckerchief);
+  const neckerchief = new THREE.Mesh(new THREE.ShapeGeometry(tailShape), scarf); neckerchief.position.set(.15,1.40,.24); neckerchief.rotation.z = -.22; upper.add(neckerchief);
   const arms = [];
   for (const side of [-1, 1]) {
-    const arm = new THREE.Group(); arm.position.set(side * .37, 1.27, .06); arm.rotation.z = side * .25; root.add(arm);
+    const arm = new THREE.Group(); arm.position.set(side * .37, 1.27, .06); arm.rotation.z = side * .25; upper.add(arm);
     orb(fleece, 0,-.16,.0,.104,.21,.105,arm); orb(brown,0,-.355,.01,.109,.10,.105,arm); arms.push(arm);
   }
-  const legs = [];
+  const supports = [];
+  const points = [];
+  for (let step = 0; step <= 80; step += 1) {
+    const t = step / 80, angle = t * Math.PI * 10;
+    const radius = .073 * Math.min(1, step / 4, (80 - step) / 4);
+    points.push(new THREE.Vector3(Math.cos(angle) * radius, -t * SPRING_LENGTH, Math.sin(angle) * radius));
+  }
+  const helix = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 80, .019, 6, false);
   for (const side of [-1, 1]) {
-    const leg = new THREE.Group(); leg.position.set(side * .18, .6, .01); root.add(leg);
-    const points = [];
-    for (let index = 0; index <= 48; index += 1) {
-      const t = index / 48, angle = t * Math.PI * 8;
-      points.push(new THREE.Vector3(Math.cos(angle) * .069,-t * .38,Math.sin(angle) * .069));
-    }
-    const coil = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),48,.017,5,false),metal); coil.castShadow=true; leg.add(coil);
-    orb(brown,0,-.475,.055,.145,.10,.21,leg); legs.push(leg);
+    const leg = new THREE.Group(); leg.position.set(side * .18, HIP_Y, .01); root.add(leg);
+    const coil = new THREE.Mesh(helix, metal); coil.castShadow = true; leg.add(coil);
+    const foot = orb(brown, 0, HOOF_Y - HIP_Y, .055, .145, HOOF_Y, .21, leg);
+    supports.push({ leg, coil, foot });
   }
   orb(fleece, 0, 1.04, -.34, .135, .135, .13);
   root.scale.setScalar(scale);
-  root.userData.rig = { body, head, leftArm: arms[0], rightArm: arms[1], leftLeg: legs[0], rightLeg: legs[1], neckerchief, knot, restBodyY: 1.07 };
+  root.userData.rig = {
+    body, head, upper, supports, leftArm: arms[0], rightArm: arms[1],
+    leftLeg: supports[0].leg, rightLeg: supports[1].leg, neckerchief, knot, restBodyY: 1.07
+  };
   return root;
 }
 
@@ -263,9 +276,27 @@ export function createWorldTree(THREE, { world = 'meadow', height = 3.4, variant
   return tree;
 }
 
-export function animateBouncyFigure(group, time = 0, moving = false) {
+export function animateBouncyFigure(group, time = 0, moving = false, { action } = {}) {
   const rig = group?.userData?.rig; if (!rig) return;
   const gait = moving ? Math.sin(time * 9) : 0;
+  if (rig.supports) {
+    // Lift the fleece and its attachments together. Both soles stay planted
+    // during compression. The game supplies the jump's world translation.
+    const airborne = action === 'jump' || action === 'fall';
+    const bob = (airborne ? -.045 : 0) + gait * .055;
+    const tuck = airborne ? .06 : 0;
+    rig.upper.position.y = bob;
+    for (const { leg, coil, foot } of rig.supports) {
+      leg.position.y = HIP_Y + bob;
+      coil.scale.y = (leg.position.y - ANKLE_Y - tuck) / SPRING_LENGTH;
+      foot.position.y = HOOF_Y + tuck - leg.position.y;
+    }
+    const splay = (airborne || action === 'celebrate' ? 1.83 : .34) + gait * .10;
+    rig.leftArm.rotation.z = -splay;
+    rig.rightArm.rotation.z = splay;
+    rig.neckerchief.rotation.x = gait * .08;
+    return;
+  }
   rig.leftLeg.rotation.x = gait * .36; rig.rightLeg.rotation.x = -gait * .36;
   rig.leftArm.rotation.x = -gait * .31; rig.rightArm.rotation.x = gait * .31;
   rig.body.position.y = (rig.restBodyY ?? 1.07) + (moving ? Math.abs(gait) * .045 : 0);
@@ -274,5 +305,5 @@ export function animateBouncyFigure(group, time = 0, moving = false) {
 }
 
 export function animatePalFigure(group, time = 0, moving = false, options = {}) {
-  if (!animateAuthoredPalArt(group, time, moving, options)) animateBouncyFigure(group, time, moving);
+  if (!animateAuthoredPalArt(group, time, moving, options)) animateBouncyFigure(group, time, moving, options);
 }

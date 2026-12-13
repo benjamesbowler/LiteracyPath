@@ -1,3 +1,5 @@
+import { createPortal } from 'react-dom';
+import { SceneDirector } from './RiverStage.jsx';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotion } from '../../../../hooks/useReducedMotion.js';
 import { createLearningDwell, LEARNING_PACE } from '../../../../utils/learningPace.js';
@@ -273,7 +275,10 @@ export default function LanternLagoonGame(props) {
   const actorProps = (choice, index) => ({ choice, selected: state.selectedId === choice.id, result: state.phase === 'correct' && state.selectedId === choice.id ? 'correct' : null,
     modelled: state.modelled && state.phase === 'model' && choice.id === current.answerId, onChoose: choose, onAim: aim,
     disabled: paused || ['correct', 'model', 'complete'].includes(state.phase), actorRef: node => { actorRefs.current[index] = node; }, onKeyDown: event => arrowAim(event, index) });
-  return <div className="lantern-lagoon-frame"><section className={`lantern-lagoon${current.clauses ? ' has-compound-message' : ''}${reducedMotion ? ' has-reduced-motion' : ''}${paused ? ' is-paused' : ''}${state.phase === 'correct' ? ' route-open' : ''}`}
+  const director=state.phase==='complete' && <SceneDirector seed={sessionSeed}/>;
+  return <div className="lantern-lagoon-frame">
+    {props.practiceReviewHost && director && createPortal(director,props.practiceReviewHost)}
+    <section className={`lantern-lagoon${current.clauses ? ' has-compound-message' : ''}${reducedMotion ? ' has-reduced-motion' : ''}${paused ? ' is-paused' : ''}${state.phase === 'correct' ? ' route-open' : ''}`}
     aria-label="Lantern Lagoon" data-mode={state.deck.mode} data-phase={state.phase} data-round={state.round}>
     <div className="lantern-message">
       <span className="lantern-mode">{state.deck.mode === 'reading' ? 'Read' : state.deck.mode === 'listening' ? 'Listen' : 'Read together'}</span>
@@ -308,6 +313,7 @@ export default function LanternLagoonGame(props) {
       {paused && <div className="lantern-pause-state" role="status">Paused</div>}
       {state.phase === 'complete' && <div className="lantern-completion">
         <LanternArt /><h2>Your lagoon trail is lit!</h2><p>You helped {state.deck.rounds.length} friends.</p>
+        {!completionPresentedByPlayer && director}
         {!completionPresentedByPlayer && <div className="lantern-completion-actions">{onRequestNextLevel && <button type="button" onClick={onRequestNextLevel}>Another trail</button>}{onRequestReplay && <button type="button" onClick={onRequestReplay}>Play again</button>}{onExit && <button type="button" onClick={onExit}>Games</button>}</div>}
       </div>}
     </div>

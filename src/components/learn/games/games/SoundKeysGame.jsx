@@ -1,3 +1,4 @@
+import { readValleyChoice, rememberValleyChoice } from "./valleyPractice.js";
 import { createLearningDwell, LEARNING_PACE } from "../../../../utils/learningPace.js";
 import { WordPicture, PhonicsTargetHint } from "./PhonicsPlayShared.jsx";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -8,7 +9,7 @@ import { createSoundKeysInstrument, phonemeForSoundKey, trySoundKey } from "../.
 import { speakPhoneme, speakWord } from "../../../../utils/learnGamesAudio.js";
 import { createSoundKeysWorld } from './soundKeysWorld.js';
 import { createSoundKeysCueQueue } from '../../../../utils/audio/soundKeysCueQueue.js';
-import { SOUNDKEYS_CONTENT_VERSION, SOUNDKEYS_CONSTRUCT, newSoundKeysEvidence, soundKeysResponse, completeSoundKeysWord, loadSoundKeysSession, saveSoundKeysSession } from '../../../../utils/soundKeysSession.js';
+import { SOUNDKEYS_CONTENT_VERSION, SOUNDKEYS_CONSTRUCT, newSoundKeysEvidence, soundKeysModel, soundKeysResponse, completeSoundKeysWord, loadSoundKeysSession, saveSoundKeysSession } from '../../../../utils/soundKeysSession.js';
 import { phonicsTargetHint } from '../../../../utils/phonicsTargetPresentation.js';
 import { soundKeysOctave, soundKeyPicture, soundKeyPictureClue } from "./soundKeysOctave.js";
 import "./SoundKeysGame.css";
@@ -27,7 +28,10 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
   const [hintMistakes, setHintMistakes] = useState(restored?.roundMistakes || 0);
   const [feedback, setFeedback] = useState("");
   const [freePlay, setFreePlay] = useState(restored?.freePlay || false);
-  const [voice, setVoice] = useState(restored?.voice || (journey?.variation === 1 ? "reeds" : "bells"));
+  const instrumentKey = `literacy-guide-soundkeys:${progressScopeKey || "default"}:instrument`;
+  const [voice, setVoice] = useState(() => restored?.voice || readValleyChoice(instrumentKey, ["reeds", "bells"])[0] || (journey?.variation === 1 ? "reeds" : "bells"));
+  const [duet, setDuet] = useState(restored?.duet === true);
+  const [resumed, setResumed] = useState(0);
   const [bank, setBank] = useState(restored?.bank || 0);
   const [pressed, setPressed] = useState([]);
   const [celebrating, setCelebrating] = useState(restored?.celebrating || false);
@@ -39,7 +43,7 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
     originRound: restored?.originRound ?? initialRound, evidence: restored?.evidence || newSoundKeysEvidence(), supportReasons: [...new Set([...(restored?.supportReasons || []), ...(restored ? ['saved-phrase-replay'] : initialRound ? ['resume-without-support-record'] : [])])],
     elapsed: restored?.elapsed || 0, epoch: performance.now() - (restored?.elapsed || 0) * 1000,
     lastPress: null, hoverIndex: null, errorAt: -Infinity, completedAt: -Infinity,
-    freePlay: restored?.freePlay || false, voice: restored?.voice || (journey?.variation === 1 ? 'reeds' : 'bells'), bank: restored?.bank || 0, celebrating: restored?.celebrating || false,
+    freePlay: restored?.freePlay || false, voice, duet, bank: restored?.bank || 0, celebrating: restored?.celebrating || false,
     paused: false, committed: restored?.celebrating || false, complete: false, mounted: true, remaining: 0, timer: null }));
   const state = useRef(initialState);
   const field = useRef(null), world = useRef(null), persistRef = useRef(null), roundsRef = useRef(rounds), finishRef = useRef(null);
@@ -72,7 +76,7 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
   const persist = useCallback(() => {
     const s = state.current;
     const saved = saveSoundKeysSession(progressScopeKey, difficulty, { seed, journeyIndex: journey?.index || 0, originRound: s.originRound,
-      round: s.round, word: roundsRef.current[s.round].id, prefix: [...s.tokens], bank: s.bank, voice: s.voice, freePlay: s.freePlay,
+      round: s.round, word: roundsRef.current[s.round].id, prefix: [...s.tokens], bank: s.bank, voice: s.voice, duet: s.duet, freePlay: s.freePlay,
       celebrating: s.celebrating, score: s.score, mistakes: s.mistakes, roundMistakes: s.roundMistakes, elapsed: clock(),
       supportReasons: [...s.supportReasons], evidence: structuredClone(s.evidence) });
     let failed = !saved.localSaved; try { callbacks.current.onCheckpoint?.(s.round, ROUNDS); } catch { failed = true; }
@@ -93,7 +97,7 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
     }, onPending: pending => instrument.current?.setDucked?.(pending) });
     return cue.current;
   }, [clock]);
-  const stopSounds = useCallback(() => { state.current.latestVoice = null; cue.current?.cancel(); instrument.current?.stop(); held.current.clear(); setPressed([]); }, []);
+  const stopSounds = useCallback(() => { window.clearTimeout(state.current.modelTimer); state.current.latestVoice = null; cue.current?.cancel(); instrument.current?.stop(); held.current.clear(); setPressed([]); }, []);
   const speak = useCallback((value, phoneme = false, options = {}) => {
     if (!soundRef.current || state.current.paused) return;
     const s = state.current;
@@ -126,6 +130,7 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
     const s = state.current; if (!s.paused) return; s.epoch = performance.now() - s.elapsed * 1000; s.paused = false;
     if (!s.freePlay) speak(rounds[s.round].id, false, { blend: s.celebrating });
     s.dwell?.resume();
+    if (s.duet) setResumed(n => n + 1);
   }, [rounds, speak]);
   useEffect(() => { callbacks.current.onProgressUpdate?.(round, ROUNDS); persistRef.current?.(); }, [round]);
   useEffect(() => { if (!isSoundEnabled) { state.current.supportReasons = [...new Set([...state.current.supportReasons, 'sound-disabled'])]; cue.current?.cancel(); instrument.current?.stop(); persistRef.current?.(); } }, [isSoundEnabled]);
@@ -137,6 +142,9 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
   const play = useCallback((token, id, commit = true, audible = true, source = 'computer') => {
     const s = state.current, activeTarget = roundsRef.current[s.round];
     if (s.paused || s.complete || held.current.has(id)) return;
+    const model = source === "pal";
+    const modelTurn = s.duet && !s.freePlay && s.tokens.length === (s.round - s.originRound) % 2;
+    if (model !== modelTurn) return;
     const all = availableKeys;
     const keyIndex = all.indexOf(token);
     if (keyIndex < 0) return;
@@ -161,8 +169,13 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
     }
     if (!commit || s.freePlay || s.committed) return;
     const receipt = [...s.evidence.audioReceipts].reverse().find(row => row.kind === 'target' && row.round === s.round && row.word === activeTarget.id);
-    s.evidence = soundKeysResponse(s.evidence, activeTarget, { round: s.round, unit: s.tokens.length, selected: token, source,
-      at: (performance.now() - s.epoch) / 1000, supportReasons: s.supportReasons, receipt }).evidence;
+    if (model) {
+      s.supportReasons = [...new Set([...s.supportReasons, "duet-model"])];
+      s.evidence = soundKeysModel(s.evidence, activeTarget, s.round, s.tokens.length);
+    } else {
+      s.evidence = soundKeysResponse(s.evidence, activeTarget, { round: s.round, unit: s.tokens.length, selected: token, source,
+        at: (performance.now() - s.epoch) / 1000, supportReasons: s.supportReasons, receipt }).evidence;
+    }
     const result = trySoundKey(s.tokens, token, activeTarget.tokens);
     if (!result.correct) {
       s.mistakes += 1; s.roundMistakes += 1;
@@ -199,6 +212,15 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
     finishRef.current();
     persistRef.current?.();
   }, [availableKeys, speak]);
+  useEffect(() => {
+    const s = state.current;
+    if (!duet || settings || freePlay || celebrating || s.paused || s.tokens.length !== (round - s.originRound) % 2) return;
+    const token = target.tokens[s.tokens.length];
+    const id = `pal:${round}`;
+    play(token, id, true, true, "pal");
+    window.clearTimeout(s.modelTimer);
+    s.modelTimer = window.setTimeout(() => release(id), 320);
+  }, [duet, settings, freePlay, celebrating, tokens, round, play, release, target, resumed]);
   const finishWord = useCallback(() => {
     const s = state.current, last = s.round + 1 === ROUNDS;
     if (last) { s.complete = true; callbacks.current.onProgressUpdate?.(ROUNDS, ROUNDS); }
@@ -209,6 +231,7 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
         { contentVersion: SOUNDKEYS_CONTENT_VERSION, sessionSeed: seed, journeyIndex: journey?.index || 0, construct: SOUNDKEYS_CONSTRUCT,
           practiceOnly: true, formalAssessment: false, masteryClaim: false, motorCreatesEvidence: false, originRound: s.originRound,
           firstResponses: structuredClone(s.evidence.firstResponses), assistedRetries: structuredClone(s.evidence.assistedRetries),
+          ...(s.evidence.models && { models: structuredClone(s.evidence.models) }),
           acceptedResponses: structuredClone(s.evidence.acceptedResponses), completions: structuredClone(s.evidence.completions) });
       else advance();
     } });
@@ -217,7 +240,9 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
   useEffect(() => { finishRef.current = finishWord; }, [finishWord]);
   const undo = useCallback(() => {
     const s = state.current; if (s.paused || s.committed || freePlay) return;
-    s.tokens = s.tokens.slice(0, -1); setTokens(s.tokens); setFeedback("");
+    const count = s.duet && s.tokens.length === (s.round - s.originRound) % 2 + 1 ? 2 : 1;
+    if (s.tokens.length < count) return;
+    s.tokens = s.tokens.slice(0, -count); setTokens(s.tokens); setFeedback("");
     s.supportReasons = [...new Set([...s.supportReasons, 'undo'])]; persistRef.current?.();
   }, [freePlay]);
   useEffect(() => { handler.current = event => {
@@ -244,12 +269,12 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
     onSessionStart?.();
     onEngineReady?.({ pause, resume, markSupported(reason) { state.current.supportReasons = [...new Set([...state.current.supportReasons, reason])]; persistRef.current?.(); },
       debugSnapshot({ includeFrames = false } = {}) { const s = state.current; return structuredClone({ round: s.round, originRound: s.originRound, target: roundsRef.current[s.round], tokens: s.tokens,
-        paused: s.paused, score: s.score, mistakes: s.mistakes, roundMistakes: s.roundMistakes, freePlay: s.freePlay, bank: s.bank, voice: s.voice,
+        paused: s.paused, duet: s.duet, score: s.score, mistakes: s.mistakes, roundMistakes: s.roundMistakes, freePlay: s.freePlay, bank: s.bank, voice: s.voice,
         pressed: [...held.current.values()], complete: s.complete, celebrating: s.celebrating, evidence: s.evidence, supportReasons: s.supportReasons,
         cueQueue: cue.current?.inspect(), performance: world.current?.inspect({ includeFrames }), clock: s.paused ? s.elapsed : (performance.now() - s.epoch) / 1000 }); } });
     const s = state.current;
     const heldKeys = held.current;
-    return () => { s.dwell?.cancel(); s.mounted = false; window.clearTimeout(s.timer); cleanup(); document.removeEventListener('visibilitychange', hide); window.removeEventListener('pagehide', pageHide); midiAttempt.current += 1; midiCleanup.current?.(); cue.current?.dispose(); instrument.current?.dispose(); instrument.current = null; heldKeys.clear(); };
+    return () => { s.dwell?.cancel(); s.mounted = false; window.clearTimeout(s.timer); window.clearTimeout(s.modelTimer); cleanup(); document.removeEventListener('visibilitychange', hide); window.removeEventListener('pagehide', pageHide); midiAttempt.current += 1; midiCleanup.current?.(); cue.current?.dispose(); instrument.current?.dispose(); instrument.current = null; heldKeys.clear(); };
     // The host receives stable controls. Its changing callback must not restart the instrument.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pause, resume]);
@@ -283,6 +308,9 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
     stopSounds(); state.current.bank = (bank + direction + banks) % banks;
     state.current.lastPress = null; setBank(state.current.bank); persistRef.current?.(); field.current?.focus({ preventScroll: true });
   };
+  const palUnit = (round - initialState.originRound) % 2;
+  const modelled = tokens.length > palUnit && initialState.evidence.models?.some(row => row.round === round);
+  const duetCue = duet && !freePlay && !celebrating ? modelled ? "Pal played. Your turn." : palUnit ? "You start. Pal plays next." : "Pal starts." : "";
   return <section ref={field} tabIndex={-1} className={`soundkeys-game sk-stage band-${band}${celebrating ? ' is-celebrating' : ''}`}
     aria-label="SoundKeys instrument" data-child-surface="soundkeys" data-round={round} data-target={target.id}>
     <div className="sk-cue">
@@ -295,11 +323,11 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
       <div className="sk-cue-copy">
         <div className="sk-progress" data-child-progress><strong>{freePlay ? 'Free play' : `${round + 1} / ${ROUNDS}`}</strong><span>{BANDS[band]}</span></div>
         <h2 data-child-instruction><span className="sk-instruction-long">{freePlay ? (isSoundEnabled ? 'Play your own music' : 'Explore the keys.') : celebrating ? target.display : isSoundEnabled ? 'Play sounds. Build the word.' : 'Use the keys to build the word.'}</span><span className="sk-instruction-short">{freePlay ? (isSoundEnabled ? 'Play music.' : 'Try the keys.') : celebrating ? target.display : hintMistakes ? 'Try again.' : clue || 'Build word.'}{!freePlay && !celebrating && hintMistakes >= 2 && <> <strong aria-label="Spelling hint" data-phonics-hint="">{phonicsTargetHint(target.id, hintMistakes)}</strong></>}</span></h2>
-        <div className="soundkeys-token-row" aria-label="Sounds selected">{target.tokens.map((token, i) => <span key={i} className={tokens[i] ? 'is-filled' : i === tokens.length ? 'is-next' : ''}>{tokens[i] || '·'}</span>)}</div>
+        <div className="soundkeys-token-row" aria-label="Sounds selected">{target.tokens.map((token, i) => <span key={i} data-model={Boolean(modelled && i === palUnit)} aria-label={modelled && i === palUnit ? `Pal played ${tokens[i]}` : undefined} className={tokens[i] ? 'is-filled' : i === tokens.length ? 'is-next' : ''}>{tokens[i] || '·'}</span>)}</div>
         <PhonicsTargetHint word={target.id} mistakes={hintMistakes} solved={celebrating || freePlay} />
       </div>
     </div>
-    <div className="sk-feedback" role="status">{feedback || midiMessage || clue || (freePlay ? 'Your word is saved. Explore every sound.' : `Keys ${bank * 8 + 1}–${Math.min((bank + 1) * 8, availableKeys.length)} · Type letters or press 1–8`)}</div>
+    <div className="sk-feedback" role="status">{feedback || midiMessage || duetCue || clue || (freePlay ? 'Your word is saved. Explore every sound.' : `Keys ${bank * 8 + 1}–${Math.min((bank + 1) * 8, availableKeys.length)} · Type letters or press 1–8`)}</div>
     <div className="soundkeys-keyboard" role="group" aria-label="Onscreen sound keys" data-child-choices data-child-primary>{visibleKeys.map((token, i) => <button type="button" key={token}
       className={pressed.includes(token) ? 'is-down' : ''} aria-label={`Play ${token}`} data-token={token}
       onPointerEnter={() => { state.current.hoverIndex = i; }} onPointerLeave={() => { state.current.hoverIndex = null; }}
@@ -312,7 +340,7 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
     <div className="sk-actions" role="group" aria-label="Instrument controls">
       <button type="button" aria-label="Previous sound keys" aria-describedby="sk-key-bank-status" onClick={() => changeBank(-1)}><b aria-hidden="true">‹</b><span>Prev</span></button>
       <button type="button" aria-label="Next sound keys" aria-describedby="sk-key-bank-status" onClick={() => changeBank(1)}><b className="sk-bank-navigation"><span id="sk-key-bank-status" className="sk-bank-status" aria-label={`Sound key bank ${bank + 1} of ${banks}; keys ${bank * 8 + 1} to ${Math.min((bank + 1) * 8, availableKeys.length)}`}>{bank + 1}/{banks}</span><span aria-hidden="true">›</span></b><span>Next</span></button>
-      <button type="button" onClick={() => { undo(); field.current?.focus({ preventScroll: true }); }} aria-label="Undo last sound" disabled={freePlay || celebrating || !tokens.length}><b aria-hidden="true">↶</b><span>Undo</span></button>
+      <button type="button" onClick={() => { undo(); field.current?.focus({ preventScroll: true }); }} aria-label="Undo last sound" disabled={freePlay || celebrating || !tokens.length || (duet && modelled && tokens.length === 1)}><b aria-hidden="true">↶</b><span>Undo</span></button>
       <button type="button" aria-pressed={freePlay} onClick={() => { stopSounds(); markSupported('free-play-return'); state.current.freePlay = !freePlay;
         if (!freePlay) state.current.dwell?.pause(); else state.current.dwell?.resume();
         if (freePlay) { state.current.bank = 0; setBank(0); }
@@ -321,7 +349,13 @@ export default function SoundKeysGame({ difficulty = "easy", sessionSeed = 0, jo
     </div>
     {settings && <div className="sk-settings" id="sk-instrument-settings" role="group" aria-label="Band settings">
       <p>Choose your instrument</p><div className="sk-voice-choices">{['bells', 'reeds'].map(value => <button key={value} type="button" aria-pressed={voice === value}
-        onClick={() => { stopSounds(); state.current.voice = value; setVoice(value); persistRef.current?.(); }}>{value === 'bells' ? 'Bells ♫' : 'Reeds ♬'}</button>)}</div>
+        onClick={() => { stopSounds(); state.current.voice = value; setVoice(value); rememberValleyChoice(instrumentKey, [value]); persistRef.current?.(); }}>{value === 'bells' ? 'Bells ♫' : 'Reeds ♬'}</button>)}</div>
+      <button type="button" aria-pressed={duet} disabled={freePlay || celebrating} onClick={() => {
+        stopSounds();
+        state.current.duet = !duet;
+        setDuet(!duet); setSettings(false); setFeedback(""); persistRef.current?.();
+        field.current?.focus({ preventScroll: true });
+      }}>{duet ? "Play solo" : "Duet with a Pal"}</button>
       <button type="button" onClick={connectMidi} disabled={midiConnecting} aria-label="Connect MIDI keyboard">{midiConnecting ? 'Connecting…' : midiConnected ? 'MIDI connected ✓' : 'Connect MIDI keyboard'}</button>
       <button type="button" onClick={() => { setSettings(false); field.current?.focus({ preventScroll: true }); }}>Back to keys</button>
     </div>}

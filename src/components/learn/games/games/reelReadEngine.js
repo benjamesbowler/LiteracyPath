@@ -39,6 +39,9 @@ export function createReelReadEngine(mount, options) {
   const aimCosts = [];
   let lastAimAt = -Infinity, aimSteering = 0, aimForecastCount = 0, lastAim = null;
   let pendingInput = null, artReadyAt = null;
+  const grounds = ['Willow cove','Sunset bay','Crystal reach'];
+  let ground = journeyIndex%3;
+  for (const level of ladder) level.ground=ground;
   const state = { stage, originStage: restored?.originStage ?? stage, level: ladder[stage],
     evidence: restored?.evidence || newReelReadEvidence(), elapsed: restored?.elapsed || 0,
     boatPosition: restored?.boatPosition ?? .34, boatVelocity: 0, facing: restored?.facing || 'right',
@@ -297,6 +300,14 @@ export function createReelReadEngine(mount, options) {
   options.onProgressUpdate?.(stage,ladder.length); options.onScoreUpdate?.(state.score);
   speakTarget(); if (state.celebrating) finishTrip(); persist();
   return { pause,resume,hold,aimFish,retrySave:persist,
+    actionTools:()=>[{
+      title:'Fishing ground', options:grounds.map((label,i)=>({label,selected:i===ground,
+        disabled:Boolean(state.fight),choose:()=>{ground=i;for(const level of ladder)level.ground=i;placeSchool();}})),
+      note:'Fish slow down by the jetty and the swirling water.'
+    },{
+      title:'Casting distance',options:[{label:'Long cast',selected:Boolean(state.longCast),choose:()=>{state.longCast=!state.longCast;}}],
+      note:'The list steers the boat and casts the same hook.'
+    }],
     tap(action) { if(action==='cast'&&state.fight) {
       const owner='assistive:toggle'; if(held.has(owner))held.delete(owner);else held.set(owner,'cast');controlsChanged();
       state.coach=state.reeling?'Reeling. Tap again to ease.':'Easing the line. Tap to reel.';notify();

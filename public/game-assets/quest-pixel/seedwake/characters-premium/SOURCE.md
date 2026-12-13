@@ -25,3 +25,17 @@ Character ownership:
 
 These project-authored files are not part of the upstream Ninja Adventure CC0
 pack documented at `public/game-assets/quest-pixel/SOURCE.md`.
+
+## Current Seedwake guide
+
+The named cast now uses **MEADOW-BOUNCY**, the yellow lamb with two woolly
+arms and one cloven hoof on each of two springs. The stable resident key
+`seedwake-egg-boy` remains compatible with existing paths through the story.
+Pip's original kit above remains separate. It never supplies a Bouncy pose.
+
+Rebuild `bouncy/{walk,idle,item,jump}.png` from the repository root with
+`node tools/buildSeedwakeBouncy.mjs --write`. Omit `--write` to compare all
+four files. The offline packer uses the same corrected Arcade directional
+poses and authored Sound Seekers blink, reach, crouch and celebration drawings
+as the games, with Seedwake's seed lantern. It preserves the four-frame
+cadence, 64-pixel cells, down/right/left/up rows and a common ground line.

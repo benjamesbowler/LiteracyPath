@@ -43,7 +43,10 @@ export function WorkshopObjectAction({ target, active }) {
       {action === "light" && <><path d="M120 167h254v19H120Z" fill="#926f53" /><path className="lg-object-glow" d="m246 65-93 100h194Z" fill="#ffd363" opacity=".75" /><path d="M289 128h32v38h-32Z" fill="#8bac9d" /><path d="M299 128v-27m10 27v-21" stroke="#6a5a83" strokeWidth="5" /></>}
       {action === "plate" && <g><ellipse cx="260" cy="172" rx="94" ry="22" fill="#e1edf0" stroke="#7c9eaa" strokeWidth="4" /><ellipse cx="260" cy="172" rx="70" ry="13" fill="none" /></g>}
       {action === "drop" && <g><path d="m218 118 10 68h79l10-68Z" fill={target.word === "ring" ? "#c48b70" : "#87b4bd"} stroke="#4e7e8a" strokeWidth="4" /><path d="M224 136q-14-96 87 0" fill="none" stroke="#4e7e8a" strokeWidth="4" /></g>}
-      {action === "catch" && <circle className="lg-object-ball" cx="100" cy="0" r="17" fill="#db9c54" stroke="#8e653f" strokeWidth="3" />}
+      {action === "catch" && <g className="lg-object-ball" stroke="#55341e" strokeWidth="3">
+        <path d="M100 0C78-34 65-1 87 2C70 20 97 27 100 2C107 27 132 18 114 2C135-1 123-34 100 0Z" fill="#ffb644" />
+        <path d="M100 13V-7L94-16M100-7L108-16" fill="none" strokeLinecap="round" />
+      </g>}
       {action === "beat" && <g className="lg-object-sticks" stroke="#8f603f" strokeWidth="8" strokeLinecap="round"><path d="m205 56 48 61m64-61-48 61" /></g>}
       {action === "tick" && <g className="lg-object-ticks" stroke="#8d6c51" strokeWidth="4"><path d="M165 83h-21m193 0h-21m-145-38-16-12m167 12 16-12" /></g>}
       {action === "spin" && <g fill="#d8baa6" stroke="#b1907e" strokeWidth="2"><path d="m153 148 110-16 120 30-112 34Z" /><path d="m198 142 116 43m-64-51 108 39m-175-11 98-22" fill="none" /></g>}

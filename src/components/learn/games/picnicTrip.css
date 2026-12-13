@@ -39,6 +39,20 @@ dialog.picnic-trip {
 .pt-stops :is(img,svg),.pt-paths :is(img,svg) {width:clamp(64px,12cqw,90px);height:clamp(64px,12cqw,90px);object-fit:contain}
 .pt-stops small {font-size:13px;font-weight:650;color:#45586a}
 .pt-stops b {font-size:clamp(15px,2.3cqw,18px);font-weight:900}
+.pt-valley-bridge {position:absolute;bottom:5%;right:6%;width:26%;transform:rotate(-14deg)}
+.pt-valley-dog {position:absolute;bottom:39%;right:12%;width:9%}
+.pt-wheel {transform-origin:168px 109px;animation:pt-spin 4s ease-out}
+@keyframes pt-spin {to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.pt-wheel{animation:none}}
+.picnic-trip .pt-valley-stops{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pt-valley-stops small:last-child{max-width:22ch;font-weight:500}
+@container(max-width:470px){
+  .picnic-trip .pt-valley-stops{grid-template-columns:1fr}
+  .picnic-trip .pt-valley-stops button{display:grid;grid-template-columns:26px 56px 1fr;text-align:left;padding:7px;gap:3px 10px}
+  .pt-valley-stops button>span{position:static;grid-row:1/4;display:grid;place-items:center}
+  .pt-valley-stops img{grid-row:1/4}
+  .pt-valley-stops small:last-child{max-width:none}
+}
 .pt-foot {justify-content:space-between;gap:10px}
 .pt-foot button {flex:1;min-width:0;font-size:clamp(14px,3.3cqw,18px)}
 .pt-question>img {width:15%;max-height:90px;object-fit:contain}

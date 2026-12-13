@@ -97,6 +97,17 @@ export function createSoundBeatWorld(world) {
     for (let actorIndex = 0; actorIndex < 2; actorIndex += 1) {
       const character = art.characters[actorIndex], mirror = actorIndex === 1;
       const x = w * (portrait ? (actorIndex ? 0.82 : 0.18) : (actorIndex ? 0.88 : 0.12));
+      const leading = state.leader === (actorIndex ? "bass" : "drums");
+      if (leading) {
+        const phase = ((now - state.roundStartAt) / spacing) % 1;
+        const breath = reducedMotion ? 1 : Math.max(0, 1 - phase * 3.5);
+        ctx.save();
+        ctx.fillStyle = "rgba(255,213,111,.38)";
+        ctx.beginPath();
+        ctx.ellipse(x, footY - height * .45, height * (.50 + .05 * breath), height * (.61 + .03 * breath), 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
       const placement = { x, y: footY, height, mirror };
       const pose = soundBeatMusicalPose({ character, actorIndex, lane: state.currentTask.item.lanes[state.beatIndex] ?? 0, targetTime, now,
         input: state.lastPadEvent, missAt: state.lastMissAt, phraseAt: state.phraseActionAt, roundStartAt: state.roundStartAt, spacing,

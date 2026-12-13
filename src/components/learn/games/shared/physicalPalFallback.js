@@ -9,10 +9,28 @@ function armGeometry(character, stride, lifted) {
     // The unsegmented lamb/dino forehand lies inside the actual drawn arm cap.
     palm: palm || { x: x - ry * .75 * Math.sin(rotation), y: y + ry * .75 * Math.cos(rotation) } });
   if (character === 'chompy') return { rightHand: arm(22, (lifted ? -58 : -43) - bob, 6, 12, lifted ? -.7 : -.3) };
-  return Object.fromEntries([-1, 1].map(sign => [sign < 0 ? 'leftHand' : 'rightHand', character === 'pip'
-    ? arm(sign * 22, (lifted ? -66 : -48) - bob + sign * stride * 4, 6, 13, sign * (lifted ? -.65 : .3),
-      { x: sign * 26, y: (lifted ? -75 : -38) - bob + sign * stride * 4 })
-    : arm(sign * 27, (lifted ? -63 : -45) - bob + sign * stride * 4, 7, 15, sign * (lifted ? -.7 : .35))]));
+  return Object.fromEntries([-1, 1].map(sign => {
+    const name = sign < 0 ? 'leftHand' : 'rightHand';
+    if (character === 'pip') return [name,
+      arm(sign * 22, (lifted ? -66 : -48) - bob + sign * stride * 4, 6, 13, sign * (lifted ? -.65 : .3),
+        { x: sign * 26, y: (lifted ? -75 : -38) - bob + sign * stride * 4 })];
+    // Pivot the sleeve about the shoulder, so the hoof and any held tool
+    // follow the same arc when the lamb lifts both arms.
+    const angle = sign * (lifted ? 1.83 : .46) + stride * .12;
+    return [name, arm(sign * 18 + 12 * Math.sin(angle), -54 - bob + 12 * Math.cos(angle), 7.5, 15, -angle)];
+  }));
+}
+
+function lambSpring(foot, bob) {
+  const hipX = Math.sign(foot.x) * 11.5, hipY = -29 - bob;
+  const length = foot.y - 8.5 - hipY;
+  return Array.from({ length: 81 }, (_, i) => {
+    const t = i / 80, a = t * TAU * 5;
+    return [
+      hipX + (foot.x - hipX) * t + 5.1 * Math.sin(a),
+      hipY + length * t + 1.25 * (1 - Math.cos(a))
+    ];
+  });
 }
 
 export function physicalPalFallbackPose({ world = 'meadow', x = 0, y = 0, height = 100,
@@ -25,14 +43,17 @@ export function physicalPalFallbackPose({ world = 'meadow', x = 0, y = 0, height
   const character = CAST[world] || CAST.meadow;
   const arms = armGeometry(character, stride, airborne || action === 'celebrate');
   const hands = Object.fromEntries(Object.entries(arms).map(([name, arm]) => [name, { ...arm.palm }]));
-  const feet = [
-    { x: -13 - stride * 5, y: airborne ? -6 : -Math.max(0, stride) * 5 },
-    { x: 13 + stride * 5, y: airborne ? -3 : -Math.max(0, -stride) * 5 }
-  ];
+  const feet = character === 'bouncy'
+    ? [-1, 1].map(side => ({ x: side * 11.5 + stride * 1.5, y: airborne ? -4 : 0 }))
+    : [
+      { x: -13 - stride * 5, y: airborne ? -6 : -Math.max(0, stride) * 5 },
+      { x: 13 + stride * 5, y: airborne ? -3 : -Math.max(0, -stride) * 5 }
+    ];
   return {
     character, representation: 'procedural-art-unavailable',
     x, y, scale, mirror, stride, airborne, action,
     feet, soles: feet.map(foot => ({ x: x + foot.x * scale * (mirror ? -1 : 1), y: y + foot.y * scale })),
+    springs: character === 'bouncy' ? feet.map(foot => lambSpring(foot, Math.abs(stride) * 1.8)) : [],
     arms, hands,
     handSockets: Object.fromEntries(Object.entries(hands).map(([name, hand]) => [name,
       { x: x + hand.x * scale * (mirror ? -1 : 1), y: y + hand.y * scale }]))
@@ -74,16 +95,17 @@ function curl(ctx, x, y, radius = 5) {
 function drawBouncy(ctx, pose) {
   const bob = Math.abs(pose.stride) * 1.8;
   // The two separate steel coils compress above their planted boot soles.
-  for (const foot of pose.feet) {
-    const top = -27 - bob, bottom = foot.y - 10;
-    line(ctx, [[foot.x, top], [foot.x, bottom]], '#707a83', 3.6);
-    for (let i = 0; i < 5; i += 1) oval(ctx, foot.x, top + (bottom - top) * (i + .5) / 5, 5.5, 1.8, '#c6cbd0', '#59666f', .9);
-    boot(ctx, foot);
-  }
-  oval(ctx, 0, -44 - bob, 23, 25, '#e8bc49');
-  for (const [dx, dy, r] of [[-15,-31,6],[0,-25,6],[15,-31,6],[-23,-44,6],[-13,-48,7],[0,-44,7],[13,-49,7],[23,-42,6],[-14,-61,6],[0,-62,7],[14,-61,6]]) curl(ctx, dx, dy - bob, r);
+  pose.springs.forEach((points, i) => {
+    line(ctx, points, '#4a5966', 3.1);
+    line(ctx, points, '#d9e4e8', 1.6);
+    boot(ctx, pose.feet[i], '#654330');
+  });
+  oval(ctx, 0, -46 - bob, 23, 21, '#e8bc49');
+  for (const [dx, dy, r] of [[-15,-33,6],[0,-28,6],[15,-33,6],[-21,-44,6],[-13,-48,7],[0,-44,7],[13,-49,7],[21,-42,6],[-14,-61,6],[0,-62,7],[14,-61,6]]) curl(ctx, dx, dy - bob, r);
   for (const arm of Object.values(pose.arms)) {
-    oval(ctx, arm.x, arm.y, arm.rx, arm.ry, '#f0d489', '#a77c39', 1, arm.rotation);
+    oval(ctx, arm.x, arm.y, arm.rx, arm.ry, '#edc75b', '#a77c39', 1, arm.rotation);
+    curl(ctx, arm.x, arm.y, 5.25);
+    oval(ctx, arm.palm.x, arm.palm.y, 6, 6.2, '#654330', '#4b3525', 1, arm.rotation);
   }
   // Long cream lamb ears sit behind the round face and wool crown.
   oval(ctx, -26, -77 - bob, 14, 6, '#f3d898', '#a77c39', 1, .32);

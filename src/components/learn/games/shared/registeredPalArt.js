@@ -1,3 +1,4 @@
+import { composeBouncyLocomotion } from './bouncyLocomotion.js';
 import { withRepairedImageVersion } from '../../../../utils/repairedImageVersion.js';
 
 // Game-owned action sheets share registration and decoded-image ownership.
@@ -86,7 +87,7 @@ function acquireAtlas(atlas) {
         if (picture.naturalWidth !== atlas.width || picture.naturalHeight !== atlas.height) { finish(null); return; }
         try {
           if (typeof picture.decode === 'function') await picture.decode();
-          finish(picture);
+          finish(composeBouncyLocomotion(atlas, picture));
         } catch { finish(null); }
       };
       picture.onerror = () => finish(null);

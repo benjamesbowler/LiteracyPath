@@ -1,3 +1,4 @@
+import { bouncyLocomotionGrips, composeBouncyLocomotion } from './bouncyLocomotion.js';
 import { PHYSICAL_PAL_ART } from './physicalPalArtData.js';
 import { withRepairedImageVersion } from '../../../../utils/repairedImageVersion.js';
 
@@ -22,7 +23,7 @@ function loadAtlas(name, kind) {
       resolve(image);
     };
     const timer = setTimeout(() => settle(null), 10000);
-    picture.onload = () => settle(picture.naturalWidth ? picture : null);
+    picture.onload = () => settle(picture.naturalWidth ? composeBouncyLocomotion(atlas, picture) : null);
     picture.onerror = () => settle(null);
     picture.src = withRepairedImageVersion(atlas.runtime);
   }));
@@ -106,21 +107,21 @@ export function physicalPalFrame(world = 'meadow', time = 0, moving = false, opt
   if (frame.rightHand) rightHand = frame.rightHand;
   if (kind === 'tools' && !frame.rightHand) rightHand = [[.64, 1.92, .08], [.64, 1.13, .08], [-.34, 1.80, .08], [.77, 1.22, .08], [.5, 1.90, .08], [.52, 1.26, .08], [.56, 1.12, .08], [-.56, 1.12, .08]][index];
   if (mirror) rightHand = [-rightHand[0], rightHand[1], rightHand[2]];
+  const grips = bouncyLocomotionGrips(atlas, index, mirror);
+  if (grips) [leftHand, rightHand] = grips;
   return { kind, index, atlas, frame, mirror, direction, action, rightHand, leftHand };
 }
 
 export function animateAuthoredPalArt(root, time = 0, moving = false, options = {}) {
   const art = root?.userData?.authoredPal;
   if (!art || art.delivery !== 'delivered') return false;
-  const selection = physicalPalFrame(Object.keys(worlds).find(world => worlds[world] === art.data.character), time, moving, {
+  const world = Object.keys(worlds).find(id => worlds[id] === art.data.character);
+  let selection = physicalPalFrame(world, time, moving, {
     ...options, direction: options.direction || root.userData.artDirection || art.direction,
     action: options.action || root.userData.artAction || (moving ? 'walk' : 'idle')
   });
-  let { kind, index, atlas: data, frame, mirror } = selection;
-  if (!art.maps.has(kind)) {
-    const fallback = physicalPalFrame(Object.keys(worlds).find(world => worlds[world] === art.data.character), time, moving, { direction: selection.direction });
-    ({ kind, index, atlas: data, frame, mirror } = fallback);
-  }
+  if (!art.maps.has(selection.kind)) selection = physicalPalFrame(world, time, moving, { direction: selection.direction });
+  const { kind, index, atlas: data, frame, mirror } = selection;
   const frameKey = `${kind}:${index}:${mirror}`;
   if (art.frame !== frameKey) {
     const { sprite, material } = art;
@@ -144,10 +145,16 @@ export function animateAuthoredPalArt(root, time = 0, moving = false, options = 
   return true;
 }
 
+// A missing action sheet changes both the body and its grip coordinates.
+export function physicalPalCanvasFrame(world, time, moving, options) {
+  const frame = physicalPalFrame(world, time, moving, options);
+  return frame.kind === 'locomotion' || decoded.has(`${characterForWorld(world)}:${frame.kind}`)
+    ? frame : physicalPalFrame(world, time, moving, { direction: frame.direction });
+}
+
 export function drawPhysicalPalArt(ctx, { world = 'meadow', time = 0, moving = false, direction = 'front', action, phase, x, y, height = 110 } = {}) {
-  let selection = physicalPalFrame(world, time, moving, { direction, action, phase });
-  let image = decoded.get(`${characterForWorld(world)}:${selection.kind}`);
-  if (!image) { selection = physicalPalFrame(world, time, moving, { direction }); image = decoded.get(`${characterForWorld(world)}:locomotion`); }
+  const selection = physicalPalCanvasFrame(world, time, moving, { direction, action, phase });
+  const image = decoded.get(`${characterForWorld(world)}:${selection.kind}`);
   if (!image) return false;
   const { frame, atlas, mirror } = selection, [left, top, right, bottom] = frame.cell;
   const width = right - left, cellHeight = bottom - top, scale = height / (2.2 * atlas.pixelsPerUnit);

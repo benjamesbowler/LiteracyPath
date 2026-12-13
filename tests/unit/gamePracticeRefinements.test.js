@@ -9,7 +9,7 @@ import { AUDIO_QUEST_PATHS } from '../../src/data/generated/audioQuestPaths.gene
 import { SOUNDKEY_PROFILES, buildSoundKeySession } from '../../src/features/soundkeys/content.js';
 import { SENTENCE_FIX, SENTENCES } from '../../src/data/learnGamesData.js';
 import { WORD_MATCH_WORDS } from '../../src/utils/wordMatchProgression.js';
-import { buildPhonicsGardenRounds, blendFamilyChoices, buildPhonicsBlendMissions } from '../../src/components/learn/games/games/phonicsBuildingRounds.js';
+import { buildPhonicsGardenRounds, blendChoicePicture, blendFamilyChoices, buildPhonicsBlendMissions } from '../../src/components/learn/games/games/phonicsBuildingRounds.js';
 import { soundKeyPictureClue, soundKeysOctave } from '../../src/components/learn/games/games/soundKeysOctave.js';
 import { rescueChoices } from '../../src/components/learn/games/games/recognitionContrasts.js';
 import { authenticRepairOptions, hopPhrases, repairExample } from '../../src/components/learn/games/games/sentencePhrasing.js';
@@ -22,6 +22,7 @@ for (const difficulty of ['easy', 'medium', 'hard']) {
       const rounds = buildPhonicsGardenRounds(difficulty, gameRandom(seed));
       const counts = [0, 0, 0];
       assert.equal(rounds.length, 26);
+      assert.equal(rounds[0].word, rounds[1].sourceWord);
       if (difficulty === 'easy') {
         const map = rounds.find(row => row.sourceWord === 'map' && row.word === 'mat');
         assert.deepEqual([...map.bank].sort(), ['n', 'p', 't']);
@@ -54,7 +55,8 @@ for (const difficulty of ['easy', 'medium', 'hard']) {
         assert.ok(words.length >= 2 && new Set(words).size === words.length);
         for (const word of words) {
           assert.ok(word.endsWith(mission.rime) && word.length > mission.rime.length);
-          assert.ok(getChildWordAsset(word)?.image, word);
+          assert.ok(blendChoicePicture(word) && existsSync("public" + blendChoicePicture(word)), word);
+          assert.ok(AUDIO_QUEST_PATHS.has(getLedaWordAudioPath(word)), word);
         }
       }
     }

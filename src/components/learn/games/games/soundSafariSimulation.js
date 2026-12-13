@@ -1,3 +1,4 @@
+import { flySafariInsect } from './soundSafariHabitats.js';
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 export const SOUND_SAFARI_STEP = 1 / 60;
 const MAX_STEPS = 12;
@@ -33,7 +34,9 @@ export function advanceSoundSafariWorld(state, dt, { height, reducedMotion = fal
     critter.scareT = Math.max(0, critter.scareT - dt);
     critter.spawnT = Math.min(1, (critter.spawnT ?? 1) + dt * 2.5);
     const time = state.time + critter.phase;
-    if (critter.moveStyle === 'orbit') {
+    if (Number.isInteger(state.habitat)) {
+      if(motionDt || state.stillPerch) flySafariInsect(critter,state.habitat,state.time,state.stillPerch);
+    } else if (critter.moveStyle === 'orbit') {
       const targetX = critter.homeX + Math.sin(time * .92 * critter.speedScale) * critter.orbitX;
       const targetY = critter.homeY + Math.cos(time * .78 * critter.speedScale) * critter.orbitY;
       critter.x += (targetX - critter.x) * clamp(motionDt * 2.4, 0, 1);

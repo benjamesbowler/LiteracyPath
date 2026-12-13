@@ -23,7 +23,7 @@ function groveGrass(image,world) {
   if (!ctx) return image;
   ctx.fillStyle = world === 'moonwood' ? '#64709a' : world === 'dino' ? '#92aa63' : '#88bd75';
   ctx.fillRect(0,0,tile.width,tile.height);
-  ctx.globalAlpha = .29;
+  ctx.globalAlpha = .14;
   ctx.drawImage(image,0,0);
   return tile;
 }
@@ -57,7 +57,7 @@ export function createGroveSceneryDetails(THREE, { world, root, ground, paths, a
     if (images.horizon) {
       const map=texture(images.horizon),material=new THREE.MeshBasicMaterial({map,transparent:true,alphaTest:.025,depthWrite:false,side:THREE.FrontSide,toneMapped:false,fog:false});materials.add(material);
       const geometry=new THREE.PlaneGeometry(128 * images.horizon.width / images.horizon.height,128);geometries.add(geometry);
-      for(const place of plan.horizons){const mesh=new THREE.Mesh(geometry,material);mesh.position.set(place.x,place.y,place.z);mesh.rotation.y=place.yaw;mesh.renderOrder=-4;mesh.userData.groveAuthoredHorizon=true;group.add(mesh);}
+      for(const place of plan.horizons){const mesh=new THREE.Mesh(geometry,material);mesh.position.set(place.x,place.y + 11,place.z);mesh.rotation.y=place.yaw;mesh.renderOrder=-4;mesh.userData.groveAuthoredHorizon=true;group.add(mesh);}
     }
     if (images.kit) {
       const map=texture(images.kit),material=new THREE.MeshBasicMaterial({map,transparent:true,alphaTest:.04,depthWrite:true,side:THREE.DoubleSide,toneMapped:false});materials.add(material);

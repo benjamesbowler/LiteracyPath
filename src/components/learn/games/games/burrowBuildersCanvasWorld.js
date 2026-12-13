@@ -1,9 +1,11 @@
+import { drawPhysicalPalFallback } from '../shared/physicalPalFallback.js';
 import { bindBurrowTap } from './burrowPointerInput.js';
 import { createBurrowPreview } from './burrowPresentation.js';
 import { createArcadeRenderGate } from '../shared/arcadeFramePolicy.js';
-import { effectiveBurrowTerrain, terrainAt, walkingHeight, burrowWaterCells, burrowSeedBeds, burrowShelteredBeds, BUILD_SUPPLY_PILES } from '../../../../utils/burrowBuildersRules.js';
+import { paintMill } from './burrowMill.js';
+import { millState, effectiveBurrowTerrain, terrainAt, walkingHeight, burrowWaterCells, burrowSeedBeds, burrowShelteredBeds, BUILD_SUPPLY_PILES } from '../../../../utils/burrowBuildersRules.js';
 import { physicalThemeForDifficulty } from '../shared/physicalArcadeThemes.js';
-import { drawPhysicalPalArt, physicalPalFrame, preloadPhysicalPalArt, physicalPalArtDelivery } from '../shared/physicalPalArt.js';
+import { drawPhysicalPalArt, physicalPalCanvasFrame, preloadPhysicalPalArt, physicalPalArtDelivery } from '../shared/physicalPalArt.js';
 
 // The fallback projects the same bounded editable world. It owns only rendered
 // pixels and hit regions; construction, clocks, curriculum and saves stay in
@@ -123,14 +125,16 @@ export function createBurrowCanvasWorld(mount, { state, api, diagnostics, reduce
   diagnostics.current = { frames: 0, drawCalls: 0, frameMs: [], renderMs: [], steadyFrameMs: [], steadyRenderMs: [], quality: '2d', renderer: 'canvas', pixelRatio: 1,
     software: Boolean(old.software), transition: old.transition || { reason: 'graphics-unavailable' }, priorGl: { frames: old.frames, drawCalls: old.drawCalls, textures: old.textures, quality: old.quality } };
   const resize = () => { renderGate.invalidate(); width = Math.max(1, mount.clientWidth); height = Math.max(1, mount.clientHeight); rasterRatio = diagnostics.current.software && width > 650 ? .8 : 1; canvas.width = behind.width = front.width = Math.ceil(width * rasterRatio); canvas.height = behind.height = front.height = Math.ceil(height * rasterRatio); for (const context of [ctx, behindContext, frontContext]) context.setTransform(rasterRatio, 0, 0, rasterRatio, 0, 0); diagnostics.current.pixelRatio = rasterRatio; lastKey = ''; composedSplit = composedRevision = -1; };
+  let mill=null, lastShade='';
   const cache = (id, draw, bounds) => { if (!sprites.has(id)) sprites.set(id, cachedLayer(width, height, draw, bounds)); return sprites.get(id); };
-  const add = (id, x, z, draw, bounds, used) => { const sprite = cache(id, draw, bounds); used.add(id); ((id.includes(':place:') || id.includes(':letters:')) ? overlays : objects).push({ depth: p.depth(x, z), sprite }); };
+  const add = (id, x, z, draw, bounds, used) => { const sprite = cache(id, draw, bounds); used.add(id); ((id.includes(':place:') || id.includes(':letters:')) ? overlays : objects).push({ depth: p.depth(x, z), tree:id.includes(':tree:'), sprite }); };
   function rebuild(current, world) {
     const theme = physicalThemeForDifficulty(current.difficulty), free = current.freeBuilding || current.phase === 'creative';
     const reading = current.difficulty === 'hard' && !free;
     currentTheme = theme;
     p = createBurrowProjection(width, height, world.camera, reading, free);
     const project = p.project, key = `${width}:${height}:${world.camera}:${reading}:${free}:${revision}`, used = new Set(); objects = []; overlays = []; hitRegions = []; rebuilds++;
+    mill=millState(world);
     const terrain = [];
     for (let z = 0; z < 11; z++) for (let x = 0; x < 11; x++) { const tile = effectiveBurrowTerrain(world, x, z); if (tile) terrain.push({ x, z, ...tile }); }
     terrain.sort((a, b) => p.depth(a.x, a.z) - p.depth(b.x, b.z));
@@ -139,15 +143,24 @@ export function createBurrowCanvasWorld(mount, { state, api, diagnostics, reduce
       draw.fillStyle = theme.sky; draw.fillRect(0, 0, width, height);
       const horizon = imageBank.get(`${theme.id}-horizon`);
       if (horizon) { const horizonWidth = width * 1.06, horizonHeight = horizonWidth * horizon.naturalHeight / horizon.naturalWidth; draw.drawImage(horizon, -width * .03, width < 500 ? height * .28 : -height * .05, horizonWidth, horizonHeight); }
+      const river = draw.createLinearGradient(0, 0, 0, height);
+      river.addColorStop(0, theme.id === 'moonwood' ? '#719ec4' : '#82d9f3');
+      river.addColorStop(.55, theme.id === 'moonwood' ? '#40628e' : '#39abd3');
+      river.addColorStop(1, '#a5eaff');
       for (const tile of terrain) {
         const x = tile.x - 5, z = tile.z - 5, y = tile.water || tile.dryBed ? -.45 : tile.height;
         box(draw, p, imageBank, { x, y: -3.3, z, h: 1.5, material: 'stone', color: theme.stone, seed: tile.x * 13 + tile.z });
         box(draw, p, imageBank, { x, y: -1.8, z, h: y + 1.8, material: 'soil', seed: tile.x * 13 + tile.z });
         const top = [[x - .5, y, z - .5], [x + .5, y, z - .5], [x + .5, y, z + .5], [x - .5, y, z + .5]].map(v => project(...v));
-        if (tile.water) surface(draw, [[x - .5, -.255, z - .5], [x + .5, -.255, z - .5], [x + .5, -.255, z + .5], [x - .5, -.255, z + .5]].map(v => project(...v)), null, theme.id === 'moonwood' ? '#719ec4' : '#8cd5df');
+        if (tile.water) surface(draw, [[x - .5, -.255, z - .5], [x + .5, -.255, z - .5], [x + .5, -.255, z + .5], [x - .5, -.255, z + .5]].map(v => project(...v)), null, river);
         else {
           const path = !tile.dryBed && tile.z === 3 && [3, 7].includes(tile.x) && !world.blocks.some(b => b.x === tile.x && b.z === tile.z);
+          if (!tile.dryBed && !path) {
+            polygon(draw, top); draw.fillStyle = theme.ground; draw.fill();
+            draw.save(); draw.globalAlpha = .26;
+          }
           surface(draw, top, imageBank.get(tile.dryBed || path ? 'soil' : 'grass'), theme.ground, 0, tile.x * 19 + tile.z * 7);
+          if (!tile.dryBed && !path) draw.restore();
         }
         if (tile.water) { const q = project(x, -.25, z); draw.strokeStyle = '#f1fbff88'; draw.lineWidth = 1; draw.beginPath(); draw.ellipse(q.x, q.y, p.scale * .19, p.scale * .05, 0, 0, Math.PI); draw.stroke(); }
         const cell = { x: tile.x, z: tile.z }; hitRegions.push({ polygon: tile.water ? [[x - .5, -.255, z - .5], [x + .5, -.255, z - .5], [x + .5, -.255, z + .5], [x - .5, -.255, z + .5]].map(v => project(...v)) : top, cell, depth: p.depth(x, z) - .1 });
@@ -161,7 +174,7 @@ export function createBurrowCanvasWorld(mount, { state, api, diagnostics, reduce
       const x=bed.x-5,z=bed.z-5;
       add(key+':sprouts:'+x+':'+z+':'+bed.wet,x,z,draw=>{
         const bank = project(x,.03,z);
-        draw.fillStyle = '#9a5531';
+        draw.fillStyle = bed.wet ? '#592d22' : '#aa6e43';
         draw.beginPath(); draw.ellipse(bank.x,bank.y,p.scale*.33,p.scale*.18,0,0,Math.PI*2); draw.fill();
         for (const offset of [-.19,0,.19]) {
           const q=project(x+offset,bed.wet?.31:.07,z);
@@ -179,6 +192,7 @@ export function createBurrowCanvasWorld(mount, { state, api, diagnostics, reduce
     }
     const dry = burrowShelteredBeds(world);
     for (const block of world.blocks) {
+      if (block.sluice) continue;
       const id = `${key}:part:${block.x}:${block.z}:${block.y}:${block.type}:${block.rotation}:${Math.round((block.growth || 0) * 12)}:${dry.some(b => b.x === block.x && b.z === block.z && b.y === block.y)}`;
       add(id, block.x - 5, block.z - 5, draw => part(draw, p, imageBank, block, theme, dry.some(b => b.x === block.x && b.z === block.z && b.y === block.y)), boundsFor(p, block.x - 5, block.y, block.z - 5, (block.type === 'roof' ? .63 : block.type === 'bridge' ? .53 : .5) + .06, ({ bridge: .6, roof: .6, window: .86, garden: .65, gate: 1, bed: .63, dam: .95, channel: .15 })[block.type] + .08 || 1.03), used);
       const [w, h, d] = ({ bridge: [1.05,.6,.95], roof: [1.24,.6,1.26], window: [.92,.86,.2], garden: [.95,.65,.95], gate: [.95,1,.15], bed: [.8,.6,.98], dam: [1,.95,.27], channel: [.99,.15,.99] })[block.type] || [.92,.94,.92], vertices = [], a = block.rotation * Math.PI / 2;
@@ -265,7 +279,7 @@ export function createBurrowCanvasWorld(mount, { state, api, diagnostics, reduce
     const key = `${width}:${height}:${world.camera}:${world.islandId}:${current.difficulty}:${current.cursor}:${current.phase}:${current.freeBuilding}:${current.chunks.join('|')}:${world.gathered.join('|')}:${world.selectedPart}:${world.blocks.map(b => `${b.x}:${b.z}:${b.y}:${b.type}:${b.rotation}:${Math.round((b.growth || 0) * 12)}`).join('|')}:${revision}`;
     if (lastKey !== key) { rebuild(current, world); lastKey = key; }
     ctx.clearRect(0, 0, width, height); ctx.drawImage(background.canvas, background.x, background.y);
-    if (!api.current?.isPaused?.()) heldVisualTime = time / 1000;
+    if (!api.current?.isPaused?.() && oldTime) heldVisualTime += Math.min(.1,(time-oldTime)/1000);
     const at = reducedMotion ? 0 : heldVisualTime, moving = !api.current?.isPaused?.() && api.current?.moving?.(), heightY = walkingHeight(world, Math.round(world.player.x), Math.round(world.player.z)) ?? 0;
     const actor = p.project(world.player.x - 5, heightY + .12, world.player.z - 5), actorDepth = p.depth(world.player.x - 5, world.player.z - 5), palScale = width < 500 && height >= 460 ? 1.5 : 1.12, size = 2.2 * p.scale * palScale;
     const relative = (api.current?.facing?.() || 0) - p.angle, direction = Math.abs(Math.sin(relative)) > Math.abs(Math.cos(relative)) ? Math.sin(relative) > 0 ? 'right' : 'left' : Math.cos(relative) > 0 ? 'front' : 'back', action = current.phase === 'celebrating' ? 'celebrate' : 'carry';
@@ -273,30 +287,70 @@ export function createBurrowCanvasWorld(mount, { state, api, diagnostics, reduce
     const drawGuide = () => {
       ctx.fillStyle = '#493f3738'; ctx.beginPath(); ctx.ellipse(actor.x, actor.y, size * .16, size * .045, 0, 0, Math.PI * 2); ctx.fill();
       delivered = drawPhysicalPalArt(ctx, { world: currentTheme.id, time: at, moving, direction, action, x: actor.x, y: actor.y, height: size });
-      if (!delivered) { ctx.fillStyle = '#ffe08c'; ctx.beginPath(); ctx.ellipse(actor.x, actor.y - size * .43, size * .22, size * .4, 0, 0, Math.PI * 2); ctx.fill(); }
-      const pose = physicalPalFrame(currentTheme.id, at, moving, { direction, action }), unit = size / 2.2, pivot = p.project(0, .47, 0);
+      const recovery = !delivered && currentTheme.id === 'meadow'
+        ? drawPhysicalPalFallback(ctx, { world: currentTheme.id, x: actor.x, y: actor.y, height: size, time: at * 8, moving, direction, action })
+        : null;
+      if (!delivered && !recovery) { ctx.fillStyle = '#ffe08c'; ctx.beginPath(); ctx.ellipse(actor.x, actor.y - size * .43, size * .22, size * .4, 0, 0, Math.PI * 2); ctx.fill(); }
+      const pose = physicalPalCanvasFrame(currentTheme.id, at, moving, { direction, action }), unit = size / 2.2, pivot = p.project(0, .47, 0);
       const [left, top, right, bottom] = pose.frame.cell, pixelUnit = unit / pose.atlas.pixelsPerUnit, anchorX = pose.mirror ? right - left - pose.frame.anchor[0] : pose.frame.anchor[0];
       diagnostics.current.palBounds = { x: actor.x - anchorX * pixelUnit, y: actor.y - pose.frame.anchor[1] * pixelUnit, width: (right - left) * pixelUnit, height: (bottom - top) * pixelUnit };
-      const grip = { x: actor.x + pose.rightHand[0] * unit, y: actor.y - pose.rightHand[1] * unit }, scale = .58 * palScale;
-      if (current.phase !== 'celebrating') ctx.drawImage(carryLayer.canvas, grip.x + (carryLayer.x - pivot.x) * scale, grip.y + (carryLayer.y - pivot.y) * scale, carryLayer.canvas.width * scale, carryLayer.canvas.height * scale);
+      const grip = recovery?.handSockets.rightHand ?? { x: actor.x + pose.rightHand[0] * unit, y: actor.y - pose.rightHand[1] * unit }, scale = .58 * palScale;
+      if (current.phase === 'celebrating') return;
+      if (world.selectedPart === 'channel') {
+        // The banks are terrain. Carry a spade by its shaft instead.
+        ctx.save();
+        ctx.translate(grip.x, grip.y);
+        ctx.rotate(grip.x < actor.x ? .58 : -.58);
+        ctx.scale(unit, unit);
+        ctx.fillStyle = '#65391f';
+        ctx.fillRect(-.045, -.1, .09, .52);
+        ctx.fillStyle = '#ffb940';
+        ctx.fillRect(-.11, -.14, .22, .08);
+        ctx.beginPath();
+        ctx.moveTo(-.15, .32); ctx.lineTo(.15, .32);
+        ctx.quadraticCurveTo(.17, .55, 0, .62);
+        ctx.quadraticCurveTo(-.17, .55, -.15, .32);
+        ctx.fillStyle = '#ebf4ff'; ctx.fill();
+        ctx.lineWidth = .027; ctx.strokeStyle = '#354865'; ctx.stroke();
+        ctx.restore();
+      } else ctx.drawImage(carryLayer.canvas, grip.x + (carryLayer.x - pivot.x) * scale, grip.y + (carryLayer.y - pivot.y) * scale, carryLayer.canvas.width * scale, carryLayer.canvas.height * scale);
     };
     // Compose every actual structure into two depth banks. Repaint these only
     // when an edit/growth beat occurs or the guide crosses an object's depth.
     // This removes hundreds of alpha-image submissions during steady play,
     // while retaining correct occlusion and every editable saved piece.
     let split = objects.findIndex(item => item.depth > actorDepth); if (split < 0) split = objects.length;
-    if (split !== composedSplit || rebuilds !== composedRevision) {
+    const aim=api.current?.aimedCell?.()||world.selection;
+    const shade=aim.x+':'+aim.z;
+    if (split !== composedSplit || rebuilds !== composedRevision || lastShade!==shade) {
+      lastShade=shade;
       behindContext.clearRect(0, 0, width, height); frontContext.clearRect(0, 0, width, height);
-      for (const [i, item] of objects.entries()) (i < split ? behindContext : frontContext).drawImage(item.sprite.canvas, item.sprite.x, item.sprite.y);
+      const target=p.project(aim.x-5,Math.max(0,terrainAt(aim.x,aim.z)?.height||0),aim.z-5);
+      const bed=mill && p.project(2,.35,mill.z-5);
+      for (const [i, item] of objects.entries()){
+        const buffer=i<split?behindContext:frontContext;
+        const {canvas,x,y}=item.sprite;
+        if(item.tree){
+          const blocks=(point,depth)=>item.depth>depth && point.x>=x && point.x<x+canvas.width && point.y>=y && point.y<y+canvas.height;
+          if(blocks(target,p.depth(aim.x-5,aim.z-5)) || (bed && blocks(bed,p.depth(2,mill.z-5)))) buffer.globalAlpha=.25;
+        }
+        buffer.drawImage(canvas,x,y);buffer.globalAlpha=1;
+      }
       composedSplit = split; composedRevision = rebuilds;
     }
-    ctx.drawImage(behind, 0, 0, width, height); drawGuide(); ctx.drawImage(front, 0, 0, width, height);
+    ctx.drawImage(behind, 0, 0, width, height);
+    if (mill && p.depth(-.5,mill.z-5)<=actorDepth) paintMill(ctx,p,mill,at);
+    drawGuide();
+    if (mill && p.depth(-.5,mill.z-5)>actorDepth) paintMill(ctx,p,mill,at);
+    ctx.drawImage(front, 0, 0, width, height);
     // Reading places remain visible at their truthful world projections even
     // when a tall authored canopy extends across the ground marker.
     for (const item of overlays) ctx.drawImage(item.sprite.canvas, item.sprite.x, item.sprite.y);
     const free = current.phase === 'creative' || current.freeBuilding, reading = current.difficulty === 'hard' && !free;
     const remove = api.current?.toolMode?.() === 'remove', selection = api.current?.aimedCell() || world.selection;
     const previewResult = placementPreview(world, { selection, reading, remove });
+    ctx.save();
+    if (previewResult.alreadyDug || (!reading && !remove && mill && selection.x === 5 && selection.z === mill.z)) ctx.globalAlpha = 0;
     const sy = previewResult.y, outline = [[-.52, -.52], [.52, -.52], [.52, .52], [-.52, .52]].map(([dx, dz]) => p.project(selection.x - 5 + dx, sy + .07, selection.z - 5 + dz));
     if (!reading && !remove && previewResult.valid) { ctx.save(); ctx.globalAlpha = .64; part(ctx, p, imageBank, { ...selection, y: sy, type: world.selectedPart, rotation: previewResult.rotation }, currentTheme); ctx.restore(); }
     polygon(ctx, outline); ctx.fillStyle = previewResult.valid === false ? '#e9c9e855' : '#fff0af55'; ctx.fill(); ctx.strokeStyle = '#fff9dc'; ctx.lineWidth = 5; ctx.stroke(); ctx.strokeStyle = '#203644'; ctx.lineWidth = 2; ctx.stroke();
@@ -305,9 +359,10 @@ export function createBurrowCanvasWorld(mount, { state, api, diagnostics, reduce
     if (previewResult.valid === false) {
       ctx.lineWidth = 3; for (const sign of [-1, 1]) { const a = projectMarker(-.3, -.3 * sign), b = projectMarker(.3, .3 * sign); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
     }
+    ctx.restore();
     diagnostics.current.placementPreview = { ...previewResult };
     if (burrowWaterCells(world).has('5:10')) { const a = p.project(-.44, -.3, 5.49), b = p.project(.44, -.3, 5.49), c = p.project(.44, -3, 5.49), d = p.project(-.44, -3, 5.49); const gradient = ctx.createLinearGradient(a.x, a.y, d.x, d.y); gradient.addColorStop(0, '#c2f4f1c0'); gradient.addColorStop(1, '#8abfd9a0'); polygon(ctx, [a, b, c, d]); ctx.fillStyle = gradient; ctx.fill(); for (let i = 0; i < 8; i++) { const y = -.35 - ((at * 1.5 + i * .31) % 2.6), q = p.project(Math.sin(i * 2.1) * .3, y, 5.5), end = p.project(Math.sin(i * 2.1) * .3, y - .16, 5.5); ctx.strokeStyle = '#f5ffffbc'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(end.x, end.y); ctx.stroke(); } }
-    if (!reducedMotion) for (let i = 0; i < 18; i++) {
+    if (!reducedMotion && at<4) for (let i = 0; i < 18; i++) {
       const x = Math.sin(i * 9.7) * 4.8, z = Math.cos(i * 12.2) * 4.8;
       if (world.blocks.some(b => b.type === 'roof' && Math.abs(b.x - 5 - x) < .55 && Math.abs(b.z - 5 - z) < .65)) continue;
       const y = 3.5 - ((at + i * .3) % 2.7), q = p.project(x, y, z), end = p.project(x, y - .07, z); ctx.strokeStyle = '#e4f2ff65'; ctx.lineWidth = .75; ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(end.x, end.y); ctx.stroke();

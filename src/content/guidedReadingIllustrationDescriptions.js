@@ -816,7 +816,7 @@ export const GUIDED_READING_ILLUSTRATION_DESCRIPTIONS = Object.freeze({
   "meadow-pals-09-shy-comes-out-to-play::6": "Cuddly waits quietly with paws together and tail on the grass.",
   "meadow-pals-09-shy-comes-out-to-play::7": "Shy steps out onto the grass and faces Cuddly.",
   "meadow-pals-09-shy-comes-out-to-play::8": "Shy and Cuddly sit side by side beneath the barn latch.",
-  "meadow-pals-09-shy-comes-out-to-play::9": "Shy and Cuddly run ahead of Bouncy and Muddy.",
+  "meadow-pals-09-shy-comes-out-to-play::9": "Shy and Cuddly run ahead of Woolly and Muddy.",
   "meadow-pals-10-giggly-has-the-hiccups::1": "Giggly lifts one orange foot and throws her wings back.",
   "meadow-pals-10-giggly-has-the-hiccups::2": "Both feet kick out above the grass with Giggly's neck stretched high.",
   "meadow-pals-10-giggly-has-the-hiccups::3": "Giggly sits with her beak wide open and wings spread.",

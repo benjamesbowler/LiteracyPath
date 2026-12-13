@@ -65,3 +65,9 @@
   .tower-tumble__hud { top:12px; width:min(480px,calc(100% - 552px)) }
   .tower-tumble__tools { top:112px }
 }
+
+.tower-tumble__section{position:absolute;right:1%;top:38%;width:clamp(52px,7.8%,98px);pointer-events:none;filter:drop-shadow(0 3px 3px #08273638)}
+@media(prefers-reduced-motion:no-preference){
+  .tower-tumble__section rect{transition:y .48s ease}
+}
+@media(max-height:490px){.tower-tumble__section{top:25%;width:52px}}

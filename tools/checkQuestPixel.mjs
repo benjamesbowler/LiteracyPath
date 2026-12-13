@@ -327,7 +327,7 @@ assets.push(
   "seedwake/characters/samurai-blue/idle.png",
   "seedwake/characters/samurai-green/idle.png"
 );
-const premiumResidents = ["pip", "moss", "tumble", "bramble"];
+const premiumResidents = ["bouncy", "pip", "moss", "tumble", "bramble"];
 assets.push("seedwake/characters-premium/SOURCE.md");
 for (const resident of premiumResidents) {
   assets.push(

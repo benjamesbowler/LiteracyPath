@@ -10,7 +10,8 @@ export function detachedReelReadMotorState(state) {
   return {
     elapsed: state.elapsed, stage: state.stage, boatPosition: state.boatPosition,
     boatVelocity: state.boatVelocity || 0, facing: state.facing,
-    level: { visibleFish: state.level.visibleFish, fishSpeed: state.level.fishSpeed, hookSpeed: state.level.hookSpeed },
+    longCast:state.longCast,
+    level: { ground:state.level.ground, visibleFish: state.level.visibleFish, fishSpeed: state.level.fishSpeed, hookSpeed: state.level.hookSpeed },
     fish: state.fish.map(({ id, slot, phase, direction }) => ({ id, slot, phase, direction })),
     steering: 0, reeling: false, castPending: false, hook: null, fight: null,
     paused: false, complete: false, celebrating: false,

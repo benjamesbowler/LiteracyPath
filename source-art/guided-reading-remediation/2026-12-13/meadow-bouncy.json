@@ -1,0 +1,36 @@
+{
+  "character": "MEADOW-BOUNCY",
+  "canon": "docs/content/STORY_BIBLE_PART_2_CANON.md",
+  "operation": "ImageGen local edits to existing covers, WebP quality 94 effort 6",
+  "review": "Two yellow wool arms and two separate silver spring legs with one attached cloven hoof each. The raised hoof in book 06 keeps the bell.",
+  "sources": [
+    {
+      "source": "/guided-reading/series/meadow-pals/book-04/cover.webp",
+      "originalSha256": "6779d80489b004f8cdd5d94fe3d2ae7f1f51ecbddc346f558e7e49935179ffe0",
+      "edit": "Make a precise local correction to the supplied original LiteracyPath Meadow Pals illustration. Keep this exact wide composition, layout, camera, clean bold outlined cartoon style, colours, character sizes and expressions, full scenery and all existing characters. Only change the yellow sheep MEADOW-BOUNCY. She needs precisely TWO visibly separate short yellow woolly ARMS, one each side attached to her shoulders at scarf height, ending in one little dark brown split hoof each like mittens. Both arms extend for balance, one to screen left and one to screen right, clearly distinct from her ears and tail. Exactly TWO silver-metal coil-spring LEGS under her body, each ending with one attached orange cloven hoof, dark ink cleft line. Four limbs total. Keep a red neckerchief. No ordinary legs, no extra limbs, no fingers. Preserve existing lettering exactly if present. 16:9 book cover without lettering. Keep the pink pig, mouse, hen and donkey in place. Keep her two spread spring legs as on the original, but change the metal from yellow to grey.",
+      "inputSha256": "ff1b5ef5980ee546b9036a508c99ed3bd5b8203b054c88093456f7be11c7a4cf",
+      "outputSha256": "4a4314d6968095b0ec6e0a183ac501b9b1a19ac660da14b0a6bdae852510ef4b"
+    },
+    {
+      "source": "/guided-reading/series/meadow-pals/book-06/cover.webp",
+      "originalSha256": "a225efd945f79cf3fb5f09ddcaf52e61d4b83611489b78699bf0ef4de29a7558",
+      "edit": "Make a precise local correction to the supplied original LiteracyPath Meadow Pals illustration. Keep this exact wide composition, layout, camera, clean bold outlined cartoon style, colours, character sizes and expressions, full scenery and all existing characters. Only change the yellow sheep MEADOW-BOUNCY. She needs precisely TWO visibly separate short yellow woolly ARMS, one each side attached to her shoulders at scarf height, ending in one little dark brown split hoof each like mittens. Both arms extend for balance, one to screen left and one to screen right, clearly distinct from her ears and tail. Exactly TWO silver-metal coil-spring LEGS under her body, each ending with one attached orange cloven hoof, dark ink cleft line. Four limbs total. Keep a red neckerchief. No ordinary legs, no extra limbs, no fingers. Preserve existing lettering exactly if present. 16:9 text free book cover. Crucial variation: keep her EXISTING raised arm holding the small ringing brass bell. Complete it with one small dark hoof gripping that bell, add only her missing opposite arm extended to screen left. Two visible arms total. Leave the sleeping grey donkey, green blanket, hay bed, toast, hen, rooster and barn untouched.",
+      "inputSha256": "07212512b0dd7fce4979a061a73e293b520a886ca7c55b5e0589c93a396a996e",
+      "outputSha256": "3ecf74710986a1a750017f4f6d8aecfc86456fd553d8fba67aa2394eb7f0ae19"
+    },
+    {
+      "source": "/guided-reading/series/meadow-pals/book-10/cover.webp",
+      "originalSha256": "d457931e34b5d3d1d4e8284d354ca74022b726769d7dda1f67c45e2155b000a0",
+      "edit": "Make a precise local correction to the supplied original LiteracyPath Meadow Pals illustration. Keep this exact wide composition, layout, camera, clean bold outlined cartoon style, colours, character sizes and expressions, full scenery and all existing characters. Only change the yellow sheep MEADOW-BOUNCY. She needs precisely TWO visibly separate short yellow woolly ARMS, one each side attached to her shoulders at scarf height, ending in one little dark brown split hoof each like mittens. Both arms extend for balance, one to screen left and one to screen right, clearly distinct from her ears and tail. Exactly TWO silver-metal coil-spring LEGS under her body, each ending with one attached orange cloven hoof, dark ink cleft line. Four limbs total. Keep a red neckerchief. No ordinary legs, no extra limbs, no fingers. Preserve existing lettering exactly if present. 16:9 text free book cover. Bouncy stands on the right facing the startled white goose. Two arms open. Keep white goose, red hen, fence and barn unchanged.",
+      "inputSha256": "1409021a94dc3461ffbf377965a7dd6a463fe0dffab8c5109a4737206ad0efc4",
+      "outputSha256": "6303896bfce9c780bbb2f9963436f84c7e899f1b8f703b657a7016f3cb3aa3e1"
+    },
+    {
+      "source": "/guided-reading/series/meadow-pals/book-17/cover.webp",
+      "originalSha256": "320d95ce43491ad571321c2e842bad85ece76cb93dab92e449614c4273fee9f7",
+      "edit": "Make a precise local correction to the supplied original LiteracyPath Meadow Pals illustration. Keep this exact wide composition, layout, camera, clean bold outlined cartoon style, colours, character sizes and expressions, full scenery and all existing characters. Only change the yellow sheep MEADOW-BOUNCY. She needs precisely TWO visibly separate short yellow woolly ARMS, one each side attached to her shoulders at scarf height, ending in one little dark brown split hoof each like mittens. Both arms extend for balance, one to screen left and one to screen right, clearly distinct from her ears and tail. Exactly TWO silver-metal coil-spring LEGS under her body, each ending with one attached orange cloven hoof, dark ink cleft line. Four limbs total. Keep a red neckerchief. No ordinary legs, no extra limbs, no fingers. Preserve existing lettering exactly if present. 16:9 book cover without lettering. Preserve collie, goat, chick, cat, complete unbroken race ribbon, fence, red barn, flowers, spring placement. Keep the woolly arms clear of the other animals.",
+      "inputSha256": "e2b31f6cd34dc590e796d0f0c986a01de4023cd699469ae727b9d956ab892b0f",
+      "outputSha256": "a98f63f64fc214185fab75c0fa9835b1b9093c8cd99e73cca12371964b32e7e3"
+    }
+  ]
+}

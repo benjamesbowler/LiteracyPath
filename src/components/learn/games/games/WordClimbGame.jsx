@@ -26,7 +26,9 @@ import "./WordClimbGame.css";
 
 function safeSfx(enabled, effect) { if (enabled) { try { effect(); } catch { /* Playback is optional. */ } } }
 
-export default function WordClimbGame({ difficulty = "easy", startLevel = 0, onScoreUpdate,
+import ActionTools from './ActionTools.jsx';
+import { springSide } from './wordClimbBoughs.js';
+export default function WordClimbGame({ gameToolsHost, difficulty = "easy", startLevel = 0, onScoreUpdate,
   onProgressUpdate, onComplete, onCheckpoint, onEngineReady, onSessionStart, onRequestNextLevel, onRequestReplay, onRequestHistoricalReplay, onExit, sessionSeed = 0, journey = null, isSoundEnabled = true, progressScopeKey = "default" }) {
   const seed=Number.isSafeInteger(sessionSeed)&&sessionSeed>=0?sessionSeed:0;
   const initialChapter=Number.isInteger(journey?.index)&&journey.index>=0&&journey.index<12?journey.index:0;
@@ -66,6 +68,7 @@ export default function WordClimbGame({ difficulty = "easy", startLevel = 0, onS
   const crossingDestination=useRef(null);
   const guideActive=useRef(false);
   const [guided,setGuided]=useState(false);
+  const climbTools = useRef(null);
   const guideClimb=useCallback(active=>{
     if(guideActive.current===active)return;
     guideActive.current=active;
@@ -367,6 +370,10 @@ export default function WordClimbGame({ difficulty = "easy", startLevel = 0, onS
     inputLatch.clear();input.current={left:false,right:false,up:false};renderMetrics.input(performance.now());
     worldElement.current?.closest(".word-climb")?.focus({preventScroll:true});
   },[world,renderMetrics,inputLatch]);
+  useLayoutEffect(()=>{
+    climbTools.current={actionTools:()=>[{title:'Canopy crossing',note:'Both boughs lead to the same words. Rest on the perch as long as you like.',
+      options:[{label:'Auto climb',selected:guideActive.current,choose:()=>guideClimb(!guideActive.current)}]}]};
+  },[guideClimb]);
   function controlButton(direction) {
     const press = () => {
       if (world.paused || world.completed) return;
@@ -418,13 +425,14 @@ export default function WordClimbGame({ difficulty = "easy", startLevel = 0, onS
         onClick={() => { if (!world.paused) { const voice = cue.play(session.target); completionDwell.current?.waitFor(voice); } }}>♪</button>
     </header>
     <div ref={worldElement} className="wc-world" data-wc="world" data-view-height={viewport.viewHeight} inert={finished || saveHeld || undefined}>
+      <ActionTools host={gameToolsHost} engine={climbTools}/>
       <WordClimbScene world={paintedWorld} difficulty={difficulty} renderMetrics={renderMetrics} />
       {world.journey.phase === "climb" && <div className="wc-next-words" aria-label={crossing ? "Choose a physical bough" : "Words on the next ledges"}>
         {crossing ? <>
           <span>{crossing.phase === 'out' ? `${route.place} · Go around the hollow`
             : previousWord ? `Which starts like ${previousWord}?` : `Compare the first sounds. Find /${session.target}/.`}</span>
           {crossing.phase === 'back' && preview}
-          <div className="wc-cross-controls">{crossing.phase==="out"?<><button type="button" onClick={()=>crossTo(-1)} aria-label="Cross left bough">← Left bough</button><button type="button" onClick={()=>crossTo(1)} aria-label="Cross right bough">Right bough →</button></>:<button type="button" onClick={()=>crossTo(crossing.side)}>Cross to the canopy</button>}</div>
+          <div className="wc-cross-controls">{crossing.phase==="out"?<><button type="button" onClick={()=>crossTo(-1)} aria-label="Cross left bough">← {springSide(world.step,world.journey.stageIndex)===-1?'Springy':'Steps'}</button><button type="button" onClick={()=>crossTo(1)} aria-label="Cross right bough">{springSide(world.step,world.journey.stageIndex)===1?'Springy':'Steps'} →</button></>:<button type="button" onClick={()=>crossTo(crossing.side)}>Cross to the canopy</button>}</div>
         </>:<><span>Words on the next ledges</span>{preview}
           {route&&<progress className="wc-route-progress" aria-label="Climb to the next word ledges" max={route.top-route.start} value={Math.max(0,world.y-route.start)}/>}
         </>}

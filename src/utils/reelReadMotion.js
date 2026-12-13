@@ -92,7 +92,17 @@ export function stepReelReadFish(fish, layout, level, elapsed) {
   const period = Math.max(channel.right-channel.left+170, perLane*spacing);
   const currentDirection=lane%2?-1:1;
   const raw = Math.floor(fish.slot/lanes)*spacing+elapsed*level.fishSpeed*currentDirection;
-  const x = ((raw%period)+period)%period-85+channel.left;
+  const baseline = ((raw%period)+period)%period-85+channel.left;
+  // Periodic flow has a bounded derivative. The smallest gap between
+  // neighbours remains >125px even with an opposing current on the next lane.
+  let x=baseline;
+  const ground=layout.ground??level.ground;
+  if (Number.isInteger(ground)) {
+    const k=2*Math.PI/period;
+    const jetty=channel.left+70;
+    const eddy=layout.width*[.73,.55,.83][ground];
+    x-=(.053*Math.sin((baseline-jetty)*k)+.072*Math.sin((baseline-eddy)*k*2)/2)/k;
+  }
   const labelY = layout.fishLabels[lane]+(layout.compact?0:Math.sin(elapsed*.7+fish.phase)*2);
   const faceHalf=54; // includes the authored plaque's .15rad rotation
   return { x, y: labelY+layout.fishBodyOffset, labelX: x, labelY,
