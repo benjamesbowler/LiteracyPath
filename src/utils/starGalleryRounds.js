@@ -1,3 +1,4 @@
+import { clearingPlot } from './clearingPlot.js';
 import { replayShuffle } from "./gameReplay.js";
 import { getChildWordAsset } from "../data/childAssets.js";
 import { starRubric } from "./starRubric.js";
@@ -301,8 +302,17 @@ export function starGalleryLevel(difficulty = "easy", levelIndex = 0, sessionSee
   };
 }
 
-export function starGalleryLadder(difficulty = "easy", sessionSeed = 0) {
-  return Array.from({ length: 10 }, (_, index) => starGalleryLevel(difficulty, index, sessionSeed));
+export function starGalleryLadder(difficulty = "easy", sessionSeed = 0, storyChapter = null) {
+  return Array.from({ length: 10 }, (_, index) => {
+    const base=starGalleryLevel(difficulty,index,sessionSeed);
+    // Interleave the legacy specialist repairs, particularly the advanced
+    // spelling and grammar rounds. A replay rotates the plot at each stop.
+    if(storyChapter==null || (index>0 && (index+storyChapter)%2))return base;
+    const lines=clearingPlot(difficulty,index,sessionSeed,storyChapter);
+    return {...base,story:true,focusSkill:'Story repair',objective:'Fix four lines to tell a story',
+      items:lines.map((line,i)=>({...base.items[i],id:difficulty+'-'+index+'-'+line.id,
+        repairs:[validateRepair(line)]}))};
+  });
 }
 
 export function starGalleryStars({ correct, total, mistakes } = {}) {

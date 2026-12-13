@@ -53,7 +53,31 @@
   background:white; color:#18263e; min-width:56px; min-height:56px; font-weight:800; touch-action:manipulation; }
 @media(min-width:768px) and (min-height:568px){ .lg-sound-beat-build button { min-width:72px; min-height:72px; } }
 
-.lg-sound-beat-assembly { flex-wrap:wrap; }
+.lg-sound-beat-assembly { flex-wrap:wrap; padding-bottom:16px; }
+.lg-sound-beat-assembly span { position:relative; }
+.lg-sound-beat-assembly span::after {
+  content:""; position:absolute; width:64%; height:16px; top:100%; left:18%;
+  background:linear-gradient(90deg,transparent 44%,#355074 44% 56%,transparent 56%);
+  border-bottom:4px solid #355074; border-radius:2px;
+}
+.lg-sound-beat-assembly span.is-played { background:#ffe082; animation:sb-land .32s ease-out; }
+.lg-sound-beat-players button, .lg-remix-row { display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap; }
+.lg-sound-beat-players button[aria-pressed="true"] { background:#ffe190; border-color:#9e5c26; }
+.lg-sound-beat-players button.is-playing img, .lg-remix-row .is-playing { animation:sb-perform .48s both; }
+.lg-sound-beat-build.is-paused * { animation-play-state:paused!important; }
+.lg-sound-beat-players button img, .lg-remix-row img { width:46px; height:46px; object-fit:contain; }
+.lg-beat-remix button { min-width:56px; min-height:56px; padding:6px 10px; border-radius:16px; border:2px solid #284777; background:#fff4bc; color:#18263e; }
+.lg-remix-row { margin:8px 0; }
+@keyframes sb-land { from { transform:translateY(-7px); } }
+@keyframes sb-perform { 24% { transform:translateY(-4px) rotate(-3deg); } 50% { transform:translateY(4px) rotate(5deg); } 79% { transform:translateY(-2px); } }
+@media (max-height:420px) {
+  .lg-premium-complete:has(.lg-beat-remix) > div { gap:6px 12px; padding-block:10px; }
+  .lg-premium-complete:has(.lg-beat-remix) .lg-premium-guide-kicker { display:none; }
+  .lg-premium-complete:has(.lg-beat-remix) .lg-practice-review { grid-column:1 / -1; }
+  .lg-sound-beat-build:not([hidden]) { inset:4px 8px; }
+  .lg-sound-beat-build .lg-sound-beat-players img { height:32px; width:32px; }
+}
+@media (prefers-reduced-motion:reduce) { .lg-sound-beat-build *, .lg-remix-row * { animation:none!important; } }
 .lg-sound-beat-assembly span {
   background:#deedff; color:#183864; border-bottom:3px solid #4464a2;
   min-width:1.55em; border-radius:8px; padding:2px 5px; font-weight:800;

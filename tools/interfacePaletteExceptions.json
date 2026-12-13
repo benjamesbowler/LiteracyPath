@@ -11,11 +11,6 @@
   },
   {
     "file": "src/components/learn/games/games/RocketRunGame.jsx",
-    "fingerprint": "c9170c8c4f3dff50419686fcbe52cf3e483324702926635cd70192508defeb2f",
-    "reason": "Restored Rocket Run physical boost-ring particle burst"
-  },
-  {
-    "file": "src/components/learn/games/games/RocketRunGame.jsx",
     "fingerprint": "dfc7cc830ebd8a730eb0e2918149c695e4789ad13c5dfd69ce994f862cac713b",
     "reason": "Restored Rocket Run word-contact world particle burst"
   },
@@ -1921,8 +1916,8 @@
   },
   {
     "file": "src/components/learn/games/games/RallyPalsGame.jsx",
-    "fingerprint": "231b1e741fcd894fb05357a5681e14f4b1e6e42d198fc03acc18effffeb49be5",
-    "reason": "Reviewed natural world material or Canvas scenery paint; does not colour interface controls or status"
+    "fingerprint": "554a460cec4c6f1fd4420de6695a7aff9711c5e38aab057882217b6013892dda",
+    "reason": "Rally Pals non-Meadow character paint on the Canvas court, used only while character art is unavailable."
   },
   {
     "file": "src/components/learn/games/games/towerTumbleWorld.js",
@@ -1992,11 +1987,6 @@
   {
     "file": "src/components/learn/games/games/wordClimbCanvasWorld.js",
     "fingerprint": "a0d347cca9628582508249793854ff663531cfad7174333e467e4a63f1d3bbe9",
-    "reason": "authored Canvas tree bough, nest eggs, moss shelf, foliage or sky; no interface control"
-  },
-  {
-    "file": "src/components/learn/games/games/wordClimbCanvasWorld.js",
-    "fingerprint": "e00dd0db06c92f511151dfb16017dfdf6ff048e4e622128dce4a0802ff675a04",
     "reason": "authored Canvas tree bough, nest eggs, moss shelf, foliage or sky; no interface control"
   },
   {
@@ -2128,6 +2118,211 @@
     "file": "src/components/learn/games/games/starGalleryScenery.js",
     "fingerprint": "a6f732a71b7443f1625e7867c9702443d4add0c2b767ec9dfa6ec979a962e03c",
     "reason": "Soft grass under the Sentence Grove path"
+  },
+  {
+    "file": "src/components/learn/games/PicnicTrip.jsx",
+    "fingerprint": "b2b5c7d0a7f31107ba36c0e23e4d6a1f91d5c802101388e83690b87c645d1754",
+    "reason": "Mill Valley hillside and river foam in the illustrated trip map"
+  },
+  {
+    "file": "src/components/learn/games/PicnicTrip.jsx",
+    "fingerprint": "c691a06ef0e173da753d86212bb1b14795bbc5266166ff7e93f50ac21907f900",
+    "reason": "Mill Valley hillside and river foam in the illustrated trip map"
+  },
+  {
+    "file": "src/components/learn/games/PicnicTrip.jsx",
+    "fingerprint": "cf794d67f28fcaf112c357675d4526a379bd257962e5241dd124c6657e02b782",
+    "reason": "Mill Valley hillside and river foam in the illustrated trip map"
+  },
+  {
+    "file": "src/components/learn/games/games/DrumTrailGame.jsx",
+    "fingerprint": "2908a8f7d50e8145896be62bd2a89f71145b43f0fd14a82492faa286a4a3014e",
+    "reason": "Drum Trail animal rain hat in the crossing animation"
+  },
+  {
+    "file": "src/components/learn/games/games/RiverStage.jsx",
+    "fingerprint": "d1260af41d5628e6e719df91009c3b70045c6e33fe15d4aa3608b659c0a300a9",
+    "reason": "Platform landscape, river glints and cast shadow in the enacted sentence"
+  },
+  {
+    "file": "src/components/learn/games/games/RiverStage.jsx",
+    "fingerprint": "d866c24368e600f2367c0135334e95ee07d8fbe7ddf9a35fb70cf0131042a55b",
+    "reason": "Platform landscape, river glints and cast shadow in the enacted sentence"
+  },
+  {
+    "file": "src/components/learn/games/games/RiverStage.jsx",
+    "fingerprint": "f7b7598cd3069962d5dce060edb28b8ce33138efc867cf927f0bab336b50e269",
+    "reason": "Platform landscape, river glints and cast shadow in the enacted sentence"
+  },
+  {
+    "file": "src/components/learn/games/games/RiverStage.jsx",
+    "fingerprint": "8249d4e53b07296470518689e5de736de510b1e091664c747d6b957926db62ba",
+    "reason": "Platform landscape, river glints and cast shadow in the enacted sentence"
+  },
+  {
+    "file": "src/components/learn/games/games/RiverStage.jsx",
+    "fingerprint": "40589b0c42a5931124b22ed92117286cb5b477ce79e581a799be9d968f280288",
+    "reason": "Platform landscape, river glints and cast shadow in the enacted sentence"
+  },
+  {
+    "file": "src/components/learn/games/games/RocketRunGame.jsx",
+    "fingerprint": "2d7c11a14dda0580f4a9c02c360bbc202604c200b12df88cbd952e6e50dff11d",
+    "reason": "Rocket Run fuel arc physical particle burst"
+  },
+  {
+    "file": "src/components/learn/games/games/burrowMill.js",
+    "fingerprint": "12e60641b1d94134b44f78ae7a4afd1d00619430dacd99e6aadd615b30a5a9f1",
+    "reason": "Mill water spray in Three and Canvas"
+  },
+  {
+    "file": "src/components/learn/games/games/burrowMill.js",
+    "fingerprint": "4c88786a71f266f205110ab49eeeb2a49707db74dd386ed869b659297db2625c",
+    "reason": "Mill water spray in Three and Canvas"
+  },
+  {
+    "file": "src/components/learn/games/games/letterLeapMill.js",
+    "fingerprint": "f64bfc9e0c1baaecaaa2318604c932b720f7e6b592a208c685bf2c0957666af5",
+    "reason": "Letter Leap landscape, water, stone or mill machinery paint in the scrolling world"
+  },
+  {
+    "file": "src/components/learn/games/games/letterLeapMill.js",
+    "fingerprint": "72116e7adeef6f7d2b2c9a6b14a6d4b1bccbe1348e7601809f3b52f85db33e6f",
+    "reason": "Letter Leap landscape, water, stone or mill machinery paint in the scrolling world"
+  },
+  {
+    "file": "src/components/learn/games/games/letterLeapMill.js",
+    "fingerprint": "87c58c886fb7d627235e94b754a504076cdd07508f0c4050fd67ec477111e646",
+    "reason": "Letter Leap landscape, water, stone or mill machinery paint in the scrolling world"
+  },
+  {
+    "file": "src/components/learn/games/games/letterLeapMill.js",
+    "fingerprint": "4f47f65698832d4021e47645c7b11ea8b43071797e08533336128b6daf98152c",
+    "reason": "Letter Leap landscape, water, stone or mill machinery paint in the scrolling world"
+  },
+  {
+    "file": "src/components/learn/games/games/letterLeapMill.js",
+    "fingerprint": "a8472f0e98106857251df78a289435c0b19f2aaf01e4758f16425466c56ac5f3",
+    "reason": "Letter Leap landscape, water, stone or mill machinery paint in the scrolling world"
+  },
+  {
+    "file": "src/components/learn/games/games/letterLeapMill.js",
+    "fingerprint": "4635f66737ce319d410b6925f5ddaa7f19a32a5cbc3d38a7329fe78e069dfb66",
+    "reason": "Letter Leap landscape, water, stone or mill machinery paint in the scrolling world"
+  },
+  {
+    "file": "src/components/learn/games/games/letterLeapMill.js",
+    "fingerprint": "c6799eafc03de31c98e1147c6227b80b46e48959942952bbdd4676a49b6802c0",
+    "reason": "Letter Leap landscape, water, stone or mill machinery paint in the scrolling world"
+  },
+  {
+    "file": "src/components/learn/games/games/letterLeapMill.js",
+    "fingerprint": "265b4b6c623482a646e0c87315349182554da500c1db0a12fa12375fe9c368b8",
+    "reason": "Letter Leap landscape, water, stone or mill machinery paint in the scrolling world"
+  },
+  {
+    "file": "src/components/learn/games/games/letterLeapMill.js",
+    "fingerprint": "cdbb96f20325098cbf01cc93f390fa9c8b0935b3e67ba31014dc27d965e04542",
+    "reason": "Letter Leap landscape, water, stone or mill machinery paint in the scrolling world"
+  },
+  {
+    "file": "src/components/learn/games/games/letterLeapMill.js",
+    "fingerprint": "089fc583396e5bd3f847e2ac43f9e8abb003801942fb344791e07fd08ba00b9b",
+    "reason": "Letter Leap landscape, water, stone or mill machinery paint in the scrolling world"
+  },
+  {
+    "file": "src/components/learn/games/games/letterLeapMill.js",
+    "fingerprint": "4992565682b657d49101d92cee7e2e878452e11dd4dd2d5d077e2f4f24a52898",
+    "reason": "Letter Leap landscape, water, stone or mill machinery paint in the scrolling world"
+  },
+  {
+    "file": "src/components/learn/games/games/letterLeapMill.js",
+    "fingerprint": "c1390de8df0d96c827f66ef7972f8da33d5b9a4ebfb90e2fe42915305bb15929",
+    "reason": "Letter Leap landscape, water, stone or mill machinery paint in the scrolling world"
+  },
+  {
+    "file": "src/components/learn/games/games/racerBendArt.js",
+    "fingerprint": "a460bdc4ae00980dc9842b7e6fe386d485949ce864c4740f629ed69c783f0be5",
+    "reason": "Trackside shadows, orchard canopy and painted course markers on the bend"
+  },
+  {
+    "file": "src/components/learn/games/games/racerBendArt.js",
+    "fingerprint": "a085f2648637c9bdf75d44232d8effa0843e5c96d698e2a79705a77f9b0babc5",
+    "reason": "Trackside shadows, orchard canopy and painted course markers on the bend"
+  },
+  {
+    "file": "src/components/learn/games/games/racerBendArt.js",
+    "fingerprint": "6adca5ecdeae398ac6df754463958a0a404deba67cbcefa3a85a3791a92f483b",
+    "reason": "Trackside shadows, orchard canopy and painted course markers on the bend"
+  },
+  {
+    "file": "src/components/learn/games/games/reelReadWorld.js",
+    "fingerprint": "0a514ed776add8ab9380f9e619f2b82ad05ced4a98ca7474ea6b710c914d0d9c",
+    "reason": "Water current and rainbow stripe on the assembled object"
+  },
+  {
+    "file": "src/components/learn/games/games/reelReadWorld.js",
+    "fingerprint": "4a8e2ce9a1cba237c0f489f5e9fe0c04af0eebf93bdf631d1750322e3ddef005",
+    "reason": "Water current and rainbow stripe on the assembled object"
+  },
+  {
+    "file": "src/components/learn/games/games/rocketFlightView.js",
+    "fingerprint": "2f4ad09445910eb415d6637dcc4380e3b9a124ba497d6c99d9194a9beb571f54",
+    "reason": "Rocket Run fuel arc in the Canvas flight scene"
+  },
+  {
+    "file": "src/components/learn/games/games/rocketStation.js",
+    "fingerprint": "3a2c02634c695f5dc53239ff78848cc810da8dca1acf7f95f3900e4f86e8a106",
+    "reason": "Plants in the orbital greenhouse"
+  },
+  {
+    "file": "src/components/learn/games/games/soundSafariHabitats.js",
+    "fingerprint": "967162f756dd21768ce347e5a8135b5477176ff997f9a8e27a7134671d90630f",
+    "reason": "Safari lily pads, pond reflections, leaves and insect wing colours"
+  },
+  {
+    "file": "src/components/learn/games/games/soundSafariHabitats.js",
+    "fingerprint": "e2bd85c08bc6854107049c70546dfad9481b7e035d0f17f0aa3b98431b41271e",
+    "reason": "Safari lily pads, pond reflections, leaves and insect wing colours"
+  },
+  {
+    "file": "src/components/learn/games/games/soundSafariHabitats.js",
+    "fingerprint": "10440472b293e675414eb27842864c7c2ed30bf6d8b87ceac4c4743426697b6b",
+    "reason": "Safari lily pads, pond reflections, leaves and insect wing colours"
+  },
+  {
+    "file": "src/components/learn/games/games/soundSafariHabitats.js",
+    "fingerprint": "c17be6d127e5dffbac0c2f7d9416bc2133dda5e913953af44b84fc7876088a76",
+    "reason": "Safari lily pads, pond reflections, leaves and insect wing colours"
+  },
+  {
+    "file": "src/components/learn/games/games/soundSafariHabitats.js",
+    "fingerprint": "0d8e1433d39a14543cb75d8042d012ed3a4c8d88117dec9f79e600d6abacbe0a",
+    "reason": "Safari lily pads, pond reflections, leaves and insect wing colours"
+  },
+  {
+    "file": "src/components/learn/games/games/soundSafariHabitats.js",
+    "fingerprint": "94659338366717f036d391dab1b0f2c4754721b1046bba52b68c0da86354528c",
+    "reason": "Safari lily pads, pond reflections, leaves and insect wing colours"
+  },
+  {
+    "file": "src/components/learn/games/games/soundSafariHabitats.js",
+    "fingerprint": "cc890a572b542f8b7341664b1633e37f10b4cb234d2583d35e167d3c7d9bbcbc",
+    "reason": "Safari lily pads, pond reflections, leaves and insect wing colours"
+  },
+  {
+    "file": "src/components/learn/games/games/sportsCanvasRenderer.js",
+    "fingerprint": "f0ed2bd5be55549ae1568fac03adcce30580a31d159999592576ccf4a8d555fc",
+    "reason": "Ground texture and contact shadow beneath moving sports models"
+  },
+  {
+    "file": "src/components/learn/games/games/sportsCanvasRenderer.js",
+    "fingerprint": "4c441d3a4b7eec89030f7093c4800076495ab7126ee37b7b7eb780495521d1d9",
+    "reason": "Ground texture and contact shadow beneath moving sports models"
+  },
+  {
+    "file": "src/components/learn/games/games/wordClimbCanvasWorld.js",
+    "fingerprint": "1e91e454d2894c1e28f3bf6212b119e144aecd23644dc37ecb506f9141ccd279",
+    "reason": "Moss shelf on the firm tree branch"
   },
   {
     "file": "src/features/soundSeekers/visual/visualTokens.js",

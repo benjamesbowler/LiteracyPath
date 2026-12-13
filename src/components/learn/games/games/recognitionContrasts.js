@@ -18,7 +18,9 @@ export function rescueChoices(task, rounds, index) {
     }
     return candidate[0] === word[0] || candidate.at(-1) === word.at(-1) ? 2 : 3;
   };
-  safe.sort((a, b) => rank(a) - rank(b));
+  const mill = ["bug", "bun", "big"];
+  const priority = choice => mill.includes(word) && mill.includes(choice) ? -1 : rank(choice);
+  safe.sort((a, b) => priority(a) - priority(b));
   return shuffled([word, ...safe.slice(0, 2)], random);
 }
 

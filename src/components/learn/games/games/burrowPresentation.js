@@ -41,6 +41,10 @@ export function createBurrowPreview() {
         (remove && previous.world.player !== world.player) || previous.x !== x || previous.z !== z ||
         previous.reading !== reading || previous.remove !== remove) {
       result = burrowPlacementPreview(world, { free: true, reading, remove, selection });
+      // Keep the water visible after a successful dig. An attempted repeat
+      // still gets the ordinary placement explanation, and Remove still works.
+      if (!reading && !remove && !result.valid && world.selectedPart === 'channel' &&
+          world.blocks.some(b => b.type === 'channel' && b.x === x && b.z === z)) result.alreadyDug = true;
       previous = { world, x, z, reading, remove };
     }
     return result;

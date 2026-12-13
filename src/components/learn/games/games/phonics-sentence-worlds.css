@@ -1,3 +1,4 @@
+@import "./valley-sentences.css";
 /* These three games own their playfield geometry; shared chrome is untouched. */
 .psw-game .psw-learning-clearing { padding: 12px; display: flex; align-items: stretch; justify-content: center; }
 .psw-learning-world { width: 100%; min-height: 0; position: relative; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 4px 48px 12px; }

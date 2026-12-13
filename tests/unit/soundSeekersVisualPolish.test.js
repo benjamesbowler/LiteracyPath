@@ -16,7 +16,8 @@ import {
 import {
   SOUND_SEEKERS_CHARACTER_ART_PROFILES,
   SOUND_SEEKERS_CHARACTER_VISUALS,
-  SOUND_SEEKERS_PLAYER_VISUAL
+  SOUND_SEEKERS_PLAYER_VISUAL,
+  SOUND_SEEKERS_POSE_IDS
 } from "../../src/features/soundSeekers/visual/characterCatalog.js";
 import {
   SOUND_SEEKERS_LANDMARK_BINDINGS,
@@ -288,6 +289,23 @@ test("eight biome route materials and landmark silhouettes are canonical familie
   }
   assert.equal(routeFamilies.size, 8);
   assert.equal(landmarkFamilies.size, 8);
+});
+
+test("Bouncy keeps two wool arms, two spring legs and two attached feet in all ten illustrated poses", () => {
+  for (const pose of SOUND_SEEKERS_POSE_IDS) {
+    const html = renderToStaticMarkup(React.createElement(SoundSeekersCharacter, { characterId: "Bouncy", pose }));
+    assert.equal((html.match(/data-shaped-limb=/gu) ?? []).length, 4);
+    assert.equal((html.match(/data-limb-shape="spring"/gu) ?? []).length, 2);
+    assert.equal((html.match(/data-limb-shape="wool"/gu) ?? []).length, 2);
+    assert.equal((html.match(/data-lamb-foot=/gu) ?? []).length, 2);
+    assert.equal((html.match(/data-lamb-hand=/gu) ?? []).length, 2);
+    assert.doesNotMatch(html, /feature-spring-tail|sound-seekers-character__limb-fill/u);
+  }
+  const authored = renderToStaticMarkup(React.createElement(SoundSeekersCharacter, {
+    characterId: "Bouncy", pose: "idle", renderMode: "authored"
+  }));
+  assert.match(authored, /src="[^"]*meadow\/bouncy\.webp/u);
+  assert.doesNotMatch(authored, /muddy\.webp/u);
 });
 
 test("cast metadata and renderer create authored monochrome silhouettes with shaped limbs", () => {

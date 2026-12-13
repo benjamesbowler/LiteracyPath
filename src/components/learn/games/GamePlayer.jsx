@@ -126,6 +126,7 @@ export function GamePlayer({
   const [showGuide, setShowGuide] = useState(false);
   const [showPause, setShowPause] = useState(false);
   const [showTools, setShowTools] = useState(false);
+  const [practiceReviewHost, setPracticeReviewHost] = useState(null);
   const [gameToolsHost, setGameToolsHost] = useState(null);
   const [completed, setCompleted] = useState(false);
   const [completionResult, setCompletionResult] = useState(null);
@@ -618,7 +619,7 @@ export function GamePlayer({
           <MusicToggle className="lg-sound-toggle" enabled={musicEnabled} onToggle={() => onMusicEnabledChange?.(!musicEnabled)} />
           {authoredPhysicalArt && game.id === "sentence-express" && <button type="button" className="sx-timetable"
             aria-pressed={timetable} onClick={()=>setTimetable(value=>!value)}>Timetable {timetable?"on":"off"}</button>}
-          {authoredPhysicalArt && game.id === "rally-pals" && <div ref={setGameToolsHost} className="rally-tools-host" />}
+          {authoredPhysicalArt && ["rally-pals", "letter-leap", "word-climb", "tower-tumble", "grammar-grind", "sound-safari", "reel-read", "rhyme-pop", "word-bridge"].includes(game.id) && <div ref={setGameToolsHost} className="rally-tools-host" style={{gridColumn:"1 / -1"}} />}
           </div>}
           <button
             type="button"
@@ -652,6 +653,7 @@ export function GamePlayer({
                 checkpointContentVersion={game.id === 'word-bridge' ? checkpointContentVersion : undefined}
                 memoryStartBoard={memoryStartBoard}
                 gameToolsHost={gameToolsHost}
+                practiceReviewHost={practiceReviewHost}
                 picnicTrip={picnicTrip}
                 timetable={timetable}
                 progressScopeKey={progressScopeKey}
@@ -751,7 +753,7 @@ export function GamePlayer({
           aria-label={quitFullscreenSurfaceName(activeGameSurfaceName)}
         >
           <div>
-            <h2>{picnicTrip ? "Back to the picnic train?" : "Leave this game?"}</h2>
+            <h2>{picnicTrip === "valley" ? "Back to Mill Valley?" : picnicTrip ? "Back to the picnic train?" : "Leave this game?"}</h2>
             <p>Your saved progress will be kept.</p>
             <div>
               <button type="button" ref={keepPlayingRef} onClick={() => setShowQuit(false)}>Keep playing</button>
@@ -812,6 +814,8 @@ export function GamePlayer({
               <strong>{completionResult.words}</strong>
               <span>{premiumProfile.rewardLabel}</span>
             </div>
+            {["sound-beat", "star-gallery", "lantern-lagoon"].includes(game.id) &&
+              <div className="lg-practice-review" ref={setPracticeReviewHost} />}
             <div className="lg-completion-actions">
               <button type="button" className="primary" ref={completionActionRef} onClick={() => startAnotherRun(true)}>{finishedJourney ? "Explore again" : journey ? `Next ${journey.label.toLowerCase()}` : "Next level"}</button>
               <button type="button" onClick={() => startAnotherRun(false)}>{journey ? "Play this again" : "Replay level"}</button>

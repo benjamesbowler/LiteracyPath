@@ -79,20 +79,48 @@ export function drumTrailFeedback(round, selected, { correct, modelUsed, support
   return `You chose ${selected} ${selected === 1 ? 'drum' : 'drums'}. Hear the whole word again; count its parts.`;
 }
 
-// A deterministic fixed-step scene. Route choice, rather than a separate Check
-// button, is the action that sends Bouncy into the crossing. No speed evidence.
+
+// Return to the missed count after one different cue. Preserve the seeded
+// path order and use only another reviewed picture/voice from this band.
+export function drumTrailReview(rounds,index,state) {
+  if(index<2) return null;
+  const previous=drumTrailRound(rounds,index-2,state.replacements);
+  const missed=state.evidence.firstResponses.find(row=>row.roundId===previous.roundId&&!row.correct);
+  const current=drumTrailRound(rounds,index,state.replacements);
+  if(!missed || current.syllables===missed.expected) return null;
+  const replacement=drumTrailAlternatives(rounds,index,state.replacements)
+    .find(row=>row.syllables===missed.expected && !state.unavailable?.includes(row.id));
+  if(replacement) return {...state.replacements,[index]:replacement.id};
+  // Some hard outings use every four-beat picture. Move a later one up
+  // and send today's unused picture to its slot. No duplicate or new audio.
+  for(let i=index+1;i<rounds.length;i++){
+    const future=drumTrailRound(rounds,i,state.replacements);
+    if(future.syllables===missed.expected && !state.unavailable?.includes(future.id))
+      return {...state.replacements,[index]:future.id,[i]:current.id};
+  }
+  return null;
+}
+
+// Each stone is also a fixed footfall position. Only the flight between
+// contact points follows a parabola. The last little hop reaches the bank.
+export function drumStones(route) {
+  return Array.from({length:route.drums},(_,index)=>{
+    const t=(index+1)/(route.drums+1);
+    const bend=route.x<30 ? -5 : route.x<60 ? 0 : 7;
+    return {x:10+(route.x-10)*t+bend*t*(1-t),y:85-(85-route.y-5)*t+9*Math.sin(t*Math.PI)*Math.min(1,route.x/80)};
+  });
+}
 export function drumTrailActor(route, progress = 0, correct = true, reducedMotion = false) {
-  const bounded = Math.max(0, Math.min(1, progress));
-  const t = reducedMotion ? (bounded >= 1 ? 1 : 0) : bounded;
-  const travel = correct ? t : Math.sin(t * Math.PI) * 0.45;
-  // Same quadratic walkway coordinates as the SVG, then step onto the grass
-  // behind the entrance. The actor never covers the selectable drum group.
-  const u = Math.min(1, travel / .82), inverse = 1 - u;
-  const x = inverse * inverse * 10 + 2 * inverse * u * route.x * .7 + u * u * route.x;
-  const entranceY = route.y + 24 / 563 * 100;
-  let y = inverse * inverse * 85 + 2 * inverse * u * (460 / 563 * 100) + u * u * entranceY;
-  if (travel > .82) y = entranceY + ((travel - .82) / .18) * (route.y - 8 - entranceY);
-  const hop = reducedMotion ? 0 : Math.abs(Math.sin(travel * Math.PI * (route.drums + 1))) * 3.5;
-  return { x, y: y - hop, frame: reducedMotion ? 0 : Math.floor(t * 12) % 4,
-    facing: !correct && t > 0.5 ? -1 : 1, landed: bounded >= 1 };
+  const t=Math.max(0,Math.min(1,progress)), home={x:10,y:85};
+  const steps=[home,...drumStones(route),correct ? {x:route.x,y:route.y-8}:home];
+  const u=t*(steps.length-1), i=Math.min(steps.length-2,Math.floor(u));
+  const phase=Math.min(1,Math.max(0,(u-i-.32)/.68));
+  const from=steps[i],to=steps[i+1];
+  const hop=4*phase*(1-phase);
+  const pose=reducedMotion ? (t===1?steps.at(-1):home) : {
+    x:from.x+(to.x-from.x)*phase, y:from.y+(to.y-from.y)*phase-6*hop
+  };
+  return {...pose,frame:reducedMotion?0:phase>0&&phase<1?Math.floor(phase*4):i%2?2:0,
+    facing:!reducedMotion&&to.x<from.x?-1:1,landed:t===1,
+    stone:i>0&&u-i<.64?i-1:null};
 }

@@ -1,9 +1,10 @@
+import ActionTools from './ActionTools.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { createRhymePopEngine } from './rhymePopEngine.js';
 import { withRepairedImageVersion } from '../../../../utils/repairedImageVersion.js';
 import './RhymePopGame.css';
 
-export default function RhymePopPresentation({ difficulty = 'easy', sessionSeed = 0, journey = null, startLevel = 0,
+export default function RhymePopPresentation({ gameToolsHost, difficulty = 'easy', sessionSeed = 0, journey = null, startLevel = 0,
   progressScopeKey, isSoundEnabled = true, onScoreUpdate, onProgressUpdate, onCheckpoint, onComplete, onEngineReady, onSessionStart }) {
   const mount = useRef(null), engine = useRef(null), sound = useRef(isSoundEnabled), choices = useRef(new Map());
   const [hud, setHud] = useState(null), [delivery, setDelivery] = useState(null), [artEpoch, setArtEpoch] = useState(0);
@@ -32,22 +33,23 @@ export default function RhymePopPresentation({ difficulty = 'easy', sessionSeed 
   const focusPlay = () => mount.current?.closest('.lg-game-player-main')?.focus({ preventScroll: true });
   const unavailable = delivery && [...Object.values(delivery.assets || {}), ...Object.values(delivery.actions || {})].includes('unavailable');
   return <section ref={mount} className={`rp-stage${unavailable ? ' is-art-unavailable' : ''}`} aria-label="Rhyme Pop festival" data-child-real-play>
+    <ActionTools host={gameToolsHost} engine={engine} />
     {hud && <>
       <div className="rp-cue" data-child-instruction>
-        <button type="button" className="rp-hear" aria-label={isSoundEnabled ? 'Hear rhyme clue again' : 'Show the picture name with help'} disabled={!isSoundEnabled && Boolean(hud.target)}
+        <button type="button" className="rp-hear" data-singing={hud.singingAnchor ? 'yes' : undefined} aria-label={isSoundEnabled ? 'Hear rhyme clue again' : 'Show the picture name with help'} disabled={!isSoundEnabled && Boolean(hud.target)}
           onClick={() => { if (isSoundEnabled) engine.current?.replay(); else engine.current?.namePicture(); focusPlay(); }}>
           {hud.picture.image && <img src={withRepairedImageVersion(hud.picture.image)} alt={hud.picture.kind === 'meaning-context' ? 'Meaning scene. Hear the clue.' : 'Clue picture. Hear its name.'}
             onError={event => { event.currentTarget.style.display = 'none'; }}
             onLoad={event => { event.currentTarget.style.removeProperty('display'); }} />}
           <span>{isSoundEnabled ? 'Hear' : hud.target ? 'Named' : 'Name'}</span>
         </button>
-        <div><div className="rp-progress" data-child-progress><strong>{hud.stage+1} / {hud.totalStages}</strong><span>Wind {hud.act+1}</span></div>
+        <div><div className="rp-progress" data-child-progress><strong>{hud.stage+1} / {hud.totalStages}</strong><span>{hud.steadyAir?'Still air':'Wind '+(hud.act+1)}</span></div>
           <h2>{hud.contrast ? `${hud.contrast.join(' and ')} rhyme!` : hud.celebrating ? hud.target
             : hud.intercepted ? 'Wait for a gap. Try again.'
             : hud.wrongWord && hud.target ? hud.coach : `Pop every word that rhymes with ${hud.target || 'this'}.`}</h2>
           <div className="rp-family-progress" aria-label={`${hud.accepted} rhymes found of ${hud.totalRhymes}`}>
             {hud.family.length ? <div className="rp-bunting" aria-label={hud.family.join(', ')}>
-              {hud.family.map(word => <strong key={word}>{word}</strong>)}
+              {hud.family.map(word => <strong key={word} data-singing={hud.spoken===word?'yes':undefined}>{word}</strong>)}
             </div> : Array.from({ length: hud.totalRhymes }, (_, index) => <span key={index} aria-hidden="true" />)}
             <b>{hud.accepted} / {hud.totalRhymes}</b>
           </div>

@@ -78,16 +78,74 @@ export function createBurrowWorld(islandId = 'meadow', { starter = false } = {})
     materials: { wood: 24, stone: 18 }, gathered: [], undo: [], camera: 0 };
 }
 
+// A sluice closes one edge, never an entire river cell. Water can still
+// reach the closed bank through a second player-dug channel.
+export function millGate(world) {
+  return world.blocks.find(b => b.type === 'gate' && b.sluice === true && b.x === 5 && b.y === 0);
+}
+
+export function millState(world) {
+  const gate = millGate(world);
+  if (!gate) return null;
+  const wet = burrowWaterCells(world);
+  const branch = x => world.blocks.some(b => b.type === 'channel' && b.x === x && b.z === gate.z);
+  const mill = branch(4) && wet.has('4:' + gate.z);
+  const garden = branch(6) && wet.has('6:' + gate.z) && burrowSeedBeds(world).some(b => b.millBed && b.wet);
+  const order = !branch(4) || !branch(6) ? 'Mend the missing channel.' :
+    !wet.has('5:' + gate.z) ? 'Check the stream for a dam.' :
+    mill && garden ? 'The wheel turns and the seeds grow!' :
+    !mill && !garden ? 'Clear the two banks.' :
+    gate.rotation < 2 ? (mill ? 'Water the seeds.' : 'Spin the wheel.') : 'Feed both banks. Dig a side channel.';
+  return {z:gate.z, mill, garden, order, turns:gate.rotation};
+}
+
+export function turnMillGate(world) {
+  const gate = millGate(world);
+  if (gate) {
+    const blocks = world.blocks.map(b => b === gate ? {...gate, rotation:(gate.rotation + 1) % 4} : b);
+    return recoverBuilder(withUndo(world, blocks)) || world;
+  }
+  if (world.blocks.length + 3 > MAX_BUILD_BLOCKS) return world;
+  // Respect existing builds, including starter crossings, and leave a
+  // diggable bypass beside each bank. Nothing on a saved island is replaced.
+  const z = [4,2,9,1].find(row => {
+    const clear = (x,z) => !world.blocks.some(b => b.x === x && b.z === z);
+    return [4,5,6,7].every(x => clear(x,row)) &&
+      !terrainAt(7,row).scenery && burrowWaterCells(world).has('5:'+row) &&
+      [4,6].every(x => [row-1,row+1].every(n => !terrainAt(x,n).water &&
+        !world.blocks.some(b => b.x===x && b.z===n && b.type==='channel')) &&
+        [row-1,row+1].some(n => clear(x,n)));
+  });
+  if (z === undefined) return world;
+  const channels = [4,6].map(x=>({type:'channel',x,z,y:0,rotation:0}));
+  const blocks = [...world.blocks,...channels,{type:'gate',x:5,z,y:0,rotation:0,sluice:true}];
+  return recoverBuilder({...withUndo(world,blocks),selection:{x:5,z},camera:0}) || world;
+}
+
+export function millBypass(world) {
+  const gate = millGate(world);
+  if (!gate) return null;
+  const x = gate.rotation % 2 ? 4 : 6;
+  const z = [gate.z+1,gate.z-1].find(z => !world.blocks.some(b=>b.x===x && b.z===z)
+    && burrowWaterCells(world).has('5:'+z) && !terrainAt(x,z)?.water);
+  return z === undefined ? null : {x,z};
+}
+
 export function burrowWaterCells(world) {
   if (waterCache.has(world.blocks)) return waterCache.get(world.blocks);
   const channels = new Set(world.blocks.filter(block => block.type === 'channel').map(block => `${block.x}:${block.z}`));
   const dams = new Set(world.blocks.filter(block => block.type === 'dam' && block.y === 0).map(block => `${block.x}:${block.z}`));
+  const gate = millGate(world);
+  const blocked = gate?.rotation % 2 ? 4 : 6;
   const wet = new Set(), queue = [{ x: 5, z: 0 }];
   while (queue.length) {
     const cell = queue.shift(), key = `${cell.x}:${cell.z}`, base = terrainAt(cell.x, cell.z, world.islandId);
     if (!base || dams.has(key) || wet.has(key) || !(base.water || channels.has(key))) continue;
     wet.add(key);
-    for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) queue.push({ x: cell.x + dx, z: cell.z + dz });
+    for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      if (cell.z === gate?.z && ((cell.x === 5 && cell.x + dx === blocked) || (cell.x === blocked && cell.x + dx === 5))) continue;
+      queue.push({ x: cell.x + dx, z: cell.z + dz });
+    }
   }
   waterCache.set(world.blocks, wet); return wet;
 }
@@ -186,6 +244,12 @@ export function burrowSeedBeds(world) {
   const occupied = new Set(world.blocks.map(b => b.x + ':' + b.z));
   for (const pile of BUILD_SUPPLY_PILES) occupied.add(pile.x + ':' + pile.z);
   const beds = [];
+  const gate = millGate(world);
+  if (gate && !occupied.has('7:'+gate.z) && occupied.has('6:'+gate.z) &&
+      world.blocks.some(b=>b.type==='channel' && b.x===6 && b.z===gate.z)) {
+    beds.push({x:7,z:gate.z,wet:water.has('6:'+gate.z),millBed:true});
+    occupied.add('7:'+gate.z);
+  }
   // A free seed patch by the shallow bank is only scenery. It is displaced
   // by anything the child builds here, even in a pre-existing island.
   if (!occupied.has('3:5') && !occupied.has('4:5')) {
@@ -193,6 +257,7 @@ export function burrowSeedBeds(world) {
     occupied.add('3:5');
   }
   for (const cut of world.blocks) {
+    if (gate && cut.z === gate.z && [4,6].includes(cut.x)) continue;
     if (cut.type !== 'channel' || terrainAt(cut.x,cut.z)?.water) continue;
     const side = cut.x < 5 ? -1 : 1;
     for (const [dx,dz] of [[side,0],[0,1],[0,-1],[-side,0]]) {

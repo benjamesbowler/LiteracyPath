@@ -1,3 +1,5 @@
+.burrow-builders__audio .burrow-mill-shortcut{background:#ffda70;color:#46301d;border-color:#854b25;box-shadow:0 3px 0 #854b25}
+@media(max-width:649px),(max-height:460px){.burrow-builders__audio .burrow-mill-shortcut{display:none}}
 /* The island is the workspace. A small tool belt stays at its edges. */
 .burrow-builders{--build-ink:#18263e;--build-cream:#f7f8fa;--build-line:#929daf;--build-action:#3454c8;--build-shadow:#929daf;position:relative;width:100%;height:100%;min-height:0;overflow:hidden;background:#c3e4ff;color:var(--build-ink);font-family:var(--font-display,'Nunito',sans-serif);outline:none;touch-action:auto;user-select:none}
 .burrow-builders__play,.burrow-builders__scene,.burrow-builders__world{position:absolute;inset:0;overflow:hidden;touch-action:auto}

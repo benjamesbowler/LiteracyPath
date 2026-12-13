@@ -1,3 +1,4 @@
+import ActionTools from './ActionTools.jsx';
 import { warmArcadeScene } from '../shared/arcadeSceneWarmup.js';
 import { createSpellSkateRenderMotion } from './spellSkateRenderMotion.js';
 import { createArcadeRenderGate } from '../shared/arcadeFramePolicy.js';
@@ -426,6 +427,10 @@ function startGame(mount, opts) {
   const rampZones = [];
   const rampAccents = [];
   const railZones = [], railLights = [];
+  const lineNames=['Bowl','Rooftop'];
+  let routeLine=opts.journey?.returnJourney?(opts.journey.index%2):null;
+  const maxSections=Math.max(...ladder.map(row=>row.segments.length));
+  const tread=new THREE.MeshBasicMaterial({color:'#62594e',transparent:true,opacity:.4,depthWrite:false});
   const platformZones = [];
 
   function addRamp(x, z, rot, width, depth, height) {
@@ -448,13 +453,23 @@ function startGame(mount, opts) {
     const group = new THREE.Group();
     group.position.set(x, 1.14, z);
     group.rotation.y = rot;
-    const light = shared.rail.clone();
-    light.userData.sportsMutable = true;
-    railLights.push(light);
-    const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, length, 10), light);
-    rail.rotation.z = Math.PI / 2;
-    rail.castShadow = true;
-    group.add(rail);
+    // A continuous physical rail has one independently lit sleeve per
+    // banked part. It casts no light on the rider or answer flags.
+    const sleeves=[];
+    for(let i=0;i<maxSections;i++) {
+      const mat=shared.rail.clone();mat.userData.sportsMutable=true;
+      const rail=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,1,10),mat);
+      rail.rotation.z=Math.PI/2;rail.castShadow=true;rail.userData.sportsBatchDynamic=true;
+      rail.name='Grapheme sleeve';group.add(rail);sleeves.push(rail);
+    }
+    railLights.push(sleeves);
+    // Twin wheel tracks sweep into both ends, with open ground either side
+    // for riders who roll instead of grinding.
+    for(const end of [-1,1])for(const side of [-1,1]){
+      const points=Array.from({length:9},(_,i)=>new THREE.Vector3(end*(length/2+i*1.15),-1.08,side*.56+end*i*i*.055));
+      const track=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),10,.075,5,false),tread);
+      group.add(track);
+    }
     for (const sx of [-length * 0.38, length * 0.38]) {
       const post = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 1.18, 8), shared.post);
       post.position.set(sx, -0.58, 0);
@@ -979,7 +994,9 @@ function startGame(mount, opts) {
   }
 
   function safeLearningPosition(index, seedOffset = 0) {
-    return chooseSkateDestination(player.pos,player.yaw,index,seedOffset,lineNodes.map(item=>item.group.position),rampZones,platformZones,parkObstacles);
+    const line=routeLine===0?{x:-51,z:-39}:routeLine===1?{x:48,z:33}:null;
+    const heading=line?Math.atan2(line.x-player.pos.x,line.z-player.pos.z):player.yaw;
+    return chooseSkateDestination(player.pos,heading,index,seedOffset+(line?routeLine+5:0),lineNodes.map(item=>item.group.position),rampZones,platformZones,parkObstacles);
   }
 
   function destinationExclusions(button) {
@@ -1188,16 +1205,21 @@ function startGame(mount, opts) {
     // A part is banked by arriving at its ramp. Steering, tricks and grinding
     // never light a rail on their own. Both renderers use the same progress.
     const charge = lineStep / level.segments.length;
-    railLights.forEach((light, index) => {
-      const intensity = clamp(charge * railLights.length - index, 0, 1);
-      if (railZones[index].charge === intensity) return;
-      railZones[index].charge = intensity;
-      light.emissive.set('#ffbf28');
-      light.emissiveIntensity = intensity * .9;
+    railLights.forEach((sleeves,index)=>{
+      const zone=railZones[index],count=level.segments.length;
+      if(zone.charge===charge && zone.sections===count)return;
+      zone.charge=charge;zone.sections=count;
+      const length=zone.length/count;
+      sleeves.forEach((rail,i)=>{
+        rail.visible=i<count;rail.scale.y=length;
+        rail.position.x=(i+.5)*length-zone.length/2;
+        rail.material.emissive.set('#ffbf28');
+        rail.material.emissiveIntensity=i<lineStep?1.2:0;
+      });
     });
     el.hear.style.display = "";
     el.hear.disabled = !canHearLevel;
-    setHudText(el.level, `Word ${levelIndex + 1} of ${ladder.length}`);
+    setHudText(el.level, `${lineNames[routeLine] || 'Word'} ${levelIndex + 1} of ${ladder.length}`);
     setHudText(el.score, `${Math.max(0, Math.round(score))} pts`);
     setHudText(el.combo, `Combo x${combo}`);
     loadWordPicture();
@@ -1498,7 +1520,9 @@ function startGame(mount, opts) {
     player.grindDirection = Math.cos(travelHeading - along) >= 0 ? 1 : -1;
     player.yaw = along + (player.grindDirection < 0 ? Math.PI : 0);
     player.speed = Math.max(4, Math.abs(player.speed));
-    player.grind = .95;
+    const aligned=Math.abs(Math.cos(travelHeading-along))>.94;
+    const run=rail.length*(player.grindDirection>0?1-hit.t:hit.t);
+    player.grind=aligned?Math.min(8,Math.max(.95,run/player.speed+.12)):.95;
     player.grindRail = rail;
     player.grindT = hit.t;
     player.onGround = false;
@@ -1508,7 +1532,7 @@ function startGame(mount, opts) {
     player.spinAngle = player.spinTarget = 0;
     player.railIntent = 0;
     combo = clamp(combo + 1, 1, 9);
-    awardStyle(24, "Rail +24");
+    awardStyle(24, aligned?"Grind chain +24":"Rail +24");
     sfx(playPopSound);
   }
 
@@ -1554,7 +1578,12 @@ function startGame(mount, opts) {
     if (player.grind > 0 && player.grindRail) {
       const rail = player.grindRail;
       player.grind -= dt;
+      const lastSection=Math.floor(player.grindT*rail.sections);
       player.grindT = clamp(player.grindT + player.grindDirection * (dt * Math.max(0.12, Math.abs(player.speed))) / rail.length, 0, 1);
+      if(Math.floor(player.grindT*rail.sections)!==lastSection) {
+        combo=clamp(combo+1,1,9);comboTimer=6;
+        awardStyle(8,'Grind link +8');
+      }
       const x = rail.ax + (rail.bx - rail.ax) * player.grindT;
       const z = rail.az + (rail.bz - rail.az) * player.grindT;
       // The deck underside meets the 1.30 m rail crown at either actor scale.
@@ -1932,6 +1961,7 @@ function startGame(mount, opts) {
     mount.dataset.motorRecoveries = String(player.motorRecoveries);
     mount.dataset.skateLevel = String(levelIndex);
     mount.dataset.spellingStep = String(lineStep);
+    mount.dataset.skateLine = lineNames[routeLine] || 'Park';
     mount.dataset.languageMistakes = String(mistakes);
     mount.dataset.skateAssist = String(assistRoute.length>0);
       mount.dataset.skaterFrameMs=(rawDelta*1000).toFixed(1);
@@ -2118,10 +2148,14 @@ function startGame(mount, opts) {
   });
 
   const api = {
+    actionTools:()=>[{title:'Skating line',options:lineNames.map((label,i)=>({label,selected:routeLine===i,choose:()=>{
+      routeLine=i;
+      if (phase==='playing' && !selectedIntent && !lineStep && !assistRoute.length) rebuildLineChoices();
+    }})),note:'Pick the route to your next flags. Skate straight onto the rail to chain a grind, or roll alongside it.'}],
     debugSnapshot() {
       if(!running)return null;
       return {
-        phase, paused, completed, assetsLoading,graphicsLoading, levelIndex, lineStep, mistakes, score,
+        phase, paused, completed, assetsLoading,graphicsLoading, routeLine, levelIndex, lineStep, mistakes, score,
         character:skaterAsset.snapshot(),qualityTier,
         presentation:{...presentationHost.snapshot(),canvas:canvasPresentation?.snapshot()||null,primaryOwnersReleased,primaryReleaseReceipt:primaryReleaseReceipt?structuredClone(primaryReleaseReceipt):null},
         performance:{...frameTelemetry.snapshot(),requestedRendererFallback:requestedRendererFallback?{...requestedRendererFallback}:null,
@@ -2207,7 +2241,7 @@ function startGame(mount, opts) {
   return api;
 }
 
-export default function GrammarGrindGame({
+export default function GrammarGrindGame({ gameToolsHost,
   difficulty = "easy",
   sessionSeed = 0, journey = null,
   startLevel = 0,
@@ -2250,6 +2284,8 @@ export default function GrammarGrindGame({
   }, [difficulty, sessionSeed]);
 
   return (
+    <>
+    <ActionTools host={gameToolsHost} engine={engineRef} />
     <div
       ref={mountRef}
       className="spell-skate-park"
@@ -2263,5 +2299,6 @@ export default function GrammarGrindGame({
         touchAction: "none"
       }}
     />
+    </>
   );
 }

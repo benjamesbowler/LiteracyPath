@@ -1,3 +1,4 @@
+import ActionTools from './ActionTools.jsx';
 import { createLearningDwell, LEARNING_PACE } from "../../../../utils/learningPace.js";
 import { gameRandom } from '../../../../utils/gameReplay.js';
 import { createArcadeLandscape } from '../shared/arcadeLandscapeSprites.js';
@@ -61,6 +62,22 @@ const GRAV = 0.62, MOVE = 4.8, JUMP = 13.6, GROUND_H = 96;
 const SEG = 360, WORD_GAP = 260, MAXH = 5;
 const FIXED_STEP = 1 / 60;
 const MAX_RETINA_BACKING_PIXELS = ARCADE_BACKING_PIXEL_BUDGET;
+
+// Deliberately takes no word or letter data. Forecast solid surfaces only.
+function leapLanding(p, ledges, ground, inPit, stopX) {
+  let x=p.x, y=p.y+p.h/2, vy=p.vy;
+  for (let i=0; i<70; i++) {
+    x+=p.vx;
+    if (Number.isFinite(stopX) && (x-stopX)*p.vx>0) x=stopX;
+    vy=Math.min(18,vy+GRAV);
+    if (vy>0) {
+      for (const s of ledges) if (x+p.w/2>s.x && x-p.w/2<s.x+s.w && y<=s.y && y+vy>=s.y) return {x,y:s.y};
+      if(y+vy>=ground) return inPit(x) ? null : {x,y:ground};
+    }
+    y+=vy;
+  }
+  return null;
+}
 
 function recordWordEvidence(completedKeys, stageIndex, sentenceLegIndex, wordIndex) {
   const evidenceKey = [stageIndex, sentenceLegIndex, wordIndex].join(":");
@@ -253,7 +270,9 @@ function letterLeapGroundHeight(height) {
   return Math.min(GROUND_H, Math.max(40, Math.round(Math.max(1, height) * 0.25)));
 }
 
+import { createLeapMill } from './letterLeapMill.js';
 function startGame(mount, opts) {
+  const mill=createLeapMill();
   const landscape = createArcadeLandscape("letter-leap", mount);
   const world = worldForGameDifficulty(opts.difficulty);
   const sceneKit = createLetterLeapSceneKit(world);
@@ -308,7 +327,8 @@ function startGame(mount, opts) {
     const cssWidth = mount.clientWidth || 640, cssHeight = mount.clientHeight || 460;
     // Frame the platform action at a consistent scale on large screens. The
     // old one-pixel-per-unit view left the hero tiny beneath a huge empty sky.
-    const sceneScale = Math.min(1.65, Math.max(1, cssHeight / 520));
+    // Keep room for both choices on a narrow screen, including letter edges.
+    const sceneScale = Math.min(1.65, cssWidth / 432, Math.max(1, cssHeight / 520));
     W = cssWidth / sceneScale; H = cssHeight / sceneScale;
     if (previousGroundY != null) {
       rebaseLetterLeapWorld(level, player, (H - letterLeapGroundHeight(H)) - previousGroundY);
@@ -449,6 +469,7 @@ function startGame(mount, opts) {
   }
 
   // ── state ────────────────────────────────────────────────────────────────
+  let fixedHeight = false, jumpGoal = null;
   const keys = { left: false, right: false, jump: false };
   let words, wIx, word, nextIx, hearts, running = false, cam = 0, camY = 0, last = 0, frameAccumulator = 0, invuln = 0;
   let particles = [], spores = [], floats = [], foeImpacts = [];
@@ -544,7 +565,7 @@ function startGame(mount, opts) {
 
   function shuffleArr(a, random = Math.random) { for (let i = a.length - 1; i > 0; i -= 1) { const j = Math.floor(random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-  function makeLevel(levelWords, worldKey, levelIndex, route = 0, random = Math.random, layoutWidth = W, returnTrip = false) {
+  function makeLevel(levelWords, worldKey, levelIndex, route = 0, random = Math.random, layoutWidth = W, returnTrip = false, reverseLetters = returnTrip) {
     const plats = [], bubbles = [], blocks = [], pickups = [], letterX = [];
     const pits = [], foes = [], trailSprings = [], trailCoins = [], sections = [];
     const bump = { meadow: 0, dino: 2, moonwood: 4 }[worldKey] || 0;
@@ -558,7 +579,9 @@ function startGame(mount, opts) {
     levelWords.forEach((up, wi) => {
       for (let i = 0; i < up.length; i += 1) {
         const decision = choicePlan[wi][i];
-        for (const choice of decision.choices) {
+        for (const pick of decision.choices) {
+          const path = decision.choices[reverseLetters ? 1 - pick.slot : pick.slot];
+          const choice = { ...pick, offsetX: path.offsetX, rise: path.rise };
           let bubbleY = groundY() - 46;
           if (choice.rise) {
             const py = groundY() - choice.rise;
@@ -684,9 +707,10 @@ function startGame(mount, opts) {
     words = (legs ? legs[legIx] : allStageWords[stageIdx]).slice();
     wIx = held?.index || 0; word = words[wIx] || ""; nextIx = held?.slot || 0;
     wordTransitionT = 0;
-    worldLayoutWidth = held?.world?.layoutWidth || W;
+    worldLayoutWidth = held?.world?.layoutWidth || Math.max(210,W - 110);
     level = makeLevel(words, world, stageIdx, opts.journey?.route || 0, gameRandom(`${opts.sessionSeed}:stage:${stageIdx}:leg:${legIx}`), worldLayoutWidth,
-      opts.journey?.returnJourney && (!held || held.world?.level?.sections?.[0]?.splitPath === true));
+      opts.journey?.returnJourney && (!held || held.world?.level?.sections?.[0]?.splitPath === true),
+      held ? held.world?.level?.bubbles?.[0]?.x > held.world?.level?.bubbles?.[1]?.x : Boolean(opts.journey?.returnJourney));
     player = { x: 70, y: groundY() - 46, w: 32, h: 46, vx: 0, vy: 0, onGround: true, face: 1, anim: 0, spawnX: 70, squash: 0 };
     hearts = 3; cam = 0; camY = 0; invuln = 0; particles = []; foeImpacts = [];
     const restored = held ? restoreLetterLeapWorld(level, held.world, groundY(), rounds.filter(round => round.stage === stageIdx && round.leg === legIx), evidence) : null;
@@ -831,8 +855,8 @@ function startGame(mount, opts) {
     wIx = 0; word = words[0] || ""; nextIx = 0;
     phase = 'playing';
     wordTransitionT = 0;
-    worldLayoutWidth = W;
-    level = makeLevel(words, world, stageIdx, opts.journey?.route || 0, gameRandom(`${opts.sessionSeed}:stage:${stageIdx}:leg:${legIx}`), W, opts.journey?.returnJourney);
+    worldLayoutWidth = Math.max(210,W - 110);
+    level = makeLevel(words, world, stageIdx, opts.journey?.route || 0, gameRandom(`${opts.sessionSeed}:stage:${stageIdx}:leg:${legIx}`), worldLayoutWidth, opts.journey?.returnJourney);
     player.x = 70; player.y = groundY() - 46; player.vx = 0; player.vy = 0; player.spawnX = 70; player.feedbackTime = 0; cam = 0;
     sfx(playTapSound);
     cue.reset(currentRound()); renderWord(); persist(); speakTarget();
@@ -917,6 +941,7 @@ function startGame(mount, opts) {
 
   // ── input ─────────────────────────────────────────────────────────────────
   function releaseInputs() {
+    jumpGoal = null;
     keys.left = keys.right = keys.jump = false;
     pendingKeyMove = 0;
     jumpBufT = 0;
@@ -932,6 +957,29 @@ function startGame(mount, opts) {
     elJump.setAttribute("aria-label", movingLeft ? "Leap left" : "Leap right");
     elJump.textContent = movingLeft ? "LEAP ◀" : "LEAP ▶";
   }
+  function directLeap(choice) {
+    if (!choice || paused || !running || pendingSave || !player?.onGround || phase !== 'playing') return;
+    const distance = Math.abs(choice.x-player.x);
+    if (distance > 560 || level.pits.some(([a,b])=>a < Math.max(choice.x,player.x) && b > Math.min(choice.x,player.x))) return;
+    jumpGoal = choice;
+    player.face = Math.sign(choice.x-player.x) || player.face;
+    syncLeapDirection();
+    autoLeapT = 2;
+    autoLeapStopX = choice.x;
+    tapMoveT = 0;
+    player.vx = 0;
+    frameMetrics.input(performance.now());
+  }
+  function activePathLetters() {
+    return level?.bubbles.filter(b => !b.taken && isLetterLeapCurrentChoice(b, wIx, nextIx)).sort((a,b)=>a.x-b.x) || [];
+  }
+  function tapLetter(event) {
+    const rect = cv.getBoundingClientRect();
+    const x = renderCam + W*(event.clientX-rect.left)/rect.width;
+    const y = renderCamY + H*(event.clientY-rect.top)/rect.height;
+    directLeap(activePathLetters().find(b=>Math.abs(x-b.x)<42 && Math.abs(y-b.y)<44));
+  }
+  cv.addEventListener('pointerdown', tapLetter);
   function nextTouchLeapStop() {
     return letterLeapTouchStop(player, level.bubbles, wIx, nextIx);
   }
@@ -944,6 +992,7 @@ function startGame(mount, opts) {
     // Enter and Space activate a focused movement button through its native
     // click. Away from a button, Space keeps its game-wide leap behaviour.
     if (padWrap.contains(e.target) && (e.key === "Enter" || e.key === " ")) return;
+    if (e.key==='1' || e.key==='2') { if (!e.repeat) directLeap(activePathLetters()[Number(e.key)-1]); return; }
     const direction = laneDirectionForKey(e.key);
     if (direction || isJumpKey(e.key)) frameMetrics.input(performance.now());
     if (direction && !e.repeat) pendingKeyMove = direction;
@@ -951,7 +1000,7 @@ function startGame(mount, opts) {
     else if (direction > 0) { keys.right = true; e.preventDefault(); }
     else if (isJumpKey(e.key)) {
       keys.jump = true;
-      if (!e.repeat) jumpBufT = JUMP_BUFFER;
+      if (!e.repeat) { jumpBufT = JUMP_BUFFER; pointerJumpHoldT = .075; }
       e.preventDefault();
     }
   };
@@ -975,7 +1024,7 @@ function startGame(mount, opts) {
         tapMoveT = 0.18;
       } else {
         jumpBufT = JUMP_BUFFER;
-        pointerJumpHoldT = 0.3;
+        pointerJumpHoldT = .075;
         // One-finger leap follows the same physical arc and can collect a
         // letter; a held direction always takes over the assist immediately.
         if (!keys.left && !keys.right) {
@@ -1043,6 +1092,11 @@ function startGame(mount, opts) {
     }
     p.stood = null;
     const heldAxis = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+    if (heldAxis || tapMoveT > 0 || autoLeapT <= 0 || jumpGoal?.taken) jumpGoal = null;
+    if (jumpGoal && p.onGround && Math.abs(jumpGoal.x-p.x) <= 165) {
+      jumpBufT = JUMP_BUFFER;
+      pointerJumpHoldT = .42;
+    }
     const assistedAxis = heldAxis || pendingKeyMove || (tapMoveT > 0 ? tapMoveDir : (autoLeapT > 0 ? p.face : 0));
     pendingKeyMove = 0;
     p.vx = letterLeapVelocity(p.vx, assistedAxis, p.onGround);
@@ -1052,7 +1106,7 @@ function startGame(mount, opts) {
     if (jumpBufT > 0 && (p.onGround || coyoteT > 0)) {
       p.vy = -JUMP; p.onGround = false; coyoteT = 0; jumpBufT = 0; p.squash = -0.3; sfx(playTapSound);
     }
-    if (!p.springLaunch && !keys.jump && pointerJumpHoldT <= 0 && p.vy < -4) p.vy = -4; // release early = shorter manual hop
+    if (!fixedHeight && !p.springLaunch && !keys.jump && pointerJumpHoldT <= 0 && p.vy < -4) p.vy = -4; // release early = shorter manual hop
     tapMoveT = Math.max(0, tapMoveT - dt);
     pointerJumpHoldT = Math.max(0, pointerJumpHoldT - dt);
     autoLeapT = Math.max(0, autoLeapT - dt);
@@ -1127,7 +1181,7 @@ function startGame(mount, opts) {
       if (phase !== 'playing') break;
       if (b.taken) continue;
       b.cooldown = Math.max(0, (b.cooldown || 0) - dt);
-      if (!isLetterLeapCurrentChoice(b, wIx, nextIx)) continue;
+      if (!isLetterLeapCurrentChoice(b, wIx, nextIx) || (jumpGoal && b !== jumpGoal)) continue;
       const touching = Math.abs(b.x - p.x) < 34 && Math.abs(b.y - p.y) < 42;
       if (!touching) b.touching = false;
       if (touching) {
@@ -1198,7 +1252,7 @@ function startGame(mount, opts) {
     const stageDone = (wIx >= words.length - 1) && (nextIx >= word.length);
     if (p.x > level.flag && !stageDone) p.x = level.flag - 4;
     // Camera lookahead: bias the view the way the child is facing (SMW feel).
-    const camTarget = Math.max(0, Math.min(level.L - W, p.x - W * 0.35 + p.face * letterLeapCameraLookahead(W)));
+    const camTarget = Math.max(0, Math.min(level.L - W, p.x - W * 0.35 + p.face * letterLeapCameraLookahead(W) + (p.onGround || reduceMotion ? 0 : p.vx * 7)));
     cam += (camTarget - cam) * Math.min(1, dt * 7);
     const verticalTarget = Math.min(0, p.y - Math.max(120, H * 0.52));
     camY += (verticalTarget - camY) * Math.min(1, dt * 9);
@@ -1339,8 +1393,8 @@ function startGame(mount, opts) {
   }
   function drawSpring(sp) {
     if (sp.x < renderCam - 64 || sp.x > renderCam + W + 64) return;
-    const y = groundY(); const press = sp.press > 0 ? 8 : 0;
-    if (sceneKit.drawProp(ctx, press ? 'spring-compressed' : 'spring-rest', { x: sp.x - 21, y, width: 42, height: press ? 26 : 32, foot: true })) return;
+    const y = groundY(); const press = Math.min(10, Math.round((sp.press || 0)*55));
+    if (sceneKit.drawProp(ctx, press ? 'spring-compressed' : 'spring-rest', { x: sp.x - 21, y, width: 42, height: 32-press, foot: true })) return;
     ctx.save();
     ctx.fillStyle = "#c9331f"; rr(sp.x - 14, y - 10 + press, 28, 10 - press, 4); ctx.fill();
     ctx.strokeStyle = "#9aa4b2"; ctx.lineWidth = 3;
@@ -1476,13 +1530,29 @@ function startGame(mount, opts) {
       treeRow(theme.treeDark, 0.2, groundY() + 6, 150, 90, 0.28); treeRow(theme.tree, 0.45, groundY() + 14, 220, 140, 0.6);
     }
     if (!sceneKit.hasHorizon()) landscape.draw(ctx,{width:W,height:H,ground:groundY(),camera:renderCam,time:t,world,reducedMotion:reduceMotion,paused:paused||!running,variation:opts.journey?.variation});
+    if(world==='meadow') mill.landscape(ctx,W,H,groundY()-renderCamY*.36,renderCam,t);
     for (const s of spores) { const sx = ((s.x - renderCam * 0.5) % (W + 60) + W + 60) % (W + 60) - 30; const sy = reduceMotion ? s.y : s.y + Math.sin(t * 0.8 + s.ph) * 14; ctx.globalAlpha = 0.5; ctx.fillStyle = theme.moon ? "#ffe9a0" : "#ffffff"; ctx.beginPath(); ctx.arc(sx, sy, s.s, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
     const shx = (shakeT > 0 && !reduceMotion) ? (Math.random() - 0.5) * 6 * (shakeT / 0.22) : 0;
     const shy = (shakeT > 0 && !reduceMotion) ? (Math.random() - 0.5) * 6 * (shakeT / 0.22) : 0;
     ctx.save(); ctx.translate(-renderCam + shx, -renderCamY + shy);
     let x = 0; const dg = ctx.createLinearGradient(0, groundY(), 0, H); dg.addColorStop(0, theme.dirt[0]); dg.addColorStop(1, theme.dirt[1]); ctx.fillStyle = dg; ctx.fillRect(0, groundY() + 16, level.L, letterLeapGroundHeight(H));
     for (const p of level.pits) { grassStrip(x, p[0] - x); x = p[1]; } grassStrip(x, level.L - x);
-    for (const pl of level.plats) platform(renderMotion.actor(pl, renderAlpha));
+    for (const pl of level.plats) {
+      const ledge = renderMotion.actor(pl, renderAlpha);
+      if (world==='meadow' && ledge.x >= renderCam-180 && ledge.x <= renderCam+W+220) {
+        if (pl.letterShelf) {
+          mill.channel(ctx,ledge,groundY(),t);
+          mill.deck(ctx,ledge,groundY(),t);
+        } else if (pl.move && pl.trailShelf && !inPit(ledge.x+ledge.w/2)) mill.deck(ctx,ledge,groundY(),t);
+      }
+      platform(ledge);
+    }
+    if (player && !player.onGround) {
+      const landing = leapLanding(player,level.plats,groundY(),inPit,autoLeapStopX);
+      if (landing) {
+        ctx.fillStyle='rgba(21,43,60,.40)';ctx.beginPath();ctx.ellipse(landing.x,landing.y,18,4,0,0,7);ctx.fill();
+      }
+    }
     for (const sp of level.springs) if (sp.x >= renderCam - 64 && sp.x <= renderCam + W + 64) drawSpring(renderMotion.actor(sp, renderAlpha));
     for (const bl of level.blocks) drawBlock(bl);
     for (const hp of level.pickups) { if (!hp.taken && hp.x >= renderCam - 64 && hp.x <= renderCam + W + 64) drawHeart(hp.x, reduceMotion ? hp.y : hp.y + Math.sin(t * 3 + hp.x) * 4); }
@@ -1630,6 +1700,7 @@ function startGame(mount, opts) {
     delete mount.__letterLeapMotion;
     closeOverlayDialog();
     cancelAnimationFrame(rafId);
+    cv.removeEventListener('pointerdown', tapLetter);
     window.removeEventListener("keydown", onKeyDown); window.removeEventListener("keyup", onKeyUp);
     document.removeEventListener('visibilitychange', onVisibility); window.removeEventListener('blur', onBlur);
     holders.forEach(([el, down, up, cancel, click]) => {
@@ -1676,13 +1747,17 @@ function startGame(mount, opts) {
     });
   }
   return { teardown, pause, resume, markSupported,
+    actionTools: () => [{title:'Jump height', note:'Tap a nearby letter to jump to it. On a keyboard use 1 or 2.',options:[
+      {label:'Tap or hold',selected:!fixedHeight,choose:()=>{fixedHeight=false;}},
+      {label:'Always high',selected:fixedHeight,choose:()=>{fixedHeight=true;}}
+    ]}],
     inspect: () => structuredClone({ renderer: 'retained-illustration', running, paused, phase, stage: stageIdx,
       contentVersion: LETTER_LEAP_CONTENT_VERSION, sessionSeed: opts.sessionSeed, journeyIndex,
       cue: cue.snapshot(), learning: evidence, art: sceneKit.delivery(), saveHeld: Boolean(pendingSave), performance: frameMetrics.snapshot() }),
     refreshSoundState() { cue.soundChanged(); renderWord(); } };
 }
 
-export default function LetterLeapGame({ difficulty = "easy", sessionSeed = 0, journey = null,
+export default function LetterLeapGame({ gameToolsHost, difficulty = "easy", sessionSeed = 0, journey = null,
   startLevel = 0, resumedCheckpoint = false, progressScopeKey, onSessionStart,
   onScoreUpdate, onProgressUpdate, onComplete, onCheckpoint, onEngineReady, isSoundEnabled = true }) {
   const mountRef = useRef(null);
@@ -1718,10 +1793,13 @@ export default function LetterLeapGame({ difficulty = "easy", sessionSeed = 0, j
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [difficulty, sessionSeed]);
   return (
+    <>
+    <ActionTools host={gameToolsHost} engine={engineRef} />
     <div
       className="letter-leap"
       ref={mountRef}
       style={{ position: "relative", width: "100%", height: "100%", minHeight: 0, overflow: "hidden", background: "#0a1020", touchAction: "none" }}
     />
+    </>
   );
 }

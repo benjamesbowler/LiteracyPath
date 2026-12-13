@@ -6,7 +6,7 @@ export const appVisualAssetReview = {
   "reviewedBy": "codex-direct-visual-audit",
   "status": "complete",
   "scope": {
-    "imageCount": 12862,
+    "imageCount": 12883,
     "sources": [
       "runtime-media-registry",
       "source-literals",
@@ -14,7 +14,7 @@ export const appVisualAssetReview = {
     ],
     "method": "Every displayable inventory path inspected in indexed full-aspect sheets; all book pages and covers compared in ordered sequences; flagged images opened natively. All repaired bytes checked against final visual receipts, all shared card derivatives independently re-reviewed. Retained held sources have separately verified current non-display purposes; no pixel approval.",
     "heldSourceCount": 458,
-    "directlyReviewedImageCount": 12404
+    "directlyReviewedImageCount": 12425
   },
   "assets": [
     {
@@ -124,6 +124,60 @@ export const appVisualAssetReview = {
       "sha256": "cd000d5c3b0cd90524d1de8c512a529c5450a9eff33af4b775a88ff3f4e69b80",
       "status": "approved",
       "reviewedAt": "2026-11-02"
+    },
+    {
+      "path": "/game-assets/phonics-valley/chalk.webp",
+      "sha256": "549a88c36efd6c41945ea820133f335e4727cdbd58bb1ee4092df3a07bd362c9",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/game-assets/phonics-valley/factory.webp",
+      "sha256": "fba0f790900925c67868473c47b3021922e90a2b0a146caf607ac3a6a300ba64",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/game-assets/phonics-valley/festival.webp",
+      "sha256": "abd23dfc2e892b23f783d2fec0eb1d075e831324c1347898b243791d10d4a903",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/game-assets/phonics-valley/garden.webp",
+      "sha256": "57b17eed29bb9ed4550356ab40d91e62bda2d806c6fd3e7d86440edc1fba0dba",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/game-assets/phonics-valley/gate.webp",
+      "sha256": "ef8687142be72004807008c787340fdc205f23d7b6d85aeda73a262a14274851",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/game-assets/phonics-valley/lanterns.webp",
+      "sha256": "ba370045eb362f836f4a972b50be3f947a6e826104bc9fa62e73e30abd4f4360",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/game-assets/phonics-valley/mill.webp",
+      "sha256": "790f7b0093826ecb54f871c22d3b1f73b70bdedd61cfcb1dcb6cc437e67703d4",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/game-assets/phonics-valley/theatre.webp",
+      "sha256": "cbc06ba3a2c82bca9b323814ef0f3e590eb0060939e32991c4bc3e5b2d4c46a1",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/game-assets/phonics-valley/workshop.webp",
+      "sha256": "4de9515d65d98335b65df92988520919ae878dcc4ff3a5a62fd428615b937668",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/game-assets/physical-arcade/burrow-builders/horizons/dino-horizon-v1.webp",
@@ -4608,12 +4662,6 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-10-30"
     },
     {
-      "path": "/guided-reading/card-covers/44cded1f9b485d7664dc2d52.webp",
-      "sha256": "44cded1f9b485d7664dc2d52988b9ba97e0d3c710b216360f1b355a8d2dc58ab",
-      "status": "approved",
-      "reviewedAt": "2026-10-28"
-    },
-    {
       "path": "/guided-reading/card-covers/450237432e8fedc6494fcd9b.webp",
       "sha256": "450237432e8fedc6494fcd9b93ed1772f73175cfd2205479370a15a4e45600df",
       "status": "approved",
@@ -4824,6 +4872,12 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-10-30"
     },
     {
+      "path": "/guided-reading/card-covers/5de15f2449407cac119f668a.webp",
+      "sha256": "5de15f2449407cac119f668a3cf850e03ceb2d3c8ea824c18f9dfcf9303326b0",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/guided-reading/card-covers/5e508be387ab6b6b1fe8f9cb.webp",
       "sha256": "5e508be387ab6b6b1fe8f9cbd971045f698c7eb26e0c7ef5a23a95f3290855c2",
       "status": "approved",
@@ -5004,12 +5058,6 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-10-29"
     },
     {
-      "path": "/guided-reading/card-covers/76e6fe4193aafc469b457e4f.webp",
-      "sha256": "76e6fe4193aafc469b457e4f105652ac46f5ccf2fb8f01d42bf1f9c39cbd7cb7",
-      "status": "approved",
-      "reviewedAt": "2026-10-28"
-    },
-    {
       "path": "/guided-reading/card-covers/78076944f1a9d872cf5a5d38.webp",
       "sha256": "78076944f1a9d872cf5a5d38983f193615aca475d961b3b2df5bbab7d067794d",
       "status": "approved",
@@ -5050,12 +5098,6 @@ export const appVisualAssetReview = {
       "sha256": "7dedd06f06e1502872f7b324c6efbc52f2f23056b404bf284401fc9e36bdbce2",
       "status": "approved",
       "reviewedAt": "2026-10-29"
-    },
-    {
-      "path": "/guided-reading/card-covers/7e5b96256246a48780b14069.webp",
-      "sha256": "7e5b96256246a48780b14069833fcb20b3ccf7006d064455e8f1615b6d5f8970",
-      "status": "approved",
-      "reviewedAt": "2026-10-28"
     },
     {
       "path": "/guided-reading/card-covers/7ee6b298e109d9d6c749900c.webp",
@@ -5682,6 +5724,12 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-10-30"
     },
     {
+      "path": "/guided-reading/card-covers/b2c70ec9fd448882a7201986.webp",
+      "sha256": "b2c70ec9fd448882a7201986e6bbdeb11ff06ffa200c8328ff2175a10eedb2bc",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/guided-reading/card-covers/b347087c326e4b89bd9cb190.webp",
       "sha256": "b347087c326e4b89bd9cb190b276d204f955323604d79e0d2272643463f3ab72",
       "status": "approved",
@@ -5920,6 +5968,12 @@ export const appVisualAssetReview = {
       "sha256": "c696e6f2f756df697b678269cb882f69d245cd382a242b384c99d48c7a3bd8f9",
       "status": "approved",
       "reviewedAt": "2026-10-29"
+    },
+    {
+      "path": "/guided-reading/card-covers/c799c72051a353e0bc12581c.webp",
+      "sha256": "c799c72051a353e0bc12581ce07d6ee268f6ae342c4805cddea458c2d0430b3b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/card-covers/c8058e99ebfd3bc0dad17e3a.webp",
@@ -6220,6 +6274,12 @@ export const appVisualAssetReview = {
       "sha256": "dc447275b666f0ace2c8ac25d7c86ce2a9d680d130d413e2b868419ec30897b8",
       "status": "approved",
       "reviewedAt": "2026-10-28"
+    },
+    {
+      "path": "/guided-reading/card-covers/dc66e6c14f485320c1977df4.webp",
+      "sha256": "dc66e6c14f485320c1977df47db267aa1df8a29c56153cd29e016fb0d84117bd",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/card-covers/dd339ca02158fb5c03f90b43.webp",
@@ -6612,12 +6672,6 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-10-29"
     },
     {
-      "path": "/guided-reading/card-covers/ff883b426ba15725cb8a48d6.webp",
-      "sha256": "ff883b426ba15725cb8a48d6c85ac9e6d1e87fdc062638d98f704a35d5ef7e57",
-      "status": "approved",
-      "reviewedAt": "2026-10-29"
-    },
-    {
       "path": "/guided-reading/card-covers/ff9cb930a957cffa589cc744.webp",
       "sha256": "ff9cb930a957cffa589cc7445a1ec1bca2e1833469a06ef089c4aac70e87d402",
       "status": "approved",
@@ -6844,6 +6898,12 @@ export const appVisualAssetReview = {
       "sha256": "670b7ee7e350720578c215fd75dfe81f91160b675cc967bb5ef69f20cbaa2aa6",
       "status": "approved",
       "reviewedAt": "2026-10-29"
+    },
+    {
+      "path": "/guided-reading/next-steps/book-02/page-04.9222077a75d9.webp",
+      "sha256": "9222077a75d9a65209caab8db1acfd91f339a2dc05578ed6ea0a46726e7905c2",
+      "status": "approved",
+      "reviewedAt": "2026-12-13"
     },
     {
       "path": "/guided-reading/next-steps/book-02/page-04.webp",
@@ -15808,6 +15868,12 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-10-30"
     },
     {
+      "path": "/guided-reading/series/dino-pals/book-26/page-008.c721631f6487.webp",
+      "sha256": "c721631f6487529b9a6a37839158e4c193025fa310d43915e1494ba7b663932b",
+      "status": "approved",
+      "reviewedAt": "2026-12-13"
+    },
+    {
       "path": "/guided-reading/series/dino-pals/book-26/page-008.webp",
       "sha256": "c721631f6487529b9a6a37839158e4c193025fa310d43915e1494ba7b663932b",
       "status": "approved",
@@ -16943,9 +17009,16 @@ export const appVisualAssetReview = {
       "status": "approved"
     },
     {
+      "path": "/guided-reading/series/meadow-pals/book-04/cover.4a4314d69680.webp",
+      "sha256": "4a4314d6968095b0ec6e0a183ac501b9b1a19ac660da14b0a6bdae852510ef4b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/guided-reading/series/meadow-pals/book-04/cover.webp",
-      "sha256": "6779d80489b004f8cdd5d94fe3d2ae7f1f51ecbddc346f558e7e49935179ffe0",
-      "status": "approved"
+      "sha256": "4a4314d6968095b0ec6e0a183ac501b9b1a19ac660da14b0a6bdae852510ef4b",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/series/meadow-pals/book-04/page-001.webp",
@@ -17044,10 +17117,16 @@ export const appVisualAssetReview = {
       "status": "approved"
     },
     {
-      "path": "/guided-reading/series/meadow-pals/book-06/cover.webp",
-      "sha256": "a225efd945f79cf3fb5f09ddcaf52e61d4b83611489b78699bf0ef4de29a7558",
+      "path": "/guided-reading/series/meadow-pals/book-06/cover.3ecf74710986.webp",
+      "sha256": "3ecf74710986a1a750017f4f6d8aecfc86456fd553d8fba67aa2394eb7f0ae19",
       "status": "approved",
-      "reviewedAt": "2026-10-29"
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/guided-reading/series/meadow-pals/book-06/cover.webp",
+      "sha256": "3ecf74710986a1a750017f4f6d8aecfc86456fd553d8fba67aa2394eb7f0ae19",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/series/meadow-pals/book-06/page-001.webp",
@@ -17277,9 +17356,16 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-10-29"
     },
     {
+      "path": "/guided-reading/series/meadow-pals/book-10/cover.6303896bfce9.webp",
+      "sha256": "6303896bfce9c780bbb2f9963436f84c7e899f1b8f703b657a7016f3cb3aa3e1",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/guided-reading/series/meadow-pals/book-10/cover.webp",
-      "sha256": "d457931e34b5d3d1d4e8284d354ca74022b726769d7dda1f67c45e2155b000a0",
-      "status": "approved"
+      "sha256": "6303896bfce9c780bbb2f9963436f84c7e899f1b8f703b657a7016f3cb3aa3e1",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/series/meadow-pals/book-10/page-001.webp",
@@ -17661,9 +17747,16 @@ export const appVisualAssetReview = {
       "status": "approved"
     },
     {
+      "path": "/guided-reading/series/meadow-pals/book-17/cover.a98f63f64fc2.webp",
+      "sha256": "a98f63f64fc214185fab75c0fa9835b1b9093c8cd99e73cca12371964b32e7e3",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/guided-reading/series/meadow-pals/book-17/cover.webp",
-      "sha256": "320d95ce43491ad571321c2e842bad85ece76cb93dab92e449614c4273fee9f7",
-      "status": "approved"
+      "sha256": "a98f63f64fc214185fab75c0fa9835b1b9093c8cd99e73cca12371964b32e7e3",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
     },
     {
       "path": "/guided-reading/series/meadow-pals/book-17/page-001.webp",
@@ -30169,10 +30262,22 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-09"
     },
     {
+      "path": "/guided-reading/world-discovery/d-23/page-07.ae05280ec48c.webp",
+      "sha256": "ae05280ec48cd3cdfea50c64550f551097eb34a59014de48daeef7ecf219998d",
+      "status": "approved",
+      "reviewedAt": "2026-12-13"
+    },
+    {
       "path": "/guided-reading/world-discovery/d-23/page-07.webp",
       "sha256": "ae05280ec48cd3cdfea50c64550f551097eb34a59014de48daeef7ecf219998d",
       "status": "approved",
       "reviewedAt": "2026-12-12"
+    },
+    {
+      "path": "/guided-reading/world-discovery/d-23/page-08.03d5c5a57189.webp",
+      "sha256": "03d5c5a571890049e74de61e891ed6448d2ce5d9c47058379a70145c08be8961",
+      "status": "approved",
+      "reviewedAt": "2026-12-13"
     },
     {
       "path": "/guided-reading/world-discovery/d-23/page-08.webp",
@@ -45322,6 +45427,12 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-01"
     },
     {
+      "path": "/images/child-mode/vowel-teams/cake.png",
+      "sha256": "f21ab4909dddd021f1f3b43ec965b95c9dc9c0251cbf1375b5216844a7b128a7",
+      "status": "approved",
+      "reviewedAt": "2026-12-12"
+    },
+    {
       "path": "/images/child-mode/vowel-teams/home.webp",
       "sha256": "6965e849dbf7b18c3f42ac9ed1a8a4f2a608060851d1ea71c57f34e8fa7612de",
       "status": "approved",
@@ -46666,6 +46777,12 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-05"
     },
     {
+      "path": "/images/comprehension/cycle-shorts/cycle-short-14-color-fit.webp",
+      "sha256": "34929e51eb2043edccd5d8a4c635ab2c5db9c8f15c457eb9af9b4dc6d65b68bc",
+      "status": "approved",
+      "reviewedAt": "2026-12-13"
+    },
+    {
       "path": "/images/comprehension/cycle-shorts/cycle-short-14-color.webp",
       "sha256": "df5ad8a005fe99851b7e42d826a2b9b52878077b04c62278eb066aa690ede2ed",
       "status": "approved",
@@ -46738,6 +46855,12 @@ export const appVisualAssetReview = {
       "reviewedAt": "2026-11-05"
     },
     {
+      "path": "/images/comprehension/cycle-shorts/cycle-short-22-drain.webp",
+      "sha256": "2808b9fd562a22ca097aff1868bde713123e2759c2dcb0ac5069c15b16c32957",
+      "status": "approved",
+      "reviewedAt": "2026-12-13"
+    },
+    {
       "path": "/images/comprehension/cycle-shorts/cycle-short-22.webp",
       "sha256": "50fc0d442f576d50bc14aab9427ca65acbc2a2c9bedd4f9e91b93f09346d14e1",
       "status": "approved",
@@ -46808,6 +46931,12 @@ export const appVisualAssetReview = {
       "sha256": "15e60c1fad55679d1793b196e99fa4f2f06b11fbbea5049815876b7396a7f924",
       "status": "approved",
       "reviewedAt": "2026-11-05"
+    },
+    {
+      "path": "/images/comprehension/cycle-shorts/cycle-short-8-nap.webp",
+      "sha256": "b853b33bdf899b32b044cb5679dd70a967eccd1406dc2a2c0540e05a46c96ee3",
+      "status": "approved",
+      "reviewedAt": "2026-12-13"
     },
     {
       "path": "/images/comprehension/cycle-shorts/cycle-short-8.webp",

@@ -440,7 +440,8 @@ function drawBeat(ctx, state, config, w, h, now, musicalWorld, reduceMotion) {
   if (showRhythmCaption) panel(ctx, w / 2 - 68, layout.wordY - 48, 136, 22, '#f5f8ff', '#9dacc8');
   panel(ctx, layout.cueX, layout.wordY - 25, layout.cueWidth, 48, '#f5f8ff', '#9dacc8');
   const prompt = state.soundEnabled ? (w < 420 ? 'Listen' : 'Listen and tap') : (w < 420 ? 'Tap' : 'Tap the notes');
-  const title = state.wordCompleteAt !== null ? (item.unit === 'words' && w < 740 ? 'Well played' : item.say)
+  const hideModel = state.assembly && task.picture?.complete && task.picture.naturalWidth;
+  const title = hideModel ? "Your turn" : state.wordCompleteAt !== null ? (item.unit === 'words' && w < 740 ? 'Well played' : item.say)
     : (item.unit === 'words' ? null : phonicsTargetHint(item.word, task.attempts)) || prompt;
   if (task.picture?.complete && task.picture.naturalWidth) ctx.drawImage(task.picture, layout.cueX + 7, layout.wordY - 22, 44, 44);
   drawBeatLabel(ctx, title, w / 2 + 20, layout.wordY, Math.max(13, Math.min(clamp(w * 0.05, 30, 44), (layout.cueWidth - 62) / Math.max(1, title.length * 0.62))));
@@ -453,7 +454,7 @@ function drawBeat(ctx, state, config, w, h, now, musicalWorld, reduceMotion) {
     drawBeatTarget(ctx, lane, state, w, h, lane === item.lanes[state.beatIndex]);
   }
 
-  for (let i = state.beatIndex; i < notes.length; i += 1) {
+  for (let i = state.beatIndex; !state.assembly && i < notes.length; i += 1) {
     const noteTime = state.noteStart + i * spacing;
     const progress = 1 - (noteTime - now) / approachSeconds;
     if (progress < -0.04 || progress > 1.18) continue;
@@ -463,7 +464,7 @@ function drawBeat(ctx, state, config, w, h, now, musicalWorld, reduceMotion) {
     drawBeatPad(ctx, active ? notes[i] : '', item.lanes[i], progress, active && nearHit > 0.2, config, state, w, h);
   }
 
-  for (const slot of soundBeatCollectedRail(notes, state.beatIndex, w)) {
+  for (const slot of state.assembly ? [] : soundBeatCollectedRail(notes, state.beatIndex, w)) {
     const i = slot.index;
     const filled = i < state.beatIndex;
     panel(ctx, slot.x, layout.slotsY, slot.width, 28, filled ? '#d8e5ff' : 'rgba(245,248,255,.9)', '#9dacc8');
@@ -471,7 +472,7 @@ function drawBeat(ctx, state, config, w, h, now, musicalWorld, reduceMotion) {
   }
 
   for (const burst of state.hitBursts) drawBeatBurst(ctx, burst);
-  if (state.judgementT > 0) {
+  if (!state.assembly && state.judgementT > 0) {
     const p = clamp(state.judgementT / 0.72, 0, 1);
     const lanePoint = beatLanePoint(item.lanes[Math.max(0, state.beatIndex - 1)], 1, w, h);
     const size = Math.min(28, w / Math.max(1, state.judgement.length * 0.72));
@@ -520,7 +521,7 @@ function startPs1ArcadeGame(mount, options) {
     if (!bpm) return;
     if (music && musicBpm === bpm) { music.setArrangement(state.stage, state.level.world); music.setDucked(voicePending); return; }
     stopMusic();
-    music = startSoundBeatMusic({ bpm, arrangement: state.stage, world: state.level.world,
+    music = startSoundBeatMusic({ bpm, leader: state.leader, arrangement: state.stage, world: state.level.world,
       beatAt: performance.now() / 1000 + state.roundStartAt - rhythmClock.now() });
     music?.setDucked(voicePending);
     musicBpm = bpm;
@@ -536,6 +537,7 @@ function startPs1ArcadeGame(mount, options) {
   }
 
   const state = {
+    leader: "together",
     stage: clamp(Number(options.startLevel) || 0, 0, 9),
     level: null,
     tasks: [],
@@ -682,6 +684,7 @@ function startPs1ArcadeGame(mount, options) {
       const slot = document.createElement('span');
       if (index === build.prefix.length) slot.setAttribute('aria-current', 'step');
       slot.textContent = build.prefix[index] || (index === build.prefix.length ? '?' : '·');
+      if (index + 1 === build.prefix.length && !retry) slot.className = "is-played";
       chosen.append(slot);
     });
     const parts=document.createElement('div');
@@ -707,6 +710,10 @@ function startPs1ArcadeGame(mount, options) {
           return;
         }
         persist(); showAssembly(wrong ? part : "");
+        if (!wrong && soundAllowed() && item.unit !== "syllables") {
+          cueQueue.request({ stage: state.stage, task: state.taskIndex, beat: next.prefix.length - 1,
+            kind: "stand", item, note: part }, { manual: true });
+        }
         if(wrong && soundAllowed()) speakActiveNote({ manual:true, blendAction:true });
       };
       parts.appendChild(button);
@@ -718,7 +725,32 @@ function startPs1ArcadeGame(mount, options) {
     heading.setAttribute('aria-live', 'polite');
     if(picture?.naturalWidth) { picture.alt='Picture clue'; heading.appendChild(picture); }
     heading.append(title,help);
-    buildPanel.append(heading,chosen,parts);
+    const players = document.createElement("div");
+    players.className = "lg-sound-beat-players";
+    players.setAttribute("role", "group");
+    players.setAttribute("aria-label", "Choose who leads the next phrase");
+    const roles = ["drums", "bass"];
+    const lead = state.leader === "bass" ? 1 : 0;
+    const lastPlayer = (build.prefix.length - 1 + lead) % 2;
+    for (const [i, role] of roles.entries()) {
+      const player = document.createElement("button");
+      player.type = "button";
+      player.dataset.role = role;
+      player.setAttribute("aria-pressed", String(state.leader === role));
+      player.setAttribute("aria-label", role === "drums" ? "Drummer leads" : "Bass leads");
+      const pal = state.performers[i].cloneNode();
+      pal.alt = "";
+      player.append(pal, role === "drums" ? "Drums" : "Bass");
+      if (build.prefix.length && lastPlayer === i && !retry) player.className = "is-playing";
+      player.onclick = () => {
+        if (state.paused || state.ended || state.assembly !== build) return;
+        state.leader = role;
+        for (const button of players.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button === player));
+        persist();
+      };
+      players.append(player);
+    }
+    buildPanel.append(heading,players,chosen,parts);
     parts.firstElementChild?.focus({preventScroll:true});
   }
 
@@ -727,7 +759,7 @@ function startPs1ArcadeGame(mount, options) {
     const now = rhythmClock.now();
     state.saveError = !saveSoundBeatSession(options.progressScopeKey, options.difficulty, {
       seed: options.sessionSeed, journeyIndex: options.journey?.index || 0, stage: state.stage, taskIndex: state.taskIndex,
-      assembly: state.assembly || null,
+      assembly: state.assembly || null, leader: state.leader,
       word: state.currentTask.item.word, beatIndex: state.beatIndex, phase: state.wordCompleteAt === null ? 'playing' : 'blend',
       attempts: state.currentTask.attempts, score: state.score, correct: state.correct, mistakes: state.mistakes, wordsEnded: state.wordsEnded,
       combo: state.combo, currentWordClean: state.currentWordClean, roundElapsed: now - state.roundStartAt,
@@ -938,6 +970,7 @@ function startPs1ArcadeGame(mount, options) {
     const receipt = { stage: request.stage, task: request.task, beat, kind: note === 'blend' || item.unit === 'syllables' ? 'phrase' : 'unit' };
     const playbackOptions = { signal, onEnd: src => {
       if (signal.aborted) return;
+      if (request.kind === "stand") return;
       state.evidence.audioReceipts.push({ ...receipt, src, at: rhythmClock.now() });
       persist();
     } };
@@ -1140,6 +1173,7 @@ function startPs1ArcadeGame(mount, options) {
     state.roundWindow = restored.roundWindow;
   } else if (state.stage || options.resumedCheckpoint) state.supportReasons = ['resume-without-support-record'];
   options.onSessionStart?.();
+  if (["bass", "drums"].includes(restored?.leader)) state.leader = restored.leader;
   startLevel(restored);
   if (!restored && (state.stage || options.resumedCheckpoint)) markSupported('resume-without-support-record');
   options.onScoreUpdate?.(state.score);
@@ -1151,6 +1185,7 @@ function startPs1ArcadeGame(mount, options) {
     pause() {
       if (state.paused) return;
       state.paused = true;
+      buildPanel.classList.add("is-paused");
       persist();
       rhythmClock.pause();
       cueQueue.cancel(); voiceUntil = 0;
@@ -1160,6 +1195,7 @@ function startPs1ArcadeGame(mount, options) {
       if (!state.paused) return;
       rhythmClock.resume();
       state.paused = false;
+      buildPanel.classList.remove("is-paused");
       loop.reset(performance.now() / 1000);
       speakActiveNote({blendAction:Boolean(state.assembly)});
       if(!state.assembly) ensureMusic();
@@ -1185,6 +1221,7 @@ function startPs1ArcadeGame(mount, options) {
       return {
         kind: options.kind,
         assembly: state.assembly ? structuredClone(state.assembly) : null,
+        leader: state.leader,
         beatIndex: state.beatIndex,
         wordCompleteAt: state.wordCompleteAt,
         correct: state.correct,

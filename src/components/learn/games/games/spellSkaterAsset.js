@@ -100,7 +100,11 @@ export function createSpellSkater({world} = {}) {
       active?.fadeOut(.12);
       active = action;
     }
-    active.setEffectiveTimeScale(state === 'push' ? Math.min(1.8, .7 + Math.abs(player.speed) / 22) : state === 'coast' ? Math.min(1.5, Math.abs(player.speed) / 10) : 1);
+    // The authored grind has independent board, shin and thigh tracks.
+    // Drive their shared time from travel, speeding the knee recovery with
+    // the board while retaining the planted foot contacts.
+    if(state==='grind') active.setEffectiveTimeScale(Math.min(1.55,.7+Math.abs(player.speed)/24));
+    else active.setEffectiveTimeScale(state === 'push' ? Math.min(1.8, .7 + Math.abs(player.speed) / 22) : state === 'coast' ? Math.min(1.5, Math.abs(player.speed) / 10) : 1);
     mixer.update(Math.min(dt, .05));
     posePhase=Math.min(.999,active.time/active.getClip().duration);
     // Spin the complete authored rider and board together, independently of
@@ -129,8 +133,8 @@ export function createSpellSkater({world} = {}) {
     snapshot() {
       root.updateMatrixWorld(true);
       const joints={};
-      for(const name of ['head','hips','footL','footR','handL','handR']) {
-        const node=model?.getObjectByName(name);
+      for(const name of ['head','hips','footL','footR','handL','handR','board','shinL','shinR','thighL','thighR']) {
+        const node=model?.getObjectByName(name)||model?.getObjectByName(name.replace(/([LR])$/,'.$1'));
         if(node)joints[name]={position:node.getWorldPosition(new THREE.Vector3()).toArray(),quaternion:node.getWorldQuaternion(new THREE.Quaternion()).toArray()};
       }
       return {character,source,asset:root.userData.assetState,recoveredAsset:Boolean(root.userData.assetRecovery),state,posePhase,clips:[...(root.userData.clipNames||[])],liveClipCount:actions.size,primaryReleased,primaryRelease:primaryRelease?{...primaryRelease}:null,height:root.userData.authoredHeight,joints};

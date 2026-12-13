@@ -37,6 +37,11 @@ export async function reviewedSiblingImageDeliveries() {
       if (asset.replaced && asset.path.startsWith("public/guided-reading/")) images.push({ path: asset.path.slice("public".length), sha256: asset.sha256 });
     }
   }
+  const meadow = await read("source-art/guided-reading-remediation/2026-12-13/meadow-bouncy.json");
+  if(meadow.character!=="MEADOW-BOUNCY" || !meadow.review?.trim()) throw Error("Missing Meadow Bouncy cover review");
+  for(const {source,outputSha256} of meadow.sources) {
+    images.push({path:source,sha256:outputSha256});
+  }
   const sequence = await read("source-art/guided-reading-remediation/2026-12-12/sequence-repairs.json");
   const closeReading = await read("source-art/guided-reading-remediation/2026-12-12/close-reading-repairs.json");
   const continuity = await read("source-art/guided-reading-remediation/2026-12-13/continuity.json");

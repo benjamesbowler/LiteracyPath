@@ -112,7 +112,14 @@ export function createSentenceGroveCanvasWorld(THREE, { canvas, atlases, getStat
           const coordinates = [0,1,2].map(delta => ({ x: uv.getX(index.getX(offset+delta)), y: uv.getY(index.getX(offset+delta)) * 24 }));
           const tile = Math.floor(Math.min(...coordinates.map(point => point.y)) + 1e-7);
           const source = coordinates.map(point => ({ x: point.x * image.width, y: (1 - (point.y - tile)) * image.height }));
-          drawGroveTexturedTriangle(context,image,source,points);continue;
+          // One projected triangle can cross a texture repeat. Clip and
+          // draw both intervals, otherwise the path gets a green gap.
+          const span=Math.ceil(Math.max(...coordinates.map(point=>point.y))-1e-7)-tile;
+          for(let i=0;i<Math.max(1,span);i++){
+            const texels=i ? source.map(p=>({x:p.x,y:p.y+i*image.height})) : source;
+            drawGroveTexturedTriangle(context,image,texels,points);
+          }
+          continue;
         }
         context.beginPath(); points.forEach((point, slot) => slot ? context.lineTo(point.x, point.y) : context.moveTo(point.x, point.y));
         context.closePath(); context.fill();

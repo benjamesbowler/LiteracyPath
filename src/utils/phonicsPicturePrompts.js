@@ -19,6 +19,8 @@ const EXTRA_ART = {
 };
 
 export function phonicsPicture(word) {
+  // The classroom vocabulary poster spells ROOM across the bottom.
+  if (word === "room") return { image: "/images/sound-seekers/questions/room-1hgohme-17z7pta.webp" };
   const asset = getChildWordAsset(word);
   if (asset?.image || asset?.fallbackImage) return asset;
   return EXTRA_ART[word] ? { image: EXTRA_ART[word] } : null;
@@ -39,7 +41,7 @@ const CLUES = {
   cars: "They drive on roads", cart: "It holds shopping", cat: "A pet that meows",
   cats: "Pets that meow", chair: "A seat with a back", charm: "A tiny jewel",
   chart: "A grid of pictures", chat: "Talk to a friend", cheek: "Side of a face",
-  cheer: "Clap and call out", cheese: "Made from milk", chick: "A baby hen", chin: "Under your mouth",
+  check: "Look carefully", cheer: "Clap and call out", cheese: "Made from milk", chick: "A baby hen", chin: "Under your mouth",
   chip: "A crunchy snack", chop: "Cut up food", clock: "It tells the time",
   coat: "A warm jacket", cot: "A baby’s bed", crab: "Claws at the beach", corn: "Yellow on a cob",
   cup: "Drink tea from it", den: "An animal’s home", desk: "A table for work",
@@ -71,6 +73,7 @@ const CLUES = {
   paint: "Colour on a brush", pan: "Fry eggs in it", pen: "Write with ink",
   pig: "It says oink", pin: "It fastens fabric", plant: "Leaves in a pot",
   point: "Show with a finger", pot: "Boil soup in it", pup: "A baby dog",
+  pound: "Bang with a hammer", rode: "Went by bike", roof: "Top of a house", room: "Part of a home",
   rabbit: "Long ears and a hop", rain: "Drops from clouds", rat: "Like a big mouse",
   red: "The colour of a rose", ring: "Wear it on a finger", rock: "A large stone",
   rug: "A small carpet", run: "Move on fast feet", seal: "Swims with flippers", seed: "A plant grows from it",
@@ -79,13 +82,14 @@ const CLUES = {
   shell: "A snail’s home", ship: "A big boat", shirt: "A top with buttons",
   shop: "Buy things here", short: "Not long", shout: "Call loudly", shrimp: "A small pink prawn",
   shut: "Close the door", sit: "Take a seat", sock: "Wear it in a shoe",
+  song: "A tune with words", spit: "Push water out of your mouth",
   spring: "A bouncy coil", stamp: "Goes on a letter", star: "It twinkles", storm: "Rain and thunder",
   story: "A tale", string: "Thin cord", strong: "Can lift a lot", sun: "It warms the day",
   tap: "Water comes out", ten: "Fingers on both hands", tent: "Sleep in it at camp",
   that: "The one over there", thin: "Not thick", think: "Use your mind",
   three: "One more than two", thumb: "Beside four fingers", tin: "A metal can",
   top: "A toy that spins", train: "It runs on rails", tree: "A trunk with leaves",
-  trip: "Catch your foot", turtle: "Swims in a shell", under: "Below the table",
+  trail: "A path through the woods", trip: "Catch your foot", turtle: "Swims in a shell", under: "Below the table",
   up: "Towards the sky", van: "A delivery vehicle", vase: "Holds flowers",
   vest: "A sleeveless top", vet: "A doctor for pets", watch: "A clock on a wrist",
   wave: "Say hi with a hand", web: "A spider spins it", wig: "Hair you put on",

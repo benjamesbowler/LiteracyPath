@@ -34,7 +34,7 @@ export function createRacerKart({ world = 'meadow' } = {}) {
   let active = null;
   let roll = 0;
   let recovery = 0;
-  let elapsed = 0;
+  let elapsed = 0, suspension=0, springSpeed=0, lastGrade=0;
   let poseTime=0,poseState='drive',posePhase=0;
   const clipSeconds={drive:2,turn_left:1.2,turn_right:1.2,brake:1,recover:1.2,celebrate:2};
   let chassis = null;
@@ -121,8 +121,19 @@ export function createRacerKart({ world = 'meadow' } = {}) {
     posePhase=Math.min(.999,active.time/active.getClip().duration);
     elapsed += dt;
     if (chassis && !state.reducedMotion) {
-      chassis.position.y += Math.sin(elapsed * 15) * Math.min(.012, Math.abs(state.speed || 0) * .001);
-      chassis.quaternion.multiply(rotation.setFromAxisAngle(new THREE.Vector3(0, 0, 1), -(state.steering || 0) * .035));
+      const grade=state.grade||0;
+      const kick=Math.max(-.4,Math.min(.4,(lastGrade-grade)*Math.abs(state.speed||0)));
+      lastGrade=grade;
+      springSpeed+=kick;
+      // A damped spring absorbs grade changes and settles over the wheel axles.
+      for (let t=dt;t>0;t-=1/60) {
+        const step=Math.min(t,1/60);
+        springSpeed+=(-145*suspension-15*springSpeed-(state.braking?3:0))*step;
+        suspension+=springSpeed*step;
+      }
+      chassis.position.y += Math.max(-.075,Math.min(.075,suspension))+
+        Math.sin(elapsed*15)*Math.min(.012,Math.abs(state.speed||0)*.001);
+      chassis.quaternion.multiply(rotation.setFromAxisAngle(new THREE.Vector3(0, 0, 1), -(state.steering || 0) * .089));
     }
     roll = (roll - (state.speed || 0) * dt / .37) % (Math.PI * 2);
     // Roll bones were authored with their local Y along the wheel axle. The

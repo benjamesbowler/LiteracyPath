@@ -191,6 +191,6 @@ export function drawRacerTyreFootprint(ctx,foot,scale,contacts,anchor,pixelsPerU
     ctx.fillStyle=gradient;ctx.fillRect(-1,-1,2,2);ctx.restore();
   };
   const worldScale=scale*pixelsPerUnit;
-  softEllipse(foot.x,foot.y-.038*worldScale,worldScale,.244*worldScale,.17);
-  for(const [x,y] of contacts??[])softEllipse(foot.x+(x-anchor[0])*scale,foot.y+(y-anchor[1])*scale,.167*worldScale,.064*worldScale,.23);
+  softEllipse(foot.x,foot.y-.038*worldScale,1.43*worldScale,.34*worldScale,.42);
+  for(const [x,y] of contacts??[])softEllipse(foot.x+(x-anchor[0])*scale,foot.y+(y-anchor[1])*scale,.24*worldScale,.093*worldScale,.54);
 }

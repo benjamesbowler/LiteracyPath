@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { HopEncore } from "./ValleyEncore.jsx";
 import { ArcadePracticeGame } from "./ArcadePracticeGame.jsx";
 import LearningPracticeTask from "../../phonics/LearningPracticeTask.jsx";
 import { PlayHero } from "./PhonicsPlayShared.jsx";
@@ -102,6 +103,7 @@ function HopscotchStage({ state, round, setRound, correct, miss, finish, isSound
   }, [hopping, paused]);
   useEffect(() => { if (learningWorld.current) learningWorld.current.scrollTop = 0; }, [recovery?.task?.episode.question.id, recovery?.task?.episode.phase]);
   const land = difficulty === "hard" ? "moonwood" : difficulty === "medium" ? "dino" : "meadow";
+  const boundary = phrases[0].split(" ").length;
   const reached = tiles.slice(Math.max(0, index - 4), index);
   const task = recovery ? hopLearningTask(state, round, recovery.index) : null;
   return <section className={`psw-game psw-hop psw-land-${land}${paused ? " is-paused" : ""}`} data-phonics-mode="sentence" data-hop-index={index} aria-label="Word Hopscotch sentence trail">
@@ -131,10 +133,10 @@ function HopscotchStage({ state, round, setRound, correct, miss, finish, isSound
       </div> : <>
       <div className="psw-sentence-model">{fade ? <button type="button" className="psw-show-sentence" disabled={paused} onClick={() => setShowModel(true)}>Show sentence</button> : <small>{phrased ? "Read in two parts" : "Build this sentence"}</small>}
         <p>{phrased ? <><span className="psw-phrase">{phrases[0]}</span>{" "}<span className="psw-phrase">{phrases[1]}</span></> : phrases.join(" ")}</p></div>
-      <div className="psw-hop-trail" aria-label="Your sentence so far">
+      <div className={`psw-hop-trail${phrased ? " is-reading" : ""}`} aria-label="Your sentence so far">
         <div className="psw-trail-line" aria-hidden="true" />
         <span className="psw-start-stone">Start{index === 0 && <PlayHero difficulty={difficulty} className="psw-hop-hero" />}</span>
-        {reached.map(tile => <span className="psw-reached-stone" data-word={tile.word} data-word-index={tile.index} key={tile.id}><small>{tile.index + 1}</small>{tile.word}{tile.index === tiles.length - 1 ? punctuation : ""}<span className="psw-stone-tick" aria-label="Reached">✓</span>{tile.index === index - 1 && <PlayHero difficulty={difficulty} className={`psw-hop-hero${hopping ? " is-hopping" : ""}`} />}</span>)}
+        {reached.map(tile => <span className="psw-reached-stone" data-chalk={tile.index < boundary ? "first" : "second"} data-phrase-end={tile.index + 1 === boundary || tile.index + 1 === tiles.length} data-word={tile.word} data-word-index={tile.index} key={tile.id}><small>{tile.index + 1}</small>{tile.word}{tile.index === tiles.length - 1 ? punctuation : ""}<span className="psw-stone-tick" aria-label="Reached">✓</span>{tile.index === index - 1 && <PlayHero difficulty={difficulty} className={`psw-hop-hero${hopping ? " is-hopping" : ""}`} />}</span>)}
         <span className="psw-next-stone" aria-label={index === tiles.length ? "Sentence complete" : `Next word ${index + 1} of ${tiles.length}`}>{index === tiles.length ? "✓" : "?"}</span>
       </div>
       <div className="psw-hop-choice-group" role="group" aria-label="Choose the next word">
@@ -148,5 +150,5 @@ function HopscotchStage({ state, round, setRound, correct, miss, finish, isSound
 }
 
 export default function WordHopscotch(props) {
-  return <ArcadePracticeGame {...props} title="Word Hopscotch" mode="sentence" stageComponents={{ sentence: HopscotchStage }} roundBuilders={{ sentence: buildRecordedHopOuting }} />;
+  return <ArcadePracticeGame Review={HopEncore} {...props} title="Word Hopscotch" mode="sentence" stageComponents={{ sentence: HopscotchStage }} roundBuilders={{ sentence: buildRecordedHopOuting }} />;
 }

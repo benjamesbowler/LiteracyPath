@@ -33,12 +33,26 @@ export function soundKeysResponse(evidence, item, { round, unit, selected, sourc
       ? [...evidence.acceptedResponses, row] : evidence.acceptedResponses } };
 }
 
+// A Pal supplies at most one slot in a duet. It is never a pupil response,
+// including on replay, reload, or when the model is the final sound.
+export function soundKeysModel(evidence, item, round, unit) {
+  const models = evidence.models || [];
+  if (models.some(row => row.round === round) || unit < 0 || unit > 1 || !item.tokens[unit]) return evidence;
+  return { ...evidence, models: [...models, { round, unit, word: item.id, token: item.tokens[unit], practiceOnly: true }] };
+}
+
+function filledUnit(evidence, round, unit) {
+  return evidence.acceptedResponses.find(row => row.responseId === soundKeysResponseId(round, unit))
+    || evidence.models?.find(row => row.round === round && row.unit === unit);
+}
+
 export function completeSoundKeysWord(evidence, item, round, supportReasons = []) {
   if (evidence.completions.some(row => row.round === round)) return evidence;
-  const accepted = item.tokens.map((_, unit) => evidence.acceptedResponses.find(row => row.responseId === soundKeysResponseId(round, unit)));
+  const accepted = item.tokens.map((_, unit) => filledUnit(evidence, round, unit));
   if (accepted.some(row => !row)) return evidence;
   const mistakes = [...evidence.firstResponses, ...evidence.assistedRetries].filter(row => row.round === round && !row.correct).length;
-  const reasons = [...new Set(supportReasons)];
+  const modelled = evidence.models?.some(row => row.round === round);
+  const reasons = [...new Set([...supportReasons, ...(modelled ? ["duet-model"] : [])])];
   return { ...evidence, completions: [...evidence.completions, { id: `soundkeys:${round}`, round, word: item.id,
     points: Math.max(20, 100 - mistakes * 20), supportReasons: reasons,
     supported: reasons.length > 0 || accepted.some(row => !row.independentEncodingPractice), practiceOnly: true }] };
@@ -58,6 +72,12 @@ export function validateSoundKeysSession(value, { seed, round, journeyIndex = 0,
   const evidence = value.evidence;
   if (!evidence || ['firstResponses', 'assistedRetries', 'acceptedResponses', 'completions', 'audioReceipts']
     .some(key => !Array.isArray(evidence[key]) || evidence[key].length > 5000)) return null;
+  const models = evidence.models ?? [];
+  if (value.duet != null && typeof value.duet !== "boolean") return null;
+  if (!Array.isArray(models) || models.length > rounds.length || new Set(models.map(row => row?.round)).size !== models.length ||
+      models.some(row => !row || !integer(row.round, round) || row.round < value.originRound || !integer(row.unit, 1)
+        || row.unit !== (row.round - value.originRound) % 2 || row.word !== rounds[row.round].id || row.token !== rounds[row.round].tokens[row.unit]
+        || row.practiceOnly !== true || !(row.round === round ? value.supportReasons : evidence.completions.find(item => item?.round === row.round)?.supportReasons)?.includes?.("duet-model"))) return null;
   const validReceipt = receipt => receipt && integer(receipt.round, round) && receipt.round >= value.originRound && rounds[receipt.round]?.id === receipt.word
     && ['target', 'unit', 'blend'].includes(receipt.kind) && localAudio(receipt.src) && Number.isFinite(receipt.at) && receipt.at >= 0 && receipt.at <= value.elapsed;
   if (!evidence.audioReceipts.every(validReceipt)) return null;
@@ -88,14 +108,14 @@ export function validateSoundKeysSession(value, { seed, round, journeyIndex = 0,
     return target && integer(row.round, round) && row.round >= value.originRound && row.id === `soundkeys:${row.round}` && row.word === target.id
       && row.points === Math.max(20, 100 - mistakes * 20) && validSupport(row.supportReasons) && typeof row.supported === 'boolean' && row.practiceOnly === true
       && (row.round < round || value.celebrating)
-      && target.tokens.every((_, unit) => evidence.acceptedResponses.some(response => response.responseId === soundKeysResponseId(row.round, unit)))
-      && row.supported === (row.supportReasons.length > 0 || target.tokens.some((_, unit) => !evidence.acceptedResponses.find(response => response.responseId === soundKeysResponseId(row.round, unit)).independentEncodingPractice));
+      && target.tokens.every((_, unit) => filledUnit(evidence, row.round, unit))
+      && row.supported === (row.supportReasons.length > 0 || target.tokens.some((_, unit) => !filledUnit(evidence, row.round, unit).independentEncodingPractice));
   };
   if (!evidence.completions.every(validCompletion) || new Set(evidence.completions.map(row => row.id)).size !== evidence.completions.length
     || evidence.completions.length !== round - value.originRound + Number(value.celebrating)
     || evidence.completions.some((row, index) => row.round !== value.originRound + index)
     || value.score !== evidence.completions.reduce((sum, row) => sum + row.points, 0)
-    || value.prefix.some((_, unit) => !evidence.acceptedResponses.some(row => row.responseId === soundKeysResponseId(round, unit)))
+    || value.prefix.some((_, unit) => !filledUnit(evidence, round, unit))
     || value.mistakes !== [...evidence.firstResponses, ...evidence.assistedRetries].filter(row => !row.correct).length
     || value.roundMistakes !== [...evidence.firstResponses, ...evidence.assistedRetries].filter(row => row.round === round && !row.correct).length) return null;
   return structuredClone(value);

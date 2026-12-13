@@ -1,4 +1,5 @@
 import { sharesSound } from "../../../../utils/questRounds.js";
+import { getChildWordAsset } from "../../../../data/childAssets.js";
 
 export const BUILDING_FAMILIES = Object.freeze({
   easy: [["at", "cat", "hat", "bat", "mat", "rat"], ["an", "fan", "can", "pan", "man"], ["ig", "pig", "wig", "fig"], ["op", "mop", "top"], ["un", "sun", "bun"], ["en", "hen", "pen", "den"], ["et", "net", "jet", "vet"], ["ot", "pot", "dot", "cot"], ["ug", "bug", "mug", "rug", "jug"], ["in", "pin", "fin", "bin", "tin"]],
@@ -50,8 +51,14 @@ export function buildPhonicsBlendMissions(difficulty = "easy", random = Math.ran
 // Extra real, illustrated joins stay available as comparisons even when a
 // family has only two targets. A saved outing retains its target sequence.
 export function blendFamilyChoices(mission) {
-  const extra = { op: "hop", un: "run", ell: "yell", amp: "damp", and: "brand", est: "rest" }[mission.rime];
+  const extra = { op: "hop", un: "run", ell: "yell", amp: "camp" }[mission.rime];
   return extra && mission.familyWords.length < 3 ? [...mission.familyWords, extra] : mission.familyWords;
+}
+
+// This is the approved Sound Seekers camp scene. The vocabulary entry
+// for the older damp comparison is retained for historical review only.
+export function blendChoicePicture(word) {
+  return word === "camp" ? "/images/sound-seekers/questions/camp-10ezipw-13rgz1s.webp" : getChildWordAsset(word)?.image;
 }
 
 // Each row is a reversible pair plus an explicit third spelling for the same
@@ -70,17 +77,17 @@ const GARDEN_BEDS = {
   medium: [
     [["boat", "coat", "goat"], ["king", "ring", "sing"], ["fish", "dish", "wish"],
       ["cats", "hats", "bats"], ["nest", "vest", "rest"], ["hand", "band", "sand"]],
-    [["ball", "bell", "bull"], ["gate", "game", "gave"], ["home", "hole", "hope"],
-      ["hide", "hike", "hive"], ["chip", "chop", "chap"]],
+    [["ball", "bell", "bull"], ["rope", "rode", "rose"], ["song", "sing", "sang"],
+      ["spot", "spit", "spat"], ["chip", "chop", "chap"]],
     [["fork", "fort", "form"], ["wool", "wood", "woof"], ["feet", "feed", "feel"],
-      ["book", "boot", "boom"], ["cart", "cars", "carp"]]
+      ["chip", "chin", "chit"], ["roof", "room", "root"]]
   ],
   hard: [
     [["train", "brain", "drain"], ["night", "light", "right"], ["lunch", "munch", "bunch"],
-      ["dishes", "wishes", "fishes"], ["glow", "blow", "flow"]],
-    [["string", "strong", "strung"], ["shade", "shake", "shape"], ["paint", "point", "print"],
+      ["dishes", "wishes", "fishes"], ["pound", "sound", "round"]],
+    [["chick", "check", "chuck"], ["shade", "shake", "shape"], ["paint", "point", "print"],
       ["short", "shout", "shoot"]],
-    [["storm", "story", "store"], ["share", "sharp", "shark"], ["cheek", "cheer", "cheep"],
+    [["train", "trail", "trait"], ["chip", "chin", "chit"], ["roof", "room", "root"],
       ["charm", "chart", "chard"], ["wool", "wood", "woof"]]
   ]
 };
@@ -92,11 +99,23 @@ const FLOWERS = ["sunflower", "daisy", "bluebell", "rose", "poppy", "berry bush"
 
 export function buildPhonicsGardenRounds(difficulty = "easy", random = Math.random) {
   const beds = GARDEN_BEDS[difficulty] || GARDEN_BEDS.easy;
-  const selected = beds.flatMap((rows, index) => {
-    if (index === 2 && beds === GARDEN_BEDS.easy) return [rows[0], ...shuffleBuildingChoices(rows.slice(1), random).slice(0, 3)];
-    return shuffleBuildingChoices(rows, random).slice(0, index === 0 ? 5 : 4);
+  // The first two plots share a word. Keep both edits and the picnic
+  // contrast in the original position quotas before shuffling the rest.
+  const row = beds === GARDEN_BEDS.easy
+    ? random() < .5 ? ["cat","cap","cup"] : ["pig","pin","pan"]
+    : beds === GARDEN_BEDS.medium ? ["chin","chip","chop"] : ["brain","train","trail"];
+  if (random() < .5) row.reverse();
+  const pairs = row.slice(1).map((target, i) => {
+    const from = row[i];
+    const bed = beds.flat().find(([a,b]) => (a === from && b === target) || (a === target && b === from));
+    return [from, target, bed[2]];
   });
-  const pairs = [];
+  const selected = beds.flatMap((rows, index) => {
+    const remaining = rows.filter(([a,b]) => !pairs.some(pair => pair.includes(a) && pair.includes(b)));
+    const count = (index === 0 ? 5 : 4) - (rows.length - remaining.length);
+    if (index === 2 && beds === GARDEN_BEDS.easy) return [rows[0], ...shuffleBuildingChoices(remaining.slice(1), random).slice(0, count - 1)];
+    return shuffleBuildingChoices(remaining, random).slice(0, count);
+  });
   const queue = shuffleBuildingChoices(selected, random);
   // Keep the repeated sight of a word away from its last change, including
   // at the join between the forward and return paths.
@@ -107,7 +126,7 @@ export function buildPhonicsGardenRounds(difficulty = "easy", random = Math.rand
     const row = random() < .5 ? [a, b, spare] : [b, a, spare];
     if (index >= 0) pairs.push(row);
     else {
-      const slot = pairs.findIndex((entry, i) => i > 0 && !overlaps(row, entry) && !overlaps(row, pairs[i - 1]));
+      const slot = pairs.findIndex((entry, i) => i > 1 && !overlaps(row, entry) && !overlaps(row, pairs[i - 1]));
       pairs.splice(slot, 0, row);
     }
   }

@@ -143,8 +143,8 @@ test("five replaced books and the accepted sibling repairs deliver exact full-re
   const additional = await reviewedSiblingImageDeliveries();
   const continuity = JSON.parse(await fs.readFile(new URL("../../source-art/guided-reading-remediation/2026-12-13/continuity.json", import.meta.url)));
   assert.equal(continuity.length, 56);
-  assert.equal(additional.length, 39 + continuity.length);
-  assert.equal(rows.length, 90 + continuity.length);
+  assert.equal(additional.length, 43 + continuity.length);
+  assert.equal(rows.length, 94 + continuity.length);
   for (const image of continuity) {
     assert.notEqual(image.sha256, image.previousSha256);
     assert.equal(additional.find(row => row.path === image.path)?.sha256, image.sha256, image.path);
@@ -162,6 +162,7 @@ test("five replaced books and the accepted sibling repairs deliver exact full-re
   for (const repairedPath of [
     ...reading.map(entry => entry.path),
     ...closeReading.map(entry => entry.path),
+    ...["04", "06", "10", "17"].map(n => `/guided-reading/series/meadow-pals/book-${n}/cover.webp`),
     "/guided-reading/bright-ideas/book-16/page-04.webp",
     "/guided-reading/bright-ideas/book-16/page-11.webp",
     "/guided-reading/nonfiction/first-facts-level-a/book-20/page-002.webp",

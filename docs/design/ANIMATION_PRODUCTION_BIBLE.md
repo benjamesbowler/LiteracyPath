@@ -177,7 +177,10 @@ Every reusable character needs:
 
 #### Bouncy
 
-- Yellow wool silhouette.
+Use the [story canon](../content/STORY_BIBLE_PART_2_CANON.md) to distinguish MEADOW-BOUNCY from DINO-BOUNCY. These Meadow rules apply to the idle pose, gameplay, recovery drawings, book art and design previews.
+
+- Yellow wool silhouette with two woolly arms. Count four limbs in total.
+- A hoof holding a prop replaces the resting hoof at that wrist. Keep the same shoulder and wrist through turns.
 - Exactly two coil-spring legs.
 - Exactly two feet, visibly attached to the springs.
 - No ordinary animal legs, hidden extra limbs or changing coil count.

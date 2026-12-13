@@ -15,6 +15,7 @@ const presentationId = round => `${round.stage}-${round.wordSlot}-${round.word}`
 export function createSoundSafariPracticeSession(state, { difficulty, seed, journeyIndex, originStage, legacyResume,
   evidence, supportReasons, width, height }) {
   return structuredClone({ version: SOUND_SAFARI_CONTENT_VERSION, difficulty, seed, journeyIndex, originStage, legacyResume,
+    habitat: state.habitat, stillPerch: state.stillPerch, sketches: state.sketches,
     stage: state.stage, taskIndex: state.taskIndex, ended: state.ended,
     currentTask: state.currentTask ? { index: state.currentTask.index, found: [...state.currentTask.found], attempts: state.currentTask.attempts } : null,
     score: state.score, combo: state.combo, correct: state.correct, mistakes: state.mistakes,
@@ -107,6 +108,9 @@ export function restoreSoundSafariPracticeSession(state, held, width, height) {
   if (!state.currentTask) return false;
   Object.assign(state.currentTask, structuredClone(held.currentTask));
   for (const key of ['score', 'combo', 'correct', 'mistakes', 'wordsCompleted', 'presentedUnits', 'pendingAdvance', 'wordClearT', 'waveSeed', 'time', 'ended']) state[key] = held[key];
+  if (integer(held.habitat,0,2)) state.habitat=held.habitat;
+  state.stillPerch=held.stillPerch===true;
+  if (integer(held.sketches,0,511)) state.sketches=held.sketches;
   state.presentedTaskIds = new Set(held.presentedTaskIds);
   state.critters = structuredClone(held.critters);
   const horizontal = width / held.viewport.width, vertical = height / held.viewport.height;

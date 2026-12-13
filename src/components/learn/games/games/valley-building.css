@@ -1,0 +1,60 @@
+.lg-game-player:not([data-fullbleed]) .lg-game-player-main:has(> .pb-stage) { padding:0; overflow:hidden; }
+.pb-stage .pb-hud .pb-switch { min-width:56px; min-height:56px; border:2px solid #785332; border-radius:16px; background:#fff4ca; color:#18263e; cursor:pointer; }
+.pb-stage.pb-workshop .pb-world { background:url("/game-assets/phonics-valley/workshop.webp") center 46%/cover; }
+.pb-stage.pb-family .pb-world { background:url("/game-assets/phonics-valley/theatre.webp") center 42%/cover; }
+.pb-stage.pb-garden .pb-world { background:url("/game-assets/phonics-valley/garden.webp") center 56%/cover; }
+.pb-stage .pb-world :is(.pb-workbench,.pb-word-bed) {
+  border-color:#754324; border-radius:22px; color:#18263e;
+  background:repeating-linear-gradient(178deg,#ffdfa1 0,#ffc16d 46px,#ad682c 48px,#ffc16d 49px);
+  box-shadow:inset 0 4px #fff2be,0 8px #98613c,0 12px #57321b,0 18px 18px #39160166;
+}
+.pb-stage .pb-world .pb-word-bed { background:linear-gradient(#cf9053,#a36232); }
+.pb-world .pb-slot-row {
+  border-radius:24px; padding:5px; border:2px solid #402b1c;
+  background:repeating-linear-gradient(90deg,#46546b 0 18px,#667a94 18px 22px);
+}
+.pb-world .pb-slot-row .pb-slot { border-color:#212e42; box-shadow:inset 0 4px 0 #18263e26; }
+.pb-world .pb-slot-row .pb-slot[data-vowel="true"] { background:#fff4c3; border-color:#945014; }
+.pb-world .pb-slot-row .pb-slot.is-filled { animation:pb-feed .32s ease-out; color:#18263e; }
+.pb-stage .pb-world button.pb-tile { background:#fff9e6; color:#18263e; border-color:#754324; box-shadow:0 5px #854e2b,inset 0 -4px #ffedbb; }
+.pb-stage .pb-world button.pb-tile:focus-visible { outline:4px solid #193eac; }
+.pb-world .pb-workbench .pb-join-row {
+  display:grid; grid-template-columns:24% 7% 24% 7% 38%; justify-items:center; gap:0;
+  max-width:540px; border-block:3px solid #77513a; padding:6px 0;
+  background:#fff3cb; border-radius:8px;
+}
+.pb-world .pb-join-row :is(.pb-onset-space,.pb-rime,.pb-blended-word) { min-width:0; width:90%; padding-inline:0; text-align:center; font-size:clamp(20px,3.5cqw,32px); }
+.pb-world .pb-blend-bench.is-joined .pb-tile { opacity:.62; }
+.pb-world .pb-blend-bench.is-joined .pb-blended-word { color:#174680; }
+.pb-world .pb-join-row .pb-rime { background:#ffe6a4; border:3px solid #845332; box-shadow:0 4px #905932; }
+.pb-world .pb-onset-space { animation:pb-feed .25s ease-out; }
+.pb-family .pb-world .pb-picture-card { transform:none; border:4px solid #905932; overflow:hidden; }
+.pb-family .pb-world .pb-picture-card img { animation:pb-door .35s ease-out; }
+.pb-hud .pb-switch { display:flex; align-items:center; justify-content:center; padding:4px; }
+.pb-switch img { width:32px; height:40px; object-fit:contain; }
+.pb-world .pb-garden-letter { box-shadow:0 4px #603819; background:#fff4ce; border-color:#603819; }
+.pb-world .pb-garden-letter.is-changing { background:#d9e6ff; border-color:#2448a0; }
+.pb-world .pb-garden-letter::before {
+  content:""; position:absolute; top:100%; width:14%; height:10px; background:#efd09b;
+  border:2px solid #593218; border-radius:0 0 4px 4px;
+}
+.pb-world .pb-garden-letter.is-solved.is-changing { animation:pb-lift .52s ease; }
+.pb-garden.is-grown .pb-garden-goal .pp-word-picture { animation:pb-grow .54s ease; }
+.pb-stage.pb-garden:has(.has-comparison) .pb-grown-garden { visibility:visible; }
+@keyframes pb-lift { 50% { transform:translateY(-12px); } }
+@keyframes pb-feed { from { transform:translateX(-28px); opacity:.4; } }
+@keyframes pb-door { from { clip-path:inset(0 50%); } to { clip-path:inset(0); } }
+@keyframes pb-grow { from { transform:scale(.75); } }
+@container (max-width:550px) {
+  .pb-world .pb-slot-row { padding:3px; gap:5px; }
+  .pb-stage .pb-hud .pb-switch { flex-shrink:0; }
+  .pb-workshop .pb-hud p { display:none; }
+  .pb-workshop .pb-hud strong { font-size:16px; }
+  .pb-workshop .pb-world .pb-picture-card { top:4%; height:32%; padding:4px; }
+  .pb-workshop .pb-world .pb-picture-card .pp-word-picture { flex:1; height:0; }
+  .pb-workshop .pb-world .pb-workbench { bottom:5%; padding-block:8px; gap:8px; }
+}
+@container (max-height:430px) {
+  .pb-world .pb-slot-row { padding:0; border:0; }
+  .pb-world .pb-workbench .pb-join-row { padding:0; border:0; }
+}

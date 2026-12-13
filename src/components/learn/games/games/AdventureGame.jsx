@@ -23,7 +23,7 @@ import {
 // Static card (no animated intro) so prefers-reduced-motion is respected;
 // light panel matches the lg-game-complete card these games already use.
 
-function Complete({ title, stars, score, onRestart, onNextLevel, onExit }) {
+function Complete({ title, stars, score, onRestart, onNextLevel, onExit, children }) {
   return (
     <div className="lg-game-complete">
       <ConfettiCelebration show={stars > 0} />
@@ -32,6 +32,7 @@ function Complete({ title, stars, score, onRestart, onNextLevel, onExit }) {
       <ProgressStars stars={stars} size="lg" />
       <p>{score} points</p>
       {stars > 0 && <p className="kid-coins-earned">+{stars * 7} coins for your Hollow!</p>}
+      {children}
       <div className="lg-completion-actions">
         {onNextLevel && <button type="button" className="lg-game-primary" onClick={onNextLevel}>Next level</button>}
         <button type="button" className="lg-game-primary" onClick={onRestart}>Replay level</button>
@@ -41,7 +42,7 @@ function Complete({ title, stars, score, onRestart, onNextLevel, onExit }) {
   );
 }
 
-export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders = {}, sessionSeed = 0, difficulty = "easy", startLevel = 0, onScoreUpdate, onProgressUpdate, onComplete, onResultReady, onSessionStart, onRequestNextLevel, onRequestReplay, onExit, onCheckpoint, onEngineReady, isSoundEnabled = true, progressScopeKey = "default" }) {
+export function AdventureGame({ Review, title, mode, stageComponents = {}, roundBuilders = {}, sessionSeed = 0, difficulty = "easy", startLevel = 0, onScoreUpdate, onProgressUpdate, onComplete, onResultReady, onSessionStart, onRequestNextLevel, onRequestReplay, onExit, onCheckpoint, onEngineReady, isSoundEnabled = true, progressScopeKey = "default" }) {
   const [version, setVersion] = useState(0);
   const sessionKey = adventureSessionKey(progressScopeKey, mode, difficulty);
   const [saved] = useState(() => {
@@ -271,7 +272,9 @@ export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders
     responseEvidenceRef.current.assistedRetries.push(Object.freeze({ ...retry, practiceOnly: true, independent: false, audioDelivery: "not_measured", supportUsed: Object.freeze([...(retry.supportUsed || [])]) }));
   }
 
-  if (completed) return <Complete title={title} stars={stars} score={score} onRestart={onRequestReplay || restart} onNextLevel={onRequestNextLevel} onExit={onExit} />;
+  if (completed) return <Complete title={title} stars={stars} score={score} onRestart={onRequestReplay || restart} onNextLevel={onRequestNextLevel} onExit={onExit}>
+    {Review && <Review state={roundSet} choiceKey={`${sessionKey}:scenery`} sound={isSoundEnabled} difficulty={difficulty} />}
+  </Complete>;
 
   if (mode === "rescue") {
     const state = {

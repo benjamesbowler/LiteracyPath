@@ -137,6 +137,7 @@ for (const difficulty of ["easy", "medium", "hard"]) {
         : "Say the word slowly. Check the first letter.";
     await expect(page.locator(".psw-feedback")).toHaveText(`You chose ${wrong}. ${cue}`);
     await expect(page.locator(".psw-feedback")).not.toContainText(new RegExp(`\\b${word}\\b`, "i"));
+    await expect(page.locator(".psw-letters")).toHaveCount(0);
     await expect(page.locator(".psw-factory-parcel")).not.toContainText(word);
     const choice = page.getByRole("button", { name: `Sort into ${target} chute`, exact: true });
     await expect(choice).toBeEnabled();

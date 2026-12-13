@@ -73,8 +73,8 @@ export function validateSentenceGrovePracticeSession(value, difficulty, seed, jo
 
 // Serialize only bounded controller/learning state. Renderer resources, live
 // keys, camera buffers and decorative geometry never enter a child's save.
-export function createSentenceGrovePracticeSession(state, { difficulty, seed, journeyIndex, originStage, legacyResume, evidence, supportReasons, sceneTime, route = 0 }) {
-  return structuredClone({ version: SENTENCE_GROVE_CONTENT_VERSION, difficulty, seed, journeyIndex,
+export function createSentenceGrovePracticeSession(state, { difficulty, seed, journeyIndex, originStage, legacyResume, evidence, supportReasons, sceneTime, route = 0, storyChapter = null }) {
+  return structuredClone({ version: SENTENCE_GROVE_CONTENT_VERSION, difficulty, seed, journeyIndex, storyChapter,
     originStage, originRepairSlot: originStage * 4, legacyResume,
     stage: state.stage, itemIndex: state.itemIndex, gateLocked: state.gateLocked, selectedAnswer: state.selectedAnswer, ended: state.ended,
     correct: state.correct, score: state.score, mistakes: state.mistakes, itemMisses: state.itemMisses, combo: state.combo, gateSerial: state.gateSerial,
@@ -113,6 +113,12 @@ export function sentenceGroveWorldFitsChapter(value, bounds, hazardCount) {
   const inside = point => point && finite(point.x, bounds.minX + 3.4, bounds.maxX - 3.4)
     && finite(point.z, bounds.minZ + 3.4, bounds.maxZ - 3.4);
   return Boolean(world && inside(world.player) && world.tokens.every(token => inside(token.home)) && world.hazards.length === hazardCount);
+}
+
+export function groveStoryChapter(scope,difficulty,seed,chapter,startLevel) {
+  const held=loadLearnGamesProgress(scope).games['star-gallery']?.practiceSession?.[difficulty];
+  if (held?.seed===seed && held?.journeyIndex===chapter) return held.storyChapter===chapter ? chapter : null;
+  return seed && !startLevel ? chapter : null;
 }
 
 export function loadSentenceGrovePracticeSession(scope, difficulty, seed, journeyIndex, rounds, route = 0) {

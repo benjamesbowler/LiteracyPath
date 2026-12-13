@@ -1,3 +1,4 @@
+import { LanternEncore } from "./ValleyEncore.jsx";
 import { wordMatchExample, wordMatchRecording } from "./wordMatchExamples.js";
 import { useEffect, useRef, useState } from "react";
 import { ArcadePracticeGame } from "./ArcadePracticeGame.jsx";
@@ -132,7 +133,7 @@ export function WoodlandMemoryStage({ state, round = 0, setRound, isSoundEnabled
         aria-label="Hear last revealed word" onClick={() => { exampleVoice.current?.abort(); ownReplay(replayWord()); }}>♪<small>Hear</small></button>
     </header>
     <div className="pr-memory-clearing">
-      <div className="pr-luna-perch" aria-hidden="true"><img src={CAST.luna.sprite} alt="" onError={event => { event.currentTarget.hidden = true; }} /><span /></div>
+      <div className="pr-luna-perch" style={{ "--pairs": pairsOnBoard }} aria-hidden="true"><img src={CAST.luna.sprite} alt="" onError={event => { event.currentTarget.hidden = true; }} /><span /></div>
       <div className="pr-lantern-line" aria-label={`${pairsOnBoard} of 4 lanterns lit`}>
         {[0, 1, 2, 3].map(index => <span key={index} className={`pr-lantern${index < pairsOnBoard ? " is-lit" : ""}`} aria-hidden="true"><i />{index < pairsOnBoard ? "✓" : ""}</span>)}
       </div>
@@ -145,7 +146,7 @@ export function WoodlandMemoryStage({ state, round = 0, setRound, isSoundEnabled
             className={`pp-memory-card pr-memory-card${visible ? " is-revealed" : ""}${matched ? " is-matched" : ""}`}
             aria-label={`${matched ? "Matched" : visible ? "Revealed" : "Hidden"} card ${index + 1} of ${cards.length}${visible ? `: ${card.word}` : ""}`}
             onClick={() => choose(card)}>
-            <span className="pr-card-corner" aria-hidden="true">{matched ? "✓" : index + 1}</span>
+            <span className="pr-card-corner" aria-hidden="true">{matched ? "✓" : ""}</span>
             <span className="pp-card-front pr-card-word" aria-hidden={!visible}
               style={{ "--word-fit-units": Math.max(1, card.word.length * .55) }}>{visible ? card.word : ""}</span>
             {!visible && <span className="pr-card-leaf" aria-hidden="true">❧</span>}
@@ -159,5 +160,5 @@ export function WoodlandMemoryStage({ state, round = 0, setRound, isSoundEnabled
 
 const stages = { memory: WoodlandMemoryStage };
 export default function SightWordMemory(props) {
-  return <ArcadePracticeGame {...props} title="Sight Word Memory" mode="memory" stageComponents={stages} />;
+  return <ArcadePracticeGame Review={LanternEncore} {...props} title="Sight Word Memory" mode="memory" stageComponents={stages} />;
 }
