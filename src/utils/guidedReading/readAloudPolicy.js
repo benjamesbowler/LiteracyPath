@@ -22,7 +22,8 @@ function readablePageText(page = {}) {
 }
 
 export function splitGuidedReadingSentences(text = "") {
-  return (String(text).match(/[^.!?]+[.!?]+["”’']*|[^.!?]+$/g) || [])
+  // A title belongs with the name that follows it, including in quoted dialogue.
+  return (String(text).match(/(?:\b(?:Mr|Mrs|Ms|Dr)\.(?=\s+[A-Z])|[^.!?])+(?:[.!?]+["”’']*|$)/g) || [])
     .map(sentence => sentence.trim()).filter(Boolean);
 }
 
