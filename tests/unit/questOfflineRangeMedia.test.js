@@ -1,3 +1,4 @@
+import { CAMPAIGN_VISTAS } from '../../src/features/soundSeekers/rounded/campaignVista.js';
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -142,6 +143,8 @@ test('hashed shell chunks use their exact retained bytes when only the Origin re
 test("loaded rounded GLB bytes under Vite's hashed asset root survive an offline scene reload", async () => {
   const modelPaths = ['characters/bouncy.glb', 'forest/tree.glb', 'forest/rock.glb', 'forest/mushrooms.glb',
     'characters/woolly.glb', 'characters/splashy.glb', 'characters/clucky.glb'];
+  const cast = JSON.parse(readFileSync(new URL('../../demos/sound-seekers/assets/pals/manifest.json', import.meta.url)));
+  for (const id of Object.keys(cast.models)) modelPaths.push('pals/'+id+'.glb');
   const models = new Map(modelPaths.map(path => {
     const bytes = readFileSync(new URL(`../../demos/sound-seekers/assets/${path}`, import.meta.url));
     assert.equal(bytes.readUInt32LE(0), 0x46546c67, `${path} is an actual binary glTF model`);
@@ -149,6 +152,10 @@ test("loaded rounded GLB bytes under Vite's hashed asset root survive an offline
     const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 8);
     return [`https://literacy.guide/assets/${stem}-${hash}.glb`, bytes];
   }));
+  for (const path of Object.values(CAMPAIGN_VISTAS).flat()) {
+    const bytes = readFileSync(new URL('../../public'+path, import.meta.url));
+    models.set('https://literacy.guide'+path,bytes);
+  }
   let online = true, networkCalls = 0;
   const harness = createWorkerHarness({ networkResponse: request => {
     networkCalls++;
@@ -167,7 +174,8 @@ test("loaded rounded GLB bytes under Vite's hashed asset root survive an offline
     const restored = await harness.fetch(new Request(url));
     assert.deepEqual(new Uint8Array(await restored.arrayBuffer()), new Uint8Array(bytes));
   }
-  assert.equal(networkCalls, models.size, 'the offline reload uses saved full model bytes without a network request');
+  assert.equal(networkCalls, models.size + Object.values(CAMPAIGN_VISTAS).flat().length,
+    'only public scenery attempts a background refresh while cached model bytes are served');
   assert.equal(harness.cacheWrites.length, models.size);
   const resolver = readFileSync(new URL('../../demos/sound-seekers/src/assetUrls.js', import.meta.url), 'utf8');
   assert.match(resolver, /import\.meta\.glob\('[^']*\.\{glb,mp3,png,webp\}'/);

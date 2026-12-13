@@ -125,3 +125,48 @@
 .rounded-scene-clue, .rounded-sentence-result { margin:8px 0; font-size:clamp(18px,2.5vw,26px); line-height:1.3; font-weight:800; text-align:center; }
 .campaign-playfield .rounded-physical-choice.is-settled > .rounded-choice-action { visibility:hidden; }
 @media(max-width:360px) { .rounded-activity.rounded-activity .campaign-playfield[data-play-action=aim] .rounded-physical-choice { width:56px; height:56px; min-height:56px; } }
+
+/* The shared renderer occupies exactly the same rectangle as the buttons.
+   If WebGL is lost, removing data-depth restores the painted playfield. */
+.campaign-window {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.campaign-window canvas { display: block; width: 100%; height: 100%; }
+.campaign-playfield[data-depth=true] > :is(.campaign-scene-landscape,.campaign-stage-set,.campaign-scene-pal,.campaign-aim-tool) {
+  display: none;
+}
+.rounded-activity.rounded-activity .campaign-playfield[data-depth=true] :is(.rounded-physical-choice,.rounded-piece,.rounded-teaching-card) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none;
+}
+.campaign-playfield[data-depth=true] .rounded-physical-choice::before { display: none; }
+.campaign-playfield[data-depth=true] .rounded-choice-pair { border: none; box-shadow: none; filter: none; }
+.campaign-playfield[data-depth=true][data-play-action=hop] .rounded-choices { max-width: 690px; gap: clamp(12px,4vw,56px); }
+.campaign-playfield[data-depth=true][data-play-action=hop] .rounded-physical-choice > strong {
+  font-size: clamp(28px,5.4vw,60px);
+  line-height: 1;
+  text-shadow: 0 2px var(--rounded-ui-paper);
+}
+.campaign-playfield[data-depth=true] .rounded-teaching-cards { max-width: min(530px,84%); }
+.campaign-playfield[data-depth=true] .rounded-teaching-card[aria-current=step] { outline: 3px solid var(--rounded-ui-cobalt); }
+.campaign-playfield[data-depth=true] .campaign-motor-hint {
+  width: fit-content;
+  margin-inline: auto;
+  max-width: 74%;
+  border-radius: 14px;
+  padding: 5px 16px;
+  color: var(--rounded-ui-ink);
+  font-size: clamp(12px,1.25vw,16px);
+  background: var(--rounded-ui-paper);
+}
+@media(max-width:680px), (max-height:560px) {
+  .campaign-playfield[data-depth=true] .rounded-teaching-cards { max-width: 100%; }
+  .campaign-playfield[data-depth=true] .campaign-motor-hint { width: 100%; max-width: 100%; font-size: 11px; padding: 1px 5px; }
+}
+
+.campaign-playfield[data-depth=true] img[data-sculpted=true] { opacity: 0; }
+.campaign-playfield[data-depth=true] .campaign-stage-content { z-index: 0; }

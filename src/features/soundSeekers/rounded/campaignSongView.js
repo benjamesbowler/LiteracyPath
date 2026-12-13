@@ -13,7 +13,7 @@ function quaver() {
   path.lineTo(.16, -.27);
   path.bezierCurveTo(.16, -.56, -.4, -.65, -.41, -.35);
   path.bezierCurveTo(-.43, -.17, -.22, -.04, .02, -.08);
-  return new THREE.ExtrudeGeometry(path, { depth:.09, bevelThickness:.04, bevelSize:.035, bevelSegments:3, curveSegments:10 });
+  return new THREE.ExtrudeGeometry(path, { depth:.165, bevelThickness:.056, bevelSize:.045, bevelSegments:3, curveSegments:10 });
 }
 
 function butterfly(worldId) {
@@ -42,8 +42,8 @@ function butterfly(worldId) {
 
 export function createSongView(scene, resources, notes, layout) {
   const group = new THREE.Group();
-  const body = new THREE.MeshStandardMaterial({color:palette['note-gold'], emissive:palette['note-amber'], emissiveIntensity:.44, roughness:.31});
-  const edge = new THREE.MeshStandardMaterial({color:palette['note-amber'], roughness:.4});
+  const body = new THREE.MeshStandardMaterial({color:palette['note-gold'], emissive:palette['note-amber'], emissiveIntensity:.44, roughness:.24, metalness:.27});
+  const edge = new THREE.MeshStandardMaterial({color:palette['note-amber'], roughness:.29, metalness:.21});
   const mesh = new THREE.InstancedMesh(quaver(), [body,edge], notes.length);
   const halo = new THREE.InstancedMesh(new THREE.TorusGeometry(1,.047,6,36).rotateX(-Math.PI/2),
     new THREE.MeshBasicMaterial({color:palette['fff3d5']}), notes.length);
@@ -78,7 +78,7 @@ export function createSongView(scene, resources, notes, layout) {
       const wave=reduced ? 0 : Math.sin(time*2.6 + note.x);
       position.y=floor + .96 + wave*.09;
       pose.position.copy(position);
-      pose.rotation.set(-.28,.44 + wave*.27,-.15);
+      pose.rotation.set(-.28,.44 + wave*.61,-.15);
       pose.scale.setScalar(note.raised ? .86 : 1);
       pose.updateMatrix();
       mesh.setMatrixAt(count,pose.matrix);

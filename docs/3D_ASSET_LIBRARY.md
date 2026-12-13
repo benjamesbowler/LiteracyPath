@@ -38,7 +38,7 @@ The generated `public/models/library/manifest.json` is the source of truth for s
 ### Ready for production imports
 
 - Kenney: https://kenney.nl/assets - large CC0 game-asset catalogue. Prefer 3D packs with glTF exports and preserve each included licence file.
-- Quaternius: https://quaternius.com/ - extensive CC0 stylised packs with animated characters, animals, platformer kits, nature, food, buildings, and props. Existing Sound Seekers characters and nature models come from this source.
+- Quaternius: https://quaternius.com/ - extensive CC0 stylised packs with animated characters, animals, platformer kits, nature, food, buildings, and props. Some legacy Sound Seekers models come from this source.
 - KayKit: https://kaylousberg.itch.io/ - CC0, mobile-friendly, consistent atlas-textured game kits. The official GitHub mirrors are used for reproducible imports.
 - Poly Haven: https://polyhaven.com/models - CC0 high-detail PBR models. Use selectively for hero objects and close-up scenes after polygon, texture, and download-size optimisation.
 - ambientCG: https://ambientcg.com/ - CC0 scanned models, PBR materials, and HDRIs. Best for surface quality and realistic environment dressing.
@@ -68,3 +68,11 @@ The generated `public/models/library/manifest.json` is the source of truth for s
 The Arcade garden/plaza bank lives in `public/game-assets/arcade-worlds/` and is loaded only by the games that use it. It contains thirteen garden/plaza models and three original railway models; the canvas games use small rendered views instead of loading their 3D equivalents. This game-specific bank has a 16 MiB complete-delivery budget and the same 6 MiB per-model limit. It is separate from the searchable `public/models/library/` collection, whose 75 MiB budget remains unchanged. Measure embedded images/buffers and atlases, not just the JSON container.
 
 Editable sources and exact rights/modifications are retained in `source-art/arcade/garden-plaza/` and `source-art/arcade/rolling-stock/`. Rebuild each manifest with its Blender generator. `tests/unit/arcadeGardenAssets.test.js` verifies the delivered hashes, complete GLB dependencies, bounds, animation pivots and lifecycle; `tests/unit/arcadeBlenderAssets.test.js` verifies real foliage footprints against racing bends. The bank does not introduce a hosted asset service or runtime third-party requests.
+
+The Sound Seekers campaign bank in `demos/sound-seekers/assets/pals/` contains
+30 original rigged residents in addition to the four existing lead models.
+Rebuild the bank and its hash manifest with
+`python3 demos/sound-seekers/source/build_campaign_pals.py`. Run
+`node --test tests/unit/soundSeekersCampaignPals.test.js` to check host
+coverage, embedded geometry, animation poses, hashes and the 7 MiB bank limit.
+Like the Arcade banks, these game-specific files are separate from the searchable collection.

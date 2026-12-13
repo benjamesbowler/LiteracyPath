@@ -37,6 +37,8 @@ test('a child can cold-start the rounded game, collect a note and reach Muddy of
       images.filter(image => !image.naturalWidth).map(image => image.src)
     )).toEqual([]);
     const canvas = page.locator('.rc-landscape canvas');
+    await expect(canvas).toHaveAttribute('data-resident-states', /muddy:attend/);
+    await expect(page.locator('.rc-world-marker img')).toHaveCount(0);
     await button('Find a music note').tap();
     await expect(canvas).toHaveAttribute('data-song-notes', '1');
     await expect(canvas).toHaveAttribute('data-player-on-spring', 'true');

@@ -1,3 +1,7 @@
+import { CAMPAIGN_VISTAS } from './campaignVista.js';
+import { createCampaignDiorama } from './campaignDiorama.js';
+import { CAST } from '../v3/content/cast.js';
+import { createCampaignBeacons } from './campaignBeacons.js';
 import { fetchCampaignAsset } from './campaignAssetFetch.js';
 import { campaignDiscoveryTargets, campaignRouteBreadcrumbs } from './campaignNavigation.js';
 import { SOUND_SEEKERS_ROUNDED_PALETTE } from '../visual/visualTokens.js';
@@ -370,7 +374,12 @@ function makeFurniture(theme,resources) {
       case 'lily': oval(g,0,.04,0,.6,.025,.5,'sage');flower(g);break;
       case 'flower': flower(g);break;
       case 'garden': oval(g,0,.06,0,.8,.065,.6,'soil');for(let i=0;i<4;i++)flower(g,(i%2-.5)*.6,(Math.floor(i/2)-.5)*.5);break;
-      case 'seed': oval(g,0,.06,0,.12,.07,.2,'gold');break;
+      case 'seed': {
+        const acorn = new THREE.Group(); acorn.position.y=.39; acorn.rotation.z=-.43;
+        oval(acorn,0,0,0,.29,.4,.28,'gold'); oval(acorn,0,.235,0,.333,.166,.319,'wood');
+        pole(acorn,0,.32,0,.26,.048,'wood'); oval(acorn,.122,.505,0,.184,.055,.088,'sage').rotation.z=.29;
+        g.add(acorn); break;
+      }
       case 'apple': oval(g,0,.25,0,.25,.25,.26,'rose');pole(g,0,.46,0,.12,.025);oval(g,.08,.53,0,.13,.03,.06,'sage');break;
       case 'bread': oval(g,0,.17,0,.48,.18,.25,'gold');for(let i=-1;i<=1;i++)plank(g,i*.2,.33,0,.025,.012,.13,'cream');break;
       case 'parcel': mesh(g,box,'cream',0,.35,0,.78,.65,.58);plank(g,0,.69,0,.05,.018,.3,'rose');plank(g,0,.69,0,.4,.018,.04,'rose');break;
@@ -473,7 +482,7 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
   const loadingController=new AbortController();
   const resources=ownsResources(),scene=new THREE.Scene(),theme=CAMPAIGN_WORLD_THEMES[layout.worldId],camera=new THREE.PerspectiveCamera(43,1,.1,140);
   camera.position.set(27,35,38);camera.lookAt(0,1,-3);
-  scene.background=new THREE.Color(theme.sky);scene.fog=new THREE.Fog(theme.fog,21,87);
+  scene.background=new THREE.Color(theme.sky);scene.fog=new THREE.Fog(theme.fog,25,99);
   let renderer;
   try {renderer=createRenderer(THREE,{pixelRatioCap:low?1:1.5,toneMappingExposure:1.13,shadowMap:!low,powerPreference:'high-performance'});}catch(error){callbacks.failure?.(error);throw error;}
   renderer.shadowMap.autoUpdate = false;
@@ -484,15 +493,34 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
   const rim=new THREE.DirectionalLight(theme.rim,.94);
   rim.position.set(8,9,-22);
   scene.add(rim);
+  const bounce = new THREE.DirectionalLight(theme.cream, .94);
+  bounce.position.set(14, 8, 16);
+  scene.add(bounce);
   const surfaceTexture=groundTexture(resources);
   const terrainMat=new THREE.MeshStandardMaterial({vertexColors:true,map:surfaceTexture,roughness:1}),roadMat=new THREE.MeshStandardMaterial({vertexColors:true,map:surfaceTexture,roughness:1}),waterMat=new THREE.MeshStandardMaterial({color:theme.water,roughness:.48,metalness:.06});
   [terrainMat,roadMat,waterMat].forEach(m=>resources.materials.add(m));
+  // Sunlit patches drift through the canopy. Use the same coordinates
+  // across road edges and meadow so the moving shade joins at the seam.
+  const breeze = { value:0 };
+  for (const material of [terrainMat,roadMat]) {
+    material.onBeforeCompile = shader => {
+      shader.uniforms.breeze = breeze;
+      shader.vertexShader = 'varying vec2 gardenXZ;\n'+shader.vertexShader.replace(
+        '#include <begin_vertex>', '#include <begin_vertex>\n gardenXZ = position.xz;');
+      shader.fragmentShader = 'varying vec2 gardenXZ; uniform float breeze;\n'+shader.fragmentShader.replace(
+        '#include <color_fragment>', '#include <color_fragment>\n'+
+        'vec2 p = gardenXZ + .26*vec2(sin(breeze*.4),cos(breeze*.29));'+
+        'float shade = sin(p.x*.82 + sin(p.y*.73)) + cos(p.y*1.13 - .5*sin(p.x*1.9)) + .46*sin(p.x*3.7+p.y*2.94);'+
+        'float lightPool = smoothstep(-1.88,1.02,shade);'+
+        'diffuseColor.rgb *= mix(vec3(.47,.66,.84),vec3(1.07,1.02,.96),lightPool);');
+    };
+  }
   const ground=new THREE.Mesh(terrainGeometry(layout,theme),terrainMat);ground.receiveShadow=true;scene.add(ground);resources.geometries.add(ground.geometry);
   const sampledRoads=sampleCampaignRoads(layout);
   for(const road of layout.roads){const mesh=new THREE.Mesh(campaignRoadGeometry(layout,road,theme,sampledRoads),roadMat);mesh.receiveShadow=true;resources.geometries.add(mesh.geometry);scene.add(mesh);}
   const w=layout.water;
   if(w){const geometry=w.circle?new THREE.CircleGeometry(w.circle[2],40):new THREE.PlaneGeometry(w.width,w.to-w.from,1,24);geometry.rotateX(-Math.PI/2);const mesh=new THREE.Mesh(geometry,waterMat),x=w.circle?.[0]??(w.axis==='x'?w.at:(w.from+w.to)/2),z=w.circle?.[1]??(w.axis==='x'?(w.from+w.to)/2:w.at);if(w.axis==='z')geometry.rotateY(Math.PI/2);const p=geometry.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,campaignTerrainHeight(layout,x+p.getX(i),z+p.getZ(i))-(layout.kind==='canyon'?1.95:.05));geometry.computeVertexNormals();mesh.position.set(x,0,z);scene.add(mesh);resources.geometries.add(geometry);}
-  const furniture=makeFurniture(theme,resources),markerGroup=new THREE.Group(),markerMeshes=new Map();scene.add(markerGroup);
+  const furniture=makeFurniture(theme,resources);
   const springSteps = campaignSpringSteps(layout);
   const notes = campaignSong(layout, springSteps);
   const found = new Set();
@@ -515,7 +543,7 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
   });
   springs.castShadow = springs.receiveShadow = true;
   scene.add(springs);
-  for(const p of layout.missions){const marker=new THREE.Group(),ringGeometry=new THREE.TorusGeometry(.72,.045,8,32);resources.geometries.add(ringGeometry);const ring=new THREE.Mesh(ringGeometry,furniture.mats.glow);ring.rotation.x=Math.PI/2;ring.position.y=.1;marker.add(ring);furniture.pole(marker,0,.1,0,.7,.04,'cream');furniture.oval(marker,0,1,0,.16,.2,.16,'gold');marker.position.set(p.x,campaignTerrainHeight(layout,p.x,p.z),p.z);markerGroup.add(marker);markerMeshes.set(p.missionId,marker);}
+  const beacons = createCampaignBeacons(scene, resources, layout);
   const navigationMaterial=new THREE.MeshBasicMaterial({color:SOUND_SEEKERS_ROUNDED_PALETTE['234b73'],depthWrite:false});resources.materials.add(navigationMaterial);
   const clickGeometry=new THREE.TorusGeometry(.65,.065,6,32);resources.geometries.add(clickGeometry);const clickRing=new THREE.Mesh(clickGeometry,navigationMaterial);clickRing.rotation.x=Math.PI/2;clickRing.visible=false;scene.add(clickRing);
   const breadcrumbGeometry=new THREE.CircleGeometry(.12,8);breadcrumbGeometry.rotateX(-Math.PI/2);resources.geometries.add(breadcrumbGeometry);
@@ -526,6 +554,26 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
   const forward = new V(-5.8, 0, -12.3).normalize();
   const right = new V().crossVectors(forward, new V(0, 1, 0)).normalize();
   let landTime = 0, firstView = true, jumpBuffer = 0;
+  let duet = null, spin = 0;
+  // Playing a call and response with a friend is free play. No saved
+  // discovery, collected note, phonics action or timer is involved.
+  function startCall() {
+    const friend = residents.find(r => Math.hypot(player.x-r.home.x,player.z-r.home.z)<3.4);
+    if (!friend) return;
+    const pair = duet?.friend===friend ? (duet.pair+1)%4 : 0;
+    duet = { friend, pair, replied:false };
+    callbacks.song?.([notes[2*pair].pitch]);
+    song.burst({...player,top:campaignWalkHeight(collisionLayout,player.x,player.z)+.77},reduced);
+  }
+  function reply() {
+    if (!duet || duet.replied) return;
+    const {friend,pair} = duet;
+    if (Math.hypot(player.x-friend.home.x,player.z-friend.home.z)>=3.4) { duet=null; return; }
+    duet.replied = true;
+    friend.welcome = reduced ? 0 : .76;
+    callbacks.song?.([notes[2*pair+1].pitch]);
+    song.burst({...friend.home,top:friend.model.position.y+friend.size*.56},reduced);
+  }
   const trail = getCampaignTrail(layout);
   let trailIndex = 0, trailTime = 0;
   look.set(0,1,-3);
@@ -536,8 +584,9 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
   let destination=null,routeQueue=[],hero=null,mixer=null,actionName='',actions={},residents=[],contactShadows=null,restorationGroup=null,treesGroup=null,decorGroup=null,assets=null,collisionLayout=buildCollisionLayout();
   const trailView = createCampaignTrailView(scene, trail, { getHeight: (x, z) => campaignWalkHeight(collisionLayout, x, z) });
   const contactPose=new THREE.Object3D();
+  let diorama = null;
   function clearInstances(group){group?.traverse(o=>{if(o.isInstancedMesh)o.dispose();});}
-  function cleanup(){if(disposed)return;disposed=true;loadingController.abort();cancelAnimationFrame(frame);observer.disconnect();canvas.removeEventListener('pointerdown',onGround);canvas.removeEventListener('webglcontextlost',lost);settings.signal?.removeEventListener('abort',cleanup);mixer?.stopAllAction();residents.forEach(r=>r.mixer.stopAllAction());clearInstances(treesGroup);clearInstances(decorGroup);contactShadows?.dispose();breadcrumbs.dispose();springs.dispose();song.dispose();countryside.dispose();trailView.dispose();resources.dispose();scene.clear();disposeRenderer(renderer,{forceContextLoss:true});}
+  function cleanup(){if(disposed)return;disposed=true;diorama?.dispose();diorama=null;loadingController.abort();cancelAnimationFrame(frame);observer.disconnect();canvas.removeEventListener('pointerdown',onGround);canvas.removeEventListener('webglcontextlost',lost);settings.signal?.removeEventListener('abort',cleanup);mixer?.stopAllAction();residents.forEach(r=>r.mixer.stopAllAction());clearInstances(treesGroup);clearInstances(decorGroup);clearInstances(assets?.grove);contactShadows?.dispose();breadcrumbs.dispose();springs.dispose();beacons.dispose();song.dispose();countryside.dispose();trailView.dispose();resources.dispose();scene.clear();disposeRenderer(renderer,{forceContextLoss:true});}
   function clearNavigation(){navigation=null;clickRing.visible=false;breadcrumbs.count=0;breadcrumbs.visible=false;}
   function stopped(){jumpBuffer=0;input.x=input.z=0;input.run=false;player.vx=player.vz=0;destination=null;routeQueue=[];acc=0;clearNavigation();}
   function collectNote() {
@@ -581,9 +630,23 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
   function fail(error){if(failed||disposed)return;failed=true;stopped();canvas.tabIndex=-1;callbacks.failure?.(error);}
   function action(name){if(actionName===name)return;const next=actions[name];if(!next)return;actions[actionName]?.fadeOut(.18);next.reset().fadeIn(.18).play();actionName=name;}
   function syncPixelRatio(){const ratio=arcadePixelRatio(low?1:1.5,host.clientWidth,host.clientHeight);if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio);}
-  function resize(){if(disposed)return;const {width,height}=host.getBoundingClientRect();syncPixelRatio();renderer.setSize(Math.max(1,width),Math.max(1,height));camera.aspect=Math.max(1,width)/Math.max(1,height);camera.updateProjectionMatrix();dirty=true;}
+  function resize(){if(disposed||diorama)return;const {width,height}=host.getBoundingClientRect();syncPixelRatio();renderer.setSize(Math.max(1,width),Math.max(1,height));camera.aspect=Math.max(1,width)/Math.max(1,height);camera.updateProjectionMatrix();dirty=true;}
   const observer=new ResizeObserver(resize);observer.observe(host);resize();
   function onGround(event){if(disposed||failed||paused||phase!=='explore'||event.button>0)return;const box=canvas.getBoundingClientRect();pointer.set((event.clientX-box.left)/box.width*2-1,-(event.clientY-box.top)/box.height*2+1);ray.setFromCamera(pointer,camera);
+    const destinationId = beacons.pick(ray);
+    if (destinationId) {
+      if (available.includes(destinationId)) api.walkToMission(destinationId);
+      else api.walkToDiscovery(destinationId);
+      return;
+    }
+    for (const resident of residents) {
+      if (!ray.intersectObject(resident.model,true).length) continue;
+      if (resident.behavior?.nearby) {
+        api.jump();
+      } else if (resident.job) api.walkToMission(resident.job.missionId);
+      return;
+    }
+    if (hero && ray.intersectObject(hero,true).length) { api.jump(); return; }
     const note = song.pick(pointer, camera, box, found);
     if (note) { seekNote(note); return; }
     const hit=ray.intersectObject(ground,false)[0];if(!hit||!campaignCanWalk(collisionLayout,hit.point.x,hit.point.z)||campaignSpringAt(collisionLayout,hit.point.x,hit.point.z))return;destinationHit.copy(hit.point);const route=campaignGroundRoute(collisionLayout,player,destinationHit);if(!route.length)return;followRoute(route,{kind:'ground',label:'Along the path',point:{x:hit.point.x,z:hit.point.z}});}
@@ -591,10 +654,12 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
   canvas.addEventListener('pointerdown',onGround);canvas.addEventListener('webglcontextlost',lost);
   settings.signal?.addEventListener('abort',cleanup,{once:true});
   if(settings.signal?.aborted)cleanup();
-  const loader=new GLTFLoader(),residentFiles=new Set(layout.missions.map(p=>getCampaignMission(p.missionId)?.residentId).filter(id=>['woolly','splashy','clucky'].includes(id)));
-  const names=['characters/bouncy.glb','forest/tree.glb','forest/rock.glb','forest/mushrooms.glb',...(layout.features.some(f=>f.kind==='cottage')?['forest/cottage.glb']:[]),...Array.from(residentFiles,id=>`characters/${id}.glb`)];
+  const loader=new GLTFLoader(),residentFiles=new Set(layout.missions.map(p=>getCampaignMission(p.missionId)?.residentId).filter(id => id && id !== 'bouncy'));
+  const residentPath = id => ['woolly','splashy','clucky'].includes(id) ? 'characters/'+id+'.glb' : 'pals/'+id+'.glb';
+  const names=['characters/bouncy.glb','forest/tree.glb','forest/rock.glb','forest/mushrooms.glb',...(layout.features.some(f=>f.kind==='cottage')?['forest/cottage.glb']:[]),...Array.from(residentFiles,residentPath)];
+  const vistaPaths = CAMPAIGN_VISTAS[layout.worldId];
   async function load(path){
-    const url=settings.assetUrl(path);
+    const url=vistaPaths.includes(path) ? path : settings.assetUrl(path);
     try{
       const response=await fetchCampaignAsset(url,{signal:loadingController.signal});
       if(!response.ok)throw new Error(`Approved rounded asset could not load: ${path}`);
@@ -603,32 +668,66 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
       if(disposed){resources.dispose();throw new Error('Rounded place was closed');}
       gltf.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;for(const material of Array.isArray(o.material)?o.material:[o.material])material.shadowSide=THREE.FrontSide;}});
       return[path,gltf];
-    }catch(error){loadingController.abort();throw error;}
+    } catch(error) {
+      // A remote landmark can be absent on a first disconnected visit.
+      // Characters and playable scenery still require their exact models.
+      if (vistaPaths.includes(path) && !loadingController.signal.aborted) return [path,null];
+      loadingController.abort();
+      throw error;
+    }
   }
   try {
     const timeout=setTimeout(()=>loadingController.abort(),25000);
     let results;
-    try{results=await Promise.allSettled(names.map(load));}finally{clearTimeout(timeout);}
+    try{results=await Promise.allSettled([...names,...vistaPaths].map(load));}finally{clearTimeout(timeout);}
     const failure=results.find(result=>result.status==='rejected');
     if(disposed){resources.dispose();throw new Error('Rounded place was closed');}
     if(failure)throw failure.reason;
     const loaded=Object.fromEntries(results.map(result=>result.value));
     assets={tree:loaded['forest/tree.glb'],rock:loaded['forest/rock.glb'],mushrooms:loaded['forest/mushrooms.glb'],cottage:loaded['forest/cottage.glb']};
+    assets.vistas = vistaPaths.map(path => loaded[path]?.scene);
+    const [landmark, grove] = assets.vistas;
+    if (landmark) {
+      const z = layout.bounds.minZ - 5;
+      const x = layout.spawn.x + (z-layout.spawn.z)*.264;
+      const view = landmark.clone(true);
+      const height = new THREE.Box3().setFromObject(view).getSize(new V()).y;
+      view.scale.setScalar(9.7/height);
+      view.rotation.y = -2.88;
+      view.position.set(x,sceneryHeight(layout,x,z)-.12,z);
+      scene.add(view);
+      assets.rotor = view.getObjectByName('WindmillRotor');
+    }
+    if (grove) {
+      const height = new THREE.Box3().setFromObject(grove).getSize(new V()).y;
+      const trees = Array.from({length:20},(_,i) => ({
+        x: i%2 ? -33 : -33 + i*3.38, z:i%2 ? -35+3.18*i : -35,
+        rotation:1.63*i, scale:(3.2+.67*Math.sin(i*3.71))/height,
+      }));
+      assets.grove = new THREE.Group();
+      scene.add(assets.grove);
+      instanceAsset({scene:grove},trees,assets.grove,resources,{...theme,layout},false,false);
+    }
     const bouncy=loaded['characters/bouncy.glb'];hero=new THREE.Group();hero.add(bouncy.scene);hero.scale.setScalar(1.1);scene.add(hero);mixer=new THREE.AnimationMixer(bouncy.scene);actions=Object.fromEntries(bouncy.animations.map(clip=>[clip.name,mixer.clipAction(clip)]));action('Idle');
     // Moving characters use the existing contact shadows. World shadows are
     // baked by the renderer only when scenery or quality changes.
     hero.traverse(object => { if (object.isMesh) object.castShadow = false; });
-    // Only a Pal's exact authored GLB may appear in this world. Every other
-    // resident is deliberately encountered through their canonical illustration.
+    // One actor per Pal, even where several jobs belong to the same host.
+    assets.cast = { bouncy };
     for(const id of residentFiles){
-      const source=loaded[`characters/${id}.glb`],model=cloneSkeleton(source.scene),rm=new THREE.AnimationMixer(model);
+      const source=loaded[residentPath(id)],model=cloneSkeleton(source.scene),rm=new THREE.AnimationMixer(model);
       model.traverse(object => { if (object.isMesh) object.castShadow = false; });
       const clips=Object.fromEntries(source.animations.map(clip=>[clip.name,rm.clipAction(clip)]));
       clips.Idle?.play();
       if(clips.Celebrate){clips.Celebrate.setLoop(THREE.LoopOnce,1);clips.Celebrate.clampWhenFinished=true;clips.Celebrate.timeScale=clips.Celebrate.getClip().duration/1.8;}
-      const point=layout.missions.find(p=>getCampaignMission(p.missionId)?.residentId===id),home={x:point.x-.8,z:point.z-.65};
-      model.position.set(home.x,campaignWalkHeight(collisionLayout,home.x,home.z)+.04,home.z);model.rotation.y=.4;scene.add(model);
-      residents.push({model,mixer:rm,id,home,clips,actionName:'Idle',behavior:null});
+      assets.cast[id] = source;
+      const jobs = layout.missions.filter(p => getCampaignMission(p.missionId)?.residentId === id);
+      const height = new THREE.Box3().setFromObject(model, true).getSize(new V()).y;
+      const size = 2.16 * CAST[id].scale;
+      model.scale.setScalar(size / height);
+      model.rotation.y = .4;
+      scene.add(model);
+      residents.push({model, mixer:rm, id, home:{}, jobs, size, clips, actionName:'Idle', behavior:null});
     }
     const contactGeometry=new THREE.CircleGeometry(1,24);contactGeometry.rotateX(-Math.PI/2);resources.geometries.add(contactGeometry);
     const contactMaterial=new THREE.MeshBasicMaterial({color:SOUND_SEEKERS_ROUNDED_PALETTE['615f5b'],map:shadeMap,transparent:true,opacity:.84,depthWrite:false});resources.materials.add(contactMaterial);
@@ -679,7 +778,7 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
           stand.position.y+=campaignTerrainHeight(layout,d.destination.x,d.destination.z);composition.add(stand);
           if(discoveryState.carrying===d.id){carriedObject=furniture.prop({kind:d.itemKind,x:.42,z:.35,lift:1.1,size:.45,installed:false},assets);carriedObject.traverse(object => { if (object.isMesh) object.castShadow = false; });hero.add(carriedObject);continue;}
         }
-        const object=furniture.prop({kind:d.itemKind,x:location.x+(delivered?1.1:.8),z:location.z-.8,lift:delivered?.35:0,size:d.kind==='operate'?1.05:.62,installed:false,lit:discoveryState.operated,turned:discoveryState.operated,direction:'left'},assets);
+        const object=furniture.prop({kind:d.itemKind,x:location.x+(delivered?1.1:.48),z:location.z-.8,lift:delivered?.35:.1,size:d.kind==='operate'?1.22:1.16,installed:false,lit:discoveryState.operated,turned:discoveryState.operated,direction:'left'},assets);
         object.position.y+=campaignTerrainHeight(layout,location.x,location.z);composition.add(object);
         if(d.kind==='operate'&&known){const bloom=new THREE.Group();bloom.position.set(location.x-.8,campaignTerrainHeight(layout,location.x,location.z),location.z-.8);furniture.flower(bloom);composition.add(bloom);}
       }
@@ -698,9 +797,17 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
     label: trail.label, index: trailIndex, total: trail.checkpoints.length,
     complete: trailIndex === trail.checkpoints.length,
   });
-  function snapshot(){const width=host.clientWidth,height=host.clientHeight;callbacks.snapshot?.({stageId:layout.stageId,x:player.x,z:player.z,trail:trailStatus(),nearMissionId:campaignNearMission(layout,player,available,completed),worldInteraction:campaignNearbyWorldInteraction(layout,player,discoveryState),song:{ count:found.size, total:notes.length },navigation:navigationSnapshot(),discoveryTargets:campaignDiscoveryTargets(layout,discoveryState).map(target=>{projected.set(target.point.x,campaignTerrainHeight(layout,target.point.x,target.point.z)+1.25,target.point.z).project(camera);return {...target,x:(projected.x+1)/2*width,y:(1-projected.y)/2*height,visible:phase==='explore'&&!paused&&projected.z>-1&&projected.z<1&&Math.abs(projected.x)<.94&&Math.abs(projected.y)<.9&&Math.hypot(player.x-target.point.x,player.z-target.point.z)>2.6&&Math.hypot(player.x-target.point.x,player.z-target.point.z)<22};}),carrying:discoveryState.carrying?{id:discoveryState.carrying,kind:layout.discoveries[0].itemKind,title:layout.discoveries[0].itemTitle}:null,markers:layout.missions.map(p=>{projected.set(p.x,campaignTerrainHeight(layout,p.x,p.z)+1.5,p.z).project(camera);const job=CAMPAIGN_ROUNDED_RESTORATIONS[layout.stageId].jobs.find(j=>j.missionId===p.missionId);return {missionId:p.missionId,objectKind:job?.before[0]?.kind||job?.after[0]?.kind||'lantern',x:(projected.x+1)/2*width,y:(1-projected.y)/2*height,visible:phase==='explore'&&available.includes(p.missionId)&&!completed.includes(p.missionId)&&projected.z>-1&&projected.z<1&&Math.abs(projected.x)<.94&&Math.abs(projected.y)<.9&&Math.hypot(player.x-p.x,player.z-p.z)>2.6&&Math.hypot(player.x-p.x,player.z-p.z)<29};}),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,renderedFrames,frameMs:frameAverage});}
+  function snapshot(){const width=host.clientWidth,height=host.clientHeight;callbacks.snapshot?.({stageId:layout.stageId,x:player.x,z:player.z,trail:trailStatus(),nearMissionId:campaignNearMission(layout,player,available,completed),worldInteraction:campaignNearbyWorldInteraction(layout,player,discoveryState),song:{ count:found.size, total:notes.length, pairs:duet ? duet.pair + Number(duet.replied) : 0 },navigation:navigationSnapshot(),discoveryTargets:campaignDiscoveryTargets(layout,discoveryState).map(target=>{projected.copy(beacons.position(target.id)).project(camera);return {...target,x:(projected.x+1)/2*width,y:(1-projected.y)/2*height,visible:phase==='explore'&&!paused&&projected.z>-1&&projected.z<1&&Math.abs(projected.x)<.94&&Math.abs(projected.y)<.9&&Math.hypot(player.x-target.point.x,player.z-target.point.z)>2.6&&Math.hypot(player.x-target.point.x,player.z-target.point.z)<22};}),carrying:discoveryState.carrying?{id:discoveryState.carrying,kind:layout.discoveries[0].itemKind,title:layout.discoveries[0].itemTitle}:null,markers:layout.missions.map(p=>{projected.copy(beacons.position(p.missionId)).project(camera);const job=CAMPAIGN_ROUNDED_RESTORATIONS[layout.stageId].jobs.find(j=>j.missionId===p.missionId);return {missionId:p.missionId,objectKind:job?.before[0]?.kind||job?.after[0]?.kind||'lantern',x:(projected.x+1)/2*width,y:(1-projected.y)/2*height,visible:phase==='explore'&&available.includes(p.missionId)&&!completed.includes(p.missionId)&&projected.z>-1&&projected.z<1&&Math.abs(projected.x)<.94&&Math.abs(projected.y)<.9&&Math.hypot(player.x-p.x,player.z-p.z)>2.6&&Math.hypot(player.x-p.x,player.z-p.z)<29};}),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,renderedFrames,frameMs:frameAverage});}
   function update(now){
     if(disposed||failed)return;frame=requestAnimationFrame(update);
+    if (diorama) {
+      canvas.dataset.phase = phase;
+      canvas.dataset.paused = String(paused);
+      diorama.render(now,paused,reduced,dirty);
+      dirty = false;
+      last = now;
+      return;
+    }
     if (phase === 'title' && settings.paintedEntrance) {
       if (dirty) {
         canvas.dataset.phase = phase;
@@ -743,12 +850,15 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
         if (x !== player.x || z !== player.z) reachTrailMark();
         if (stepCampaignJump(player, 1/60)) {
           landTime = .22;
+          spin = 0;
+          reply();
           song.land(player, campaignWalkHeight(collisionLayout, player.x, player.z), reduced);
         }
         collectNote();
         if (jumpBuffer > 0) {
           if (requestCampaignJump(player)) {
             jumpBuffer = 0;
+            startCall();
             callbacks.spring?.();
           } else jumpBuffer -= 1/60;
         }
@@ -766,6 +876,16 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
         const angle = Math.atan2(player.vx, player.vz);
         hero.rotation.y += Math.atan2(Math.sin(angle - hero.rotation.y), Math.cos(angle - hero.rotation.y)) * (reduced ? 1 : Math.min(1, dt * 14));
       }
+      const partner = residents.find(r => r.behavior?.nearby);
+      if (partner && speed <= IDLE_SPEED && exploring) {
+        const bearing = Math.atan2(partner.home.x - player.x, partner.home.z - player.z);
+        const angle = bearing + Math.atan2(Math.sin(.44-bearing), Math.cos(.44-bearing))*.38;
+        hero.rotation.y += Math.atan2(Math.sin(angle - hero.rotation.y), Math.cos(angle - hero.rotation.y)) * (reduced ? 1 : Math.min(1, dt * 8));
+      }
+      if (spin && exploring) spin = Math.min(1,spin+dt/.43);
+      // The animated skeleton keeps its authored Walk/Idle tracks. The
+      // enclosing pivot turns independently of steering and foot collision.
+      hero.children[0].rotation.y = reduced ? 0 : 2*Math.PI*spin*spin*(3-2*spin);
       const stretch = reduced ? 0 : player.lift > 0
         ? clamp(player.liftSpeed / SPRING_SPEED, -1, 1) * .08
         : -Math.sin(landTime / .22 * Math.PI) * .13;
@@ -776,10 +896,53 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
         mixer.update(dt);
       }
     }
+    const nearbyJob = campaignNearMission(layout,player,available,completed);
     const completedCount=stage.missionIds.filter(id=>completed.includes(id)).length;
-    for(const resident of residents){
-      resident.behavior=stepCampaignResident(resident.behavior,{home:resident.home,work:layout.landmark,player,completedCount,dt,active:phase==='explore'&&!paused,reduced});
-      resident.model.rotation.y=resident.behavior.heading;
+    for (const resident of residents) {
+      // A host waits at the next main repair. A selected side job takes
+      // priority until the player moves on. Changes happen between tasks.
+      const keepGreeting = resident.job && Math.hypot(player.x-resident.job.x, player.z-resident.job.z) < 2.6;
+      const job = resident.jobs.find(p => p.missionId === navigation?.id)
+        || (keepGreeting && resident.job)
+        || resident.jobs.find(p => p.missionId === nearbyJob)
+        || resident.jobs.find(p => p.missionId === focusMissionId && !completed.includes(p.missionId))
+        || resident.jobs.find(p => !completed.includes(p.missionId)) || resident.jobs[0];
+      if (resident.job !== job) {
+        resident.departure = resident.job && exploring && !reduced ? { ...resident.home, time:trailTime } : null;
+        resident.job = job;
+        resident.home = { x:job.x - 1.63, z:job.z + .26 };
+      }
+      if (resident.departure) {
+        const from = resident.departure;
+        const t = Math.min(1,(trailTime-from.time)/1.25);
+        if (t === 1 || reduced || phase !== 'explore') {
+          resident.departure = null;
+          resident.home = { x:job.x-1.63, z:job.z+.26 };
+        }
+        else {
+          const mix = t*t*(3-2*t);
+          resident.home = {x:from.x+(job.x-1.63-from.x)*mix, z:from.z+(job.z+.26-from.z)*mix};
+        }
+      }
+      const {home, model} = resident;
+      const floor = campaignWalkHeight(collisionLayout, home.x, home.z);
+      model.position.set(home.x, floor + .04, home.z);
+      if (resident.departure) {
+        model.position.y += Math.abs(Math.sin((trailTime-resident.departure.time)*Math.PI*3/1.25))*1.23;
+      }
+      const wasNear = resident.behavior?.nearby;
+      resident.behavior=stepCampaignResident(resident.behavior,{home,work:player,player,completedCount,dt,active:exploring,reduced});
+      // Cheat the close two-shot towards the audience so both faces read.
+      const yaw = resident.behavior.heading;
+      const contact = Math.hypot(player.x-home.x,player.z-home.z) < 3.4;
+      model.rotation.y = contact ? yaw + Math.atan2(Math.sin(.44-yaw), Math.cos(.44-yaw))*.42 : yaw;
+      if (exploring && !reduced && resident.behavior.nearby && !wasNear) resident.welcome = .76;
+      if (!reduced && resident.welcome > 0) {
+        if (exploring) resident.welcome = Math.max(0, resident.welcome - dt);
+        const wave = Math.sin(resident.welcome / .76 * Math.PI);
+        model.position.y += .28 * wave * wave;
+        model.rotation.z = Math.sin(resident.welcome * 8.26) * .12 * wave;
+      } else if (reduced || !resident.welcome) model.rotation.z = 0;
       const nextAction=resident.behavior.mode==='celebrate'&&!reduced?'Celebrate':'Idle';
       if(resident.actionName!==nextAction&&resident.clips[nextAction]){
         if(reduced)resident.mixer.stopAllAction();else resident.clips[resident.actionName]?.fadeOut(.15);
@@ -792,8 +955,10 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
       positions.forEach((position,index)=>{const spread=index?1:1+player.lift*.24;contactPose.position.set(position.x,campaignWalkHeight(collisionLayout,position.x,position.z)+.055,position.z);contactPose.scale.set(index?1.12:1.24*spread,1,index?.84:.97*spread);contactPose.updateMatrix();contactShadows.setMatrixAt(index,contactPose.matrix);});
       contactShadows.instanceMatrix.needsUpdate=true;
     }
-    for(const p of layout.missions){const marker=markerMeshes.get(p.missionId);marker.visible=phase==='explore'&&available.includes(p.missionId)&&!completed.includes(p.missionId);marker.scale.setScalar(p.missionId===focusMissionId?1.14:1);}
+    beacons.update(residents, available, completed, discoveryState, trailTime, reduced, phase === 'explore', player);
     song.update(player, groundHeight, found, trailTime, exploring ? dt : 0, reduced, phase === 'explore');
+    breeze.value = reduced || low ? 0 : trailTime;
+    if (assets?.rotor) assets.rotor.rotation.z = -.42*breeze.value;
     countryside.update(trailTime, low, reduced);
     if (phase === 'title') {
       cameraTarget.set(27, 35, 38); lookTarget.set(0, 1, -3);
@@ -801,10 +966,13 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
       const extra = camera.aspect < .85 ? 1.24 : 1;
       const lead = reduced ? 0 : .25;
       const x = player.x + player.vx * lead, z = player.z + player.vz * lead;
-      const height = camera.aspect > 1.95 ? 7.8 : 6.75;
+      const greeting = residents.some(r => Math.hypot(player.x-r.home.x, player.z-r.home.z) < 3.4) && speed < 1;
+      const height = greeting ? 4.05 : camera.aspect > 1.95 ? 7.4 : 6.1;
+      const distance = greeting ? 8.2 : 11.35;
       const base = campaignTerrainHeight(layout, player.x, player.z);
-      cameraTarget.set(x - forward.x * 11.35 * extra, base + height * extra, z - forward.z * 11.35 * extra);
-      lookTarget.set(x + forward.x * 1.6, base + 1.58, z + forward.z * 1.6);
+      cameraTarget.set(x - forward.x * distance * extra, base + height * extra, z - forward.z * distance * extra);
+      lookTarget.set(x + forward.x * 1.6, base + 1.89, z + forward.z * 1.6);
+      if (greeting) lookTarget.set(x - .81, base + 1.33, z);
       if (firstView) {
         camera.position.copy(cameraTarget);
         look.copy(lookTarget);
@@ -815,6 +983,9 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
     renderer.render(scene,camera);renderedFrames++;if(moving)frameAverage+=(Math.min(actual*1000,250)-frameAverage)*.08;canvas.dataset.phase=phase;canvas.dataset.paused=String(paused);canvas.dataset.available=available.join(',');canvas.dataset.navigation=navigation?.kind||'';canvas.dataset.navigationTarget=navigation?.id||'';canvas.dataset.navigationArrived=String(navigationSnapshot()?.arrived||false);canvas.dataset.routeBreadcrumbs=String(breadcrumbs.count);canvas.dataset.destination=destination?`${destination.x},${destination.z}`:'';canvas.dataset.stageId=layout.stageId;canvas.dataset.playerX=player.x.toFixed(3);canvas.dataset.playerZ=player.z.toFixed(3);canvas.dataset.renderedFrames=String(renderedFrames);canvas.dataset.drawCalls=String(renderer.info.render.calls);canvas.dataset.triangles=String(renderer.info.render.triangles);canvas.dataset.frameMs=frameAverage.toFixed(2);if(now-snapshotTime>90||reduced){snapshotTime=now;snapshot();}
     canvas.dataset.pixelRatio=String(renderer.getPixelRatio());canvas.dataset.residentStates=residents.map(resident=>`${resident.id}:${resident.behavior.mode}:${resident.model.rotation.y.toFixed(3)}:${resident.actionName}`).join(',');canvas.dataset.contactShadows=String(contactShadows?.count||0);
     canvas.dataset.reducedMotion = String(reduced);
+    if (duet && Math.hypot(player.x-duet.friend.home.x,player.z-duet.friend.home.z)>=3.4) duet=null;
+    canvas.dataset.duetPairs = String(duet ? duet.pair + Number(duet.replied) : 0);
+    canvas.dataset.spinning = String(Boolean(spin && !reduced && spin<1));
     canvas.dataset.playerLift = player.lift.toFixed(3);
     canvas.dataset.playerOnSpring = String(Boolean(campaignSpringAt(collisionLayout, player.x, player.z)) && player.lift === 0);
     canvas.dataset.songNotes = String(found.size);
@@ -823,7 +994,24 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
     if (exploring && !reduced && camera.position.distanceTo(cameraTarget) > .03) dirty = true;
   }
   if(!disposed)frame=requestAnimationFrame(update);
-  return {
+  const api = {
+    mountStage(view,resident,verb) {
+      if (disposed || failed || !assets?.cast) return;
+      const stageView = createCampaignDiorama(view, renderer, assets, theme, shadeMap, resident, verb);
+      diorama = stageView;
+      view.append(canvas);
+      view.parentElement.dataset.depth = 'true';
+      dirty = true;
+      return () => {
+        if (diorama !== stageView) return;
+        delete view.parentElement.dataset.depth;
+        stageView.dispose();
+        diorama = null;
+        host.append(canvas);
+        resize();
+        dirty = true;
+      };
+    },
     setState(state={}){
       if(disposed||failed)return;
       const before=JSON.stringify([phase,paused,reduced,low,completed,available,focusMissionId,discoveryState.discoveredIds,discoveryState.carrying]);
@@ -843,7 +1031,7 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
       }
       if(before===JSON.stringify([phase,paused,reduced,low,completed,available,focusMissionId,discoveryState.discoveredIds,discoveryState.carrying]))return;
       dirty=true;canvas.tabIndex=phase==='explore'&&!paused?0:-1;
-      if(phase!=='explore'||paused){stopped();player.lift=player.liftSpeed=landTime=0;}
+      if(phase!=='explore'||paused){stopped();player.lift=player.liftSpeed=landTime=spin=0;duet=null;}
       else if(!wasInteractive&&(state.focusOnResume!==false||previousPhase!=='explore'||!wasPaused))canvas.focus({preventScroll:true});
       sun.castShadow=!low;renderer.shadowMap.enabled=!low;syncPixelRatio();
       if(previousLow!==low&&assets){assets.plant();assets.dress();collisionLayout=buildCollisionLayout();}
@@ -866,18 +1054,30 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
     jump() {
       if (disposed || failed || paused || phase !== 'explore') return false;
       if (!requestCampaignJump(player)) {
-        if (player.liftSpeed >= 0 || navigation) return false;
+        if (navigation && !navigationSnapshot()?.arrived) return false;
+        if (player.liftSpeed >= 0 && !spin && player.lift > .1) {
+          if (reduced) return false;
+          spin=.001;
+          song.burst({...player,top:campaignWalkHeight(collisionLayout,player.x,player.z)+player.lift},reduced);
+          callbacks.spring?.();
+          return true;
+        }
+        if (player.liftSpeed >= 0) return false;
         jumpBuffer = .16;
         return true;
       }
-      destination = null; routeQueue = []; clearNavigation();
+      if (navigation?.kind !== 'mission' || !navigationSnapshot()?.arrived) {
+        destination = null; routeQueue = []; clearNavigation();
+      }
+      startCall();
       callbacks.spring?.();
       dirty = true;
       return true;
     },
     cancelJump() {
       if (disposed || failed) return;
-      player.lift = player.liftSpeed = landTime = jumpBuffer = 0;
+      player.lift = player.liftSpeed = landTime = jumpBuffer = spin = 0;
+      duet = null;
       dirty = true;
     },
     walkToMission(id){
@@ -914,4 +1114,5 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
     position(){return {stageId:layout.stageId,x:player.x,z:player.z};},
     dispose:cleanup
   };
+  return api;
 }

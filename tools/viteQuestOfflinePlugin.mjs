@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { PRODUCT_NAME } from "../src/data/teacherBrand.js";
 import { LITERACY_MOCK_VERSION, LITERACY_MOCK_VERSIONS } from "../src/policy/literacyMockVersions.js";
+import { CAMPAIGN_VISTAS } from "../src/features/soundSeekers/rounded/campaignVista.js";
 import { CAMPAIGN_OFFLINE_AUDIO_PREFIXES } from "../src/features/soundSeekers/rounded/campaignAudioCatalog.js";
 import { REPAIRED_IMAGE_REVISIONS } from "../src/data/generated/repairedImageRevisions.generated.js";
 import { GUIDED_READING_IMAGE_REVISIONS } from "../src/data/generated/guidedReadingImageRevisions.generated.js";
@@ -91,6 +92,7 @@ function readTable(path) {
 
 const HASHED_SHELL_ASSET = ${String(/^\/assets\/[^/]+-[\w-]{8}\.(?:js|css|woff2?)$/)};
 const QUEST_MEDIA_PREFIXES = [
+  ...${JSON.stringify(Object.values(CAMPAIGN_VISTAS).flat())},
   "/guided-reading/",
   "/audio/production/en-US/guided_page/",
   "/game-assets/quest-pixel/",

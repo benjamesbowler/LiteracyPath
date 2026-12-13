@@ -1,5 +1,6 @@
+import { CampaignStageContext } from './campaignStageContext.js';
 import { withRepairedImageVersion } from '../../../utils/repairedImageVersion.js';
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CAST } from '../v3/content/cast.js';
 import { campaignRepairObject } from './campaignRestorations.js';
 import { campaignQuestionImage } from './campaignQuestionArt.js';
@@ -32,6 +33,9 @@ export default function CampaignActivityScene({ beat, state = {}, feedback, redu
   const sceneRef = useRef(null), drag = useRef(null), suppressClick = useRef(false);
   const [pointer, setPointer] = useState(null), [aim, setAim] = useState(null), [landing, setLanding] = useState(null);
   const play = CAMPAIGN_PLAY[beat.familyId] || CAMPAIGN_PLAY['story-rescue'];
+  const mount = useContext(CampaignStageContext);
+  const windowRef = useRef(null);
+  useLayoutEffect(() => mount?.(windowRef.current,residentId,play.action), [mount,residentId,play.action]);
   const choices = campaignDisplayChoices(beat, state);
   const scene = projectCampaignScene(beat, state, feedback), motion = campaignMotion(beat, state, feedback);
   const seed = campaignLayoutSeed(beat);
@@ -108,11 +112,13 @@ export default function CampaignActivityScene({ beat, state = {}, feedback, redu
     requestAnimationFrame(() => { suppressClick.current = false; });
   }
   return <div ref={sceneRef} className="rounded-family-scene campaign-activity-scene campaign-playfield"
+    data-motion-key={scene.key + motion.accepted} data-chosen={motion.choiceId}
     style={SCENE_PROP_BACKGROUNDS} data-family={beat.familyId} data-play-action={play.action} data-layout={seed % 3} data-scene-progress={scene.progress} data-scene-total={scene.total}
     data-paused={paused ? 'true' : 'false'} data-reduced-motion={reducedMotion ? 'true' : 'false'} data-motion={scene.accepted ? 'accepted' : 'idle'} data-aimed-choice={aim?.id || ''}
     onPointerDown={start} onPointerMove={move} onPointerUp={finish} onPointerCancel={cancelGesture} onLostPointerCapture={cancelGesture}
     onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) cancelGesture(); }}
     onClickCapture={event => { rememberLanding(event.target.closest('[data-choice-id]')); if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); } }}>
+    <div className="campaign-window" aria-hidden="true" ref={windowRef} />
     <img className="campaign-scene-landscape" src={withRepairedImageVersion(campaignPlayfieldLandscape(beat))} alt="" draggable="false" />
     <div className="campaign-stage-set" aria-hidden="true">{showRepair ? <Item kind={repair} className="campaign-repair-object" /> : <Prop kind={play.tool} className="campaign-stage-landmark" />}<Prop kind={seed % 2 ? 'hedge' : 'tree'} className="campaign-stage-edge" /></div>
     <div className="campaign-scene-pal campaign-stage-hero" data-action-state={heroState} style={{ '--hero-x': `${heroX}%`, '--hero-lift': `${heroLift}%`, ...(scene.accepted && !assembly && landing?.id === motion.choiceId ? { bottom: landing.bottom } : {}) }} aria-hidden="true">{play.action === 'sail' && <Prop kind="raft" className="campaign-hero-raft" />}<img src={withRepairedImageVersion(CAST.bouncy.sprite)} alt="" draggable="false" />{carrying && ['deliver', 'place'].includes(play.action) && parcel('campaign-hero-parcel')}</div>

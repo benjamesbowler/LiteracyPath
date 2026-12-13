@@ -137,9 +137,15 @@ export function createCountryside(scene, resources, layout, stones, shadeMap) {
     }
   }
   const mat=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
+  const wind={value:0};
+  mat.onBeforeCompile=shader=>{
+    shader.uniforms.wind=wind;
+    shader.vertexShader='uniform float wind;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\n transformed.x += .031*sin(wind*1.43+position.x*1.27+position.z*1.6)*smoothstep(.04,.46,position.y);');
+  };
   const fine=new THREE.Mesh(detail.build(),mat), core=new THREE.Mesh(bank.build(),mat);
   core.receiveShadow=fine.receiveShadow=true;
-  const hills=new THREE.Mesh(horizon(layout.worldId,garden,random),mat);
+  const hills=new THREE.Mesh(horizon(layout.worldId,garden,random),mat.clone());
   group.add(core,fine,hills);
   for(const {x,z,radius} of stones) shadows.push([x,campaignTerrainHeight(layout,x,z)+.03,z,radius*2.1]);
   const shade=new THREE.InstancedMesh(new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2),
@@ -161,6 +167,7 @@ export function createCountryside(scene, resources, layout, stones, shadeMap) {
   resources.remember(group);
   scene.add(group);
   return {dispose:()=>shade.dispose(),update(time,low,reduced) {
+    wind.value=low||reduced?0:time;
     fine.visible=!low;
     flecks.visible=!low&&!reduced;
     if (!flecks.visible) return;
