@@ -3,6 +3,7 @@ import { analyzeGuidedReadingPage } from "../utils/guidedReading/phonicsPageAnal
 import { currentGuidedReadingRecord, guidedReadingContentId, guidedReadingHistoryBook } from "../utils/guidedReading/editions.js";
 import { guidedReadingCompletion } from "../utils/guidedReading/completionPolicy.js";
 import { guidedReadingBookmark } from "../utils/guidedReading/bookmark.js";
+import { guidedReadingPageNotes, guidedReadingWholeBookNoteDate } from "../utils/guidedReading/teacherNotes.js";
 /* eslint-disable no-unused-vars -- LEGACY-LINT: pre-strict-rules file; new code must not add violations. */
 import { guidedReadingRegenBooks } from "./guidedReadingRegenBooks.js";
 import { guidedReadingSeriesBooks } from "./guidedReadingSeriesBooks.js";
@@ -3490,10 +3491,9 @@ export function summarizeGuidedReadingRecord(record) {
     accuracy,
     correctWords: [...new Set(correctWords.map(word => String(word).toLowerCase()))],
     supportWords: [...new Set(supportWords.map(word => String(word).toLowerCase()))],
-    pageNotes: pages
-      .map((page, index) => ({ page: index + 1, note: page.note || "" }))
-      .filter(item => item.note.trim()),
+    pageNotes: guidedReadingPageNotes(record?.pages),
     wholeBookNote: record?.wholeBookNote || "",
+    wholeBookNoteDate: guidedReadingWholeBookNoteDate(record),
     completedAt: record?.completedAt || ""
   };
 }

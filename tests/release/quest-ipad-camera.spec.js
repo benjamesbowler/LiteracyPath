@@ -16,6 +16,8 @@ for (const fps of [30, 60, 120]) {
     await openTrail(page);
     const point = await page.evaluate(() => {
       const rt = window.__questPixelRuntime;
+      // Freeze before mapping the tap so real frames cannot run ahead of the simulated walk.
+      rt.game.loop.sleep();
       const { player, camera } = rt.getLayoutSnapshot();
       const rect = rt.game.canvas.getBoundingClientRect();
       return {
@@ -28,7 +30,6 @@ for (const fps of [30, 60, 120]) {
     const walk = await page.evaluate(hz => {
       const rt = window.__questPixelRuntime;
       const game = rt.game;
-      game.loop.sleep();
       const scene = game.scene.getScenes(true)[0];
       const dt = 1000 / hz;
       let now = game.loop.now;
@@ -36,7 +37,14 @@ for (const fps of [30, 60, 120]) {
       // Input is queued until the next scene update on some WebKit versions.
       step();
       const target = scene.pointerTarget && { ...scene.pointerTarget };
-      for (let i = 0; i < hz * 3; ++i) step();
+      let arrivalSpeed = null;
+      for (let i = 0; i < hz * 3; ++i) {
+        step();
+        if (!scene.pointerTarget && arrivalSpeed === null) {
+          const { x, y } = scene.player.body.velocity;
+          arrivalSpeed = Math.hypot(x, y);
+        }
+      }
       const { player, camera } = rt.getLayoutSnapshot();
       const moving = Math.hypot(scene.player.body.velocity.x, scene.player.body.velocity.y);
 
@@ -56,11 +64,12 @@ for (const fps of [30, 60, 120]) {
       const gapAtStop = gap();
       for (let i = 0; i < hz / 10; ++i) frame();
       const fractionClosed = 1 - gap() / gapAtStop;
-      return { target, player, camera, moving, gapAtStop, fractionClosed };
+      return { target, player, camera, moving, arrivalSpeed, gapAtStop, fractionClosed };
     }, fps);
     expect(walk.target).toBeTruthy();
     expect(walk.player.y).toBeLessThan(point.startY - 40);
     expect(Math.abs(walk.player.y - walk.target.y)).toBeLessThan(9);
+    expect(walk.arrivalSpeed).toBe(0);
     expect(walk.moving).toBeLessThan(1);
     expect(walk.player.x).toBeGreaterThan(walk.camera.left);
     expect(walk.player.x).toBeLessThan(walk.camera.right);

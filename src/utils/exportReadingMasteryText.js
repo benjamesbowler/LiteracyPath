@@ -114,9 +114,13 @@ Next step: ${passScore} of ${roundLength} correct opens the next skill.
 Guided Reading
 
 ${guidedReadingSummaries.length
-    ? guidedReadingSummaries.map(item =>
-      `${item.title} (${item.type}, ${getGuidedReadingEvidenceMetadata(item).levelLabel}): ${item.correct} of ${item.attempted} words read correctly (${item.accuracy}%). Support words: ${item.supportWords.length ? item.supportWords.join(", ") : "none"}. Notes: ${[item.wholeBookNote, ...item.pageNotes.map(note => `Page ${note.page}: ${note.note}`)].filter(Boolean).join(" | ") || "none"}`
-    ).join("\n")
+    ? guidedReadingSummaries.map(item => {
+      const result = item.attempted
+        ? `${item.correct} of ${item.attempted} words read correctly (${item.accuracy}%)`
+        : "No marked words";
+      const notes = [item.wholeBookNote, ...item.pageNotes.map(note => `Page ${note.page}: ${note.note}`)];
+      return `${item.title} (${item.type}, ${getGuidedReadingEvidenceMetadata(item).levelLabel}): ${result}. Support words: ${item.supportWords.join(", ") || "none"}. Notes: ${notes.filter(Boolean).join(" | ") || "none"}`;
+    }).join("\n")
     : "No guided reading records saved yet."}
 
 Teacher Notes by Skill

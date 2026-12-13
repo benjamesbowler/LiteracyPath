@@ -153,7 +153,7 @@ export function StudentEntryPage({ onStudent, onTeacher, onTry }) {
             className="student-entry-card student-primary-entry"
             onClick={onStudent}
             type="button"
-            aria-labelledby="student-entry-title"
+            aria-labelledby="student-entry-action student-entry-title"
             aria-describedby="student-entry-description"
           >
             <span className="entry-card-accessible-title" id="student-entry-title">
@@ -170,7 +170,9 @@ export function StudentEntryPage({ onStudent, onTeacher, onTry }) {
               Books, games and guided adventures made for young readers. Sign in by
               tapping three pictures.
             </span>
-            <span className="student-entry-card-cta pals-cta">Start playing</span>
+            <span className="student-entry-card-cta pals-cta">
+              <span id="student-entry-action">Start playing</span>
+            </span>
           </button>
 
 
@@ -178,7 +180,7 @@ export function StudentEntryPage({ onStudent, onTeacher, onTry }) {
             className="student-entry-card teacher-entry"
             onClick={onTeacher}
             type="button"
-            aria-labelledby="teacher-entry-title"
+            aria-labelledby="teacher-entry-action teacher-entry-title"
             aria-describedby="teacher-entry-description"
           >
             <span className="entry-card-accessible-title" id="teacher-entry-title">
@@ -199,7 +201,9 @@ export function StudentEntryPage({ onStudent, onTeacher, onTry }) {
               Checks, planning, teaching resources and progress in one place — no
               spreadsheets to keep.
             </span>
-            <span className="student-entry-card-cta pals-cta">Open Teacher Tools</span>
+            <span className="student-entry-card-cta pals-cta">
+              <span id="teacher-entry-action">Open Teacher Tools</span>
+            </span>
           </button>
         </div>
 

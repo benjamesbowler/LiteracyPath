@@ -205,3 +205,20 @@ test("formal EL workbook presentation uses teacher language for stages and next-
   assert.match(text, /Next-step decision available/);
   assert.match(text, /Next-step decision/);
 });
+
+test("reading notes without marks stay distinct from a scored zero in text reports", () => {
+  const book = {
+    bookId: "gr-a-26", title: "Reading sample", type: "Story",
+    attempted: 0, correct: 0, accuracy: 0, supportWords: [],
+    pageNotes: [{ page: 6, note: "Return to this page." }]
+  };
+  const report = buildReadingMasteryTextReport({
+    guidedReadingSummaries: [
+      book,
+      { ...book, title: "Marked sample", attempted: 1, supportWords: ["cat"] }
+    ]
+  });
+  assert.match(report, /^Reading sample .*No marked words\..*Page 6: Return to this page\./m);
+  assert.doesNotMatch(report, /0 of 0 words read correctly/);
+  assert.match(report, /^Marked sample .*0 of 1 words read correctly \(0%\)/m);
+});
