@@ -74,10 +74,14 @@ test("Moonwood's unavailable character sources use the actual compressed Pip and
   page.on('request',request=>{if(/word-climb|physical-arcade\/pals/.test(request.url()))assets.push({type:'request',url:request.url()});});
   page.on('requestfailed',request=>{if(/word-climb|physical-arcade\/pals/.test(request.url()))assets.push({type:'failed',url:request.url(),error:request.failure()?.errorText});});
   page.on('response',response=>{if(/word-climb|physical-arcade\/pals/.test(response.url()))assets.push({type:'response',url:response.url(),status:response.status()});});
-  for(const pattern of ["**/game-assets/physical-arcade/word-climb/characters/*.webp","**/game-assets/physical-arcade/pals/*.webp","**/game-assets/word-climb/pip-climber.glb"]){
-    await page.route(pattern,route=>{failed.push(route.request().url());return route.abort();});
-  }
-  const compressed=page.waitForResponse(response=>/pip-climber\.glb\.gz(?:\?|$)/.test(response.url())&&response.ok()).catch(()=>null);
+  // Revision query strings must not turn a recovery test into a normal load.
+  await page.route(url => /^\/game-assets\/physical-arcade\/(?:word-climb\/characters|pals)\/[^/]+\.webp$/.test(url.pathname)
+    || url.pathname === '/game-assets/word-climb/pip-climber.glb', route => {
+    failed.push(new URL(route.request().url()).pathname);
+    return route.abort();
+  });
+  const compressed = page.waitForResponse(response =>
+    /\/pip-climber\.glb(?:-[\w-]+)?\.gz$/.test(new URL(response.url()).pathname) && response.ok()).catch(() => null);
   try{
   const game=await openClimb(page,"hard",1);
   const response=await compressed;expect(response).not.toBeNull();expect((await response.body()).length).toBeGreaterThan(0);
@@ -85,7 +89,9 @@ test("Moonwood's unavailable character sources use the actual compressed Pip and
   await expect.poll(()=>scene.evaluate(node=>node.__wordClimbVisual?.()?.representation)).toBe("legacy-compressed-pip");
   const delivered=await scene.evaluate(node=>node.__wordClimbVisual());
   expect(delivered.legacyDelivery).toBe("delivered");expect(delivered.originalDelivery).toBe("unavailable");expect(delivered.recoveryDelivery).toBe("unavailable");
-  expect(failed.some(url=>url.endsWith("/pip-climber.glb"))).toBe(true);
+  expect(failed.some(path => path.includes('/word-climb/characters/'))).toBe(true);
+  expect(failed.some(path => path.includes('/physical-arcade/pals/'))).toBe(true);
+  expect(failed).toContain('/game-assets/word-climb/pip-climber.glb');
   await climbToStation(page);await page.locator('[data-wc="replay"]').click();
   await page.waitForFunction(()=>window.__arcadePreviewSnapshot?.()?.cue.delivery==='delivered');
   const choice=await destination(page),id=await choice.getAttribute("data-ledge-id");

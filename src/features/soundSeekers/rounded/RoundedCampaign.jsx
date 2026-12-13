@@ -556,7 +556,7 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
         const item = getCampaignMission(marker.missionId);
         const resident = CAST[item.residentId];
         const mainGoal = item.id === focusedMission?.id;
-        return <button key={marker.missionId} className="rc-world-marker" data-goal={mainGoal} data-displaced={marker.displaced} style={{ left: marker.x, top: marker.y }} aria-label={`Walk to ${resident.name}: ${item.title}`} onClick={() => world.current?.walkToMission(marker.missionId)} />;
+        return <button key={marker.missionId} className="rc-world-marker" data-goal={mainGoal} data-displaced={marker.displaced} data-compact={marker.compact} style={{ left: marker.x, top: marker.y }} aria-label={`Walk to ${resident.name}: ${item.title}`} onClick={() => world.current?.walkToMission(marker.missionId)} />;
       })}
       {sceneReady && !paused && snapshot.visibleDiscoveries?.map(target => <button key={target.id} className="rc-world-marker rc-discovery-marker" data-discovery-id={target.id} style={{ left: target.x, top: target.y }} aria-label={`Walk to explore: ${target.label}`} onClick={() => world.current?.walkToDiscovery(target.id)} />)}
       <footer className="rc-explore-footer">

@@ -64,3 +64,19 @@ test('Help and its keyboard shortcut follow the selected mission past another ne
   assert.equal(campaignHelpMissionId({ ...snapshot, navigation: { ...snapshot.navigation, arrived: true } }), 'second');
   assert.equal(campaignHelpMissionId({ ...snapshot, navigation: null }), 'first');
 });
+
+test('Muddy and the second Hollow Tree beacon both have a tap target just below the iPad objective', () => {
+  const markers = [
+    { missionId: 'meadow-01-1', x: 273, y: 263, visible: true },
+    { missionId: 'meadow-01-2', x: 296, y: 214, visible: true }
+  ];
+  const objective = { left: 12, right: 328, top: 12, bottom: 192 };
+  const placed = campaignMissionMarkerPositions(markers, { width: 1024, height: 768 }, [objective]);
+  assert.deepEqual(placed.map(row => row.missionId), markers.map(row => row.missionId));
+  for (const [index, row] of placed.entries()) {
+    assert.ok(!row.displaced);
+    assert.ok(Math.hypot(row.x - markers[index].x, row.y - markers[index].y) <= 26);
+    assert.ok(row.y - 28 >= objective.bottom);
+  }
+  assert.ok(placed[0].y - placed[1].y >= 56);
+});
