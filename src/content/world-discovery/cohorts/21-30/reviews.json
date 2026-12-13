@@ -714,12 +714,12 @@
   },
   "world-discovery-a-28": {
     "appReadingLevel": "A",
-    "rationale": "Short direct clauses follow finding food, feeding, returning, leaving scent and recruiting other ants. The revised p5 explicitly states that scent cannot be seen, so the diagram convention does not require unsupported inference. Repeated ant/scent/drop words and oral preparation support A; detailed chemical mechanisms and memory research remain outside the child text.",
-    "reviewedAt": "2026-11-22",
+    "rationale": "Each short clause follows one ant action or observation. Repeated nouns and the explicit statement on page 5 support the scent diagram without requiring prior knowledge.",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
     "reviewedTextFingerprint": "fnv1a64:b9f1cc7a983be393",
     "dimensionObservations": {
-      "syntax": "8 pages, 44 words. Pages contain 5–6 words. The revised sentences preserve the book’s A reading demands.",
+      "syntax": "8 pages with 44 words in all and 5–6 words per page.",
       "vocabulary": "Current oral preparation covers scent, trail, nest. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
       "knowledge": "Ants can follow an invisible scent. The text now states the invisibility; no pheromone terminology or ant-memory theory is required.",
       "progression": "Discovery, return, scent deposition, explicit invisibility, recruitment and arrival form one complete connected inquiry.",
@@ -748,7 +748,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_BIBLE_PART_1_WRITING.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-13",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:b9f1cc7a983be393",
       "categories": {
@@ -778,11 +778,11 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json#world-discovery-a-28. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "Each short clause follows one ant action or observation. Repeated nouns and the explicit statement on page 5 support the scent diagram without requiring prior knowledge."
         },
         "voice": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json#world-discovery-a-28. The revised lines were read in page order against the complete manuscript and written in ordinary U.S. English."
+          "evidence": "The question singles out the three ants facing the leaf. The fourth is beside the nest and faces the other way."
         },
         "delight": {
           "score": 3,
@@ -794,11 +794,11 @@
         },
         "illustration": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json#world-discovery-a-28. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/21-30-page-review-books.json#world-discovery-a-28. Reference, cover and 8 pages compared with the complete manuscript in sequence."
         },
         "audio": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/21-30-page-review-narration-review.json. Automated transcript and signal evidence, with earlier screening reused only for an exact match of clip, role, words and voice."
         }
       },
       "manuscriptSubtotal": 33,
@@ -807,11 +807,12 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-13/21-30-page-review-books.json",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-13/21-30-page-review-narration-review.json",
         "humanListeningObserved": false
       }
-    }
+    },
+    "reviewer": "Codex complete manuscript review"
   },
   "world-discovery-a-29": {
     "appReadingLevel": "A",
@@ -1469,12 +1470,12 @@
   },
   "world-discovery-b-25": {
     "appReadingLevel": "B",
-    "rationale": "Two short clauses per page isolate one change at a time. Light-path vocabulary has concrete flashlight, mirror and screen support; the ending states the observed relationship.",
-    "reviewedAt": "2026-11-22",
+    "rationale": "Short sentence pairs state each action and result. The same three objects and the return of the spot help a reader follow a change in the path of light.",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
     "reviewedTextFingerprint": "fnv1a64:0cb574f6616166f5",
     "dimensionObservations": {
-      "syntax": "8 pages, 90 words. Pages contain 9–13 words. The revised sentences preserve the book’s B reading demands.",
+      "syntax": "8 pages with 90 words in all and 9–13 words per page.",
       "vocabulary": "Current oral preparation covers mirror, reflect, path. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
       "knowledge": "The opening question and concrete example introduce the needed context; no unintroduced off-page knowledge is required for the stated answer.",
       "progression": "Turn mirror, block beam, restore beam and restore angle provide connected comparisons.",
@@ -1499,7 +1500,7 @@
     "releaseStatus": "editorial-media-reviewed-reader-release-gates-separate",
     "editorialScorecard": {
       "authority": "docs/content/STORY_BIBLE_PART_1_WRITING.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-13",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:0cb574f6616166f5",
       "categories": {
@@ -1529,11 +1530,11 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json#world-discovery-b-25. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "Short sentence pairs state each action and result. The same three objects and the return of the spot help a reader follow a change in the path of light."
         },
         "voice": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json#world-discovery-b-25. The revised lines were read in page order against the complete manuscript and written in ordinary U.S. English."
+          "evidence": "The question points to the missing spot on the white screen. The spot is visible on the card."
         },
         "delight": {
           "score": 3,
@@ -1545,11 +1546,11 @@
         },
         "illustration": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json#world-discovery-b-25. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/21-30-page-review-books.json#world-discovery-b-25. Reference, cover and 8 pages compared with the complete manuscript in sequence."
         },
         "audio": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/21-30-page-review-narration-review.json. Automated transcript and signal evidence, with earlier screening reused only for an exact match of clip, role, words and voice."
         }
       },
       "manuscriptSubtotal": 33,
@@ -1558,11 +1559,12 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-13/21-30-page-review-books.json",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-13/21-30-page-review-narration-review.json",
         "humanListeningObserved": false
       }
-    }
+    },
+    "reviewer": "Codex complete manuscript review"
   },
   "world-discovery-b-26": {
     "appReadingLevel": "B",
@@ -4848,12 +4850,12 @@
   },
   "world-discovery-e-27": {
     "appReadingLevel": "E",
-    "rationale": "A continuous material account connects short fibers, twisted long yarn, interlaced fabric and shaped sewn pieces while retaining the plant origin through scale changes. Past/present shifts, subordinate timing and a material-preservation synthesis support E. This is the one woven shirt, not a universal claim about all shirts.",
-    "reviewedAt": "2026-11-22",
+    "rationale": "A sustained account follows fibers through spinning, weaving, dyeing and sewing. The final magnification asks readers to recognize the starting material after several changes of scale.",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:708ce7c859ed53b6",
+    "reviewedTextFingerprint": "fnv1a64:9ff6e6e5774bdaa5",
     "dimensionObservations": {
-      "syntax": "10 pages, 177 words. Pages contain 15–20 words. The revised sentences preserve the book’s E reading demands.",
+      "syntax": "10 pages with 174 words in all and 13–20 words per page.",
       "vocabulary": "Current oral preparation covers fiber, yarn, seam. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
       "knowledge": "How do short cotton fibers become a woven shirt?",
       "progression": "Track material through separating, aligning, twisting, weaving, finishing, cutting and sewing.",
@@ -4880,9 +4882,9 @@
     "releaseStatus": "editorial-media-reviewed-reader-release-gates-separate",
     "editorialScorecard": {
       "authority": "docs/content/STORY_BIBLE_PART_1_WRITING.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-13",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:708ce7c859ed53b6",
+      "reviewedTextFingerprint": "fnv1a64:9ff6e6e5774bdaa5",
       "categories": {
         "character": {
           "score": 4,
@@ -4910,11 +4912,11 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json#world-discovery-e-27. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "A sustained account follows fibers through spinning, weaving, dyeing and sewing. The final magnification asks readers to recognize the starting material after several changes of scale."
         },
         "voice": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json#world-discovery-e-27. The revised lines were read in page order against the complete manuscript and written in ordinary U.S. English."
+          "evidence": "The roll of dyed cloth joins weaving to the cutting on page 7. Each stage now advances the process."
         },
         "delight": {
           "score": 3,
@@ -4926,11 +4928,11 @@
         },
         "illustration": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json#world-discovery-e-27. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/21-30-page-review-books.json#world-discovery-e-27. Reference, cover and 10 pages compared with the complete manuscript in sequence."
         },
         "audio": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/21-30-page-review-narration-review.json. Automated transcript and signal evidence, with earlier screening reused only for an exact match of clip, role, words and voice."
         }
       },
       "manuscriptSubtotal": 32,
@@ -4939,11 +4941,12 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-13/21-30-page-review-books.json",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-13/21-30-page-review-narration-review.json",
         "humanListeningObserved": false
       }
-    }
+    },
+    "reviewer": "Codex complete manuscript review with a second independent reading-level check"
   },
   "world-discovery-e-28": {
     "appReadingLevel": "E",
@@ -5047,12 +5050,12 @@
   },
   "world-discovery-e-29": {
     "appReadingLevel": "E",
-    "rationale": "Two explicit washdays retain the same shirt while comparing cleaning, rinsing and water-removal functions across changed tools. Temporal shifts and same-function/different-method synthesis support E, with no universal or moralized historical progression.",
-    "reviewedAt": "2026-11-22",
+    "rationale": "The reader returns to the first washday to match each action to a machine function. The damp shirt in both sequences supports the distinction between removing excess water and drying.",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:8e4a1cab7b3f458f",
+    "reviewedTextFingerprint": "fnv1a64:c56d5f7949ce9bef",
     "dimensionObservations": {
-      "syntax": "10 pages, 192 words. Pages contain 15–22 words. The revised sentences preserve the book’s E reading demands.",
+      "syntax": "10 pages with 191 words in all and 15–22 words per page.",
       "vocabulary": "Current oral preparation covers wringer, rinse, drum. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
       "knowledge": "Which jobs stay the same when washing tools change?",
       "progression": "Compare an illustrative washboard-and-hand-wringer demonstration with a later automatic wash of the same shirt.",
@@ -5079,13 +5082,13 @@
     "releaseStatus": "editorial-media-reviewed-reader-release-gates-separate",
     "editorialScorecard": {
       "authority": "docs/content/STORY_BIBLE_PART_1_WRITING.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-13",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:8e4a1cab7b3f458f",
+      "reviewedTextFingerprint": "fnv1a64:c56d5f7949ce9bef",
       "categories": {
         "character": {
           "score": 4,
-          "evidence": "The same yellow shirt with blue pocket links a specific museum washboard-and-wringer demonstration to a later automatic washday."
+          "evidence": "The yellow shirt with the blue pocket and the same adult carry both washing sequences."
         },
         "goal": {
           "score": 3,
@@ -5105,15 +5108,15 @@
         },
         "ending": {
           "score": 3,
-          "evidence": "Page nine supplies the central shared-jobs synthesis. The final availability qualification closes responsibly but lands more as a scope note than a strong final callback."
+          "evidence": "The final comparison pairs turning the handle with spinning the shirt. Page 9 has already explained drying."
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json#world-discovery-e-29. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "The reader returns to the first washday to match each action to a machine function. The damp shirt in both sequences supports the distinction between removing excess water and drying."
         },
         "voice": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json#world-discovery-e-29. The revised lines were read in page order against the complete manuscript and written in ordinary U.S. English."
+          "evidence": "The final comparison pairs turning the handle with spinning the shirt. Page 9 has already explained drying."
         },
         "delight": {
           "score": 3,
@@ -5125,11 +5128,11 @@
         },
         "illustration": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json#world-discovery-e-29. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/21-30-page-review-books.json#world-discovery-e-29. Reference, cover and 10 pages compared with the complete manuscript in sequence."
         },
         "audio": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/21-30-page-review-narration-review.json. Automated transcript and signal evidence, with earlier screening reused only for an exact match of clip, role, words and voice."
         }
       },
       "manuscriptSubtotal": 32,
@@ -5138,11 +5141,12 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-13/21-30-page-review-books.json",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-13/21-30-page-review-narration-review.json",
         "humanListeningObserved": false
       }
-    }
+    },
+    "reviewer": "Codex complete manuscript review with a second independent reading-level check"
   },
   "world-discovery-e-30": {
     "appReadingLevel": "E",

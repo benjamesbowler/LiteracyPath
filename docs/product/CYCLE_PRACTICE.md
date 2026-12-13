@@ -169,6 +169,12 @@ Sample version 2 can vary the spoken picture and taught distractors when
 both directions of a case pair have already appeared. Matching the original
 letter again keeps its semantic key and is still reported as a repeat. The
 earlier version retains its original examples and distractors on resume.
+Version 3 keeps all older snapshots replayable. A repeated letter case can
+use a new spoken example when the practice pictures run out. A Cycle 2
+builder can use *sat* after *mat* with the same four tiles. The final /z/
+check can use *buzz* after *fizz*. The app names every picture in display
+order on that item so a child hears the intended word for the bee.
+Neither change adds a word to the practice deck or the assigned word list.
 Earlier checks without a snapshot keep their original order. A newer or
 unreadable snapshot is held for recovery. The on-screen teacher view
 separates scored items using words from practice from another word with

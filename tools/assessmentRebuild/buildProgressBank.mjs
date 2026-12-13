@@ -8,7 +8,7 @@ import readingDetails from './authoring/progress/readingDetails.mjs';
 import listeningDetails from './authoring/progress/listeningDetails.mjs';
 import { PROGRESS_TRACKS } from './authoring/progress/tracks.mjs';
 import { optionalProgressInstructionAudioPath, optionalProgressWordAudioPath } from './authoring/progress/optionalAudioBindings.mjs';
-import { getLedaProductionAudioPath, getLedaWordAudioPath } from '../../src/data/ledaProductionAudio.js';
+import { getLedaProductionAudioPath, getPublishedAssessmentWordPath } from '../../src/data/ledaProductionAudio.js';
 import { RATIONALE_CODES, skeleton, shingles, jaccard, loadLexicon, mediaDecisionContractIssues } from './lib.mjs';
 import { questions as publishedSentences } from '../../src/data/v3/banks/sentence_comprehension.v3.generated.js';
 import { questions as publishedDetails } from '../../src/data/v3/banks/key_details.v3.generated.js';
@@ -18,7 +18,7 @@ export const PROGRESS_BANK_PATH = path.join(ROOT, 'src/content/assessments/v3/pr
 const normalize = value => String(value || '').toLowerCase().replace(/[’]/g, "'").replace(/\s+/g, ' ').trim();
 const digest = value => createHash('sha256').update(value).digest('hex');
 const exists = value => Boolean(value) && value.startsWith('/') && !value.includes('..') && fs.existsSync(path.join(ROOT, 'public', value.slice(1)));
-const approvedWordRecording = text => ({ text, path: getLedaWordAudioPath(text), required: true, provenance: 'existing_approved_leda_word_recording' });
+const approvedWordRecording = text => ({ text, path: getPublishedAssessmentWordPath(text), required: true, provenance: 'existing_approved_leda_word_recording' });
 
 export function expandProgressItems(sources = [...wordContrasts, ...wordMeaning, ...listeningDetails, ...readingDetails]) {
   return sources.map((source, index) => {
@@ -99,7 +99,7 @@ export function validateProgressBank(items) {
     for (const source of item.media?.requiredSources || []) {
       if (!exists(source.path) || !source.text) fail(item, `Missing exact approved required ${source.role} recording: ${source.text}`);
       if (exists(source.path) && fs.statSync(path.join(ROOT, "public", source.path.replace(/^\//, ""))).size > 350 * 1024) fail(item, `Required ${source.role} recording exceeds the 350KB media budget: ${source.path}`);
-      const expected = source.role === 'passage' ? getLedaProductionAudioPath(source.text, ['assessment_passage']) : getLedaWordAudioPath(source.text);
+      const expected = source.role === 'passage' ? getLedaProductionAudioPath(source.text, ['assessment_passage']) : getPublishedAssessmentWordPath(source.text);
       if (!expected || source.path !== expected) fail(item, `Required recording does not match its authored ${source.role} text`);
     }
     if (item.targetWord && item.audio?.target?.text !== item.targetWord) fail(item, 'Target replay must contain only the authored target');

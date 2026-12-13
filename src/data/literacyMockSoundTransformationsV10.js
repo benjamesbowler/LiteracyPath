@@ -1,4 +1,4 @@
-import { getLedaInstructionAudioPath, getLedaWordAudioPath } from './ledaProductionAudio.js';
+import { getLedaInstructionAudioPath, getPublishedAssessmentWordPath } from './ledaProductionAudio.js';
 
 export const LITERACY_MOCK_SOUND_TRANSFORMATIONS_V10_SOURCE = 'src/data/literacyMockSoundTransformationsV10.js';
 // Literal broad English phonemes, stress omitted; checked against the primary
@@ -203,7 +203,7 @@ export function buildLiteracyMockSoundTransformationsV10(base) {
   }
   const cue = (role, text, choiceId) => ({ role, text, required: true,
     path: role === 'instruction' ? getLedaInstructionAudioPath(text) || recordings.get(`instruction:${text}`) || null
-      : getLedaWordAudioPath(text) || recordings.get(`word:${text}`) || null,
+      : getPublishedAssessmentWordPath(text) || recordings.get(`word:${text}`) || null,
     ...(choiceId ? { choiceId, value: text } : {}),
   });
   return LITERACY_MOCK_V10_SOUND_ROWS.map(row => {

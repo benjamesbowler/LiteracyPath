@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-13",
+  "books": [
+    {
+      "bookId": "world-discovery-d-10",
+      "reviewedAt": "2026-12-13",
+      "method": "codex-full-manuscript-and-complete-image-sequence-inspection",
+      "textFingerprint": "fnv1a64:c0b8aba95afecd4b",
+      "sourceBookSha256": "6660ae58020ba8ffc77cba2444f15c5e98da398a19eddee5e4d53d7a6de0e30d",
+      "fullTextPrepAndDiscussionReviewed": true,
+      "allReferencesCoversAndPagesReviewed": true,
+      "changes": [
+        {
+          "pageNumber": 9,
+          "reason": "A lit stone gives the question a visible subject. The answer on page 10 follows the storage sequence on pages 2–6."
+        }
+      ],
+      "narrationTextChanged": true,
+      "discussionChanged": false,
+      "descriptionPages": [
+        9
+      ],
+      "appReadingLevel": "D",
+      "levelEvidence": "The time shift to daytime on page 2 and the return to night make readers link the panel, battery and bulb across several steps. The lit stone and cutaways keep each step concrete.",
+      "assets": [
+        {
+          "slot": "reference",
+          "path": "source-art/world-discovery/d-10-reference.webp",
+          "sha256": "ddac2bfbfe45fce3799e5d6dd0d1c576fd0419a11802251809297c67a69e46b0"
+        },
+        {
+          "slot": "cover",
+          "path": "public/guided-reading/world-discovery/d-10/cover.webp",
+          "sha256": "38adc45f4c109e0cc5447b7232c9f22fa68d67e240a40433ebffee5a8447677c"
+        },
+        {
+          "slot": "page-01",
+          "path": "public/guided-reading/world-discovery/d-10/page-01.webp",
+          "sha256": "a2c0cca470279f3cb1fd0a13d1bd3be46896b6d84cdbfff1a33252ea14f7564a"
+        },
+        {
+          "slot": "page-02",
+          "path": "public/guided-reading/world-discovery/d-10/page-02.webp",
+          "sha256": "92ecf8f0198c4793ff2502d5e910a9213e35c5fcaa24fa62de9eecfc1e8f75d4"
+        },
+        {
+          "slot": "page-03",
+          "path": "public/guided-reading/world-discovery/d-10/page-03.webp",
+          "sha256": "0d5f7e08bf544884a88b21004d575703a0704b2bf97f8e0323fcf5db8e59b419"
+        },
+        {
+          "slot": "page-04",
+          "path": "public/guided-reading/world-discovery/d-10/page-04.webp",
+          "sha256": "8cc10aa2f0494894393f94ad8f165f6df4c2a8d7b1c970929653ee0a7e08e261"
+        },
+        {
+          "slot": "page-05",
+          "path": "public/guided-reading/world-discovery/d-10/page-05.webp",
+          "sha256": "425e0b2c6576735eda0859829e2eac9a2965f0cf7550b07544ce5a8e448c7d5f"
+        },
+        {
+          "slot": "page-06",
+          "path": "public/guided-reading/world-discovery/d-10/page-06.webp",
+          "sha256": "d1492f28fbf3dd48f334d13050f33410c268ed3c4a2f77690c241827149b6682"
+        },
+        {
+          "slot": "page-07",
+          "path": "public/guided-reading/world-discovery/d-10/page-07.webp",
+          "sha256": "102e88210e879aacd2b719f13104226891c70a50791e5cf6a29caea2dda0e042"
+        },
+        {
+          "slot": "page-08",
+          "path": "public/guided-reading/world-discovery/d-10/page-08.webp",
+          "sha256": "81ff14d5e3b8bc226a0552f6fad40caebc5827e0ecfc32d144cad018f33a4e6f"
+        },
+        {
+          "slot": "page-09",
+          "path": "public/guided-reading/world-discovery/d-10/page-09.webp",
+          "sha256": "1c364d7090c5e6679531815c32b5c3bd3f4f6d6410974ce47d028946bacb62fa"
+        },
+        {
+          "slot": "page-10",
+          "path": "public/guided-reading/world-discovery/d-10/page-10.webp",
+          "sha256": "18946fb5cfe6dac6d0d981b2ee452f766c8f5d76ce694648e0c223a78f7a718d"
+        }
+      ],
+      "openFindings": []
+    },
+    {
+      "bookId": "world-discovery-e-06",
+      "reviewedAt": "2026-12-13",
+      "method": "codex-full-manuscript-and-complete-image-sequence-inspection",
+      "textFingerprint": "fnv1a64:9f7fd88263d0353a",
+      "sourceBookSha256": "dfc57ef326b9958175e09a7f1435a41a1c0b9ee83c0ecb51fa04076c1b5535f2",
+      "fullTextPrepAndDiscussionReviewed": true,
+      "allReferencesCoversAndPagesReviewed": true,
+      "changes": [
+        {
+          "pageNumber": 10,
+          "reason": "The discussion separates a lunar eclipse from the normal cycle of phases."
+        }
+      ],
+      "narrationTextChanged": false,
+      "discussionChanged": true,
+      "descriptionPages": [],
+      "appReadingLevel": "E",
+      "levelEvidence": "Readers switch between the view from Earth and a view from space, then use both to explain a month of changing phases. The diagrams support the distinction between a whole Moon and its visible sunlit part.",
+      "assets": [
+        {
+          "slot": "reference",
+          "path": "source-art/world-discovery/e-06-reference.webp",
+          "sha256": "411a8bb0981665d4c2e130cdd5e59b4fe7338e7dbd8ca31bf2d7627d68cc88b6"
+        },
+        {
+          "slot": "cover",
+          "path": "public/guided-reading/world-discovery/e-06/cover.webp",
+          "sha256": "7bad308914497b265b2d6a6a4875524f05feedaaadb8d7c9c5cb097b836b8db2"
+        },
+        {
+          "slot": "page-01",
+          "path": "public/guided-reading/world-discovery/e-06/page-01.webp",
+          "sha256": "c9c3e3606618ab32062c2daac355b0e22447747da4ba2a8f6b7294aa1627edc6"
+        },
+        {
+          "slot": "page-02",
+          "path": "public/guided-reading/world-discovery/e-06/page-02.webp",
+          "sha256": "3a34c07ba6e9999c517143a8281afc395476c5e63834b88968abf9af1664f07f"
+        },
+        {
+          "slot": "page-03",
+          "path": "public/guided-reading/world-discovery/e-06/page-03.webp",
+          "sha256": "4e456cc99138a3893d53dc9ba008602abee6c9b62f7e2cc9cacf34f605d86876"
+        },
+        {
+          "slot": "page-04",
+          "path": "public/guided-reading/world-discovery/e-06/page-04.webp",
+          "sha256": "6711446e5a170779b16bda979d3fce7a43b61d82c717996b15feded0ec64459c"
+        },
+        {
+          "slot": "page-05",
+          "path": "public/guided-reading/world-discovery/e-06/page-05.webp",
+          "sha256": "3e8f9223eac8600526a6d4dfa5580742333cae4c638f1799ba0a454aea3f9f98"
+        },
+        {
+          "slot": "page-06",
+          "path": "public/guided-reading/world-discovery/e-06/page-06.webp",
+          "sha256": "5d9c61cf069eca2674e6487ee828d476ef89f5fcae924ecfc7f938e4bfbc8e92"
+        },
+        {
+          "slot": "page-07",
+          "path": "public/guided-reading/world-discovery/e-06/page-07.webp",
+          "sha256": "43da17305b99c27e5c56f8da18f1186f547de6367bf505bc06e780b448b39589"
+        },
+        {
+          "slot": "page-08",
+          "path": "public/guided-reading/world-discovery/e-06/page-08.webp",
+          "sha256": "5c065b46dde5e2b4811ed05b2d301729b0816bf344d5f59cad3c1a20ba87eefe"
+        },
+        {
+          "slot": "page-09",
+          "path": "public/guided-reading/world-discovery/e-06/page-09.webp",
+          "sha256": "09cb8c3dbc80df649314c95b8f09f1f100232fa9a1c57a4240e81e38b66aa785"
+        },
+        {
+          "slot": "page-10",
+          "path": "public/guided-reading/world-discovery/e-06/page-10.webp",
+          "sha256": "2e1d0bad378ac48d95ba1d2d5f808c17fe9b8df8d7448cff00ba8d8594050f7d"
+        }
+      ],
+      "openFindings": []
+    },
+    {
+      "bookId": "world-discovery-e-10",
+      "reviewedAt": "2026-12-13",
+      "method": "codex-full-manuscript-and-complete-image-sequence-inspection",
+      "textFingerprint": "fnv1a64:9462a46d9a63135d",
+      "sourceBookSha256": "2b06de7cfe72aae337d7b31aca9407a4d12abed23c20e183be31ca0b38408f01",
+      "fullTextPrepAndDiscussionReviewed": true,
+      "allReferencesCoversAndPagesReviewed": true,
+      "changes": [
+        {
+          "pageNumber": 10,
+          "reason": "Zoe invites a second check under the straw. Page 9 already shows why the can stays by the gate."
+        }
+      ],
+      "narrationTextChanged": true,
+      "discussionChanged": true,
+      "descriptionPages": [
+        10
+      ],
+      "appReadingLevel": "E",
+      "levelEvidence": "The reader uses evidence from several mornings to decide when plants need water. The roots and straw give visible support for the less visible effects of evaporation and hidden moisture.",
+      "assets": [
+        {
+          "slot": "reference",
+          "path": "source-art/world-discovery/e-10-reference.webp",
+          "sha256": "244b30e48df0525e9bb02a6b20a4ac8d9c033b2eb931b30d0c88d1e42bca1b1e"
+        },
+        {
+          "slot": "cover",
+          "path": "public/guided-reading/world-discovery/e-10/cover.webp",
+          "sha256": "5d7d7939d85301fdf7c6651d2a49030851b68d74c30d4228d50c1eea7f797794"
+        },
+        {
+          "slot": "page-01",
+          "path": "public/guided-reading/world-discovery/e-10/page-01.webp",
+          "sha256": "08830de043dd1d2ab5c53b1d8136a2773fdc49a252597d717a17b7533cbb1fa6"
+        },
+        {
+          "slot": "page-02",
+          "path": "public/guided-reading/world-discovery/e-10/page-02.webp",
+          "sha256": "7f9eccf7fd1e6dcf16b1944f467fda603a0d467501e8a76e643cfcfba2483c92"
+        },
+        {
+          "slot": "page-03",
+          "path": "public/guided-reading/world-discovery/e-10/page-03.webp",
+          "sha256": "7ba0a5ea2966b23836c2f7b21647d37e01fe732bf1563904f5ae885d99bdffb9"
+        },
+        {
+          "slot": "page-04",
+          "path": "public/guided-reading/world-discovery/e-10/page-04.webp",
+          "sha256": "8d0e1232c2834112235677a1555a548ee877bf0a910d993bdd2bb77a09baf259"
+        },
+        {
+          "slot": "page-05",
+          "path": "public/guided-reading/world-discovery/e-10/page-05.webp",
+          "sha256": "87712f8c1ab6f81c1326a7e4f7ed54611fb7f52010656ef78265581bb6d42af6"
+        },
+        {
+          "slot": "page-06",
+          "path": "public/guided-reading/world-discovery/e-10/page-06.webp",
+          "sha256": "bd25c71aa2519b4d8e256a5180679be91d6e60fd9d55dcc3682cc8c2805e1e20"
+        },
+        {
+          "slot": "page-07",
+          "path": "public/guided-reading/world-discovery/e-10/page-07.webp",
+          "sha256": "fce29b7a083683ab4ae567408bccd81374f6e3c5f62f72b4931787d307012173"
+        },
+        {
+          "slot": "page-08",
+          "path": "public/guided-reading/world-discovery/e-10/page-08.webp",
+          "sha256": "8c3f565cdd688790cc41cd999b04e4da9d02d9cf408a23b5589e2b8309511aef"
+        },
+        {
+          "slot": "page-09",
+          "path": "public/guided-reading/world-discovery/e-10/page-09.webp",
+          "sha256": "8936f1a7ce11f0e1890f1796a8cda6fedab33f841808bf90f41ef4d251f44958"
+        },
+        {
+          "slot": "page-10",
+          "path": "public/guided-reading/world-discovery/e-10/page-10.webp",
+          "sha256": "ca0f21fada269c4721745095ac878a55d6f51a4bd05fd8efc6b67b2559c9318c"
+        }
+      ],
+      "openFindings": []
+    }
+  ]
+}

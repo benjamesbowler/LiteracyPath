@@ -1567,11 +1567,11 @@
       },
       {
         "pageNumber": 9,
-        "text": "People make the lamp and battery from materials such as metal and plastic. Switching the lamp off saves stored energy.",
-        "imageBrief": "Same intact solar lamp illuminates only the stepping stone and path edge while the rest of the garden remains dark. Exact continuity: No claim zero environmental impact; light directed downward, not into sky.",
-        "imageAlt": "Same intact solar lamp illuminates only the stepping stone and path edge while the rest of the garden remains dark.",
-        "pageDescription": "Same intact solar lamp illuminates only the stepping stone and path edge while the rest of the garden remains dark.",
-        "state": "No claim zero environmental impact; light directed downward, not into sky.",
+        "text": "That night, the lamp lights up the first stone on the path. Where did the light get its energy?",
+        "imageBrief": "The garden lamp lights the first stepping stone. The rest of the path is dark. The black lamp shines down on the path after dark. Its enclosed battery supplies the energy.",
+        "imageAlt": "The garden lamp lights the first stepping stone. The rest of the path is dark.",
+        "pageDescription": "The garden lamp lights the first stepping stone. The rest of the path is dark.",
+        "state": "The black lamp shines down on the path after dark. Its enclosed battery supplies the energy.",
         "embeddedImageText": ""
       },
       {

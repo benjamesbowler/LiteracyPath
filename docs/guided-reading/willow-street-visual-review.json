@@ -2940,8 +2940,8 @@
       "assetType": "reading-page",
       "pageNumber": 2,
       "path": "/guided-reading/willow-street/nanis-chapati-lunch/page-02.webp",
-      "displayedText": "Maya stacks them inside the round steel tin.",
-      "textSha256": "a0f476ed06f3a6929833913bb7c9103ed70371c8799cf05ce5bd6da2f6d1a107",
+      "displayedText": "Maya stacks the chapatis inside the round steel tin.",
+      "textSha256": "3b3ba618daba12f00f385fd192fe864fa949c5166d7db86f86d9bf7fdf99b97d",
       "visualBriefSha256": "738c63890944d0c0f2bc0424c2cce9c452f5b6cd340d1deb56f1394d53c9422f",
       "imageSha256": "289123a64f2cf5991905e720547dc752eb0cd8b273c8778d020a77b0f8ca0a6b",
       "visualTreatment": "willow-street-illustrated",
@@ -3315,8 +3315,8 @@
       "assetType": "reading-page",
       "pageNumber": 8,
       "path": "/guided-reading/willow-street/the-garden-gate/page-08.webp",
-      "displayedText": "They carry the watering can into the garden.",
-      "textSha256": "7bf75ce99294914321117fcd3b566827abfb6d22c2a2db1dffaa1935ee821ada",
+      "displayedText": "Together they carry the watering can through the gate.",
+      "textSha256": "9c3fcfe96940b9790bca898e5dab88ccf84de99347268cb79a6c8f569582dd04",
       "visualBriefSha256": "8b8b57b5f104afc305e0f0cffd36e8d1d56899d7df1ed5ac8fe5df533d87641b",
       "imageSha256": "697fdfcdcf70d9ab582c88429c3c2248227a186748405ac90d4c9f74ebe212ba",
       "visualTreatment": "willow-street-illustrated",
@@ -3479,18 +3479,18 @@
       "displayedText": "Leo remembers the bench. They ask the librarian.",
       "textSha256": "bcc4905ea20b4f4459d5491998232818d7a7703ba23bfa61ec0421f471ba0dc0",
       "visualBriefSha256": "6343693641559dbc8aeee9c61fa3caa08d3de885e825f1e9de8d2513954083db",
-      "imageSha256": "4a20764b0c141f2a1d53fea7f28761b749cca50b975249c08dbcc754ae40d3f9",
+      "imageSha256": "9fbadd0474c04d8192a145eb330e905e4199cd195e3d0624b61eec0d1dde26ad",
       "visualTreatment": "willow-street-illustrated",
       "provenance": "self-created",
       "reviewer": "Codex direct original-detail visual review",
-      "reviewedAt": "2026-10-30T05:11:12Z",
+      "reviewedAt": "2026-12-13",
       "viewport": {
-        "width": 1365,
-        "height": 768,
+        "width": 1672,
+        "height": 941,
         "detail": "original"
       },
       "disposition": "approved",
-      "notes": "All9saved WebPs inspected native and ordered390: Zoe blue tote remains empty during search; one dry brown leaf cues Leo remembering oak bench, librarian visibly hears request on6 and returns ONE plainGREEN book7, Zoe closes sameBLUE tote with bookINSIDE8. Library keeps roundoak table, singlegreenwindow cushion, archedbluewood doorway/picturemarkers; Zoe2puffs/coral and Leo stripes/navy/red and samegreycurled teal librarian remain coherent. All essential heads/limbs/bag handles/clues exceed8percent margin with quietcream footer.",
+      "notes": "The librarian’s short salt-and-pepper curls, cream shirt and teal cardigan match pp7–8. Leo points outside to the bench. Zoe still has the blue bag and the green book has yet to appear.",
       "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json"
     },
     {
@@ -4498,18 +4498,18 @@
       "displayedText": "The wheel squeaks when Zoe pushes the garden cart.",
       "textSha256": "44775c1c82f5d30264ddb96ce24531b6904a7929092252ef4cabba9706fd1a4a",
       "visualBriefSha256": "84216332ae66f5bea5f0371948d191e7d0ce6fd9bbdfd012975f2d7f95934b56",
-      "imageSha256": "c2c45a4eebc79745f081efdf01142e8ea63ee7bc85d6a95ad52c3f325997ef2d",
+      "imageSha256": "43a69f14655d79a0c2af13a3cd75e843e823370804b660329387c9c1fe5f6873",
       "visualTreatment": "willow-street-illustrated",
       "provenance": "self-created",
       "reviewer": "Codex direct original-detail visual review",
-      "reviewedAt": "2026-10-30T05:11:12Z",
+      "reviewedAt": "2026-12-13",
       "viewport": {
-        "width": 1365,
-        "height": 768,
+        "width": 1672,
+        "height": 941,
         "detail": "original"
       },
       "disposition": "approved",
-      "notes": "All9savedWebPs native and390sequence checked: same lowGREENflatbed4attachedblackwheels/greyhubs, singleGREENrearhandlepole/TgripLEFT, frontfacesRIGHT. Squeak remains frontLEFTnear-sidewheel1/3; Samir checkswithouttouchingaxle2; childrenvisiblyask SAMEolderteal/charcoalapron/khakigardener4; ADULTaloneoilsmetalaxle5 andturnsOUTERtireofSAMEnearfrontwheel6. Emptyquietcart7 then4seedlingtrays8. Zoe2puffs/coral/mint andSamirwavyhair/cobalt/charcoal,3railgate/greyroofshed/bluecan stay. Wholeessentialcast/cart/props safelyinset8percent andclearcreamreadingstrip.",
+      "notes": "Zoe pushes the flat cart. Samir looks at the marked front wheel and the gardener behind Zoe now matches the clean-shaven face and buttoned apron on pp2–3.",
       "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json"
     },
     {
@@ -4567,18 +4567,18 @@
       "displayedText": "They stop the cart and ask the gardener.",
       "textSha256": "79734ed4f160881ea777ee8d4f0a84123e88f46b50c097641c7cf8e892ebee28",
       "visualBriefSha256": "c1c70a00a7a410f223a5f0a294d302381422c826bce932a32a33302326fbaa5f",
-      "imageSha256": "7736c8a03b1664b700ac8326c299dabc8f0f13ca596edb9eae9d6a286bd5f32d",
+      "imageSha256": "ce9bfa254dacf51121c606e94ee1622b046adff962f0420be2df55c6996ec98f",
       "visualTreatment": "willow-street-illustrated",
       "provenance": "self-created",
       "reviewer": "Codex direct original-detail visual review",
-      "reviewedAt": "2026-10-30T05:11:12Z",
+      "reviewedAt": "2026-12-13",
       "viewport": {
-        "width": 1365,
-        "height": 768,
+        "width": 1672,
+        "height": 941,
         "detail": "original"
       },
       "disposition": "approved",
-      "notes": "All9savedWebPs native and390sequence checked: same lowGREENflatbed4attachedblackwheels/greyhubs, singleGREENrearhandlepole/TgripLEFT, frontfacesRIGHT. Squeak remains frontLEFTnear-sidewheel1/3; Samir checkswithouttouchingaxle2; childrenvisiblyask SAMEolderteal/charcoalapron/khakigardener4; ADULTaloneoilsmetalaxle5 andturnsOUTERtireofSAMEnearfrontwheel6. Emptyquietcart7 then4seedlingtrays8. Zoe2puffs/coral/mint andSamirwavyhair/cobalt/charcoal,3railgate/greyroofshed/bluecan stay. Wholeessentialcast/cart/props safelyinset8percent andclearcreamreadingstrip.",
+      "notes": "Both friends face the now consistent gardener and ask for help across the same low, flat, four-wheeled cart. No raised box rim or load appears.",
       "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json"
     },
     {
@@ -4590,18 +4590,18 @@
       "displayedText": "The gardener drips oil onto the wheel’s axle.",
       "textSha256": "4ff2954ce55b979384de8f5d2fe092446000a3f80c839f1e511f5ed931428d03",
       "visualBriefSha256": "bcea2445a6ca5d2d8a0b4ad83141b781848f181bd0ba1822298661bf5cd59576",
-      "imageSha256": "b35af54ed15bb6a4568f5f61bcd6c678138111564854daa2fa395c0410e13864",
+      "imageSha256": "1dd02298119ed4ac963b5cdc2d79a9ebdf4377296bff1f8fed611d66e4cfcd07",
       "visualTreatment": "willow-street-illustrated",
       "provenance": "self-created",
       "reviewer": "Codex direct original-detail visual review",
-      "reviewedAt": "2026-10-30T05:11:12Z",
+      "reviewedAt": "2026-12-13",
       "viewport": {
-        "width": 1365,
-        "height": 768,
+        "width": 1672,
+        "height": 941,
         "detail": "original"
       },
       "disposition": "approved",
-      "notes": "All9savedWebPs native and390sequence checked: same lowGREENflatbed4attachedblackwheels/greyhubs, singleGREENrearhandlepole/TgripLEFT, frontfacesRIGHT. Squeak remains frontLEFTnear-sidewheel1/3; Samir checkswithouttouchingaxle2; childrenvisiblyask SAMEolderteal/charcoalapron/khakigardener4; ADULTaloneoilsmetalaxle5 andturnsOUTERtireofSAMEnearfrontwheel6. Emptyquietcart7 then4seedlingtrays8. Zoe2puffs/coral/mint andSamirwavyhair/cobalt/charcoal,3railgate/greyroofshed/bluecan stay. Wholeessentialcast/cart/props safelyinset8percent andclearcreamreadingstrip.",
+      "notes": "The gardener steadies the flat four-wheeled cart while touching the red oil can’s spout to the center of the front wheel. No stray drip. The children stand aside. The T handle remains attached.",
       "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json"
     },
     {
@@ -4613,18 +4613,18 @@
       "displayedText": "The gardener turns the wheel several times.",
       "textSha256": "d5155404c2bbd6d9ab2b5749b6e013407d9a071e6c3e9823c32d13e7724be91f",
       "visualBriefSha256": "ab0a9164c67ef565ecaf9c7319aff2b7b8c109bab358d78fd86b1703effd447b",
-      "imageSha256": "89106088cbf201b7604eced444ae3787d1ffed92eba9ccdd70fd96d59343efe2",
+      "imageSha256": "6cd8aa6113d0d7c61fd1446dd767b6f8d4d0eb9610961c0ab640885b9f20b9d1",
       "visualTreatment": "willow-street-illustrated",
       "provenance": "self-created",
       "reviewer": "Codex direct original-detail visual review",
-      "reviewedAt": "2026-10-30T05:11:12Z",
+      "reviewedAt": "2026-12-13",
       "viewport": {
-        "width": 1365,
-        "height": 768,
+        "width": 1672,
+        "height": 941,
         "detail": "original"
       },
       "disposition": "approved",
-      "notes": "All9savedWebPs native and390sequence checked: same lowGREENflatbed4attachedblackwheels/greyhubs, singleGREENrearhandlepole/TgripLEFT, frontfacesRIGHT. Squeak remains frontLEFTnear-sidewheel1/3; Samir checkswithouttouchingaxle2; childrenvisiblyask SAMEolderteal/charcoalapron/khakigardener4; ADULTaloneoilsmetalaxle5 andturnsOUTERtireofSAMEnearfrontwheel6. Emptyquietcart7 then4seedlingtrays8. Zoe2puffs/coral/mint andSamirwavyhair/cobalt/charcoal,3railgate/greyroofshed/bluecan stay. Wholeessentialcast/cart/props safelyinset8percent andclearcreamreadingstrip.",
+      "notes": "The gardener now lifts the near end of the cart from beneath while turning a front wheel that is clear of the ground. Both children watch from the opposite side and the red oil can sits beside him.",
       "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json"
     },
     {
@@ -4636,18 +4636,18 @@
       "displayedText": "The wheel rolls quietly along the path.",
       "textSha256": "4f95dcf08999081813c9704c501eb7fe90553a9e7f946acc7958737b3599e226",
       "visualBriefSha256": "c0e0d1c90784983c0ab9b6078c2c1ec43c166025158cd226a08ff10696e197da",
-      "imageSha256": "c1089cb4647a4134abf6136d16505927e03f220180b98769b95915ef399a1e88",
+      "imageSha256": "8a98bb05f4b78cb615a715bfd8dfb9bafdc7c10cad8f85ffff32637054f12272",
       "visualTreatment": "willow-street-illustrated",
       "provenance": "self-created",
       "reviewer": "Codex direct original-detail visual review",
-      "reviewedAt": "2026-10-30T05:11:12Z",
+      "reviewedAt": "2026-12-13",
       "viewport": {
-        "width": 1365,
-        "height": 768,
+        "width": 1672,
+        "height": 941,
         "detail": "original"
       },
       "disposition": "approved",
-      "notes": "All9savedWebPs native and390sequence checked: same lowGREENflatbed4attachedblackwheels/greyhubs, singleGREENrearhandlepole/TgripLEFT, frontfacesRIGHT. Squeak remains frontLEFTnear-sidewheel1/3; Samir checkswithouttouchingaxle2; childrenvisiblyask SAMEolderteal/charcoalapron/khakigardener4; ADULTaloneoilsmetalaxle5 andturnsOUTERtireofSAMEnearfrontwheel6. Emptyquietcart7 then4seedlingtrays8. Zoe2puffs/coral/mint andSamirwavyhair/cobalt/charcoal,3railgate/greyroofshed/bluecan stay. Wholeessentialcast/cart/props safelyinset8percent andclearcreamreadingstrip.",
+      "notes": "The shared green handle now joins the cart with a visible hinge. Children push the empty four-wheeled cart while the clean-shaven gardener in his buttoned apron watches.",
       "sourceManifest": "docs/guided-reading/willow-street-illustrated-media-manifest.json"
     },
     {
@@ -5189,5 +5189,9 @@
       }
     ],
     "imageRepairEvidence": "source-art/guided-reading-remediation/2026-12-12/sequence-repairs.json"
+  },
+  "editorialRefresh20261213": {
+    "reviewedAt": "2026-12-13",
+    "method": "Reread all Willow Street sequences with their illustrations. Updated The Garden Gate (page 8) and Nani’s Chapati Lunch (page 2) to name the carrying and stacking children see on the page. Unchanged image bytes retain the prior original-size review."
   }
 }

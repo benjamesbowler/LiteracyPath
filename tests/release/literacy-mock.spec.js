@@ -276,6 +276,7 @@ test('V18 practice recovers, teaches real spelling controls and keeps its five a
   for (const [index, example] of tutorials.entries()) {
     await expect(page.locator('[data-child-progress]')).toHaveText(`Button practice ${index + 1} of 5`);
     if (example.format === 'build_word') {
+      expect(example.alphabetSpelling).toBe(true);
       const input = page.getByRole('textbox', { name:'Your spelling' });
       const keys = page.getByRole('group', { name:'Alphabet' });
       await expect(keys.getByRole('button')).toHaveCount(26);
@@ -1576,4 +1577,44 @@ for (const version of ['v14', 'v16', 'v17', 'v18']) test(`${version} timed pupil
   const final=(await server(page)).run;
   expect(final.plan.itemIds[4]).toBe(teacher.rounds[4].id);
   expect(final.responses.map(row=>row.isCorrect)).toEqual([true,true,false,true]);
+});
+
+test('a timed V18 pupil can resume with only the original plan and receive a fresh task at the required demand', async ({page}) => {
+  test.setTimeout(120000);
+  const { loadLiteracyMockRuntimeBank } = await import('../../src/data/literacyMockRuntimeBank.js');
+  const { createWholeClassMockSession, submitWholeClassMockAnswer } = await import('../../src/components/teacher/wholeClassPracticeModel.js');
+  const { fillMockQuestion } = await import('./support/mockAnswer.js');
+  const contentVersion = 'literacy-mock-v18';
+  const bank = await loadLiteracyMockRuntimeBank({contentVersion, mixed:true});
+  const teacher = createWholeClassMockSession(bank, {
+    sessionId:'mock-session', studentId:'student-a', itemCount:15, routingPolicy:'continuous-v1'
+  });
+  const poolKey = 'lp-mock-pool:student-a:mock-session';
+  await simulatedAudio(page);
+  await open(page, '&version=literacy-mock-v18&policy=continuous-v1&timed=1&count=15');
+  const question = number => page.getByRole('region',{name:'Question '+number,exact:true});
+  await expect(question(1)).toBeVisible({timeout:45000});
+  const before = (await server(page)).run;
+  await page.evaluate(([key, ids]) => localStorage.setItem(key, JSON.stringify(ids)), [poolKey, before.plan.itemIds]);
+  await page.reload();
+  await expect(question(1)).toBeVisible({timeout:45000});
+  const first = teacher.rounds[0];
+  expect((await server(page)).run.plan.itemIds[0]).toBe(first.id);
+  const selected = await fillMockQuestion(page, first, teacher.seed, true);
+  const expected = submitWholeClassMockAnswer(teacher, first, {questionId:first.id,selected,responseStatus:'answered'});
+  expect(before.plan.itemIds).not.toContain(expected.rounds[1].id);
+  await forwardAction(page).click();
+  await expect(question(2)).toBeVisible({timeout:30000});
+  const run = (await server(page)).run;
+  expect(run.responses.map(row => row.questionId)).toEqual([first.id]);
+  const next = teacher.byId.get(run.plan.itemIds[1]);
+  expect(next.domainId).toBe(expected.rounds[1].domainId);
+  expect(next.adaptiveAreaBand).toBe(expected.rounds[1].adaptiveAreaBand);
+  expect(before.plan.itemIds).not.toContain(next.id);
+  await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key)), poolKey)).toContain(next.id);
+  await page.reload();
+  await expect(question(2)).toBeVisible({timeout:45000});
+  const restored = (await server(page)).run;
+  expect(restored.plan.itemIds[1]).toBe(next.id);
+  expect(restored.responses).toEqual(run.responses);
 });

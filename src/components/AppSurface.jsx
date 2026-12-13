@@ -305,6 +305,7 @@ export function AppSurface({ surface }) {
   // until it does.
   const [soundMapSkillFilter, setSoundMapSkillFilter] = useState("");
 
+  const mockInProgress = studentFocus?.session?.resolved_config?.plan_kind === "mock";
   const refreshGuidedReadingReviews = useCallback(async () => {
     setGuidedReadingReviewState({ error: null, rows: [], status: "loading" });
     const { loadGuidedReadingBookReviews } = await import("../data/guidedReadingPublication.js");
@@ -348,11 +349,13 @@ export function AppSurface({ surface }) {
     // The list is only ever used by an admin reviewing books and by a signed-in
     // child's shelf, so those are the only two sessions that fetch it.
     if (!teacherId && !studentSession?.token) return undefined;
+    // The offline assessment has no book catalogue. Refresh it on exit.
+    if (mockInProgress) return undefined;
     const timer = window.setTimeout(() => {
       void refreshGuidedReadingReviews();
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [authReady, isAdmin, refreshGuidedReadingReviews, sessionMode, studentSession?.token, teacherId, trySession]);
+  }, [authReady, isAdmin, mockInProgress, refreshGuidedReadingReviews, sessionMode, studentSession?.token, teacherId, trySession]);
 
   // Missing review rows are accepted. A recorded quarantine removes the book.
   // A real service error still fails closed because the app cannot know which
@@ -1611,7 +1614,8 @@ export function AppSurface({ surface }) {
             studentName={studentName}
             progressScopeKey={childProgressScopeKey}
             quarantinedBookIds={quarantinedReadingBookIds}
-            taughtTargetKeys={Object.entries(mastery).filter(([,record])=>Number(record?.attempts||0)>0).map(([skillId])=>skillId)}
+            readingAnchorCycle={guidedReadingStudentProgress?.elPlacement?.anchorCycle}
+            confirmedTransferPlacement={selectedStudentEvidenceReady ? confirmedElPlacement : null}
             onOpenPhonicsLearn={() => {
               setStudentLearnIsland("letters");
               setStudentArcadeOpen(false);

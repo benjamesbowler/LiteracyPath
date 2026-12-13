@@ -1,3 +1,4 @@
+import { resolveLiteracyMockAudioPath } from '../data/literacyMockAudioDelivery.js';
 // Use speech energy over short active windows so that a pause in a passage
 // cannot turn up the gain. Apply one gain to every sample and channel so that
 // phoneme envelopes, stereo balance and the authored dynamics stay intact.
@@ -73,7 +74,7 @@ export function prepareMockAudio(cues, resolveMedia) {
       let bytes;
       if (retained) bytes = await retained.arrayBuffer();
       else {
-        const response = await fetch(resolveMedia ? resolveMedia(path) : path, { signal: controller.signal });
+        const response = await fetch(resolveLiteracyMockAudioPath(resolveMedia ? resolveMedia(path) : path), { signal: controller.signal });
         if (!response.ok) throw new Error(`Recording HTTP ${response.status}`);
         bytes = await response.arrayBuffer();
       }

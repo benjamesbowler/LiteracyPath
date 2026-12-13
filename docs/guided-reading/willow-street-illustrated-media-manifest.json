@@ -723,9 +723,9 @@
       "bookId": "willow-street-the-lost-library-book",
       "pageNumber": 6,
       "path": "/guided-reading/willow-street/the-lost-library-book/page-06.webp",
-      "sha256": "4a20764b0c141f2a1d53fea7f28761b749cca50b975249c08dbcc754ae40d3f9",
-      "width": 1365,
-      "height": 768,
+      "sha256": "9fbadd0474c04d8192a145eb330e905e4199cd195e3d0624b61eec0d1dde26ad",
+      "width": 1672,
+      "height": 941,
       "textSha256": "bcc4905ea20b4f4459d5491998232818d7a7703ba23bfa61ec0421f471ba0dc0",
       "briefSha256": "6343693641559dbc8aeee9c61fa3caa08d3de885e825f1e9de8d2513954083db",
       "visualTreatment": "willow-street-illustrated",
@@ -733,11 +733,11 @@
       "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
       "directReview": {
         "state": "approved-original-detail",
-        "reviewedSha256": "4a20764b0c141f2a1d53fea7f28761b749cca50b975249c08dbcc754ae40d3f9",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All9saved WebPs inspected native and ordered390: Zoe blue tote remains empty during search; one dry brown leaf cues Leo remembering oak bench, librarian visibly hears request on6 and returns ONE plainGREEN book7, Zoe closes sameBLUE tote with bookINSIDE8. Library keeps roundoak table, singlegreenwindow cushion, archedbluewood doorway/picturemarkers; Zoe2puffs/coral and Leo stripes/navy/red and samegreycurled teal librarian remain coherent. All essential heads/limbs/bag handles/clues exceed8percent margin with quietcream footer."
+        "reviewedSha256": "9fbadd0474c04d8192a145eb330e905e4199cd195e3d0624b61eec0d1dde26ad",
+        "reviewedAt": "2026-12-13",
+        "notes": "The librarian’s short salt-and-pepper curls, cream shirt and teal cardigan match pp7–8. Leo points outside to the bench. Zoe still has the blue bag and the green book has yet to appear."
       },
-      "sourceImageGenOutput": "exec-9fce606b-f8f3-4c8d-8135-501d6e66be2f.png",
+      "sourceImageGenOutput": "exec-17279482-5d1e-4702-88e5-ce42c6456cba.png",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -761,9 +761,9 @@
           }
         }
       },
-      "cacheVersion": "4a20764b0c14",
-      "sourceNativeSha256": "1eda1b9bce1a7d8e2e0bdf7165f99fd05a2c6383169588ad1b3512af5b08f038",
-      "productionPrompt": "Reframe this exact flat cartoon with a camera zoom OUT by 35 percent. All story action becomes smaller and centrally composed. Essential whole hair, heads, hands, feet, blue bag with ALL its handles, table and book clues must have generous 15 to 18 percent breathing room to image edges. Keep plain cream lower22% footer. Extend only simple clean flat library background to fill the new space. Correct the entrance: replace the incorrect pair of rectangular glass blue doors with ONE SINGLE ARCHED solid BLUE WOOD door, open within a red brick arched doorway. Through it, keep the oak bench under the plane tree outside. There is exactly ONE doorway, ONE door leaf, ONE librarian. Preserve the exact current story action, same cast and costumes, object count, colors, reading table shape and poses. Leo rust cream striped shirt navy trousers red sneakers; Zoe dark brown skin exactly TWO puff buns coral ties coral jacket mint shirt denim blue trousers cream trainers. Where present librarian deep brown skin short grey curls teal cardigan cream blouse grey trousers black flats. ONE blue library bag; ONE plain green book appears only where already present. ONE GREEN cushion. Round oak table and shelves with picture icons, plain book spines. No text, letters, texture, brush grain, fuzzy edges or gradients. Bold dark outlines, uniform solid flat fills, one hard edged cel shadow. Do not crop heads or any bag handle. "
+      "cacheVersion": "9fbadd0474c0",
+      "sourceNativeSha256": "0ee0c020ae7ce955cc5cf40b5384fe10fdf041806c411a6b5e3c5f1ed10ed9e3",
+      "productionPrompt": "Use case: precise-object-edit. LiteracyPath guided reader. Image 1 is the edit target. Other images are continuity references only. Return one full bleed wide landscape story illustration in the target aspect ratio. WILLOW STREET library book, page 6. Correct only the librarian on the RIGHT in the first image. She is the EXACT SAME character as the woman handing back the plain green book to Zoe in image 2 and the librarian from image 3. Match her dark charcoal salt-and-pepper tightly curled short hair, small gold stud earrings, deep brown skin, face shape, plain cream collarless shirt with small V notch in the neckline, teal cardigan open in front, gray trousers and dark flats. Keep her stance listening with hands clasped, leaning a little toward Zoe. Preserve all of image 1 otherwise. In particular keep Leo in his rust striped shirt pointing through the arched blue open door at the SINGLE OUTDOOR wooden bench under the tree, dry leaves on the path, Zoe in her coral jacket holding her blue bag. No green book yet. No change to furniture, expressions, hands or skin tones. Preserve the unprinted, plain warm cream rectangle occupying the BOTTOM QUARTER of the original image. The illustrated scene fills only the TOP THREE QUARTERS from edge to edge. Return the whole 16:9 image including the blank cream area. Preserve all other details. No text or letters, panel divisions, captions, watermarks, logos or borders. Bold, clean, clear 2D cartoon illustration with crisp continuous outlines, clear silhouettes, flat clean colors and a small number of smooth cel-shaded shapes. Keep the focal action readable at child-facing display size. Draw material details with simple outlined shapes and restrained flat marks. No painterly rendering, gouache, watercolor, brush daubs, patchy paint, visible brushwork, paper or canvas grain, embossed or impasto relief, pebbled surfaces, fuzzy edges or hyper-textured material rendering. Use neutral everyday settings and clothing with ordinary variation in skin tone and hair. No religious buildings, symbols or clothing, racial or ethnic caricatures or identity-themed costumes, or national, religious or political flags. Plain game-course pennants and checkered racing flags are allowed."
     },
     {
       "bookId": "willow-street-the-lost-library-book",
@@ -1860,9 +1860,9 @@
       "bookId": "willow-street-the-squeaky-wheel",
       "pageNumber": 1,
       "path": "/guided-reading/willow-street/the-squeaky-wheel/page-01.webp",
-      "sha256": "c2c45a4eebc79745f081efdf01142e8ea63ee7bc85d6a95ad52c3f325997ef2d",
-      "width": 1365,
-      "height": 768,
+      "sha256": "43a69f14655d79a0c2af13a3cd75e843e823370804b660329387c9c1fe5f6873",
+      "width": 1672,
+      "height": 941,
       "textSha256": "44775c1c82f5d30264ddb96ce24531b6904a7929092252ef4cabba9706fd1a4a",
       "briefSha256": "84216332ae66f5bea5f0371948d191e7d0ce6fd9bbdfd012975f2d7f95934b56",
       "visualTreatment": "willow-street-illustrated",
@@ -1870,14 +1870,14 @@
       "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
       "directReview": {
         "state": "approved-original-detail",
-        "reviewedSha256": "c2c45a4eebc79745f081efdf01142e8ea63ee7bc85d6a95ad52c3f325997ef2d",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All9savedWebPs native and390sequence checked: same lowGREENflatbed4attachedblackwheels/greyhubs, singleGREENrearhandlepole/TgripLEFT, frontfacesRIGHT. Squeak remains frontLEFTnear-sidewheel1/3; Samir checkswithouttouchingaxle2; childrenvisiblyask SAMEolderteal/charcoalapron/khakigardener4; ADULTaloneoilsmetalaxle5 andturnsOUTERtireofSAMEnearfrontwheel6. Emptyquietcart7 then4seedlingtrays8. Zoe2puffs/coral/mint andSamirwavyhair/cobalt/charcoal,3railgate/greyroofshed/bluecan stay. Wholeessentialcast/cart/props safelyinset8percent andclearcreamreadingstrip."
+        "reviewedSha256": "43a69f14655d79a0c2af13a3cd75e843e823370804b660329387c9c1fe5f6873",
+        "reviewedAt": "2026-12-13",
+        "notes": "Zoe pushes the flat cart. Samir looks at the marked front wheel and the gardener behind Zoe now matches the clean-shaven face and buttoned apron on pp2–3."
       },
-      "sourceImageGenOutput": "exec-956b561d-a058-4ca1-8397-63c72c2c5e23.png",
-      "cacheVersion": "c2c45a4eebc7",
-      "sourceNativeSha256": "38922e5a27e76c611fc01765221f452b16ff8cb17338f83d71135be491bd045f",
-      "productionPrompt": "Edit reference2 only to replace U handle with reference1 cart handle: The cart's handle is ONE straight GREEN POLE ending in a horizontal BLACK T-BAR, attached at LEFT rear. Exactlyonepole, notUshaped, nottwo rails or triangularloop. Fourblackrubberwheels greyhubs, sameLOWGREENflatbed. Zoe'shands safelyholdblackTbar. Sameemptycart rightwardrollandfrontLEFTNEAR-RIGHTwheelsqueak. Camera zoomOUT20% so adult'sentirehairatleast12%belowtop. Preservekids/adultposesandscene. Keep uniform solid flat fills and crisp dark outlines, no fine texture/grain/softshading. Keep lower22%quietcream readingstrip. Preserve all story action, cast colors and counts except the exact correction requested. "
+      "sourceImageGenOutput": "exec-d40ec789-a797-461b-89f6-c39599c0664f.png",
+      "cacheVersion": "43a69f14655d",
+      "sourceNativeSha256": "84ac2a74e5b5bc56c402c38e613e311dbe245a99e57acc025576b075d6c1e683",
+      "productionPrompt": "Use case: precise-object-edit. LiteracyPath guided reader. Image 1 is the edit target. Other images are continuity references only. Return one full bleed wide landscape story illustration in the target aspect ratio. Willow Street readers, THE SQUEAKY WHEEL page 1. Keep the exact scene of image 1 with this continuity correction. Replace the male gardener with exactly the same friendly adult man as images 2 and 3, the same youthful rounded features, closely cropped charcoal-gray curls, medium brown skin, clean-shaven with no moustache, bright teal shirt with sleeves rolled to elbows, dark gray apron with two small brass buttons at the straps, tan trousers and brown shoes. Preserve his exact action, expression and body position from image 1. In this scene Zoe alone pushes the empty green cart to the right, Samir walks alongside looking at its front wheel. The gardener walks behind Zoe on the LEFT. Keep two little white curved sound marks by the near front wheel. Do not show the seedlings yet. No facial hair. Match the connected green T-shaped cart handle in image 2. Keep Zoe and Samir unchanged in coral jacket and cobalt hoodie respectively. Keep the low flat green garden cart with 4 black wheels, NO rim around green deck. Preserve the unprinted, plain warm cream rectangle in the BOTTOM QUARTER of the original image. The scene fills only the TOP THREE QUARTERS from edge to edge. Return one 16:9 image including the cream area. No gradients, wiggles, extra hands or fingers, duplicate garden tools or changes of scenery. Preserve all other details. No text or letters, panel divisions, captions, watermarks, logos or borders. Bold, clean, clear 2D cartoon illustration with crisp continuous outlines, clear silhouettes, flat clean colors and a small number of smooth cel-shaded shapes. Keep the focal action readable at child-facing display size. Draw material details with simple outlined shapes and restrained flat marks. No painterly rendering, gouache, watercolor, brush daubs, patchy paint, visible brushwork, paper or canvas grain, embossed or impasto relief, pebbled surfaces, fuzzy edges or hyper-textured material rendering. Use neutral everyday settings and clothing with ordinary variation in skin tone and hair. No religious buildings, symbols or clothing, racial or ethnic caricatures or identity-themed costumes, or national, religious or political flags. Plain game-course pennants and checkered racing flags are allowed."
     },
     {
       "bookId": "willow-street-the-squeaky-wheel",
@@ -1980,9 +1980,9 @@
       "bookId": "willow-street-the-squeaky-wheel",
       "pageNumber": 4,
       "path": "/guided-reading/willow-street/the-squeaky-wheel/page-04.webp",
-      "sha256": "7736c8a03b1664b700ac8326c299dabc8f0f13ca596edb9eae9d6a286bd5f32d",
-      "width": 1365,
-      "height": 768,
+      "sha256": "ce9bfa254dacf51121c606e94ee1622b046adff962f0420be2df55c6996ec98f",
+      "width": 1672,
+      "height": 941,
       "textSha256": "79734ed4f160881ea777ee8d4f0a84123e88f46b50c097641c7cf8e892ebee28",
       "briefSha256": "c1c70a00a7a410f223a5f0a294d302381422c826bce932a32a33302326fbaa5f",
       "visualTreatment": "willow-street-illustrated",
@@ -1990,22 +1990,22 @@
       "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
       "directReview": {
         "state": "approved-original-detail",
-        "reviewedSha256": "7736c8a03b1664b700ac8326c299dabc8f0f13ca596edb9eae9d6a286bd5f32d",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All9savedWebPs native and390sequence checked: same lowGREENflatbed4attachedblackwheels/greyhubs, singleGREENrearhandlepole/TgripLEFT, frontfacesRIGHT. Squeak remains frontLEFTnear-sidewheel1/3; Samir checkswithouttouchingaxle2; childrenvisiblyask SAMEolderteal/charcoalapron/khakigardener4; ADULTaloneoilsmetalaxle5 andturnsOUTERtireofSAMEnearfrontwheel6. Emptyquietcart7 then4seedlingtrays8. Zoe2puffs/coral/mint andSamirwavyhair/cobalt/charcoal,3railgate/greyroofshed/bluecan stay. Wholeessentialcast/cart/props safelyinset8percent andclearcreamreadingstrip."
+        "reviewedSha256": "ce9bfa254dacf51121c606e94ee1622b046adff962f0420be2df55c6996ec98f",
+        "reviewedAt": "2026-12-13",
+        "notes": "Both friends face the now consistent gardener and ask for help across the same low, flat, four-wheeled cart. No raised box rim or load appears."
       },
-      "sourceImageGenOutput": "exec-b9617e4e-26fb-4b82-ae01-9a5346fb20f9.png",
-      "cacheVersion": "7736c8a03b16",
-      "sourceNativeSha256": "8fe1e2952ad0ec70e4e9a408df20f20344ac520cb5dba93c7010001b1e8ad63f",
-      "productionPrompt": "Camera zoomOUT30% of this exactcartoon. Entireadultheadmustatleast15%belowtop, wholecastallfeet/cartincentral70%. Recolorcart's verticalhandlepole from BLACK to GREEN. HorizontalTbargripsremainBLACK. The cart's handle is ONE straight GREEN POLE ending in a horizontal BLACK T-BAR, attached at LEFT rear. Exactlyonepole, notUshaped, nottwo rails or triangularloop. Fourblackrubberwheels greyhubs, sameLOWGREENflatbed. Keep stoppedemptycart andchildrenaskingVISIBLE gardener, nooilusedyet. Keep uniform solid flat fills and crisp dark outlines, no fine texture/grain/softshading. Keep lower22%quietcream readingstrip. Preserve all story action, cast colors and counts except the exact correction requested. "
+      "sourceImageGenOutput": "exec-82ed040d-fd0f-467f-b315-dcd090eda926.png",
+      "cacheVersion": "ce9bfa254dac",
+      "sourceNativeSha256": "665727c64ccd2b991becff7947af08588aa7a8ed858a8e50fd208b3f7d832971",
+      "productionPrompt": "Use case: precise-object-edit. LiteracyPath guided reader. Image 1 is the edit target. Other images are continuity references only. Return one full bleed wide landscape story illustration in the target aspect ratio. Willow Street readers, THE SQUEAKY WHEEL page 4. Keep the exact scene of image 1 with this continuity correction. Replace the male gardener with exactly the same friendly adult man as images 2 and 3, the same youthful rounded features, closely cropped charcoal-gray curls, medium brown skin, clean-shaven with no moustache, bright teal shirt with sleeves rolled to elbows, dark gray apron with two small brass buttons at the straps, tan trousers and brown shoes. Preserve his exact action, expression and body position from image 1. The empty cart has stopped. The happy children stand to the left gesturing and asking for help. The gardener on the right faces them in answer. His one arm reaches out and the other hangs down by his side. Change the cart in image 1 to match the same plain solid flat platform with no sides as in image 2, same black wheels and green T handle. No seedlings on this cart. Keep Zoe and Samir unchanged in coral jacket and cobalt hoodie respectively. Keep the low flat green garden cart with 4 black wheels, NO rim around green deck. Preserve the unprinted, plain warm cream rectangle in the BOTTOM QUARTER of the original image. The scene fills only the TOP THREE QUARTERS from edge to edge. Return one 16:9 image including the cream area. No gradients, wiggles, extra hands or fingers, duplicate garden tools or changes of scenery. Preserve all other details. No text or letters, panel divisions, captions, watermarks, logos or borders. Bold, clean, clear 2D cartoon illustration with crisp continuous outlines, clear silhouettes, flat clean colors and a small number of smooth cel-shaded shapes. Keep the focal action readable at child-facing display size. Draw material details with simple outlined shapes and restrained flat marks. No painterly rendering, gouache, watercolor, brush daubs, patchy paint, visible brushwork, paper or canvas grain, embossed or impasto relief, pebbled surfaces, fuzzy edges or hyper-textured material rendering. Use neutral everyday settings and clothing with ordinary variation in skin tone and hair. No religious buildings, symbols or clothing, racial or ethnic caricatures or identity-themed costumes, or national, religious or political flags. Plain game-course pennants and checkered racing flags are allowed."
     },
     {
       "bookId": "willow-street-the-squeaky-wheel",
       "pageNumber": 5,
       "path": "/guided-reading/willow-street/the-squeaky-wheel/page-05.webp",
-      "sha256": "b35af54ed15bb6a4568f5f61bcd6c678138111564854daa2fa395c0410e13864",
-      "width": 1365,
-      "height": 768,
+      "sha256": "1dd02298119ed4ac963b5cdc2d79a9ebdf4377296bff1f8fed611d66e4cfcd07",
+      "width": 1672,
+      "height": 941,
       "textSha256": "4ff2954ce55b979384de8f5d2fe092446000a3f80c839f1e511f5ed931428d03",
       "briefSha256": "bcea2445a6ca5d2d8a0b4ad83141b781848f181bd0ba1822298661bf5cd59576",
       "visualTreatment": "willow-street-illustrated",
@@ -2013,11 +2013,11 @@
       "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
       "directReview": {
         "state": "approved-original-detail",
-        "reviewedSha256": "b35af54ed15bb6a4568f5f61bcd6c678138111564854daa2fa395c0410e13864",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All9savedWebPs native and390sequence checked: same lowGREENflatbed4attachedblackwheels/greyhubs, singleGREENrearhandlepole/TgripLEFT, frontfacesRIGHT. Squeak remains frontLEFTnear-sidewheel1/3; Samir checkswithouttouchingaxle2; childrenvisiblyask SAMEolderteal/charcoalapron/khakigardener4; ADULTaloneoilsmetalaxle5 andturnsOUTERtireofSAMEnearfrontwheel6. Emptyquietcart7 then4seedlingtrays8. Zoe2puffs/coral/mint andSamirwavyhair/cobalt/charcoal,3railgate/greyroofshed/bluecan stay. Wholeessentialcast/cart/props safelyinset8percent andclearcreamreadingstrip."
+        "reviewedSha256": "1dd02298119ed4ac963b5cdc2d79a9ebdf4377296bff1f8fed611d66e4cfcd07",
+        "reviewedAt": "2026-12-13",
+        "notes": "The gardener steadies the flat four-wheeled cart while touching the red oil can’s spout to the center of the front wheel. No stray drip. The children stand aside. The T handle remains attached."
       },
-      "sourceImageGenOutput": "exec-a6bb9b80-b586-4f66-a3f6-12555f9519e1.png",
+      "sourceImageGenOutput": "exec-c9a202a3-e86f-466b-8194-f303a141c380.png",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -2070,17 +2070,17 @@
         ]
       },
       "caption": "The gardener kneels beside the green cart and touches the oil can's spout to the metal axle hub at the center of the near front wheel. Samir and Zoe watch.",
-      "cacheVersion": "b35af54ed15b",
-      "sourceNativeSha256": "c389cf3c68485737d8e001ae4d27b18d3a6eb62960b9847dd9dc9567f3ff3be0",
-      "productionPrompt": "NEW clean BOLD classic2D CARTOON illustration. Reference1 clean accepted style/canon; reference2 actiononly, not paintedtexture or closeframing. All foreground and background crisp thick dark outlines, uniform SOLID bright fills, ONE hardedgecelshadow; no grain/woodstreaks/foliagedaubs/fabrictexture/softshading/gradients/fuzz. Simple outlined rounded tree/bush clusters, plain grass fewtufts, simple geometric paving/brick. Landscape16:9 lower22%plainquietcreamstrip. Camera wide, ZOOMOUT35% relative to source, characters and ENTIRE essential props insidecentral60%, x18–82 y15–70; atLEAST12%breathingroom allheads/feet/hands/cart/gate/stone. No lettering/logos. Children6–7, expressive faces, natural proportions. Maya deep BROWN skin, ONE HIGH coiled PUFF, brown eyes/upperfronttoothgap, MUSTARD cardigan creamshirt TEAL trousers PLUM trainers. Samir MEDIUM BROWN skin, thick short BLACK WAVY hair brown eyes, COBALT hoodie CHARCOAL trousers WHITE BLUE trainers. Leo light OLIVE skin freckles straight DARK AUBURN hair sweptLEFT hazel eyes, RUST CREAM STRIPED shirt NAVY trousers RED trainers; outdoor wet/windy scenes YELLOW SLEEVELESS RAIN VEST. Zoe DARK BROWN skin exactlyTWO ROUND PUFF BUNS coralbands CORAL jacket MINT shirt DENIM BLUE trousers CREAM trainers. Show only cast listed in scene. Garden same raisedbeds, GREEN wood gate exactlyTHREE horizontalrails plusONEdiagonal brace, greyroofwoodshed and bluewateringcan; pale stonepath. ONE LOW GREEN flatbed FOUR-WHEEL handcart, rectangular shallowflat platform without highwalls, blackrubberwheels grey hubs, twoaxles, GREEN T handle at IMAGE LEFT/rear and front points IMAGE RIGHT on every page. The defect is ALWAYS FRONTLEFT wheel: NEARSIDE wheel at IMAGE RIGHT, away fromhandle, same wheel throughout. All4wheels stay attached; do not switch to wheelbarrow/wagon or changehandle. Gardener SAME older adult MAN deepbrown skin, short closecurl SALT PEPPER hair, no beard, TEAL collaredrolledsleeve shirt CHARCOAL apron KHAKI trousers BROWN boots. Adult alone handles RED oilcan/axle. Children'shands stayfarfromaxles/hinges. Cast Zoe Samir and gardeneronly. Gardener kneels at FRONTLEFT NEAR-RIGHT wheel and uses ONE RED oilcan with longspout to drip ONE drop ofoil DIRECTLY at metalAXLE junction, while his otherhand steadies cartplatform ABOVEwheel. Zoe/Samir stand back at leastonearmlength,handsontheirownbodies; adultalonehandlesoil. All4wheelsattached. Releasedtext: The gardener drips oil onto the wheel’s axle."
+      "cacheVersion": "1dd02298119e",
+      "sourceNativeSha256": "0a06b8b4841ff0fcf3b713810d25ac80d267cb5f5d8604a25f97a78d44680211",
+      "productionPrompt": "Use case: precise-object-edit. LiteracyPath guided reader. Image 1 is the edit target. Other images are continuity references only. Return one full bleed wide landscape story illustration in the target aspect ratio. Willow Street community garden. Keep every detail from image 1 except these two small repairs. Add a T-shaped push handle to the green cart, as on the cart in image 2. A single upright green stem fixed near the LEFT end of the empty green deck comes diagonally upward to a short horizontal dark green grip between the children and gardener. The gardener still holds the red oil can in the same position with its spout tip touching the front wheel hub. Remove the suspended golden drip underneath the MIDDLE of the spout, leave only the gold bead at the center of the near front wheel. Keep four wheels exactly as in image 1, all three characters and their exact poses, green platform, garden and blank cream rectangle along the bottom quarter unchanged. Retain 16:9 framing. Preserve all other details. No text or letters, panel divisions, captions, watermarks, logos or borders. Bold, clean, clear 2D cartoon illustration with crisp continuous outlines, clear silhouettes, flat clean colors and a small number of smooth cel-shaded shapes. Keep the focal action readable at child-facing display size. Draw material details with simple outlined shapes and restrained flat marks. No painterly rendering, gouache, watercolor, brush daubs, patchy paint, visible brushwork, paper or canvas grain, embossed or impasto relief, pebbled surfaces, fuzzy edges or hyper-textured material rendering. Use neutral everyday settings and clothing with ordinary variation in skin tone and hair. No religious buildings, symbols or clothing, racial or ethnic caricatures or identity-themed costumes, or national, religious or political flags. Plain game-course pennants and checkered racing flags are allowed."
     },
     {
       "bookId": "willow-street-the-squeaky-wheel",
       "pageNumber": 6,
       "path": "/guided-reading/willow-street/the-squeaky-wheel/page-06.webp",
-      "sha256": "89106088cbf201b7604eced444ae3787d1ffed92eba9ccdd70fd96d59343efe2",
-      "width": 1365,
-      "height": 768,
+      "sha256": "6cd8aa6113d0d7c61fd1446dd767b6f8d4d0eb9610961c0ab640885b9f20b9d1",
+      "width": 1672,
+      "height": 941,
       "textSha256": "d5155404c2bbd6d9ab2b5749b6e013407d9a071e6c3e9823c32d13e7724be91f",
       "briefSha256": "ab0a9164c67ef565ecaf9c7319aff2b7b8c109bab358d78fd86b1703effd447b",
       "visualTreatment": "willow-street-illustrated",
@@ -2088,22 +2088,22 @@
       "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
       "directReview": {
         "state": "approved-original-detail",
-        "reviewedSha256": "89106088cbf201b7604eced444ae3787d1ffed92eba9ccdd70fd96d59343efe2",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All9savedWebPs native and390sequence checked: same lowGREENflatbed4attachedblackwheels/greyhubs, singleGREENrearhandlepole/TgripLEFT, frontfacesRIGHT. Squeak remains frontLEFTnear-sidewheel1/3; Samir checkswithouttouchingaxle2; childrenvisiblyask SAMEolderteal/charcoalapron/khakigardener4; ADULTaloneoilsmetalaxle5 andturnsOUTERtireofSAMEnearfrontwheel6. Emptyquietcart7 then4seedlingtrays8. Zoe2puffs/coral/mint andSamirwavyhair/cobalt/charcoal,3railgate/greyroofshed/bluecan stay. Wholeessentialcast/cart/props safelyinset8percent andclearcreamreadingstrip."
+        "reviewedSha256": "6cd8aa6113d0d7c61fd1446dd767b6f8d4d0eb9610961c0ab640885b9f20b9d1",
+        "reviewedAt": "2026-12-13",
+        "notes": "The gardener now lifts the near end of the cart from beneath while turning a front wheel that is clear of the ground. Both children watch from the opposite side and the red oil can sits beside him."
       },
-      "sourceImageGenOutput": "exec-197aba23-2934-4de7-92dc-269f047a32ec.png",
-      "cacheVersion": "89106088cbf2",
-      "sourceNativeSha256": "7e3d3058aa4797d23586412daf530bf09cbb4d7efae8022a4c8bd798fcf02406",
-      "productionPrompt": "Edit ONLY background GREEN GATE at LEFT: replace its FOUR horizontalboards with exactlyTHREE boards TOP MIDDLE BOTTOM. ExactlyTWOlarge rectangularOPEN GAPS betweenboards, ONE diagonalbrace. Remove extrafourthboardcompletely. Preserve all otherpixels: samegardenerhandonOUTERtireoftheNEARSIDEfrontLEFTwheelatimageRIGHT, otherhandonplatform;4attachedwheels,greenpoleblackTbarleft,redcanback,2childrenstandback,3railstayclear. Nootherchange,flatfillsboldoutlines."
+      "sourceImageGenOutput": "exec-b41eb0d3-eb5f-474c-8dd0-9ee5c05ccc55.png",
+      "cacheVersion": "6cd8aa6113d0",
+      "sourceNativeSha256": "556a7969e8df10952fe57dab5bd6076baf7eedf6f433d3f7bf061b9713ffabc2",
+      "productionPrompt": "Use case: precise-object-edit. LiteracyPath guided reader. Image 1 is the edit target. Other images are continuity references only. Return one full bleed wide landscape story illustration in the target aspect ratio. WILLOW STREET The Squeaky Wheel p6. Image 1 is accurate except for ONE small issue with the cart wheel. The gardener needs to be able to turn it freely. Tilt up the RIGHT front end of this very light empty green cart a few inches off the pavement. All FOUR black wheels stay firmly attached, smooth tires and rims like image 2. The TWO wheels on the LEFT still touch the ground, the front pair at RIGHT are slightly raised with visible daylight underneath. The gardener stays kneeling on the right, he lifts the front corner of the platform with one hand gripping from underneath, while he touches the raised near front tire with the fingers of his other hand to turn the wheel, one hand per arm with clear natural fingers. Keep the single red oil can on the ground on the right. Match the garden gate with a single diagonal brace from reference image 2. Keep the children and gardener identical to image 1. Preserve empty deck, single T handle, blue watering can and all other parts. Keep the original plain cream full-width rectangle across bottom quarter, single 16:9 image. Preserve all other details. No text or letters, panel divisions, captions, watermarks, logos or borders. Bold, clean, clear 2D cartoon illustration with crisp continuous outlines, clear silhouettes, flat clean colors and a small number of smooth cel-shaded shapes. Keep the focal action readable at child-facing display size. Draw material details with simple outlined shapes and restrained flat marks. No painterly rendering, gouache, watercolor, brush daubs, patchy paint, visible brushwork, paper or canvas grain, embossed or impasto relief, pebbled surfaces, fuzzy edges or hyper-textured material rendering. Use neutral everyday settings and clothing with ordinary variation in skin tone and hair. No religious buildings, symbols or clothing, racial or ethnic caricatures or identity-themed costumes, or national, religious or political flags. Plain game-course pennants and checkered racing flags are allowed."
     },
     {
       "bookId": "willow-street-the-squeaky-wheel",
       "pageNumber": 7,
       "path": "/guided-reading/willow-street/the-squeaky-wheel/page-07.webp",
-      "sha256": "c1089cb4647a4134abf6136d16505927e03f220180b98769b95915ef399a1e88",
-      "width": 1365,
-      "height": 768,
+      "sha256": "8a98bb05f4b78cb615a715bfd8dfb9bafdc7c10cad8f85ffff32637054f12272",
+      "width": 1672,
+      "height": 941,
       "textSha256": "4f95dcf08999081813c9704c501eb7fe90553a9e7f946acc7958737b3599e226",
       "briefSha256": "c0e0d1c90784983c0ab9b6078c2c1ec43c166025158cd226a08ff10696e197da",
       "visualTreatment": "willow-street-illustrated",
@@ -2111,14 +2111,14 @@
       "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
       "directReview": {
         "state": "approved-original-detail",
-        "reviewedSha256": "c1089cb4647a4134abf6136d16505927e03f220180b98769b95915ef399a1e88",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All9savedWebPs native and390sequence checked: same lowGREENflatbed4attachedblackwheels/greyhubs, singleGREENrearhandlepole/TgripLEFT, frontfacesRIGHT. Squeak remains frontLEFTnear-sidewheel1/3; Samir checkswithouttouchingaxle2; childrenvisiblyask SAMEolderteal/charcoalapron/khakigardener4; ADULTaloneoilsmetalaxle5 andturnsOUTERtireofSAMEnearfrontwheel6. Emptyquietcart7 then4seedlingtrays8. Zoe2puffs/coral/mint andSamirwavyhair/cobalt/charcoal,3railgate/greyroofshed/bluecan stay. Wholeessentialcast/cart/props safelyinset8percent andclearcreamreadingstrip."
+        "reviewedSha256": "8a98bb05f4b78cb615a715bfd8dfb9bafdc7c10cad8f85ffff32637054f12272",
+        "reviewedAt": "2026-12-13",
+        "notes": "The shared green handle now joins the cart with a visible hinge. Children push the empty four-wheeled cart while the clean-shaven gardener in his buttoned apron watches."
       },
-      "sourceImageGenOutput": "exec-c3db2289-a48b-4a0d-889e-1a01be62168a.png",
-      "cacheVersion": "c1089cb4647a",
-      "sourceNativeSha256": "946d2b1e8949eb30784bc04776c5ee21a6dc6a7a0f7946f2f086de44dc7fb9a2",
-      "productionPrompt": "Edit reference2onlyhandle/door/framing: replaceUbarbyreference1 singleGREENpole BLACKTbar. The cart's handle is ONE straight GREEN POLE ending in a horizontal BLACK T-BAR, attached at LEFT rear. Exactlyonepole, notUshaped, nottwo rails or triangularloop. Fourblackrubberwheels greyhubs, sameLOWGREENflatbed. Bothchildrenhands onleftTbar, emptycartrollsquietlyRIGHT, samegardenerback. BackgroundbricklibraryleftmustONE SINGLEARCHEDBLUEWOODdoor, notrectangular. ZoomcameraOUT20%soadulthairatleast12%fromtop.All4wheelsvisibleandNOsoundlines. Keep uniform solid flat fills and crisp dark outlines, no fine texture/grain/softshading. Keep lower22%quietcream readingstrip. Preserve all story action, cast colors and counts except the exact correction requested. "
+      "sourceImageGenOutput": "exec-f4c79426-cabf-4f7c-b67f-c7ef01c173d4.png",
+      "cacheVersion": "8a98bb05f4b7",
+      "sourceNativeSha256": "816c633038e954ca768655a40fa2c63668c1585570c066584813a5b83a4586a2",
+      "productionPrompt": "Use case: precise-object-edit. LiteracyPath guided reader. Image 1 is the edit target. Other images are continuity references only. Return one full bleed wide landscape story illustration in the target aspect ratio. Willow Street readers, THE SQUEAKY WHEEL page 7. Keep the exact scene of image 1 with this continuity correction. Replace the male gardener with exactly the same friendly adult man as images 2 and 3, the same youthful rounded features, closely cropped charcoal-gray curls, medium brown skin, clean-shaven with no moustache, bright teal shirt with sleeves rolled to elbows, dark gray apron with two small brass buttons at the straps, tan trousers and brown shoes. Preserve his exact action, expression and body position from image 1. The gardener stands at back left, both hands on hips and smiling, as the two children use one single connected green T-shaped cart handle to push the empty cart to the right. Connect this green handle securely to the LEFT end of the cart, as in image 3. It must not end in midair, and must extend from their hands to a single physical joint fixed onto the side of the cart. Preserve the empty cart with no plants on it. Keep Zoe and Samir unchanged in coral jacket and cobalt hoodie respectively. Keep the low flat green garden cart with 4 black wheels, NO rim around green deck. Preserve the unprinted, plain warm cream rectangle in the BOTTOM QUARTER of the original image. The scene fills only the TOP THREE QUARTERS from edge to edge. Return one 16:9 image including the cream area. No gradients, wiggles, extra hands or fingers, duplicate garden tools or changes of scenery. Preserve all other details. No text or letters, panel divisions, captions, watermarks, logos or borders. Bold, clean, clear 2D cartoon illustration with crisp continuous outlines, clear silhouettes, flat clean colors and a small number of smooth cel-shaded shapes. Keep the focal action readable at child-facing display size. Draw material details with simple outlined shapes and restrained flat marks. No painterly rendering, gouache, watercolor, brush daubs, patchy paint, visible brushwork, paper or canvas grain, embossed or impasto relief, pebbled surfaces, fuzzy edges or hyper-textured material rendering. Use neutral everyday settings and clothing with ordinary variation in skin tone and hair. No religious buildings, symbols or clothing, racial or ethnic caricatures or identity-themed costumes, or national, religious or political flags. Plain game-course pennants and checkered racing flags are allowed."
     },
     {
       "bookId": "willow-street-the-squeaky-wheel",
@@ -2357,7 +2357,7 @@
       "sha256": "697fdfcdcf70d9ab582c88429c3c2248227a186748405ac90d4c9f74ebe212ba",
       "width": 1365,
       "height": 768,
-      "textSha256": "7bf75ce99294914321117fcd3b566827abfb6d22c2a2db1dffaa1935ee821ada",
+      "textSha256": "9c3fcfe96940b9790bca898e5dab88ccf84de99347268cb79a6c8f569582dd04",
       "briefSha256": "8b8b57b5f104afc305e0f0cffd36e8d1d56899d7df1ed5ac8fe5df533d87641b",
       "visualTreatment": "willow-street-illustrated",
       "generatorProvenance": "self-created",
@@ -2426,7 +2426,7 @@
       "sha256": "289123a64f2cf5991905e720547dc752eb0cd8b273c8778d020a77b0f8ca0a6b",
       "width": 1365,
       "height": 768,
-      "textSha256": "a0f476ed06f3a6929833913bb7c9103ed70371c8799cf05ce5bd6da2f6d1a107",
+      "textSha256": "3b3ba618daba12f00f385fd192fe864fa949c5166d7db86f86d9bf7fdf99b97d",
       "briefSha256": "738c63890944d0c0f2bc0424c2cce9c452f5b6cd340d1deb56f1394d53c9422f",
       "visualTreatment": "willow-street-illustrated",
       "generatorProvenance": "self-created",

@@ -97,17 +97,22 @@ for (const viewport of [{ width: 1024, height: 650 }, { width: 768, height: 650 
     await page.goto('/preview/child-surfaces.html?surface=adventure-map&quest=cycle-2&station=letters&motion=reduced');
     const stage = page.locator('[data-mechanic-stage="letter-press"]');
     await expect(stage).toBeVisible();
-    await stage.locator('button').first().hover();
+    const replay = stage.getByRole('button', { name: 'Hear the letter name', exact: true });
+    await expect(replay).toBeVisible();
+    await expect(stage.locator('.am-code-sign-slot')).toHaveCount(2);
+    await expect(stage.getByRole('group', { name: 'Choose the matching letter' }).getByRole('button')).toHaveCount(3);
+    await replay.hover();
     const bounds = await stage.locator('button, .am-code-sign-slot').evaluateAll(elements => elements.map(element => {
       const r = element.getBoundingClientRect();
       return { x: r.x, y: r.y, width: r.width, height: r.height, bottom: r.bottom,
         reachable: element.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)) };
     }));
-    expect(bounds).toHaveLength(5);
+    expect(bounds).toHaveLength(6);
     for (const box of bounds) {
       expect(box.width).toBeGreaterThanOrEqual(56);
       expect(box.height).toBeGreaterThanOrEqual(56);
       expect(box.reachable).toBe(true);
+      expect(box.y).toBeGreaterThanOrEqual(0);
       expect(box.x).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
       expect(box.bottom).toBeLessThanOrEqual(viewport.height);

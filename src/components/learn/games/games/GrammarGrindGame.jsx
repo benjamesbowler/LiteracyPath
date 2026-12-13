@@ -5,6 +5,7 @@ import { createArcadeRenderGate } from '../shared/arcadeFramePolicy.js';
 import { arcadePixelRatio } from '../shared/arcadeRenderBudget.js';
 import { getChildWordAsset } from "../../../../data/childAssets.js";
 import { phonicsTargetHint } from "../../../../utils/phonicsTargetPresentation.js";
+import { phonicsPictureClue } from "../../../../utils/phonicsPicturePrompts.js";
 import { createLearningDwell, LEARNING_PACE } from "../../../../utils/learningPace.js";
 import { arcadeSurfaceTexture } from '../shared/arcadeWorldSurfaces.js';
 import {createSkateAuthoredWorld,createSkateOriginalMaterials,mapSkateSurface,SKATE_MATERIAL_TINTS} from './spellSkateAuthoredWorld.js';
@@ -575,6 +576,9 @@ function startGame(mount, opts) {
     park.add(group);
   }
 
+  // The bowl is present in every park. Its rim needs a rideable approach
+  // even when the beginner route omits the more difficult jumps.
+  addRamp(-51, -14, Math.PI, 12, 18, 3.6);
   if (difficulty === "easy") {
     // Actual gentle side banks are visible from the opening and stay clear of
     // the teaching corridor and the existing planted furniture islands.
@@ -584,7 +588,6 @@ function startGame(mount, opts) {
     addSkillSign(-31, 28, Math.PI * 0.04, "LISTEN");
     addSkillSign(31, -8, -Math.PI * 0.04, "BUILD");
   } else {
-    addRamp(-51, -14, Math.PI, 12, 18, 3.6);
     addRamp(24, -24, Math.PI * 1.18, 20, 22, 5.2);
     addRamp(-2, 56, Math.PI, 32, 18, 4.1);
     addRamp(44, -46, -Math.PI * 0.38, 16, 18, 3.8);
@@ -659,8 +662,8 @@ function startGame(mount, opts) {
       '<div data-gg="combo" style="font-size:.82rem;color:#ffe17a;font-weight:900">Combo x1</div>' +
     '</div>' +
     '<div data-gg-panel="center" style="position:absolute;top:14px;left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 360px));min-width:330px;text-align:center;background:linear-gradient(135deg,rgba(6,10,28,.96),rgba(20,32,70,.86));border:2px solid rgba(125,242,255,.32);padding:14px 24px 16px;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%);box-shadow:0 14px 38px rgba(0,0,0,.42)">' +
-      '<img data-gg="picture" alt="Word picture. Tap Hear for its name." style="width:56px;height:56px;object-fit:contain;float:left;margin-right:10px">' +
-      '<div data-gg="picture-recovery" role="img" aria-label="Picture unavailable. Use Hear for the word." hidden><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 25h11l15-12v38L23 39H12z" fill="#3454C8"/><path d="M45 23q10 9 0 18m7-25q17 16 0 32" fill="none" stroke="#18263E" stroke-width="4" stroke-linecap="round"/></svg></div>' +
+      '<img data-gg="picture" alt="Word picture" style="width:56px;height:56px;object-fit:contain;float:left;margin-right:10px">' +
+      '<div data-gg="picture-recovery" role="img" aria-label="Picture unavailable." hidden>?</div>' +
       '<div data-gg="prompt" data-child-instruction style="font-size:clamp(1.38rem,2.4vw,1.78rem);font-weight:950;line-height:1.05;text-wrap:balance"></div>' +
       '<div data-gg="sentence" style="margin-top:7px;font-size:clamp(1.1rem,1.8vw,1.42rem);font-weight:900;color:#eaf8ff;letter-spacing:.08em"></div>' +
       '<div data-gg="cue" style="margin-top:5px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#9bf4ff;font-weight:900"></div>' +
@@ -918,6 +921,10 @@ function startGame(mount, opts) {
   graphicsNotice.setAttribute('role','status');overlay.appendChild(graphicsNotice);
   const movementControls = overlay.querySelectorAll('[data-gg-btn]');
   let presented = false;
+  // The fallback renderer replaces the canvas, not the keyboard. Keep only
+  // physical keys that are still down when the replacement frame appears.
+  const heldKeys = new Map();
+  let changingRenderer = false;
   const setMovementReady = ready => {
     if (!ready) presented = false;
     overlay.dataset.presented = String(presented);
@@ -940,7 +947,16 @@ function startGame(mount, opts) {
     if ([...movementControls].includes(document.activeElement)) {
       mount.closest('.lg-game-player-main')?.focus({ preventScroll: true });
     }
-    graphicsLoading=true;releaseControls();setMovementReady(false);physicsClock.reset();frameTelemetry.reset();
+    changingRenderer = presented;
+    graphicsLoading = true;
+    const active = new Set(heldKeys.values());
+    for (const key of Object.keys(keys)) {
+      if (!active.has(key === "jumpPressed" ? "jump" : key)) keys[key] = false;
+    }
+    movementControls.forEach(button => { button.style.transform = ""; });
+    setMovementReady(false);
+    physicsClock.reset();
+    frameTelemetry.reset();
     detachContextGuard();premiumRender.destroy();presentationHost.switchCanvas(reason);
     renderer.setPixelRatio(arcadePixelRatio(1.5));renderer.setSize(mount.clientWidth||960,mount.clientHeight||560,false);
     canvasPresentation=createSkateCanvasPresentation({world:theme.world,renderer,camera,sceneData:gardenWorld.canvasScene(),ramps:rampZones,platforms:platformZones,rails:railZones,heroScale:skater.scale.y});
@@ -1044,7 +1060,6 @@ function startGame(mount, opts) {
       mount.dataset.skateTravelLog=JSON.stringify(assistTravelLog);
       saveCurrentSession();
     });
-    button.addEventListener("keydown",event=>{const key={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"push",ArrowDown:"brake"}[event.key];if(key){event.preventDefault();setKey(key,true);}});
     mount.appendChild(button);return button;
   }
 
@@ -1194,6 +1209,7 @@ function startGame(mount, opts) {
     const url=getChildWordAsset(level.audioWord)?.image||null;
     if(pictureRequested&&url===pictureUrl&&!retry)return;
     pictureRequested=true;
+    el.picture.alt=phonicsPictureClue(level.audioWord) || "Word picture";
     pictureUrl=url;pictureDelivery=url?"pending":"unavailable";
     el.picture.hidden=!url;el.pictureRecovery.hidden=Boolean(url);
     if(url)el.picture.src=url;else el.picture.removeAttribute("src");
@@ -1221,9 +1237,9 @@ function startGame(mount, opts) {
     setHudText(el.score, `${Math.max(0, Math.round(score))} pts`);
     setHudText(el.combo, `Combo x${combo}`);
     loadWordPicture();
-    const buildPrompt = canHearLevel
+    const buildPrompt = canHearLevel && wordDelivery !== "unavailable"
       ? "Build the word you hear"
-      : pictureDelivery !== "unavailable" ? "Build the picture word" : `Build ${level.audioWord}`;
+      : pictureDelivery !== "unavailable" ? "Build the picture word" : phonicsPictureClue(level.audioWord);
     setHudText(el.prompt, completed ? "Park complete" : lineReady ? `${level.audioWord} complete!` : buildPrompt);
     setHudText(el.sentence, level.segments.map((segment, index) => (index < lineStep ? segment : "_")).join("  "));
     setHudText(el.cue, lineReady ? level.focus : phonicsTargetHint(level.audioWord, wordMistakes));
@@ -1972,6 +1988,12 @@ function startGame(mount, opts) {
       presented=true;
       graphicsNotice.hidden=true;
       setMovementReady(true);
+      if (changingRenderer) {
+        changingRenderer = false;
+        for (const action of new Set(heldKeys.values())) {
+          if (!keys[action]) setKey(action, true);
+        }
+      }
       updateWorldChoices();
     }
     if (renderedTier !== 'canvas' && renderedTier !== qualityTier) {
@@ -1999,24 +2021,29 @@ function startGame(mount, opts) {
     keys[key] = value;
   }
 
+  const keyboardActions = new Map([
+    ["arrowleft", "left"], ["a", "left"], ["arrowright", "right"], ["d", "right"],
+    ["arrowup", "push"], ["w", "push"], ["arrowdown", "brake"], ["s", "brake"],
+    [" ", "jump"], ["enter", "jump"]
+  ]);
+
   function onKeyDown(event) {
     if (isInteractiveKeyTarget(event.target, event.key)) return;
-    if (["ArrowLeft", "a", "A"].includes(event.key)) setKey("left", true);
-    else if (["ArrowRight", "d", "D"].includes(event.key)) setKey("right", true);
-    else if (["ArrowUp", "w", "W"].includes(event.key)) setKey("push", true);
-    else if (["ArrowDown", "s", "S"].includes(event.key)) setKey("brake", true);
-    else if (event.key === " " || event.key === "Enter") setKey("jump", true);
-    else return;
+    const key = event.key.toLowerCase();
+    const action = keyboardActions.get(key);
+    if (!action || paused || completed || document.hidden || (!presented && !changingRenderer)) return;
     event.preventDefault();
+    if (event.repeat || heldKeys.has(key)) return;
+    heldKeys.set(key, action);
+    if (!changingRenderer) setKey(action, true);
   }
 
   function onKeyUp(event) {
-    if (["ArrowLeft", "a", "A"].includes(event.key)) setKey("left", false);
-    else if (["ArrowRight", "d", "D"].includes(event.key)) setKey("right", false);
-    else if (["ArrowUp", "w", "W"].includes(event.key)) setKey("push", false);
-    else if (["ArrowDown", "s", "S"].includes(event.key)) setKey("brake", false);
-    else if (event.key === " " || event.key === "Enter") setKey("jump", false);
-    else return;
+    const key = event.key.toLowerCase();
+    const action = heldKeys.get(key);
+    if (!action) return;
+    heldKeys.delete(key);
+    if (![...heldKeys.values()].includes(action)) setKey(action, false);
     if (!isInteractiveKeyTarget(event.target)) event.preventDefault();
   }
 
@@ -2045,6 +2072,8 @@ function startGame(mount, opts) {
   }
 
   function releaseControls() {
+    heldKeys.clear();
+    changingRenderer = false;
     Object.keys(keys).forEach(key => { keys[key] = false; });
     overlay.querySelectorAll('[data-gg-btn]').forEach(button => { button.style.transform = ""; });
   }
@@ -2163,6 +2192,7 @@ function startGame(mount, opts) {
         wordDelivery,wordReceipt:wordReceipt?{...wordReceipt}:null,picture:{source:pictureUrl,delivery:pictureDelivery},supportReasons:[...supportReasons],evidence:structuredClone(evidence),
         position: { x: player.pos.x, z: player.pos.z },
         heading: player.yaw, speed: player.speed, height: player.air,
+        heldActions: [...new Set(heldKeys.values())],
         grounded: player.onGround, stun: player.stun, grind: player.grind,
         motorRecoveries: player.motorRecoveries, landingRecoveries: player.landingRecoveries, lastContact: player.lastContact?structuredClone(player.lastContact):null, activeSeconds: activeSimulationSeconds,
         assistRoute: assistRoute.map(point => ({ ...point })),

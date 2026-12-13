@@ -5,3 +5,5 @@
 .pr-daily-chooser .pr-present { min-height: 48px; padding: 10px 28px; }
 .pr-daily-chooser select:focus-visible, .pr-daily-chooser button:focus-visible { outline: 3px solid #3154a4; outline-offset: 3px; }
 @media (max-width: 640px) { .pr-daily-chooser { grid-template-columns: 1fr; padding: 20px; } .pr-daily-chooser .pr-present { width: 100%; } }
+.pr-discussion { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 700; cursor: pointer; }
+.pr-discussion input { width: 22px; height: 22px; margin: 0; }

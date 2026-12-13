@@ -1,4 +1,4 @@
-import { getLedaInstructionAudioPath, getLedaWordAudioPath } from './ledaProductionAudio.js';
+import { getLedaInstructionAudioPath, getPublishedAssessmentWordPath } from './ledaProductionAudio.js';
 
 // Published V14 identities remain the exposure keys. These edits are applied
 // only while authoring the new publication, before building its snapshots.
@@ -205,7 +205,7 @@ const shortVowelWords = {
   u:'bud bug bun bus but cub cup cut dug fun gum hug hum hut jug lump mud mug nut plug pup rub rug run sub sum sun tub tug',
 };
 const medialPool = Object.entries(shortVowelWords).flatMap(([vowel,list]) => list.split(' ')
-  .map(word=>({word,vowel,path:getLedaWordAudioPath(word)})).filter(option=>option.path));
+  .map(word=>({word,vowel,path:getPublishedAssessmentWordPath(word)})).filter(option=>option.path));
 
 function withSpokenChoices(item,choices) {
   const byId = new Map(choices.map(c=>[c.id,c]));
@@ -228,7 +228,7 @@ function gateOnsets(item) {
     const label = labels[c.label];
     if (!label) return c;
     return {...c,label,image:'/images/assessment/objective-words/'+label+'.webp',imageAlt:label,
-      audioPath:getLedaWordAudioPath(label)};
+      audioPath:getPublishedAssessmentWordPath(label)};
   });
   return {...withSpokenChoices(item,choices),
     distractorRationales:Object.fromEntries(choices.filter(c=>c.id!==item.answer).map(c=>

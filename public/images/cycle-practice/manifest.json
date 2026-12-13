@@ -1,7 +1,7 @@
 {
   "source": "Built-in image generation",
   "created": "2026-09-09",
-  "review": "Direct visual inspection: rung identifies the highlighted horizontal ladder part; fizz depicts rising bubbles and effervescence. No embedded words or character faces.",
+  "review": "Direct visual inspection: rung identifies the highlighted horizontal ladder part; fizz depicts rising bubbles and effervescence. The two original pictures have no embedded words or character faces.",
   "assets": [
     {
       "word": "rung",
@@ -16,6 +16,24 @@
       "prompt": "Use case: scientific-educational. Asset type: individual vocabulary action picture for young ESL children, square. Subject: fizz, clearly visible effervescence in one clear drinking glass of sparkling water, on a pure white background. A big central glass of pale light-blue transparent water, numerous clearly drawn small bubbles rising from the bottom in streams, many tiny bubbles breaking at the water surface, and a few lively bubbles just above its rim. Make the active fizzing bubbles the visual focus, unmistakably carbonated water, not boiling water. Style: polished friendly children's educational object illustration, clean confident dark-blue outlines, soft simple shading, crisp bubbles; a subtle short curved action arrow can guide gaze toward the rising bubbles but no text. Full glass visible with generous margins, front three-quarter view. No straw, fruit, garnish, ice cubes, bottle, label, words, numbers, caption, watermark, face, eyes, hands, people, steam, kettle, explosion, scenery or decoration. Intended to accompany a spoken 'fizz' recording; clear depiction of the physical bubbling action is more important than decoration.",
       "sourceImageId": "exec-28bc930d-3e02-4e8b-b86b-9513432ea877.png",
       "sourceSha256": "3bda7af9feb1d36335354858c53672d0051292bebabd29c1895abef2b5efc116"
+    },
+    {
+      "word": "sat",
+      "path": "/images/cycle-practice/sat-v3.webp",
+      "prompt": "New square educational phonics flashcard for the spoken verb SAT. A single cheerful kindergarten child has sat down on a short simple four-legged red wooden stool. Child fully seated, bottom clearly supported by seat, knees bent naturally, both shoes planted flat on ground, both small hands naturally resting palm-down on their own knees. Three-quarter side view, show entire child and stool, visibly seated. Brown skin, black wavy hair, plain yellow T-shirt, blue shorts, teal sneakers. Warm, charming, very legible kid's picture-dictionary spot illustration, confident clean dark contours, large simple shapes and spare flat colors, pure white background, subtle oval grounding shadow. Keep it crisp and minimal. No extra people or items, no motion arrows or lines, no letters or words, no text anywhere. Accurate anatomy including hands and feet, pleasant proportional child. Centered subject occupies 85% of square.",
+      "sourceImageId": "exec-e74ba94c-e2a7-4cc9-a73a-bf9c88cafccd.png",
+      "sourceSha256": "a1514548012af8496b9c298aadde614b85c8364326e057d88e0f648134ac3cac",
+      "created": "2026-12-13",
+      "review": "A child is fully seated on a stool with hands on knees and feet on the floor. The spoken word supplies the tense."
+    },
+    {
+      "word": "buzz",
+      "path": "/images/cycle-practice/buzz-v3.webp",
+      "prompt": "An original square educational phonics card for 5-year-olds on a clean pure white background. Show one clearly recognizable, friendly yellow and black striped bumblebee in profile, hovering in mid-air and vibrating its wings with exactly two tiny matching sets of curved black vibration lines immediately above either side of its two translucent pale blue wings. These curved motion lines show the sound and action of buzzing, not printed letters. The bee has a rounded plump striped abdomen, distinct head with two curved antennae, tiny bent black legs and simple eyes. No stinger visible. Keep every part and curve well inside the frame. Isolated subject fills 72 percent of the square. Very clean children's vector cartoon, rich crisp dark outline, flat solid areas of color, minimal shading. Only one bee. Absolutely no text, letters, symbols, speech bubble, hive, flowers, ground, border, shadows or scenery.\nEdit this literacy picture card. Fix the bee's anatomy only: remove its four far-back legs and give it three PAIRS of small bent black bee legs, six total, growing close together from the fuzzy black thorax (the middle black section at the base of the wings). Leave the entire striped abdomen free of legs. Show all six slim legs in a natural tucked flight pose, three near-side black and three behind dark charcoal, with small gaps. Preserve the friendly face, both antennae, two blue wings with two short vibration curves above each, white background, composition, scale and bold black cartoon style. Keep all text and letters absent.\nLocal retouch only. Remove the single rightmost black bent leg under the bee's chin to leave exactly six legs. Completely erase the LAST leg at the FAR RIGHT of the image, the one closest to the face, and restore plain white negative space there. Do not add anything. Keep the other six little legs, the bee, its face, the wings, the curved marks over the wings, and the white background entirely unchanged.",
+      "sourceImageId": "exec-72729cdf-23e5-4627-9811-bb6c99194f39.png",
+      "sourceSha256": "c88c1705eb7c5a2c6c13ef6126447d2a71df32365837655c83d1cc31e0e5b2bf",
+      "created": "2026-12-13",
+      "review": "The hovering bee has six legs and motion marks at the wings. Name every picture aloud in screen order so the bee is heard as buzz."
     }
   ]
 }

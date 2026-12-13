@@ -1,4 +1,4 @@
-import { adventureReviewTarget } from "../../policy/adventureContinuation.js";
+import { adventureReviewPriorities } from "../../policy/adventureContinuation.js";
 // Adventure Map practice uses one direct child action per game. Printed code
 // stays inside the taught cycle; pictured and spoken oral-language games may
 // use richer vocabulary without claiming independent decoding evidence.
@@ -840,7 +840,15 @@ export function adventureLetterApplication(cycle, completed, progress, seed) {
 export function buildStationVisit(cycle, stationId, { progress, ...options } = {}) {
   const inventory = buildStationRounds(cycle, stationId, options);
   if (stationId === "check") return inventory;
-  const review = adventureReviewTarget(progress, cycle.id);
+  const priorities = adventureReviewPriorities(progress);
+  const fits = (item, row) => item.mechanicId === row.mechanicId
+    && (!row.construct || item.construct === row.construct)
+    && (row.targetSound ? item.targetGrapheme === row.targetSound : row.targetWord && word(item) === row.targetWord);
+  const word = item => item.targetWord || item.word || (item.mechanicId === "sceneHunt" && typeof item.answer === "string" ? item.answer : "");
+  const soundPicture = (item, row) => row.mechanicId === "soundChoice" && row.construct === "heard_phoneme_grapheme_mapping"
+    && item.construct === "initial_phoneme_discrimination" && item.targetGrapheme === row.targetSound;
+  const priority = priorities.find(({ row }) => inventory.some(item => fits(item, row) || soundPicture(item, row)));
+  const review = priority?.row || priorities[0]?.row;
   if (inventory.length <= ADVENTURE_VISIT_LIMIT && !review) return inventory;
   const seen = new Set((progress?.learningResponses || []).flatMap(event => {
     const episode = event.learningEpisode;
@@ -857,10 +865,7 @@ export function buildStationVisit(cycle, stationId, { progress, ...options } = {
   }
   // Keep the opening focus, one contrasting example and an uncued return
   // to previously difficult code. Never insert an untaught distractor.
-  const word = item => item.targetWord || item.word || (item.mechanicId === "sceneHunt" && typeof item.answer === "string" ? item.answer : "");
-  const needed = item => review && item.mechanicId === review.mechanicId
-    && (!review.construct || item.construct === review.construct)
-    && (review.targetSound ? item.targetGrapheme === review.targetSound : review.targetWord && word(item) === review.targetWord);
+  const needed = item => review && fits(item, review);
   // Revisit a b/w confusion with the actual pair when both letters have
   // been taught. Keep the printed choice and the later picture search as
   // distinct tasks with separate evidence.
@@ -869,8 +874,7 @@ export function buildStationVisit(cycle, stationId, { progress, ...options } = {
   const pair = review?.mechanicId === "soundChoice" && ["bw", "wb"].includes(heard + confused);
   const contrast = item => pair && item.mechanicId === "soundChoice" && item.targetGrapheme === heard
     && item.construct === "heard_phoneme_grapheme_mapping";
-  const picture = item => pair && item.mechanicId === "sceneHunt" && item.targetGrapheme === heard
-    && item.construct === "initial_phoneme_discrimination";
+  const picture = item => review && soundPicture(item, review);
   if (inventory.length <= ADVENTURE_VISIT_LIMIT && !inventory.some(item => needed(item) || picture(item))) return inventory;
   if (pair) {
     take(item => contrast(item) && item.choices.includes(confused));
@@ -883,6 +887,10 @@ export function buildStationVisit(cycle, stationId, { progress, ...options } = {
       }
     }
     if (!chosen.length) take(picture);
+  }
+  if (!chosen.length && priority) {
+    take(item => (needed(item) || picture(item)) && !priority.words.has(word(item)));
+    if (!chosen.length) take(item => needed(item) || picture(item));
   }
   if (!chosen.length) take(item => needed(item) && word(item) !== review.targetWord);
   take(item => !chosen.length || item.targetGrapheme !== chosen[0].targetGrapheme);

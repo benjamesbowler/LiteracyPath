@@ -6,8 +6,9 @@
 .sk-stage button:disabled{opacity:.58;cursor:default}
 .sk-stage button[aria-pressed=true]{background:#2461db;color:#fff;border-color:#174caf}
 .sk-cue{position:absolute;z-index:2;top:var(--sk-cue-top,20px);left:var(--sk-cue-left,50%);transform:translateX(-50%);width:var(--sk-cue-width,min(430px,36%));display:flex;gap:12px;align-items:center;padding:8px 10px;border:1px solid #b8ceef;border-radius:18px;background:#fffffff2;box-shadow:0 4px 14px #172b4d18}
-.sk-cue-copy{min-width:0;flex:1}
+.sk-cue-copy{position:relative;min-width:0;flex:1}
 .sk-picture-replay{display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;padding:2px!important;border:0!important;background:#edf4ff!important;font-size:16px!important;line-height:16px}
+.sk-missing-picture{display:grid;place-items:center;min-height:32px;font-size:24px;font-weight:800}
 .sk-word-image{width:76px;height:76px;object-fit:contain;border-radius:10px;background:#fff}
 .sk-progress{display:flex;justify-content:space-between;gap:8px;font-size:13px;line-height:18px;color:#355178}
 .sk-progress span{white-space:nowrap}
@@ -25,7 +26,10 @@
 }
 @media (prefers-reduced-motion:reduce) { .sk-stage .soundkeys-keyboard button.is-down { translate:none; } }
 .soundkeys-token-row .is-next{border:2px solid #2461db}
-.sk-cue .phonics-target-hint{margin:5px 0 0;font-size:15px}
+/* Give the hint the band-name slot. Adding a row hides it under the
+   controls on short landscape displays. */
+.sk-cue-copy:has(.phonics-target-hint) .sk-progress span{display:none}
+.sk-cue .phonics-target-hint{position:absolute;top:0;right:0;margin:0;font-size:13px;line-height:15px}
 .soundkeys-keyboard{position:absolute;z-index:2;bottom:98px;left:50%;transform:translateX(-50%);width:min(850px,calc(100% - 32px));display:grid;grid-template-columns:repeat(8,minmax(56px,1fr));gap:8px}
 .sk-stage .soundkeys-keyboard button{height:72px;border:2px solid #2461db;border-radius:10px 10px 16px 16px;background:transparent;box-shadow:0 4px 0 #17366f44;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 4px 4px;font-size:28px;line-height:29px;user-select:none;-webkit-user-select:none}
 .soundkeys-keyboard button span{background:#fffffff2;border-radius:6px;min-width:34px;padding:0 4px}
@@ -42,6 +46,11 @@
 .sk-save-retry,.sk-art-retry{position:absolute;z-index:4;left:8px;top:100px;max-width:145px;font-size:13px!important;padding:4px 8px}.sk-art-retry{top:164px}
 @container(max-width:700px){.sk-cue{top:80px;width:min(400px,calc(100% - 16px));gap:8px;padding:5px 7px}.sk-word-image{width:64px;height:64px}.sk-cue h2{font-size:17px;line-height:20px}.sk-progress{font-size:13px}.soundkeys-keyboard{width:calc(100% - 16px)}}
 @container(max-width:519px){.soundkeys-keyboard{bottom:70px;grid-template-columns:repeat(4,minmax(56px,1fr));gap:8px}.sk-stage .soundkeys-keyboard button{height:60px;font-size:24px;line-height:25px}.sk-actions{bottom:6px;grid-template-columns:repeat(5,56px)}.sk-actions button{height:56px}.sk-actions b{font-size:23px;line-height:24px}.sk-feedback{top:184px;font-size:13px;line-height:16px;width:calc(100% - 16px);padding:3px 5px}.sk-settings{bottom:72px}.sk-cue h2{font-size:16px;line-height:18px;margin:2px 0 4px}.soundkeys-token-row span{min-width:27px;height:26px;font-size:18px}.sk-progress span{font-size:13px}}
-@container(max-height:460px) and (min-width:520px){.sk-cue{top:var(--sk-cue-top,8px);left:var(--sk-cue-left,50%);width:var(--sk-cue-width,250px);gap:6px;padding:4px 6px}.sk-word-image{width:44px;height:44px}.sk-picture-replay{min-height:56px}.sk-cue h2{font-size:13px;line-height:15px;margin:2px 0}.sk-progress{font-size:13px;line-height:15px}.sk-progress span{display:none}.soundkeys-token-row{gap:4px}.soundkeys-token-row span{min-width:24px;height:23px;font-size:16px}.soundkeys-keyboard{bottom:6px;width:calc(100% - 16px)}.sk-stage .soundkeys-keyboard button{height:64px;font-size:24px;line-height:25px}.sk-actions{top:86px;bottom:auto;left:8px;transform:none;grid-template-columns:repeat(5,56px)}.sk-actions button{height:56px}.sk-feedback{top:88px;bottom:auto;left:auto;right:8px;transform:none;width:calc(100% - 336px);font-size:13px;line-height:16px;padding:2px 5px}.sk-settings{top:84px;bottom:auto;left:auto;right:8px;transform:none;width:220px;padding:8px}.sk-settings p{display:none}.sk-settings button{font-size:13px}.sk-save-retry{top:154px}.sk-art-retry{top:154px;left:162px}}
-@container(max-height:420px) and (max-width:519px){.sk-cue{top:74px;left:8px;transform:none;width:208px;gap:6px;padding:3px 5px}.sk-word-image{width:34px;height:34px}.sk-picture-replay{min-height:56px}.sk-cue h2{font-size:13px;line-height:15px;margin:1px 0}.sk-instruction-long{display:none}.sk-instruction-short{display:inline}.sk-progress{line-height:15px}.sk-progress span{display:none}.soundkeys-token-row span{height:22px;min-width:23px;font-size:16px}.sk-feedback{top:auto;bottom:0;left:0;transform:none;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}.sk-cue .phonics-target-hint{display:none}.sk-settings{bottom:72px;padding:8px;gap:8px}.sk-settings p{display:none}}
+@container(max-height:460px) and (min-width:520px){.sk-cue{top:var(--sk-cue-top,8px);left:var(--sk-cue-left,50%);width:var(--sk-cue-width,250px);gap:6px;padding:4px 6px}.sk-word-image{width:44px;height:44px}.sk-picture-replay{min-height:56px}.sk-cue h2{font-size:13px;line-height:15px;margin:2px 0}.sk-instruction-long{display:none}.sk-instruction-short{display:inline}.sk-progress{font-size:13px;line-height:15px}.sk-progress span{display:none}.soundkeys-token-row{gap:4px}.soundkeys-token-row span{min-width:24px;height:23px;font-size:16px}.soundkeys-keyboard{bottom:6px;width:calc(100% - 16px)}.sk-stage .soundkeys-keyboard button{height:64px;font-size:24px;line-height:25px}.sk-actions{top:86px;bottom:auto;left:8px;transform:none;grid-template-columns:repeat(5,56px)}.sk-actions button{height:56px}.sk-feedback{top:88px;bottom:auto;left:auto;right:8px;transform:none;width:calc(100% - 336px);font-size:13px;line-height:16px;padding:2px 5px}.sk-settings{top:84px;bottom:auto;left:auto;right:8px;transform:none;width:220px;padding:8px}.sk-settings p{display:none}.sk-settings button{font-size:13px}.sk-save-retry{top:154px}.sk-art-retry{top:154px;left:162px}}
+@container(max-height:420px) and (max-width:519px){.sk-cue{top:74px;left:8px;transform:none;width:208px;gap:6px;padding:3px 5px}.sk-word-image{width:34px;height:34px}.sk-picture-replay{min-height:56px}.sk-cue h2{font-size:13px;line-height:15px;margin:1px 0}.sk-instruction-long{display:none}.sk-instruction-short{display:inline}.sk-progress{line-height:15px}.sk-progress span{display:none}.soundkeys-token-row span{height:22px;min-width:23px;font-size:16px}.sk-feedback{top:auto;bottom:0;left:0;transform:none;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}.sk-settings{bottom:72px;padding:8px;gap:8px}.sk-settings p{display:none}}
+/* Keep recovery controls below the cue and feedback while artwork is offline. */
+@container (max-width:700px) and (min-height:461px) {
+  .sk-save-retry,.sk-art-retry{top:222px}
+  .sk-art-retry{left:auto;right:8px}
+}
 @media(prefers-reduced-motion:reduce){.sk-stage *{animation:none!important;transition:none!important}}

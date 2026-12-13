@@ -201,7 +201,7 @@ test("reported Arcade objectives and replay controls keep child-readable hierarc
   assert.match(grove, /data-role="replay"[\s\S]*?min-width:220px;min-height:56px[\s\S]*?font-size:16px/);
   assert.match(grove, /nodes\.replay\.addEventListener\("click", event =>/);
 
-  assert.match(soundKeys, /className="sk-picture-replay" aria-label=\{isSoundEnabled \? 'Hear target word again' : 'Word replay unavailable while sound is off'\}/);
+  assert.match(soundKeys, /className="sk-picture-replay" aria-description=\{freePlay \|\| celebrating \? undefined : pictureDescription\} aria-label=\{isSoundEnabled \? 'Hear target word again' : 'Word replay unavailable while sound is off'\}/);
   assert.match(soundKeys, /disabled=\{!isSoundEnabled \|\| freePlay\}/);
   assert.match(soundKeys, /onClick=\{\(\) => \{ speak\(target\.id, false, \{ manual: true \}\); persistRef\.current\?\.\(\); field\.current\?\.focus/);
   assert.match(soundKeysCss, /min-width:56px;min-height:56px/);

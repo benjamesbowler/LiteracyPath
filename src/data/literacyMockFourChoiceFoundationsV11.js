@@ -1,6 +1,6 @@
 import { curatedChildWordImageOverrides } from './childWordImageOverrides.js';
 import { getLiteracyMockAudioV11Path } from './literacyMockAudioV11.js';
-import { getLedaWordAudioPath } from './ledaProductionAudio.js';
+import { getPublishedAssessmentWordPath } from './ledaProductionAudio.js';
 
 export const LITERACY_MOCK_PLAIN_INSTRUCTIONS_V11=Object.freeze({
  'Names need a capital. Choose the right one.':'Choose the name with one capital at the start.',
@@ -204,7 +204,7 @@ export function upgradeFoundationChoicesV11(item, bank) {
     if (item.constructClaim==='identify_spoken_sentence_referent'&&new RegExp(`\\b${label}\\b`,'i').test(item.passage)) continue;
     const image=useImages?pictures(bank).get(textKey(label)):null;
     if (useImages&&!image) throw Error(`Missing exact fourth-option picture: ${item.id}: ${label}`);
-    const path=useAudio?getLedaWordAudioPath(label):'';
+    const path=useAudio?getPublishedAssessmentWordPath(label):'';
     if (useAudio&&!path) throw Error(`Missing exact fourth-option recording: ${item.id}: ${label}`);
     const id = ['c0','c1','c2','c3'].find(value=>!next.choices.some(c=>c.id===value));
     const choice={id,label,...(image||{}),...(useAudio?{audioPath:path}:{})};

@@ -2,6 +2,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fixtureV10} from '../helpers/literacyMockV10Database.js';
+import {assertHistoricalMockEvidence} from '../helpers/literacyMockHistoricalEvidence.js';
 import {query,teacher,other,classId,studentId} from '../helpers/literacyMockDatabase.js';
 import {literacyMockV11SchemaSql,literacyMockV11CatalogueSql} from '../../tools/generateLiteracyMockV11.mjs';
 import {loadLiteracyMockBank,scoreLiteracyMockResponse} from '../../src/data/literacyMockBank.js';
@@ -90,7 +91,8 @@ test('V11 canonical publication, complete delivery, retry receipts and teacher e
    assert.deepEqual(await query(db,"select lp_mock_boundary_state_for_version(lp_mock_boundary_rows_v9($1,$2),'literacy-mock-v11') value",[id,learner]),literacyMockBoundaryState(received.run.responses,{bank:byId}));
    const collected=await control(db,id,'collect',received.mock.revision,'collect');assert.equal(collected.ok,true,collected.error);
    const report=buildLiteracyMockReport(await query(db,'select teacher_get_literacy_mock_report($1) value',[id]),{students:[{id:learner,name}]});const pupil=report.pupils[0];
-   assert.equal(pupil.responses.length,trace.length);assert.equal(pupil.totals.independent,trace.length);assert.equal(pupil.areas.length,8);assert.equal(pupil.maximumPlanned,124);
+   assert.equal(pupil.responses.length,trace.length);assert.equal(pupil.areas.length,8);assert.equal(pupil.maximumPlanned,124);
+   assertHistoricalMockEvidence(pupil, received.run.responses);
    await db.exec(`set fixture.actor='${other}'`);assert.equal((await prepare(db,`${name}-foreign`,[learner])).ok,false);
   }
   await db.exec(`set fixture.actor='${teacher}'`);

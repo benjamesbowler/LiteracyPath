@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fixtureV10 } from '../helpers/literacyMockV10Database.js';
+import { assertHistoricalMockEvidence } from '../helpers/literacyMockHistoricalEvidence.js';
 import { query, teacher, other, classId, studentId } from '../helpers/literacyMockDatabase.js';
 import { literacyMockQuestionLimitsSql, MOCK_QUESTION_LIMIT_MIGRATION } from '../../tools/generateLiteracyMockQuestionLimits.mjs';
 import { loadLiteracyMockBank } from '../../src/data/literacyMockBank.js';
@@ -78,12 +79,26 @@ test('V12 finite question limits preserve canonical adaptation, ownership, immut
       const report=await query(db,'select teacher_get_literacy_mock_report($1) value',[id]);assert.equal(report.ok,true);
       const view=buildLiteracyMockReport(report,{students:[{id:studentId,name:'Synthetic learner'}]});
       const pupil=view.pupils.find(value=>value.studentId===studentId);assert.equal(pupil.maximumPlanned,count);
+      // The saved route used its original keys. A withdrawn picture must
+      // still be visible, but cannot confirm a second independent miss.
+      const eligible = assertHistoricalMockEvidence(pupil, result.run.responses);
+      const original = Object.values(literacyMockBoundaryState(result.run.responses, { bank: byId }));
+      assert.equal(original.filter(area => area.stopReason === 'floor_confirmed').length,
+        pattern === 'correct' ? 0 : count === 15 ? 7 : 8);
       const summary=literacyMockWorkingSummary(pupil);
-      if(pattern==='correct') assert.ok(summary.boundaryAreas.every(area=>area.stopReason==='session_question_limit' && area.boundary===null));
-      else if(count>=16) assert.ok(summary.boundaryAreas.every(area=>area.stopReason==='floor_confirmed'));
-      else {
-        assert.equal(summary.boundaryAreas.filter(area=>area.stopReason==='floor_confirmed').length,7);
-        assert.equal(summary.boundaryAreas.filter(area=>area.stopReason==='session_question_limit' && area.boundary===null).length,1);
+      assert.equal(summary.boundaryAreas.length, 8);
+      for (const area of summary.boundaryAreas) {
+        const inArea = row => byId.get(row.questionId).domainId === area.domainId;
+        const evidence = eligible.filter(inArea);
+        assert.equal(area.eligible, evidence.length);
+        const misses = evidence.filter(row => !row.isCorrect && byId.get(row.questionId).adaptiveAreaBand === 0);
+        assert.equal(area.incorrectByBand[0], misses.length);
+        const confirmed = misses.length === 2;
+        const onlyWithdrawals = !evidence.length && result.run.responses.filter(inArea).length === 2;
+        const reason = confirmed ? 'floor_confirmed' : onlyWithdrawals ? 'independent_followup_needed'
+          : index === count ? 'session_question_limit' : null;
+        assert.equal(area.stopReason, reason, `${key} ${area.domainId}`);
+        assert.deepEqual(area.boundary, confirmed ? { lowerBand: null, upperBand: 0 } : null);
       }
     }
     // Original clients may still prepare and resume the complete 124-budget

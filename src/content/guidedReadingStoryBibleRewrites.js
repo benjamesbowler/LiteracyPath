@@ -443,7 +443,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Cuddly waits.",
       "She asks Woolly.",
       "Woolly hugs her.",
-      "She asks for one more.",
+      "Cuddly asks for one more.",
       "Woolly nods. They hug. Cuddly smiles!"
     ]
   }),
@@ -496,7 +496,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Noisy calls once more.",
       "Sleepy peeks with one eye.",
       "The sky is still dark.",
-      "They frown. Noisy waits for dawn."
+      "Four frowns. Noisy waits for dawn."
     ]
   }),
   "meadow-pals-19-tiny-and-brave-go-on-an-adventure": fictionReview({
@@ -579,10 +579,10 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Clucky brings the flour.",
       "Oops! Giggly spills the flour.",
       "Giggly wipes it up.",
-      "The cake goes in the oven.",
+      "They mix and bake the cake.",
       "Flat! Too little flour?",
       "This time they measure the flour.",
-      "A slice for each!"
+      "A tall cake to share!"
     ]
   }),
   "meadow-pals-24-grumpys-secret": fictionReview({
@@ -593,14 +593,14 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     resolution: "Tiny finds Grumpy's garden and beams when Grumpy shares it.",
     pages: [
       "Grumpy goes out at dawn.",
-      "Tiny looks for him.",
+      "Tiny asks where he went.",
       "Woolly does not know.",
       "Clucky does not know.",
       "Bouncy does not know.",
       "Tiny takes the path.",
       "Grumpy grows green plants.",
       "He wets the soil.",
-      "Grumpy shows his friends weeks later.",
+      "Weeks pass. His friends see flowers!",
       "Tiny smiles in Grumpy's garden."
     ]
   }),
@@ -777,7 +777,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     pages: [
       "Look at the wheel. Its face is a circle.",
       "This sign has a square face.",
-      "This roof edge makes a triangle.",
+      "Trace the edges of this roof. Can you see a triangle?",
       "This book cover is a rectangle.",
       "This egg has an oval outline.",
       "Look for flat shapes on things."
@@ -894,7 +894,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Rain boots keep my feet dry.",
       "Mittens keep my hands warm.",
       "Pajamas are clothes for sleeping.",
-      "I wear my jacket to play outside."
+      "We wear jackets to play outside."
     ]
   }),
   "gr-e-50": nonfictionReview({
@@ -1298,7 +1298,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "The bee carries pollen to the next flower. Later, fruit can grow.",
       "Worker bees gather nectar from thousands of flowers to make honey.",
       "More blooming plants give hungry bees more places to feed.",
-      "Honeybees make food for other bees. They also carry pollen between flowers."
+      "Which bees made the honey? The honeybees did. They carried pollen from flower to flower, too."
     ]
   }),
   "level-c-nonfiction-02-volcanoes": nonfictionReview({
@@ -1348,7 +1348,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Look closely through a telescope. Space rocks made these bowl-shaped holes, called craters.",
       "In 1969, Apollo 11 astronauts walked across that rocky ground. They brought samples home.",
       "Scientists study those Moon rocks to learn how the Moon formed and changed.",
-      "Telescopes show the Moon’s surface. Astronauts brought back Moon rocks. Scientists study the rocks to learn more about the Moon."
+      "Look up tonight. Can you spot a dark patch on the Moon? What would you look for with a telescope?"
     ]
   }),
   "level-c-nonfiction-05-how-seeds-grow": nonfictionReview({

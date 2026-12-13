@@ -129,3 +129,19 @@ test("a paused replay outranks a new suggestion without overriding an assignment
   assert.equal(resolveAdventureMapContinuation({...policy,resumeCycleId:"cycle-4"}).cycle.id, "cycle-2");
   assert.equal(resolveAdventureMapContinuation({...policy,cycles:cycles.slice(1,3)}).cycle.id, "cycle-2");
 });
+
+test("a miss is actionable in the same cycle and a fresh initial-sound picture follows a letter choice", () => {
+  const cycle = cycles.find(c => c.cycleNumber === 15);
+  const miss = { mechanicId:"soundChoice", construct:"heard_phoneme_grapheme_mapping", targetSound:"sh",
+    responseStatus:"incorrect", selectedAnswer:"ch", targetWord:"ship" };
+  const progress = { cycles: { [cycle.id]: { lastCheck:{ questionRecords:[miss] } } } };
+  const [sound] = buildStationVisit(cycle, "sounds", { progress, ...options });
+  const [picture] = buildStationVisit(cycle, "hunt", { progress, ...options });
+  assert.equal(sound.targetGrapheme, "sh");
+  assert.equal(picture.targetGrapheme, "sh");
+  assert.equal(picture.construct, "initial_phoneme_discrimination");
+  assert.notEqual(picture.answer, "ship");
+  assert.deepEqual(buildStationVisit(cycle, "check", { progress, ...options }), buildStationRounds(cycle,"check",options));
+  const before = cycles.find(c => c.cycleNumber === 10);
+  assert.ok(!buildStationVisit(before, "hunt", { progress, ...options }).some(item => item.targetGrapheme === "sh"));
+});

@@ -83,7 +83,9 @@ async function normalizeWave(record) {
       "-i",
       record.wavPath,
       "-af",
-      "loudnorm=I=-24:TP=-2:LRA=7,afade=t=in:st=0:d=0.015",
+      record.pronunciation
+        ? "adelay=105:all=1,apad=pad_dur=0.25,loudnorm=I=-24:TP=-2:LRA=7"
+        : "loudnorm=I=-24:TP=-2:LRA=7,afade=t=in:st=0:d=0.015",
       "-codec:a",
       "libmp3lame",
       "-b:a",
@@ -110,9 +112,12 @@ async function synthesize(accessToken, record, attempt = 0) {
       "x-goog-user-project": projectId
     },
     body: JSON.stringify({
-      input: { text: record.synthesisText },
+      input: record.pronunciation ? { ssml: record.pronunciation.ssml } : { text: record.synthesisText },
       voice: { languageCode: "en-US", name: voiceName },
-      audioConfig: { audioEncoding: "LINEAR16", sampleRateHertz: 24000 }
+      audioConfig: {
+        audioEncoding: "LINEAR16", sampleRateHertz: 24000,
+        ...(record.pronunciation ? { speakingRate: record.pronunciation.speakingRate } : {})
+      }
     })
   });
 
@@ -150,10 +155,17 @@ const records = spokenItems.map(item => {
   const text = item.text.trim();
   const key = normalizeLedaAudioText(text);
   const repairRevision = repairedKeys.has(key) ? repairs.revision : "";
-  const id = `${slug(key) || "story-page"}-${hash(`${voiceName}|story_page|${key}${repairRevision ? `|${repairRevision}` : ""}`)}`;
-  const existingWordPath = !repairRevision && item.pageId.endsWith("-word") ? getLedaWordAudioPath(text) : "";
+  const pronunciation = Object.hasOwn(repairs.pronunciations, key) ? repairs.pronunciations[key] : null;
+  if (pronunciation && normalizeLedaAudioText(pronunciation.ssml.replace(/<[^>]*>/g, "")) !== key) {
+    throw new Error(`Spoken text does not match the Story Quest phrase: ${key}`);
+  }
+  const identity = pronunciation
+    ? [voiceName, pronunciation.ssml, pronunciation.speakingRate, pronunciation.take].join("|")
+    : `${voiceName}|story_page|${key}${repairRevision ? `|${repairRevision}` : ""}`;
+  const id = `${slug(key) || "story-page"}-${hash(identity)}`;
+  const existingWordPath = !pronunciation && !repairRevision && item.pageId.endsWith("-word") ? getLedaWordAudioPath(text) : "";
   return {
-    ...item, key, text, repairRevision,
+    ...item, key, text, repairRevision, pronunciation,
     synthesisText: repairRevision && !/[.!?]$/.test(text) ? `${text}.` : text,
     wavPath: path.join(outputDirectory, `${id}.wav`),
     mp3Path: existingWordPath ? path.join(repositoryRoot, "public", existingWordPath) : path.join(outputDirectory, `${id}.mp3`),
@@ -176,6 +188,10 @@ for (const record of selectedRecords.filter(
     candidates.findIndex(other => other.key === candidate.key) === index
 )) {
   if (!(await hasNonEmptyFile(record.mp3Path))) missingRecords.push(record);
+}
+
+if (process.argv.includes("--existing-only") && missingRecords.length) {
+  throw new Error(`Missing Story Quest clips: ${missingRecords.map(record => record.key).join(", ")}`);
 }
 
 let accessToken = "";
@@ -214,6 +230,7 @@ const clips = await Promise.all(uniqueRecords.filter(record => map[record.key]).
   key: record.key,
   text: record.text,
   synthesisText: record.synthesisText,
+  ...(record.pronunciation ? { pronunciation: record.pronunciation } : {}),
   ...(record.repairRevision ? { repairRevision: record.repairRevision } : {}),
   audioPath: record.publicPath,
   audioSha256: createHash("sha256").update(await readFile(record.mp3Path)).digest("hex"),

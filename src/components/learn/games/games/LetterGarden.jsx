@@ -1,6 +1,7 @@
 import { GardenEncore } from "./ValleyEncore.jsx";
 import { AdventureGame } from "./AdventureGame.jsx";
 import { useMemo, useState } from "react";
+import { phonicsPictureClue } from "../../../../utils/phonicsPicturePrompts.js";
 import { getChildWordAsset } from "../../../../data/childAssets.js";
 import { CAST } from "../../../../features/soundSeekers/v3/content/cast.js";
 import { WordPicture, PhonicsTargetHint } from "./PhonicsPlayShared.jsx";
@@ -19,19 +20,7 @@ function Flower({ grown, kind = "sunflower" }) {
 }
 
 function gardenClue(word) {
-  return ({
-    rope: "A thick cord", rode: "Went by bike", song: "Music with words", sing: "Use your voice",
-    spot: "A small mark", spit: "Water in your mouth", chin: "Below your mouth", roof: "Top of a house", room: "Part of a house",
-    pound: "Hit hard", sound: "What you hear", chick: "A baby bird", check: "Look carefully", trail: "A path",
-    jet: "A fast plane", bat: "A flying animal", dot: "A tiny spot", cap: "Wear it",
-    tap: "Water comes out", top: "It spins", tin: "Metal can", mug: "A cup", mat: "On the floor",
-    fig: "A fruit", game: "Time to play",
-    hide: "Keep out of sight", hike: "A long walk", feed: "Give food", shade: "Out of the sun",
-    munch: "Eat with a crunch", sharp: "With a fine point", share: "Give some", short: "Not long", shout: "Call loudly",
-    wishes: "Hopes", point: "Show with a finger", story: "A tale", strong: "Can lift a lot",
-    glow: "Give a soft light", blow: "Puff out air", light: "It helps you see", shake: "Move it quickly",
-    cheek: "Side of a face", cheer: "Clap and call out", charm: "Tiny piece of jewellery", chart: "A display of facts",
-    fort: "A den to play in", chip: "A crunchy snack", chop: "Cut up food", paint: "A tin of colour",
+  return phonicsPictureClue(word) || ({
     gave: "Handed over", form: "A shape", hive: "A home for bees", sand: "On a beach", bull: "A big farm animal",
     boom: "A loud noise", chap: "A man", carp: "A kind of fish", feel: "Touch", wish: "A hope",
     woof: "A dog’s bark", fishes: "Tries to catch fish", strung: "Put on a thread", drain: "Water runs down it",
@@ -74,11 +63,11 @@ function GardenBed({ rounds, state, isSoundEnabled }) {
       <button type="button" className="pb-replay" disabled={state.paused || !canHear} onClick={replay} aria-label="Hear target word"><span aria-hidden="true">♪</span></button>
     </header>
     <div className="pb-world">
-      <div className="pb-garden-guide"><img src={CAST.woolly.heroSprite || CAST.woolly.sprite} alt={CAST.woolly.name} draggable="false" /></div>
+      <div className="pb-garden-guide"><img onError={event => { event.currentTarget.hidden = true; }} src={CAST.woolly.heroSprite || CAST.woolly.sprite} alt={CAST.woolly.name} draggable="false" /></div>
       <div className="pb-garden-pictures has-comparison">
         <div className="pb-garden-choice">
           <span>{comparison ? "You made" : "Before"}</span>
-          {getChildWordAsset(prior)?.image ? <WordPicture key={prior} word={prior} /> : <small>{gardenClue(prior)}</small>}
+          {getChildWordAsset(prior)?.image ? <WordPicture key={prior} word={prior} secret /> : <small>{gardenClue(prior)}</small>}
           <strong>{prior}</strong>
         </div>
         <div className="pb-garden-goal"><span>{!solved ? gardenClue(round.word) : "Grown"}</span><WordPicture key={round.word} word={round.word} answerNeutral={!solved} />{solved && <strong>{round.word}</strong>}<PhonicsTargetHint word={round.word} mistakes={mistakes} solved={solved} /></div>
@@ -89,7 +78,7 @@ function GardenBed({ rounds, state, isSoundEnabled }) {
       </div>
       <div className="pb-grown-garden" aria-label="Plants grown">{state.grown.filter(item => solved || item.word !== round.word).slice(-5).map(item => <div key={item.id}><Flower grown kind={item.flower} /><span>{item.word}</span></div>)}</div>
     </div>
-    <p className="pb-feedback" role="status" aria-live="polite">{solved ? `${round.sourceWord} becomes ${round.word}! Your flower is growing.` : wrong || `Keep the other letters. Change letter ${round.changeIndex + 1} to match the picture.`}</p>
+    <p className="pb-feedback" role="status" aria-live="polite">{solved ? `${round.sourceWord} becomes ${round.word}! Your flower is growing.` : wrong || `Keep the other letters. Change letter ${round.changeIndex + 1} to match the clue.`}</p>
   </section>;
 }
 

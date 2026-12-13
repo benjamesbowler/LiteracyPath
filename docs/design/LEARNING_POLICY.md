@@ -273,3 +273,27 @@ create new explanatory speech through browser TTS. Original built correct parts
 survive teaching. Unknown/old archives retain their recorded scoring semantics;
 new practice and Progress Check instruments require explicit admission and cannot
 fall through to formal Skills evidence.
+
+## Optional Transfer Missions
+
+Home offers these short challenges separately from formal assessment and the
+in-lesson response system. The learner needs a confirmed EL placement and the
+spellings used by the task. The CVC set requires the single-letter choices,
+digraphs also require sh, ch and th, and blends require Late Partial or later.
+An attempt count, candidate placement or another child's record cannot unlock
+a challenge. Opening one counts toward the daily limit. The same reviewed
+version can resume after a break while the prerequisites remain in place.
+
+Each mission rehearses its own response format, then samples three items.
+The single-word, sentence and short-text contexts describe the printed task.
+They do not certify that a child has never seen a word. Listening is optional
+on the single-word spelling clues. The record distinguishes a request for a
+word recording from a correction. A first miss is saved before the answer
+model appears, including when a child leaves at that point. Only the worked
+choice can finish that item. The observation preserves both responses.
+
+Version `transfer-v3-2026.12` keeps the existing mission IDs, completion history,
+progress schema and evidence purpose. Responses from an older version are never
+carried into a revised prompt. Teachers can see old results without invented
+first-choice detail. Neither corrections nor first tries award mastery, change
+placement or replace a later independent check.

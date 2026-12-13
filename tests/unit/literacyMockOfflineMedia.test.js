@@ -1,9 +1,31 @@
+import { resolveLiteracyMockAudioPath, publishedAssessmentAudioPath } from '../../src/data/literacyMockAudioDelivery.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createMockOfflineMedia,prepareMockOfflineMedia,mockOfflineMediaPaths,mockOfflineMediaAssetLimit,MOCK_OFFLINE_MEDIA_MAX_ASSETS } from '../../src/utils/literacyMockOfflineMedia.js';
 import { loadLiteracyMockBank } from '../../src/data/literacyMockBank.js';
 import { withRepairedImageVersion } from '../../src/utils/repairedImageVersion.js';
 import { readFile } from 'node:fs/promises';
+test('word corrections retain the published cue identity and never replay a superseded cached take', async () => {
+ const env = environment();
+ const path = '/audio/production/en-US/isolated_word/fit-1257b065e3.mp3';
+ const repaired = resolveLiteracyMockAudioPath(path);
+ assert.equal(repaired, '/audio/production/en-US/isolated_word/fit-77a429110b.mp3');
+ assert.equal(publishedAssessmentAudioPath(repaired), path);
+ assert.equal(publishedAssessmentAudioPath(path), path);
+ assert.equal(resolveLiteracyMockAudioPath('blob:retained'), 'blob:retained');
+ assert.equal(resolveLiteracyMockAudioPath('/audio/fit.mp3'), '/audio/fit.mp3');
+ env.entries.set(path, new Response(new Uint8Array([8]), {headers:{'content-type':'audio/mpeg'}}));
+ const online = await prepareMockOfflineMedia([path], env.options);
+ assert.deepEqual(env.fetched.map(row => row.path), [repaired]);
+ assert.equal(online.has([path]), true);
+ assert.equal(online.bytes, 3);
+ assert.match(online.resolve(path), /^blob:/);
+ online.dispose();
+ const offline = await prepareMockOfflineMedia([path], {...env.options, fetcher: async () => { throw Error('offline'); }});
+ assert.equal(offline.has([path]), true);
+ assert.equal(offline.bytes, 3);
+ offline.dispose();
+});
 function environment({failPut=false}={}) {
  const entries=new Map(), fetched=[], revoked=[];let created=0;
  return {fetched,revoked,entries,options:{

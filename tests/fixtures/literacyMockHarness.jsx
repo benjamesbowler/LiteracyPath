@@ -9,6 +9,7 @@ import { useStudentFocusSession } from '../../src/hooks/useStudentFocusSession.j
 import { TeacherLiteracyMockPanel } from '../../src/components/progress/TeacherLiteracyMockPanel.jsx';
 import { loadLiteracyMockBank, literacyMockTutorialIdsForVersion } from '../../src/data/literacyMockBank.js';
 import { loadLiteracyMockRuntimeBank } from '../../src/data/literacyMockRuntimeBank.js';
+import { selectLiteracyMockTutorials } from '../../src/utils/literacyMockReadiness.js';
 import { selectLiteracyMockPlan, selectLiteracyMockFreshCheck, mockChoices } from '../../src/utils/literacyMockPlanner.js';
 import { literacyMockFocus, sameLiteracyMockTask } from '../../src/utils/literacyMockConditions.js';
 import { buildLiteracyExposureIndex, getLiteracyExposure } from '../../src/utils/literacyEvidence.js';
@@ -397,10 +398,22 @@ const client = { async call(name, args = {}) {
   if (lose) throw new Error('Simulated response lost after server commit');
   return { data: result };
 } };
+const root = createRoot(document.getElementById('root'));
 window.__literacyMock = {
+  // Exercise the same React renderer even when Vite uses a private cache.
+  showCollectionPanel(props) {
+    root.render(<div id="collection-regression"><TeacherLiteracyMockPanel {...props}/></div>);
+  },
   device: () => JSON.parse(localStorage.getItem(`lp-mock-outbox:student-a:${state.session.id}`) || 'null'),
   deviceItem:()=>{const box=JSON.parse(localStorage.getItem(`lp-mock-outbox:student-a:${state.session.id}`) || 'null');return box ? clone(bank.find(item=>item.id===box.run.plan.itemIds[box.run.responses.length])) : null;},
-  state: () => ({ ...clone(state), run: effectiveRun() }), rawResponses: () => clone(state.run?.responses || []), planItems: () => state.run?.plan.itemIds.map(id => clone(bank.find(item => item.id === id))) || [], choiceOrder: id => clone(mockChoices(bank.find(item => item.id === id), query.get('mode') === 'format' ? 'browser-format' : state.run?.plan.seed || `warmup:${state.session.id}:student-a`)), tutorials: () => Object.values(literacyMockTutorialIdsForVersion(contentVersion)).map(id => clone(bank.find(item => item.id === id))), item: () => clone(query.get('mode') === 'format' ? chosen : bank.find(item => item.id === state.run?.plan.itemIds[state.run.responses.length])),
+  state: () => ({ ...clone(state), run: effectiveRun() }), rawResponses: () => clone(state.run?.responses || []), planItems: () => state.run?.plan.itemIds.map(id => clone(bank.find(item => item.id === id))) || [], choiceOrder: id => clone(mockChoices(bank.find(item => item.id === id), query.get('mode') === 'format' ? 'browser-format' : state.run?.plan.seed || `warmup:${state.session.id}:student-a`)),
+  tutorials: () => {
+    const mock = state.session.mock;
+    const pool = currentShortRoute && mock.plan_kind !== 'fresh_check'
+      ? available.filter(item => item.tutorialOnly || item.adaptiveMixedEligible) : available;
+    return clone(selectLiteracyMockTutorials(pool, literacyMockTutorialIdsForVersion(contentVersion), mock));
+  },
+  item: () => clone(query.get('mode') === 'format' ? chosen : bank.find(item => item.id === state.run?.plan.itemIds[state.run.responses.length])),
   setFault(fault) { state.fault = fault; persist(); },
   finishCollection(pending = 0) {
     state.session.status = 'ended';
@@ -428,4 +441,4 @@ function Harness() {
   return <LiteracyMockPage client={client} token="local-browser-fixture" studentId="student-a" studentName="Alex" focusSession={state.session}/>;
 }
 const harness = <Harness/>;
-createRoot(document.getElementById('root')).render(query.get('strictMode') === '1' ? <React.StrictMode>{harness}</React.StrictMode> : harness);
+root.render(query.get('strictMode') === '1' ? <React.StrictMode>{harness}</React.StrictMode> : harness);

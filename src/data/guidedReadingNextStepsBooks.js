@@ -5006,11 +5006,6 @@ const MANUSCRIPTS = deepFreeze([
         "reason": "The vowel is long /oʊ/, not short o; exact HFW introduced in Cycle 5."
       },
       {
-        "word": "see",
-        "cycle": 11,
-        "reason": "Whole word taught in Cycle11; ee /iː/ is not yet part of the regular code. This does not license other ee words."
-      },
-      {
         "word": "the",
         "cycle": 2,
         "reason": "Whole-word HFW from Cycle 2; voiced th and unstressed schwa are not yet available as general code. Every occurrence precedes a consonant sound."
@@ -5270,20 +5265,6 @@ const MANUSCRIPTS = deepFreeze([
         "note": "Fully regular within the declared VC/CVC scope; U.S. short-vowel pronunciation."
       },
       {
-        "word": "see",
-        "graphemes": [
-          "s",
-          "ee"
-        ],
-        "sounds": [
-          "s",
-          "iː"
-        ],
-        "firstCycle": 11,
-        "type": "exception",
-        "note": "Whole word taught in Cycle11; ee /iː/ is not yet part of the regular code. This does not license other ee words."
-      },
-      {
         "word": "set",
         "graphemes": [
           "s",
@@ -5421,7 +5402,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 4,
-        "text": "I see no cup for me.",
+        "text": "No cup for me?",
         "imageBrief": "Clean, clear, bright cartoon with crisp continuous outlines and flat colors; simple cel shading only. No painterly marks, paper/canvas texture, patchy daubs, embossing, fuzzy edges or generated lettering. Keep Small Steps canon faces, proportions, clothing and animal markings. Landscape composition with all important action fully visible. Sam looks at his own empty place on the mat. Dad has the green mug, Dot has the red cup, and the yellow cup remains visibly on the tray.",
         "imageAlt": "Sam looks at his empty place on the mat. His yellow cup is still on the tray.",
         "state": {
@@ -5579,9 +5560,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "After decoding, track who has a drink. Ask what Sam notices and how the last page changes his role. Keep independent attempts separate from narration support.",
       "fluency": "Read the repeated I get frame as a smooth phrase. Give the final I sip a quiet, satisfying pause."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:ea21491b5f204123",
-    "reviewedManuscriptSha256": "241140fe14162dbfdf031530a413196c5a5c570ab16b9ec03fda3e59bfd8a738",
+    "reviewedAt": "2026-12-13",
+    "reviewedTextFingerprint": "fnv1a64:20f69b276727621a",
+    "reviewedManuscriptSha256": "0b6d4c8b9f48f3a7365686ac846ad56bb07f7020c52708152f8bfb797150fc91",
     "readingBandProfile": "standard",
     "additionalPrerequisites": []
   },
@@ -8681,7 +8662,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 5,
-        "text": "I dash to the hut.\nDot is last at the hut.",
+        "text": "I dash to the hut. Dot is last.\nI dash to the log.",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. Sam has dashed back to the hut and stands there. Dot is still approaching behind. The contrast with their shared arrival is visible.",
         "imageAlt": "Sam reaches the hut while Dot is still running.",
         "state": {
@@ -8773,9 +8754,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “What did Sam change to make the race work for both of them?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 4 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:b7731abe98ad3000",
-    "reviewedManuscriptSha256": "42a1745889fcfa7aa5c2df27711741ad25c8ea6b8ccc3d3322748671b47c11e8",
+    "reviewedAt": "2026-12-13",
+    "reviewedTextFingerprint": "fnv1a64:954b2f047eb79520",
+    "reviewedManuscriptSha256": "1f128fdfec3613f0036e91085bcfa31b9ae42d5cb4ab5f8710af407b2ee98f1e",
     "type": "fiction",
     "readingBandProfile": "standard",
     "readingMode": "decodable",
@@ -8841,22 +8822,6 @@ const MANUSCRIPTS = deepFreeze([
         "firstCycle": 2,
         "type": "exception",
         "note": "Unstressed article uses schwa. Explicit HFW first introduced in Cycle 2."
-      },
-      {
-        "word": "and",
-        "graphemes": [
-          "a",
-          "n",
-          "d"
-        ],
-        "sounds": [
-          "æ",
-          "n",
-          "d"
-        ],
-        "firstCycle": 4,
-        "type": "regular",
-        "note": "Reviewed U.S. pronunciation using only these taught correspondences; any adjacent consonants additionally require the book’s named blending lessons. Final s is /s/ only when written in this record."
       },
       {
         "word": "cup",
@@ -9177,7 +9142,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 4,
-        "text": "I set a cup and a cup\non the mat.",
+        "text": "I set the cups on the mat.",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. Dot places two inverted red cups side by side on the mat. The third cup waits to one side.",
         "imageAlt": "Dot puts two cups beside each other.",
         "state": {
@@ -9255,9 +9220,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “What did Dot change after the cups fell?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 5 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
-    "reviewedAt": "2026-11-22",
-    "reviewedTextFingerprint": "fnv1a64:1c1571025e3b0753",
-    "reviewedManuscriptSha256": "e161c702d64874281051d1d8ea30a132fb971bdcd9a9a32580d623b1862be95f",
+    "reviewedAt": "2026-12-13",
+    "reviewedTextFingerprint": "fnv1a64:d515fbd7c7a2451c",
+    "reviewedManuscriptSha256": "f47f22c40a770b6e0570be1e8e51559c571c96edfa1a616d8855d1af6f6e948e",
     "type": "fiction",
     "readingBandProfile": "standard",
     "readingMode": "decodable",
@@ -10396,22 +10361,6 @@ const MANUSCRIPTS = deepFreeze([
         "note": "Final o represents /oʊ/. Explicit HFW first introduced in Cycle 5."
       },
       {
-        "word": "not",
-        "graphemes": [
-          "n",
-          "o",
-          "t"
-        ],
-        "sounds": [
-          "n",
-          "ɑ",
-          "t"
-        ],
-        "firstCycle": 5,
-        "type": "regular",
-        "note": "Reviewed U.S. pronunciation using only these taught correspondences; any adjacent consonants additionally require the book’s named blending lessons. Final s is /s/ only when written in this record."
-      },
-      {
         "word": "of",
         "graphemes": [
           "o",
@@ -10724,7 +10673,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 3,
-        "text": "Dot got the dish to the hut.\nThen Dot sat.\nThe cup was not in the hut.",
+        "text": "Dot got the dish to the hut.\nThen Dot sat. No cups!",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. Dot has delivered the cream dish beside the jug and sits briefly at the rug’s edge with tired shoulders. The three blue cups and buns are still on the supply table.",
         "imageAlt": "Dot sits beside the jug and dish while the cups remain on the table.",
         "state": {
@@ -10841,9 +10790,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “How did the snack job change after Dot sat down?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 6 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:0b77f2f0d514493e",
-    "reviewedManuscriptSha256": "a1bbea4bccc5750e5d2d7437678769d89657ebc9c7a7d4d8f9ec61eb94e1c345",
+    "reviewedAt": "2026-12-13",
+    "reviewedTextFingerprint": "fnv1a64:2886109f167f0425",
+    "reviewedManuscriptSha256": "482d948c3c2d7152fb3e63ac2347a4654752996390dd392cce7b5eeb22fbbf69",
     "type": "fiction",
     "readingBandProfile": "standard",
     "readingMode": "decodable",
@@ -11439,7 +11388,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 5,
-        "text": "I get a red bit.\nDad and I fit it in.",
+        "text": "I get a bit.\nDad and I fit the red path.",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. Sam selects the correct neighboring piece from the table. He and Dad place it against the first piece so the red path joins.",
         "imageAlt": "Sam and Dad join two map pieces along the red path.",
         "state": {
@@ -11537,9 +11486,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “What helped Sam choose the right puzzle piece?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 5 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:65e8861cf89a0f35",
-    "reviewedManuscriptSha256": "901b5c24d99a806c09b900e7c67f99179790c146d2c4a263edc55ca90070510b",
+    "reviewedAt": "2026-12-13",
+    "reviewedTextFingerprint": "fnv1a64:d268b36035be0bb9",
+    "reviewedManuscriptSha256": "f25c6a738752c5e474929ad2d042ca363bec04c7315ca4ca5aa15dfc20297417",
     "type": "fiction",
     "readingBandProfile": "standard",
     "readingMode": "decodable",
@@ -12005,7 +11954,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 2,
-        "text": "I tug and tug.\nThe rag is with Dad.",
+        "text": "I tug and tug.\nDad can tug!",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. Dot leans back gently holding the cloth with both hands. Dad remains balanced and seated, still holding his end.",
         "imageAlt": "Dot pulls on the cloth while Dad stays seated.",
         "state": {
@@ -12109,9 +12058,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “What changed when Sam joined Dot?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 4 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:87362958898f0852",
-    "reviewedManuscriptSha256": "b7cf7944f25d4fb5c94b1bf143b4cdc70a137eedb67088467e35bb6c4b88ec47",
+    "reviewedAt": "2026-12-13",
+    "reviewedTextFingerprint": "fnv1a64:e941f906f4802bc6",
+    "reviewedManuscriptSha256": "3501e860ae9ae5e4e736f14b1293109e4c7a2b0623c6a22a8e73867a8af1db94",
     "type": "fiction",
     "readingBandProfile": "standard",
     "readingMode": "decodable",
@@ -17090,7 +17039,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 6,
-        "text": "\"A bun for you,\" said Sam.\nDot set a cup on the rug for Sam.",
+        "text": "\"A bun for you,\" said Sam.\nDot set a cup on the rug.",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. Sam offers one bun to Dot. Dot brings the remaining blue cup onto the rug and sets it for Sam; the first cup moves beside Dot. Exactly two cups and two buns.",
         "imageAlt": "Sam offers Dot a bun as she sets a cup on the rug.",
         "state": {
@@ -17168,9 +17117,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “What did Sam do after Dot stopped fetching things?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 5 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:e197201836cc549e",
-    "reviewedManuscriptSha256": "2a9066677d75d2423b76408a40dd67f0b4d8280955aa5b0d2f6db94cc1a04e38",
+    "reviewedAt": "2026-12-13",
+    "reviewedTextFingerprint": "fnv1a64:9f77dba48fcdfbe2",
+    "reviewedManuscriptSha256": "758f8557be26cc23de07381f4d01a9bbd98d65579bcc4a3ddcaa359312111ced",
     "type": "fiction",
     "readingBandProfile": "standard",
     "readingMode": "decodable",

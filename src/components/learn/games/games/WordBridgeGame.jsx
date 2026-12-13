@@ -22,7 +22,7 @@ import {
 } from "../../../../utils/curriculumLadder.js";
 import { makeCatchUp } from "../../../../utils/catchUpQueue.js";
 import { starRubric } from "../../../../utils/starRubric.js";
-import { wordBridgeContentLadder, wordBridgeContentVersion } from './wordBridgeContent.js';
+import { wordBridgeContentLadder, wordBridgeContentVersion, wordBridgeMeaningClue } from './wordBridgeContent.js';
 import { bridgeRepair, bridgeSag } from './wordBridgeRepair.js';
 import { speak, speakWord, speakPhoneme, hasRecordedSpeech } from "../../../../utils/learnGamesAudio.js";
 import { isInteractiveKeyTarget } from "../../../../utils/interactiveEventTarget.js";
@@ -402,11 +402,15 @@ function startGame(mount, opts) {
     const available = canHearTarget();
     elHear.style.display = available ? "grid" : "none";
     elHear.disabled = !available;
-    if (currentLevel && !Array.isArray(currentLevel.target) && !phonicsTargetHint(currentLevel.target, levelMistakes)) {
-      const hasPicture = pictureCue.style.display === "block";
-      const prompt = available ? "Build the word you hear" : hasPicture ? "Build the picture word" : "Picture missing. Turn on sound in Tools.";
-      if (elLab.textContent !== prompt) elLab.textContent = prompt;
-    }
+    if (!currentLevel) return;
+    const target = currentLevel.target;
+    const sentence = Array.isArray(target);
+    if (!sentence && phonicsTargetHint(target, levelMistakes)) return;
+    const heardOrPlaying = available && cue.snapshot().delivery !== "unavailable";
+    const prompt = heardOrPlaying ? (sentence ? "Build the sentence" : "Build the word you hear")
+      : !sentence && pictureCue.style.display === "block" ? "Build the picture word"
+        : wordBridgeMeaningClue(target);
+    if (elLab.textContent !== prompt) elLab.textContent = prompt;
   }
 
   // "Hear the word" is exposed only when this exact target has a recording.

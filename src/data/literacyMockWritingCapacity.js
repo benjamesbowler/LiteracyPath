@@ -1,4 +1,4 @@
-import { getLedaInstructionAudioPath, getLedaWordAudioPath } from './ledaProductionAudio.js';
+import { getLedaInstructionAudioPath, getPublishedAssessmentWordPath } from './ledaProductionAudio.js';
 import { WRITING_PURPOSE_CAPACITY } from './literacyMockWritingPurposeCapacity.js';
 import { WRITING_CONVENTIONS_CAPACITY } from './literacyMockWritingConventionsCapacity.js';
 import { WRITING_ORGANIZATION_CAPACITY } from './literacyMockWritingOrganizationCapacity.js';
@@ -29,7 +29,7 @@ export function buildLiteracyMockWritingCapacityItems(bank) {
       const recording = row.choiceAudioOverrides?.[choice.label];
       return {
         role: 'choice', choiceId: choice.id, value: choice.label, text: choice.label,
-        path: recording?.path || getLedaWordAudioPath(choice.label) || getLedaInstructionAudioPath(choice.label),
+        path: recording?.path || getPublishedAssessmentWordPath(choice.label) || getLedaInstructionAudioPath(choice.label),
         ...(recording ? { recordingProvenance: recording } : {}),
       };
     }));

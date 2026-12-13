@@ -78,11 +78,11 @@ function SentenceRepairStage({ scene, state, round, setRound, correct, miss, fin
   const task = recovery ? repairLearningTask(state, round, options) : null;
   return <section className={`psw-game psw-repair${answer ? " is-repaired" : ""}${paused ? " is-paused" : ""}`} data-phonics-mode="quiz" data-repair-index={round} aria-label="Sentence Fix-It sign workshop">
     <header className="psw-hud"><div><strong>Fix the forest sign</strong><span>{recovery ? "Learn the repair, then try a new sign." : fix.prompt}</span></div>{!recovery && <button type="button" className="psw-speaker" aria-label={`Change speaker, now ${speaker.name}`} disabled={paused || Boolean(answer)}
-      onClick={() => scene.setHelper(1 - scene.helper)}><img src={speaker.sprite} alt="" /> ↻</button>}<span className="psw-progress">Sign {round + 1}/{state.fixes.length}</span>{!recovery && <button type="button" className="psw-replay" aria-label={recordedReplay ? answer ? "Hear the fixed sentence" : "Hear the repair instruction" : answer ? "Read the fixed sentence" : "Read the sign"} disabled={!canReplay} onClick={() => ownReplay(speak(replayText))}>{recordedReplay ? "♪" : "▤"}<span>{recordedReplay ? "Hear" : "Read text"}</span></button>}</header>
+      onClick={() => scene.setHelper(1 - scene.helper)}><img key={speaker.name} onError={event => { event.currentTarget.style.display = "none"; }} src={speaker.sprite} alt="" /> ↻</button>}<span className="psw-progress">Sign {round + 1}/{state.fixes.length}</span>{!recovery && <button type="button" className="psw-replay" aria-label={recordedReplay ? answer ? "Hear the fixed sentence" : "Hear the repair instruction" : answer ? "Read the fixed sentence" : "Read the sign"} disabled={!canReplay} onClick={() => ownReplay(speak(replayText))}>{recordedReplay ? "♪" : "▤"}<span>{recordedReplay ? "Hear" : "Read text"}</span></button>}</header>
     <div className={`psw-repair-clearing${recovery ? " psw-learning-clearing" : ""}`}>
       {pending && <div className="psw-save-alert" role="alert"><p>Your answer is kept here. Retry saving before continuing.</p><button type="button" disabled={paused} onClick={retryAcceptance}>Retry save</button></div>}
       {recovery ? <div className="psw-learning-world" ref={learningWorld}>
-        <img className="psw-learning-pal" src={CAST.luna.sprite} alt="Luna the owl" draggable="false" />
+        <img className="psw-learning-pal" onError={event => { event.currentTarget.hidden = true; }} src={CAST.luna.sprite} alt="Luna the owl" draggable="false" />
         <LearningPracticeTask id={recovery.id || recovery.task?.episode.id || task.question.id} instrument="recognition_repair" {...task}
           checkpoint={recovery.task} modelFirst={recovery.modelFirst} initialResponse={recovery.modelFirst ? null : { selected: recovery.selected, correct: false }} supportUsed={["repair_context"]} paused={paused}
           explanation={question => `${question.prompt} ${repairFeedback({ ...question, kind: question.construct }, question.answer, true)} ${completeRepairDisplay(question.display, question.answer)}`}
@@ -102,9 +102,9 @@ function SentenceRepairStage({ scene, state, round, setRound, correct, miss, fin
             acceptPiece(fix.answer);
           }} />
       </div> : <>
-      <img className="psw-repair-guide" src={speaker.sprite} alt={speaker === CAST.luna ? "Luna the owl" : speaker.name} draggable="false" />
+      <img className="psw-repair-guide" key={speaker.name} onError={event => { event.currentTarget.hidden = true; }} src={speaker.sprite} alt={speaker === CAST.luna ? "Luna the owl" : speaker.name} draggable="false" />
       <div className={`psw-listener${answer ? completeRepairDisplay(fix.display, answer).endsWith("?") ? " is-replying" : " is-going" : ""}`}>
-        <img src={listener.sprite} alt={listener.name} draggable="false" />
+        <img key={listener.name} onError={event => { event.currentTarget.hidden = true; }} src={listener.sprite} alt={listener.name} draggable="false" />
         {answer && completeRepairDisplay(fix.display, answer).endsWith("?") && <span>Let’s see!</span>}
       </div>
       <div className="psw-sign-post" aria-hidden="true" />

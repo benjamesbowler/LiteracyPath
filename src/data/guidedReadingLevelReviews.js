@@ -174,14 +174,14 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   },
   "gr-c-39": {
     "appReadingLevel": "C",
-    "rationale": "Wheel face, roof edge and egg outline show different ways flat shapes appear on everyday objects; the conclusion asks the reader to find more flat shapes on things.",
-    "reviewedAt": "2026-11-09",
+    "rationale": "Wheel face, roof edges and egg outline show different ways flat shapes appear on everyday objects; the conclusion asks the reader to find more flat shapes on things.",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:531a165d7e5ce001",
+    "reviewedTextFingerprint": "fnv1a64:fc0aac933b21c323",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
-      "syntax": "Short varied demonstratives with one paired-sentence opening.",
-      "vocabulary": "Triangle, rectangle, oval, edge, outline and flat.",
+      "syntax": "Short statements alternate with a tracing instruction and a question about the roof.",
+      "vocabulary": "Triangle, rectangle, oval, edges, outline and flat.",
       "knowledge": "Recognizing a flat aspect of a three-dimensional object.",
       "progression": "Concrete examples end with an invitation to find flat shapes on other things.",
       "inference": "Low to moderate visual abstraction; properties are not formally derived."
@@ -295,9 +295,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "gr-e-49": {
     "appReadingLevel": "C",
     "rationale": "Clothing-purpose clauses connect a hat, coat, rain boots, mittens, pajamas and jacket with warmth, dryness, sleep and outdoor play. The changing functions and sentence forms sustain C even though each example stays concrete.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:47f2176a393d2f66",
+    "reviewedTextFingerprint": "fnv1a64:dafd49553dc77f9e",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Short varied declaratives describe a garment, its use or its effect.",
@@ -1000,9 +1000,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "level-c-nonfiction-01-bees": {
     "appReadingLevel": "E",
     "rationale": "Queen and worker roles connect nectar-to-honey production with pollen moving between flowers and later fruit. The closing sentences distinguish food for bees from carrying pollen.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:24a5cc2b6d9e5e3e",
+    "reviewedTextFingerprint": "fnv1a64:b4d5559a094f3b17",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Varied longer sentences, an as-clause, question and paired causal statements.",
@@ -1045,9 +1045,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "level-c-nonfiction-04-the-moon": {
     "appReadingLevel": "F",
     "rationale": "Measurement, reflected-light observation, changing sunlit portions, tides, impact craters and Apollo samples form an inquiry requiring several scientific explanations and evidence sources.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:20474906c8f4c243",
+    "reviewedTextFingerprint": "fnv1a64:8474a81da221e9b6",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Varied multi-clause sentences with as/where relations and paired explanatory pages.",
@@ -1315,9 +1315,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "james-and-anna-02-chips": {
     "appReadingLevel": "D",
     "rationale": "Dad gets his hat back with a command that James is still trying to teach. Following whose turn it is and why the last chomp matters sustains a short D story.",
-    "reviewedAt": "2026-12-12",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:c7b0112b7206eb74",
+    "reviewedTextFingerprint": "fnv1a64:8c93717fbdded068",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Short action paragraphs, quoted commands, possessives and brief sound effects.",
@@ -1345,9 +1345,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "james-and-anna-04-dentist": {
     "appReadingLevel": "D",
     "rationale": "Short dialogue and action show worry changing through reassurance; dental checkup, armrests and physical reactions need contextual interpretation.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:e1dc9430428430f7",
+    "reviewedTextFingerprint": "fnv1a64:f74ed24d028eb57e",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Varied short paragraphs with direct dialogue, paired sentences and occasional longer coordinated clauses.",
@@ -1360,9 +1360,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "james-and-anna-05-tree-house": {
     "appReadingLevel": "D",
     "rationale": "A tree-house plan drives construction, painting and an overnight stay. Tool vocabulary, quoted dialogue and the ordered practical steps retain a sustained D-level sequence.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:5e748554b21f4a80",
+    "reviewedTextFingerprint": "fnv1a64:008489418195846b",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Short action paragraphs with direct dialogue, lists and linked sentences.",
@@ -1375,9 +1375,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "ja-b-06": {
     "appReadingLevel": "D",
     "rationale": "Farm jobs shift into an escape and repair; dialogue, counting, zigzags and several named animals require tracking parallel actions.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:1c54898eb128c33c",
+    "reviewedTextFingerprint": "fnv1a64:36184bfa9ae48c25",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Varied short paragraphs with direct dialogue, paired sentences and occasional longer coordinated clauses.",
@@ -1495,9 +1495,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "ab-c-04": {
     "appReadingLevel": "F",
     "rationale": "A rescue dog settles into a new home across repeated incidents. Quoted guidance, several household routines and the final quiet drawing scene support inference about his growing trust.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:de77ceda2c6dd6e5",
+    "reviewedTextFingerprint": "fnv1a64:b534899a6e88d9fe",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Past-tense narration with dialogue, coordinated actions and time changes across several days.",
@@ -1585,9 +1585,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "ab-c-10": {
     "appReadingLevel": "F",
     "rationale": "Castle clues build an inquiry with a delayed storeroom answer; armor, archers, moat and protection add historical knowledge and compound sentences.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:bb5aca239c15c920",
+    "reviewedTextFingerprint": "fnv1a64:87b97c488c45134a",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Past-tense narration with dialogue, questions and linked explanations across a full visit.",
@@ -1765,9 +1765,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "dino-pals-12-fancys-bad-day": {
     "appReadingLevel": "D",
     "rationale": "the folded fan passes through several unsuitable offers before wetting and pressing solve it, and the closing bracelet expresses thanks. Woven/fold/damp vocabulary and the multi-step repair exceed a simple C consequence chain.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:8cb2db70213edba8",
+    "reviewedTextFingerprint": "fnv1a64:4f3a2092a75e552d",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Short dialogue alternates with paired actions and comparative perspective sentences.",
@@ -1780,9 +1780,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "dino-pals-13-clumsy-to-the-rescue": {
     "appReadingLevel": "D",
     "rationale": "One dinosaur spots a pillow that another can reach. The reader has to remember who looked where to catch the joke about Wiggly’s hat.",
-    "reviewedAt": "2026-12-12",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:3066c0e434952929",
+    "reviewedTextFingerprint": "fnv1a64:13aa911c4dcb823a",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Varied action sentences mix with quoted claims, an offer and a confession.",
@@ -2110,9 +2110,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "meadow-pals-15-cuddly-wants-a-hug": {
     "appReadingLevel": "B",
     "rationale": "repeated approaches and familiar hug actions support Cuddly's search, while changing pronoun references and asking/nodding require tracking who wants the hug and who agrees.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:da095b064af024b1",
+    "reviewedTextFingerprint": "fnv1a64:11df12f1641a0fc2",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Short clauses alternate named and pronoun subjects; the last page has three clipped sentences.",
@@ -2155,9 +2155,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "meadow-pals-18-noisy-wakes-everyone-up": {
     "appReadingLevel": "B",
     "rationale": "Repeated dark sky and loud calls support the wake-up sequence. Too soon, the friends’ frowns and waiting for dawn require one simple link between time of day and Noisy’s changed action, retaining B despite the short print.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:7a6112e632fa9977",
+    "reviewedTextFingerprint": "fnv1a64:12a64d21e9044ff8",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Short clauses vary actor; the final they frown/Noisy waits pair connects a reaction to the response.",
@@ -2230,9 +2230,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "meadow-pals-23-giggly-and-clucky-bake-a-cake": {
     "appReadingLevel": "B",
     "rationale": "A spill, a flat cake and a second attempt make a short baking story. The question invites a single concrete explanation for the change.",
-    "reviewedAt": "2026-12-12",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:99a15e7de45a94bb",
+    "reviewedTextFingerprint": "fnv1a64:6b3d8e60b02c7ad2",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Repeated subject and verb patterns give way to a sudden exclamation and a short question.",
@@ -2245,9 +2245,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "meadow-pals-24-grumpys-secret": {
     "appReadingLevel": "B",
     "rationale": "The repeated does-not-know search leads Tiny along the path to Grumpy growing plants and wetting their soil. Familiar short actions and a directly stated garden reveal support B; dawn and a weeks-later shift add modest vocabulary without a hidden mechanism.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:b37da49af1148aa5",
+    "reviewedTextFingerprint": "fnv1a64:f0d3de7340c3ffcd",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Repeated short negatives give way to varied actions and a weeks later temporal phrase.",
@@ -2307,9 +2307,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "moonwood-tales-c-03": {
     "appReadingLevel": "E",
     "rationale": "Stone’s fear and Burrow’s need carry one sustained narrative through the outward crossing and return. The explicit starting bank makes the return direction clear while leaving the supported emotional inference and connected movement demands at E.",
-    "reviewedAt": "2026-11-11",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:0f8a2b08d0d834d0",
+    "reviewedTextFingerprint": "fnv1a64:67faa34e5d3604da",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Varied compound and subordinate clauses describe simultaneous actions, conditions and choices over two crossings.",
@@ -2338,9 +2338,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "moonwood-tales-c-05": {
     "appReadingLevel": "G",
     "rationale": "The reader must follow mirrored writing, starting direction, a size-changing error and a curling page that blocks completion of the correction. Luna’s wing solves that physical obstacle; Wren’s rejection of another charm in favor of a step-stool book then depends on understanding the earlier magical and practical risks.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:2fdd98fabf65b4c1",
+    "reviewedTextFingerprint": "fnv1a64:36e6b98bf212f94c",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "While, as if, before and instead of clauses carry comparisons and conditions.",
@@ -2354,9 +2354,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "moonwood-tales-c-06": {
     "appReadingLevel": "G",
     "rationale": "Flint's map becomes misleading when magical paths move. He compares landmarks with a new map, keeps the earlier drawing and makes more maps as routes change; readers relate a past record, the current route and repeated updates.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:441d856cbaf861fd",
+    "reviewedTextFingerprint": "fnv1a64:efa9f7bbac5cc360",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Temporal, purpose and concessive clauses contrast earlier accuracy with present mismatch and repeated updates.",
@@ -2402,9 +2402,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "moonwood-tales-c-09": {
     "appReadingLevel": "G",
     "rationale": "Loose wand magic turns sneezes into increasingly disruptive events, and suppressing a sneeze worsens the effect. Spark must stop experimenting, help repair two places and keep his wand aside; the last harmless sneeze asks readers to connect changed behavior with the rule established at the beginning.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:fb29c0fa296b9b43",
+    "reviewedTextFingerprint": "fnv1a64:153bf4232571a6ee",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Because, which, while, just as and with-every clauses combine causes, timing and consequences.",
@@ -2418,9 +2418,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "moonwood-tales-c-10": {
     "appReadingLevel": "F",
     "rationale": "Luna’s cold-water and silver-pebble memories narrow a search before the box is recovered. The text then explains the seeds’ purpose and follows their planting beside the old oak. This is rich sustained narrative with supported clue use, but the search’s decisive links are supplied directly.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:249499db53a82da1",
+    "reviewedTextFingerprint": "fnv1a64:c86f1b4ad4708def",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Where, while, before and purpose clauses vary longer descriptions and action sequences.",
@@ -2482,9 +2482,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "moonwood-tales-c-14": {
     "appReadingLevel": "F",
     "rationale": "Conflicting guides lead Wren and Flint astray, after which observing the mushrooms supplies a reliable route. The brighter side, linked lights and dated map are directly described, so the reader tracks a richer comparison between methods without needing a sustained concealed-rule deduction.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:f9e730b763d9ff25",
+    "reviewedTextFingerprint": "fnv1a64:2118d3d1f198cc00",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "While, instead of, as if and temporal clauses combine disagreement, observation and movement.",
@@ -2498,9 +2498,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "moonwood-tales-c-15": {
     "appReadingLevel": "G",
     "rationale": "A narrow tunnel behind the Memory Room leads to carved trees Burrow cannot order. Luna’s root hint and tree sizes reveal a beginning; the rabbit’s acorn and doorway explain Hollow Oak’s history. Burrow’s final comparison transfers the long time-scale relationship to his own tunnel, retaining G.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:b64e284cc6d825d5",
+    "reviewedTextFingerprint": "fnv1a64:f22783af126c5f5f",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Some/others contrasts and reported past events structure an embedded history within the present investigation.",
@@ -2514,9 +2514,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "moonwood-tales-c-16": {
     "appReadingLevel": "F",
     "rationale": "Moved objects prompt a night watch, which reveals Burrow carrying boots and biscuits while asleep. The prose identifies his state as soon as he is seen; crumbs and footprints then corroborate it for Burrow. Readers retain evidence and understand the joke, but need not solve an extended ambiguous mystery.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:4fc8ede06cec424a",
+    "reviewedTextFingerprint": "fnv1a64:61dcedaa18289be4",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "While, without, even when and temporal clauses link simultaneous watching and sleeping actions.",
@@ -2561,9 +2561,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "moonwood-tales-c-19": {
     "appReadingLevel": "G",
     "rationale": "The search separates misleading gold dust from the route rain actually took, eliminates dry tunnels and connects an empty box with newly rooted seedlings. The solution changes from retrieving missing seeds to protecting their growth and using their light in place, requiring a sustained causal reinterpretation.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:2042c75663929da2",
+    "reviewedTextFingerprint": "fnv1a64:226f06a29fcce63d",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "If, where, when and cause clauses support elimination, parallel searches and a changed plan.",
@@ -2593,9 +2593,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "moonwood-tales-c-21": {
     "appReadingLevel": "F",
     "rationale": "An unseen scratching source leads several friends through a room search to Twig's hidden home. Glasses resting on her head resolve the second problem, while collecting and sorting explain the room; the twelve-paragraph description and causal sequence retain F.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:558a0e2cfaacdacb",
+    "reviewedTextFingerprint": "fnv1a64:22a62785cceed82d",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "While, where, followed by and temporal clauses vary suspenseful description and discovery.",
@@ -2703,9 +2703,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "meadow-pals-28-woollys-wool-cloud": {
     "appReadingLevel": "B",
     "rationale": "Repeated wool words and short chasing, patting and drying actions show a blown-away cloud craft being repaired. Tufts and board broaden concrete vocabulary; mud supplies one plainly sequenced holding solution at B.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:3bf1e58684d79412",
+    "reviewedTextFingerprint": "fnv1a64:b4c6454206e8b675",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Short clauses repeat the named characters and their actions with wool, mud and the board.",
@@ -2823,9 +2823,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "dino-pals-21-fancys-moonleaf-arch": {
     "appReadingLevel": "C",
     "rationale": "Fancy compares rolling round supports with stable flat ones, then coordinates curved branches and knots to finish an arch. Paired results and construction vocabulary broaden both language and physical relationships.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:c0989faef08d02e1",
+    "reviewedTextFingerprint": "fnv1a64:879713a88b056d52",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Single actions alternate with two- and three-sentence observation/result pages.",
@@ -2868,9 +2868,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "dino-pals-24-clumsys-steady-bowls": {
     "appReadingLevel": "C",
     "rationale": "four stacked bowls roll away, stop on different surfaces and are returned singly to flat ground. The question and varied paired language support a clear comparison of carrying and placement methods.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:674d139e7fcbaa6e",
+    "reviewedTextFingerprint": "fnv1a64:bc19c0e02a93965b",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Short narration alternates with a direct question and paired observation/result sentences.",
@@ -2898,9 +2898,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "dino-pals-26-sunnys-two-part-picnic": {
     "appReadingLevel": "C",
     "rationale": "The reader compares two different needs. A single patch of shade works for Grumpy alone. Splitting the mats lets the friends eat together where each is comfortable.",
-    "reviewedAt": "2026-12-12",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:f745681dba2ed0e2",
+    "reviewedTextFingerprint": "fnv1a64:5ec740efb98b3627",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Paired wants and results give way to one short line of dialogue addressed to Sunny.",
@@ -3005,9 +3005,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "moonwood-tales-c-28": {
     "appReadingLevel": "G",
     "rationale": "Holding a note tightens the root and three short sung notes add three loops. A tap makes it reach. The reader compares these trials to see why Fern moves her tapping hand from the ground to the top of the frame.",
-    "reviewedAt": "2026-12-12",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:c62657a27d683090",
+    "reviewedTextFingerprint": "fnv1a64:7821229f8e2f18f3",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "When and as long as carry timing. Short sound cues and an inverted verb mark the discovery and the climb.",
@@ -3021,9 +3021,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "moonwood-tales-c-29": {
     "appReadingLevel": "G",
     "rationale": "Wren confuses a pocket’s one-object limit with the small size of ten berries. The reader sees each new berry displace the last before Wren does, then must understand how one tied bundle can contain ten berries while still satisfying the unchanged magical rule.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:d9fe206204a1e77e",
+    "reviewedTextFingerprint": "fnv1a64:6bd55a8f2fea808b",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Where, without and as clauses link unseen simultaneous loss with Wren’s confident movement.",
@@ -3207,9 +3207,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "willow-street-the-garden-gate": {
     "appReadingLevel": "C",
     "rationale": "A failed gate pull is explained by a stone underneath; beneath, gritty and close-before-moving phrases support an ordered physical repair.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:b22c1a6c6ab8b3cb",
+    "reviewedTextFingerprint": "fnv1a64:a6a42e7855e951a6",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Varied short clauses include selected speech, subordination or temporal links.",
@@ -3222,9 +3222,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "willow-street-nanis-chapati-lunch": {
     "appReadingLevel": "C",
     "rationale": "Repeated folding makes room for lentils. Maya finds she can even fit an extra cucumber slice. Several steps and specific food words support C.",
-    "reviewedAt": "2026-12-12",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:7f6d15caeb32d972",
+    "reviewedTextFingerprint": "fnv1a64:2a35d84e0b59acb6",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
       "syntax": "Short actions joined with and lead to one spoken exclamation.",
@@ -3524,10 +3524,10 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   },
   "small-steps-12": {
     "appReadingLevel": "B",
-    "rationale": "On and in distinguish a ball balanced on a rim from a ball placed inside; repeated ball/tin language, one question and direct spatial cause support the short sequence.",
-    "reviewedAt": "2026-11-09",
+    "rationale": "On and in distinguish a ball balanced on a rim from a ball placed inside; Sam’s final question playfully invites the reader to compare his size with the tin.",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:31235ecfeb728152"
+    "reviewedTextFingerprint": "fnv1a64:b77f0bc9b9c275ff"
   },
   "small-steps-13": {
     "appReadingLevel": "B",
@@ -3575,9 +3575,9 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   "small-steps-19": {
     "appReadingLevel": "B",
     "rationale": "Repeated sing/song clauses contrast pan noise with quieter singing; a brief command and the cat’s return make the effect on another character visible.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:e84e58297a29a70f"
+    "reviewedTextFingerprint": "fnv1a64:0f0f891aa6bbf573"
   },
   "small-steps-20": {
     "appReadingLevel": "B",

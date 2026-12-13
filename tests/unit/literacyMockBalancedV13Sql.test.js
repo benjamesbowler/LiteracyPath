@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { PGlite } from '@electric-sql/pglite';
 import { fixtureV10 } from '../helpers/literacyMockV10Database.js';
+import { assertHistoricalMockEvidence } from '../helpers/literacyMockHistoricalEvidence.js';
 import { query, teacher, other, classId, studentId, secondStudent, foreignStudent, read } from '../helpers/literacyMockDatabase.js';
 import { createLiteracyMockManifest } from '../../tools/generateLiteracyMockManifest.mjs';
 import { V13_CATALOGUE_MIGRATION } from '../../tools/generateLiteracyMockV13Catalogue.mjs';
@@ -247,7 +248,7 @@ test('V13 availability, balanced offline delivery, teacher receipts and immutabl
       const pupil = buildLiteracyMockReport(fullReport,{ students:[{ id:studentId,name:'Synthetic learner' }] }).pupils[0];
       assert.equal(pupil.run.status,'completed');
       assert.equal(pupil.maximumPlanned,itemCount);
-      assert.equal(pupil.totals.independent,itemCount);
+      assertHistoricalMockEvidence(pupil, box.serverRun.responses);
       assert.deepEqual(pupil.responses.map(row => [row.questionId,row.selected]),plannedAnswers);
       t.diagnostic(`${itemCount} answers verified after ${chunk} offline batches and exact duplicate receipts`);
     }

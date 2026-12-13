@@ -38,7 +38,7 @@ export function soundKeysOctave(keys, word, seed, round) {
 
 const clues = {
   hot: 'Too warm to touch', sat: 'Took a seat', nap: 'A short sleep', dig: 'Make a hole', dug: 'Made a hole',
-  dot: 'A tiny spot', cut: 'Use scissors', fin: 'Part of a fish', bin: 'Put rubbish in it', bat: 'A flying animal',
+  dot: 'A tiny spot', mug: 'A tall cup', cut: 'Use scissors', fin: 'Part of a fish', bin: 'Put rubbish in it', bat: 'A flying animal',
   chat: 'Talk together', rich: 'Has lots of money', check: 'A tick mark', shut: 'Close it', thin: 'Not thick',
   long: 'Not short', sing: 'Use a tune', song: 'Music with words', chop: 'Cut up food', kick: 'Hit with a foot',
   shop: 'Buy things here', born: 'Just came into the world', deep: 'Far down', keep: 'Hold on to it',
@@ -48,6 +48,6 @@ const clues = {
 
 export const soundKeyPictureClue = id => clues[id] || '';
 
-// The default art for these vocabulary entries prints the target on a
-// poster or on blocks. Use a related, unlabelled cue during construction.
-export const soundKeyPicture = id => ({ food: 'lunch', cook: 'pan', keep: 'toy', check: 'list' })[id] || id;
+// Use unlabelled cues during construction. The full classroom scene for
+// “born” makes the hatchling too small to recognise on a phone.
+export const soundKeyPicture = id => ({ food: 'lunch', cook: 'pan', keep: 'toy', check: 'list', born: 'baby' })[id] || id;

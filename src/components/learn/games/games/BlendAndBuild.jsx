@@ -73,10 +73,10 @@ export function BlendWorkshopStage({ scene, state, round, setRound, correct, set
   }
   useStageSnapshot(() => ({ onset, built, wrong, finished, options, optionWord: target, attempts: attempts.current }), onSnapshot);
   useResumeTransition(resume?.finished, () => round + 1 >= state.total ? finish(correct) : setRound(round + 1), schedule, LEARNING_PACE.word);
-  return <BuildingScene kind="family" difficulty={difficulty} prompt={heldTarget ? `${heldTarget} built!` : "Build the word"} instruction={`Tap a beginning. Keep the ${mission.rime} ending.`} target={target} paused={paused} progress={correct} total={state.total} canHear={canHear} replay={() => { preview.current?.abort(); replay(); }} feedback={wrong || (heldTarget ? `${onset} + ${mission.rime} = ${heldTarget}!` : `Which beginning joins ${mission.rime} to match the picture?`)} collection={discovered} solved={Boolean(heldTarget)} mistakes={hintMistakes}>
+  return <BuildingScene kind="family" difficulty={difficulty} prompt={heldTarget ? `${heldTarget} built!` : "Build the word"} instruction={`Tap a beginning. Keep the ${mission.rime} ending.`} target={target} paused={paused} progress={correct} total={state.total} canHear={canHear} replay={() => { preview.current?.abort(); replay(); }} feedback={wrong || (heldTarget ? `${onset} + ${mission.rime} = ${heldTarget}!` : `Which beginning joins ${mission.rime} to match the clue?`)} collection={discovered} solved={Boolean(heldTarget)} mistakes={hintMistakes}>
     {wrong && family.includes(onset + mission.rime) && <div className="pb-family-display">
       <div className="pb-family-object is-built">
-        <img className="pp-word-picture" alt={onset + mission.rime} src={blendChoicePicture(onset + mission.rime)} draggable="false" />
+        <img key={onset + mission.rime} onError={event => { event.currentTarget.hidden = true; }} className="pp-word-picture" alt={onset + mission.rime} src={blendChoicePicture(onset + mission.rime)} draggable="false" />
         <strong>{onset + mission.rime}</strong>
       </div>
     </div>}

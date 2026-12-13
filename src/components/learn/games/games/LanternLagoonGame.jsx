@@ -281,7 +281,7 @@ export default function LanternLagoonGame(props) {
     <section className={`lantern-lagoon${current.clauses ? ' has-compound-message' : ''}${reducedMotion ? ' has-reduced-motion' : ''}${paused ? ' is-paused' : ''}${state.phase === 'correct' ? ' route-open' : ''}`}
     aria-label="Lantern Lagoon" data-mode={state.deck.mode} data-phase={state.phase} data-round={state.round}>
     <div className="lantern-message">
-      <span className="lantern-mode">{state.deck.mode === 'reading' ? 'Read' : state.deck.mode === 'listening' ? 'Listen' : 'Read together'}</span>
+      <span className="lantern-mode">{state.deck.mode === 'reading' ? 'Read' : state.deck.mode === 'listening' && !unavailable ? 'Listen' : 'Read together'}</span>
       <p className="lantern-sentence">{current.clauses ? current.clauses.map((clause, index) => <span key={clause}>{index ? ' ' : ''}{clause}</span>) : current.sentence}</p>
       <div className="lantern-message-actions">
         {current.audioPath && <button type="button" className="lantern-hear" disabled={paused || !isSoundEnabled || state.phase === 'complete'} onClick={() => readSentence()} aria-label="Hear the whole sentence again">◖))<span>Hear</span></button>}

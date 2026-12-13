@@ -271,6 +271,8 @@
   box-shadow: none;
 }
 
+.rc-game button.rc-world-marker[data-compact=true] { width: 56px; height: 56px; }
+
 /* A keyboard stop beside a covered Pal must not steal a tap on the path. */
 .rc-game button.rc-world-marker[data-displaced=true] { pointer-events: none; }
 .rc-game button.rc-world-marker:focus-visible::after {
@@ -700,9 +702,24 @@
   .rc-explore-footer:not(:has(.rc-primary)) > .rc-trail-guide { bottom: var(--rc-step); }
 }
 @media (max-height: 500px) {
-  .rc-game .rc-objective { width: min(308px, 46%); }
+  /* Keep the approach to the first Pal visible beside the objective. */
+  .rc-game .rc-objective { width: clamp(152px, 27%, 250px); }
+  .rc-objective-heading { column-gap: 4px; }
+  .rc-objective-heading h1 { font-size: 18px; }
+  .rc-repair-slots { display: none; }
+  .rc-objective-goal { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 4px; }
+  .rc-objective-goal > img { width: 36px; height: 44px; }
   .rc-explore-footer:not(:has(.rc-primary)) > .rc-trail-guide { bottom: calc(2 * var(--rc-step)); }
   .rc-mission-rail { display: none; }
+}
+
+@media (max-height: 500px) and (max-width: 780px) {
+  .rc-game .rc-objective { padding: 5px; }
+  .rc-objective-heading { padding: 0 2px 2px; }
+  .rc-objective-heading h1 { font-size: 16px; }
+  .rc-objective-goal { grid-template-columns: minmax(0, 1fr) 56px; }
+  .rc-objective-goal > img { display: none; }
+  .rc-objective-goal > p { overflow-wrap: anywhere; }
 }
 
 .rc-duet { display: block; color: var(--rounded-ui-cobalt); font-weight: 900; }

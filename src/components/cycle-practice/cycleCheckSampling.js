@@ -1,7 +1,7 @@
-export const CYCLE_CHECK_SAMPLE_VERSION = 2;
+export const CYCLE_CHECK_SAMPLE_VERSION = 3;
 
 export function recognizedCheckSample(sample) {
-  return sample?.version === 1 || sample?.version === CYCLE_CHECK_SAMPLE_VERSION;
+  return [1, 2, CYCLE_CHECK_SAMPLE_VERSION].includes(sample?.version);
 }
 
 // Pin the sampling input when the check starts. Unseen inventory and

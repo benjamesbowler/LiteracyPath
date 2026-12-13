@@ -13,7 +13,7 @@ import {
   cycleFocusGraphemes, cycleTaughtGraphemes, cycleSoundMatches, cycleSoundsEquivalent,
   CYCLE_SOUND_WORDS, CYCLE_HFW_CONTEXTS, CYCLE_SYLLABLE_COUNTS, cyclePracticeSemanticKey, cyclePracticeReadiness,
 } from '../../src/components/cycle-practice/cyclePracticeContent.js';
-import { getCyclePracticeWordAudio, resolveCyclePracticeAudio } from '../../src/components/cycle-practice/cyclePracticeAudio.js';
+import { getCyclePracticeWordAudio, resolveCyclePracticeAudio, publishedCycleCheckRound, playableCycleCheckRound } from '../../src/components/cycle-practice/cyclePracticeAudio.js';
 import { taughtCycleHighFrequencyWords } from '../../src/utils/cyclePracticeVariation.js';
 import { CYCLE_WORD_BUILD_INVENTORY, CYCLE_WORD_BUILD_IMAGE_HOLDOUTS } from '../../src/data/cycleWordBuildInventory.js';
 import { getChildWordAsset } from '../../src/data/childAssets.js';
@@ -515,6 +515,25 @@ test('shortened checks preserve assigned spellings, words and the original in-pr
     }
     assert.deepEqual(new Set(bounded.map(round => round.construct)), expected);
   }
+});
+
+test('Cycle Check retakes preserve saved cues and play the same repaired target and options as practice', () => {
+  const saved = {
+    mechanicId: 'soundSort',
+    audio: '/audio/production/en-US/isolated_word/hill-16bddeb667.mp3',
+    choices: [{ audio: '/audio/production/en-US/isolated_word/me-54f7634f80.mp3' }, { value: 'h' }],
+    objects: [{ audio: '/audio/production/en-US/isolated_word/call-2f95d30428.mp3' }],
+  };
+  const before = JSON.stringify(saved);
+  const playable = playableCycleCheckRound(saved);
+  const delivered = resolveCyclePracticeAudio(playable);
+  assert.deepEqual(delivered.targetAudio, [getCyclePracticeWordAudio('hill')]);
+  assert.deepEqual(delivered.choiceAudio, ['me', 'call'].map(getCyclePracticeWordAudio));
+  assert.notEqual(playable.audio, saved.audio);
+  assert.notEqual(playable.choices[0].audio, saved.choices[0].audio);
+  assert.notEqual(playable.objects[0].audio, saved.objects[0].audio);
+  assert.deepEqual(publishedCycleCheckRound(playable), saved);
+  assert.equal(JSON.stringify(saved), before);
 });
 
 test('older Cycle 21 and 24 checks retain their original spelling questions', () => {

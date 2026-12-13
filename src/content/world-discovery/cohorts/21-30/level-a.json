@@ -1049,9 +1049,9 @@
       {
         "pageNumber": 6,
         "text": "More ants follow the scent.",
-        "imageBrief": "Integrated teaching diagram: three workers leave the nest and walk rightward around the same pebble along a thin dotted amber route. The colored dots are a diagram of the invisible scent explained on page five. Original ant remains near nest. Six legs per ant and antennae forward.",
-        "imageAlt": "A diagram marks the route followed by ants moving toward the leaf.",
-        "pageDescription": "A diagram marks the route followed by ants moving toward the leaf.",
+        "imageBrief": "One ant faces the nest. Three others follow a dotted line around the pebble toward the sweet drop on the leaf. Three recruits travel toward food; dotted route is an explanatory overlay only.",
+        "imageAlt": "One ant faces the nest. Three others follow a dotted line around the pebble toward the sweet drop on the leaf.",
+        "pageDescription": "One ant faces the nest. Three others follow a dotted line around the pebble toward the sweet drop on the leaf.",
         "state": "Three recruits travel toward food; dotted route is an explanatory overlay only.",
         "embeddedImageText": "",
         "imageLayout": "integrated-diagram"
@@ -1083,8 +1083,8 @@
       },
       "visual": {
         "page": 6,
-        "prompt": "Where are these ants going?",
-        "lookFor": "Away from the nest toward the leaf; their antennae face toward the food end of the route. The colored dots show an invisible scent."
+        "prompt": "Where are the three ants on the dotted trail going?",
+        "lookFor": "They are going toward the sweet drop on the leaf. The dots show the scent they follow. The ant by the nest faces the other way."
       }
     },
     "levelRationale": "Eight short present-tense clauses with one concrete inquiry: How can a scent trail help other ants reach food? The sequence uses directly stated actions or observations, no dialogue or hidden motive. Public A remains a proposed assignment until independent full-text review.",

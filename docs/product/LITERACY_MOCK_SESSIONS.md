@@ -39,6 +39,14 @@ the first sentence ends in punctuated text. The narration ledger in
 scripts to Leda recordings. Verify with `node tools/recordLiteracyMockV18.mjs`.
 Recording uses the separate billed `--record` option and requires authorisation.
 
+The individual report groups first independent answers by task format.
+It keeps print-only passage reading apart from spoken, mixed and picture
+tasks. For exact V18 choices with an intact seed and answer record, it
+replays the child's option order and shows selection counts alongside
+correct-option counts for each choice set size. This does not infer intent,
+alter a score or change placement. Confirm the same operation with fresh
+material on another day under the same access conditions.
+
 ### Question and evidence review, 13 December 2026
 
 New mixed plans and replacement pools in V15–V18 exclude ten pictures with competing
@@ -393,6 +401,9 @@ HTTP 5xx navigation restores the retained app shell; it cannot replace an ongoin
 offline assessment with a gateway error page. Access denials remain visible.
 Both the cold-start shell and assessment executable include the lazy auth and
 RPC validation modules required to resume a real signed-in child while offline.
+Each assessment pack retains the pupil route and its styles even when the
+build splits them from the question screen. The book catalogue refresh waits
+until the pupil leaves the mock.
 Independent-assessment bank warmups wait until the child's assignment is known
 and stay off during a mock. Optional warmup import failures cannot reload the
 active test or show a new-version screen; independent checks still load their

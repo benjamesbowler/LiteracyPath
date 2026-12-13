@@ -1,3 +1,5 @@
+import { secondRead } from "../../data/guidedReadingSecondRead.js";
+
 // A pause for a teacher sharing the full story. An excerpt can omit
 // the clue or its payoff and therefore gets no page-specific prompt.
 const sharedReadingPrompts = new Map([
@@ -12,6 +14,7 @@ const sharedReadingPrompts = new Map([
 export default function BookDiscussionPanel({ bookId, discussion, onGoToPage }) {
   if (!discussion) return null;
   const pause = sharedReadingPrompts.get(bookId);
+  const reread = secondRead.get(bookId);
 
   return (
     <details className="guided-reading-discussion">
@@ -43,6 +46,19 @@ export default function BookDiscussionPanel({ bookId, discussion, onGoToPage }) 
             >
               Look again at page {discussion.displayPage}
             </button>
+          </div>
+        </section>}
+        {reread && <section aria-labelledby="guided-reading-second-read">
+          <span aria-hidden="true" className="guided-reading-discussion-number">3</span>
+          <div>
+            <strong id="guided-reading-second-read">On a second reading</strong>
+            <p>{reread.ask}</p>
+            <p className="guided-reading-discussion-note">{reread.listen}</p>
+            <button type="button" className="lp-button lp-button-secondary" onClick={() => onGoToPage?.(reread.page)}>
+              Find the clue on page {reread.page}
+            </button>
+            <p><strong>After reading <i>{reread.pairTitle}</i></strong></p>
+            <p>{reread.compare}</p>
           </div>
         </section>}
       </div>

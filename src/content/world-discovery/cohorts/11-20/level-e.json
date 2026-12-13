@@ -86,19 +86,19 @@
       {
         "pageNumber": 7,
         "text": "“This part. The other part is for me.” She takes a fresh sheet and draws the bubbles again.",
-        "imageBrief": "Zoe begins a new swimmer on the separate blank half-sheet; original lies face down beside folder.",
-        "imageAlt": "Zoe begins a new swimmer on the separate blank half-sheet; original lies face down beside folder.",
-        "pageDescription": "Zoe begins a new swimmer on the separate blank half-sheet; original lies face down beside folder.",
-        "state": "New sheet distinct and smaller; original now entirely concealed.",
+        "imageBrief": "Zoe uses a blue crayon to draw bubbles on the smaller sheet. The first drawing lies face down beside the open folder. The first drawing lies face down. Zoe draws on a second, smaller sheet with the blue crayon.",
+        "imageAlt": "Zoe uses a blue crayon to draw bubbles on the smaller sheet. The first drawing lies face down beside the open folder.",
+        "pageDescription": "Zoe uses a blue crayon to draw bubbles on the smaller sheet. The first drawing lies face down beside the open folder.",
+        "state": "The first drawing lies face down. Zoe draws on a second, smaller sheet with the blue crayon.",
         "embeddedImageText": ""
       },
       {
         "pageNumber": 8,
-        "text": "Zoe draws the swimmer blowing bubbles on a fresh sheet. She gives the swimmer a big smile.",
-        "imageBrief": "Zoe adds a smile to the new bubble-blowing swimmer; one uncreased half-sheet visible.",
-        "imageAlt": "Zoe adds a smile to the new bubble-blowing swimmer; one uncreased half-sheet visible.",
-        "pageDescription": "Zoe adds a smile to the new bubble-blowing swimmer; one uncreased half-sheet visible.",
-        "state": "New drawing contains only desired skill; original face down.",
+        "text": "Above the bubbles, Zoe draws a swimmer with a big smile.",
+        "imageBrief": "Zoe uses a brown crayon to give the swimmer a wide smile. The first drawing is still face down beside her. The same smaller sheet now shows the swimmer’s smile. The original is face down beside the closed folder.",
+        "imageAlt": "Zoe uses a brown crayon to give the swimmer a wide smile. The first drawing is still face down beside her.",
+        "pageDescription": "Zoe uses a brown crayon to give the swimmer a wide smile. The first drawing is still face down beside her.",
+        "state": "The same smaller sheet now shows the swimmer’s smile. The original is face down beside the closed folder.",
         "embeddedImageText": ""
       },
       {
@@ -131,7 +131,7 @@
         "lookFor": "The new single picture is in her hand; the original is inside her closed folder."
       }
     },
-    "levelRationale": "Candidate E: the reader follows two simultaneous wishes, a failed concealment, a pause that exposes the conflict, and a deliberate solution. Earlier fear, present pride and ownership of personal detail remain connected through concrete sheets and folds. Independent placement remains pending.",
+    "levelRationale": "Tracking a drawing of an earlier fear alongside a present wish to share requires inference across two time frames. The open fold, second sheet and closed folder give concrete cues to Zoe’s choice.",
     "languagePrep": [
       {
         "word": "private",
@@ -867,10 +867,10 @@
       },
       {
         "pageNumber": 7,
-        "text": "Real stars are much farther away than these cards. A walk across our yard cannot show their distances like this.",
-        "imageBrief": "Children outdoors at evening a few paces apart, same apparent star grouping above both.",
-        "imageAlt": "Children outdoors at evening a few paces apart, same apparent star grouping above both.",
-        "pageDescription": "Children outdoors at evening a few paces apart, same apparent star grouping above both.",
+        "text": "Real stars are much farther away than our model stars. A walk across the yard cannot show how far apart they are.",
+        "imageBrief": "Kit and Zoe stand a few steps apart in the yard. Three bright stars form a slanting row above them. No giant nearby stars or suggestion small Earth steps change pattern.",
+        "imageAlt": "Kit and Zoe stand a few steps apart in the yard. Three bright stars form a slanting row above them.",
+        "pageDescription": "Kit and Zoe stand a few steps apart in the yard. Three bright stars form a slanting row above them.",
         "state": "No giant nearby stars or suggestion small Earth steps change pattern.",
         "embeddedImageText": ""
       },
@@ -916,7 +916,7 @@
         "lookFor": "Zoe changed her viewing position; all three model stars stayed fixed on their stands."
       }
     },
-    "levelRationale": "Candidate E: readers transfer a viewpoint-and-depth relationship from a concrete model to the sky, then use an explicit limit to avoid overgeneralizing it. Contrast clauses and cross-page reference sustain a spatial inference, not a constellation list. Independent placement remains pending.",
+    "levelRationale": "The reader compares two views of the same model and then judges the limits of the comparison. The shift to the real sky requires holding distance and apparent position in mind together.",
     "languagePrep": [
       {
         "word": "model",
@@ -1356,9 +1356,9 @@
       {
         "pageNumber": 7,
         "text": "The blue circle fits below the red circle. The blue square fits beside it: neither red nor round, but still sorted.",
-        "imageBrief": "Four cells now occupied: red circle top left, red square top right, blue circle bottom left, blue square bottom right.",
-        "imageAlt": "Four cells now occupied: red circle top left, red square top right, blue circle bottom left, blue square bottom right.",
-        "pageDescription": "Four cells now occupied: red circle top left, red square top right, blue circle bottom left, blue square bottom right.",
+        "imageBrief": "The red shapes are in the top row and the blue shapes in the row marked “not red.” Circles are on the left. The blue square sits in the bottom right space under “not round.” Exactly four placed pieces; two waiting in tray.",
+        "imageAlt": "The red shapes are in the top row and the blue shapes in the row marked “not red.” Circles are on the left. The blue square sits in the bottom right space under “not round.”",
+        "pageDescription": "The red shapes are in the top row and the blue shapes in the row marked “not red.” Circles are on the left. The blue square sits in the bottom right space under “not round.”",
         "state": "Exactly four placed pieces; two waiting in tray.",
         "embeddedImageText": "round; not round; red; not red",
         "imageLayout": "integrated-diagram"
@@ -1402,10 +1402,10 @@
       "visual": {
         "page": 7,
         "prompt": "Why does the blue square belong in the bottom right space?",
-        "lookFor": "It is not red and it is not round, so it satisfies both descriptions of that cell; neither does not mean unsorted."
+        "lookFor": "The blue square goes where the “not red” row meets the “not round” column."
       }
     },
-    "levelRationale": "Candidate E: the reader coordinates two properties, tracks negation and interprets both/neither, then transfers the rule to new examples without adding a size rule. The closing inference distinguishes matching criteria from being identical. Independent placement remains pending.",
+    "levelRationale": "The child must hold two rules at once, interpret neither and transfer the rules to a new shape. The stable row and column labels support the negation and the final comparison.",
     "languagePrep": [
       {
         "word": "sort",
