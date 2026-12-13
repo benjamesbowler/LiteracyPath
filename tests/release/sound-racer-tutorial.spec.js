@@ -74,8 +74,8 @@ test("Sound Racer uses compact visible steering controls without blocking lane k
   await expect(rightControl).toBeVisible();
   for (const control of [leftControl, rightControl]) {
     const box = await control.boundingBox();
-    expect(box?.width).toBe(68);
-    expect(box?.height).toBe(68);
+    expect(box?.width).toBe(72);
+    expect(box?.height).toBe(72);
   }
   for (const zone of [leftZone, rightZone]) {
     await expect(zone).toHaveAttribute("aria-hidden", "true");

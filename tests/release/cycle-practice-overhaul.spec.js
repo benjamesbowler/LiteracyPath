@@ -83,7 +83,8 @@ async function largeLearningType(page) {
   }
 }
 
-async function choose(page, round, correct = true) {
+async function choose(page, round, correct = true, beforeFinalChoice) {
+  if (!round.objects?.length || round.mechanicId !== "soundSort") await beforeFinalChoice?.();
   if (round.mechanicId === "letterTrace") {
     if (!correct) { await page.locator(".cycle-trace__pad").click({ position: { x: 30, y: 30 } }); return; }
     for (let remaining = 16; remaining > 0; remaining -= 1) {
@@ -97,6 +98,7 @@ async function choose(page, round, correct = true) {
     const objects = correct ? round.objects : round.objects.slice(0, 1);
     for (const [index, object] of objects.entries()) {
       if (index > 0) await ready(page);
+      if (index === objects.length - 1) await beforeFinalChoice?.();
       const choice = round.choices.find(item => (String(item.value) === String(object.answer)) === correct);
       await page.locator(`[data-cycle-bin="${choice.value}"]`).click();
     }
@@ -403,8 +405,10 @@ for (const interruption of ["pause", "hide"]) {
       clock: { activePracticeSeconds: 1800, sessionElapsedSeconds: 1800, checkSeconds: 0 } });
     // The 450 ms assessment receipt advances independently of the voice.
     // Stop its clock so a busy browser cannot finish before the interruption.
-    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 5000));
-    await choose(page, check.at(-1));
+    // In a multi-object sort the preceding items still need their audio timers.
+    await choose(page, check.at(-1), true, async () => {
+      await page.clock.pauseAt(await page.evaluate(() => Date.now() + 5000));
+    });
     await expect.poll(async () => Boolean((await saved(page)).pendingAttempt)).toBe(true);
     if (interruption === "pause") await page.getByRole("button", { name: "Pause practice", exact: true }).click();
     else await page.evaluate(() => {
