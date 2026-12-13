@@ -124,7 +124,10 @@ test('teacher live updates and collection expose received data and wait for the 
  await expect.poll(()=>page.evaluate(()=>Boolean(window.__literacyMock)),{timeout:90000}).toBe(true);
  await expect.poll(()=>page.evaluate(()=>window.__literacyMock.state().session.mock.state),{timeout:30000}).toBe('completed');
  await page.goto(`${root}?case=${info.testId}&device=1&count=43&mode=teacher&session=mock-session&student=student-a&phase=results`);
- await expect(page.locator('.literacy-mock-result-summary')).toContainText('100%');
+ // A tiny sample belongs in the area table. The overview must not imply mastery.
+ await expect(page.getByRole('table',{name:'Sampled demand and independent accuracy across literacy areas'})).toContainText('2 of 2 correct');
+ await expect(page.locator('.literacy-mock-result-summary')).not.toContainText('100%');
+ expect(await page.evaluate(()=>window.__literacyMock.rawResponses().map(row=>row.isCorrect))).toEqual([true,true]);
  await expect(page.locator('.literacy-mock-result-summary')).toContainText('2 answers');
  await expect(page.locator('.literacy-mock-result-summary')).toContainText('More evidence needed');
  await page.screenshot({path:info.outputPath('teacher-collected-report.png')});
