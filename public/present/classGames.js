@@ -134,7 +134,9 @@
         for (var i = mixed.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var old = mixed[i]; mixed[i] = mixed[j]; mixed[j] = old; }
       }
       if (mixed.length !== original.length || new Set(mixed).size !== original.length || mixed.some(function (index) { return !original.includes(index); })) mixed = original.slice();
-      if (mixed.length > 1 && mixed.every(function (index, position) { return index === position; })) mixed = mixed.slice(1).concat(mixed[0]);
+      if (mixed.length > 1 && mixed.every(function (index, position) { return run.words[index] === run.words[position]; })) {
+        mixed = mixed.slice(1).concat(mixed[0]);
+      }
       run.bank = mixed; run.placed = []; run.remaining = 0;
       active.dataset.phase = 'build';
       text('[data-scramble-model]', '');
@@ -209,7 +211,7 @@
           all('[data-detective-answer]').forEach(function (node) { node.setAttribute('aria-pressed', String(node === answer)); root.setPresentOutcome(node); });
           var agrees = (answer.dataset.detectiveAnswer === 'yes') === card.matches;
           root.setPresentOutcome(answer, agrees ? 'correct' : 'incorrect');
-          feedback('[data-detective-feedback]', agrees ? (card.matches ? 'The sentence is true for this picture. Read it together.' : 'The sentence is false for this picture. Talk about how to repair it.') : 'Look again at the picture and each word. Talk about your choice.', agrees ? 'correct' : 'incorrect');
+          feedback('[data-detective-feedback]', agrees ? (card.matches ? 'The sentence is true for this picture. Read it together.' : 'The sentence is false for this picture. Talk about how to repair it.') : (card.matches ? 'Find a detail that agrees with the sentence. Point to it.' : 'One detail does not match. Which word would you change?'), agrees ? 'correct' : 'incorrect');
           disabled('[data-detective-repair],[data-detective-next]', false); return true;
         }
         if (hit('[data-detective-repair]')) {
@@ -299,7 +301,7 @@
           var matches = run.placed.every(function (index, position) { return run.words[index] === run.words[position]; });
           run.solved = matches; disabled('[data-scramble-next]', !matches);
           root.setPresentOutcome(find('[data-scramble-draft]'), matches ? 'correct' : 'incorrect');
-          feedback('[data-scramble-feedback]', matches ? 'The words are in order. Read the sentence together.' : 'Keep your sentence and read it aloud. Which word could move?', matches ? 'correct' : 'incorrect'); return true;
+          feedback('[data-scramble-feedback]', matches ? 'The words are in order. Read the sentence together.' : 'Keep your sentence. Check word ' + (1 + run.placed.findIndex((index, position) => run.words[index] !== run.words[position])) + '. Which word could move?', matches ? 'correct' : 'incorrect'); return true;
         }
       }
       return false;

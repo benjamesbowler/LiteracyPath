@@ -110,7 +110,25 @@ async function checkProjectedStory(page,p,width,height){
   await expect.poll(()=>image.evaluate(el=>el.complete&&el.naturalWidth>0)).toBe(true);
   await expect(image).toHaveAttribute('alt',cycleShortPicture(p).alt);
   if(i)await expect(active.locator('.p-short-reread')).toHaveText(p.text);
-  if(i){await expect(active.locator('.p-answer')).toBeHidden();await active.locator('[data-reveal-toggle]').click();await expect(active.locator('.p-answer')).toBeVisible();await expect(active.locator('.p-answer')).toHaveCSS('opacity','1');await expect(active.locator('.p-answer')).toContainText(p.questions[i-1].answer);}
+  if (i) {
+   const list = active.locator('.p-short-options');
+   const answer = active.locator('.p-answer');
+   await expect(answer).toBeHidden();
+   await expect(list).toBeHidden();
+   const reveal = active.locator('[data-reveal-toggle]');
+   if (width >= 1024) await expect(reveal).toBeInViewport({ ratio: 0.99 });
+   await active.getByRole('button', { name: 'Show choices', exact: true }).click();
+   await expect(list).toBeVisible();
+   await expect(list.locator('li')).toHaveText(deck.manifest.slides.at(i - 4).options);
+   await expect(answer).toBeHidden();
+   if (width >= 1024) await expect(reveal).toBeInViewport({ ratio: 0.99 });
+   await active.getByRole('button', { name: 'Show the answer', exact: true }).click();
+   await expect(answer).toBeVisible();
+   await expect(answer).toHaveCSS('opacity', '1');
+   if (width >= 1024) await expect(answer).toBeInViewport({ ratio: 0.99 });
+   await expect(answer.locator('strong')).toHaveText(p.questions[i - 1].answer);
+   await expect(answer.locator('p')).toHaveText(p.questions[i - 1].evidence.join(' '));
+  }
   if(p.cycleNumber===16&&width>=1024){
    const coverage=await image.evaluate(el=>{
     const box=el.getBoundingClientRect(),slide=el.closest('.slide').getBoundingClientRect();

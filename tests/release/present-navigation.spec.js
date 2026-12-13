@@ -11,7 +11,9 @@ async function openLesson(page, cycle, day) {
 
 test("Friday shows its focus, groups rounds and finishes after the story questions", async ({ page }) => {
   const projector = await openLesson(page, "cycle-15", "friday");
-  await expect(page.getByText("Estimated teaching time is", { exact: false })).toContainText("priority rounds");
+  await expect(page.locator('#pr-online-time')).toContainText(/priority rounds/i);
+  await expect(page.locator('#pr-offline-time')).toContainText('All rounds');
+  await expect(page.getByRole('heading', { name: /Weekly review/ })).toBeVisible();
   const start = projector.getByRole("dialog", { name: /Cycle 15/ });
   await expect(start).toContainText("Friday · Weekly review");
   await start.getByRole("button", { name: "Start presentation" }).click();
@@ -38,6 +40,7 @@ test("Friday shows its focus, groups rounds and finishes after the story questio
   const complete = projector.getByRole("dialog", { name: "Week complete" });
   await expect(complete.getByRole("button", { name: "Return to Teach" })).toBeFocused();
   await complete.getByRole("button", { name: "Review last slide" }).click();
+  await projector.getByRole("button", { name: "Show choices" }).click();
   await expect(projector.getByRole("button", { name: "Show the answer" })).toBeVisible();
   await finish.click();
   await page.route(url => url.pathname === "/", route => route.fulfill({ contentType: "text/html", body: "<title>Teach route test</title>" }));
@@ -106,6 +109,7 @@ test("Present compares Cycle 16 spellings and fits Cycle 20 spelling practice on
 for (const [cycle, day] of [["cycle-6", "wednesday"], ["cycle-14", "friday"], ["cycle-23", "tuesday"]]) {
   test(`${cycle} ${day} preserves the priority route and its extra practice`, async ({page}, info) => {
     const projector = await openLesson(page, cycle, day);
+    await page.locator(".pr-notes summary").click();
     const estimate = page.getByText("Estimated teaching time is", {exact:false});
     await expect(estimate).toContainText("2 extra seconds");
     await expect(estimate).toContainText("Finish after the third story question");
@@ -136,6 +140,9 @@ test("teachers can switch between discussion and the longer practice route", asy
   const discussion = page.getByRole("checkbox", { name: "Leave time to talk and try again" });
   const time = page.getByText("Estimated teaching time is", {exact:false});
   await expect(discussion).toBeChecked();
+  const offline = page.locator("#pr-offline-time");
+  await expect(offline).toContainText("About 36 min");
+  await page.locator(".pr-notes summary").click();
   await expect(time).toContainText("18 seconds per turn");
   const launch = async () => {
     const popup = page.waitForEvent("popup");
@@ -148,6 +155,7 @@ test("teachers can switch between discussion and the longer practice route", asy
   };
   const short = await launch();
   await discussion.uncheck();
+  await expect(offline).toContainText("About 36 min");
   await expect(time).toContainText("14 seconds per turn");
   expect(await launch()).toBeGreaterThan(short);
 });

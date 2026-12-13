@@ -54,7 +54,7 @@ async function loadFonts() {
 
 // Learning print is rasterized with the bundled Andika. It therefore retains
 // its single-storey a/g and barred I on an offline computer without that font.
-function textPicture(text, width, height, { size = 64, color = INK, bold = false, align = 'center', teacher = false, emphasis = [] } = {}) {
+function textPicture(text, width, height, { size = 64, color = INK, bold = false, align = 'center', teacher = false, emphasis = [], runs = null } = {}) {
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(width * 144); canvas.height = Math.round(height * 144);
   const ctx = canvas.getContext('2d');
@@ -63,14 +63,20 @@ function textPicture(text, width, height, { size = 64, color = INK, bold = false
   const setFont = heavy => { ctx.font = `${heavy ? 700 : 400} ${size}px "${family}"`; };
   const measureOrDrawFocusedLine = (line, x = 0, y) => {
     let width = 0;
-    for (const run of line.split(/(\b[a-zA-Z]+\b)/).filter(Boolean)) {
-      setFont(bold || focus.has(run.toLowerCase()));
-      if (y !== undefined) ctx.fillText(run, x + width, y);
-      width += ctx.measureText(run).width;
+    const pieces = runs || line.split(/(\b[a-zA-Z]+\b)/).filter(Boolean).map(text => ({ text }));
+    for (const { text, marked } of pieces) {
+      setFont(bold || marked || focus.has(text.toLowerCase()));
+      const runWidth = ctx.measureText(text).width;
+      if (y !== undefined) {
+        ctx.fillStyle = marked ? `#${BLUE}` : `#${color}`;
+        ctx.fillText(text, x + width, y);
+        if (marked) ctx.fillRect(x + width, y + size * 0.5, runWidth, Math.max(2, size * 0.035));
+      }
+      width += runWidth;
     }
     return width;
   };
-  const lineWidth = line => focus.size ? measureOrDrawFocusedLine(line) : ctx.measureText(line).width;
+  const lineWidth = line => runs || focus.size ? measureOrDrawFocusedLine(line) : ctx.measureText(line).width;
   let lines;
   for (; size >= 12; size -= 2) {
     setFont(bold);
@@ -85,11 +91,11 @@ function textPicture(text, width, height, { size = 64, color = INK, bold = false
     }
     if (lines.length * size * 1.4 <= canvas.height - 12 && lines.every(line => lineWidth(line) <= canvas.width - 24)) break;
   }
-  ctx.fillStyle = `#${color}`; ctx.textAlign = focus.size ? 'left' : align; ctx.textBaseline = 'middle';
+  ctx.fillStyle = `#${color}`; ctx.textAlign = runs || focus.size ? 'left' : align; ctx.textBaseline = 'middle';
   const lineHeight = size * 1.4, top = (canvas.height - (lines.length - 1) * lineHeight) / 2;
   lines.forEach((line, i) => {
     const y = top + i * lineHeight;
-    if (focus.size) measureOrDrawFocusedLine(line, align === 'center' ? (canvas.width - lineWidth(line)) / 2 : 12, y);
+    if (runs || focus.size) measureOrDrawFocusedLine(line, align === 'center' ? (canvas.width - lineWidth(line)) / 2 : 12, y);
     else ctx.fillText(line, align === 'center' ? canvas.width / 2 : 12, y);
   });
   // Zero requested colors preserves all RGBA values. The encoder uses a PNG
@@ -136,11 +142,11 @@ export async function createPresentationPowerPoint(cycleId, { day, signal, onPro
     if (!textCache.has(key)) textCache.set(key, textPicture(text, w, h, options));
     slide.addImage({ data: textCache.get(key), x, y, w, h, altText: String(text), ...(hyperlink ? { hyperlink } : {}) });
   };
-  const button = (slide, label, target, x, y, w, h, fill = 'FFFFFF', color = BLUE) => {
+  const button = (slide, label, target, x, y, w, h, fill = 'FFFFFF', color = BLUE, learning = false) => {
     const destination = indexes.get(target);
     if (!destination) throw new Error(`The lesson has a broken slide link: ${target}`);
     slide.addShape(pptx.ShapeType.roundRect, { x, y, w, h, radius: 0.1, rectRadius: 0.08, fill: { color: fill }, line: { color, width: 1 }, hyperlink: { slide: destination, tooltip: label } });
-    putText(slide, label, x + 0.04, y + 0.02, w - 0.08, h - 0.04, { size: 36, color, teacher: true }, { slide: destination, tooltip: label });
+    putText(slide, label, x + 0.04, y + 0.02, w - 0.08, h - 0.04, { size: learning ? 72 : 39, color, teacher: !learning }, { slide: destination, tooltip: label });
   };
   for (let index = 0; index < plan.slides.length; index++) {
     signal?.throwIfAborted();
@@ -148,64 +154,107 @@ export async function createPresentationPowerPoint(cycleId, { day, signal, onPro
     // Branches stay reachable by links, but arrow-key progression skips them.
     slide.hidden = item.id !== 'start' && item.id !== 'end' && !item.main;
     slide.background = { color: 'F7F8FA' };
-    putText(slide, item.title, 0.45, 0.15, W - 0.9, 0.58, { size: 44, color: MUTED, teacher: true });
+    const overview = item.id.startsWith('overview');
+    const buttons = item.buttons || [];
+    const columns = overview ? 3 : item.story && buttons.length === 4 ? 2 : Math.min(buttons.length, buttons.length > 4 ? 4 : 3);
+    const rows = Math.ceil(buttons.length / (columns || 1));
+    const buttonHeight = overview ? 1.32 : 0.69;
+    const rowStep = buttonHeight + (overview ? 0.23 : 0.11);
+    const buttonsTop = 6 - Math.max(0, rows - 1) * rowStep - (rows ? buttonHeight : 0);
+    const bottom = buttonsTop - 0.1;
+    const top = item.feedback ? 1.33 : 0.91;
+    const height = bottom - top;
+    // Always reserve space for linked controls. Neither long stories nor
+    // multi-row tile banks may cover a picture, instruction or navigation.
+    const inset = item.priority ? 2.25 : 0.5;
+    putText(slide, item.title, inset, 0.14, W - inset * 2, 0.58, { size: 47, color: MUTED, teacher: true });
+    if (item.priority) putText(slide, item.priority === 'extra' ? 'Extra practice' : 'Priority', 0.28, 0.14, 1.94, 0.58, { size: 32, color: BLUE, teacher: true, bold: true });
+    if (item.skipExtras) button(slide, 'Skip extras', item.skipExtras, W - 2.07, 0.16, 1.73, 0.52);
     if (item.feedback) {
       const correct = item.feedback !== 'incorrect';
-      putText(slide, item.feedback === 'revealed' ? 'Revealed' : correct ? '✓ Correct. Read it together.' : '× Try again. Explain and repair.', 0.5, 0.78, 12.3, 0.5, { size: 42, color: correct ? '137333' : 'B3261E', bold: true });
+      const feedback = item.feedback === 'revealed' ? 'Revealed' : correct ? '✓ Correct' : item.comparing ? '× Different cards' : '× Try again';
+      putText(slide, feedback, 0.5, 0.75, W - 1, 0.51, { size: 42, color: correct ? '137333' : 'B3261E', bold: true });
     }
-    if (item.formation) {
+    if (item.id === 'start') {
+      putText(slide, item.pacing, 0.5, 1.1, W - 1, 0.68, { size: 55, color: BLUE, teacher: true, bold: true });
+      putText(slide, item.text, 0.6, 1.93, W - 1.2, 2.01, { size: 121, bold: true });
+      putText(slide, item.guidance, 0.6, 4.13, W - 1.2, 0.87, { size: 45, teacher: true });
+    } else if (item.formation) {
       const picture = item.images[0];
       const data = pictures.get(cacheKey(picture.src));
-      const h = 4.8, w = h * data.width / data.height;
-      slide.addImage({ data: data.data, x: (W - w) / 2, y: 1.05, w, h, altText: picture.label });
+      const h = height, w = h * data.width / data.height;
+      slide.addImage({ data: data.data, x: (W - w) / 2, y: top, w, h, altText: picture.label });
     } else if (item.cards) {
       const width = 2.85, gap = 0.25;
       const left = (W - 4 * width - 3 * gap) / 2;
-      item.cards.forEach((card, i) => button(slide, card.label, card.target, left + i % 4 * (width + gap), 1.4 + Math.floor(i / 4) * 1.55, width, 1.3, card.matched ? 'E6F4EA' : card.revealed ? 'E9EDF9' : BLUE, card.revealed ? INK : 'FFFFFF'));
-    } else {
+      item.cards.forEach((card, i) => {
+        const mismatch = item.comparing && card.revealed && !card.matched;
+        const fill = mismatch ? 'FCE8E6' : card.matched ? 'E6F4EA' : card.revealed ? 'E9EDF9' : BLUE;
+        const color = mismatch ? 'B3261E' : card.matched ? '137333' : card.revealed ? INK : 'FFFFFF';
+        button(slide, card.label, card.target, left + i % 4 * (width + gap), 1.44 + Math.floor(i / 4) * 1.79, width, 1.55, fill, color, true);
+      });
+    } else if (!overview) {
       const images = (item.images || []).filter(image => image.src);
       const hasPicture = images.length > 0;
       const storyQuestion = Boolean(item.story && item.text);
-      const pictureW = hasPicture ? (storyQuestion ? 3.1 : 4.3) : 0;
+      const pictureOnly = !item.story && !item.text && !item.spelling;
+      const pictureW = pictureOnly ? W - 1 : item.story ? 4.65 : images.length > 1 ? 6.4 : 5.05;
+      const imageColumns = Math.min(2, images.length);
+      const imageRows = Math.ceil(images.length / 2);
       images.forEach((image, i) => {
         const data = pictures.get(cacheKey(image.src));
-        const box = { x: 0.65 + i % 2 * (pictureW / Math.min(2, images.length)), y: 1.35 + Math.floor(i / 2) * 1.65, w: pictureW / Math.min(2, images.length) - 0.1, h: images.length > 2 ? 1.4 : 3.65 };
+        const caption = images.length > 1 && image.label && image.label.length < 30;
+        const box = {
+          x: 0.5 + i % imageColumns * pictureW / imageColumns, y: top + Math.floor(i / 2) * height / imageRows,
+          w: pictureW / imageColumns - 0.08, h: height / imageRows - (caption ? 0.48 : 0)
+        };
         const ratio = Math.min(box.w / data.width, box.h / data.height);
         const w = data.width * ratio, h = data.height * ratio;
         slide.addImage({ data: data.data, x: box.x + (box.w - w) / 2, y: box.y + (box.h - h) / 2, w, h, altText: image.label || 'Lesson picture' });
-        if (images.length > 1 && image.label && image.label.length < 30) putText(slide, image.label, box.x, box.y + box.h, box.w, 0.35, { size: 30 });
+        if (caption) putText(slide, image.label, box.x, box.y + box.h, box.w, 0.45, { size: 40 });
       });
-      const x = hasPicture ? pictureW + 1 : 0.7, w = W - x - 0.7;
+      const x = hasPicture ? pictureW + 0.72 : 0.5, w = W - x - 0.5;
       if (item.story) {
-        putText(slide, item.storyTitle, x, 1.34, w, storyQuestion ? 0.37 : 0.62, { size: storyQuestion ? 34 : 52, bold: true, align: 'left' });
-        putText(slide, item.story, x, storyQuestion ? 1.76 : 2.05, w, storyQuestion ? 1.44 : 3.12, { size: storyQuestion ? 36 : 70, align: 'left', emphasis: item.storyEmphasis });
+        const titleH = storyQuestion ? 0.41 : 0.64;
+        const responseH = storyQuestion ? (item.feedback ? 1.44 : 0.92) : 0;
+        putText(slide, item.storyTitle, x, top, w, titleH, { size: storyQuestion ? 37 : 58, bold: true, align: 'left' });
+        putText(slide, item.story, x, top + titleH, w, height - titleH - responseH, { size: storyQuestion ? 46 : 70, align: 'left', emphasis: item.storyEmphasis });
+        if (storyQuestion) putText(slide, item.text, x, bottom - responseH, w, responseH, { size: 57, bold: !item.feedback, align: 'left', color: item.feedback === 'incorrect' ? 'B3261E' : BLUE });
+      } else if (item.spelling || item.spellingExamples) {
+        const examplesH = item.spellingExamples ? (item.spelling ? 1.74 : height) : 0;
+        const cueH = item.spellingCue ? 0.89 : 0;
+        putText(slide, item.spelling, x, top, w, height - examplesH - cueH, { size: 273, bold: true, color: BLUE });
+        putText(slide, item.spellingCue, x, bottom - examplesH - cueH, w, cueH, { size: 68 });
+        item.spellingExamples?.forEach((runs, i) => {
+          const cell = w / item.spellingExamples.length;
+          putText(slide, runs.map(run => run.text).join(''), x + i * cell, bottom - examplesH, cell, examplesH, { size: item.spelling ? 105 : 202, runs });
+        });
+      } else if (item.text) {
+        const length = String(item.text).length;
+        putText(slide, item.text, x, top, w, height, { size: length < 8 ? 215 : length < 30 ? 104 : 72, bold: length < 8, color: item.feedback === 'incorrect' ? 'B3261E' : INK });
       }
-      const y = storyQuestion ? 3.24 : item.feedback ? 1.5 : 1.25;
-      const buttonRows = Math.ceil((item.buttons?.length || 0) / ((item.buttons?.length || 0) > 4 ? 4 : 3));
-      const h = Math.min(storyQuestion ? 1.8 : 3.4, 5.45 - Math.max(0, buttonRows - 1) * 0.61 - y);
-      putText(slide, item.text, x, y, w, h, { size: String(item.text).length < 8 ? 200 : String(item.text).length < 30 ? 104 : 72, bold: String(item.text).length < 8, color: item.feedback === 'incorrect' ? 'B3261E' : INK });
     }
-    const buttons = item.buttons || [];
-    const columns = Math.min(buttons.length, buttons.length > 4 ? 4 : 3), rows = Math.ceil(buttons.length / (columns || 1));
-    const buttonW = Math.min(3.75, (12 - (columns - 1) * 0.2) / (columns || 1));
+    const gap = 0.17;
+    const buttonW = Math.min(columns === 1 ? 4.75 : 6, (W - 1 - (columns - 1) * gap) / (columns || 1));
     buttons.forEach((control, i) => {
       const row = Math.floor(i / columns);
       const countInRow = Math.min(columns, buttons.length - row * columns);
-      const left = (W - countInRow * buttonW - (countInRow - 1) * 0.2) / 2;
-      button(slide, control.label, control.target, left + i % columns * (buttonW + 0.2), 5.58 - (rows - 1 - row) * 0.61, buttonW, 0.53);
+      const left = (W - countInRow * buttonW - (countInRow - 1) * gap) / 2;
+      button(slide, control.label, control.target, left + i % columns * (buttonW + gap), buttonsTop + row * rowStep, buttonW, buttonHeight, 'FFFFFF', BLUE, control.learning);
     });
-    putText(slide, item.prompt, 0.6, 6.16, 12.1, 0.53, { size: 29, teacher: true, color: MUTED });
+    putText(slide, item.prompt, 0.38, 6.055, W - 0.76, 0.58, { size: 35, teacher: true, color: MUTED });
     const audio = (item.audio || []).filter(cue => cue.src);
     // Each native speaker object contains its recording bytes. No URLs or
     // browser are required when it is clicked in PowerPoint Slide Show.
     audio.forEach((cue, i) => {
-      const x = 0.5 + i * Math.min(1.55, 9 / Math.max(1, audio.length));
-      slide.addMedia({ type: 'audio', data: recordings.get(cacheKey(cue.src)), extn: /\.(wav|ogg)(?:[?#]|$)/.exec(cue.src)?.[1] || 'mp3', x, y: 6.84, w: 0.35, h: 0.35, objectName: cue.label });
-      putText(slide, cue.label, x + 0.36, 6.83, Math.min(1.15, 9 / Math.max(1, audio.length) - 0.4), 0.39, { size: 22, teacher: true, align: 'left', color: MUTED });
+      const spacing = Math.min(2.48, 8.9 / audio.length);
+      const x = 0.35 + i * spacing;
+      slide.addMedia({ type: 'audio', data: recordings.get(cacheKey(cue.src)), extn: /\.(wav|ogg)(?:[?#]|$)/.exec(cue.src)?.[1] || 'mp3', x, y: 6.79, w: 0.48, h: 0.48, objectName: cue.label });
+      putText(slide, cue.label, x + 0.49, 6.78, spacing - 0.54, 0.5, { size: 27, teacher: true, align: 'left', color: MUTED });
     });
-    button(slide, 'Slides', 'overview0', 9.8, 6.86, 0.85, 0.4);
-    if (item.previous) button(slide, 'Back', item.previous, 10.8, 6.86, 0.85, 0.4);
-    if (item.next) button(slide, 'Next', item.next, 11.8, 6.86, 0.85, 0.4, BLUE, 'FFFFFF');
+    if (!overview) button(slide, 'Slides', item.overview || 'overview0', 9.38, 6.75, 1.09, 0.54);
+    if (item.previous) button(slide, 'Back', item.previous, 10.59, 6.75, 1.09, 0.54);
+    if (item.next) button(slide, 'Next', item.next, 11.8, 6.75, 1.09, 0.54, BLUE, 'FFFFFF');
     slide.addNotes(`${item.notes || ''}\nOffline slide ${index + 1} of ${plan.slides.length}. Classroom activity source ${item.sourceIndex == null ? 'orientation' : item.sourceIndex + 1}. Use on-screen links to preserve the activity path. B pauses the screen. PowerPoint’s pen supports teacher modelling.`);
     if (index % 15 === 0) await new Promise(resolve => setTimeout(resolve, 0));
   }

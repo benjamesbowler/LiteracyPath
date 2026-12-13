@@ -1,3 +1,6 @@
+import { mixTeachingTiles, shufflePresentationChoices } from './presentationTiles.js';
+import { dailyTeachingCue, dailyTeachingObjective, pictureRetry } from './presentationTeaching.js';
+export { shufflePresentationChoices };
 import {buildPresentCycleShorts,PRESENT_CYCLE_SHORTS_CSS} from './presentationCycleShorts.js';
 // Whole-class Present lessons and classroom resources. The same assembly owns
 // the lesson metadata and projector document.
@@ -70,22 +73,6 @@ function wordAudio(word) {
 }
 
 export function presentationSentenceAudio(text) { return assetUrl(PRESENT_NARRATION_AUDIO[normalizeLedaAudioText(text)] || ""); }
-
-// Fisher–Yates with a repeatable lesson seed. A retry preserves the authored
-// order; the runtime uses a new seed only for an explicitly fresh game.
-export function shufflePresentationChoices(items, seed) {
-  let state = 2166136261;
-  for (const ch of String(seed)) state = Math.imul(state ^ ch.charCodeAt(0), 16777619) >>> 0;
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i -= 1) {
-    state = (state + 0x6D2B79F5) >>> 0;
-    let value = Math.imul(state ^ (state >>> 15), 1 | state);
-    value ^= value + Math.imul(value ^ (value >>> 7), 61 | value);
-    const j = Math.floor(((value ^ (value >>> 14)) >>> 0) / 4294967296 * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
 
 export function shufflePresentationMemoryCards(items, seed, dayIndex, extra = false) {
   if (!items.length) return [];
@@ -875,7 +862,7 @@ function cumulativeReviewSlides(cycle, world, day, kind) {
   const cards = items.map(item => kind === "letters" ? letterRecapItem(item,cycle.cycleNumber,day) : {text:item,audio:wordAudio(item),target:item,variants:[]});
   const first = cards[0];
   const stimulus = kind === "letters" ? `<div class="p-recap-stimulus"><div class="p-review-focus" role="status">${esc(first.text)}</div>${recapAnchorMarkup(first)}</div>` : `<div class="p-review-focus" role="status">${esc(first.text)}</div>`;
-  return [slide(world, `<p class="p-kicker">Quick recap · ${kind === "letters" ? "sounds" : "sight words"}</p><p class="p-teacher-prompt">Say each one together. Use Hear only when needed.</p>
+  return [slide(world, `<p class="p-kicker">Quick recap · ${kind === "letters" ? "sounds" : "sight words"}</p><p class="p-teacher-prompt">${esc(dailyTeachingCue(day))}</p>
     <div data-review-carousel data-review-items="${esc(JSON.stringify(cards))}">${stimulus}<p class="p-review-count">1 / ${cards.length}</p><div class="p-lesson-actions"><button class="p-audio p-audio-ghost" type="button" data-review-prev disabled>Back</button><button class="p-audio" type="button" data-review-hear>Hear</button>${kind === "letters" ? `<button class="p-audio p-audio-ghost" type="button" data-review-anchor-hear ${first.anchorAudio ? "" : "hidden"}>Hear ${esc(first.anchorWord)}</button>` : ""}<button class="p-audio" type="button" data-review-next>Next ${kind === "letters" ? "spelling" : "word"}</button></div><div data-review-variants></div></div>
     <template data-review-ledger>${cards.map(card => `<span data-review-${kind === "letters" ? "spelling" : "word"}="${esc(card.target)}"></span>${card.variants.map(variant => `<span data-sound-variant="${variant.id}" data-review-audio="${esc(variant.src)}"></span>`).join("")}`).join("")}</template>`,
     {cls:kind === "letters" ? "p-letter-review" : "p-hfw-review",section:"Review",teacher:"Retrieve current-week learning first, then last week and a rotating sample from older weeks. Say the sound for the spelling and name the anchor word. Pictures support oral recall, not untaught-word decoding. Replay a forgotten item, then ask again. New targets are introduced later. Choral practice is not a mastery score.",meta:{target:kind === "letters" ? "Earlier sounds" : "Earlier sight words",construct:"cumulative-retrieval",reviewItems:cards,requiredAudio:cards.flatMap(card => [{src:card.audio,type:"audio",role:"review",transcript:card.audioTranscript || card.target,required:true},...(card.anchorAudio ? [{src:card.anchorAudio,type:"audio",role:"picture-anchor",transcript:card.anchorWord,required:true}] : []),...card.variants.map(variant => ({src:variant.src,type:"audio",role:"phoneme",transcript:variant.label,required:true}))])}})];
@@ -935,7 +922,7 @@ function pictureMatchSlide(cycle, world, day, offset = 0) {
     <h2 class="p-h2">Which word matches this picture?</h2>
     <div class="p-picture-game" data-choice-target="${esc(target)}">
       <img class="p-game-picture" src="${esc(wordImage(target))}" alt="Picture to name"/>
-      <div class="p-choice-bank">${choices.map(word => `<button class="p-choice" type="button" data-choice-value="${esc(word)}">${esc(word)}</button>`).join("")}</div>
+      <div class="p-choice-bank">${choices.map(word => `<button class="p-choice" type="button" data-choice-value="${esc(word)}" data-retry="${esc(pictureRetry(target, word))}">${esc(word)}</button>`).join("")}</div>
       <p class="p-game-feedback" data-choice-feedback role="status">Read the words. Point to your choice.</p>
     </div>`, { cls: "p-picture-match", section: "Review", meta:{target,construct:"supported-vocabulary-label-recognition",answer:target,choices:alternatives,acceptedPictureLabels:[target],teacher:{model:`Name ${target} and compare it with each alternate label.`,likelyError:"Selecting a familiar printed label without comparing its meaning to the picture.",correction:`${alternatives.filter(choice=>choice.id!==target).map(choice=>choice.rationale).join(" ")}`,support:"Read and explain every choice before the supported retry.",stretch:"Give another example of the picture word."}}, teacher: `Revisit the picture words before this game. The picture is ${target}. Read all choices with the class, then let everyone point and a volunteer choose. Compare meanings after a mismatch. This is supported vocabulary practice, not independent decoding evidence.` });
 }
@@ -968,10 +955,15 @@ export function presentationDayPlan(cycleId, day = "monday", { format = "core" }
   const words = cycle.highFrequencyWords || [];
   const newWords = key === "wednesday" ? words.slice(0, Math.ceil(words.length / 2)) : key === "thursday" ? words.slice(Math.ceil(words.length / 2)) : [];
   const friday=key==='friday';
-  const firstLesson=cycle.cycleNumber===1&&key==='monday';
+  const firstLesson=cycle.cycleNumber===1&&key==="monday";
+  const focus = newCards.length && longVowel ? `${longVowel.topic} · ${newCards.map(displayGrapheme).join(", ")}${newExtensionCards.length ? ` · ${newExtensionCards.map(displayGrapheme).join(", ")}` : ""}` : [...newCards, ...newExtensionCards].map(displayGrapheme).join(" · ") || newWords.join(" · ");
+  // On review-only days, name the actual first blending pattern or letter set.
+  const ending = !friday && !focus && isFluencyCycle(cycle) ? patternPartsFor(cycle, key)[0]?.at(-1) : null;
+  const objective = dailyTeachingObjective(key, focus,
+    ending ? `Practise the -${ending} spelling pattern` : cycleTopic(cycle));
   return {day:key,format:formatKey,title,minutes:friday?30:20,minimumMinutes:friday?30:15,maximumMinutes:friday?30:20,newGraphemes:friday ? [] : newCards.map(card=>card.spelling),newWords,
     ...(newExtensionCards.length ? { extensionSpellings: newExtensionCards.map(card => card.spelling) } : {}),
-    focus:newCards.length && longVowel ? `${longVowel.topic} · ${newCards.map(displayGrapheme).join(", ")}${newExtensionCards.length ? ` · ${newExtensionCards.map(displayGrapheme).join(", ")}` : ""}` : [...newCards, ...newExtensionCards].map(displayGrapheme).join(" · ") || newWords.join(" · "),support:"Model briefly, allow everyone to respond, then retry.",stretch:"Ask for a new example within the taught code.",preparation:"No equipment needed. Children say, point, air-write or trace on a palm. Only the teacher operates the screen.",blocks:[
+    focus, objective, support:"Model briefly, allow everyone to respond, then retry.",stretch:"Ask for a new example within the taught code.",preparation:"No equipment needed. Children say, point, air-write or trace on a palm. Only the teacher operates the screen.",blocks:[
     {id:"recall",label:"Current week, last week and older recall",minutes:firstLesson?0:friday?4:2,guidance:"Current-week targets first, then last week and a rotating older sample; give a fresh spoken example."},
     {id:"teach",label:friday ? "Monday–Thursday round-up" : "Today's focus and useful vocabulary",minutes:firstLesson?6:friday?3:4,guidance:friday ? "Retrieve this week's letters, words and picture vocabulary; introduce no new code." : "Model each target, invite an echo and a fresh oral example, hide and retrieve. For each case: watch, air-trace, hide, trace on a palm, then compare."},
     {id:"blend",label:friday ? "Read familiar words in fresh rounds" : "Blend and read",minutes:friday?3:2,guidance:"Everyone segments, blends and explains varied words within the taught code; revisit the difficult part."},
@@ -1042,7 +1034,9 @@ function wordBuildSlide(cycle, world, day, offset = 0) {
   const parts = reading?.length > 1 ? reading : [...word];
   const taught = [...taughtSinglesThrough(cycle.cycleNumber, day)];
   const distractor = pickPer(taught.filter(part => !parts.includes(part)), cycle.cycleNumber, 1, dayIndex + offset)[0];
-  const bank = shufflePresentationChoices([...parts, ...(distractor ? [distractor] : [])].map((part, index) => ({ part, index })), `${cycle.id}:${day}:spelling:${offset}`);
+  const tiles = distractor ? [...parts, distractor] : parts;
+  const bank = mixTeachingTiles(tiles, `${cycle.id}:${day}:spelling:${offset}`, parts.length)
+    .map(index => ({ part: tiles[index], index }));
   const cvc = !longVowel && parts.length === 3 && parts.every(part => part.length === 1) && /^[bcdfghjklmnpqrstvwzy][aeiou][bcdfghjklmnpqrstvwzy]$/.test(word);
   const picture = reading && !familiarWords.includes(word) ? wordImage(word) : "";
   const codeStatus = reading ? (longVowel ? "teacher-modelled-pattern" : "taught-code") : "taught-HFW-guided";
@@ -1156,7 +1150,7 @@ function assembleDailySlides(cycle, world, plan, discussion) {
   const fresh = (longVowel || cycle.focusLetters?.length ? cards : []).filter(card => card.day === DAY_LABELS[day]);
   const freshExtensions = extensionCards(cycle).filter(card => card.day === DAY_LABELS[day]);
   const friday=day==='friday';
-  const language=(card,kind,variant)=>presentLanguageActivity({card,kind,variant,world,slide,esc,mediaUrl:assetUrl,shuffle:shufflePresentationChoices});
+  const language=(card,kind)=>presentLanguageActivity({card,kind,day,cycleNumber:cycle.cycleNumber,world,slide,esc,mediaUrl:assetUrl,shuffle:shufflePresentationChoices});
   const todayReading=dailyPresentReading(cycle.cycleNumber,day);
   const earlierReading=friday?['monday','tuesday','wednesday','thursday'].map(key=>dailyPresentReading(cycle.cycleNumber,key)[key==='thursday'?1:0]):[];
   const tracePool = cards.length ? cards : presentationReviewContent(cycle.id,day).cards.filter(card=>card.spelling.length === 1).slice(-2);
@@ -1180,8 +1174,8 @@ function assembleDailySlides(cycle, world, plan, discussion) {
   const fridayBlends = friday ? dailyReadingSlides(cycle, world, "thursday") : [];
   const earlierReadingSlides = earlierReading.flatMap((card, i) => {
     const reread = sentenceSlide(cycle, world, day, false, card);
-    if (i === 1) return [reread, extraRound(language(card, "punctuation", (cycle.cycleNumber + 1) % 3))];
-    if (i === 3) return [reread, extraRound(language(card, "grammar", i))];
+    if (i === 1) return [reread, extraRound(language(card, "punctuation"))];
+    if (i === 3) return [reread, extraRound(language(card, "grammar"))];
     return [extraRound(reread)];
   });
   const weeklyCards = longVowel && day === "thursday" ? pickPer(cards, cycle.cycleNumber, Math.min(4, cards.length), index) : reviewFocusCards(cycle);
@@ -1196,7 +1190,7 @@ function assembleDailySlides(cycle, world, plan, discussion) {
     friday ? [weekly] : [...newSoundSlides,...traceCards.flatMap(card=>[writingSlide(card,world,"upper"),writingSlide(card,world,"lower")]),...plan.newWords.map(word=>sightWordSlide(word,cycle,world)),...(day==='thursday'?[extraRound(weekly)]:[])],
     [...blendSlides.map((html, i) => (friday || fullWritingBlock) && i > 0 ? extraRound(html) : html), ...fridayBlends.map((html, i) => i > 0 ? extraRound(html) : html), ...(friday && extensionReading ? [extraRound(extensionReading)] : [])],
     [...buildPresentPhonology({cycle,day,names:presentGameSchedule(cycle.cycleNumber,day),world,slide,esc,wordAudio,wordImage,mediaUrl:assetUrl,shuffle:shufflePresentationChoices}).map((html, i) => fullWritingBlock && i > 0 ? extraRound(html) : html),...buildPresentClassGames({cycle,day,world,slide,esc,mediaUrl:assetUrl,sentenceAudio:presentationSentenceAudio,wordAudio,shuffle:shufflePresentationChoices,focusWords:plan.newWords.length?plan.newWords:sightWordsAvailableOn(cycle,day),words:[...new Set([...sightWordsAvailableOn(cycle,day),...presentationReviewContent(cycle.id,day).words])],letters:cards.filter(card=>!card.longVowel).map(card=>({...card,text:displayGrapheme(card),audio:graphemeAudio(card.spelling)}))}).map(html => fullWritingBlock ? extraRound(html) : html),...(presentGameSchedule(cycle.cycleNumber,day).includes("pairs")?[sightMatchSlide(cycle,world,day)]:[]),wordBuildSlide(cycle,world,day),...(["monday","wednesday","friday"].includes(day)?[pictureMatchSlide(cycle,world,day)]:[activities.sort]),...(friday ? [...[1, 2].flatMap(round => [extraRound(wordBuildSlide(cycle, world, day, round)), extraRound(pictureMatchSlide(cycle, world, day, round))]), activities.sort] : [])],
-    [sentenceSlide(cycle,world,day),language(todayReading[0],'punctuation',(cycle.cycleNumber+index)%3),sentenceSlide(cycle,world,day,true),language(todayReading[1],'grammar',index),...earlierReadingSlides,slide(world,`<p class="p-kicker">${day === "friday" ? "Weekly round-up" : "Today's round-up"}</p><p class="p-teacher-prompt">${day === "friday" ? "Name your favourite game. Say a sound, read a word, and explain one picture sentence." : "Say today's sounds and words. Show your teacher one thing you remember."}</p><div class="p-roundup-stimulus">${(day === "friday" ? cycle.highFrequencyWords : [...new Set([...(longVowel ? cards.map(displayGrapheme) : traceCards.map(displayGrapheme)),...freshExtensions.map(displayGrapheme),...plan.newWords])]).map(text=>`<span>${esc(text)}</span>`).join("")}</div>`,{cls:"p-daily-roundup",section:"Review",teacher:"Invite a few individual responses before the story; supported practice is not a formal score.",meta:{target:day === "friday" ? "Weekly recap" : "Daily recap",construct:"round-up"}})]
+    [sentenceSlide(cycle,world,day),language(todayReading[0],'punctuation'),sentenceSlide(cycle,world,day,true),language(todayReading[1],'grammar'),...earlierReadingSlides,slide(world,`<p class="p-kicker">${day === "friday" ? "Weekly round-up" : "Today's round-up"}</p><p class="p-teacher-prompt">${day === "friday" ? "Choose a word. Read it on your own, then say a new sentence." : "Choose one. Say it on your own, then use it in a word or sentence."}</p><div class="p-roundup-stimulus">${(day === "friday" ? cycle.highFrequencyWords : [...new Set([...(longVowel ? cards.map(displayGrapheme) : traceCards.map(displayGrapheme)),...freshExtensions.map(displayGrapheme),...plan.newWords])]).map(text=>`<span>${esc(text)}</span>`).join("")}</div>`,{cls:"p-daily-roundup",section:"Review",teacher:"Invite a few individual responses before the story; supported practice is not a formal score.",meta:{target:day === "friday" ? "Weekly recap" : "Daily recap",construct:"round-up"}})]
   ];
   groups[groups.length-1].push(...buildPresentCycleShorts({cycle,world,day,slide,esc,audioButton,shuffle:shufflePresentationChoices,assetUrl}));
   let elapsed = 0;
@@ -1591,11 +1585,7 @@ export function buildCyclePresentation(cycleId, { day = "", format = "core", dis
       ? "Next skips extra practice. Use Slides to revisit those rounds."
       : timing.estimateBasis
   } : null;
-  const reviewPattern = manifest.slides.find(item => item.patternFocus)?.patternFocus;
-  const labelAsEnding = reviewPattern && !reviewPattern.startsWith("-") && !longVowelCycle(cycle.cycleNumber)
-    && !cycleSpellingExtension(cycle.cycleNumber)?.spellings.some(card => card.spelling === reviewPattern);
-  const reviewFocus = reviewPattern ? `Practise the ${labelAsEnding ? "-" : ""}${reviewPattern} spelling pattern` : "Review taught sounds and words";
-  const startFocus = dayKey === "friday" ? "Weekly review" : lessonPlan?.focus || reviewFocus;
+  const startFocus = dayKey === "friday" ? "Weekly review" : lessonPlan?.focus || lessonPlan?.objective;
   const startDay = dayKey ? `<p class="p-start-focus">${esc(DAY_LABELS[dayKey])} · ${esc(startFocus)}</p>` : "";
   const finish = dayKey ? '<button id="finish" type="button" hidden>Finish lesson</button>' : "";
   const finished = dayKey ? `<div id="finished" role="dialog" aria-modal="true" aria-labelledby="finished-title" hidden><h2 id="finished-title">${dayKey === "friday" ? "Week complete" : "Lesson complete"}</h2><div class="p-finish-actions"><button id="finish-return" type="button">Return to Teach</button><button id="finish-review" type="button">Review last slide</button></div></div>` : "";

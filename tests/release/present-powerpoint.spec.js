@@ -4,6 +4,28 @@ import fs from 'node:fs/promises';
 
 const artifacts = process.env.LP_PRESENT_POWERPOINT_ARTIFACTS || '.artifacts/present-powerpoint';
 
+// Include native speaker objects as well as learning print and pictures.
+// PowerPoint's text and its linked button shape intentionally share a box.
+function checkPictureLayout(xmls) {
+  const failures = [];
+  xmls.forEach((xml, index) => {
+    const seen = [];
+    for (const picture of xml.match(/<p:pic>[\s\S]*?<\/p:pic>/g) || []) {
+      const [, x, y] = /<a:off x="(-?\d+)" y="(-?\d+)"/.exec(picture).map(Number);
+      const [, w, h] = /<a:ext cx="(-?\d+)" cy="(-?\d+)"/.exec(picture).map(Number);
+      const label = /descr="([^"]*)"/.exec(picture)?.[1] || 'speaker';
+      if (Math.min(x, y) < 0 || Math.min(w, h) <= 0 || x + w > 12192000 || y + h > 6858000) failures.push([index + 1, 'outside slide', label]);
+      for (const box of seen) {
+        const width = Math.min(x + w, box.x + box.w) - Math.max(x, box.x);
+        const height = Math.min(y + h, box.y + box.h) - Math.max(y, box.y);
+        if (width > 2 && height > 2) failures.push([index + 1, 'overlap', label, box.label]);
+      }
+      seen.push({ x, y, w, h, label });
+    }
+  });
+  expect(failures).toEqual([]);
+}
+
 test('every daily PowerPoint plan preserves all activities and has valid native paths', async ({page}) => {
   test.setTimeout(120000);
   await page.goto('/preview/teacher-a11y.html?surface=present');
@@ -20,7 +42,65 @@ test('every daily PowerPoint plan preserves all activities and has valid native 
       const sections = [...doc.querySelectorAll('#deck > section')];
       if (ids.size !== plan.slides.length) errors.push(`${cycle.id}/${day.value}: duplicate ID`);
       for (const source of deck.manifest.slides) if (!plan.slides.some(item => item.sourceIndex === source.index && item.main)) errors.push(`${cycle.id}/${day.value}: missing activity ${source.title}`);
-      for (const slide of plan.slides) for (const target of [...(slide.buttons || []).map(item => item.target), ...(slide.cards || []).map(item => item.target), slide.next, slide.previous].filter(Boolean)) if (!ids.has(target)) errors.push(`${cycle.id}/${day.value}: broken ${target}`);
+      for (const slide of plan.slides) for (const target of [...(slide.buttons || []).map(item => item.target), ...(slide.cards || []).map(item => item.target), slide.next, slide.previous, slide.skipExtras, slide.overview].filter(Boolean)) if (!ids.has(target)) errors.push(`${cycle.id}/${day.value}: broken ${target}`);
+      const fail = name => errors.push(`${cycle.id}/${day.value}: ${name}`);
+      const normalise = src => new URL(src, location.href).href;
+      for (const source of deck.manifest.slides) {
+        const projected = plan.slides.filter(item => item.sourceIndex === source.index);
+        const recordings = new Set(projected.flatMap(item => item.audio.map(cue => normalise(cue.src))));
+        const pictures = new Set(projected.flatMap(item => item.images.map(image => normalise(image.src))));
+        for (const cue of source.audioRoles.filter(cue => cue.required && cue.src)) {
+          if (!recordings.has(normalise(cue.src))) fail(`missing recording for ${source.title} (${cue.role})`);
+        }
+        for (const src of source.materials.images) {
+          if (!pictures.has(normalise(src))) fail(`missing picture for ${source.title}`);
+        }
+      }
+      const start = byId.get('start');
+      if (!start.text?.trim() || start.text !== deck.lessonPlan.objective || !start.guidance || start.pacing !== `Full lesson · about ${Math.round(deck.manifest.timing.estimatedMinutes)} minutes`) fail('missing objective, cue or full PowerPoint estimate');
+      const main = plan.slides.filter(item => item.main);
+      for (const [index, slide] of main.entries()) {
+        const source = deck.manifest.slides[slide.sourceIndex];
+        const entry = byId.get(slide.overview)?.buttons.find(button => button.target === slide.id);
+        const skip = main[index + 1]?.priority === 'extra' ? main.slice(index + 1).find(item => item.priority === 'core')?.id || 'end' : undefined;
+        if (slide.next !== (main[index + 1]?.id || 'end') || slide.previous !== (main[index - 1]?.id || 'start')) fail(`broken full path near ${slide.id}`);
+        if (!entry || entry.label.endsWith(' · Extra practice') !== (source.priority === 'extra') || slide.priority !== source.priority || slide.skipExtras !== skip) fail(`missing priority path near ${slide.id}`);
+        if (source.reviewItems?.length && slide.text.includes(' · ') && [slide.spelling, slide.spellingCue].join(' · ') !== slide.text) fail('recap spelling and description must be separate');
+        if (source.questionId) {
+          const hasRecall = day.value !== 'monday';
+          const question = hasRecall ? byId.get(slide.buttons[0]?.target) : slide;
+          if (slide.text !== source.target || (hasRecall && (!source.recallPrompt || slide.prompt !== source.recallPrompt || slide.buttons.length !== 1 || slide.buttons[0].label !== 'Show choices'))) fail('missing question-first story prompt');
+          if (question?.text !== source.target || JSON.stringify(question.buttons.map(b => b.label)) !== JSON.stringify(source.options)) fail('story choices differ from web order');
+          const answer = byId.get(question?.buttons.find(b => b.label === source.answer)?.target);
+          if (answer?.feedback !== 'correct' || !source.evidence.every(part => answer.text.includes(part))) fail('missing story answer or evidence');
+          if (hasRecall && !answer?.buttons.some(button => button.label === 'Hide choices' && button.target === slide.id)) fail('cannot return to story question');
+        }
+        if (source.languageObjective) {
+          if (slide.text !== source.languageStem || !slide.prompt.includes(source.languagePrompt) || !slide.prompt.includes(source.languageCue)) fail('missing language model or cue');
+          for (const choice of source.choices) {
+            const feedback = byId.get(slide.buttons.find(button => button.label === choice.text)?.target);
+            if (feedback?.feedback !== (choice.correct ? 'correct' : 'incorrect') || !feedback.text.includes(choice.correct ? source.languageExplanation : source.languageRetry)) fail('missing language explanation or repair');
+          }
+        }
+        if (source.construct === 'encoding' || source.construct === 'supported-sentence-ordering') {
+          const spelling = source.construct === 'encoding';
+          const parts = spelling ? source.materials.graphemes : slide.text.split(/\s+/);
+          let attempt = byId.get(slide.buttons[0].target);
+          const labels = attempt.buttons.filter(button => button.learning).map(button => button.label);
+          if (JSON.stringify(labels) === JSON.stringify(parts) || JSON.stringify(labels.sort()) !== JSON.stringify([...parts].sort())) fail(`invalid or solved tile bank ${slide.id}`);
+          for (const [i, part] of parts.entries()) {
+            const wrong = attempt.buttons.find(b => b.learning && b.label !== part);
+            if (wrong) {
+              const repair = byId.get(wrong.target);
+              if (repair.feedback !== 'incorrect' || repair.buttons[0].target !== attempt.id || !repair.prompt.includes('Undo')) fail(`broken repair ${attempt.id}`);
+            }
+            if (!spelling && attempt.audio.length) fail('hidden sentence can play');
+            attempt = byId.get(attempt.buttons.find(b => b.learning && b.label === part).target);
+            if (i && !attempt.buttons.some(b => b.label === 'Undo')) fail('missing Undo');
+          }
+          if (attempt.feedback !== 'correct' || attempt.text !== slide.text) fail(`wrong completed model ${slide.id}`);
+        }
+      }
       for (const slide of plan.slides.filter(item => item.formation)) {
         const svg = atob(slide.images[0].src.split(',')[1]);
         if (!svg.includes('marker-end="url(#direction)"') || !svg.includes('<circle')) errors.push(`${cycle.id}/${day.value}: missing stroke direction`);
@@ -45,6 +125,12 @@ test('every daily PowerPoint plan preserves all activities and has valid native 
           if (slide?.text !== words.map(word => word.textContent.trim()).join('     ')) errors.push(`${cycle.id}/${day.value}: missing vowel example print`);
           const displayedSpelling = row.querySelector('.p-vowel-spelling strong')?.textContent.trim();
           if (!slide?.title.endsWith(` · ${displayedSpelling}`)) errors.push(`${cycle.id}/${day.value}: missing displayed spelling`);
+          if (!slide?.spelling || slide.spelling !== displayedSpelling || slide.spellingCue !== (row.querySelector('.p-vowel-spelling span')?.textContent.trim() || '')) errors.push('missing separate spelling or sound example');
+          words.forEach((word, i) => {
+            const marked = [...word.querySelectorAll('mark')].map(node => node.textContent).join('');
+            const runs = slide.spellingExamples[i];
+            if (!marked || runs.filter(run => run.marked).map(run => run.text).join('') !== marked || runs.map(run => run.text).join('') !== word.textContent) fail('highlighted spelling differs from web');
+          });
           for (const cue of row.querySelectorAll('[data-play]')) {
             if (!slide?.audio.some(audio => audio.src === cue.getAttribute('data-play'))) errors.push(`${cycle.id}/${day.value}: missing spelling example audio`);
           }
@@ -115,9 +201,15 @@ test('downloaded PowerPoint contains offline pictures, audio, links, all rounds 
   expect(slides.length).toBeGreaterThan(300);
   expect(bytes.length).toBeLessThan(30_000_000);
   const xmls = await Promise.all(slides.map(name => zip.file(name).async('string')));
+  checkPictureLayout(xmls);
   expect(xmls.filter(xml => /show="0"/.test(xml)).length).toBeGreaterThan(250);
   const storySlides = xmls.filter(xml => /descr="Cycle Shorts · (?:Sunny Meadow Farm|Question)/.test(xml));
-  expect(storySlides).toHaveLength(16);
+  // One story, then three questions with recall, choices and four feedback states.
+  expect(storySlides).toHaveLength(19);
+  expect(storySlides.filter(xml => xml.includes('descr="Show choices"'))).toHaveLength(3);
+  expect(xmls.some(xml => xml.includes('descr="Skip extras"'))).toBe(true);
+  expect(xmls.some(xml => xml.includes('descr="Extra practice"'))).toBe(true);
+  expect(xmls[0]).toContain('descr="Full lesson · about');
   expect(storySlides.every(xml => xml.includes('descr="A Quilt for Splashy"'))).toBe(true);
   const weeklyReview = xmls.filter(xml => xml.includes('descr="Our week · Monday to Thursday"'));
   expect(weeklyReview).toHaveLength(5);
@@ -184,6 +276,7 @@ test('a lesson with letter formation downloads under the production image and co
   expect(missingParts).toEqual([]);
   const slides = zip.file(/^ppt\/slides\/slide\d+\.xml$/);
   const xmls = await Promise.all(slides.map(slide => slide.async('string')));
+  checkPictureLayout(xmls);
   expect(xmls.every(xml => !xml.includes('r:id=""'))).toBe(true);
   const picture = xmls.flatMap(xml => xml.match(/<p:pic>[\s\S]*?<\/p:pic>/g) || [])
     .find(xml => xml.includes('descr="Formation model for K"'));

@@ -1,5 +1,14 @@
 # Current system cleanup — 31 July 2026
 
+## 13 December 2026 · Present daily lessons
+
+[Present](PRESENT_REDESIGN_2026-07-28.md) shares the daily objective, spelling
+tile mixer, story choices and teaching prompts between the classroom player
+and the native PowerPoint exporter. The grammar contrasts in `presentGrammar.js`
+replace the first matching word heuristic. The shared captions, artwork,
+recordings and Cycle Shorts evidence remain the underlying sources. Generate
+downloads from the daily lessons. Keep generated files outside source control.
+
 ## 13 December 2026 · Lesson pacing, reading and classroom evidence
 
 [Present](PRESENT_REDESIGN_2026-07-28.md) supplies the core lesson and

@@ -4,9 +4,11 @@ There is one Sunny Meadow Farm supported-reading passage per teaching cycle,
 with three unscored, four-choice comprehension questions and exact sentence
 evidence. Each of the 135 weekday Present decks ends with the same week's
 complete story followed by its three questions. The story-specific picture and
-complete passage remain visible with each question; the teacher reads the choices and deliberately reveals
-answers/evidence after discussion. Rereading the same short across the week
-is intentional. The added ending uses the existing reading block; actual
+complete passage remain visible with each question. In [Present](../PRESENT_REDESIGN_2026-07-28.md)
+and its PowerPoint, Monday shows the four choices. On later days, invite a
+spoken answer and ask for a clue before showing choices. Vary the option order
+by day and show the answer with its evidence after discussion. The recorded
+passage, questions and evidence stay the same. The added ending uses the existing reading block; actual
 classroom duration remains unmeasured.
 
 Children open **Books → Cycle Shorts**. Teachers open **Guided Reading → Cycle

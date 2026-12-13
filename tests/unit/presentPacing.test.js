@@ -16,6 +16,16 @@ test("launcher and daily deck agree on timings derived from every generated slid
       seconds + item.responseTurns * timing.responseSeconds + timing.transitionSeconds, 0) / 6) / 10;
     assert.deepEqual(presentationLessonTiming(cycle.id, day), timing);
     assert.equal(deck.lessonPlan.timing, timing);
+    const {focus, objective} = deck.lessonPlan;
+    assert.ok(objective?.trim());
+    if (day === "friday") assert.match(objective, /Weekly review/);
+    else if (focus) assert.ok(objective.includes(focus));
+    else {
+      const ending = slides.find(slide => slide.patternFocus)?.patternFocus;
+      if (ending) assert.ok(objective.includes("-" + ending));
+      else assert.match(objective, /Review letters/);
+      assert.ok(deck.html.includes(objective));
+    }
     assert.equal(timing.budgetMinutes, day === "friday" ? 30 : 20);
     assert.equal(timing.estimatedMinutes, estimate(slides));
     assert.equal(timing.priorityEstimatedMinutes, estimate(slides.filter(item => item.priority === "core")));
@@ -124,7 +134,8 @@ test("discussion protects a minute for repairs at 18 seconds per response across
       const reading = core.filter(s => s.construct === "supported-shared-reading" && !s.reread);
       const language = core.filter(s => ["supported-basic-grammar", "supported-print-conventions"].includes(s.construct));
       assert.ok(reading.length, label);
-      assert.deepEqual(reading.map(s => s.target), language.map(s => s.target), label);
+      assert.deepEqual(reading.map(s => s.target), language.map(s => s.sourceCaption), label);
+      assert.deepEqual(reading.map(s => s.imagePath), language.map(s => s.imagePath), label);
       assert.ok(core.slice(-4).every(s => s.construct === "supported-reading-comprehension"), label);
       count++;
     }

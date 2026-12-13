@@ -36,14 +36,60 @@ const storyClues = {
  }
 };
 
-function questionGuidance(q, invitation) {
+// A whole class can answer these aloud, even when the teacher needs to read
+// the print. Keep them separate from the recorded question and its options.
+const recallPrompts = {
+  tuesday: [
+    'Let’s find a clue together.',
+    'Point to the words that help.',
+    'Say the answer with me.'
+  ],
+  wednesday: [
+    'Tell a partner what you remember.',
+    'Show your partner a clue.',
+    'Take turns saying the answer.'
+  ],
+  thursday: [
+    'Think first. What helped you decide?',
+    'Say what you think and why.',
+    'Read the part that helped you.'
+  ],
+  friday: [
+    'Think quietly. What is your answer?',
+    'Say it in your own words.',
+    'Which words helped you decide?'
+  ]
+};
+
+// Each question visits all four answer positions by Thursday. The three
+// questions on any one day have different positions. On Friday reuse a
+// position from before Thursday, rotating the distractors for a fifth order.
+function dailyStoryChoices(passage, day, shuffle) {
+  const slots = shuffle([0, 1, 2, 3], passage.id + ':positions');
+  const steps = shuffle([0, 1, 2, 3], passage.id + ':days');
+  const index = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'].indexOf(day);
+  const step = day === 'friday'
+    ? shuffle(steps.slice(0, 3), passage.id + ':friday')[0]
+    : steps[Math.max(0, index)];
+  return passage.questions.map((q, i) => {
+    const options = shuffle(q.options.filter(word => word !== q.answer), q.id + ':' + step);
+    if (day === 'friday') options.push(options.shift());
+    options.splice(slots[(step + i) % slots.length], 0, q.answer);
+    return options;
+  });
+}
+
+function questionGuidance(q, invitation, recallPrompt) {
  const clue = storyClues[q.id];
- const opening = clue?.opening || 'Ask the question. Give children time to look back at the story before reading the choices.';
- const discussion = invitation
-  ? ` On a reread, ask before showing the choices. ${invitation.prompt} Look back together. ${invitation.evidence.join(' ')} Accept an idea backed by the story.`
-  : ' Find the words that helped before revealing the answer.';
+ const opening = clue?.opening || 'Read the question aloud and give everyone time to think.';
+ const discussion = recallPrompt
+  ? ` Before showing the choices, invite a response. “${recallPrompt}” Compare the class’s answer with the story.`
+  : ' Model how to find a clue in the story, then compare the four choices aloud.';
+ const followUp = invitation
+  ? ` After checking the answer, ask “${invitation.prompt}” Look back together. ${invitation.evidence.join(' ')} Accept an idea backed by the story.`
+  : '';
  return {
-  model: `${opening}${discussion} No score is recorded.`,
+  model: `${opening}${discussion}${followUp} No score is recorded.`,
   likelyError: clue?.likelyError || 'A child may choose a detail from another part of the story.',
   correction: clue?.correction || `Reread this part together. ${q.evidence.join(' ')}`,
   support: clue?.support || 'Read one choice at a time. Let the child point to the words that fit.',
@@ -70,11 +116,42 @@ export function buildPresentCycleShorts({cycle,world,day,slide,esc,audioButton,s
   stretch:'Retell the story from another point of view.'
  };
  const story=slide(world,`${heading('Cycle Shorts · Sunny Meadow Farm')}${art}<p class="p-short-story">${marked}</p><div class="p-short-story-tools">${audioButton(audio,'Hear story')}<p class="p-short-note">${esc(readTogether)}</p></div>`,{cls:'p-cycle-short',section:'Reading',teacher:`${shortReadingPurpose(p,day)} ${readTogether} This is supported, unscored participation.`,meta:{...common,teacher:storyGuidance,target:p.title,storyText:p.text,learningWords:[...targets],responseTurns:2}});
- return [story,...p.questions.map((q,i)=>{
-  const invitation = day === 'monday' ? null : rereadInvitation(p,i);
-  const teacher = questionGuidance(q, invitation);
-  const options=shuffle(q.options,`${p.id}:${i}`);
-  return slide(world,`${heading(`Cycle Shorts · Question ${i+1} of 3`)}${art}<div class="p-short-question-layout"><div><p class="p-short-reread">${marked}</p></div><div><h3 class="p-short-prompt">${esc(q.prompt)}</h3><ol class="p-short-options" type="A">${options.map(value=>`<li>${esc(value)}</li>`).join('')}</ol>${audioButton(audio,'Hear story again')}${'<button class="p-reveal-btn" type="button" data-reveal-toggle><span>Show the answer</span></button>'}<div class="p-answer p-short-evidence is-revealed"><strong>${esc(q.answer)}</strong><p>${esc(q.evidence.join(' '))}</p></div></div></div>`,{cls:'p-cycle-short-question',section:'Reading',reveal:true,teacher:teacher.model,meta:{...common,teacher,questionId:q.id,target:q.prompt,answer:q.answer,options,evidence:q.evidence,responseTurns:2}});
+ const choices = dailyStoryChoices(p, day, shuffle);
+ return [story, ...p.questions.map((q, i) => {
+   const recallPrompt = recallPrompts[day]?.[i] || null;
+   const teacher = questionGuidance(q, recallPrompt ? rereadInvitation(p, i) : null, recallPrompt);
+   const options = choices[i];
+   const choicesId = `choices-${q.id}`;
+   const answerId = `answer-${q.id}`;
+   const firstStep = recallPrompt
+     ? `data-recall-first data-choice-id="${choicesId}" data-answer-id="${answerId}"`
+     : '';
+   const question = `
+     ${heading(`Cycle Shorts · Question ${i + 1} of 3`)}${art}
+     <div class="p-short-question-layout">
+       <div><p class="p-short-reread">${marked}</p></div>
+       <div>
+         <h3 class="p-short-prompt">${esc(q.prompt)}</h3>
+         ${recallPrompt ? `<p class="p-short-recall">${esc(recallPrompt)}</p>` : ''}
+         <ol class="p-short-options" type="A" id="${choicesId}"${recallPrompt ? ' hidden' : ''}>
+           ${options.map(value => `<li>${esc(value)}</li>`).join('')}
+         </ol>
+         <div class="p-short-actions">
+           ${audioButton(audio, 'Hear story again')}
+           <button class="p-reveal-btn" type="button" data-reveal-toggle ${firstStep}
+             aria-controls="${recallPrompt ? choicesId : answerId}" aria-expanded="false">
+             <span>${recallPrompt ? 'Show choices' : 'Show the answer'}</span>
+           </button>
+         </div>
+         <div id="${answerId}" class="p-answer p-short-evidence is-revealed" aria-live="polite">
+           <strong>${esc(q.answer)}</strong><p>${esc(q.evidence.join(' '))}</p>
+         </div>
+       </div>
+     </div>`;
+   return slide(world, question, {
+     cls: 'p-cycle-short-question', section: 'Reading', reveal: true, teacher: teacher.model,
+     meta: { ...common, teacher, questionId: q.id, target: q.prompt, answer: q.answer, options, recallPrompt, evidence: q.evidence, responseTurns: 2 }
+   });
  })];
 }
 
@@ -90,12 +167,36 @@ export const PRESENT_CYCLE_SHORTS_CSS=`
 .p-short-question-layout>div {min-width:0;}
 .p-short-reread {font:400 40px/1.4 Andika,sans-serif;margin:0;}
 .p-short-prompt {font:700 42px/1.2 Andika,sans-serif;margin:0 0 12px;}
+.p-short-recall {font:400 clamp(18px,2vw,32px)/1.35 Andika,sans-serif;margin:8px 0 16px;color:#3454C8;}
+.p-short-actions {display:flex;flex-wrap:wrap;gap:8px 14px;}
 .p-short-options {font:400 34px/1.25 Andika,sans-serif;margin:8px 0 12px;padding-left:48px;}
 .p-short-options li {padding:4px 0;}
 .p-short-evidence {color:#18263E;background:#E9EDF9;font:400 28px/1.25 Andika,sans-serif;margin-top:10px;padding:10px 14px;border-radius:12px;}
 .p-short-evidence p {margin:6px 0;color:inherit;}
 .p-short-heading {width:100%;}
 .p-short-story-tools {display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;width:100%;}
+
+/* Landscape tablets need space for the evidence and the next action, even
+   when the full-screen fallback adds a line above the navigation. */
+@media (min-width:768px) and (max-width:1100px) and (max-height:860px) {
+  body[data-lesson-day]:not([data-lesson-day=""]) .slide.active:is(.p-cycle-short,.p-cycle-short-question) {
+    padding:10px 2.25vw;gap:8px;
+  }
+  .slide .p-short-heading {display:flex;flex-direction:row-reverse;align-items:baseline;justify-content:space-between;gap:10px;}
+  .slide .p-short-heading .p-kicker {margin:0;flex:none;letter-spacing:.025em;}
+  .slide .p-short-heading .p-short-title {font-size:clamp(23px,2.75vw,30px);}
+  .slide.p-cycle-short .p-short-picture,.slide.p-cycle-short-question .p-short-picture {height:min(27vw,37vh);}
+  .slide.p-cycle-short .p-short-story {font-size:clamp(22px,2.55vw,28px);line-height:1.3;}
+  .slide.p-cycle-short .p-short-note {font-size:17px;}
+  .slide.p-cycle-short-question .p-short-question-layout {grid-template-columns:1fr 1fr;gap:22px;}
+  .slide .p-short-question-layout .p-short-reread {font-size:clamp(19px,2.15vw,23px);line-height:1.31;}
+  .slide .p-short-question-layout .p-short-prompt {font-size:clamp(20px,2.25vw,24px);line-height:1.2;margin-bottom:8px;}
+  .slide .p-short-question-layout .p-short-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px;font-size:clamp(17px,1.8vw,20px);line-height:1.18;margin:6px 0 10px;}
+  .slide .p-short-options li {padding:2px 0;}
+  .slide .p-short-actions {gap:6px;}
+  .slide .p-short-question-layout .p-short-evidence {font-size:17px;line-height:1.18;padding:5px 10px;margin-top:6px;}
+  .slide .p-short-evidence p {display:inline;margin-left:8px;padding-left:8px;border-left:1px solid currentColor;}
+}
 
 /* Reserve room for the full passage and revealed answer. The art takes the
    remaining projector height, without cropping the panels. */

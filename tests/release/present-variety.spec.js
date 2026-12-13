@@ -103,7 +103,7 @@ test('Sentence Detective retains wrong selections for repair and updates all thr
   for(const answer of await active.locator('[data-detective-answer]').all())await expect(answer).toBeEnabled();
   const wrong=active.locator(`[data-detective-answer="${round.matches?'no':'yes'}"]`);await wrong.press('Enter');
   await expect(wrong).toHaveAttribute('aria-pressed','true');await expect(active.locator('[data-detective-sentence]')).toHaveText(round.sentence);
-  await expect(active.locator('[data-detective-feedback]')).toContainText('Talk about your choice');expect(await active.locator('[data-detective-feedback]').innerText()).not.toMatch(/wrong|lose|life|score/i);
+  await expect(active.locator('[data-detective-feedback]')).toContainText(round.matches ? 'Find a detail that agrees with the sentence. Point to it.' : 'One detail does not match. Which word would you change?');expect(await active.locator('[data-detective-feedback]').innerText()).not.toMatch(/wrong|lose|life|score/i);
   await active.locator('[data-detective-repair]').press('Space');await expect(active.locator('[data-detective-sentence]')).toHaveText(round.correctSentence);
   for(const answer of await active.locator('[data-detective-answer]').all()) { await expect(answer).toBeDisabled(); await expect(answer).toHaveAttribute('aria-pressed','false'); }
   await expect(active.locator('[data-detective-feedback]')).toHaveAttribute('data-feedback','revealed');

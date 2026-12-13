@@ -2,9 +2,9 @@
 
 Present offers one teacher-led presentation for each weekday of all 27 teaching
 cycles: 135 choices. Monday–Thursday plan around 15–20 minutes; Friday plans
-around 30 minutes of supported weekly and cumulative review. The chooser shows
-a rounded estimate for the selected lesson and, on Friday, for its priority
-rounds. The 18 October 2026 direction
+around 30 minutes of supported weekly and cumulative review. The chooser pairs the daily focus and priority estimate with Present.
+The download has its own estimate for all rounds. Open Timing and teaching tips
+for the thinking allowance, optional practice and offline controls. The 18 October 2026 direction
 supersedes the former 18-minute Friday and exhaustive daily recap. The home page contains Cycle, Day and
 Present, alongside normal resource navigation. A launch starts at slide one.
 There is no format picker, preview console, teaching-stage bar or word-chain
@@ -88,6 +88,9 @@ Abstract sight words remain clear print without a misleading picture. Back,
 Hear and Next are deliberate; nothing advances while children respond.
 Thursday revisits current-week targets after introducing its assigned sight
 words. Friday's dedicated weekly carousel contains all that week's targets.
+Keep the spelling large and the sound description on its own smaller line.
+Reserve room for the picture, word, audio controls and navigation on every
+card, including later cards with two pronunciations.
 
 The first Monday has no prior recap: its two minutes move to modelling and
 retrieval, and an oral sound sort fills the pre-blending block. Once a VC word
@@ -106,7 +109,8 @@ The chooser opens with **Leave time to talk and try again** selected.
 Next and Back follow the priority route. Slides opens any optional activity.
 For discussion, plan 16 seconds per response plus 2 seconds to think, 20
 seconds per slide and at least one minute left for a repair or explanation.
-The displayed time includes thinking time. The remaining minute is spare.
+The displayed browser time includes thinking time. The remaining minute is spare.
+Switching the browser pace keeps the complete PowerPoint estimate unchanged.
 Teachers can turn this option off for more practice at 12 seconds plus 2
 seconds to think and the same transition allowance. These are planning
 estimates. No timer advances the class.
@@ -138,7 +142,8 @@ explains and repairs before the teacher advances. Participation is unscored.
   word recordings, pictures and green/red retry feedback. These are oral
   awareness activities, never independent decoding or spelling claims.
   Each syllable activity contrasts one, two and three beats in three numbered
-  rounds, advanced with the normal Next slide control. The two activities use
+  rounds. Use Next slide for priority rounds and Slides for extra practice.
+  Each three-round rhyme set uses both answer positions. The two syllable activities use
   six distinct spoken targets across the week.
   From cycle 2, each activity includes a review round naming an actual earlier
   occurrence: last-week retrieval first, then rotating older retrieval from
@@ -208,7 +213,10 @@ explains and repairs before the teacher advances. Participation is unscored.
   to the same draft. **Hear the word** is optional, so the board routine works
   with projector sound off. Check keeps an incorrect draft for discussion and
   Undo allows repair. The native PowerPoint uses the same visual model followed
-  by a linked, covered attempt.
+  by a linked, covered attempt. In both formats check the visible tile order
+  after shuffling. Avoid an intact word anywhere in the bank, even beside a
+  distractor, and an intact sentence in Mix-Up. Keep separate identities for
+  repeated parts and keep spelling chunks together.
   In Cycles 25–27, a teacher-modelled spelling example shares its ending with
   the word children build. Use the authored sound–spelling map on new sight-word
   slides to point out the tricky spelling. Hide the model and example together
@@ -252,12 +260,18 @@ become independent mastery, formal assessment scores or placement evidence.
 ## Sentence structure and feedback
 
 Each Monday–Thursday lesson adds one punctuation/print-convention choice and
-one basic grammar choice, using the actual daily sentence and matching picture.
-Friday has two of each. Print conventions rotate capital starts, spaces and
-full stops/question marks. Grammar contrasts is/are, has/have, a/an or complete
-sentence order as supported by the source sentence. Adults model unfamiliar
-print. Children choose orally before the teacher presses the board choice;
-after feedback everyone explains and rereads the complete sentence.
+one basic grammar choice. Friday has two of each. Print conventions use
+the shared caption and rotate capital starts, word spaces and end marks.
+Grammar uses the same picture with its caption or a related line spoken by
+the teacher. Each week contrasts both forms of is/are and has/have across
+the full lesson set. Vary a/an across weeks and use the same opening word,
+capital and punctuation for both sentence-order options.
+
+Model on Monday, respond together on Tuesday, explain to a partner on
+Wednesday, then try independently on Thursday and apply on Friday. Adults
+model unfamiliar print. Invite an oral response before selecting an answer.
+A retry directs attention to the relevant sound, gap, phrase or picture
+detail. Follow the correction by explaining and rereading the whole sentence.
 
 Every checkable game gives a green tick plus explicit correct text or red cross
 plus gentle retry text. The chosen answer or retained draft also changes colour;
@@ -324,7 +338,9 @@ as a child's incorrect response. No music/effect competes with teaching speech.
 `presentationBuilder.js` owns daily assembly, index, semantic metadata and
 projection; `presentationActivities.js` owns starting-sound sorts,
 `presentationClassGames.js` owns the three selected game views,
-`presentationLanguage.js` owns picture-based grammar/print choices,
+`presentGrammar.js` supplies pictured contrasts for `presentationLanguage.js`,
+`presentationTeaching.js` shares the daily focus and cues across formats,
+`presentationTiles.js` mixes labelled parts while preserving identity,
 `presentationPhonology.js` owns oral syllable counting and rhyming, and
 `public/present/classGames.js` owns their bounded interactions/countdown. `PresentPage.jsx` owns the two choosers and launch/fallback. Shared
 curriculum, source artwork, canonical recordings and still-referenced authoring
@@ -348,6 +364,13 @@ listening and observed classroom duration.
 
 Every daily lesson now ends with its [weekly Meadow Farm short and three comprehension questions](guided-reading/CYCLE_SHORTS.md). The story and exact question evidence share one source with Guided Reading Cycle Shorts. This intentional reread supplements the varied daily picture sentences; bold sight-word emphasis respects daily introductions. Each reading slide shows the passage’s matching story illustration. The same picture and complete passage remain visible while discussing each question, including the 19 story-specific comics and eight reused comprehension scenes. Teachers read unfamiliar words and choices aloud and reveal answers deliberately. Participation remains unscored.
 
+On Monday, show the options with each question. On Tuesday through Friday,
+ask the question first and invite a spoken answer. **Show choices** offers
+support. **Show the answer** then displays the evidence. The next press
+hides both. The R key follows the same sequence. Each question visits all
+four answer positions by Thursday and has five distinct option orders per
+week. Reopening a question restores that day's initial state.
+
 ## Offline PowerPoint alternative
 
 Each selected cycle/day offers **Download PowerPoint** beside Present. The
@@ -361,7 +384,11 @@ PowerPoint Slide Show uses native links for choices, feedback, retry,
 construction, missing-word reveals and all eight-card memory boards. Helper
 slides remain hidden from ordinary slide progression. Use the on-screen Next
 control to move to the next actual classroom round, and Slides to choose a
-lesson slide. Native PowerPoint playback handles the embedded speaker objects.
+lesson slide. The cover identifies the focus, full duration and teaching cue.
+The menu labels extra practice. **Skip extras** goes to the next priority round
+when optional practice follows. On story rereads, **Show choices** opens a
+hidden choice slide. Select an answer for feedback, retry or return to oral
+recall with **Hide choices**. Native PowerPoint plays embedded recordings.
 Use PowerPoint's pointer for linked buttons and return to it after modelling
 with the pen. The tested Mac Slide Show setting is **Pointer Options → Visible**;
 native mouse answer, feedback and retry paths were verified with that setting.

@@ -58,6 +58,9 @@ test('Slides isolates keyboard focus, Reveal works from the toolbar, and Finish 
   await expect(page.locator('#overview-toggle')).toBeFocused();
   await expect(page.locator('.slide.active .p-answer')).toBeHidden();
   await page.keyboard.press('r');
+  await expect(page.locator('.slide.active .p-short-options')).toBeVisible();
+  await expect(page.locator('.slide.active .p-answer')).toBeHidden();
+  await page.keyboard.press('r');
   await expect(page.locator('.slide.active .p-answer')).toBeVisible();
   await expect(page.locator('#counter')).toHaveText(`${question.index + 1} / ${deck.slideCount}`);
 

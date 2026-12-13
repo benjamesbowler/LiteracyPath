@@ -250,9 +250,20 @@
     var button = slide.querySelector('[data-reveal-toggle]');
     if (!button) return;
     var revealed = slide.classList.contains('revealed');
-    button.querySelector('span').textContent = button.dataset.revealKind === 'example'
-      ? (revealed ? 'Hide the example' : 'Show an example')
-      : (revealed ? 'Hide the answer' : 'Show the answer');
+    const recall = button.hasAttribute('data-recall-first');
+    const choicesShown = slide.classList.contains('choices-shown');
+    let label = revealed ? 'Hide the answer' : 'Show the answer';
+    if (recall) {
+      slide.querySelector('.p-short-options').hidden = !choicesShown;
+      slide.querySelector('.p-short-recall').hidden = choicesShown;
+      if (!choicesShown) label = 'Show choices';
+      if (revealed) label = 'Hide the answer and choices';
+      const { choiceId, answerId } = button.dataset;
+      button.setAttribute('aria-controls', revealed ? choiceId + ' ' + answerId : choicesShown ? answerId : choiceId);
+    } else if (button.dataset.revealKind === 'example') {
+      label = revealed ? 'Hide the example' : 'Show an example';
+    }
+    button.querySelector('span').textContent = label;
     button.setAttribute('aria-expanded', String(revealed));
     slide.querySelectorAll('.p-answer').forEach(function (answer) { answer.inert = !revealed; });
   }
@@ -324,7 +335,13 @@
     var errors=parts.map(function(part,i){return draft[i].part===part?-1:i;}).filter(function(i){return i>=0;});
     build.dataset.checked='true';
     setOutcome(build.querySelector('.p-build-slots'),errors.length?'incorrect':'correct');
-    setFeedback(feedback,!errors.length?'The spelling matches '+parts.join('')+'. Read it, then hide and air-write from memory.':errors.length===1&&errors[0]===1&&parts.length===3?'Keep your draft. Say the word again and listen to the middle sound; compare before repairing.':'Keep your draft. Say the sounds together and compare each spelling part before repairing.',errors.length?'incorrect':'correct');
+    const firstError = errors[0];
+    const area = firstError === 0 ? 'first part' : firstError === parts.length - 1 ? 'last part'
+      : parts.length === 3 ? 'middle sound' : 'part ' + (firstError + 1);
+    const message = errors.length
+      ? 'Keep your draft. Check the ' + area + '. Say the word slowly. Use Undo to change it.'
+      : 'The spelling matches ' + parts.join('') + '. Read it, then air-write it from memory.';
+    setFeedback(feedback, message, errors.length ? 'incorrect' : 'correct');
     if(errors.length)build.dataset.supported='true';
   }
   function undoBuild(build){var draft=JSON.parse(build.dataset.draft||'[]');draft.pop();build.dataset.draft=JSON.stringify(draft);paintBuild(build);setFeedback(build.querySelector('.p-build-feedback'),'Repair your draft, then check the whole word again.');}
@@ -422,7 +439,7 @@
     }
     [first, card].forEach(function (item) { item.classList.add('is-matched'); item.disabled = true; item.setAttribute('aria-label', 'Matched ' + item.dataset.matchWord);setOutcome(item,'correct'); });
     setFeedback(feedback,game.querySelector('[data-match-word]:not(:disabled)')
-      ? 'A pair of ' + card.dataset.matchWord + '. Everyone uses it in a spoken phrase before the next turn.' : 'Every pair found. Everyone uses one word in a new phrase; pairs are supported participation.','correct');
+      ? 'A pair of ' + card.dataset.matchWord + '. Everyone uses it in a spoken phrase before the next turn.' : 'Every pair found. Choose a word and use it in a new phrase.','correct');
     (game.querySelector('[data-match-word]:not(:disabled)') || game.querySelector('[data-match-reset]')).focus({ preventScroll: true });
   }
   function resetChoice(slide) {
@@ -435,7 +452,7 @@
     var feedback = game.querySelector('[data-choice-feedback]');
     if (button.dataset.choiceValue !== game.dataset.choiceTarget) {
       setOutcome(button,'incorrect');
-      setFeedback(feedback,'You chose ' + button.dataset.choiceValue + '. Look at the picture again. Read all three words and try again.','incorrect');
+      setFeedback(feedback,button.dataset.retry || 'Say the picture name and compare it with the word you picked.','incorrect');
       button.classList.remove('try-again'); void button.offsetWidth; button.classList.add('try-again'); return;
     }
     setOutcome(button,'correct');
@@ -526,13 +543,13 @@
     game.dataset.selected='';game.querySelectorAll('[data-sort-item]').forEach(function(item){item.disabled=false;item.classList.remove('is-selected','is-sorted');item.setAttribute('aria-pressed','false');setOutcome(item);});
     game.querySelectorAll('[data-sort-bin]').forEach(function(bin){setOutcome(bin);});
     game.querySelectorAll('[data-sort-placed]').forEach(function(node){node.replaceChildren();});
-    setFeedback(game.querySelector('[data-sort-feedback]'),'Everyone sorts first. Select a card, then tap its group; explain the one rule.');
+    setFeedback(game.querySelector('[data-sort-feedback]'),'Say the picture name. Tap its first sound.');
   }
   function chooseSort(game,bin){
     var item=game.querySelector('[data-sort-item="'+game.dataset.selected+'"]');if(!item)return;
     var feedback=game.querySelector('[data-sort-feedback]');
     game.querySelectorAll('[data-sort-bin]').forEach(function(group){setOutcome(group);});
-    if(item.dataset.sortGroup!==bin.dataset.sortBin){setOutcome(item,'incorrect');setOutcome(bin,'incorrect');setFeedback(feedback,'Keep this card. '+item.dataset.sortReason+' Explain the rule before trying another group.','incorrect');return;}
+    if(item.dataset.sortGroup!==bin.dataset.sortBin){setOutcome(item,'incorrect');setOutcome(bin,'incorrect');setFeedback(feedback,'Keep this card. '+item.dataset.sortReason+' Say the first sound and try the other group.','incorrect');return;}
     var placed=document.createElement('span');placed.textContent=item.dataset.sortWord;bin.querySelector('[data-sort-placed]').append(placed);item.disabled=true;item.classList.add('is-sorted');item.classList.remove('is-selected');game.dataset.selected='';
     setOutcome(item,'correct');setOutcome(bin,'correct');
     setFeedback(feedback,item.dataset.sortReason+' Tell your partner why. '+(game.querySelector('[data-sort-item]:not(:disabled)')?'Choose the next card.':'All sorted; give a fresh example using this rule.'),'correct');
@@ -554,7 +571,19 @@
   }
   function paintReview(game) {
     var cards=JSON.parse(game.dataset.reviewItems),position=Number(game.dataset.position)||0,card=cards[position];
-    game.querySelector('.p-review-focus').textContent=card.text;
+    const focus = game.querySelector('.p-review-focus');
+    const [spelling, label] = card.text.split(' · ');
+    focus.textContent = spelling;
+    focus.classList.toggle('with-label', Boolean(label));
+    focus.classList.toggle('long', spelling.length > 4);
+    if (label) {
+      const separator = document.createElement('span');
+      separator.hidden = true;
+      separator.textContent = ' · ';
+      const detail = document.createElement('small');
+      detail.textContent = label;
+      focus.append(separator, detail);
+    }
     var anchor=game.querySelector('[data-review-anchor]');
     if(anchor){var image=anchor.querySelector('img');image.hidden=!card.imagePath;if(card.imagePath)image.src=card.imagePath;else image.removeAttribute('src');image.alt=card.anchorWord||'';anchor.querySelector('[data-review-anchor-word]').textContent=card.anchorWord||'';anchor.hidden=!card.anchorWord;}
     var anchorHear=game.querySelector('[data-review-anchor-hear]');
@@ -640,7 +669,7 @@
     idx = index; stopAudio(); cancelModel(); stopTimer(); cancelAnimationFrame(writeRaf); writingRun = null;
     audioStatus.textContent = '';
     slides.forEach(function (slide, n) {
-      slide.classList.toggle('active', n === idx); slide.classList.remove('revealed'); slide.inert = n !== idx;
+      slide.classList.toggle('active', n === idx); slide.classList.remove('revealed', 'choices-shown'); slide.inert = n !== idx;
       syncReveal(slide);
     });
     var current = slides[idx];
@@ -803,8 +832,17 @@
     }
   }
   function toggleReveal(slide) {
-    slide.classList.toggle('revealed');
+    if (slide.dataset.mediaInterrupted === 'true') return;
+    if (slide.querySelector('[data-recall-first]') && !slide.classList.contains('choices-shown')) {
+      slide.classList.add('choices-shown');
+    } else if (!slide.classList.toggle('revealed')) {
+      slide.classList.remove('choices-shown');
+    }
     syncReveal(slide);
+    if (slide.classList.contains('p-cycle-short-question') && deck.scrollHeight > deck.clientHeight) {
+      const target = slide.classList.contains('revealed') ? '.p-short-evidence' : '[data-reveal-toggle]';
+      slide.querySelector(target)?.scrollIntoView({block:'nearest', inline:'nearest'});
+    }
     publishStatus();
   }
   document.addEventListener('keydown', function (event) {
@@ -890,7 +928,7 @@
     if(message.type!=='lp-present-command')return;
     var command=message.command,value=message.value;
     if(command==='next')show(adjacent(1));else if(command==='prev')show(adjacent(-1));else if(command==='show')show(Number(value));
-    else if(command==='reveal'){slides[idx].classList.toggle('revealed');syncReveal(slides[idx]);}
+    else if(command==='reveal'){toggleReveal(slides[idx]);return;}
     else if(command==='blank')toggleBlank();else if(command==='stop-audio'){stopAudio();cancelModel();}
     else if(command==='resume')resumeLesson();
     else if(command==='quiet'){quiet=Boolean(value);document.body.classList.toggle('quiet-teaching',quiet);audioOwner.setEffectsEnabled(false);}
