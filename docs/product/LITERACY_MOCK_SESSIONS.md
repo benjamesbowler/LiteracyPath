@@ -39,6 +39,14 @@ the first sentence ends in punctuated text. The narration ledger in
 scripts to Leda recordings. Verify with `node tools/recordLiteracyMockV18.mjs`.
 Recording uses the separate billed `--record` option and requires authorisation.
 
+The individual report groups first independent answers by task format.
+It keeps print-only passage reading apart from spoken, mixed and picture
+tasks. For exact V18 choices with an intact seed and answer record, it
+replays the child's option order and shows selection counts alongside
+correct-option counts for each choice set size. This does not infer intent,
+alter a score or change placement. Confirm the same operation with fresh
+material on another day under the same access conditions.
+
 ## Returning to an area in V17
 
 V17 sessions require a complete publication. The

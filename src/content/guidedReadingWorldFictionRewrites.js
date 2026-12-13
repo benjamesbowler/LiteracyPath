@@ -226,7 +226,7 @@ export const GUIDED_READING_WORLD_FICTION_REWRITES = Object.freeze({
       "Wiggly leads Fancy to warm water and a flat rock.",
       "He fills a bowl. Fancy wets the folded leaves.",
       "Fancy presses the damp fan with her tail. The fold flattens.",
-      "The fan is flat again. Fancy dips it in the pool and smiles.",
+      "Fancy dips the flat fan in the pool. Now, a thank-you for Wiggly!",
       "Fancy slips a bracelet onto Wiggly's tail. \"For you.\""
     ]
   }),
@@ -246,9 +246,9 @@ export const GUIDED_READING_WORLD_FICTION_REWRITES = Object.freeze({
       "Dozy's pillow floats below the waterfall.",
       "Bouncy gulps. “I knocked it into the stream.”",
       "Clumsy stretches his neck, but he cannot reach the pillow.",
-      "Wiggly bends low and lifts the pillow.",
-      "Dozy hugs the wet pillow. His eyes close. Clumsy keeps looking.",
-      "“Wiggly, you forgot your hat!” “Where?” “Down there!”"
+      "Wiggly bends low and hooks the pillow with his tail.",
+      "Dozy hugs his wet pillow. Clumsy spots something green below.",
+      "“Wiggly, your hat!” “Where?” “Right by your feet!”"
     ]
   }),
   "dino-pals-14-what-is-flappy": fictionRewrite({
@@ -454,7 +454,7 @@ export const GUIDED_READING_WORLD_FICTION_REWRITES = Object.freeze({
       "Across the stream, Burrow called for help from the far bank. The swaying bridge frightened him, and he did not want to cross alone.",
       "Stone watched Burrow wait beside the rushing water on the far bank. Burrow needed help, yet every bridge board still seemed small and shaky.",
       "Stone gripped the thick fixed side rope with both broad hands. Keeping his eyes on that steady rope, he stepped onto the bridge again.",
-      "At the middle, the boards swayed and the stream flashed below Stone. He watched Pip's clear hand signal instead and took another careful step.",
+      "Pip had crossed ahead to wait with Burrow. He waved from the far bank. Stone looked up at Pip and took another careful step.",
       "Stone reached Burrow and bent close to the grass. \"Up you come.\" He lifted the little mole against his chest, leaving one hand free for the rope.",
       "On the way back, Stone held Burrow in one arm and gripped the rope with his free hand. Pip led them toward the bank where he and Stone had started.",
       "Stone set Burrow on the grass and let go of the rope. Burrow straightened his glasses. Behind them, the empty bridge still swayed over Crystal Stream.",
@@ -493,7 +493,7 @@ export const GUIDED_READING_WORLD_FICTION_REWRITES = Object.freeze({
       "Wren rushed to try the spell before checking both ends of the line. She began at the wrong moon mark, and blue light filled the room.",
       "When the light cleared, Wren saw her tiny reflection at the bottom of the mirror. The spell had made her only one inch tall instead of taller.",
       "The desk was now far above Wren. She called for help, but her tiny voice was too quiet for anyone outside the room to hear.",
-      "Wren climbed onto the open spell book and studied the shining marks again. A small arrow beside the words pointed in the opposite direction.",
+      "Wren climbed the stack of books to the desk. On the open page, a tiny arrow beside the shining words pointed the other way.",
       "Wren followed the arrow from the silver moon. Halfway across, the page curled beneath her feet. She slid back toward the spine before she could read the last word.",
       "Luna entered the room and heard a faint voice coming from the desk. She looked down and found tiny Wren standing between the blue words.",
       "Luna pressed one wing across the curling page. Wren scrambled to the final word and shouted it. This time, she reached the end of the spell.",
@@ -514,7 +514,7 @@ export const GUIDED_READING_WORLD_FICTION_REWRITES = Object.freeze({
       "As Flint walked north, he recorded Crystal Stream and Tumblerock Cliffs. He also marked each bend carefully, so no traveler would miss a turn.",
       "For three days, Flint followed paths and added trees and bends to the paper. His map grew so long that he had to unroll it across the trail.",
       "At last, Flint held up his finished map. He looked at the small pictures of trees, cliffs, and streams. “I have drawn every path in Moonwood!” he said.",
-      "Flint lowered the map and looked at the forest around him. The nearby trees stood in different places from the ones in his careful drawing.",
+      "The next morning, Flint lowered his map and looked around. The trees stood in different places from the ones in his drawing.",
       "The map showed Whispering Meadow after the next turn. But Flint found himself beside water and tall gray reeds. The magical path had moved since he drew it.",
       "Flint spread yesterday’s map across a mossy rock and looked at the paths. “The map was right yesterday,” he said. “The paths look different today.”",
       "Flint kept the old map and opened a blank page. He wrote TODAY at the top, then drew the path as it looked now, with its new bend.",
@@ -580,8 +580,8 @@ export const GUIDED_READING_WORLD_FICTION_REWRITES = Object.freeze({
       "In Whispering Meadow, Spark raised one hand to give the warning. The sneeze arrived anyway, and a golden ring turned every nearby flower blue.",
       "Spark knelt beside a blue flower and rubbed its petals. The blue stayed. “That was yellow,” he said. Then his nose began to tickle again.",
       "Spark squeezed his nose and tried to hold the sneeze inside. Gold magic gathered around his watering eyes, growing brighter with every silent second.",
-      "Fern saw the dangerous glow and pointed Spark away from Crystal Stream. She brought a soft cloth, but the trapped sneeze was already too powerful.",
-      "The sneeze burst free just as Spark turned beside the water. A wide wave of gold magic raced across the stream before anyone could stop it.",
+      "Fern saw the glow. “Turn away from the stream, Spark!” She held out a soft cloth. Spark took one last, enormous breath.",
+      "Before Spark could turn, the sneeze burst out. A wave of gold magic flew over the bank and raced across Crystal Stream.",
       "Every fish turned purple, and the stream made a strange new song. One fish even changed into a green frog, then quickly became a fish again.",
       "Spark laid his wand on the bank and knelt beside Dewdrop. \"They're supposed to be silver,\" she said. Spark swallowed and kept both hands away from his wand.",
       "Dewdrop called the fish into a quiet pool. \"Stay here,\" she told them. Spark watched the purple fins gather, then ran to find Wren and her leaf wash.",
@@ -609,7 +609,7 @@ export const GUIDED_READING_WORLD_FICTION_REWRITES = Object.freeze({
       "Fern leaned closer as Luna lifted the lid. Twelve round seeds shone inside the box, bright as candle flames. Luna counted them. Every seed was whole.",
       "Luna looked up through Hollow Oak's old branches. She had saved the seeds to grow young trees beside them. Now twelve small lights waited in her open box.",
       "Luna set the open box on the ground outside Hollow Oak. She gave each helper a seed and pointed to a bare patch beneath the old branches.",
-      "Before sunset, the friends planted all twelve seeds in a wide ring around Hollow Oak. They covered each hole gently and watered the dark soil.",
+      "Before sunset, the friends planted all twelve seeds in a wide ring in front of Hollow Oak. They covered each hole gently and watered the dark soil.",
       "Luna settled beside the last small mound. Above her, the old leaves rustled; below, twelve seeds rested in damp soil. She listened until the light left the clearing."
     ]
   }),
@@ -684,7 +684,7 @@ export const GUIDED_READING_WORLD_FICTION_REWRITES = Object.freeze({
     resolution: "Wren notices the mushrooms brighten toward open ground; they follow the pulse trail to the meadow and record the clue.",
     pages: [
       "Wren and Flint set out for Whispering Meadow with a map, a direction spell, and lunch. Both were certain their own guide would work.",
-      "At the first fork, Flint's map said left while Wren's glowing arrow pointed right. They argued, chose the middle path, and marched straight into the trees.",
+      "At the first fork, Flint pointed left. Wren pointed right. They argued, chose the middle path, and marched straight into the trees.",
       "An hour later, the path disappeared beneath roots and leaves. The trees looked unfamiliar in every direction, and neither traveler could see the golden meadow grass.",
       "Flint unfolded his map and insisted the meadow was close. Then gray fog curled between the trunks, and Wren recognized the cold, damp edge of Fog Marsh.",
       "Wren cast her direction spell again, but the bright arrow spun in circles. At last it stopped and pointed at Flint, who was standing beside her.",
@@ -712,7 +712,7 @@ export const GUIDED_READING_WORLD_FICTION_REWRITES = Object.freeze({
       "Luna stopped beside the gallery door and looked along the carved roots. They curled under every picture. \"A tree doesn't begin at the top,\" she said, crouching beside Burrow.",
       "Luna brushed one raised carving with her wing. Gold light outlined a deer beneath a tall tree. Burrow noticed a smaller rabbit beside a much younger tree.",
       "Burrow pointed to the rabbit beside the smallest tree. \"Does this part come first?\" he asked. Luna settled beside him and began to read the pictures.",
-      "Luna pointed to a carved rabbit beside a fallen acorn. \"The first oak seed rolled into this rabbit's doorway.\" Burrow leaned closer. \"I see what happened next.\"",
+      "“Look even earlier,” said Luna. She pointed to a fallen acorn. “The first oak seed rolled into this rabbit’s doorway.” Burrow leaned closer.",
       "The next carving showed rain falling over the tunnel. The rabbit had pushed the acorn aside and covered it with earth. A tiny green shoot rose from that spot.",
       "Burrow followed the glowing line to a huge tree around a little round doorway. \"That is Hollow Oak,\" he said. \"It grew around the rabbit's front door.\" Luna nodded.",
       "Burrow looked from the old carving to the tunnel he had dug. He brushed earth from his paws. \"I hope my doorway lasts that long,\" he said."
@@ -734,7 +734,7 @@ export const GUIDED_READING_WORLD_FICTION_REWRITES = Object.freeze({
       "The figure stepped into the moonlight. It was Burrow, walking quickly with his eyes closed. Pip realized their friend was still fast asleep.",
       "Burrow bumped the bench, then picked up Pip's boots and carried them away. He never opened his eyes, even when one boot thumped against his knee.",
       "Next, Burrow tucked several acorn biscuits into his waistcoat pockets. Glimmer covered a laugh, but Pip pointed to the muddy trail and kept watching quietly.",
-      "Burrow leaned against the mushroom and began to snore. Pip gathered the boots beside him. Glimmer kept watch while Pip moved the biscuit bowl out of reach.",
+      "Burrow leaned against the mushroom and began to snore. His boots lay beside him. Glimmer kept watch while Pip moved the biscuit bowl out of reach.",
       "At sunrise, Burrow found crumbs in his pockets and Pip's boots beside him. Pip showed him the muddy footprints. Burrow stared at the overturned bench. \"Was that me?\"",
       "Burrow set the bench upright and returned Pip's boots. He shook crumbs from his pockets, then checked a boot beside the door. “No biscuits in this boot!”"
     ]
@@ -790,9 +790,9 @@ export const GUIDED_READING_WORLD_FICTION_REWRITES = Object.freeze({
     pages: [
       "Luna opened the glow-seed box and found it completely empty. A thin crack crossed one corner, with gold dust scattered beneath it.",
       "The path beside Hollow Oak needed the glow seeds for its evening light. Luna called her friends. They had to find the seeds before nightfall.",
-      "Pip and Flint went outside to look for the seeds. Rain had washed gold dust from the box into several trails. Pip followed one of them.",
+      "Pip and Flint set off to look for the seeds. Rain had washed gold dust from the box into several trails. Pip followed one of them.",
       "Pip followed a gold trail all the way to Fog Marsh. It ended in sticky mud, with no seeds. Flint marked the empty trail on his map.",
-      "Wren and Spark tried search spells beside the empty box. Both arrows pointed at the wizards' dusty sleeves. \"Seed dust,\" said Wren, brushing it off with a sigh.",
+      "Wren and Spark tried search spells beside the empty box. Both arrows pointed straight at their dusty sleeves. “Seed dust,” said Wren, brushing it off with a sigh.",
       "Burrow searched below Hollow Oak and came back empty-handed. The tunnel floors were dry. If rain had carried the seeds away, they must still be aboveground.",
       "Dewdrop followed water running downhill from the oak. Fern listened beside the channel. From under the wet leaves in her garden came a faint, familiar hum.",
       "Fern lifted the wet leaves. Small gold-green shoots glowed underneath, and their new roots hummed together. She called for Luna, keeping her hands clear of the delicate stems.",
@@ -836,8 +836,8 @@ export const GUIDED_READING_WORLD_FICTION_REWRITES = Object.freeze({
       "Pip, Wren, Burrow, and Fern searched every room they knew. They looked under tables and behind shelves, but found no doorway into the root wall.",
       "Burrow sniffed along the moss until his nose stopped at one thick patch. Fern brushed it aside and found a wooden door tangled in tight roots.",
       "Fern pressed one palm against the roots until they loosened. She pulled the door open, slipped inside, and called back. \"There is a whole room in here!\"",
-      "The hidden room felt warm and cozy. Acorns, buttons, feathers, and other collected objects filled its shelves, while a small creature searched each pile.",
-      "The creature introduced herself as Twig. She had searched for her glasses for three days and asked Fern to check the crowded shelves.",
+      "The hidden room felt warm and cozy. Acorns, buttons and feathers filled the shelves. A small brown mouse was searching through each pile.",
+      "“I’m Twig,” said the mouse. “I’ve been looking for my glasses for three days. Will you help me check all these shelves?”",
       "Fern looked around, then noticed the glasses resting on Twig's head. “They're on your head!” she said. Twig reached up, touched the glasses, and laughed.",
       "Twig slipped the glasses onto her nose and returned to sorting acorns. With the lenses in place, she could finally see which acorns belonged in each basket.",
       "Fern stepped back into Hollow Oak's main room with Twig beside her. \"We found the glasses,\" she said. Pip hurried to make room at the little table.",
@@ -973,7 +973,7 @@ export const GUIDED_READING_WORLD_FICTION_REWRITES = Object.freeze({
     failedAttempt: "Fern sings four calming notes, and the sound-copying root answers with four loops that tangle the rail.",
     resolution: "Brief taps make the root stretch rather than loop; Fern guides it onto a frame, which holds its coils while the young owls pass underneath.",
     pages: [
-      "At sunrise, Fern found a silver root curled across Hollow Oak's front step. One loose curve stretched from side to side, blocking every stair. Nobody could pass.",
+      "At sunrise, Fern found a silver root curled across Hollow Oak’s side steps. One loose curve stretched from side to side, blocking every stair. Nobody could pass.",
       "The silver root hummed along with the birds in the clearing. When a bird held a long note, one curve began to tighten. Fern leaned closer to listen.",
       "Luna and her young owls gathered on the far side of the step. \"Our way is blocked,\" Luna called. Fern promised to move the root gently.",
       "Fern sang one long, soft note. As long as she held it, the root kept bending. The two ends met in a loop.",
@@ -996,7 +996,7 @@ export const GUIDED_READING_WORLD_FICTION_REWRITES = Object.freeze({
       "Wren opened her magic pocket beside the ten berries. \"I'll carry them inside before the rain grows heavy,\" she promised. Fern nodded as the dark clouds thickened.",
       "Wren tapped her pocket and cast a familiar spell. It made one object feel as light as air. “These berries are tiny,” she said. “They'll fit.”",
       "Wren placed the first moonberry inside, then added another and another. The pocket still felt completely light. She hurried toward Hollow Oak without looking behind her.",
-      "Each new berry pushed the previous one out of the magic pocket. Plop after plop, moonberries landed safely on the path behind Wren. She never noticed.",
+      "The pocket could hold just one thing. With each step, a moonberry popped out. Plop, plop, plop! Wren left a trail behind her without noticing.",
       "At Hollow Oak, Wren reached into her weightless pocket and pulled out one moonberry. \"Only one?\" she cried. Then she raced back along the garden path.",
       "Wren followed the berry trail and gathered the other nine onto a broad leaf. None had rolled away. As she lifted the leaf, Wren had a new idea.",
       "Wren placed the tenth berry beside the other nine. Then she folded the broad leaf around all ten and tied it shut. \"Now they are one bundle.\"",

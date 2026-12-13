@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { literacyMockResponseProfile } from "../../utils/literacyMockResponseProfile.js";
 import { hasLiteracySupport, literacyEvidenceConditions } from "../../utils/literacyEvidence.js";
 import { LiteracyMockFreshAction } from "./LiteracyMockFreshAction.jsx";
 import { LiteracyMockImage } from "./LiteracyMockImage.jsx";
@@ -10,6 +11,24 @@ import { LITERACY_MOCK_BAND_NAMES } from '../../policy/literacyMockAdaptivePolic
 
 const dateText = value => Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "Date not recorded";
 const EVIDENCE_LABELS = { independent: "Independent first response", supported: "Help recorded — separate evidence", familiar: "Familiar or repeated question", content_invalid: "Question withdrawn — unscored", media_failed: "Media unavailable — unscored", skipped: "Skipped — unscored", incomplete: "Incomplete evidence — excluded", unscored: "Unscored response" };
+
+function ResponseProfile({ pupil }) {
+  const { tasks, orders } = literacyMockResponseProfile(pupil);
+  if (!tasks.length) return null;
+  return <details className="literacy-mock-response-profile">
+    <summary>What did the child read, hear or see?</summary>
+    <p>These counts describe independent first answers in this sitting. A spoken direction alone does not count as listening practice.</p>
+    <ul>{tasks.map(({label, count}) => <li key={label}>{label} · {count}</li>)}</ul>
+    {orders.length > 0 && <>
+      <strong>Choice order</strong>
+      <p>For single choices with a saved order, compare how often each option was picked with how often it was correct. Counts run from the first option to the last.</p>
+      {orders.map(order => <p key={order.size}><strong>{order.size} options · {order.total} {order.total === 1 ? "question" : "questions"}</strong><br/>
+        Picked &nbsp; {order.selected.join(" / ")}<br/>Correct option &nbsp; {order.keys.join(" / ")}</p>)}
+      <p>Choosing the same position can happen by chance. It does not tell us why the child chose it.</p>
+    </>}
+    <p>On another day, check the same skill with a new example and the same kind of support. For a choice task, move the correct option. For reading, let the child try the print before you read it aloud.</p>
+  </details>;
+}
 
 function QuestionEvidence({ response, compact = false }) {
   const snapshot = response.itemSnapshot || {};
@@ -149,6 +168,7 @@ export function LiteracyMockReport({ report, receiptStates, initialStudentId = "
         <div><dt>Next teaching step</dt><dd>{summary.nextStep}</dd></div>
       </dl>
       <p>{summary.stage.detail} </p>
+      <ResponseProfile pupil={pupil} />
       <details><summary>How to read the evidence</summary><p>Each area shows the actual demand and independent observations. Helped answers, known-familiar or repeated questions, skipped work, withdrawn questions and technical failures stay separate.</p>{report.areaAdaptive ? <p>First steps, Starter and later bands describe local task demands. Use comparable samples within an area for teaching decisions.</p> : <p>Working levels use the app’s shared evidence rules separately for Foundation and Challenge tasks. Only sampled skills contribute to the observations.</p>}<p>Helped answers: {literacyMockAccuracyText(summary.helped)}. Familiar or repeated answers: {literacyMockAccuracyText(summary.familiar)}.</p>{summary.priorExposureUnknown > 0 && <p>Earlier familiarity is unknown for {summary.priorExposureUnknown} of these independent answers. A question may be familiar even when its history has no exposure record.</p>}</details>
       {pupil.mediaFailureCount > 0 && <p className="literacy-mock-notice">{pupil.mediaFailureCount} {pupil.mediaFailureCount === 1 ? "question presentation was" : "question presentations were"} affected by unavailable media. These events did not use an answer slot or create a skill result.</p>}
       {pupil.withdrawnQuestionCount > 0 && <p className="literacy-mock-notice">{pupil.withdrawnQuestionCount} {pupil.withdrawnQuestionCount === 1 ? 'question was' : 'questions were'} withdrawn after a content check. Saved responses remain visible and are excluded from successes, errors and teaching suggestions.</p>}

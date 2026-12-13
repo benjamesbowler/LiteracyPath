@@ -23,13 +23,68 @@ export function adventureStationContinuation(stations, savedCycle = {}, sessionS
   return { stationDone, practiceDone, checkLocked, nextStation, legacyQuestOpen, remaining: remaining.length };
 }
 
-export function adventureReviewTarget(progress, cycleId) {
-  const latest = Object.entries(progress?.cycles || {}).filter(([id, cycle]) => id !== cycleId && cycle.lastCheck?.questionRecords?.length)
-    .sort(([, left], [, right]) => String(right.lastPlayedAt).localeCompare(String(left.lastPlayedAt)))[0]?.[1];
-  const rows = latest?.lastCheck?.questionRecords || [];
-  return rows.find(row => row.responseStatus === "incorrect" && row.targetSound)
-    || rows.find(row => row.responseStatus === "incorrect")
-    || rows.find(row => row.responseStatus === "supported") || null;
+// A station suggestion is separate from a score. Only dated, source-matched
+// snapshots can justify advice to a teacher. Older local saves may guide a
+// child's next practice, but cannot supply a second recorded observation.
+export function recordedAdventureCheck(cycle) {
+  const check = cycle?.lastCheck;
+  return check?.version === 1 && check.source === "adventure_map"
+    && typeof check.completedAt === "string" && Number.isFinite(Date.parse(check.completedAt))
+    && check.completedAt === cycle.lastPlayedAt && Array.isArray(check.questionRecords);
+}
+
+function targetKey(row) {
+  const target = row?.targetSound || row?.targetWord;
+  if (typeof target !== "string" || !target.trim()) return "";
+  return JSON.stringify([row.mechanicId, row.construct, row.targetSound ? "sound" : "word", target.toLowerCase()]);
+}
+
+export function adventureReviewPriorities(progress, { recordedOnly = false } = {}) {
+  const checks = Object.values(progress?.cycles || {}).filter(cycle => {
+    const check = cycle?.lastCheck;
+    if (!Array.isArray(check?.questionRecords) || !check.questionRecords.length) return false;
+    return recordedAdventureCheck(cycle) || (!recordedOnly && check.version == null && !check.source && !check.completedAt);
+  }).sort((a, b) => (Date.parse(b.lastPlayedAt) || 0) - (Date.parse(a.lastPlayedAt) || 0)).slice(0, 3);
+
+  const priorities = new Map();
+  const resolved = new Set();
+  for (const [age, cycle] of checks.entries()) {
+    const observed = recordedAdventureCheck(cycle);
+    const byTarget = new Map();
+    for (const row of cycle.lastCheck.questionRecords) {
+      const key = targetKey(row);
+      if (!key || resolved.has(key) || row.audioDelivery === "failed" || row.responseStatus === "media_failed") continue;
+      if (!["incorrect", "supported", "correct"].includes(row.responseStatus)) continue;
+      if (row.responseStatus !== "supported" && row.evidence?.independent === false) continue;
+      const group = byTarget.get(key) || [];
+      group.push(row);
+      byTarget.set(key, group);
+    }
+    for (const [key, rows] of byTarget) {
+      const missed = rows.find(row => row.responseStatus === "incorrect");
+      const row = missed || rows.find(row => row.responseStatus === "supported");
+      if (!row) {
+        // A newer independent success retires this hint, never a different
+        // skill such as matching a picture with the same spelling.
+        resolved.add(key);
+        continue;
+      }
+      const item = priorities.get(key) || { row, age, missDates: new Set(), words: new Set() };
+      if (missed && observed) item.missDates.add(cycle.lastCheck.completedAt);
+      for (const answer of rows) if (answer.targetWord) item.words.add(answer.targetWord);
+      priorities.set(key, item);
+    }
+  }
+  // A repeat across checks outweighs an isolated slip. After a clean check,
+  // give an older unresolved target one spaced return within this window.
+  return [...priorities.values()].sort((a, b) =>
+    Number(b.missDates.size >= 2) - Number(a.missDates.size >= 2)
+    || Number(a.row.responseStatus !== "incorrect") - Number(b.row.responseStatus !== "incorrect")
+    || a.age - b.age || Number(!a.row.targetSound) - Number(!b.row.targetSound));
+}
+
+export function adventureReviewTarget(progress) {
+  return adventureReviewPriorities(progress)[0]?.row || null;
 }
 
 const visitKey = (cycleId, stationId) => `${cycleId}:${stationId}`;

@@ -15,7 +15,11 @@ banks, pick up a real tile, carry it to an open matching socket, place it and
 watch the waiting pals cross. Ten stages remain per difficulty. The supported
 construct is `model-supported-grapheme-matching-ordered-reconstruction`.
 Empty sockets display neutral dots; the target comes from its picture and
-recorded cue. The conservative construction-practice classification is retained:
+recorded cue. When neither is usable, a short meaning clue replaces the
+instruction, including on older saved courses. For sentence crossings the
+clue describes the situation without supplying the word order. The result
+stays visible for the word or sentence duration in LEARNING_PACE after the
+last friend crosses. The conservative construction-practice classification is retained:
 every response is
 `modelUsed:true`, `practiceOnly:true` and
 `independentEncodingPractice:false`. Movement, pickup, loose drop, cosmetic

@@ -4607,11 +4607,6 @@ const MANUSCRIPTS = deepFreeze([
         "reason": "Pronoun I taught in Cycle1; /aɪ/ is not the short-i correspondence."
       },
       {
-        "word": "is",
-        "cycle": 4,
-        "reason": "Whole word taught in Cycle4; s spells /z/ here, not the regular /s/ correspondence."
-      },
-      {
         "word": "see",
         "cycle": 11,
         "reason": "Whole word taught in Cycle11; ee /iː/ is not yet part of the regular code. This does not license other ee words."
@@ -4768,20 +4763,6 @@ const MANUSCRIPTS = deepFreeze([
         "note": "Authored VC/CVC alignment; each sound is already in the declared cumulative code."
       },
       {
-        "word": "is",
-        "graphemes": [
-          "i",
-          "s"
-        ],
-        "sounds": [
-          "ɪ",
-          "z"
-        ],
-        "firstCycle": 4,
-        "type": "exception",
-        "note": "Whole word taught in Cycle4; s spells /z/ here, not the regular /s/ correspondence."
-      },
-      {
         "word": "on",
         "graphemes": [
           "o",
@@ -4872,7 +4853,8 @@ const MANUSCRIPTS = deepFreeze([
         "note": "Authored VC/CVC alignment; each sound is already in the declared cumulative code."
       }
     ],
-    "reviewedTextFingerprint": "fnv1a64:31235ecfeb728152",
+    "reviewedAt": "2026-12-13",
+    "reviewedTextFingerprint": "fnv1a64:b77f0bc9b9c275ff",
     "narrator": "SMALL-SAM",
     "cast": [
       "SMALL-SAM"
@@ -4950,7 +4932,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 6,
-        "text": "I sit. The ball is in the tin.",
+        "text": "I sit. Can I fit in the tin?",
         "imageBrief": "Sam sits contentedly beside the open tin, both hands away. The red ball stays visibly below the rim inside the unchanged tin; its stable position answers the earlier failed attempt.",
         "state": {
           "ball": "stable inside tin",
@@ -8082,7 +8064,8 @@ const MANUSCRIPTS = deepFreeze([
         "note": "Cycle 2 taught whole word; e is unstressed /ə/. The /ði/ spoken variant before a vowel is also the same taught whole word, never a general e rule."
       }
     ],
-    "reviewedTextFingerprint": "fnv1a64:e84e58297a29a70f",
+    "reviewedAt": "2026-12-13",
+    "reviewedTextFingerprint": "fnv1a64:0f0f891aa6bbf573",
     "narrator": "SMALL-SAM",
     "cast": [
       "SMALL-SAM",
@@ -8157,7 +8140,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 4,
-        "text": "“Hush, Sam! Sing the song!”",
+        "text": "“Hush, pan! Sing, Sam, sing!”",
         "imageBrief": "Dad gently raises one open palm and asks for the song instead of the pan noise. Sam pauses with the pan lowered. Cat stays in the open box. Avoid an angry or shaming adult pose.",
         "state": {
           "location": "Comfortable daylight living room with one pale-blue rug. Dad and Cat are present from page 1; one open cardboard box stays at the side of the rug.",

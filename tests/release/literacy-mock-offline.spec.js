@@ -114,7 +114,10 @@ test('teacher live updates and collection expose received data and wait for the 
  await live.check();await expect(live).toBeChecked();await live.uncheck();await expect(live).not.toBeChecked();
  await page.getByRole('button',{name:'Collect all data and finish',exact:true}).click();
  await page.getByRole('dialog').getByRole('button',{name:'Collect all data and finish',exact:true}).click();
- await expect(page.getByText(/1 iPad is waiting to deliver data/)).toBeVisible();
+ await expect(page.locator('.literacy-mock-notice')).toContainText('Collecting answers. Keep started iPads open and connected');
+ await expect(page.getByRole('row').filter({hasText:'Waiting for upload'})).toHaveCount(1);
+ await expect(page.getByRole('row').filter({hasText:'Alex'})).toContainText('Waiting for upload');
+ expect(await page.evaluate(()=>window.__literacyMock.state().session.mock.collection_pending_count)).toBe(1);
  expect(await page.evaluate(()=>window.__literacyMock.state().session.mock.state)).toBe('running');
  await page.screenshot({path:info.outputPath('teacher-awaiting-iPad.png')});
  await page.goto(`${root}?case=${info.testId}&device=1&count=43&focusHook=1`);

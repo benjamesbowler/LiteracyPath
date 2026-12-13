@@ -82,3 +82,24 @@ test("a heard b/w confusion keeps book choice open when no reviewed title includ
   assert.equal(mission.quest.cycleId,"cycle-14");
   assert.equal(mission.book.bookId,"");
 });
+
+test("Home matches taught printed graphemes, respects their position and prioritises confirmed placement", t => {
+  const { scope, set, books } = withMission(t);
+  const progress = emptyElQuestProgress();
+  const row = { mechanicId:"sceneHunt", construct:"initial_phoneme_discrimination",
+    targetSound:"sh", targetWord:"sheep", responseStatus:"incorrect" };
+  progress.cycles["cycle-15"] = { stars: 1, lastCheck: { questionRecords:[row] } };
+  set("lp-el-quest:"+scope,progress);
+  const access = books("small-steps-09","small-steps-10");
+  assert.equal(buildDailyMission(scope,access,14).book.bookId,"");
+  const mission = buildDailyMission(scope,access,15);
+  assert.equal(mission.book.bookId,"small-steps-09");
+  assert.match(mission.book.why,/shop|shut/);
+  assert.equal(buildDailyMission(scope,books("small-steps-10"),15).book.bookId,"");
+  row.construct = "ending_sound_picture_identification";
+  set("lp-el-quest:"+scope,progress);
+  assert.equal(buildDailyMission(scope,access,15).book.bookId,"small-steps-10");
+  rememberDailySuggestions(scope,mission);
+  assert.equal(buildDailyMission(scope,access,14).book.bookId,"");
+  assert.equal(buildDailyMission(scope,null,15).book.bookId,"");
+});

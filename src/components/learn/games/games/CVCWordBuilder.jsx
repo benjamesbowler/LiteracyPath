@@ -10,7 +10,7 @@ import { WorkshopObjectAction } from "../shared/WorkshopObjectAction.jsx";
 import { PlayHero, WordPicture, PhonicsTargetHint } from "./PhonicsPlayShared.jsx";
 import { useStageSnapshot, useResumeTransition } from "./phonicsSession.js";
 import { practiceEvidence } from "./phonicsPlayModel.js";
-import { shuffleBuildingChoices } from "./phonicsBuildingRounds.js";
+import { buildWorkshopTiles } from "./phonicsBuildingRounds.js";
 import "./phonics-building.css";
 
 export function BuildingScene({ kind, difficulty = "easy", prompt, instruction, progress, total, target, paused, children, feedback, replay, canHear, collection = [], solved = false, mistakes = 0 }) {
@@ -40,16 +40,12 @@ export function CvcWorkshopStage({ state, round, setRound, correct, setCorrect, 
   const [hintMistakes, setHintMistakes] = useState(resume?.attempts || 0);
   const [done, setDone] = useState(Boolean(resume?.done));
   const placedRef = useRef(placed), solvedRef = useRef(Boolean(resume?.done)), attempts = useRef(resume?.attempts || 0);
-  const [bankSeed] = useState(() => resume?.bankSeed ?? Math.random());
+  const [bankSeed] = useState(() => resume?.bankSeed ?? (state.sessionSeed || Math.random()));
   const nextSlot = placed.findIndex(piece => !piece);
   const tiles = useMemo(() => {
     if (nextSlot < 0) return [];
-    const candidates = [...new Set(state.rounds.flatMap(item => item.units.map(unit => unit.grapheme)))];
     const random = gameRandom(`${target.id}:${state.rerollKey || 0}:${bankSeed}:${nextSlot}:tile-bank`);
-    const shuffle = values => shuffleBuildingChoices(values, random);
-    const expected = target.units[nextSlot].grapheme;
-    const decoys = shuffle(candidates.filter(grapheme => grapheme !== expected)).slice(0, 2);
-    return shuffle([expected, ...decoys]);
+    return buildWorkshopTiles(state.rounds, target.units[nextSlot], random);
   }, [target, state, bankSeed, nextSlot]);
   const { canHear, replay } = useRecordedPracticeCue(target.word, isSoundEnabled && !paused, true, ownReplay);
   const modelling = useRef(null);

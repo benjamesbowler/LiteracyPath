@@ -7,6 +7,7 @@ import { buildTowerTumbleRounds, commitTowerTumbleStrike, newTowerTumbleEvidence
 import { createTowerTumbleInput, createTowerTumbleMotor } from '../../../../utils/towerTumbleMotor.js';
 import { loadTowerTumbleSession, saveTowerTumbleSession } from '../../../../utils/towerTumbleSession.js';
 import { phonicsTargetHint } from '../../../../utils/phonicsTargetPresentation.js';
+import { phonicsPictureClue } from '../../../../utils/phonicsPicturePrompts.js';
 import { playCorrectChime, playSoftBuzz, playPopSound, playStarChime, playWhoosh, cancelGameSfx } from '../../../../utils/audio/gameSfx.js';
 import { getLedaInstructionAudioPath } from '../../../../data/ledaProductionAudio.js';
 import { createDrumTrailVoice } from '../../../../utils/drumTrailVoice.js';
@@ -108,7 +109,7 @@ export default function TowerTumbleGame({difficulty='easy',sessionSeed=0,journey
         if(!result)return;state.evidence=result.evidence;
         if(result.correct){effect(playCorrectChime);state.unitIndex++;struck=nearby.index;shaken=-1;impactAge=0;state.feedback=`${nearby.chunk} lifted the cage! Find the next sound.`;
           if(result.finished){state.score=state.evidence.completions.length*30;state.phase='rescue';rescueTime=0;barrels=[];input.clear();movement.clear();state.feedback='Lift ready! The cargo is safe.';handlers.current.onScoreUpdate?.(state.score);handlers.current.onProgressUpdate?.(state.evidence.completions.length,rounds.length);}
-        }else{effect(playSoftBuzz);state.mistakes++;shaken=nearby.index;struck=-1;state.supportReasons=[...new Set([...state.supportReasons,'contrast-after-wrong-response'])];state.feedback=`${nearby.chunk} does not fit here. ${sound && state.delivery==='delivered'?'Listen again.':'Name the picture.'}`;}
+        }else{effect(playSoftBuzz);state.mistakes++;shaken=nearby.index;struck=-1;state.supportReasons=[...new Set([...state.supportReasons,'contrast-after-wrong-response'])];state.feedback=`${nearby.chunk} does not fit here. ${sound && state.delivery==='delivered'?'Listen again.':pictureDelivery.current==='unavailable'?'Use the clue.':'Name the picture.'}`;}
         persist();publish();if(!result.correct&&sound)void replay({retry:true});
       }else{
         const barrel=barrels.find(item=>Math.abs(item.x-state.actor.x)<1.8&&Math.abs(item.y-state.actor.y)<.9);
@@ -260,7 +261,7 @@ export default function TowerTumbleGame({difficulty='easy',sessionSeed=0,journey
         :<button type="button" className="tower-tumble__picture-retry" aria-label="Retry the word picture" disabled={paused} onClick={()=>{pictureDelivery.current='pending';setPictureFailed(false);}}><ArrowClockwise size={24}/><span>Retry picture</span></button>}
         <button type="button" aria-label={isSoundEnabled?'Hear the whole word again':'Sound off'} disabled={!isSoundEnabled||paused||game.phase==='complete'} onClick={()=>controller.current?.replay()}><SpeakerHigh size={26}/><span>{isSoundEnabled?'Hear':'Off'}</span></button>
       </div>
-      <div className="tower-tumble__mission"><strong>{shortScreen ? game.unitIndex ? 'Find the next sound' : 'Find the first sound' : towerTumbleGeometry(item.tower,journey?.index||0,difficulty,game.index).name}</strong><span data-child-instruction>{game.unitIndex ? 'Find the next sound.' : 'Find the first sound.'}</span>
+      <div className="tower-tumble__mission"><strong>{pictureFailed ? phonicsPictureClue(item.word) : shortScreen ? game.unitIndex ? 'Find the next sound' : 'Find the first sound' : towerTumbleGeometry(item.tower,journey?.index||0,difficulty,game.index).name}</strong><span data-child-instruction>{game.unitIndex ? 'Find the next sound.' : 'Find the first sound.'}</span>
         <div className="tower-tumble__slots" aria-label={`${game.unitIndex} of ${item.chunks.length} sounds built`}>{item.chunks.map((chunk,index)=><span key={index} className={index<game.unitIndex?'is-built':''}>{index<game.unitIndex?chunk:'·'}</span>)}</div>
       </div>
       {shortScreen&&hintButton}

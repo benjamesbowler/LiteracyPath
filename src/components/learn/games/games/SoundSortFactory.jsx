@@ -2,10 +2,14 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AdventureGame } from "./AdventureGame.jsx";
 import { CAST } from "../../../../features/soundSeekers/v3/content/cast.js";
 import { WordPicture, PhonicsTargetHint } from "./PhonicsPlayShared.jsx";
+import { phonicsPictureClue } from "../../../../utils/phonicsPicturePrompts.js";
 import { useRecordedPracticeCue } from "../shared/useRecordedPracticeCue.js";
 import { buildFactoryOuting, factoryRetryFeedback, factoryChoiceRule } from "./sentenceWorkshopModel.js";
 import { factoryParcelDelivery } from "./factoryParcelDelivery.js";
 import "./phonics-sentence-worlds.css";
+
+// Actions, quantities and relationships are easy to misname from still art.
+const NEEDS_CONTEXT = new Set(["chat", "chop", "dig", "exit", "gap", "hop", "itch", "jump", "lap", "nap", "pup", "run", "shut", "sit", "thin", "think", "three", "under", "up", "wave", "yawn", "yell", "yum", "zero"]);
 
 function SoundFactoryStage({ sort, state, isSoundEnabled }) {
   const item = sort.items[state.index] || sort.items.at(-1);
@@ -49,13 +53,13 @@ function SoundFactoryStage({ sort, state, isSoundEnabled }) {
     }
   }
   return <section className={`psw-game psw-factory${state.paused ? " is-paused" : ""}`} data-aw-mode="sort" data-aw-index={state.index} data-belt-phase={state.motion.phase} aria-label="Sound Sort Factory">
-    <header className="psw-hud"><div><strong>Find the first letters</strong><span>{canHear && !unavailable ? "Listen, then choose a chute." : "Name the picture. How does it start?"}</span></div><span className="psw-progress">Parcel {state.index + 1}/{sort.items.length}</span><button type="button" className="psw-replay" aria-label="Hear the word" disabled={!canHear || state.paused} onClick={() => state.ownReplay(replay())}>♪<span>Hear</span></button></header>
+    <header className="psw-hud"><div><strong>Find the first letters</strong><span>{canHear && !unavailable ? "Listen, then choose a chute." : "Say the word. How does it start?"}</span></div><span className="psw-progress">Parcel {state.index + 1}/{sort.items.length}</span><button type="button" className="psw-replay" aria-label="Hear the word" disabled={!canHear || state.paused} onClick={() => state.ownReplay(replay())}>♪<span>Hear</span></button></header>
     <div className="psw-factory-floor">
-      <img className="psw-factory-guide" src={CAST.chompy.sprite} alt="Chompy" draggable="false" />
+      <img className="psw-factory-guide" onError={event => { event.currentTarget.hidden = true; }} src={CAST.chompy.sprite} alt="Chompy" draggable="false" />
       <div className="psw-parcel-belt" aria-hidden="true"><span /><span /><span /><span /><span /></div>
       <div className="psw-parcel-anchor" ref={parcelAnchor}><div ref={parcelRef} className={`psw-factory-parcel${correct ? " is-sorted" : wrongBin ? " is-rejected" : ""}`} data-aw="parcel" data-word={item.word}>
         <WordPicture word={item.word} answerNeutral={!correct} />
-        {correct && <strong>{item.word}</strong>}<PhonicsTargetHint word={item.word} mistakes={retry.index === state.index ? mistakes : 0} solved={correct} /><small>{correct ? "✓ Sorted" : "Ready to sort"}</small>
+        {correct && <strong>{item.word}</strong>}<PhonicsTargetHint word={item.word} mistakes={retry.index === state.index ? mistakes : 0} solved={correct} /><small>{correct ? "✓ Sorted" : NEEDS_CONTEXT.has(item.word) ? phonicsPictureClue(item.word) : "Ready to sort"}</small>
       </div></div>
       <div className="psw-chute-bank" role="group" aria-label="Starting letter chutes">{bins.map((bin, index) => <button type="button" key={bin} ref={element => { chutes.current[bin] = element; }} className={`psw-factory-chute psw-chute-${index}${state.motion.bin === bin && correct ? " is-correct" : ""}${wrongBin === bin && !correct ? " is-wrong" : ""}`} data-aw="chute" data-bin={bin} aria-label={`Sort into ${bin} chute`} disabled={state.paused || busy || state.arrivalReady} onClick={() => choose(bin)}><strong>{bin}</strong><span>starts with {bin}</span><span className="psw-chute-mouth" aria-hidden="true" /><small>{state.motion.bin === bin && correct ? `✓ ${item.word} sorted` : "Tap to sort"}</small></button>)}</div>
       <div className="psw-output-belt" aria-label={`${state.index} parcels sorted`}>{sort.items.slice(Math.max(0, state.index - 6), state.index).filter(parcel => correct || parcel.word !== item.word).map((parcel, index) => <span key={`${state.index}:${index}`}>✓ {parcel.word}</span>)}</div>

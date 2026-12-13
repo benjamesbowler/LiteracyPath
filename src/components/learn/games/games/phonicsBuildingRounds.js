@@ -1,3 +1,5 @@
+import { sharesSound } from "../../../../utils/questRounds.js";
+
 export const BUILDING_FAMILIES = Object.freeze({
   easy: [["at", "cat", "hat", "bat", "mat", "rat"], ["an", "fan", "can", "pan", "man"], ["ig", "pig", "wig", "fig"], ["op", "mop", "top"], ["un", "sun", "bun"], ["en", "hen", "pen", "den"], ["et", "net", "jet", "vet"], ["ot", "pot", "dot", "cot"], ["ug", "bug", "mug", "rug", "jug"], ["in", "pin", "fin", "bin", "tin"]],
   medium: [["op", "shop", "chop", "mop", "top"], ["ip", "ship", "trip", "lip"], ["ock", "clock", "rock", "sock"], ["ell", "shell", "bell"], ["amp", "stamp", "lamp"], ["and", "hand", "band"]],
@@ -8,6 +10,20 @@ export function shuffleBuildingChoices(values, random = Math.random) {
   const copy = [...values];
   for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; }
   return copy;
+}
+
+// The prompt asks for a sound. A second spelling of that same sound would
+// be a defensible response. Shuffle first to preserve unambiguous saved banks.
+export function buildWorkshopTiles(rounds, target, random = Math.random) {
+  const sounds = new Map(rounds.flatMap(item => item.units.map(unit => [unit.grapheme, unit.phoneme || unit.grapheme])));
+  const candidates = shuffleBuildingChoices([...sounds.keys()].filter(tile => tile !== target.grapheme), random);
+  const tiles = [target.grapheme];
+  for (const candidate of candidates) {
+    if (tiles.some(tile => sharesSound(sounds.get(tile), sounds.get(candidate)))) continue;
+    tiles.push(candidate);
+    if (tiles.length === 3) break;
+  }
+  return shuffleBuildingChoices(tiles, random);
 }
 
 // Later worlds require digraph/cluster onsets and longer rimes, rather than

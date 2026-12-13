@@ -94,10 +94,12 @@ const EXTRA_IMAGES = Object.freeze({
   rung: '/images/cycle-practice/rung.webp',
   fizz: '/images/cycle-practice/fizz.webp',
 });
+// These two review registers ship with the app. Index rejected stems once
+// instead of scanning every rejected file for every picture in every pool.
+const imageStem = path => path.replace(/\.(png|webp|jpe?g)$/i, '');
+const blockedStems = new Set([...assessmentImageStyleBlockedPaths, ...imageQaReviewBlockedPaths].map(imageStem));
 function allowedImage(path) {
-  if (!path) return false;
-  const stem = path.replace(/\.(png|webp|jpe?g)$/i, '');
-  return ![...assessmentImageStyleBlockedPaths, ...imageQaReviewBlockedPaths].some(blocked => blocked.replace(/\.(png|webp|jpe?g)$/i, '') === stem);
+  return Boolean(path) && !blockedStems.has(imageStem(path));
 }
 const imageCache = new Map();
 export function cycleWordImage(word) {
@@ -111,7 +113,15 @@ export function cycleWordAudio(word) {
   const path = getCyclePracticeWordAudio(word);
   return path && !isKnownBadAudioPath(path) ? path : '';
 }
+// Resolve a word once per loaded catalogue. Each round gets its own choice
+// object so a renderer cannot modify the next child's deck.
+const pictureCache = new Map();
 function picture(word) {
+  if (!pictureCache.has(word)) pictureCache.set(word, resolvePicture(word));
+  const choice = pictureCache.get(word);
+  return choice && { ...choice };
+}
+function resolvePicture(word) {
   if (!isCyclePictureWordEligible(word)) return null;
   // New shared media must not expand this Cycle revision's picture pool and
   // reshuffle saved seeded decks. Admit skunk's recording and the repaired
@@ -479,6 +489,45 @@ export function cyclePracticeSemanticKey(round) {
   return [round.mechanicId, round.variant || '', round.targetWord, round.targetGrapheme || '', Array.isArray(round.answer) ? round.answer.join('|') : round.answer].join(':');
 }
 
+// Additional spoken picture cues are reserved for checks. Putting them in
+// practice would reshuffle decks that children have already started.
+const CASE_CUES = {
+  a: [['ankle', '/media/initial-sounds/images/a/ankle.webp']],
+  i: [['inside', '/media/initial-sounds/images/i/inside.webp']],
+  m: [['mug', '/media/initial-sounds/images/m/mug.webp']],
+  u: [['up', '/images/child-mode/initial-sounds/up.webp'], ['under', '/images/child-mode/initial-sounds/under.webp']],
+  y: [['yellow', '/media/initial-sounds/images/y/yellow.webp']],
+};
+
+function checkPicture(word, image) {
+  const audio = cycleWordAudio(word);
+  if (!audio || !allowedImage(image) || !isCyclePictureWordEligible(word)) return null;
+  return { id: word, label: word, value: word, audio, image };
+}
+
+// Two early pools have only one pictured example. Preserve the same
+// grapheme choices and coverage, but give a new word its own evidence key.
+function varySingleExample(cycle, round, used) {
+  const build = cycle.cycleNumber === 2 && round.construct === 'grapheme_word_building'
+    && round.targetWord === 'mat' && round.choices.some(choice => choice.value === 's');
+  const ending = round.construct === 'ending_sound_picture_identification'
+    && round.targetGrapheme === 'zz' && round.targetWord === 'fizz'
+    && !round.choices.some(choice => choice.value === 'bee');
+  if (!build && !ending) return round;
+  const targetWord = build ? 'sat' : 'buzz';
+  if (used.has(targetWord)) return round;
+  const media = checkPicture(targetWord, '/images/cycle-practice/' + targetWord + '-v3.webp');
+  if (!media) return round;
+  const letters = ['s', 'a', 't'];
+  const next = { ...round, targetWord, image: media.image, audio: media.audio, ...(build
+    ? { letters, graphemes: letters, answer: letters }
+    : { answer: targetWord, nameEveryPicture: true,
+      choices: round.choices.map(choice => choice.value === round.answer ? media : choice) }) };
+  const semanticKey = cyclePracticeSemanticKey(next);
+  used.add(targetWord);
+  return { ...next, semanticKey, id: cycle.id + ':' + semanticKey };
+}
+
 // A letter has only two case directions. A new picture and a different
 // taught contrast reduce reliance on a familiar prompt, but the same pair
 // still tests the same task. Keep its ID and semantic key for reporting.
@@ -487,18 +536,23 @@ function varyCaseExamples(cycle, rounds, sample) {
   const coverage = cyclePictureCoverage();
   const letters = cycleTaughtGraphemes(cycle).filter(g => g.length === 1);
   return rounds.map(round => {
-    if (round.variant !== 'letterCase' || !sample.keys.includes(round.semanticKey)) return round;
+    if (!sample.keys.includes(round.semanticKey)) return round;
+    if (round.variant !== 'letterCase') return sample.version === 2 ? round : varySingleExample(cycle, round, used);
     const seed = `${sample.seed}:${round.id}`;
     const alternatives = (coverage[round.targetGrapheme] || []).filter(word => !used.has(word));
     const word = shuffled(alternatives, seed + ':case-picture')[0];
-    const media = word && picture(word);
-    if (media) used.add(word);
+    let media = word && picture(word);
+    if (!media && sample.version >= 3) {
+      media = CASE_CUES[round.targetGrapheme]?.map(([cue, image]) => checkPicture(cue, image))
+        .find(cue => cue && !used.has(cue.value));
+    }
+    if (media) used.add(media.value);
     const contrast = shuffled(letters.filter(g => g !== round.targetGrapheme), seed + ':case-contrast');
     const choices = [round.targetGrapheme, ...contrast.slice(0, round.choices.length - 1)].map(letter => {
       const value = round.answer === round.targetGrapheme ? letter : letter.toUpperCase();
       return { id: value, value, label: value };
     });
-    return { ...round, choices, ...(media && { targetWord: word, image: media.image, audio: media.audio }) };
+    return { ...round, choices, ...(media && { targetWord: media.value, image: media.image, audio: media.audio }) };
   });
 }
 
@@ -689,7 +743,7 @@ export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, { i
     const selectedIds = new Set(first.map(r => r.id));
     const selected = [...first, ...rounds.filter(r => !selectedIds.has(r.id))].slice(0, Math.max(10, first.length));
     rounds = selectCycleCheckExamples(selected, rounds, checkSample);
-    if (checkSample?.version === CYCLE_CHECK_SAMPLE_VERSION) {
+    if (checkSample?.version === 2 || checkSample?.version === CYCLE_CHECK_SAMPLE_VERSION) {
       rounds = varyCaseExamples(cycle, rounds, checkSample);
     }
   }

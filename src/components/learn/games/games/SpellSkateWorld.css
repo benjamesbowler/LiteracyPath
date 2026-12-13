@@ -16,7 +16,7 @@
 .gg-game-hud [data-gg=picture]{grid-column:1;grid-row:1/4;float:none!important;width:64px!important;height:64px!important;margin:0!important;align-self:center}
 .gg-game-hud [data-gg=picture-recovery]{grid-column:1;grid-row:1/4;width:64px;height:64px;align-self:center}
 .gg-game-hud [data-gg=picture-recovery][hidden]{display:none}
-.gg-game-hud [data-gg=picture-recovery] svg{width:100%;height:100%}
+.gg-game-hud [data-gg=picture-recovery]:not([hidden]){display:grid;place-items:center;font-size:36px;font-weight:900;color:#3454C8}
 .gg-game-hud [data-gg=prompt]{grid-column:2;grid-row:1;color:#18263E!important;font-size:1.375rem!important;line-height:1.1!important;align-self:end}
 .gg-game-hud [data-gg=sentence]{grid-column:2;grid-row:2;color:#3454C8!important;letter-spacing:.14em!important;margin:0!important;font-size:1.15rem!important;line-height:1.15}
 .gg-game-hud [data-gg=cue]{grid-column:2;grid-row:4;color:#18263E!important;margin:0!important;font-size:.85rem!important;line-height:1.1}
@@ -66,6 +66,9 @@
 /* Own the complete correction surface despite the legacy mission HUD rule. */
 .gg-game-hud[data-correction=true] [data-gg=coach]{background:#fffdf3f5!important;color:#18263E!important;bottom:168px;width:min(580px,calc(100% - 32px));text-shadow:none}
 @media(max-width:760px){.gg-game-hud[data-correction=true] [data-gg=coach]{bottom:180px}}
+@media(max-height:450px) and (min-width:701px){
+ .gg-game-hud [data-gg-panel=center]{top:88px!important}
+}
 @media(max-height:450px) and (min-width:500px){.gg-game-hud[data-correction=true] [data-gg=coach]{bottom:auto;top:180px;right:8px;left:auto;width:230px;max-width:40vw;transform:none}}
 .gg-graphics-recovery{position:absolute;bottom:102px;left:18px;max-width:calc(100% - 490px);border:1px solid #3454c8;border-radius:10px;background:#fffdf3ed;color:#18263e;padding:6px 10px;font-size:12px;font-weight:700;pointer-events:auto;z-index:6}
 .gg-graphics-recovery[hidden]{display:none}

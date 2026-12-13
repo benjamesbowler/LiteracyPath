@@ -132,7 +132,7 @@ test("audio reuse requires exact registered clip bytes, role and text; inventori
   const audio = collectWorldDiscoveryCohortAudio(source.books);
   const plan = buildWorldDiscoveryAudioPlan(cohort, source, audio);
   assert.equal(plan.required.length, 0);
-  assert.equal(plan.reused.length, 1703);
+  assert.equal(plan.reused.length, 1698);
   for (const change of [
     value => { value.reused.pop(); },
     value => { value.required.push(value.reused.pop()); },
@@ -153,18 +153,18 @@ test("registration rechecks actual files and rejects a changed evidence receipt 
   assert.equal(result.entries.length, manifest.cohorts.filter(cohort => cohort.active).length);
   const proof = result.entries[0].registration;
   assert.equal(proof.counts.illustrations, 490);
-  const expectedAudioFiles = { "01-10": 1703, "11-20": 1671, "21-30": 1825 };
+  const expectedAudioFiles = { "01-10": 1698, "11-20": 1668, "21-30": 1825 };
   assert.deepEqual(result.entries.map(entry => [entry.registration.cohortId, entry.registration.counts.audioFiles]),
     manifest.cohorts.filter(cohort => cohort.active).map(cohort => [cohort.id, expectedAudioFiles[cohort.id]]));
   const nonfiction = result.entries.find(entry => entry.cohort.id === "21-30");
   if (manifest.cohorts[2].active) {
     assert.ok(nonfiction);
     assert.deepEqual(nonfiction.registration.counts, {
-      books: 50, pages: 440, illustrations: 490, cards: 50, references: 51, audioFiles: 1825, screenedClips: 604
+      books: 50, pages: 440, illustrations: 490, cards: 50, references: 51, audioFiles: 1825, screenedClips: 605
     });
     const inventory = JSON.parse(fs.readFileSync(new URL(`../../${nonfiction.cohort.narrationInventory}`, import.meta.url)));
-    assert.equal(inventory.required.length, 604);
-    assert.equal(inventory.reused.length, 1221);
+    assert.equal(inventory.required.length, 605);
+    assert.equal(inventory.reused.length, 1220);
     assert.equal(new Set([...inventory.required, ...inventory.reused].map(row => row.audioPath)).size, 1825);
     // Topic maintenance adds current consumers while every originally
     // published recording and its screening partition remain preserved.
@@ -224,7 +224,11 @@ test("registration rechecks actual files and rejects a changed evidence receipt 
     const replacementBooks = readWorldDiscoveryCohort(nonfiction.cohort).books.filter(book => replacementIds.has(book.id));
     assert.equal(replacementBooks.length, 32);
     const replacementAudio = collectWorldDiscoveryCohortAudio(replacementBooks);
-    const removed = [...novemberAudio].filter(([path]) => !currentAudio.has(path));
+    const decemberInventory = JSON.parse(fs.readFileSync(new URL("../../source-art/world-discovery/remediation/2026-12-12/21-30-close-reading-narration-inventory.json", import.meta.url)));
+    const decemberAudio = new Map(audioBytes(decemberInventory));
+    assert.equal(decemberInventory.required.length, 604);
+    assert.equal(decemberInventory.reused.length, 1221);
+    const removed = [...novemberAudio].filter(([path]) => !decemberAudio.has(path));
     assert.equal(removed.length, 12);
     for (const [path, digest] of novemberAudio) {
       const bytes = fs.readFileSync(new URL(`../../public${path}`, import.meta.url));
@@ -235,7 +239,7 @@ test("registration rechecks actual files and rejects a changed evidence receipt 
     const books = readWorldDiscoveryCohort(nonfiction.cohort).books.filter(book => review.books.some(row => row.bookId === book.id));
     assert.deepEqual(books.map(book => book.id), ["world-discovery-d-29"]);
     const revisedAudio = collectWorldDiscoveryCohortAudio(books);
-    const additions = [...inventory.required, ...inventory.reused].filter(row => !novemberAudio.has(row.audioPath));
+    const additions = [...decemberInventory.required, ...decemberInventory.reused].filter(row => !novemberAudio.has(row.audioPath));
     assert.equal(additions.length, 14);
     assert.equal(additions.filter(row => row.kind === "page_or_title").length, 8);
     assert.equal(additions.filter(row => row.kind === "word").length, 6);
@@ -252,6 +256,39 @@ test("registration rechecks actual files and rejects a changed evidence receipt 
   const incomplete = structuredClone(manifest);
   for (const cohort of incomplete.cohorts) cohort.active = cohort.index === 0;
   await assert.rejects(checkRegisteredWorldDiscoveryCohorts({ manifest: incomplete, complete: true, checkModule: false }), /all 150 declared books/);
+});
+
+test("the December page review changes only the seven approved recordings and their word bindings", () => {
+  const bindings = plan => [...plan.required, ...plan.reused];
+  const expected = [
+    { id: "01-10", from: "01-10-reading", size: 1703, books: ["d-10", "e-10"], newWords: ["feel"] },
+    { id: "11-20", from: "11-20-close-reading", size: 1671, books: ["c-11", "e-11", "e-16"], newWords: ["everything"] },
+    { id: "21-30", from: "21-30-close-reading", size: 1825, books: ["e-27", "e-29"], newWords: ["onto", "spun", "winds"] }
+  ];
+  for (const { id, from, size, books, newWords } of expected) {
+    const cohort = manifest.cohorts.find(row => row.id === id);
+    const prior = bindings(JSON.parse(fs.readFileSync(new URL(`../../source-art/world-discovery/remediation/2026-12-12/${from}-narration-inventory.json`, import.meta.url))));
+    const current = bindings(JSON.parse(fs.readFileSync(new URL(`../../${cohort.narrationInventory}`, import.meta.url))));
+    assert.equal(prior.length, size);
+    const priorByPath = new Map(prior.map(row => [row.audioPath, row]));
+    const currentByPath = new Map(current.map(row => [row.audioPath, row]));
+    const added = current.filter(row => !priorByPath.has(row.audioPath));
+    const withdrawn = prior.filter(row => !currentByPath.has(row.audioPath));
+    assert.equal(added.filter(row => row.kind === "page_or_title").length, books.length);
+    assert.equal(withdrawn.filter(row => row.kind === "page_or_title").length, books.length);
+    assert.deepEqual(added.filter(row => row.kind === "word").flatMap(row => row.texts).sort(), newWords);
+    const revised = readWorldDiscoveryCohort(cohort).books.filter(book => books.includes(book.id.slice(-4)));
+    const consumers = collectWorldDiscoveryCohortAudio(revised);
+    for (const row of added) assert.equal(consumers.get(row.audioPath)?.audioSha256, row.audioSha256, row.audioPath);
+    for (const row of withdrawn) {
+      const bytes = fs.readFileSync(new URL(`../../public${row.audioPath}`, import.meta.url));
+      assert.equal(createHash("sha256").update(bytes).digest("hex"), row.audioSha256, row.audioPath);
+    }
+    for (const row of current) {
+      const old = priorByPath.get(row.audioPath);
+      if (old) assert.deepEqual(row, old, row.audioPath);
+    }
+  }
 });
 
 test("authorized repairs retain the byte-pinned historical registration counts", () => {

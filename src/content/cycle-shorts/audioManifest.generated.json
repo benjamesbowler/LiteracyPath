@@ -4278,14 +4278,14 @@
       "audioSha256": "6b7816d2323e6d25722820c27879348533d0f6213a62d26ac64b46d36a3f3bce"
     },
     {
-      "text": "Where was the first lid?",
-      "textSha256": "118bbf82f635c437a2f47b0ff1e15595d9db80d1e35843a6ef2e551d1f9c2ca6",
+      "text": "Where did Muddy find the small lid?",
+      "textSha256": "be869db3da963feecbc46f15703d368ed6f403b752dcffd8a9653ca9d2f083a3",
       "segments": [
-        "Where was the first lid?"
+        "Where did Muddy find the small lid?"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/comprehension/dfbf0f08aff034ec52c2.mp3",
+      "audioPath": "/audio/production/en-US/comprehension/0e95eea944cd93ef99c2.mp3",
       "references": [
         {
           "passageId": "cycle-short-14",
@@ -4295,10 +4295,10 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-26T03:44:09.632Z",
+      "generatedAt": "2026-12-13T02:54:33.617Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "1b65e131407d8e67c53c42225136f7242e04134165c3961f3c0310879ee4cb2e"
+      "audioSha256": "33f19dab3ea864694fa00f98d68d94b36f1b48cbc2ab603a36d4c2cf1d1d6e44"
     },
     {
       "text": "By the sink",

@@ -1,8 +1,25 @@
 import {test,expect} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
+import {LEARNING_PACE} from '../../src/utils/learningPace.js';
+import {wordBridgeContentLadder, wordBridgeMeaningClue} from '../../src/components/learn/games/games/wordBridgeContent.js';
 test.use({hasTouch:true});
 const snapshot=page=>page.locator('.word-bridge-world').evaluate(el=>el.bridgeSnapshot());
 async function advance(page,ms=250){await page.evaluate(ms=>{window.__bridgeSimulatedMs=(window.__bridgeSimulatedMs||0)+ms;},ms);await page.clock.runFor(ms);}
+async function finishCrossing(page, state, difficulty) {
+  const { sessionSeed, contentVersion } = state.learning;
+  const current = wordBridgeContentLadder(difficulty, sessionSeed, contentVersion)[state.stageIdx];
+  const minimum = Array.isArray(current.target) ? LEARNING_PACE.sentence : LEARNING_PACE.word;
+  const crossingMs = Math.max(0, ...state.pals.filter(pal => pal.state !== 'crossed')
+    .map(pal => (state.worldWidth - 24 - pal.x) / pal.speed * 1000));
+  // The readable result starts when the last friend lands. Check it before
+  // its minimum elapses, then allow a few steps of the simulated 20 fps clock.
+  await advance(page, crossingMs + minimum - 200);
+  const held = await snapshot(page);
+  expect(held.phase).toBe('LEVEL_COMPLETE');
+  expect(held.stageIdx).toBe(state.stageIdx);
+  expect(held.wordsDone).toBe(state.stageIdx + 1);
+  await advance(page, 500);
+}
 async function walk(page,x){
   let s=await snapshot(page);
   const key=x>s.builder.x?'ArrowRight':'ArrowLeft';
@@ -38,8 +55,7 @@ for(const difficulty of ['easy','medium','hard'])test(`Word Bridge ${difficulty}
     if(stage===0)await page.screenshot({path:info.outputPath(`${difficulty}-built.png`)});
     s=await snapshot(page);expect(['PALS_CROSSING','LEVEL_COMPLETE']).toContain(s.phase);await expect(page.getByRole('button',{name:'Ring bell'})).toHaveCount(0);
     s=await snapshot(page);
-    const crossingMs=Math.max(0,...s.pals.filter(pal=>pal.state!=="crossed").map(pal=>(s.worldWidth-24-pal.x)/pal.speed*1000));
-    await advance(page,crossingMs+1900);
+    await finishCrossing(page, s, difficulty);
     const state=await snapshot(page);
     progress.push({stage:stage+1, completed:state.wordsDone, phase:state.phase, ...await page.evaluate(()=>({simulatedSeconds:window.__bridgeSimulatedMs/1000, renderedFrames:window.__bridgeRenderedFrames}))});
     await writeFile(info.outputPath(`${difficulty}-progress.json`),JSON.stringify(progress,null,2));
@@ -69,11 +85,15 @@ test('Word Bridge reopens its checkpoint and finishes with all ten bridges count
   await expect.poll(async()=>{await page.clock.runFor(50);return page.evaluate(()=>Boolean(document.querySelector('.word-bridge-world')?.bridgeSnapshot));},{timeout:25000}).toBe(true);
   await advance(page,100);
   let s=await snapshot(page);expect(s.stageIdx).toBe(9);expect(s.wordsDone).toBe(9);
+  const lastLevel = wordBridgeContentLadder('hard', s.learning.sessionSeed, s.learning.contentVersion)[s.stageIdx];
+  expect(Array.isArray(lastLevel.target)).toBe(true);
+  await expect(page.locator('[data-wb="lab"]')).toHaveText(wordBridgeMeaningClue(lastLevel.target));
+  await expect(page.locator('[data-wb="target"]')).not.toContainText(lastLevel.target.join(' '));
   for(let i=0;i<s.slots.length;i++){
     s=await snapshot(page);const tile=s.tiles.find(t=>!t.placed&&t.correct&&t.glyph.toLowerCase()===s.slots[i].needed.toLowerCase());
     await tapWorld(page,tile.x,tile.y);s=await snapshot(page);await tapWorld(page,s.slots[i].x+s.slots[i].w/2,s.slots[i].y+25);
   }
-  s=await snapshot(page);expect(['PALS_CROSSING','LEVEL_COMPLETE']).toContain(s.phase);await advance(page,Math.max(0,...s.pals.filter(p=>p.state!=="crossed").map(p=>(s.worldWidth-24-p.x)/p.speed*1000))+1900);
+  s=await snapshot(page);expect(['PALS_CROSSING','LEVEL_COMPLETE']).toContain(s.phase);await finishCrossing(page, s, 'hard');
   const result=page.getByRole('alertdialog',{name:'Word Bridge complete',exact:true});await expect(result).toBeVisible();await expect(result).toContainText('10');
   await expect(result.getByLabel('3 out of 3 stars',{exact:true})).toBeVisible();
   await page.screenshot({path:info.outputPath('resumed-finish.png')});

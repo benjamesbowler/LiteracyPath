@@ -1,0 +1,83 @@
+import { test, expect } from '@playwright/test';
+import { phonicsPictureClue } from '../../src/utils/phonicsPicturePrompts.js';
+import { buildBurrowMissions } from '../../src/utils/burrowBuildersRules.js';
+import { grammarGrindLadder } from '../../src/utils/grammarGrindLevels.js';
+import { getChildWordAsset } from '../../src/data/childAssets.js';
+
+const snapshot = page => page.evaluate(() => window.__arcadePreviewSnapshot?.());
+const games = ['letter-leap', 'word-bridge', 'grammar-grind', 'tower-tumble', 'burrow-builders', 'sound-safari'];
+for (const game of games) {
+  test(`${game} keeps a usable clue without pictures or sound`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.addInitScript(id => {
+      localStorage.setItem('lp-arcade-onboarded-v1:' + id, '1');
+      if (id !== 'sound-safari') return;
+      window.drawnLabels = new Set();
+      const draw = CanvasRenderingContext2D.prototype.fillText;
+      CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
+        window.drawnLabels.add(text);
+        return draw.call(this, text, ...args);
+      };
+    }, game);
+    await page.route('**/*', route => route.request().resourceType() === 'image' ? route.abort() : route.continue());
+    await page.goto(`/preview/game-overlay.html?game=${game}&difficulty=easy&sound=0&music=0`);
+    let word, prompt;
+    if (game === 'letter-leap') {
+      await page.waitForFunction(() => document.querySelector('.letter-leap')?.__letterLeapMotion?.().running);
+      word = await page.locator('.letter-leap').evaluate(root => root.__letterLeapMotion().word);
+      prompt = page.locator('[data-ll="lab"]');
+    } else if (game === 'word-bridge') {
+      await page.waitForFunction(() => document.querySelector('.word-bridge-world')?.bridgeSnapshot);
+      word = await page.locator('.word-bridge-world').evaluate(root => root.bridgeSnapshot().slots.map(s => s.needed).join(''));
+      prompt = page.locator('[data-wb="lab"]');
+    } else if (game === 'grammar-grind') {
+      await page.waitForFunction(() => window.__arcadePreviewSnapshot?.()?.picture?.delivery === 'unavailable');
+      await page.waitForFunction(() => {
+        const state = window.__arcadePreviewSnapshot?.();
+        return state && !state.graphicsLoading && !state.assetsLoading && state.phase === 'playing';
+      });
+      const source = (await snapshot(page)).picture.source;
+      word = grammarGrindLadder('easy').find(level => getChildWordAsset(level.audioWord)?.image === source)?.audioWord;
+      prompt = page.locator('[data-gg="prompt"]');
+    } else if (game === 'tower-tumble') {
+      const retry = page.getByRole('button', { name: 'Retry the word picture' });
+      await expect(retry).toBeVisible();
+      for (const [width, height] of [[568, 320], [844, 390]]) {
+        await page.setViewportSize({ width, height });
+        await expect.poll(() => retry.evaluate(button => {
+          const box = button.getBoundingClientRect();
+          const title = document.querySelector('.lg-game-title-chip').getBoundingClientRect();
+          return box.width >= 56 && box.height >= 56 && box.left >= title.right &&
+            button.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2));
+        })).toBe(true);
+      }
+      word = (await snapshot(page)).word;
+      prompt = page.locator('.tower-tumble__mission > strong');
+    } else if (game === 'burrow-builders') {
+      await page.waitForFunction(() => window.__arcadePreviewSnapshot?.()?.phase === 'ready');
+      await page.getByRole('button', { name: 'Word kits', exact: true }).click();
+      const picture = page.locator('.burrow-builders__picture');
+      await expect(picture).toContainText('Picture unavailable');
+      expect(await picture.evaluate(box => box.scrollWidth <= box.clientWidth)).toBe(true);
+      const state = await snapshot(page);
+      word = buildBurrowMissions('easy', state.seed, 0)[state.cursor].word;
+      prompt = page.locator('.burrow-builders__cue > strong');
+    } else {
+      await page.waitForFunction(() => window.__arcadePreviewSnapshot?.()?.currentTask?.item?.word);
+      word = (await snapshot(page)).currentTask.item.word;
+    }
+    const clue = phonicsPictureClue(word);
+    expect(clue).toBeTruthy();
+    expect(clue).not.toMatch(new RegExp(`\\b${word}\\b`, 'i'));
+    if (prompt) {
+      await expect(prompt).toHaveText(clue);
+      await expect(prompt).toBeInViewport({ ratio: 0.98 });
+      const title = await page.locator('.lg-game-title-chip').boundingBox();
+      const box = await prompt.boundingBox();
+      expect(box.x >= title.x + title.width || box.y >= title.y + title.height).toBe(true);
+    } else {
+      await expect.poll(() => page.evaluate(label => window.drawnLabels.has(label), clue)).toBe(true);
+    }
+    await page.screenshot({ path: testInfo.outputPath(`${game}-without-media.png`) });
+  });
+}

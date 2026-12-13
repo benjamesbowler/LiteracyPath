@@ -31,8 +31,8 @@
   "reviewedManuscriptSource": {
     "path": "src/content/world-discovery/level-e.json",
     "bookId": "world-discovery-e-10",
-    "sha256": "8c7c650a18329eccf0b7be26a3f3ec28ab2000bc3f56941ea5a98188e59e4661",
-    "reviewedAt": "2026-11-22",
-    "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json"
+    "sha256": "2b06de7cfe72aae337d7b31aca9407a4d12abed23c20e183be31ca0b38408f01",
+    "reviewedAt": "2026-12-13",
+    "evidence": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-books.json"
   }
 }

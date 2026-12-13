@@ -120,7 +120,9 @@ export function StudentHomePreview() {
         onOpenSkillsPractice={() => openDestination("skills-practice")}
         studentName="Aaron"
         progressScopeKey={PREVIEW_SCOPE}
-        taughtTargetKeys={PREVIEW_SCENARIO === "transfer" ? ["cvc_short_vowels"] : []}
+        confirmedTransferPlacement={PREVIEW_SCENARIO === "transfer"
+          ? { microphase: "late_partial", anchorCycle: 26 }
+          : null}
         onOpenPhonicsLearn={() => openDestination("phonics-learning")}
         onOpenWords={() => openDestination("word-workshop")}
         onOpenArcade={() => openDestination("arcade")}

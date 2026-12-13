@@ -78,7 +78,7 @@ function SentenceRepairStage({ state, round, setRound, correct, miss, finish, is
     <div className={`psw-repair-clearing${recovery ? " psw-learning-clearing" : ""}`}>
       {pending && <div className="psw-save-alert" role="alert"><p>Your answer is kept here. Retry saving before continuing.</p><button type="button" disabled={paused} onClick={retryAcceptance}>Retry save</button></div>}
       {recovery ? <div className="psw-learning-world" ref={learningWorld}>
-        <img className="psw-learning-pal" src={CAST.luna.sprite} alt="Luna the owl" draggable="false" />
+        <img className="psw-learning-pal" onError={event => { event.currentTarget.hidden = true; }} src={CAST.luna.sprite} alt="Luna the owl" draggable="false" />
         <LearningPracticeTask id={recovery.id || recovery.task?.episode.id || task.question.id} instrument="recognition_repair" {...task}
           checkpoint={recovery.task} modelFirst={recovery.modelFirst} initialResponse={recovery.modelFirst ? null : { selected: recovery.selected, correct: false }} supportUsed={["repair_context"]} paused={paused}
           explanation={question => `${question.prompt} ${repairFeedback({ ...question, kind: question.construct }, question.answer, true)} ${completeRepairDisplay(question.display, question.answer)}`}
@@ -98,7 +98,7 @@ function SentenceRepairStage({ state, round, setRound, correct, miss, finish, is
             acceptPiece(fix.answer);
           }} />
       </div> : <>
-      <img className="psw-repair-guide" src={CAST.luna.sprite} alt="Luna the owl" draggable="false" />
+      <img className="psw-repair-guide" onError={event => { event.currentTarget.hidden = true; }} src={CAST.luna.sprite} alt="Luna the owl" draggable="false" />
       <div className="psw-sign-post" aria-hidden="true" />
       <div className="psw-repair-sign" aria-label={answer ? completeRepairDisplay(fix.display, answer) : fix.display.replace("___", "gap")}>
         <span className="psw-sign-tag">{answer ? "✓ Repaired" : "Read the sign · One piece is missing"}</span>

@@ -23,9 +23,18 @@ test('all fifty titles and ordered manuscripts match the current independently f
   assert.equal(next[21].pages[2].text, "I sit with Dad.\nThe net is on the mat.\nThe moth is on a jug!");
   assert.equal(next[21].pages[3].text, "I lift the jug.\n“Go out with me, moth!”");
   const readingText = books.map(book => ({id: book.id, title: book.title, pages: book.pages.map(page => page.text)}));
-  // Independent 2026-12-12 review of Next Steps 22 p3. Restoring its former
-  // sentence order and punctuation reproduces the prior p4 review digest of all 50 titles and 440 pages.
-  assert.equal(createHash('sha256').update(JSON.stringify(readingText)).digest('hex'), '4c17df7f4f04d80864e1942645eeeaaa7b0b2e5763f869892f68bb40ff612106');
+  // The eight reviewed edits must account for every byte that changed in the 440 pages.
+  assert.equal(createHash('sha256').update(JSON.stringify(readingText)).digest('hex'), '11160b8ffb9084c16c089315453513f96e9baa86f5a26cde13b904a55007aca3');
+  const prior = structuredClone(readingText);
+  prior.find(book => book.id === "next-steps-11").pages[3] = "I see no cup for me.";
+  prior.find(book => book.id === "next-steps-16").pages[4] = "I dash to the hut.\nDot is last at the hut.";
+  prior.find(book => book.id === "next-steps-17").pages[3] = "I set a cup and a cup\non the mat.";
+  prior.find(book => book.id === "next-steps-19").pages[2] = "Dot got the dish to the hut.\nThen Dot sat.\nThe cup was not in the hut.";
+  prior.find(book => book.id === "next-steps-20").pages[4] = "I get a red bit.\nDad and I fit it in.";
+  prior.find(book => book.id === "next-steps-21").pages[1] = "I tug and tug.\nThe rag is with Dad.";
+  prior.find(book => book.id === "next-steps-28").pages[5] = "\"A bun for you,\" said Sam.\nDot set a cup on the rug for Sam.";
+  prior.find(book => book.id === "bright-ideas-09").pages[9] = "The roof gave us a sound.\nThe gauge gave us amounts we could compare.";
+  assert.equal(createHash('sha256').update(JSON.stringify(prior)).digest('hex'), '4c17df7f4f04d80864e1942645eeeaaa7b0b2e5763f869892f68bb40ff612106');
   for (const book of books) {
     assert.equal(fingerprintBookReadingText(book), book.reviewedTextFingerprint, book.id);
     assert.equal(createHash('sha256').update(JSON.stringify(book.pages.map(page => page.text))).digest('hex'), book.reviewedManuscriptSha256, book.id);

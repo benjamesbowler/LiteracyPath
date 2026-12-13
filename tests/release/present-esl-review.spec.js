@@ -243,7 +243,16 @@ for(const viewport of [{name:'laptop',width:1366,height:768},{name:'projector',w
   await active.locator('[data-language-correct="false"]').first().press('Enter');await outcome(feedback,'incorrect');
   await active.locator('[data-language-correct="true"]').press('Enter');await outcome(feedback,'correct');
   await fit(active);await page.screenshot({animations:'disabled',path:`${artifacts}/${viewport.name}-${activity.cls}-round-${round}.png`});
-  await page.locator('#next').click();active=page.locator('.slide.active');
+  const following = entries[round];
+  if (following?.priority === "extra") {
+   await page.locator('#overview-toggle').click();
+   const choice = page.locator('[data-go-slide="' + following.index + '"]');
+   await expect(choice).toContainText('Extra practice');
+   await choice.click();
+  } else {
+   await page.locator('#next').click();
+  }
+  active=page.locator('.slide.active');
  }
  expect(new Set(targets).size).toBe(3);
  active=await jump(page,deck,activity.cls);await outcome(active.locator('[data-language-feedback]'),'neutral');

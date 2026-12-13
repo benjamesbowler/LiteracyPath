@@ -17,6 +17,7 @@ import { createLetterLeapMotion } from './letterLeapMotion.js';
 import { createLetterLeapFrameMetrics } from './letterLeapMetrics.js';
 import { arcadePixelRatio, ARCADE_BACKING_PIXEL_BUDGET } from '../shared/arcadeRenderBudget.js';
 import { phonicsTargetHint } from '../../../../utils/phonicsTargetPresentation.js';
+import { phonicsPictureClue } from '../../../../utils/phonicsPicturePrompts.js';
 import {
   playCorrectChime,
   playPopSound,
@@ -737,17 +738,20 @@ function startGame(mount, opts) {
       elWord.appendChild(s);
     }
     const id = currentRound()?.roundId, status = cue.snapshot();
+    elLab.dataset.keepClue = String(Boolean(status.pictureDelivery === 'unavailable'
+      || elLab.dataset.sentence === "1" || phonicsTargetHint(word, wrongCounts[id] || 0)));
     elLab.dataset.supportMode = (currentRound()?.pictureKind === 'sentence-context' || supportReasons[id]?.length || phonicsTargetHint(word, wrongCounts[id] || 0)
       || status.delivery !== 'delivered' || status.pictureDelivery !== 'delivered') ? 'supported-practice' : 'delivered-cue';
     if (phase === 'word-result' || phase === 'stage-result' || phase === 'complete') {
       elLab.textContent = `${word} built!`;
     } else if (phonicsTargetHint(word, wrongCounts[id] || 0)) {
       elLab.textContent = `Hint: ${phonicsTargetHint(word, wrongCounts[id] || 0)}`;
-    } else if (status.pictureDelivery === 'unavailable') {
-      elLab.textContent = canHearTarget() ? 'Picture unavailable. Tap Hear for the word.' : 'Picture and sound unavailable. You can still explore.';
     } else if (elLab.dataset.sentence === "1") {
       const sentenceWords = legs?.[legIx] || [];
       elLab.textContent = letterLeapSentenceCue(sentenceWords, wIx) || 'Build the sentence';
+    } else if (status.pictureDelivery === 'unavailable') {
+      elLab.textContent = canHearTarget() && status.delivery !== 'unavailable'
+        ? 'Picture unavailable. Tap Hear for the word.' : phonicsPictureClue(word);
     } else {
       elLab.textContent = "Choose letter " + (nextIx + 1) + " of " + word.length;
     }

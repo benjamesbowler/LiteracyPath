@@ -3,10 +3,7 @@ import { test, expect } from '@playwright/test';
 async function openCollectionPanel(page) {
   await page.goto('/tests/fixtures/literacy-mock.html?case=collection-notice&mode=format');
   await expect(page.locator('.literacy-mock-question')).toBeVisible({ timeout: 60000 });
-  await page.evaluate(async () => {
-    const { default: React } = await import('/node_modules/.vite/deps/react.js');
-    const { default: { createRoot } } = await import('/node_modules/.vite/deps/react-dom_client.js');
-    const { TeacherLiteracyMockPanel } = await import('/src/components/progress/TeacherLiteracyMockPanel.jsx');
+  await page.evaluate(() => {
     const ids = Array.from({ length: 43 }, (_, index) => `q${index}`);
     const responses = length => ids.slice(0, length).map(questionId => ({ questionId, responseStatus: 'answered',
       skillId: 'initial_sounds', domainId: 'sound_awareness', level: 1, evidenceType: 'independent', isCorrect: true,
@@ -32,9 +29,8 @@ async function openCollectionPanel(page) {
       session.mock.end_reason = 'teacher_collected'; session.mock.server_now = new Date().toISOString();
       session.status = 'ended'; run.status = 'completed'; run.responses = responses(length);
     } };
-    const element = document.createElement('div'); element.id = 'collection-regression'; document.body.replaceChildren(element);
-    createRoot(element).render(React.createElement(TeacherLiteracyMockPanel, { client, teacherId: 'teacher-a', classId: 'class-a',
-      initialSessionId: session.id, initialPhase: 'live', students: [{ id: 'student-a', name: 'Alex' }] }));
+    window.__literacyMock.showCollectionPanel({ client, teacherId: 'teacher-a', classId: 'class-a',
+      initialSessionId: session.id, initialPhase: 'live', students: [{ id: 'student-a', name: 'Alex' }] });
   });
   const panel = page.locator('#collection-regression');
   await expect(panel.getByRole('button', { name: 'Collect all data and finish', exact: true })).toBeEnabled();

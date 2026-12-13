@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { GUIDED_READING_ILLUSTRATION_DESCRIPTIONS } from '../../src/content/guidedReadingIllustrationDescriptions.js';
 import { GUIDED_READING_WORLD_DISCOVERY_BOOKS as books, GUIDED_READING_WORLD_DISCOVERY_LEVEL_REVIEWS as levelReviews } from '../../src/data/guidedReadingWorldDiscoveryBooks.js';
 import { getRuntimeGuidedReadingBooks } from '../../src/utils/guidedReading/runtimeBooks.js';
 import { guidedReadingProgressKey } from '../../src/utils/guidedReading/editions.js';
@@ -36,6 +37,11 @@ async function expectAudioStarted(page, source) {
   ), source.split('?')[0])).toBe(true);
 }
 
+function expectedDescription(book, index) {
+  const page = book.pages[index];
+  return GUIDED_READING_ILLUSTRATION_DESCRIPTIONS[`${book.id}::${page.pageNumber || index + 1}`] || page.imageAlt;
+}
+
 async function expectPage(reader, book, index) {
   await expect(reader.getByRole('status', { name: 'Reading progress' })).toHaveText(`Page ${index + 1} of ${book.pages.length}`);
   const text = reader.locator('.guided-page-text');
@@ -44,8 +50,17 @@ async function expectPage(reader, book, index) {
   const image = reader.locator('.guided-page-image');
   await expect(image).toHaveAttribute('src', withRepairedGuidedReadingImageVersion(book.pages[index].image, '20260603-continuity-1'));
   await expect.poll(() => image.evaluate(node => node.complete && node.naturalWidth >= 1000 && node.naturalHeight >= 650)).toBe(true);
-  await expect(image).toHaveAttribute('alt', book.pages[index].imageAlt);
+  await expect(image).toHaveAttribute('alt', expectedDescription(book, index));
   await expectPrintedWordsVisible(reader);
+  // Longer graded pages may use the compact spacing, but every printed word
+  // still opens help and must retain a full touch target. Wait for the
+  // page-turn transform to settle before comparing the exact CSS pixels.
+  await expect.poll(() => text.locator('.guided-word').evaluateAll(words => (
+    words.length ? Math.min(...words.map(word => {
+      const { width, height } = word.getBoundingClientRect();
+      return Math.min(width, height);
+    })) : 0
+  ))).toBeGreaterThanOrEqual(STUDENT_MINIMUM_TARGET_PX);
   expect(await image.evaluate(node => getComputedStyle(node).objectFit)).toBe('contain');
   expect(await reader.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
   for (const button of await reader.locator('.guided-transport button:visible').all()) {
@@ -62,7 +77,11 @@ test('all declared registered books are in the real runtime at current public le
   for (const level of ['A', 'B', 'C', 'D', 'E']) {
     expect(live.filter(book => book.appReadingLevel === level && book.appReadingLevelStatus === 'current')).toHaveLength(publicLevelBooks(level).length);
   }
-  for (const book of books) expect(live.find(row => row.id === book.id)?.pages.map(page => page.text)).toEqual(book.pages.map(page => page.text));
+  for (const book of books) {
+    const pages = live.find(row => row.id === book.id)?.pages;
+    expect(pages?.map(page => page.text)).toEqual(book.pages.map(page => page.text));
+    expect(pages?.map(page => page.imageAlt)).toEqual(book.pages.map((_, index) => expectedDescription(book, index)));
+  }
 });
 
 for (const book of selected) test(`${book.id} every page, real narration, word help and completion`, async ({ page }, info) => {

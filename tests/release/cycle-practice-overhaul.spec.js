@@ -179,6 +179,40 @@ test("the saved first answer keeps its choices and the guided model replays the 
   await expect(teaching).toHaveCount(0);
 });
 
+for (const [cycleNumber, targetWord, checkSeed] of [[2, "sat", "lesson0"], [24, "buzz", "lesson5"]]) {
+  test(`a fresh Cycle Check keeps ${targetWord} through reload, delivery and scoring`, async ({ page }) => {
+    const current = elSkillsBlockCycles.find(item => item.cycleNumber === cycleNumber);
+    const practiceRecords = buildCyclePlan(current, "lesson0").rounds.slice(0, 36).map(round =>
+      cycleQuestionRecord(round, { correct: true, selected: round.answer, evidence: { activityRevision: CYCLE_ACTIVITY_REVISION } },
+        { mode: "practice", audioDelivery: "delivered" }));
+    const checkSample = freezeCycleCheckSample(practiceRecords, checkSeed);
+    const checkRevision = defaultCycleCheckRevision(cycleNumber);
+    const rounds = buildCyclePlan(current, checkSeed, 0, true, { checkSample, checkRevision }).rounds;
+    const index = rounds.findIndex(item => item.image?.endsWith("/" + targetWord + "-v3.webp"));
+    expect(index).toBeGreaterThanOrEqual(0);
+    const round = rounds[index];
+    const storageKey = cycleStorageKey(scope, "preview", current.id);
+    const currentState = () => page.evaluate(k => JSON.parse(localStorage.getItem(k)), storageKey);
+    await startAt(page, { mode: "assessment", assessmentIndex: index, checkRevision, checkSample, practiceRecords,
+      frozenPracticeSeconds: 1800, clock: { activePracticeSeconds: 1800, sessionElapsedSeconds: 1800, checkSeconds: 0 } }, { cycle: current });
+    await page.reload();
+    await page.getByRole("button", { name: "Keep playing", exact: true }).click();
+    await ready(page);
+    expect((await currentState()).checkSample).toEqual(checkSample);
+    const picture = page.locator(`.cycle-activity-space img[src*="/${targetWord}-v3.webp"]`).first();
+    await expect(picture).toBeVisible();
+    await expect.poll(() => picture.evaluate(el => el.naturalWidth)).toBeGreaterThan(0);
+    const cues = resolveCyclePracticeAudio(round).sequence;
+    await expect.poll(() => page.evaluate(() => window.__cycleAudio.played.map(entry => entry.src))).toEqual(cues);
+    await choose(page, round);
+    await expect.poll(async () => (await currentState()).assessmentIndex).toBe(index + 1);
+    const answers = (await currentState()).assessmentRecords;
+    expect(answers).toHaveLength(1);
+    expect(answers[0]).toMatchObject({ targetWord, responseStatus: "correct" });
+    expect(answers[0].questionId).toContain(round.id);
+  });
+}
+
 test("an independent wrong response keeps neutral feedback and moves on without a correction hint", async ({ page }) => {
   const index = check.findIndex(round => round.mechanicId === "pictureSound");
   await startAt(page, { mode: "assessment", assessmentIndex: index, practiceRecords: completedCoverage, frozenPracticeSeconds: 1800,
@@ -286,7 +320,7 @@ for (const fixture of [
     if (fixture.expectedMode === "assessment") {
       const started = await saved(page);
       expect(started.frozenPracticeSeconds).toBeGreaterThanOrEqual(1800);
-      expect(started.checkSample).toMatchObject({ version: 2, seed: `${seed}:assessment` });
+      expect(started.checkSample).toMatchObject({ version: 3, seed: `${seed}:assessment` });
       expect(started.checkSample.keys).toEqual([...new Set(started.practiceRecords.map(item => item.semanticKey))]);
       const planned = buildCyclePlan(cycle, started.checkSample.seed, 0, true, started).rounds;
       await page.reload();
@@ -359,6 +393,7 @@ test("refreshing a partly sorted check resumes the next object without scoring t
 
 for (const interruption of ["pause", "hide"]) {
   test(`${interruption} during the final check feedback resumes into one automatic saved result`, async ({ page }) => {
+    await page.clock.install();
     const records = check.slice(0, -1).flatMap(round => (round.objects || [null]).map(object => cycleQuestionRecord(
       object ? { ...round, id: `${round.id}:object:${object.word}`, targetWord: object.word, itemKey: object.word } : round,
       { correct: true, selected: object?.answer || round.answer, evidence: { activityRevision: CYCLE_ACTIVITY_REVISION } }, { mode: "assessment", audioDelivery: "delivered" }
@@ -366,7 +401,9 @@ for (const interruption of ["pause", "hide"]) {
     await startAt(page, { mode: "assessment", assessmentIndex: check.length - 1, assessmentRecords: records,
       practiceRecords: completedCoverage, frozenPracticeSeconds: 1800,
       clock: { activePracticeSeconds: 1800, sessionElapsedSeconds: 1800, checkSeconds: 0 } });
-    await page.evaluate(() => { window.__cycleAudio.duration = 500; });
+    // The 450 ms assessment receipt advances independently of the voice.
+    // Stop its clock so a busy browser cannot finish before the interruption.
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 5000));
     await choose(page, check.at(-1));
     await expect.poll(async () => Boolean((await saved(page)).pendingAttempt)).toBe(true);
     if (interruption === "pause") await page.getByRole("button", { name: "Pause practice", exact: true }).click();
@@ -376,7 +413,10 @@ for (const interruption of ["pause", "hide"]) {
     });
     await expect.poll(async () => (await saved(page)).paused).toBe(true);
     const pending = (await saved(page)).pendingAttempt;
+    await page.clock.runFor(1000);
     expect((await saved(page)).result).toBeNull();
+    expect((await saved(page)).pendingAttempt).toEqual(pending);
+    await page.clock.resume();
     if (interruption === "hide") await page.evaluate(() => {
       Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
       document.dispatchEvent(new Event("visibilitychange"));

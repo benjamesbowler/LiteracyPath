@@ -9,7 +9,7 @@ export const ADDITIONAL_COMPREHENSION_DRAFTS = [
   ], "Draw a line from the bench to Muddy's next stop in the story. Write bus at the end."],
   ["muddy-pot-lid", "Muddy Finds a Lid", "short", "Short o / short i", "muddy", ["pot","lid","fit"],
     "Steam rose from Muddy's pot of soup. A small lid lay by the sink. Muddy tried it on the pot. Part of the soup still showed around the edge. On the shelf was a bigger lid. That one was a good fit and covered all the soup.", [
-    ["Where was the first lid?","By the sink",["On the shelf","Under the pot","On the soup"],[1]],
+    ["Where did Muddy find the small lid?","By the sink",["On the shelf","Under the pot","On the soup"],[1]],
     ["How could Muddy tell the small lid did not fit?","Some soup still showed",["No soup showed","The lid covered the edge","The pot was on the shelf"],[2,3]],
     ["What made the second lid better?","It covered the whole pot",["It sat by the sink","It covered only the middle","It was the first lid Muddy tried"],[4,5]]
   ], "Draw both lids from above on pots of the same size. Write fit beside the better lid."],

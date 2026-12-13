@@ -4,6 +4,7 @@ import { createArcadeRenderGate } from '../shared/arcadeFramePolicy.js';
 import { arcadePixelRatio } from '../shared/arcadeRenderBudget.js';
 import { getChildWordAsset } from "../../../../data/childAssets.js";
 import { phonicsTargetHint } from "../../../../utils/phonicsTargetPresentation.js";
+import { phonicsPictureClue } from "../../../../utils/phonicsPicturePrompts.js";
 import { createLearningDwell, LEARNING_PACE } from "../../../../utils/learningPace.js";
 import { arcadeSurfaceTexture } from '../shared/arcadeWorldSurfaces.js';
 import {createSkateAuthoredWorld,createSkateOriginalMaterials,mapSkateSurface,SKATE_MATERIAL_TINTS} from './spellSkateAuthoredWorld.js';
@@ -644,8 +645,8 @@ function startGame(mount, opts) {
       '<div data-gg="combo" style="font-size:.82rem;color:#ffe17a;font-weight:900">Combo x1</div>' +
     '</div>' +
     '<div data-gg-panel="center" style="position:absolute;top:14px;left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 360px));min-width:330px;text-align:center;background:linear-gradient(135deg,rgba(6,10,28,.96),rgba(20,32,70,.86));border:2px solid rgba(125,242,255,.32);padding:14px 24px 16px;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%);box-shadow:0 14px 38px rgba(0,0,0,.42)">' +
-      '<img data-gg="picture" alt="Word picture. Tap Hear for its name." style="width:56px;height:56px;object-fit:contain;float:left;margin-right:10px">' +
-      '<div data-gg="picture-recovery" role="img" aria-label="Picture unavailable. Use Hear for the word." hidden><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 25h11l15-12v38L23 39H12z" fill="#3454C8"/><path d="M45 23q10 9 0 18m7-25q17 16 0 32" fill="none" stroke="#18263E" stroke-width="4" stroke-linecap="round"/></svg></div>' +
+      '<img data-gg="picture" alt="Word picture" style="width:56px;height:56px;object-fit:contain;float:left;margin-right:10px">' +
+      '<div data-gg="picture-recovery" role="img" aria-label="Picture unavailable." hidden>?</div>' +
       '<div data-gg="prompt" data-child-instruction style="font-size:clamp(1.38rem,2.4vw,1.78rem);font-weight:950;line-height:1.05;text-wrap:balance"></div>' +
       '<div data-gg="sentence" style="margin-top:7px;font-size:clamp(1.1rem,1.8vw,1.42rem);font-weight:900;color:#eaf8ff;letter-spacing:.08em"></div>' +
       '<div data-gg="cue" style="margin-top:5px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#9bf4ff;font-weight:900"></div>' +
@@ -1177,6 +1178,7 @@ function startGame(mount, opts) {
     const url=getChildWordAsset(level.audioWord)?.image||null;
     if(pictureRequested&&url===pictureUrl&&!retry)return;
     pictureRequested=true;
+    el.picture.alt=phonicsPictureClue(level.audioWord) || "Word picture";
     pictureUrl=url;pictureDelivery=url?"pending":"unavailable";
     el.picture.hidden=!url;el.pictureRecovery.hidden=Boolean(url);
     if(url)el.picture.src=url;else el.picture.removeAttribute("src");
@@ -1199,9 +1201,9 @@ function startGame(mount, opts) {
     setHudText(el.score, `${Math.max(0, Math.round(score))} pts`);
     setHudText(el.combo, `Combo x${combo}`);
     loadWordPicture();
-    const buildPrompt = canHearLevel
+    const buildPrompt = canHearLevel && wordDelivery !== "unavailable"
       ? "Build the word you hear"
-      : pictureDelivery !== "unavailable" ? "Build the picture word" : `Build ${level.audioWord}`;
+      : pictureDelivery !== "unavailable" ? "Build the picture word" : phonicsPictureClue(level.audioWord);
     setHudText(el.prompt, completed ? "Park complete" : lineReady ? `${level.audioWord} complete!` : buildPrompt);
     setHudText(el.sentence, level.segments.map((segment, index) => (index < lineStep ? segment : "_")).join("  "));
     setHudText(el.cue, lineReady ? level.focus : phonicsTargetHint(level.audioWord, wordMistakes));

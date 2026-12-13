@@ -3,6 +3,18 @@ import assert from 'node:assert/strict';
 import { hfwOptions, memoryBoards, sentencePractice, sentenceTiles, sightWordPool } from '../../src/utils/recognitionPractice.js';
 import { SENTENCES, SIGHT_WORDS } from '../../src/data/learnGamesData.js';
 
+test('spoken hard word choices exclude both directions of ambiguous pairs', () => {
+  const pool = sightWordPool('hard');
+  for (const pair of ['site sight', 'passed past', 'wait weight', 'weather whether', 'cents sense', 'lead led']) {
+    const words = pair.split(' ');
+    for (const target of words) {
+      assert.ok(pool.includes(target), target);
+      const options = hfwOptions(target, pool, () => 0.5, pool.length);
+      assert.deepEqual(options.filter(word => words.includes(word)), [target]);
+    }
+  }
+});
+
 for (const [difficulty, level, pairs] of [['easy', 'level1', 32], ['medium', 'level2', 28], ['hard', 'level3', 24]]) {
   test(`${difficulty} memory keeps every pair exactly twice in bounded boards`, () => {
     const {boards, cards} = memoryBoards(difficulty);

@@ -64,3 +64,12 @@ test('V9 reports the observed boundary counts and keeps higher unsampled demands
   assert.match(html,/not an established working level/);
   assert.doesNotMatch(html,/Secure|Mastered|RIT score:/);
 });
+
+test('the teacher can distinguish independent task formats from support without inferred choice positions', () => {
+  const html = render([response('q1'), response('q2', {supportUsed:true, evidenceType:'supported'})]);
+  assert.match(html, /What did the child read, hear or see/);
+  assert.match(html, /Other or unrecorded task format · 1/);
+  assert.match(html, /On another day/);
+  assert.doesNotMatch(html, /Choice order/);
+  assert.doesNotMatch(render([response('q1',{supportUsed:true,evidenceType:'supported'})]), /What did the child read/);
+});

@@ -439,8 +439,9 @@ function drawBeat(ctx, state, config, w, h, now, musicalWorld, reduceMotion) {
   ctx.save();
   if (showRhythmCaption) panel(ctx, w / 2 - 68, layout.wordY - 48, 136, 22, '#f5f8ff', '#9dacc8');
   panel(ctx, layout.cueX, layout.wordY - 25, layout.cueWidth, 48, '#f5f8ff', '#9dacc8');
+  const prompt = state.soundEnabled ? (w < 420 ? 'Listen' : 'Listen and tap') : (w < 420 ? 'Tap' : 'Tap the notes');
   const title = state.wordCompleteAt !== null ? (item.unit === 'words' && w < 740 ? 'Well played' : item.say)
-    : (item.unit === 'words' ? null : phonicsTargetHint(item.word, task.attempts)) || (w < 420 ? 'Listen' : 'Listen and tap');
+    : (item.unit === 'words' ? null : phonicsTargetHint(item.word, task.attempts)) || prompt;
   if (task.picture?.complete && task.picture.naturalWidth) ctx.drawImage(task.picture, layout.cueX + 7, layout.wordY - 22, 44, 44);
   drawBeatLabel(ctx, title, w / 2 + 20, layout.wordY, Math.max(13, Math.min(clamp(w * 0.05, 30, 44), (layout.cueWidth - 62) / Math.max(1, title.length * 0.62))));
   ctx.restore();

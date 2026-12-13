@@ -38,6 +38,11 @@ function reviewedPractice(book) {
     .map(word => word.toLowerCase()).filter(word => print.has(word)))];
   return {
     practiceWords,
+    // Include only reviewed regular spellings present on reading pages. A
+    // substring match would confuse, for instance, the s in ship with /s/.
+    practiceCode: book.decodableScope.wordRecords
+      .filter(row => row.type === "regular" && print.has(row.word))
+      .map(({ word, graphemes }) => [word, graphemes]),
     afterCycle: audit.afterCycle,
     additionalPrerequisites: book.decodableScope.additionalPrerequisites || []
   };

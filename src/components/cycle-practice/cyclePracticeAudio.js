@@ -71,6 +71,8 @@ export function resolveCyclePracticeAudio(round = {}) {
     targetAudio,
     contentAudio,
     choiceAudio,
-    sequence: uniqueAudio([instructionAudio, contentAudio, ...targetAudio])
+    // A bee can be named "bee" or "buzz". Name ALL options in their
+    // displayed order for this check. Never cue the correct picture alone.
+    sequence: uniqueAudio([instructionAudio, contentAudio, ...targetAudio, ...(round.nameEveryPicture ? choiceAudio : [])])
   };
 }

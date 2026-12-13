@@ -1403,6 +1403,7 @@ test('an older pending V14 preparation resumes through its original service afte
 });
 
 for (const scenario of [
+  { name: 'V18', query: '&version=literacy-mock-v18', rpc: 'teacher_prepare_literacy_mock_session_v18', copy: 'After three independent misses on the same task at the same step' },
   { name: 'V17', query: '&version=literacy-mock-v17', rpc: 'teacher_prepare_literacy_mock_session_v17', copy: 'After two independent misses in an area' },
   { name: 'V16', query: '&version=literacy-mock-v16', rpc: 'teacher_prepare_literacy_mock_session_v16', copy: 'The test starts at Starter and adjusts gradually' },
   { name: 'V15', query: '&version=literacy-mock-v15', rpc: 'teacher_prepare_literacy_mock_session_v15', copy: 'The test starts at Starter and adjusts across areas' },
@@ -1420,7 +1421,7 @@ for (const scenario of [
 });
 
 
-for (const version of ['v14', 'v16', 'v17']) test(`${version} timed pupil chooses the same adaptive items after losing its cached reserve and reloading`, async ({page}) => {
+for (const version of ['v14', 'v16', 'v17', 'v18']) test(`${version} timed pupil chooses the same adaptive items after losing its cached reserve and reloading`, async ({page}) => {
   test.setTimeout(120000);
   const { loadLiteracyMockRuntimeBank } = await import('../../src/data/literacyMockRuntimeBank.js');
   const contentVersion = `literacy-mock-${version}`;
