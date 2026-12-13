@@ -294,3 +294,25 @@ test("WebGL denied from launch keeps the same flight, requires fresh aim and fin
   await expect(page.getByRole('dialog',{name:'Rocket Run round complete'})).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("Rocket Run cancels a held arrow on focus loss before another steering input", async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => localStorage.setItem("lp-arcade-onboarded-v1:rocket-run", "1"));
+  await page.goto("/preview/game-overlay.html?game=rocket-run&sound=0&music=0");
+  const hud = page.locator('[data-rr="hud"]');
+  const right = page.getByRole("button", { name: "Steer right", exact: true });
+  await expect(hud).toHaveAttribute("data-rocket-lane", "1");
+  await right.hover();
+  await page.mouse.down();
+  await expect(right).toHaveAttribute("data-pressed", "true");
+  await expect(hud).toHaveAttribute("data-rocket-lane", "2");
+  await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+  await expect(right).toHaveAttribute("data-pressed", "false");
+  await page.keyboard.press("ArrowLeft");
+  await expect(hud).toHaveAttribute("data-rocket-lane", "1");
+  // A lost pointer must not take the ship back to lane two on a delayed repeat.
+  await page.waitForTimeout(800);
+  await expect(hud).toHaveAttribute("data-rocket-lane", "1");
+  await page.mouse.up();
+});
