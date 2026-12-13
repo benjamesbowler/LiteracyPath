@@ -17,6 +17,15 @@ test("the complete published V18 bank separates text, spoken and pictured demand
   for (const group of orders) assert.deepEqual(group.selected, group.keys);
   t.diagnostic(JSON.stringify(tasks));
 });
+test("alphabet spelling with a spoken target separates dictation from picture-supported spelling", () => {
+  const spelling = bank.filter(q => q.format === "build_word" && q.alphabetSpelling
+    && q.modality === "recognition" && q.requiredAudioCues.some(c => c.role === "target_word"));
+  const spoken = spelling.filter(q => !q.image);
+  const pictured = spelling.filter(q => q.image);
+  assert.equal(spoken.length, 38);
+  assert.deepEqual(profile(spoken.map(row)).tasks, [{ label: "Spelling from dictation", count: spoken.length }]);
+  assert.deepEqual(profile(pictured.map(row)).tasks, [{ label: "Picture with spoken content", count: pictured.length }]);
+});
 test("position evidence requires the saved order and excludes help, repeats and unknown or mismatched answers", () => {
   const items = bank.filter(q => q.format === "choice" && q.choices.length === 4).slice(0, 8);
   const rows = items.map(q => {

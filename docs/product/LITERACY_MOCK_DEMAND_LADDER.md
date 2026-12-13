@@ -9,6 +9,12 @@ It awards no lower-step success, placement or mastery. The writing edits
 test the boundary from the other side by locating the first word of the
 second thought. The child must keep any dependent clause with its main clause.
 
+Within vocabulary band 2, the V17 and V18 selectors prefer a level 1
+comparison or picture sort before a three-pair reading match until the
+learner independently relates word meanings correctly. The offline pool
+retains a starter comparison where available. This preference breaks ties
+within the requested band and leaves the anchor and stop rules unchanged.
+
 ## Area returns in V17
 
 The V16 estimate still guides the whole sitting. Two independent misses

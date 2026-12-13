@@ -105,6 +105,8 @@ for (const edition of ['v14', 'v18']) test.describe(edition.toUpperCase() + ' sh
   const legacy = edition === 'v14';
   test.describe.configure({ mode: 'parallel' });
   for (const count of [15, 25, 40]) test(`${count} questions ${legacy ? 'resume' : 'prepare'}, recover offline and collect`, async ({ page, context }, info) => {
+    const pageErrors = [];
+    page.on('pageerror', error => pageErrors.push(error.message));
     await simulatedAudio(page, 5);
     await page.setViewportSize({ width: 1024, height: 768 });
     const fixture = `${root}?case=${encodeURIComponent(info.testId)}&version=literacy-mock-${edition}&policy=continuous-v1&device=1&warmup=1&count=${count}`;
@@ -197,6 +199,7 @@ for (const edition of ['v14', 'v18']) test.describe(edition.toUpperCase() + ' sh
       await expect.poll(async () => (await device()).run.responses.length).toBe(index + 1);
     }
     const finished = await device();
+    expect(pageErrors).toEqual([]);
     expect(finished.run.responses.slice(0, 2)).toEqual(before.run.responses);
     expect(new Set(finished.run.responses.map(answer => answer.questionId)).size).toBe(count);
     expect(finished.requests.length).toBeGreaterThan(0);

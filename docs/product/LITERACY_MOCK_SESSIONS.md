@@ -47,6 +47,23 @@ correct-option counts for each choice set size. This does not infer intent,
 alter a score or change placement. Confirm the same operation with fresh
 material on another day under the same access conditions.
 
+### Question and evidence review, 13 December 2026
+
+New mixed plans and replacement pools in V15–V18 exclude ten pictures with competing
+answers and three open dictations with more than one reasonable spelling.
+`literacyMockReviewIssue` in `src/policy/literacyItemEligibility.js` identifies
+the affected versions by their actual choices or spelling control. Reports
+retain the original answers and mark those observations unscored. The
+paper-kite story also leaves new pools because one option never happens.
+Its first-event key remains valid. The published catalogue and recorded
+answers stay intact. Older editions retain the original offline retake pools.
+
+Scored ordering tasks reshuffle a fully solved layout before display and
+narration. Print-navigation passages preserve authored line breaks at every
+screen width. Teacher reports identify the position of a selected word and
+keep different operations and response formats separate when grouping
+evidence, even when the skill and demand band match.
+
 ## Returning to an area in V17
 
 V17 sessions require a complete publication. The
@@ -384,6 +401,9 @@ HTTP 5xx navigation restores the retained app shell; it cannot replace an ongoin
 offline assessment with a gateway error page. Access denials remain visible.
 Both the cold-start shell and assessment executable include the lazy auth and
 RPC validation modules required to resume a real signed-in child while offline.
+Each assessment pack retains the pupil route and its styles even when the
+build splits them from the question screen. The book catalogue refresh waits
+until the pupil leaves the mock.
 Independent-assessment bank warmups wait until the child's assignment is known
 and stay off during a mock. Optional warmup import failures cannot reload the
 active test or show a new-version screen; independent checks still load their
@@ -750,7 +770,9 @@ but practices only mechanics required by that check that the same learner has
 not successfully used in an unscored tutorial within the last 24 hours on that
 browser session. The record is learner-scoped, expires, and clears with learner
 drafts. A fresh browser or expired record requires the relevant practice again. The examples demonstrate multiple selection,
-matching, ordering, selectable text and spelling tiles. A modeled answer and
+matching, ordering, selectable text and spelling. Current spelling examples
+use the alphabet keyboard. Older tile practice has its own readiness record.
+A modeled answer and
 a child's practice attempt teach the interaction; neither becomes assessment
 evidence. Tutorial IDs are exported as `LITERACY_MOCK_TUTORIAL_IDS` and carry
 `tutorialOnly` in canonical metadata. An optional “Practice the buttons”

@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { LITERACY_MOCK_RUNTIME_V16 as bank } from '../../src/data/generated/literacyMockRuntimeV16.generated.js';
+import { LITERACY_MOCK_CONTENT_VERSION } from '../../src/data/literacyMockSessionCore.js';
+import { loadLiteracyMockRuntimeBank } from '../../src/data/literacyMockRuntimeBank.js';
 import { LITERACY_MOCK_RUNTIME_V12 as legacy } from '../../src/data/generated/literacyMockRuntimeV12.generated.js';
 import { createWholeClassMockSession, submitWholeClassMockAnswer } from '../../src/components/teacher/wholeClassPracticeModel.js';
 import { scoreLiteracyMockResponse } from '../../src/data/literacyMockRuntimeContract.js';
@@ -38,7 +39,8 @@ for (const [pattern, count] of [['correct',15],['incorrect',25],['reversal',40]]
     const writes = [];
     page.on('request', request => { if (request.method() === 'POST' && /rpc|rest\/v1/.test(request.url())) writes.push(request.url()); });
     await page.getByRole('button', { name:'Start class test', exact:true }).click();
-    let session = createWholeClassMockSession(bank.filter(item=>item.mediaReady), { sessionId, itemCount:count, routingPolicy:LITERACY_MOCK_CONTINUOUS_ROUTING });
+    const bank = await loadLiteracyMockRuntimeBank({ contentVersion:LITERACY_MOCK_CONTENT_VERSION, mixed:true });
+    let session = createWholeClassMockSession(bank, { sessionId, itemCount:count, routingPolicy:LITERACY_MOCK_CONTINUOUS_ROUTING });
     const history = [];
     while (session.run.responses.length < session.rounds.length) {
       const index = session.run.responses.length;

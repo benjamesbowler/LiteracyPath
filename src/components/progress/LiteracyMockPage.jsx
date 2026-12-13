@@ -9,7 +9,7 @@ import { LiteracyMockQuestion } from './LiteracyMockQuestion.jsx';
 import { buildLiteracyExposureIndex, canonicalLiteracyIdentity, getLiteracyExposure, readLiteracyExposures, recordLiteracyExposures } from '../../utils/literacyEvidence.js';
 import { useMockAudio } from '../../hooks/useMockAudio.js';
 import { MOCK_RUNTIME_INSTRUCTION_AUDIO } from '../../data/generated/literacyMockRuntimeAudio.generated.js';
-import { readLiteracyMockReadiness, recordLiteracyMockReadiness, selectLiteracyMockTutorials } from '../../utils/literacyMockReadiness.js';
+import { mockControlExample, mockControlType, readLiteracyMockReadiness, recordLiteracyMockReadiness, selectLiteracyMockTutorials } from '../../utils/literacyMockReadiness.js';
 import { LITERACY_MOCK_EVIDENCE_VERSIONS, LITERACY_MOCK_CONTINUOUS_ROUTING } from '../../policy/literacyMockVersions.js';
 import { literacyItemQualityIssue } from '../../policy/literacyItemEligibility.js';
 import { mockRunExtends, latestMockSettings, mockOutboxKey, readMockOutbox, pruneReceivedMockOutboxes, createMockOutbox, writeMockOutbox, appendMockOutbox, prepareMockDelivery, acknowledgeMockOutbox } from '../../utils/literacyMockOutbox.js';
@@ -81,7 +81,8 @@ function OwnedLiteracyMockPage({ studentId, studentName, token, focusSession, cl
   const [serverExposures, setServerExposures] = useState([]);
   const [controlReadiness] = useState(() => readLiteracyMockReadiness(studentId));
   const [tutorialMessage, setTutorialMessage] = useState('');
-  const [reminderId, setReminderId] = useState(null);
+  const [reminderFor, setReminderFor] = useState(null);
+  const [tutorialAttempt, setTutorialAttempt] = useState(0);
   const adaptRef = useRef(null);
   const [now, setNow] = useState(() => Date.now());
   const owner = useRef({ active: true, writing: false, pending: readPending(storageKey, studentId), run: cached?.run || null, mock: cached?.mock || null, bank: null, clockOffset: 0, exposures: new Map() });
@@ -455,9 +456,16 @@ function OwnedLiteracyMockPage({ studentId, studentName, token, focusSession, cl
   const finished = mock?.state === 'completed' || run?.status === 'completed';
   const itemIndex = run?.responses?.length || 0;
   const item = bank?.find(candidate => candidate.id === run?.plan?.itemIds?.[itemIndex]);
-  const allTutorials = bank ? Object.values(literacyMockTutorialIdsForVersion(contentVersion)).map(id => bank.find(candidate => candidate.id === id)).filter(Boolean) : [];
-  const tutorials = bank ? selectLiteracyMockTutorials(bank, literacyMockTutorialIdsForVersion(contentVersion), mock, controlReadiness) : [];
-  const reminder = reminderId && allTutorials.find(value => value.id === reminderId);
+  const planKind = mock?.plan_kind;
+  const candidates = mock?.candidate_item_ids;
+  const tutorials = useMemo(() => bank
+    ? selectLiteracyMockTutorials(bank, literacyMockTutorialIdsForVersion(contentVersion),
+      { plan_kind: planKind, candidate_item_ids: candidates }, controlReadiness)
+    : [], [bank, contentVersion, planKind, candidates, controlReadiness]);
+  const example = useMemo(() => item && mockControlExample(
+    publishedItems.get(literacyMockTutorialIdsForVersion(contentVersion)[item.format]), item
+  ), [item, publishedItems, contentVersion]);
+  const reminder = item && reminderFor === item.id && example;
   const tutorial = reminder || (soundChecked && !run && !ready ? tutorials[tutorialIndex] : null);
   const mediaTarget = tutorial || item;
   const currentMediaPaths = useMemo(() => mediaTarget ? mockOfflineMediaPaths([mediaTarget]) : [], [mediaTarget]);
@@ -522,11 +530,11 @@ function OwnedLiteracyMockPage({ studentId, studentName, token, focusSession, cl
   },[offlineMedia,availableBank,finished,skippedMediaPaths]);
   async function finishTutorial(response) {
     if (response.responseStatus !== 'answered') { setTutorialMessage('Ask your teacher to check the sound and pictures, then try again.'); return; }
-    if (!scoreLiteracyMockResponse(tutorial, response.selected)) { setTutorialMessage('Look at the example above, then try the buttons again.'); return; }
-    recordLiteracyMockReadiness(studentId, tutorial.format);
+    if (!scoreLiteracyMockResponse(tutorial, response.selected)) { setTutorialMessage('Look at the example, then try the buttons again.'); return; }
+    recordLiteracyMockReadiness(studentId, mockControlType(tutorial));
     try { removeAssessmentDraft(`lp-mock-selection:warmup:${sessionId}:${studentId}:${tutorial.id}`); } catch { /* unscored practice only */ }
     setTutorialMessage('');
-    if (reminder) { setReminderId(null); return; }
+    if (reminder) { setReminderFor(null); return; }
     if (tutorialIndex + 1 === tutorials.length) await register();
     else setTutorialIndex(value => value + 1);
   }
@@ -536,6 +544,15 @@ function OwnedLiteracyMockPage({ studentId, studentName, token, focusSession, cl
     questionPreparation.current = makeMediaPreparation(mediaTarget?.id);
     setConfirmedMediaFailure(null);
     setNow(Date.now());
+  }
+  function retryTutorial() {
+    setTutorialMessage('');
+    setTutorialAttempt(value => value + 1);
+    retryCurrentMedia();
+  }
+  function closeReminder() {
+    setTutorialMessage('');
+    setReminderFor(null);
   }
   function replaceUnavailableQuestion() {
     if (!skipUnavailableMedia || stopped || busy || error || run.helpRequests?.some(row => row.questionId === item.id && row.status === 'pending')) return;
@@ -582,8 +599,13 @@ function OwnedLiteracyMockPage({ studentId, studentName, token, focusSession, cl
     <div className="literacy-mock-canvas">
       <LiteracyMockHeader/>
       {error && !contentReviewBlocked && <div className="literacy-mock-error" role="alert">{error}{!pending && <button type="button" onClick={retryRejected}>Try again</button>}</div>}
-      {stateContent ? <div className="literacy-mock-state">{stateContent}</div> : tutorial ? <LiteracyMockQuestion key={tutorial.id} item={tutorial} seed={`warmup:${sessionId}:${studentId}`} index={Math.max(0, tutorials.indexOf(tutorial))} total={reminder ? null : tutorials.length} studentName={studentName} studentId={studentId} resolveMedia={offlineMedia?.resolve} includeLayoutInstruction={includeLayoutInstruction} disabled={busy} demonstration demonstrationMessage={tutorialMessage} onSubmit={finishTutorial}/>
-        : <LiteracyMockQuestion key={item.id} item={item} seed={run.plan.seed} index={itemIndex} total={run.plan.itemIds.length} studentName={studentName} studentId={studentId} resolveMedia={offlineMedia?.resolve} includeLayoutInstruction={includeLayoutInstruction} disabled={stopped || busy || Boolean(error)} exposure={run.presentations?.find(value => value.questionId === item.id) || getLiteracyExposure(item, buildLiteracyExposureIndex({ exposures: [...serverExposures, ...readLiteracyExposures(studentId)] }))} onPresented={() => { recordEvent(item, 'presented'); recordLiteracyExposures(studentId, [item]); }} onHelpRequest={mock?.capabilities?.supportResolution ? event => recordEvent(item, event) : undefined} helpRequest={run.helpRequests?.find(value => value.questionId === item.id)} helpPending={busy} blockPendingHelp={Boolean(mock?.capabilities?.offlineDelivery)} legacyHelpEnabled={!LITERACY_MOCK_EVIDENCE_VERSIONS.includes(contentVersion)} onMechanicReminder={allTutorials.some(value => value.format === item.format) ? () => { setTutorialMessage(''); setReminderId(allTutorials.find(value => value.format === item.format).id); } : undefined} onSubmit={submit}/>}
+      {stateContent ? <div className="literacy-mock-state">{stateContent}
+        {reminder && !currentMediaReady && !stopped && <button type="button" onClick={closeReminder}>Back to my question</button>}
+      </div> : tutorial ? <LiteracyMockQuestion key={`${tutorial.id}:${tutorialAttempt}`} item={tutorial} seed={`warmup:${sessionId}:${studentId}`}
+        index={reminder ? 0 : tutorialIndex} total={reminder ? null : tutorials.length} studentName={studentName} studentId={studentId}
+        resolveMedia={offlineMedia?.resolve} includeLayoutInstruction={includeLayoutInstruction} disabled={busy} demonstration
+        demonstrationMessage={tutorialMessage} onRetryExample={retryTutorial} onCloseExample={reminder ? closeReminder : undefined} onSubmit={finishTutorial}/>
+        : <LiteracyMockQuestion key={item.id} item={item} seed={run.plan.seed} index={itemIndex} total={run.plan.itemIds.length} studentName={studentName} studentId={studentId} resolveMedia={offlineMedia?.resolve} includeLayoutInstruction={includeLayoutInstruction} disabled={stopped || busy || Boolean(error)} exposure={run.presentations?.find(value => value.questionId === item.id) || getLiteracyExposure(item, buildLiteracyExposureIndex({ exposures: [...serverExposures, ...readLiteracyExposures(studentId)] }))} onPresented={() => { recordEvent(item, 'presented'); recordLiteracyExposures(studentId, [item]); }} onHelpRequest={mock?.capabilities?.supportResolution ? event => recordEvent(item, event) : undefined} helpRequest={run.helpRequests?.find(value => value.questionId === item.id)} helpPending={busy} blockPendingHelp={Boolean(mock?.capabilities?.offlineDelivery)} legacyHelpEnabled={!LITERACY_MOCK_EVIDENCE_VERSIONS.includes(contentVersion)} onMechanicReminder={example ? () => { setTutorialMessage(''); setReminderFor(item.id); } : undefined} onSubmit={submit}/>}
     </div>
   </main>;
 }

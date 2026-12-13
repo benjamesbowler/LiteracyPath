@@ -382,7 +382,10 @@ export function questOfflinePlugin({ includeQuestPreview = false, buildVariant =
       const homeEntries = chunks.filter(chunk => Object.keys(chunk.modules || {})
         .some(id => /\/(AppSurface|StudentHomePage|StudentGlassShell)\.jsx$/.test(id)))
         .map(chunk => chunk.fileName);
-      const moduleRoots=pattern=>chunks.filter(chunk=>Object.keys(chunk.modules || {}).some(id=>pattern.test(id))).map(chunk=>chunk.fileName);
+      // Dynamic imports can resolve to a re-export chunk with no modules of
+      // its own. Retain that entry point as well as the implementation.
+      const moduleRoots = pattern => chunks.filter(chunk => pattern.test(chunk.facadeModuleId || "")
+        || Object.keys(chunk.modules || {}).some(id => pattern.test(id))).map(chunk => chunk.fileName);
       // The validated client loads these lazily. They are still required when
       // resuming a real signed-in child after an offline navigation.
       const boundaryRoots=moduleRoots(/\/src\/data\/boundaries\/(?:client|auth)\.js$/);
@@ -395,11 +398,17 @@ export function questOfflinePlugin({ includeQuestPreview = false, buildVariant =
       const questAssets = [...questExecutableClosure, ...chunkStyles(questExecutableClosure)]
         .map(fileName => `/${fileName}`).sort();
       questExecutable.assets = questAssets;
-      const mockRoots=moduleRoots(/\/LiteracyMockPage\.jsx$/);
+      // The shell opens ProgressCheckPage on a cold reload. Its route and
+      // styles can be split from the question component into separate files.
+      const mockRoots=moduleRoots(/\/(?:ProgressCheckPage|LiteracyMockPage)\.jsx$/);
+      // The spelling keyboard and reference letters use Andika. Its font
+      // declarations live in the shared app CSS, outside the lazy route.
+      const letterFonts = assessmentFonts(bundle, chunkStyles(selectedChunks))
+        .filter(path => /\/andika-latin-(400|700)-normal/.test(path));
       const mockPack=extra=>{
         const closure=collectChunkClosure(bundle,[...mockRoots,...boundaryRoots,...extra]);
         const styles=chunkStyles(closure);
-        return [...closure,...styles,...assessmentFonts(bundle,styles)].map(fileName=>`/${fileName}`).sort();
+        return [...new Set([...closure,...styles,...assessmentFonts(bundle,styles),...letterFonts])].map(fileName=>`/${fileName}`).sort();
       };
       const mockVersionNumber=version=>Number(version.replace('literacy-mock-v',''));
       const mockRuntimeRoots=version=>moduleRoots(new RegExp(`/literacyMockRuntimeV${mockVersionNumber(version)}\\.generated\\.js$`));

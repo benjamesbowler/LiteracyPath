@@ -16,7 +16,10 @@ function responseTask(row) {
     || (q.passage && q.displayPassageDuringResponse === true && mode === "listening");
   const heard = mode === "listening" || access === "audio_only" || mode === "audio"
     || q.evidenceModality?.includes("audio") || cues.some(c => c.role === "passage");
-  if (mode === "dictation") return "Spelling from dictation";
+  // Some alphabet tasks store "recognition" even though the target is only heard.
+  const spokenSpelling = q.format === "build_word" && q.alphabetSpelling && !pictured
+    && cues.some(c => c.role === "target_word");
+  if (mode === "dictation" || spokenSpelling) return "Spelling from dictation";
   if (pictured) return heard || named || mixed ? "Picture with spoken content" : "Picture with print or another cue";
   if (mixed || q.evidenceModality === "audio+print") return "Print with spoken content";
   if (heard) return "Listening without pictures";
