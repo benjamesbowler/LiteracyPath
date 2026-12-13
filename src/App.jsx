@@ -2589,10 +2589,9 @@ export default function App() {
         { header: "Note", key: "note", width: 72 }
       ];
       observationRows.forEach(observation => {
-        const record = guidedReadingRecords[observation.bookId] || {};
         if (String(observation.wholeBookNote || "").trim()) {
           notesSheet.addRow({
-            date: formatReportDate(record.lastReadAt || observation.completedAt),
+            date: formatReportDate(observation.wholeBookNoteDate),
             title: observation.title,
             level: getPublicBookMetadata(observation.bookId).levelLabel,
             location: "Whole book",
@@ -2600,7 +2599,7 @@ export default function App() {
           });
         }
         observation.pageNotes.forEach(pageNote => notesSheet.addRow({
-          date: formatReportDate(record.pages?.[Math.max(0, Number(pageNote.page) - 1)]?.updatedAt || record.lastReadAt || observation.completedAt),
+          date: formatReportDate(pageNote.date),
           title: observation.title,
           level: getPublicBookMetadata(observation.bookId).levelLabel,
           location: `Page ${pageNote.page}`,

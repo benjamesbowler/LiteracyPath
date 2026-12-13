@@ -196,6 +196,19 @@ test("teacher can open, progress and close class session dialogs on touch", asyn
   expect(errors).toEqual([]);
 });
 
+test("homepage buttons start with their visible action and open the named sign-in", async ({ page }) => {
+  for (const [action, destination, heading] of [
+    ["Start playing", "Children: Little Literacy Guides", "Enter your class code"],
+    ["Open Teacher Tools", "Teachers: Literacy Guide Teacher Tools", "Teacher sign-in"]
+  ]) {
+    await page.goto("/");
+    const button = page.getByRole("button", { name: `${action} ${destination}`, exact: true });
+    await expect(button.getByText(action, { exact: true })).toBeVisible();
+    await button.tap();
+    await expect(page.getByRole("heading", { name: heading, exact: true })).toBeVisible();
+  }
+});
+
 test("the homepage selects and decodes smaller illustrations on a Retina iPad", async ({ page }) => {
   await page.goto("/");
   for (const selector of [
@@ -213,4 +226,58 @@ test("the homepage selects and decodes smaller illustrations on a Retina iPad", 
       expect(new URL(currentSrc).pathname).toMatch(/\.webp$/);
     }
   }
+});
+
+test("teacher page notes keep pages 2 and 6, their dates and unmarked accuracy after reopening", async ({ page }) => {
+  const dates = ["2026-12-02T01:20:00.000Z", "2026-12-06T08:15:00.000Z"];
+  await page.clock.setFixedTime(new Date(dates[0]));
+  await page.goto("/preview/guided-reading-preview.html?mode=teacher&book=gr-a-26&saved-teacher");
+  const progress = page.getByRole("status", { name: "Reading progress" });
+  const layout = page.locator(".guided-page-layout");
+  const note = layout.locator(".guided-note-drawer textarea");
+  const openNote = () => layout.locator(".guided-note-drawer summary").tap();
+  for (let number = 1; number <= 6; number++) {
+    await expect(progress).toHaveText(`Page ${number} of 6`);
+    // The progress counter changes before the previous page has faded out.
+    await expect(layout).toHaveAttribute("data-page-number", String(number));
+    if (number === 2) {
+      await openNote();
+      await note.fill("Reread for fluency");
+    }
+    if (number === 6) {
+      await page.clock.setFixedTime(new Date(dates[1]));
+      await openNote();
+      await note.fill("Retold the ending");
+    } else {
+      await page.getByRole("button", { name: "Next page", exact: true }).tap();
+    }
+  }
+  const saved = () => page.evaluate(() => window.__guidedReadingPreviewRecords?.["gr-a-26"]?.pages);
+  await expect.poll(async () => Object.keys(await saved() || {})).toEqual(["1", "5"]);
+  await page.clock.setFixedTime(new Date("2026-12-07T01:30:00.000Z"));
+  await page.reload();
+  await expect(progress).toHaveText("Page 6 of 6");
+  await expect(layout).toHaveAttribute("data-page-number", "6");
+  await openNote();
+  await expect(note).toHaveValue("Retold the ending");
+  const pages = await saved();
+  expect(pages[1]).toMatchObject({ note: "Reread for fluency", noteUpdatedAt: dates[0] });
+  expect(pages[5]).toMatchObject({ note: "Retold the ending", noteUpdatedAt: dates[1] });
+  await expect(page.locator(".guided-mini-summary")).toContainText("Accuracy: Not marked");
+  await page.getByRole("button", { name: "Finish book", exact: true }).tap();
+  const summary = page.locator(".guided-reading-summary");
+  await expect(summary.locator(".checkpoint-result-grid")).toContainText("Not marked");
+  await expect(summary.locator(".checkpoint-detail-grid p").filter({ hasText: /^Page / })).toHaveText([
+    "Page 2: Reread for fluency", "Page 6: Retold the ending"
+  ]);
+
+  await page.getByRole("button", { name: "Continue marking" }).tap();
+  await page.getByRole("button", { name: "Marking mode" }).tap();
+  await page.getByRole("button", { name: /^Mark .+, unmarked$/ }).first().tap();
+  await page.getByRole("button", { name: "Needs support", exact: true }).tap();
+  await expect(page.locator(".guided-mini-summary")).toContainText("Accuracy: 0%");
+  expect((await saved())[5]).toMatchObject({
+    noteUpdatedAt: dates[1],
+    updatedAt: "2026-12-07T01:30:00.000Z"
+  });
 });
