@@ -1,3 +1,4 @@
+import { CampaignStageContext } from './campaignStageContext.js';
 import { ArrowFatUp, Butterfly, MapTrifold, MusicNotes, Path, Pause, SpeakerHigh, SneakerMove } from '@phosphor-icons/react';
 import { campaignActionSound, campaignPlayfieldLandscape } from './campaignPlayfield.js';
 import { withRepairedImageVersion } from '../../../utils/repairedImageVersion.js';
@@ -94,6 +95,7 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
     reduced: accessibilitySettings.reducedMotion === true || progress?.campaign?.presentationSettings?.reduced === true,
     low: accessibilitySettings.simplifiedScene === true || progress?.campaign?.presentationSettings?.low === true }));
   const [sceneReady, setSceneReady] = useState(false);
+  const mountStage = useCallback((...args) => world.current?.mountStage(...args), []);
   const [sceneError, setSceneError] = useState('');
   const [sceneRevision, setSceneRevision] = useState(0);
   const walkRequest = useRef(null);
@@ -491,6 +493,7 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
     : (nearbyMission || focusedMission)?.title || stage.problem;
   const song = sceneReady && snapshot.song;
   const fullSong = song && song.count === song.total;
+  const duetLine = song?.pairs === 4 ? 'Duet complete!' : song?.pairs ? 'Duet · '+song.pairs+' of 4' : 'Jump together!';
   const trailLine = snapshot.trail && (snapshot.trail.complete ? 'Trail complete' : `Trail markers ${snapshot.trail.index} of ${snapshot.trail.total}`);
   const fieldMessage = (!saveState.ok && statusLine) || sceneError || (!sceneReady ? 'Opening the landscape…' : snapshot.worldInteraction?.prompt
     || (snapshot.carrying ? `Carrying ${snapshot.carrying.title}. Bring it to the entrance.` : null));
@@ -537,7 +540,7 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
         </div>
         <div className="rc-objective-goal">
           <img src={withRepairedImageVersion(objectiveResident?.sprite)} alt={objectiveResident?.name || ''} />
-          <p data-child-instruction="">{objectiveLine}</p>
+          <p data-child-instruction="">{objectiveLine}{!travel && Boolean(song?.pairs) && <small className="rc-duet">{duetLine}</small>}</p>
           {(!stageRepaired || focusedMission) && <button className="rc-listen" aria-label="Hear the current Pal's problem" onClick={hearProblem}><SpeakerHigh weight="fill" aria-hidden="true" />Listen</button>}
         </div>
         {(canWalkToPal || nextPlaceOpen) && <div className="rc-objective-actions">
@@ -553,16 +556,13 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
         const item = getCampaignMission(marker.missionId);
         const resident = CAST[item.residentId];
         const mainGoal = item.id === focusedMission?.id;
-        const separateObject = !mainGoal && item.residentId === focusedMission?.residentId && objectImage(marker.objectKind);
-        return <button key={marker.missionId} className="rc-world-marker" data-goal={mainGoal} style={{ left: marker.x, top: marker.y }} aria-label={`Walk to ${resident.name}: ${item.title}`} onClick={() => world.current?.walkToMission(marker.missionId)}>
-          <NavigationArt src={separateObject || resident.sprite} />
-        </button>;
+        return <button key={marker.missionId} className="rc-world-marker" data-goal={mainGoal} data-displaced={marker.displaced} style={{ left: marker.x, top: marker.y }} aria-label={`Walk to ${resident.name}: ${item.title}`} onClick={() => world.current?.walkToMission(marker.missionId)} />;
       })}
-      {sceneReady && !paused && snapshot.visibleDiscoveries?.map(target => <button key={target.id} className="rc-world-marker rc-discovery-marker" data-discovery-id={target.id} style={{ left: target.x, top: target.y }} aria-label={`Walk to explore: ${target.label}`} onClick={() => world.current?.walkToDiscovery(target.id)}><NavigationArt src={objectImage(target.objectKind)} /><span>Explore</span></button>)}
+      {sceneReady && !paused && snapshot.visibleDiscoveries?.map(target => <button key={target.id} className="rc-world-marker rc-discovery-marker" data-discovery-id={target.id} style={{ left: target.x, top: target.y }} aria-label={`Walk to explore: ${target.label}`} onClick={() => world.current?.walkToDiscovery(target.id)} />)}
       <footer className="rc-explore-footer">
         {travel ? <p className="rc-route-status" data-arrived={travel.arrived ? 'true' : 'false'} role="status">
           <NavigationArt src={travelResident?.sprite || (travel.objectKind ? objectImage(travel.objectKind) : CAST.bouncy.sprite)} />
-          <span>{travelLabel}</span>
+          <span>{travelLabel}{travel.arrived && travelResident && travelMission.residentId !== 'bouncy' && <small className="rc-duet">{duetLine}</small>}</span>
           {!travel.arrived && <button aria-label="Stop walking" onClick={() => world.current?.stopTravel()}>×</button>}
         </p> : fieldMessage ? <p className="rc-field-message" role="status">{fieldMessage}</p> : null}
         <div className="rc-movement" role="group" aria-label="Move Bouncy">{MOVE_BUTTONS.map(([x,z,label]) => <button key={label} data-direction={label.toLowerCase()} aria-label={`Move ${label.toLowerCase()}`} onPointerDown={event => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); motorPointers.current.set(event.pointerId, [x, z]); moveMotor(true); }} onPointerUp={releaseMotorPointer} onPointerCancel={releaseMotorPointer} onLostPointerCapture={releaseMotorPointer} onClick={event => { if (event.detail === 0) world.current?.move(x, z, { tapStep: true, tapOnly: true }); }}><ArrowFatUp weight="fill" aria-hidden="true" /></button>)}</div>
@@ -576,7 +576,7 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
         <p className="rc-key-hint"><kbd>↑↓←→</kbd> Move <kbd>Space</kbd> Jump</p>
       </footer>
     </>}
-    {mode === 'activity' && beat && <section className="rc-activity" aria-label={mission.title}>{checkpoint.beatState.learningRecovery ? <LearningPracticeTask key={checkpoint.beatState.learningRecovery.id}
+    {mode === 'activity' && beat && <section className="rc-activity" aria-label={mission.title}><CampaignStageContext.Provider value={sceneReady ? mountStage : null}>{checkpoint.beatState.learningRecovery ? <LearningPracticeTask key={checkpoint.beatState.learningRecovery.id}
       id={checkpoint.beatState.learningRecovery.id} instrument="sound_seekers_campaign" question={checkpoint.beatState.learningRecovery.question}
       expected={checkpoint.beatState.learningRecovery.expected} transfer={checkpoint.beatState.learningRecovery.transfer} checkpoint={checkpoint.beatState.learningRecovery.task}
       onCheckpoint={task => save(saveCampaignLearningTask(progressRef.current, task, Date.now()))}
@@ -598,7 +598,7 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
         const beat = question.authoredBeat, choices = beat.view.choices || beat.view.options || beat.view.bins || [];
         const choice = choices.find(option => option.id === expected), descriptor = choice && campaignSceneDescriptor(beat, choice);
         return descriptor ? <div className="rounded-worked-scene"><CampaignPropArt descriptor={descriptor} delivered /><span>{descriptor.label}</span></div> : null;
-      }} /> : <CampaignActivity beat={publicBeat(displayHold?.beat || beat)} state={displayHold?.state || checkpoint.beatState} missionStep={{ index: checkpoint.beatIndex, total: checkpoint.challenges.length }} teachingTarget={teachingTarget} residentId={mission.residentId} onAction={dispatch} onReplay={replay} onOptionAudio={playSources} onPictureShown={() => dispatch({ type: 'PICTURE_CUE_SHOWN' })} pictureCue={(displayHold?.state || checkpoint.beatState).modelShown ? soundPictureCue(displayHold?.beat || beat) : null} supportText={supportText} feedback={feedback} speaking={speaking} reducedMotion={settings.reduced} paused={paused} />}<p className="rc-audio-error" role="status">{audioError}</p>{!saveState.ok && <div role="alert"><p>{statusLine}</p><button onClick={() => save(progressRef.current)}>Try saving again</button></div>}</section>}
+      }} /> : <CampaignActivity beat={publicBeat(displayHold?.beat || beat)} state={displayHold?.state || checkpoint.beatState} missionStep={{ index: checkpoint.beatIndex, total: checkpoint.challenges.length }} teachingTarget={teachingTarget} residentId={mission.residentId} onAction={dispatch} onReplay={replay} onOptionAudio={playSources} onPictureShown={() => dispatch({ type: 'PICTURE_CUE_SHOWN' })} pictureCue={(displayHold?.state || checkpoint.beatState).modelShown ? soundPictureCue(displayHold?.beat || beat) : null} supportText={supportText} feedback={feedback} speaking={speaking} reducedMotion={settings.reduced} paused={paused} />}</CampaignStageContext.Provider><p className="rc-audio-error" role="status">{audioError}</p>{!saveState.ok && <div role="alert"><p>{statusLine}</p><button onClick={() => save(progressRef.current)}>Try saving again</button></div>}</section>}
     {sceneError && mode !== 'activity' && <button className="rc-retry-scene" onClick={() => setSceneRevision(value => value + 1)}>Try landscape again</button>}
     {modal === 'pause' && <Modal title="Paused" onClose={() => setModal(null)}><button className="rc-primary" onClick={() => setModal(null)}>Keep playing</button><button onClick={() => setModal('places')}>Choose a place or play again</button><button aria-pressed={!settings.muted} onClick={() => updateSettings({ muted: !settings.muted })}>Voice and sounds: {settings.muted ? 'off' : 'on'}</button><button aria-pressed={settings.reduced} onClick={() => updateSettings({ reduced: !settings.reduced })}>Gentle movement: {settings.reduced ? 'on' : 'off'}</button><button aria-pressed={settings.low} onClick={() => updateSettings({ low: !settings.low })}>Simple landscape: {settings.low ? 'on' : 'off'}</button><p>{statusLine}</p><button onClick={exit}>Leave for Home</button></Modal>}
     {modal === 'places' && <Modal title="Places" onClose={() => setModal(null)}>
@@ -612,6 +612,7 @@ export default function RoundedCampaign({ progressScopeKey, isSoundEnabled, ephe
       {mode !== 'activity' && song && <details className="rc-journey">
         <summary>Music notes · {song.count} of {song.total}</summary>
         <p>Jump onto the three stones and find five notes along the paths. Tap a note to go to it, or press N for help. Find them all for a butterfly friend.</p>
+        <p>Tap Bouncy or press Jump. Tap again on the way up to spin. Jump next to a Pal and listen for a reply. Four jumps play a duet!</p>
       </details>}
       {replayMissions.length > 0 && <details className="rc-journey"><summary>Play here again</summary>{missionChoices(replayMissions, true)}</details>}
       {nextStage && isCampaignStageUnlocked(progress, nextStage.id, ROUND_CAMPAIGN) && <button className="rc-primary" onClick={() => visitPlace(nextStage)}>Explore {nextStage.name}</button>}

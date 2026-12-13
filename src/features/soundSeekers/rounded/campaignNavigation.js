@@ -37,10 +37,10 @@ export function campaignHelpMissionId(snapshot) {
   return snapshot.nearMissionId;
 }
 
-// Mission portraits are navigation buttons. Keep their tap targets in the scene
-// beside occluding controls while preserving the projected world destination.
+// If the HUD covers a beacon, keep a keyboard focus stop near the HUD.
+// Pointer taps outside the physical target must still reach the world.
 export function campaignMissionMarkerPositions(missions, bounds, blocked) {
-  const padding = 38; // up to a 68px portrait plus clearance for its focus ring
+  const padding = 38; // up to a 68px button plus clearance for its focus ring
   const occupied = blocked.filter(box => box.right > box.left && box.bottom > box.top);
   const result = [];
   for (const marker of missions.filter(item => item.visible)) {
@@ -66,13 +66,14 @@ export function campaignMissionMarkerPositions(missions, bounds, blocked) {
       }
     }
     if (!best) continue; // Places still lists the mission on a crowded screen.
-    result.push({ ...marker, ...best });
+    const displaced = Math.hypot(marker.x - best.x, marker.y - best.y) > 26;
+    result.push(displaced ? { ...marker, ...best, displaced } : { ...marker, ...best });
     occupied.push({ left: best.x - padding, right: best.x + padding, top: best.y - padding, bottom: best.y + padding });
   }
   return result;
 }
 
-// Optional objects yield space to mission portraits and actual HUD rectangles.
+// Optional objects yield space to mission targets and actual HUD rectangles.
 // Returning the original coordinates prevents a cue from pointing at another prop.
 export function campaignUnobscuredDiscoveries(discoveries, missions, bounds, blocked = []) {
   const kept = [];

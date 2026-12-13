@@ -48,6 +48,8 @@ test('mission taps stay clear of the header, objective and each other on an iPad
   const boxes = [{ left: 0, top: 0, right: 1080, bottom: 90 }, { left: 20, top: 104, right: 360, bottom: 315 }];
   const result = campaignMissionMarkerPositions(markers, {width:1080,height:810}, boxes);
   assert.deepEqual(result.map(marker => marker.missionId), ['in-header', 'in-panel', 'clear']);
+  assert.equal(result[0].displaced, true);
+  assert.equal(result[1].displaced, true);
   assert.deepEqual(result[2], markers[2]);
   for (const marker of result) {
     for (const box of boxes) assert.ok(marker.x+34 <= box.left || marker.x-34 >= box.right || marker.y+34 <= box.top || marker.y-34 >= box.bottom);
