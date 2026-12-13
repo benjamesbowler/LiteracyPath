@@ -1,8 +1,33 @@
 import { test, expect } from '@playwright/test';
+import { sightWordPool } from '../../src/utils/recognitionPractice.js';
 import { phonicsPictureClue } from '../../src/utils/phonicsPicturePrompts.js';
 import { buildBurrowMissions } from '../../src/utils/burrowBuildersRules.js';
 import { grammarGrindLadder } from '../../src/utils/grammarGrindLevels.js';
 import { getChildWordAsset } from '../../src/data/childAssets.js';
+
+test('Pop restores an old homophone board as supported print matching without moving balloons', async ({ page }) => {
+  const key = 'literacy-guide-phonics-play:fullscreen-overlay-preview:target:hard';
+  const pool = sightWordPool('hard');
+  const options = ['sight', 'weight', 'passed', 'wait', 'site', 'past'];
+  await page.addInitScript(({ key, pool, options }) => {
+    localStorage.setItem('literacy-guide-learn-games:fullscreen-overlay-preview', JSON.stringify({
+      games: { 'pop-the-word': { checkpoints: { hard: { level: 0, totalLevels: 24, sessionSeed: 8 } } } }
+    }));
+    localStorage.setItem(key, JSON.stringify({
+      v: 1, round: 0, score: 0, correct: 0,
+      gameState: { words: ['wait', ...pool.filter(word => word !== 'wait').slice(0, 23)], pool, sessionSeed: 8, rerollKey: 0 },
+      stage: { round: 0, data: { options, still: true } }
+    }));
+  }, { key, pool, options });
+  await page.goto('/preview/game-overlay.html?game=pop-the-word&difficulty=hard&sound=1&music=0');
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Hear target', exact: true })).toBeEnabled();
+  await expect(page.locator('.pr-objective strong')).toHaveText('Match wait');
+  expect(await page.locator('.pr-word-balloon').evaluateAll(items => items.map(item => item.dataset.word))).toEqual(options);
+  await page.getByRole('button', { name: 'Pop wait', exact: true }).click();
+  await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key)).evidence?.firstResponses?.[0]?.supportUsed, key))
+    .toContain('printed_target');
+});
 
 const snapshot = page => page.evaluate(() => window.__arcadePreviewSnapshot?.());
 const games = ['letter-leap', 'word-bridge', 'grammar-grind', 'tower-tumble', 'burrow-builders', 'sound-safari'];

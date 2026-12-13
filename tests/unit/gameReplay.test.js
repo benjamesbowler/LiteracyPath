@@ -18,6 +18,7 @@ import { buildCvcWorkshopRounds, cvcWorkshopRoundCount } from "../../src/utils/b
 import { buildAdventureRoundSet } from "../../src/utils/adventureRounds.js";
 import { buildPhonicsBlendMissions, buildPhonicsGardenRounds, buildWorkshopTiles } from "../../src/components/learn/games/games/phonicsBuildingRounds.js";
 import { buildFactoryOuting, buildRecordedHopOuting } from "../../src/components/learn/games/games/sentenceWorkshopModel.js";
+import { workshopVisits } from "../../src/components/learn/games/games/valleyPractice.js";
 import { authenticRepairOptions } from "../../src/components/learn/games/games/sentencePhrasing.js";
 import { sharesSound } from "../../src/utils/questRounds.js";
 import { memoryBoards, sightWordPool } from "../../src/utils/recognitionPractice.js";
@@ -38,7 +39,7 @@ function withRandom(seed, build) {
 // Every current catalogue game maps to its real content generator. This checks
 // learning words/options, not decorative particles or a changing run counter.
 const GENERATORS = {
-  "cvc-word-builder": (d, seed) => buildCvcWorkshopRounds(d, cvcWorkshopRoundCount(d), gameRandom(seed)),
+  "cvc-word-builder": (d, seed) => workshopVisits(buildCvcWorkshopRounds(d, cvcWorkshopRoundCount(d), gameRandom(`${seed}:0`))),
   "sight-word-memory": (d, seed) => memoryBoards(d, gameRandom(seed)),
   "blend-and-build": (d, seed) => buildPhonicsBlendMissions(d, gameRandom(seed)),
   "pop-the-word": (d, seed) => replayShuffle(sightWordPool(d), seed).slice(0, { easy: 16, medium: 20, hard: 24 }[d]),
@@ -119,7 +120,7 @@ test("CVC outings are longer, unique within a run, and leave new pictured words 
     const seen = new Set();
     const orders = new Set();
     for (let seed = 1; seed <= 12; seed++) {
-      const rounds = buildCvcWorkshopRounds(difficulty, count, gameRandom(seed));
+      const rounds = workshopVisits(buildCvcWorkshopRounds(difficulty, count, gameRandom(`${seed}:0`)));
       assert.equal(rounds.length, count);
       assert.equal(new Set(rounds.map(round => round.word)).size, count);
       rounds.forEach(round => seen.add(round.word));

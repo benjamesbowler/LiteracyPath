@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { hfwOptions, memoryBoards, sentencePractice, sentenceTiles, sightWordPool } from '../../src/utils/recognitionPractice.js';
+import { hasSpokenFoil, hfwOptions, memoryBoards, sentencePractice, sentenceTiles, sightWordPool } from '../../src/utils/recognitionPractice.js';
 import { SENTENCES, SIGHT_WORDS } from '../../src/data/learnGamesData.js';
 
 test('spoken hard word choices exclude both directions of ambiguous pairs', () => {
@@ -11,6 +11,8 @@ test('spoken hard word choices exclude both directions of ambiguous pairs', () =
       assert.ok(pool.includes(target), target);
       const options = hfwOptions(target, pool, () => 0.5, pool.length);
       assert.deepEqual(options.filter(word => words.includes(word)), [target]);
+      assert.equal(hasSpokenFoil(target, words), true);
+      assert.equal(hasSpokenFoil(target, options), false);
     }
   }
 });
