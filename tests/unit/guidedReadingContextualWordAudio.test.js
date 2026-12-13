@@ -4,6 +4,7 @@ import fs from "node:fs";
 import { getContextualGuidedReadingWordAudioPath, GUIDED_READING_CONTEXTUAL_WORD_AUDIO } from "../../src/data/guidedReadingContextualWordAudio.js";
 import { getGuidedReadingWordProductionAudioPath } from "../../src/utils/guidedReading/readAloudPolicy.js";
 import { validateContextualWordAudioEntries } from "../../tools/guidedReadingContextualWordAudioLib.mjs";
+import { getRuntimeGuidedReadingBooks } from "../../src/utils/guidedReading/runtimeBooks.js";
 import { readingSessionMediaUrls } from "../../src/data/readingSession.js";
 import { collectWorldDiscoveryCohortAudio } from "../../tools/worldDiscoveryCohortReleaseLib.mjs";
 
@@ -43,20 +44,45 @@ test("title-word evidence uses an exact title context and cannot attach to a cha
 });
 
 test("current context clips bind real source pages and bytes and share resolution with preload and release inventory", () => {
-  const books = ["11-20", "21-30"].flatMap(cohort => [..."abcde"].flatMap(level => JSON.parse(fs.readFileSync(new URL(`../../src/content/world-discovery/cohorts/${cohort}/level-${level}.json`, import.meta.url)))));
+  const cohorts = ["11-20", "21-30"].flatMap(cohort => [..."abcde"].flatMap(level => JSON.parse(fs.readFileSync(new URL(`../../src/content/world-discovery/cohorts/${cohort}/level-${level}.json`, import.meta.url)))));
+  const otherIds = new Set(GUIDED_READING_CONTEXTUAL_WORD_AUDIO.map(row => row.bookId)
+    .filter(id => !id.startsWith("world-discovery-")));
+  const books = [...cohorts, ...getRuntimeGuidedReadingBooks().filter(book => otherIds.has(book.id))];
   assert.deepEqual(validateContextualWordAudioEntries(books), []);
-  const inventory = collectWorldDiscoveryCohortAudio(books);
+  // World Discovery has a separate release inventory that also requires a title recording.
+  const inventory = collectWorldDiscoveryCohortAudio(cohorts);
   for (const row of GUIDED_READING_CONTEXTUAL_WORD_AUDIO) {
     const book = books.find(book => book.id === row.bookId);
     const page = row.pageNumber === "title" ? { pageNumber: "title", text: book.title } : book.pages.find(page => page.pageNumber === row.pageNumber);
     assert.equal(getGuidedReadingWordProductionAudioPath(row.word, { bookId: book.id, page }), row.audioPath);
-    assert.equal(inventory.get(row.audioPath)?.audioSha256, row.audioSha256);
+    if (row.bookId.startsWith("world-discovery-")) {
+      assert.equal(inventory.get(row.audioPath)?.audioSha256, row.audioSha256);
+    }
     if (row.pageNumber !== "title") assert.ok(readingSessionMediaUrls({ ...book, pages: [{ ...page, words: [{ text: row.word }] }] }, [page.pageNumber]).includes(row.audioPath));
   }
-  const bow = GUIDED_READING_CONTEXTUAL_WORD_AUDIO.filter(row => row.word === "bow");
+  const bow = GUIDED_READING_CONTEXTUAL_WORD_AUDIO.filter(row => row.word === "bow" && row.bookId.startsWith("world-discovery-"));
   assert.deepEqual(bow, [], "repaired ribbon/body-bow pages no longer consume either contextual selector");
-  const remainingBowUses = books.flatMap(book => [...book.pages, { text: book.title, pageNumber: "title" }]
+  const remainingBowUses = cohorts.flatMap(book => [...book.pages, { text: book.title, pageNumber: "title" }]
     .filter(page => (page.text.toLowerCase().match(/[a-z0-9]+(?:['’][a-z0-9]+)*(?:-[a-z0-9]+(?:['’][a-z0-9]+)*)*/g) || []).includes("bow"))
     .map(page => `${book.id}:${page.pageNumber}`));
   assert.deepEqual(remainingBowUses, [], "an actual bow use would still need its exact pronunciation review");
+});
+
+test("word help matches both the performers' bow and the Sunny Hollow ribbon prizes", () => {
+  const books = getRuntimeGuidedReadingBooks();
+  const stage = "/audio/production/en-US/isolated_word/bow-bend-29621b450a.mp3";
+  const ribbon = getGuidedReadingWordProductionAudioPath("bow");
+  assert.ok(ribbon && ribbon !== stage);
+  for (const [bookId, numbers, expected] of [
+    ["ja-b-07", [12], stage],
+    ["dino-pals-29-cheekys-shadow-show", [8], stage],
+    ["dino-pals-17-the-sunny-hollow-games", [9, 10, 11, 12], ribbon]
+  ]) {
+    const book = books.find(candidate => candidate.id === bookId);
+    for (const number of numbers) {
+      const page = book.pages.find(candidate => candidate.pageNumber === number);
+      assert.match(page.text, /\bbow\b/i);
+      assert.equal(getGuidedReadingWordProductionAudioPath("bow!", { bookId, page }), expected);
+    }
+  }
 });

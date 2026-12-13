@@ -95,7 +95,7 @@ export default function GuidedReadingTransport({
             <button
               aria-label={audio.paused ? "Resume" : "Pause"}
               className="lp-button lp-button-secondary"
-              disabled={audio.loading}
+              disabled={audio.loading || !audio.playing}
               onClick={audio.onPause}
               type="button"
             >
