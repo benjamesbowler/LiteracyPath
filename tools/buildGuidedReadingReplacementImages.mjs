@@ -3,6 +3,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
+import { REPAIRED_IMAGE_REVISIONS } from "../src/data/generated/repairedImageRevisions.generated.js";
 import { GUIDED_READING_IMAGE_REVISIONS } from "../src/data/generated/guidedReadingImageRevisions.generated.js";
 import { guidedReadingReplacementImagePath } from "../src/utils/guidedReading/mediaVersion.js";
 
@@ -109,11 +110,28 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   }
   const results = await buildGuidedReadingReplacementImages({ additionalImages, revisions, check: args.includes("--check") });
   if (args.includes("--refresh-reviewed-revisions")) {
+    // Installed workers may look up the same canonical page through the
+    // general image registry. Refresh only overlapping, digest-verified pages.
+    const repaired = { ...REPAIRED_IMAGE_REVISIONS };
+    for (const {path: canonical} of additionalImages) {
+      if (Object.hasOwn(repaired, canonical)) repaired[canonical] = revisions[canonical];
+    }
+    if (Object.keys(repaired).some(key => repaired[key] !== REPAIRED_IMAGE_REVISIONS[key])) {
+      await fs.writeFile(path.join(root, "src/data/generated/repairedImageRevisions.generated.js"),
+        "// Exact reviewed replacement bytes; canonical catalogue paths are unchanged.\n" +
+        "export const REPAIRED_IMAGE_REVISIONS = Object.freeze(" + JSON.stringify(repaired, null, 2) + ");\n");
+    }
     const ordered = Object.fromEntries(Object.entries(revisions).sort(([a], [b]) => a.localeCompare(b)));
     await fs.writeFile(path.join(root, "src/data/generated/guidedReadingImageRevisions.generated.js"),
       "// Exact reviewed replacement bytes; canonical catalogue paths are unchanged.\n"
       + "export const GUIDED_READING_IMAGE_REVISIONS = Object.freeze(" + JSON.stringify(ordered, null, 2) + ");\n");
   }
-  if (!args.includes("--check")) await fs.writeFile(scopeModule, expectedScope);
+  if (args.includes("--check")) {
+    for (const {path: canonical} of additionalImages) {
+      if (Object.hasOwn(REPAIRED_IMAGE_REVISIONS, canonical) && REPAIRED_IMAGE_REVISIONS[canonical] !== revisions[canonical]) {
+        throw Error("Reader and offline revisions differ: " + canonical);
+      }
+    }
+  } else await fs.writeFile(scopeModule, expectedScope);
   console.log(`${args.includes("--check") ? "Verified" : "Prepared"} ${results.length} exact full-resolution replacement image deliveries (${results.reduce((sum, row) => sum + row.bytes, 0)} bytes).`);
 }

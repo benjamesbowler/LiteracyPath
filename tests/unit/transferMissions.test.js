@@ -6,6 +6,8 @@ import { skillBlueprints } from "../../src/content/blueprints/skillBlueprints.js
 import { TRANSFER_MISSIONS } from "../../src/content/transfer/transferMissionRegistry.js";
 import { TRANSFER_MISSION_REVIEW } from "../../src/content/transfer/transferMissionReviews.js";
 import { TRANSFER_WORKLOAD_POLICY } from "../../src/content/transfer/transferContextPolicy.js";
+import { LEDA_WORD_AUDIO } from "../../src/data/generated/ledaWordAudio.generated.js";
+import { normalizeLedaAudioText } from "../../src/data/normalizeLedaAudioText.js";
 import { getLedaWordAudioPath } from "../../src/data/ledaProductionAudio.js";
 import { resolveConfirmedElPlacement } from "../../src/policy/elPlacementPolicy.js";
 import { selectTransferMission, taughtTransferTargets, transferMissionForHome } from "../../src/utils/transfer/selectTransferMission.js";
@@ -83,6 +85,7 @@ for (const [missionIndex, mission] of TRANSFER_MISSIONS.entries()) {
           assert.ok(item.listen);
           assert.ok(item.prompt.split(" ").length > 3, item.id);
           const path = getLedaWordAudioPath(item.completedWord);
+          assert.equal(LEDA_WORD_AUDIO[normalizeLedaAudioText(item.completedWord)], path, item.id);
           assert.ok(path && existsSync("public" + path), item.completedWord);
         }
       }

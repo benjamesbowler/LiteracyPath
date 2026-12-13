@@ -356,6 +356,14 @@ test('assessment offline packs retain current assessment code, bank and styles w
   'assets/v11-mixed.js':{type:'chunk',fileName:'assets/v11-mixed.js',imports:[],modules:{'/src/data/generated/literacyMockRuntimeV11.generated.js':{}},code:'retained v11'},
   'assets/v10-mixed.js':{type:'chunk',fileName:'assets/v10-mixed.js',imports:[],modules:{'/src/data/generated/literacyMockRuntimeV10.generated.js':{}},code:'retained v10'},
   'assets/full-bank.js':{type:'chunk',fileName:'assets/full-bank.js',imports:[],modules:{'/src/data/literacyMockBank.js':{}},code:'full publications'},
+  ...Object.fromEntries([
+   ['skill','v3/banks/digraphs.v3.generated'],['games','learnGamesData'],['beats','drumTrailContent'],
+   ['cycle','generated/cyclePracticeInstructionAudio.generated'],['map','generated/adventureMapInstructionAudio.generated'],
+   ...[15,16,17,18].map(version=>['edition-'+version, 'literacyMockV'+version])
+  ].map(([name,source])=>{
+   const fileName='assets/'+name+'.js';
+   return [fileName,{type:'chunk',fileName,imports:[],modules:{['/src/data/'+source+'.js']:{}},code:source}];
+  })),
   'assets/v3-bank.js':{type:'chunk',fileName:'assets/v3-bank.js',imports:[],modules:{'/src/data/generated/literacyMockV3.generated.js':{}},code:'v3'},
   'assets/old-bank.js':{type:'chunk',fileName:'assets/old-bank.js',imports:[],modules:{'/src/data/generated/literacyMockV1.generated.js':{}},code:'old'},
   'assets/mock.css':{type:'asset',fileName:'assets/mock.css',source:'styles'}
@@ -375,6 +383,17 @@ test('assessment offline packs retain current assessment code, bank and styles w
  const activities=emitted.find(row=>row.fileName.startsWith('assets/offline-activities-'));
  assert.ok(manifest.precache.includes('/'+activities.fileName));
  assert.deepEqual(JSON.parse(activities.source).mockAssets,manifest.mockExecutable.assets);
+ for(const version of LITERACY_MOCK_VERSIONS){
+  const edition=Number(version.split('-v')[1]);
+  const full=mockExecutableAssets(manifest,{contentVersion:version,mixed:false});
+  for(const name of ['skill','games','beats','cycle','map']){
+   const path='/assets/'+name+'.js';
+   assert.equal(full.includes(path),edition>=4,version+' '+name);
+   assert.ok(!manifest.precache.includes(path));
+   for(const pack of Object.values(manifest.mockExecutable.mixedByVersion))assert.ok(!pack.includes(path));
+  }
+  for(const v of [15,16,17,18])assert.equal(full.includes('/assets/edition-'+v+'.js'),v<=edition,version+' '+v);
+ }
  assert.ok(manifest.mockExecutable.byVersion['literacy-mock-v3'].includes('/assets/v3-bank.js'));
  assert.ok(!manifest.mockExecutable.byVersion['literacy-mock-v3'].includes('/assets/old-bank.js'));
  assert.ok(manifest.mockExecutable.byVersion['literacy-mock-v1'].includes('/assets/old-bank.js'));

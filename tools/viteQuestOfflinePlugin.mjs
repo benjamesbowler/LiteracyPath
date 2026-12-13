@@ -398,10 +398,24 @@ export function questOfflinePlugin({ includeQuestPreview = false, buildVariant =
       // full authoring graph. Older sessions and exact-task fresh checks keep
       // their own complete executable closure, including their frozen bank.
       const legacyRoots=moduleRoots(/\/literacyMockBank\.js$/);
+      // V4 and later full banks are built from the published skills and
+      // extension sources. Those are dynamic imports, so the static import
+      // walk alone can leave a valid saved sitting without its questions.
+      const practiceRoots = [
+        ...moduleRoots(/\/src\/data\/v3\/banks\/[^/]+\.v3\.generated\.js$/),
+        ...moduleRoots(/\/src\/data\/(?:learnGamesData|drumTrailContent|ledaProductionAudio|phonemeAudioBank)\.js$/),
+        ...moduleRoots(/\/src\/data\/generated\/(?:cyclePractice|adventureMap)InstructionAudio\.generated\.js$/)
+      ];
       const mockByVersion=Object.fromEntries(LITERACY_MOCK_VERSIONS.map(contentVersion=>{
         const version=mockVersionNumber(contentVersion);
-        return [contentVersion,mockPack([...legacyRoots,...(version<=3
-          ? moduleRoots(new RegExp(`/literacyMockV${version}\\.generated\\.js$`)):[])])];
+        const sources = version <= 3
+          ? moduleRoots(new RegExp(`/literacyMockV${version}\\.generated\\.js$`))
+          : [...practiceRoots];
+        // Each new full bank is derived from earlier publications.
+        for (let v = 15; v <= version; v++) {
+          sources.push(...moduleRoots(new RegExp(`/literacyMockV${v}\\.js$`)));
+        }
+        return [contentVersion, mockPack([...legacyRoots, ...sources])];
       }));
       const selected = new Set([...selectedChunks].map(fileName => `/${fileName}`));
       for (const fileName of chunkStyles(selectedChunks)) selected.add(`/${fileName}`);

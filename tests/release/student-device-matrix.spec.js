@@ -2192,7 +2192,9 @@ for (const profileId of STUDENT_FULLSCREEN_DEVICE_IDS) {
     const game = page.getByRole("dialog", { name: "CVC Word Builder", exact: true });
     await expect(game).toBeVisible();
     const workshop = game.locator('[data-building-game="workshop"]');
-    await expect(workshop.locator("header").getByText("Build the word", { exact: true })).toBeVisible();
+    await expect(workshop).toHaveAttribute("data-target", "box");
+    await expect(workshop.locator("header").getByText("Where can we put our toys?", { exact: true })).toBeVisible();
+    await expect(workshop.getByRole("button", { name: /^Change helper, now / })).toBeVisible();
     await expect(workshop.locator("header").getByText("Pick just the first sound.", { exact: true })).toBeVisible();
     const answer = await workshop.getAttribute("data-target");
     expect(answer).toMatch(/^[a-z]+$/);

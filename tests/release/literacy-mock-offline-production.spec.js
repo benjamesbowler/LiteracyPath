@@ -300,6 +300,7 @@ test('the installed production shell, assessment code, bank and media survive a 
  // Full disconnected sittings require the complete reserve, while question one
  // now opens as soon as its own exact media is retained.
  const initialBox=await page.evaluate(()=>window.__literacyMock.device());
+ expect(initialBox.run.contentVersion).toBe('literacy-mock-v4');
  const reserveBank=await loadLiteracyMockBank({contentVersion:initialBox.run.contentVersion});
  const paths=retainedMediaPaths(reserveBank,initialBox.mediaItemIds);
  await expect.poll(()=>page.evaluate(async paths=>{const cache=await caches.open('lp-mock-public-media-v1');return (await Promise.all(paths.map(path=>cache.match(path)))).every(response=>response?.ok);},paths),{timeout:90000}).toBe(true);
@@ -326,7 +327,7 @@ test('the installed production shell, assessment code, bank and media survive a 
  expect(boxes.length).toBeGreaterThan(0);
  expect(boxes.every(box=>box.width>=1 && box.style==='solid' && box.display==='flex')).toBe(true);
  await page.screenshot({path:info.outputPath('actual-app-offline-resume.png')});
- const bank=await loadLiteracyMockBank();
+ const bank=reserveBank;
  const device=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lp-mock-outbox:student-a:mock-session')));
  for(let n=4;n<=43;n++) {
   const box=await device(),current=bank.find(item=>item.id===box.run.plan.itemIds[n-1]);expect(current).toBeTruthy();

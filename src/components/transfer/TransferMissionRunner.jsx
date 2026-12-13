@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { getLedaWordAudioPath } from "../../data/ledaProductionAudio.js";
+import { LEDA_WORD_AUDIO } from "../../data/generated/ledaWordAudio.generated.js";
+import { normalizeLedaAudioText } from "../../data/normalizeLedaAudioText.js";
 import { playCueAudio, stopCueAudio } from "../../utils/audio/cuePlayer.js";
 import { answerTransferItem } from "../../utils/transfer/scoreTransferEvidence.js";
 import {
@@ -100,7 +101,7 @@ export function TransferMissionRunner({ mission, scopeKey, progress, onProgress,
         pending: { ...pending, itemId: item.id, wordCueRequested: true }
       }));
     }
-    playCueAudio(getLedaWordAudioPath(item.completedWord), {
+    playCueAudio(LEDA_WORD_AUDIO[normalizeLedaAudioText(item.completedWord)], {
       onUnavailable: () => setAudioFailed(true)
     });
   }
