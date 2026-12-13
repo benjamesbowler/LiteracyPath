@@ -1,5 +1,6 @@
 import { declaredNextStepsLessons } from "../../data/nextStepsPhonicsLessons.js";
 import { getCurrentGuidedReadingRecord } from "./editions.js";
+import { tokenizeReadingText } from "./textMetrics.js";
 import { guidedReadingCompletion } from "./completionPolicy.js";
 import { summarizeGuidedReadingBookPhonics } from "./phonicsPageAnalyzer.js";
 import { getGuidedReadingBookMetadata } from "../../data/guidedReadingBookMetadata.js";
@@ -115,15 +116,30 @@ function recordHasStarted(record = {}) {
   );
 }
 
-function recordDateValue(record = {}) {
-  const value = Date.parse(
-    record.lastReadAt
-    || record.completedAt
-    || record.updatedAt
-    || record.firstReadAt
-    || ""
-  );
-  return Number.isFinite(value) ? value : 0;
+// Bookmarks, listening and Finish are useful history. A finished text
+// with a complete page of teacher-observed reading can guide suggestions.
+// Use the observation date so a later visit cannot reorder old observations.
+function observedReadingTime(book, record) {
+  if (!record.pages || book.readingMode === "supported-read-together"
+      || book.readingBandProfile === "extended" || book.readingBandProfile === "read-aloud"
+      || book.level === "READ_ALOUD" || !book.pages?.length
+      || guidedReadingCompletion(record, book.pages.length).completionEvidence !== "confirmed"
+      || record.readPageButtonUses || record.readWholeBookButtonUses || record.lastReadWholeBookAt
+      || Object.values(record.pageStats || {}).some(page => page?.readPageButtonUses || page?.lastReadPageAt)) return 0;
+
+  let observedAt = 0;
+  for (const [index, page] of book.pages.entries()) {
+    const observed = record.pages[index];
+    const words = observed?.wordTexts || observed?.words;
+    if (observed?.supportUseEvents?.length || Object.values(observed?.wordMarks || {}).includes("support")) return 0;
+    if (!Array.isArray(words) || !words.length) continue;
+    const printed = tokenizeReadingText(page.text);
+    if (words.length !== printed.length || printed.some((word, i) => words[i] !== word)) return 0;
+    if (printed.every((_, i) => observed.wordMarks?.[i] === "correct")) {
+      observedAt = Math.max(observedAt, Date.parse(observed.updatedAt) || Date.parse(record.completedAt) || 0);
+    }
+  }
+  return observedAt;
 }
 
 function resolveReadingLevel(enrichedBooks, studentProgress, readingHistory) {
@@ -134,22 +150,9 @@ function resolveReadingLevel(enrichedBooks, studentProgress, readingHistory) {
   }
 
   const savedReading = enrichedBooks
-    // Listening to a supported read-aloud must not replace the graded book
-    // that anchors these suggestions. Its App text band remains available
-    // when the teacher explicitly chooses that band for browsing.
-    .filter(book => APP_READING_LEVELS.includes(book.appReadingLevel)
-      && book.level !== "READ_ALOUD" && book.readingBandProfile !== "read-aloud")
-    .map(book => ({ book, record: getCurrentGuidedReadingRecord(book, readingHistory) }))
-    // Opening a cover (or the first automatic page visit) belongs in
-    // Continue. It is too little information to move general suggestions.
-    .filter(({ book, record }) => recordIsComplete(book, record)
-      || Number(record.completedPages || 0) > 1
-      || Object.keys(record.pages || {}).length > 1
-      || Object.keys(record.readingPagePositions || {}).length > 1)
-    .sort((a, b) => (
-      recordDateValue(b.record) - recordDateValue(a.record)
-      || Number(recordIsComplete(b.book, b.record)) - Number(recordIsComplete(a.book, a.record))
-    ))[0];
+    .map(book => ({ book, observedAt: observedReadingTime(book, getCurrentGuidedReadingRecord(book, readingHistory)) }))
+    .filter(row => row.observedAt > 0)
+    .sort((a, b) => b.observedAt - a.observedAt)[0];
 
   if (savedReading?.book?.appReadingLevel) {
     return { level: savedReading.book.appReadingLevel, source: "saved-reading", bookTitle: savedReading.book.title };
@@ -202,7 +205,8 @@ export function recommendBooksForStudent({
       const { matchedNeeds, examples } = withinCycle
         ? practiceEvidence(book, wordDetails, needs)
         : { matchedNeeds: [], examples: [] };
-      const unreadBonus = recordIsComplete(book, history) ? 0 : recordHasStarted(history) ? 16 : 12;
+      // Continue already promotes an open book. A visit is not a practice signal.
+      const unreadBonus = recordIsComplete(book, history) ? 0 : 12;
       const patternScore = matchedNeeds.length * 20;
       const independentPracticeBonus = readingPurpose.id === READING_PURPOSES.INDEPENDENT ? 24 : 0;
       const score = patternScore + independentPracticeBonus + unreadBonus;

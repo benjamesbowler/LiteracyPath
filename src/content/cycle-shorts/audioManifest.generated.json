@@ -1200,12 +1200,6 @@
           "sourceId": "cycle-short-3-q2",
           "role": "question-option",
           "authoredIndex": 1
-        },
-        {
-          "passageId": "cycle-short-8",
-          "sourceId": "cycle-short-8-q1",
-          "role": "question-option",
-          "authoredIndex": 1
         }
       ],
       "voice": "en-US-Chirp3-HD-Leda",
@@ -1788,12 +1782,6 @@
           "sourceId": "cycle-short-5-q2",
           "role": "question-option",
           "authoredIndex": 1
-        },
-        {
-          "passageId": "cycle-short-8",
-          "sourceId": "cycle-short-8-q2",
-          "role": "question-option",
-          "authoredIndex": 0
         },
         {
           "passageId": "cycle-short-12",
@@ -2495,15 +2483,15 @@
       "audioSha256": "84fd92e23c78d4a688b20acba36045e941c607c1d57d521e6c3984a0812f264e"
     },
     {
-      "text": "The Wet Bag\n\nMuddy has a bag. That bag is wet. It is not a bed for an ant. Muddy sets the bag in the sun. Now the bag is dry.",
-      "textSha256": "21b2c4adb35b797ab612f6ad9200e22e45341ec076d736f3f5a3d2b344ff8d55",
+      "text": "The Wet Bag\n\nAn ant wants to nap on Muddy’s bag. “Not yet!” says Muddy. “That bag is wet!” He sets the bag in the sun. Now it is dry. The ant naps on top.",
+      "textSha256": "751d6010184326fcfc878a1aae84687edee596aa54bac21d7576304cd968dfad",
       "segments": [
         "The Wet Bag",
-        "Muddy has a bag. That bag is wet. It is not a bed for an ant. Muddy sets the bag in the sun. Now the bag is dry."
+        "An ant wants to nap on Muddy’s bag. “Not yet!” says Muddy. “That bag is wet!” He sets the bag in the sun. Now it is dry. The ant naps on top."
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/90a9df7a78429116732c.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/86ed8cf802725a215faf.mp3",
       "references": [
         {
           "passageId": "cycle-short-8",
@@ -2513,20 +2501,20 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.100Z",
+      "generatedAt": "2026-12-12T12:54:59.259Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "a215bcc296513f1453ad30dc32a5f9feb45709521e75c70b49e2769d9aaac92f"
+      "audioSha256": "7fa6195b34fc9223416fb8f44b784f135b404b25cfc20bd3b632389a44fd892b"
     },
     {
-      "text": "What is wet?",
-      "textSha256": "16d3998d57a4de63d05f2f05f86dcc11d295d050f3209410c7f17a9cb77476f9",
+      "text": "What does the ant want to do?",
+      "textSha256": "9dfc62e8e7e391b478e053b1937e8f9b3fe0ab65e311306c44ec73ef0854bcb4",
       "segments": [
-        "What is wet?"
+        "What does the ant want to do?"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/ffebfceb58645df827f8.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/35f788574dc95bef9b6f.mp3",
       "references": [
         {
           "passageId": "cycle-short-8",
@@ -2536,20 +2524,20 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.100Z",
+      "generatedAt": "2026-12-12T12:54:59.259Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "2215e44c4c13ff121a686dc37399a6926bc5b18a058ca475e0589419b6eaa2a8"
+      "audioSha256": "ceb623b635520c72f325edd795ea24c9d2db23beb316bd6490b2f9b587da75de"
     },
     {
-      "text": "The bag",
-      "textSha256": "539237e11d4a511ab1e4ef0d6c050a4dd59c4866e471afc6c54f179873e92663",
+      "text": "Take a nap",
+      "textSha256": "546e7876e339504c0d2e8560a9f15dc7720e26f06686a6cddc9af1d2c5d20e4e",
       "segments": [
-        "The bag"
+        "Take a nap"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/comprehension/03f05afb6e4d8f666528.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/50831323ba0b77882d63.mp3",
       "references": [
         {
           "passageId": "cycle-short-8",
@@ -2560,20 +2548,44 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-10-27T03:21:35.332Z",
+      "generatedAt": "2026-12-12T12:54:59.259Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "134abaaa4ebc2f33fee8759bc0c64b64443e40580505ec64cb0840a3b25f5bca"
+      "audioSha256": "6755e9812d677eb002b85e17d0213305b6e64a33790f01f6d4ebd507ecaf1b88"
     },
     {
-      "text": "The hat",
-      "textSha256": "96a0118b74514c1da8bb5095433a0f4ca00d97520ec2c3cdfe0432ae47fb03b3",
+      "text": "Have a snack",
+      "textSha256": "159a411555195820f468c930834e5d922b50d796038f7ca23c29950b68be6905",
       "segments": [
-        "The hat"
+        "Have a snack"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/comprehension/beb7b82b23393e5e49e5.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/7f0f7a91a66c055b8c49.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-8",
+          "sourceId": "cycle-short-8-q1",
+          "role": "question-option",
+          "authoredIndex": 1
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-12-12T12:54:59.259Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "8cea9a61430e9590ce26db72b5342372b10ef8dfd96a5fe39c4e1038393ede85"
+    },
+    {
+      "text": "Go for a swim",
+      "textSha256": "5cefd7919a5409be103f48994804732c5450f37a24b117c142697afbcadc6043",
+      "segments": [
+        "Go for a swim"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/0d9ed0641137cc8c136a.mp3",
       "references": [
         {
           "passageId": "cycle-short-8",
@@ -2584,50 +2596,44 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-10-27T03:21:35.332Z",
+      "generatedAt": "2026-12-12T12:54:59.259Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "8c63689fbeac9127565456e9cca8df6964e2f10e3dca41184f65f3eef40e1a89"
+      "audioSha256": "2b4e6144ea4de61caaf7182085f90ab07d77fc9ac18335fda1de83acb464f4bc"
     },
     {
-      "text": "The log",
-      "textSha256": "c7181c729f1e528cd9d771a19b73bcdfbfd7f82300e4c3ce28cd99a7c941c2b6",
+      "text": "Dig a hole",
+      "textSha256": "56d025e89ff240e10afadb73628d66f095f5b9f4df603ee5e70ec4540b13b349",
       "segments": [
-        "The log"
+        "Dig a hole"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/275d01ac64882dd5c74e.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/1c07e4e09c16dd5a417c.mp3",
       "references": [
         {
           "passageId": "cycle-short-8",
           "sourceId": "cycle-short-8-q1",
           "role": "question-option",
           "authoredIndex": 3
-        },
-        {
-          "passageId": "cycle-short-10",
-          "sourceId": "cycle-short-10-q3",
-          "role": "question-option",
-          "authoredIndex": 0
         }
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.100Z",
+      "generatedAt": "2026-12-12T12:54:59.259Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "e74ec0f5e06f5cbd11a7128f765641280bcfc1d1c27db4053b9b89d94ce11ed0"
+      "audioSha256": "0304b4b722b0f9074e5977c8ebc47a59d0b3a47347b6e912ca6488cea09448be"
     },
     {
-      "text": "Why is the bag not a bed for the ant?",
-      "textSha256": "820981bb18874e5e10e779786d80e0ecdbeb990de116eb9705f3883742f0890c",
+      "text": "Why does the ant have to wait?",
+      "textSha256": "0ff00a773589608623be96c05725e1eaf81edaf9f12172cf6130ff0c1b3f4478",
       "segments": [
-        "Why is the bag not a bed for the ant?"
+        "Why does the ant have to wait?"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/dbf96ba74ab1c73eec46.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/b317ba79aa255b58901b.mp3",
       "references": [
         {
           "passageId": "cycle-short-8",
@@ -2637,20 +2643,44 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.100Z",
+      "generatedAt": "2026-12-12T12:54:59.259Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "08141d21350636cdbe09121ae9e087aa199197d5623ca667a18382f2f95d9c12"
+      "audioSha256": "63a82d9c5deaf4f71462759406c7ffaf214d602690734100dcc79d77fc0ef94c"
     },
     {
-      "text": "It is red",
-      "textSha256": "7d87c97df93fc3baa2331012580fdd2e911b3cb5a0b24140b80f0ca364c946fc",
+      "text": "The bag is wet",
+      "textSha256": "00b9052678b6135093f3bd1a524c87fda1d5148b488550c48d963dd377a03ad3",
       "segments": [
-        "It is red"
+        "The bag is wet"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/fa80213e6f37ea5ad800.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/484176aa5624827b1da4.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-8",
+          "sourceId": "cycle-short-8-q2",
+          "role": "question-option",
+          "authoredIndex": 0
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-12-12T12:54:59.259Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "516900dbc46394bf41cb653365903d0a24df3d20c0f786380ad35b20e5399102"
+    },
+    {
+      "text": "The bag is lost",
+      "textSha256": "b08f975a979584185dcdce3b777baf3790a1a280db71ffbf02ba6dc9e663ddfd",
+      "segments": [
+        "The bag is lost"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/b3da6263b8dc3ddefe91.mp3",
       "references": [
         {
           "passageId": "cycle-short-8",
@@ -2661,20 +2691,20 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.100Z",
+      "generatedAt": "2026-12-12T12:54:59.259Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "c33cc53d7e8a12ad25107e471e7df00f68eea25e996bc5406a916ae181f29a06"
+      "audioSha256": "189dd6b64e1f3a53b97132d091fa4934b6121420a0654ed61c18a2291f3f56ac"
     },
     {
-      "text": "It is big",
-      "textSha256": "1af999f03aa89b94b800361cadc44ca67a356d4f07a83730932e008be0521c85",
+      "text": "The bag is stuck",
+      "textSha256": "f10e4f8d5690845a05e1bf86078d25810a62bb9451bb0094b2007d984aa90c95",
       "segments": [
-        "It is big"
+        "The bag is stuck"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/9ac47fb68fb41f1d508c.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/041417e9e9d44e330656.mp3",
       "references": [
         {
           "passageId": "cycle-short-8",
@@ -2685,20 +2715,20 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.100Z",
+      "generatedAt": "2026-12-12T12:54:59.259Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "8867a26e6c3d5a772e6d1f485b62a9cc919a90f71274b08e5a2546125cb19cb0"
+      "audioSha256": "f0068a7f56c5539aca01e4f0e781cd5fc6547e31ea6ed1e34c46ff188feccf75"
     },
     {
-      "text": "It is soft",
-      "textSha256": "28a61278a888b4af7b7302e766b15e68e3f25acee1b0554d712d9112304772fb",
+      "text": "The bag is torn",
+      "textSha256": "b0853d709762e37b4c183316c0ed7aa93548d94f6b937d45947c6b1fec69094e",
       "segments": [
-        "It is soft"
+        "The bag is torn"
       ],
       "recipe": "leda-exact-segments-pause450-tail150-v2",
       "tempo": 1,
-      "audioPath": "/audio/production/en-US/cycle-shorts/c8e5ce83b297aae061f1.mp3",
+      "audioPath": "/audio/production/en-US/cycle-shorts/d41c65c437935118292d.mp3",
       "references": [
         {
           "passageId": "cycle-short-8",
@@ -2709,10 +2739,10 @@
       ],
       "voice": "en-US-Chirp3-HD-Leda",
       "engine": "Google Cloud Text-to-Speech v1",
-      "generatedAt": "2026-11-01T23:53:13.100Z",
+      "generatedAt": "2026-12-12T12:54:59.259Z",
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
-      "audioSha256": "f664b77bdbbe9da050d782a642a85e961900714ebd9303d4fa28bd882ee25894"
+      "audioSha256": "747a1a2944099ad236b1ab15f2a2b9f0b453ec3975c70ca6af3a006f66181fa4"
     },
     {
       "text": "Where does Muddy put the bag?",
@@ -3230,6 +3260,30 @@
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
       "audioSha256": "cb4e585adf3842446e00ef4cd08500d51e719bcada43caca80ba4e0d845c0fa0"
+    },
+    {
+      "text": "The log",
+      "textSha256": "c7181c729f1e528cd9d771a19b73bcdfbfd7f82300e4c3ce28cd99a7c941c2b6",
+      "segments": [
+        "The log"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/275d01ac64882dd5c74e.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-10",
+          "sourceId": "cycle-short-10-q3",
+          "role": "question-option",
+          "authoredIndex": 0
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.100Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "e74ec0f5e06f5cbd11a7128f765641280bcfc1d1c27db4053b9b89d94ce11ed0"
     },
     {
       "text": "The cap",
@@ -10533,6 +10587,148 @@
       "pauseBetweenSegmentsMs": 450,
       "finalPaddingMs": 150,
       "audioSha256": "8ca0ba800f9a3f27e792a06c8b98d91bb738ea6ae9c88b7ebd0bef9db11adc5d"
+    },
+    {
+      "text": "The Wet Bag\n\nMuddy has a bag. That bag is wet. It is not a bed for an ant. Muddy sets the bag in the sun. Now the bag is dry.",
+      "textSha256": "21b2c4adb35b797ab612f6ad9200e22e45341ec076d736f3f5a3d2b344ff8d55",
+      "segments": [
+        "The Wet Bag",
+        "Muddy has a bag. That bag is wet. It is not a bed for an ant. Muddy sets the bag in the sun. Now the bag is dry."
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/90a9df7a78429116732c.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-8",
+          "sourceId": "cycle-short-8",
+          "role": "passage"
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.100Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "a215bcc296513f1453ad30dc32a5f9feb45709521e75c70b49e2769d9aaac92f"
+    },
+    {
+      "text": "What is wet?",
+      "textSha256": "16d3998d57a4de63d05f2f05f86dcc11d295d050f3209410c7f17a9cb77476f9",
+      "segments": [
+        "What is wet?"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/ffebfceb58645df827f8.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-8",
+          "sourceId": "cycle-short-8-q1",
+          "role": "question-prompt"
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.100Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "2215e44c4c13ff121a686dc37399a6926bc5b18a058ca475e0589419b6eaa2a8"
+    },
+    {
+      "text": "Why is the bag not a bed for the ant?",
+      "textSha256": "820981bb18874e5e10e779786d80e0ecdbeb990de116eb9705f3883742f0890c",
+      "segments": [
+        "Why is the bag not a bed for the ant?"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/dbf96ba74ab1c73eec46.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-8",
+          "sourceId": "cycle-short-8-q2",
+          "role": "question-prompt"
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.100Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "08141d21350636cdbe09121ae9e087aa199197d5623ca667a18382f2f95d9c12"
+    },
+    {
+      "text": "It is red",
+      "textSha256": "7d87c97df93fc3baa2331012580fdd2e911b3cb5a0b24140b80f0ca364c946fc",
+      "segments": [
+        "It is red"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/fa80213e6f37ea5ad800.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-8",
+          "sourceId": "cycle-short-8-q2",
+          "role": "question-option",
+          "authoredIndex": 1
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.100Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "c33cc53d7e8a12ad25107e471e7df00f68eea25e996bc5406a916ae181f29a06"
+    },
+    {
+      "text": "It is big",
+      "textSha256": "1af999f03aa89b94b800361cadc44ca67a356d4f07a83730932e008be0521c85",
+      "segments": [
+        "It is big"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/9ac47fb68fb41f1d508c.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-8",
+          "sourceId": "cycle-short-8-q2",
+          "role": "question-option",
+          "authoredIndex": 2
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.100Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "8867a26e6c3d5a772e6d1f485b62a9cc919a90f71274b08e5a2546125cb19cb0"
+    },
+    {
+      "text": "It is soft",
+      "textSha256": "28a61278a888b4af7b7302e766b15e68e3f25acee1b0554d712d9112304772fb",
+      "segments": [
+        "It is soft"
+      ],
+      "recipe": "leda-exact-segments-pause450-tail150-v2",
+      "tempo": 1,
+      "audioPath": "/audio/production/en-US/cycle-shorts/c8e5ce83b297aae061f1.mp3",
+      "references": [
+        {
+          "passageId": "cycle-short-8",
+          "sourceId": "cycle-short-8-q2",
+          "role": "question-option",
+          "authoredIndex": 3
+        }
+      ],
+      "voice": "en-US-Chirp3-HD-Leda",
+      "engine": "Google Cloud Text-to-Speech v1",
+      "generatedAt": "2026-11-01T23:53:13.100Z",
+      "pauseBetweenSegmentsMs": 450,
+      "finalPaddingMs": 150,
+      "audioSha256": "f664b77bdbbe9da050d782a642a85e961900714ebd9303d4fa28bd882ee25894"
     }
   ]
 }

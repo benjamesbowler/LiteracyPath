@@ -388,13 +388,13 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
   }),
   "moonwood-tales-c-01": Object.freeze({
     oral: Object.freeze({
-      prompt: "What helped Pip climb even though he still felt afraid?",
-      listenFor: "He breathed slowly, checked each grip and took one step at a time. The stone stayed in his pocket."
+      prompt: "What did Pip do when his legs wobbled?",
+      listenFor: "He slowed his breathing, checked his grip or took one careful step at a time."
     }),
     visual: Object.freeze({
       page: 6,
-      prompt: "Which careful actions help Pip climb even while his legs wobble?",
-      lookFor: "Find Pip breathing slowly, checking a handhold, and taking one step at a time."
+      prompt: "Where are Pip’s hands? What is holding up his boot?",
+      lookFor: "He grips two blue holds. One boot rests on the lowest blue hold, just above the mat."
     })
   }),
   "moonwood-tales-c-02": Object.freeze({

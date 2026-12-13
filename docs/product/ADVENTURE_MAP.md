@@ -178,6 +178,12 @@ from today's question bank. No progress reset or new service is introduced.
 
 ## Recorded directions
 
+When two recordings are available, the speech bubble sits beside the
+instruction and repeats the complete direction and cue. In Letter Match the
+speaker beside the model names just that letter. The name remains available
+while the teaching example is open. Replaying either control retains focus,
+the original answer and the current board.
+
 `adventureRoundAudio.js` defines one current instruction plan per mechanic.
 The instruction plays automatically on entry and on the next question, and
 Listen repeats it. Initial autoplay rejection retries on the next gesture;

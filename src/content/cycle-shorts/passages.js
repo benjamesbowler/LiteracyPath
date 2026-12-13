@@ -54,9 +54,9 @@ const drafts = [
   ['How did Muddy pull it out?','With a stick',['With a hat','With a net','With a box'],[2]],
   ['Where is the tin at the end?','On a log',['In the mud','In a hut','On the mat'],[4]]]],
  [8,'The Wet Bag',['bag','wet'],[
-  'Muddy has a bag.','That bag is wet.','It is not a bed for an ant.','Muddy sets the bag in the sun.','Now the bag is dry.'],[
-  ['What is wet?','The bag',['The mat','The hat','The log'],[1]],
-  ['Why is the bag not a bed for the ant?','It is wet',['It is red','It is big','It is soft'],[1,2]],
+  'An ant wants to nap on Muddy’s bag.','“Not yet!” says Muddy.','“That bag is wet!”','He sets the bag in the sun.','Now it is dry.','The ant naps on top.'],[
+  ['What does the ant want to do?','Take a nap',['Have a snack','Go for a swim','Dig a hole'],[0]],
+  ['Why does the ant have to wait?','The bag is wet',['The bag is lost','The bag is stuck','The bag is torn'],[0,1,2]],
   ['Where does Muddy put the bag?','In the sun',['In the mud','In a box','In the pond'],[3]]]],
  [9,'A Quilt for Splashy',['quilt','up'],[
   'Splashy has a quilt.','She tugs it up.','It slips off.','Muddy lifts it for her.','He tucks the quilt around her.','“Sit with me,” says Muddy.'],[
@@ -148,6 +148,8 @@ export function cycleShortLearningWords(passage, day = 'friday') {
 }
 function finish(p,cycleNumber,sourcePassageId='') {
  const week = curriculum(cycleNumber);
+ // The ant now wants a nap. Preserve prior responses without applying them to different questions.
+ const edition = cycleNumber === 8 ? { practiceEdition: 'ant-nap' } : {};
  const cumulativeSightWords = Array.from({length:cycleNumber},(_,i)=>curriculum(i+1).highFrequencyWords).flat();
  const vowelHighlights = vowelWeekHighlights[cycleNumber];
  const lesson = longVowelCycle(cycleNumber);
@@ -159,7 +161,7 @@ function finish(p,cycleNumber,sourcePassageId='') {
   const soundTopic = cycleNumber === 16 ? 'Long A sound, the -all word family' : lesson.topic;
   focus = targetWords.length ? `${soundTopic} and sight words` : 'Sight-word review';
  }
- return Object.freeze({...p,targetWords,id:`cycle-short-${cycleNumber}`,cycleNumber,sourcePassageId,
+ return Object.freeze({...p,...edition,targetWords,id:`cycle-short-${cycleNumber}`,cycleNumber,sourcePassageId,
   collection:'Cycle Shorts',world:'Sunny Meadow Farm',readingMode:'Supported Read-Together',
   weeklySightWords:week.highFrequencyWords, cumulativeSightWords,
   focus:`Cycle ${cycleNumber} · ${focus}`,

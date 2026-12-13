@@ -83,11 +83,11 @@ test("the entry gateway gives students and teachers their own branded destinatio
   assert.match(entrySource, /import teacherMarkUrl from "\.\.\/assets\/logomark\.webp"/);
   assert.match(entrySource, /className="entry-teacher-name">\{TEACHER_BRAND\.name\}<\/span>/);
   assert.match(entrySource, /className="entry-teacher-tools">\{TEACHER_BRAND\.areaName\}<\/span>/);
-  assert.match(entrySource, /className="student-entry-card-cta pals-cta">Start playing<\/span>/);
-  assert.match(entrySource, /className="student-entry-card-cta pals-cta">Open Teacher Tools<\/span>/);
-  assert.match(entrySource, /aria-labelledby="student-entry-title"/);
+  assert.match(entrySource, /className="student-entry-card-cta pals-cta">\s*<span id="student-entry-action">Start playing<\/span>/);
+  assert.match(entrySource, /className="student-entry-card-cta pals-cta">\s*<span id="teacher-entry-action">Open Teacher Tools<\/span>/);
+  assert.match(entrySource, /aria-labelledby="student-entry-action student-entry-title"/);
   assert.match(entrySource, /aria-describedby="student-entry-description"/);
-  assert.match(entrySource, /aria-labelledby="teacher-entry-title"/);
+  assert.match(entrySource, /aria-labelledby="teacher-entry-action teacher-entry-title"/);
   assert.match(entrySource, /aria-describedby="teacher-entry-description"/);
   assert.match(
     entryStyles,

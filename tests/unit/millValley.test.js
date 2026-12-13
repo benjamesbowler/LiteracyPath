@@ -1,5 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import {buildMill} from '../../src/components/learn/games/games/burrowMill.js';
+
+test('mill batches each rigid assembly by material and leaves the wheel free to turn',()=>{
+  const cache = new Map();
+  const resources = { get(key, create) {
+    if (!cache.has(key)) cache.set(key, create());
+    return cache.get(key);
+  }};
+  const {base,animate} = buildMill(THREE, resources, {z:4, turns:0, mill:true, garden:false});
+  const [wheel,gate,spray] = base.children.filter(child=>child.isGroup);
+  const meshCount = group=>group.children.filter(child=>child.isMesh).length;
+  assert.deepEqual([base,wheel,gate,spray].map(meshCount), [4,4,2,8]);
+  const start = wheel.rotation.z;
+  animate(1);
+  assert.notEqual(wheel.rotation.z,start);
+  assert.equal(base.rotation.z,0);
+  for (const resource of cache.values()) resource.dispose();
+});
+
 import {createBurrowWorld, turnMillGate, millBypass, millState, placeBurrowPart, undoBurrowEdit, pickupBurrowPart, burrowWaterCells} from '../../src/utils/burrowBuildersRules.js';
 import {validBurrowWorld} from '../../src/utils/burrowBuildersSession.js';
 

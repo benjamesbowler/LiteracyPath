@@ -109,10 +109,10 @@ function CycleClassQuestion({ round, onFeedback, showAnswer, onHideAnswer }) {
   const model = object ? { ...round, ...object, targetWord: object.word } : round;
   const cue = resolveCyclePracticeAudio(model);
   const sourceKey = cue.sequence.join('|');
-  function replay() {
+  function replay(sources = cue.sequence) {
     setSoundFailed(false);
-    if (!cue.sequence.length) { setSoundFailed(true); return; }
-    playCueSequence(cue.sequence, { gapMs: 90, playImmediately: true,
+    if (!sources.length || !sources.every(Boolean)) { setSoundFailed(true); return; }
+    playCueSequence(sources, { gapMs: 90, playImmediately: true,
       onUnavailable: () => { if (live.current) setSoundFailed(true); } });
   }
   useEffect(() => {
@@ -157,12 +157,13 @@ function CycleClassQuestion({ round, onFeedback, showAnswer, onHideAnswer }) {
   const answer = `Choose ${choice?.label || (Array.isArray(model.answer) ? model.answer.join('') : model.answer)}.`;
   return <div className="whole-class-cycle cycle-practice-page">
     <div className="whole-class-instruction"><h3>{round.stationTitle}</h3><p data-child-instruction>{cue.instructionText}</p>
-      <button type="button" onClick={replay}>Hear question</button></div>
+      <button type="button" onClick={() => replay()}>Hear question</button></div>
     {soundFailed && <p role="status">Sound did not play. Try Hear question again, or read the instruction aloud.</p>}
     <div className="cycle-activity-space" ref={space} onLoadCapture={checkPictures}>
       <CycleActivityRenderer key={revision} round={round} disabled={pending || mediaFailed || !picturesReady}
         feedbackPending={pending} mediaRevision={mediaRevision} supportLevel={showAnswer ? 2 : 0}
         assessment={false} reducedMotion={true} onCommit={commit} onSubtarget={setObject}
+        onReplayPart={part => replay(part === "sentence" ? [cue.contentAudio] : cue.targetAudio)}
         onHear={src => { if (src) void playCueAudio(src); }} onMediaFailure={() => setMediaFailed(true)}
         onInteraction={noop} onRetry={noop} onSupport={noop} onStep={noop}/>
     </div>

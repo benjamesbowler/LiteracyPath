@@ -3,7 +3,7 @@
 const topics = new Map([
   ["gr-a-28", "Colors outside"],
   ["gr-a-29", "Hands at work"],
-  ["gr-b-34", "Earth turns"],
+  ["gr-b-34", "Follow the red dot"],
   ["gr-c-37", "Ice, liquid and vapor"],
   ["gr-c-39", "Roofs and signs"],
   ["gr-d-43", "Caring for myself"],

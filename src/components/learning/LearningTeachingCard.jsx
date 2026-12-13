@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import "../../styles/learning-response.css";
+import { LetterNameReplay } from "./letterNameReplay.js";
 import { learningModelPart } from "../../utils/learningResponseAdapters.js";
 
 export function LearningTeachingCard({ episode, explanation, image, word, passage, onGuided, onGuidedStep, onReplay, onLeave, disabled = false }) {
+  const nameReplay = useContext(LetterNameReplay);
   const cardRef = useRef(null);
   const headingRef = useRef(null);
   const values = Array.isArray(episode.expected) ? episode.expected : [episode.expected];
@@ -43,6 +45,7 @@ export function LearningTeachingCard({ episode, explanation, image, word, passag
     {passage && <p className="learning-teaching-passage">{passage}</p>}
     <p className="learning-teaching-explanation">{explanation}</p>
     <div className="learning-teaching-example">
+      {sourceLetter && nameReplay}
       <div className="learning-teaching-model" aria-label="Worked example">{sourceLetter && <><span>{sourceLetter}</span><span aria-hidden="true">→</span></>}{parts.map((part, index) => <span key={index}>{part.image && <img src={part.image} alt="" />}{part.label}</span>)}</div>
       {onReplay && <button className="learning-teaching-replay" type="button" onClick={onReplay} disabled={disabled}>Hear it again</button>}
     </div>

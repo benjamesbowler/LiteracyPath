@@ -76,7 +76,7 @@ const names = words(`ada ali amir arlo ava ben bo cora dylan elena eli esme eva 
 const union = (...lists) => Object.freeze([...new Set(lists.flat())].sort());
 export const LITERACY_MOCK_BEGINNER_VOCABULARY = Object.freeze({
   // Historical publications keep their original admission and saved evidence.
-  contentVersions: words('literacy-mock-v12 literacy-mock-v13 literacy-mock-v14 literacy-mock-v15 literacy-mock-v16 literacy-mock-v17'),
+  contentVersions: words('literacy-mock-v12 literacy-mock-v13 literacy-mock-v14 literacy-mock-v15 literacy-mock-v16 literacy-mock-v17 literacy-mock-v18'),
   areaVersions: words('areas-v6'),
   bands: Object.freeze([0, 1]),
   families: Object.freeze({
@@ -115,10 +115,10 @@ export function literacyMockBeginnerVocabularyIssue(snapshot = {}) {
     ...(snapshot.choices || []).map(choice => typeof choice === 'string' ? choice : choice.label ?? choice.text ?? choice.value),
     ...(snapshot.requiredAudioCues || []).map(cue => cue.text)];
   // V13 uses kid as an exact final-sound contrast for the pictured kit.
-  const listeningScene = ['literacy-mock-v15', 'literacy-mock-v16','literacy-mock-v17'].includes(snapshot.contentVersion) && snapshot.domainId === 'listening'
+  const listeningScene = ['literacy-mock-v15', 'literacy-mock-v16','literacy-mock-v17','literacy-mock-v18'].includes(snapshot.contentVersion) && snapshot.domainId === 'listening'
     && snapshot.adaptiveAreaBand === 1 && snapshot.sourceProvenance?.v15Review?.operation === 'understand-spoken-scene';
   const isFamiliar = word => family.words.has(word) || (listeningScene && listeningSceneWords.has(word))
-    || (['literacy-mock-v13', 'literacy-mock-v14', 'literacy-mock-v15', 'literacy-mock-v16','literacy-mock-v17'].includes(snapshot.contentVersion) && snapshot.domainId === 'phonics' && word === 'kid');
+    || (['literacy-mock-v13', 'literacy-mock-v14', 'literacy-mock-v15', 'literacy-mock-v16','literacy-mock-v17','literacy-mock-v18'].includes(snapshot.contentVersion) && snapshot.domainId === 'phonics' && word === 'kid');
   const unfamiliarWords = [...new Set(text.flatMap(tokens).filter(word => !isFamiliar(word)))].sort();
   if (!unfamiliarWords.length) return null;
   return {

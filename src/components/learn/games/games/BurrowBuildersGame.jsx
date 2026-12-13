@@ -22,7 +22,7 @@ import { loadThree, createRenderer, disposeObject, disposeRenderer, detectQualit
 import { createPalFigure, animatePalFigure, createWorldTree, createGraphemeTexture, createWoodMaterial } from '../shared/physicalArcadeWorld.js';
 import { physicalThemeForDifficulty } from '../shared/physicalArcadeThemes.js';
 import { createQuestFrameBudgetState, sampleQuestFrameBudget } from '../../../../utils/questPerformance.js';
-import { BURROW_CAMERA_BEARING, burrowCameraTargetY, createBurrowCanvasWorld } from './burrowBuildersCanvasWorld.js';
+import { BURROW_CAMERA_BEARING, burrowCameraTargetY, burrowLetterTile, createBurrowCanvasWorld } from './burrowBuildersCanvasWorld.js';
 import './BurrowBuildersGame.css';
 
 const QUICK_PARTS = Object.freeze(['wood', 'stone', 'bridge']);
@@ -272,8 +272,13 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
         if (mission.kind === 'spelling') {
           const rack = new THREE.Group();
           mission.choices.forEach((chunk, index) => {
-            const brick = new THREE.Mesh(new RoundedBoxGeometry(.62, .54, .4, 1, .04), resources.get('wood', () => createWoodMaterial(THREE, { color: theme.wood }))); brick.position.set(-3.9 + (index % 3) * .7, .84, 3.5 + Math.floor(index / 3) * .7); brick.userData.chunk = chunk;
-            const glyph = new THREE.Mesh(new THREE.PlaneGeometry(.51, .44), new THREE.MeshBasicMaterial({ map: createGraphemeTexture(THREE, chunk), transparent: true })); glyph.userData.chunk = chunk;
+            const tile = burrowLetterTile(index);
+            const brick = new THREE.Mesh(new RoundedBoxGeometry(.62, .54, .4, 1, .04), resources.get('wood', () => createWoodMaterial(THREE, { color: theme.wood }))); brick.position.set(tile.x, tile.y, tile.z); brick.userData.chunk = chunk;
+            const glyph = new THREE.Mesh(new THREE.PlaneGeometry(tile.width, tile.height), new THREE.MeshBasicMaterial({
+              map: createGraphemeTexture(THREE, chunk), transparent: true, depthTest: false, depthWrite: false
+            }));
+            glyph.renderOrder = 50;
+            glyph.userData.chunk = chunk;
             glyph.userData.billboardAnchor = brick.position.clone(); glyph.userData.billboardDepth = .37;
             rack.add(brick, glyph); rayTargets.push(brick, glyph); labels.push(glyph);
           });
@@ -417,7 +422,10 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
       if (!ray.value) return null;
       const rect = mount.getBoundingClientRect(); pointer.value.set((event.clientX - rect.left) / rect.width * 2 - 1, 1 - (event.clientY - rect.top) / rect.height * 2);
       ray.value.setFromCamera(pointer.value, camera);
-      const intersection = ray.value.intersectObjects(rayTargets)[0], hit = intersection?.object;
+      const intersections = ray.value.intersectObjects(rayTargets);
+      // The visible label must win over any wooden edge in front of it.
+      const intersection = intersections.find(hit => hit.object.userData.chunk && hit.object.userData.billboardAnchor) || intersections[0];
+      const hit = intersection?.object;
       return hit ? { chunk: hit.userData.chunk, cell: hit.userData.cell || hit.userData.cells?.[intersection.instanceId] } : null;
     };
     const select = event => {
@@ -490,10 +498,12 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
           preview.userData.direction.visible = !remove;
           preview.userData.blocked.visible = previewResult.valid === false;
           diagnosticsRef.current.placementPreview = { ...previewResult };
-          const focusX = reading || mill ? 0 : Math.max(-.5, Math.min(.5, world.player.x - 5)), focusZ = reading || mill ? 0 : Math.max(-.3, Math.min(.3, world.player.z - 5));
+          // Word kits use the same fixed centre as Canvas so a change of
+          // renderer cannot shift the letters under a pending touch.
+          const focusX = !free || mill ? 0 : Math.max(-.5, Math.min(.5, world.player.x - 5)), focusZ = !free || mill ? 0 : Math.max(-.3, Math.min(.3, world.player.z - 5));
           // Keep the builder below the HUD when walking on a tall sculpture.
-          const targetHeight = reading || height <= .6 ? 0 : height + .35;
-          if(cameraHeight===null||reading)cameraHeight=targetHeight;
+          const targetHeight = !free || height <= .6 ? 0 : height + .35;
+          if(cameraHeight===null||!free)cameraHeight=targetHeight;
           else if(!paused)cameraHeight+=(targetHeight-cameraHeight)*arcadeDampingFactor(previousFrame?Math.min(.1,(time-previousFrame)/1000):0,.12);
           const focusY=cameraHeight;
           camera.position.set(focusX + Math.sin(angle) * distance + Math.cos(angle) * 11, (reading ? 12 : 10) + focusY, focusZ + Math.cos(angle) * distance - Math.sin(angle) * 11);
@@ -769,6 +779,7 @@ export default function BurrowBuildersGame({ picnicTrip: trip = false, difficult
           if(!cell)return;
           tool='build'; setEditMode('build');
           updateWorld({...before,selection:cell,selectedPart:'channel'},'Place the second channel here.');
+          api.accessibleView(true);
           setBuildView(true);
         } else {
           const after=turnMillGate(before);
@@ -776,7 +787,7 @@ export default function BurrowBuildersGame({ picnicTrip: trip = false, difficult
           updateWorld(after,after===before?'Leave a clear bank or try another island.':millState(after).order);
           setBuildView(false);
         }
-        setDrawer(null); rootRef.current?.focus();
+        drawerRef.current = null; setDrawer(null); rootRef.current?.focus();
       },
       waterKit() {
         if (isPaused() || state.saveError || !(state.freeBuilding || state.phase === 'creative')) return;
@@ -784,7 +795,8 @@ export default function BurrowBuildersGame({ picnicTrip: trip = false, difficult
         if (world().blocks.some(b => (b.x===3 || b.x===4) && b.z===5)) return;
         tool = 'build'; setEditMode('build');
         updateWorld({ ...world(), selection:cell, selectedPart:'channel' }, 'Place the channel between the water and the seeds.');
-        setDrawer(null);
+        drawerRef.current = null; setDrawer(null);
+        api.accessibleView(true);
         setBuildView(true);
         rootRef.current?.focus();
       },
@@ -940,7 +952,9 @@ export default function BurrowBuildersGame({ picnicTrip: trip = false, difficult
   }, [missions, difficulty, sessionSeed, journeyIndex, progressScopeKey, startLevel, resumedCheckpoint, picnicTrip]);
 
   useEffect(() => { soundRef.current = isSoundEnabled; apiRef.current?.soundEnabled(isSoundEnabled); }, [isSoundEnabled]);
-  useEffect(() => { apiRef.current?.accessibleView(buildView); }, [buildView, fallback]);
+  // A performance downgrade replaces only the canvas. Keep held keys until
+  // keyup. Actual context loss, blur and a change of view still release input.
+  useEffect(() => { apiRef.current?.accessibleView(buildView); }, [buildView]);
   const mission = missions[game.cursor], world = game.worlds[game.islandId], creative = game.phase === 'creative' || game.freeBuilding;
   const theme = physicalThemeForDifficulty(difficulty);
   const flow = millState(world);
@@ -957,7 +971,10 @@ export default function BurrowBuildersGame({ picnicTrip: trip = false, difficult
     if (imageFailed || !mission.image) apiRef.current?.pictureUnavailable();
     else if (pictureRef.current?.complete && pictureRef.current.naturalWidth > 0) apiRef.current?.pictureDelivered();
   }, [creative, isReading, imageFailed, mission.image, game.cursor, game.phase]);
-  const onFallback = useMemo(() => value => { presented.current = null; setVisibleIsland(null); fallbackRef.current = value; setFallback(value); setBuildView(false); }, []);
+  // Only the world renderer changes. Keep an already presented island and
+  // the child's overhead map active, including a Place tap in progress.
+  // First presentation and island changes still wait for onPresented.
+  const onFallback = useMemo(() => value => { fallbackRef.current = value; setFallback(value); }, []);
 
   const openDrawer = kind => { if (stateRef.current.saveError) { rootRef.current?.querySelector('.burrow-builders__save-error button')?.focus(); return; } drawerRef.current = kind; apiRef.current?.releaseInput(); if (!stateRef.current.saveError) setDrawer(kind); };
   const closeDrawer = () => { drawerRef.current = null; setDrawer(null); rootRef.current?.focus(); };
@@ -1002,7 +1019,7 @@ export default function BurrowBuildersGame({ picnicTrip: trip = false, difficult
       </div>
     </header>
     <div className="burrow-builders__utility">
-      {game.phase === 'creative' ? <button type="button" onClick={() => openDrawer('islands')} aria-label="Choose another building outing"><BookOpen size={25} /><span>More kits</span></button> : <button type="button" onClick={() => apiRef.current?.freeBuild()}>{creative ? <BookOpen size={25} /> : <Cube size={25} />}<span>{creative ? 'Word kits' : 'Free build'}</span></button>}
+      {game.phase === 'creative' ? <button type="button" onClick={() => openDrawer('islands')} aria-label="Choose another building outing"><BookOpen size={25} /><span>More kits</span></button> : <button type="button" disabled={!islandReady || game.saveError || paused} onClick={() => apiRef.current?.freeBuild()}>{creative ? <BookOpen size={25} /> : <Cube size={25} />}<span>{creative ? 'Word kits' : 'Free build'}</span></button>}
       <button type="button" onClick={() => openDrawer('tools')} aria-label="Open island tools"><Tree size={25} /><span>Island</span></button>
     </div>
     <div className="burrow-builders__scene">

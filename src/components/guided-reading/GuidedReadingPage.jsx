@@ -10,7 +10,7 @@ import { useHopAndStopPublished } from "../action-songs/useHopAndStopPublished.j
 /* eslint-disable no-unused-vars, react-hooks/set-state-in-effect -- LEGACY-LINT: pre-strict-rules file; new code must not add violations. */
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { APP_READING_LEVELS, getBookTextAnalysis, appReadingLevelLabel } from "../../utils/guidedReading/bookTextAnalysis.js";
-import { normalizeReadingApostrophes } from "../../utils/guidedReading/textMetrics.js";
+import { normalizeReadingApostrophes, tokenizeReadingText as printedPageWords } from "../../utils/guidedReading/textMetrics.js";
 import BookLevelGuide from "./BookLevelGuide.jsx";
 import BookPdfDownload from "./BookPdfDownload.jsx";
 import { ImmersiveReader } from "./ImmersiveReader.jsx";
@@ -102,6 +102,7 @@ import { STOP_CHILD_AUDIO_EVENT } from "../../utils/audio/childAudioLifecycle.js
 import { AUDIO_GUIDED_READING_PATHS } from "../../data/generated/audioGuidedReadingPaths.generated.js";
 import { BuddyReaderBar } from "./BuddyReaderBar.jsx";
 import GuidedReadingTransport from "./GuidedReadingTransport.jsx";
+import { guidedReadingPageNoteDate } from "../../utils/guidedReading/teacherNotes.js";
 import { guidedReadingBookmark } from "../../utils/guidedReading/bookmark.js";
 import BookDiscussionPanel from "./BookDiscussionPanel.jsx";
 import { appendBuddyTurn, buildBuddyReaderPlan, summarizeBuddyReader } from "../../utils/guidedReading/buddyReader.js";
@@ -110,6 +111,10 @@ import "../../styles/buddy-reader.css";
 
 const GUIDED_READING_MEDIA_VERSION = "20260603-continuity-1";
 const GUIDED_READING_WORD_RATE = 0.9;
+
+function savedReadingResult({ attempted, correct, accuracy }) {
+  return attempted ? `${progressPhrase(correct, attempted)} correct · ${accuracy}% accuracy` : "No marked words";
+}
 
 function readingPageParagraphs(book, page) {
   const text = page?.text || "";
@@ -710,10 +715,11 @@ export function GuidedReadingPage({
   };
   const currentPageRecord = record.pages?.[pageIndex] || {
     wordMarks: {},
-    wordTexts: page?.words?.map(word => word.text) || [],
+    wordTexts: printedPageWords(page?.text),
     note: ""
   };
   const summary = summarizeGuidedReadingRecord(record);
+  const accuracyLabel = summary.attempted ? `${summary.accuracy}%` : "Not marked";
   const readingProgress = selectedBook ? getGuidedReadingProgress(selectedBook, record) : null;
   const selectedReview = selectedBook
     ? reviewByBookId[selectedBook.id] || { status: "pending", reviewNote: "" }
@@ -1190,14 +1196,20 @@ export function GuidedReadingPage({
     if (!page) return;
     const previous = getWorkingRecord();
     const previousPageRecord = previous.pages?.[pageIndex] || currentPageRecord;
+    const now = new Date().toISOString();
+    // A later word mark must not move a saved note to the marking date.
+    const noteUpdatedAt = Object.hasOwn(nextPageRecord, "note")
+      ? now
+      : guidedReadingPageNoteDate(previousPageRecord);
     updateRecord({
       pages: {
         ...previous.pages,
         [pageIndex]: {
           ...previousPageRecord,
-          wordTexts: (page.words || []).map(word => word.text),
-          updatedAt: new Date().toISOString(),
-          ...nextPageRecord
+          wordTexts: printedPageWords(page.text),
+          updatedAt: now,
+          ...nextPageRecord,
+          ...((previousPageRecord.note || nextPageRecord.note) && { noteUpdatedAt })
         }
       }
     });
@@ -1234,7 +1246,7 @@ export function GuidedReadingPage({
   }
 
   function updateWholeBookNote(wholeBookNote) {
-    updateRecord({ wholeBookNote });
+    updateRecord({ wholeBookNote, wholeBookNoteUpdatedAt: new Date().toISOString() });
   }
 
   function completeBook() {
@@ -2108,7 +2120,7 @@ export function GuidedReadingPage({
               {recordSummaries.map(item => (
                 <article key={item.bookId}>
                   <strong>{item.title}</strong>
-                  <span>{progressPhrase(item.correct, item.attempted)} correct · {item.accuracy}% accuracy</span>
+                  <span>{savedReadingResult(item)}</span>
                   <span>{item.supportWords.length ? `Support: ${item.supportWords.join(", ")}` : "No support words marked"}</span>
                 </article>
               ))}
@@ -3003,7 +3015,6 @@ export function GuidedReadingPage({
 
                           return (
                             <span className="guided-word-run" key={`word-${group.sentenceIndex}-${item.index}-${item.wordIndex}`}>
-                            <span aria-hidden="true">{leading}</span>
                             <button
                               aria-label={isWordAudioLoading ? `Loading support for ${item.token}` : `${readerInteractionMode === "marking" ? `Mark ${item.token}, ${({ correct: "read correctly", support: "needs support" })[mark] || "unmarked"}` : `Get reading help for ${item.token}`}`}
                               aria-pressed={readerInteractionMode === "marking" ? selectedMarkWord?.index === item.wordIndex : undefined}
@@ -3022,9 +3033,10 @@ export function GuidedReadingPage({
                                   : "Tap again for the next reading-help step."}
                               type="button"
                             >
-                              {item.token}
+                              {/* Keep punctuation next to the print inside the minimum tap area.
+                                  Word help and teacher marks still use the bare token. */}
+                              <span>{leading}{item.token}{trailing}</span>
                             </button>
-                            <span aria-hidden="true">{trailing}</span>
                             </span>
                           );
                         })}
@@ -3184,7 +3196,7 @@ export function GuidedReadingPage({
               <span>Attempted: {summary.attempted}</span>
               <span>Correct: {summary.correct}</span>
               <span>Support: {summary.support}</span>
-              <span>Accuracy: {summary.accuracy}%</span>
+              <span>Accuracy: {accuracyLabel}</span>
             </div>
           </aside>}
         </section>
@@ -3218,7 +3230,7 @@ export function GuidedReadingPage({
             </div>
             <div>
               <span>Accuracy</span>
-              <strong>{summary.accuracy}%</strong>
+              <strong>{accuracyLabel}</strong>
             </div>
           </div>
 
@@ -3266,7 +3278,7 @@ export function GuidedReadingPage({
             {recordSummaries.map(item => (
               <article key={item.bookId}>
                 <strong>{item.title}</strong>
-                <span>{progressPhrase(item.correct, item.attempted)} correct · {item.accuracy}% accuracy</span>
+                <span>{savedReadingResult(item)}</span>
                 <span>{item.supportWords.length ? `Support: ${item.supportWords.join(", ")}` : "No support words marked"}</span>
               </article>
             ))}

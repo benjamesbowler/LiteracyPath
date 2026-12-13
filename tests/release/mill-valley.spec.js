@@ -14,6 +14,7 @@ test('Mill Valley routes both streams and saves the bypass',async({page},testInf
   await expect.poll(async()=> (await snap(page))?.mill?.garden).toBe(true);
   await name(page,'Open island tools').click();
   await name(page,'Dig a second channel').click();
+  await expect(name(page,'Place selected building piece')).toBeEnabled();
   await page.locator('.burrow-builders').focus();
   await page.keyboard.press('e');
   await expect.poll(async()=> (await snap(page))?.mill).toMatchObject({mill:true,garden:true});

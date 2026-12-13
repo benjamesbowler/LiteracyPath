@@ -43,7 +43,8 @@ export async function reviewedSiblingImageDeliveries() {
     images.push({path:source,sha256:outputSha256});
   }
   const sequence = await read("source-art/guided-reading-remediation/2026-12-12/sequence-repairs.json");
-  for (const {path, sha256, observation} of sequence) {
+  const closeReading = await read("source-art/guided-reading-remediation/2026-12-12/close-reading-repairs.json");
+  for (const {path, sha256, observation} of [...sequence, ...closeReading]) {
     if (!observation?.trim()) throw Error("Missing sequence review for " + path);
     if (path.startsWith("/guided-reading/")) images.push({path, sha256});
   }

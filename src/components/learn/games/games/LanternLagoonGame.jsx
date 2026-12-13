@@ -28,10 +28,9 @@ function AnimalFallback({ species, action = 'sitting' }) {
     </g>
   </svg>;
 }
-function AnimalArt({ choice, marker=false }) {
+function AnimalArt({ choice }) {
   const [failed, setFailed] = useState(false);
   const src = choice.species === 'rabbit' ? LANTERN_ASSETS[`rabbit-${choice.action}`]?.path : LANTERN_ANIMAL_ASSETS[choice.species];
-  if(marker && (failed || !src))return <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 16L12 24L28 6" fill="none" stroke="#173747" strokeWidth="5" strokeLinecap="round"/></svg>;
   return failed || !src ? <AnimalFallback species={choice.species} action={choice.action} />
     : <img className="lantern-animal-art" src={src} alt="" draggable="false" onError={() => setFailed(true)} />;
 }
@@ -309,7 +308,7 @@ export default function LanternLagoonGame(props) {
       <div className="lantern-traveller" aria-hidden="true"><LanternArt /></div>
       <div className="lantern-stepping-route" aria-hidden="true">{state.deck.rounds.map((step,index) => {
         const lit = index < state.round || index === state.round && ['correct','complete'].includes(state.phase);
-        return <i key={step.id} className={lit ? 'is-open' : ''}>{lit && <AnimalArt marker choice={step.choices.find(c=>c.id===step.answerId)}/>}</i>;
+        return <i key={step.id} className={lit ? 'is-open' : ''}>{lit && <AnimalArt choice={step.choices.find(c=>c.id===step.answerId)}/>}</i>;
       })}</div>
       {paused && <div className="lantern-pause-state" role="status">Paused</div>}
       {state.phase === 'complete' && <div className="lantern-completion">

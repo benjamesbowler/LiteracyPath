@@ -60,6 +60,8 @@ test('first oral response freezes incomplete delivery even when subsequent feedb
 test('only a delivered, unmodelled first answer can be independent oral practice, never mastery', () => {
   const round = buildDrumTrailRounds()[0];
   const independent = commitDrumTrailAnswer(newDrumTrailEvidence(),round,round.syllables,{delivery:'delivered'});
+  assert.equal(independent.response.presentationVersion, 3);
+  assert.equal(independent.response.construct, 'oral-whole-word-syllable-count');
   assert.equal(independent.response.independentOralPractice,true); assert.equal(independent.response.practiceOnly,true);
   for (const context of [{delivery:'unavailable'}, {delivery:'delivered',modelUsed:true}, {delivery:'delivered',supportReasons:['mission-help']}]) {
     const answer = commitDrumTrailAnswer(newDrumTrailEvidence(),round,round.syllables,context);
@@ -127,6 +129,16 @@ test('same seed/cursor reload recovers the held first response, with strict scop
   try {
     const rounds=buildDrumTrailRounds('easy',123), result=commitDrumTrailAnswer(newDrumTrailEvidence(),rounds[0],rounds[0].syllables,{delivery:'pending'});
     const snapshot={seed:123,cursor:0,index:0,roundId:rounds[0].roundId,phase:'correct',score:10,delivery:'pending',selected:rounds[0].syllables,evidence:result.evidence,supportReasons:['answered-before-whole-word-ended']};
+    for (const version of [1, 2]) {
+      const earlier = structuredClone(snapshot);
+      Object.assign(earlier.evidence.firstResponses[0], {
+        presentationVersion: version, wordVisible: version === 2,
+        construct: version === 2 ? 'multimodal-whole-word-syllable-count' : rounds[0].construct,
+      });
+      assert.equal(saveDrumTrailSession('learner-a', 'easy', earlier).localSaved, true);
+      const resumed = loadDrumTrailSession('learner-a', 'easy', 123, 0, rounds);
+      assert.deepEqual(resumed.evidence.firstResponses, earlier.evidence.firstResponses);
+    }
     assert.equal(saveDrumTrailSession('learner-a','easy',snapshot).localSaved,true);
     assert.equal(loadDrumTrailSession('learner-a','easy',123,0,rounds).index,0,'held item survives active index commit');
     assert.equal(loadDrumTrailSession('learner-a','easy',123,0,rounds).evidence.firstResponses[0].stimulusDelivered,false);

@@ -5,7 +5,7 @@
   "gateSemantics": {
     "mode": "fail-closed",
     "rule": "Every active page must have an exact displayed-text hash, image path, image-file hash and approved/replace decision. Any changed text, path or image bytes invalidate this audit record and require re-audit.",
-    "releaseFingerprintSha256": "c4633212af16216f126d67b3cf34d9bee83047c809341ad9cd605591555d1658"
+    "releaseFingerprintSha256": "503e67c751a3cafb09540e4aaddcca01cf19ba5f75cd39b3a363755aa7f31954"
   },
   "scope": {
     "activeBooksAudited": 446,
@@ -14458,14 +14458,24 @@
       "title": "Sunny's Two-Part Picnic",
       "level": "C",
       "pageNumber": 8,
-      "displayedText": "Cool shade. Warm berries. One picnic for all!",
+      "displayedText": "“One for you, Sunny,” says Chompy.",
       "imagePath": "/guided-reading/series/dino-pals/book-26/page-008.webp",
-      "textSha256": "ed45b1888f6c0fe75ef3a19c69dae9d34960fc3280d399315592e672207ba7cb",
-      "imageSha256": "070ff0588a73a0cd148e86b13b013bf8fab4d9f035f13a22ab15f1eec437eb80",
+      "textSha256": "732d5bfac848d643715326e905e6edd26004313ec55d980e560017e90a35b9d3",
+      "imageSha256": "c721631f6487529b9a6a37839158e4c193025fa310d43915e1494ba7b663932b",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "closeReadingReview": {
+        "reviewedAt": "2026-12-12",
+        "reviewer": "Codex reading editor",
+        "observation": "Chompy holds out one red berry toward Sunny. Grumpy rests in the shade on the green mat. The bowl stays on the purple mat in the sun, just where Chompy warmed the berries on page 7.",
+        "prior": {
+          "displayedText": "Cool shade. Warm berries. One picnic for all!",
+          "textSha256": "ed45b1888f6c0fe75ef3a19c69dae9d34960fc3280d399315592e672207ba7cb",
+          "imageSha256": "070ff0588a73a0cd148e86b13b013bf8fab4d9f035f13a22ab15f1eec437eb80"
+        }
+      }
     },
     {
       "bookId": "dino-pals-27-bossys-three-paths",
@@ -17422,84 +17432,144 @@
       "title": "Day and Night",
       "level": "D",
       "pageNumber": 2,
-      "displayedText": "The side toward the Sun has day.",
+      "displayedText": "Sunlight fills my room. I stretch and get up.",
       "imagePath": "/guided-reading/nonfiction/first-facts/book-19/page-002.webp",
-      "textSha256": "19ccf0a45603f715e11c12739f292de70df65bee7422b888865143875c1b217e",
+      "textSha256": "0dbabe2f1a8f118d3036e1b2afeebc13d75407527861b84ce3f42f2be8b34aef",
       "imageSha256": "99b682597da1c04fac2db5c7f0f3abe36a87533ba42ab9f8b6dc6dc0f8c02ac7",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "closeReadingReview": {
+        "reviewedAt": "2026-12-12",
+        "reviewer": "Codex reading editor",
+        "observation": "A child stretches in bed next to a sunny window.",
+        "prior": {
+          "displayedText": "The side toward the Sun has day.",
+          "textSha256": "19ccf0a45603f715e11c12739f292de70df65bee7422b888865143875c1b217e",
+          "imageSha256": "99b682597da1c04fac2db5c7f0f3abe36a87533ba42ab9f8b6dc6dc0f8c02ac7"
+        }
+      }
     },
     {
       "bookId": "first-facts-a-19-day-and-night",
       "title": "Day and Night",
       "level": "D",
       "pageNumber": 3,
-      "displayedText": "Earth turns all day and all night.",
+      "displayedText": "Earth turns while I play.",
       "imagePath": "/guided-reading/nonfiction/first-facts/book-19/page-003.webp",
-      "textSha256": "3c3c73e12ecd9db231e67474dff569a014dd5557268f5fb416de13ba049dffed",
+      "textSha256": "0c5858891b9a83605acf12f328fea80a77f3610babcbbc3314527be002a894d0",
       "imageSha256": "1fc76fd65e3ea825a7d852a1589b008fa834797c3dccf721023ea92e6163cc11",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "closeReadingReview": {
+        "reviewedAt": "2026-12-12",
+        "reviewer": "Codex reading editor",
+        "observation": "A curved arrow shows Earth turning. The child played ball on the previous page.",
+        "prior": {
+          "displayedText": "Earth turns all day and all night.",
+          "textSha256": "3c3c73e12ecd9db231e67474dff569a014dd5557268f5fb416de13ba049dffed",
+          "imageSha256": "1fc76fd65e3ea825a7d852a1589b008fa834797c3dccf721023ea92e6163cc11"
+        }
+      }
     },
     {
       "bookId": "first-facts-a-19-day-and-night",
       "title": "Day and Night",
       "level": "D",
       "pageNumber": 4,
-      "displayedText": "The side turned from the Sun has night.",
+      "displayedText": "Earth turns my house away from the Sun. Now it’s night.",
       "imagePath": "/guided-reading/nonfiction/first-facts/book-19/page-004.webp",
-      "textSha256": "d84aed3185eee27e5a07fc19c727eea54063a52dd58d29f03917628485d5bc88",
+      "textSha256": "c62a6a82cc44bb105bce1c3958f97305693a39a61df40648d9dbde1d80786f8e",
       "imageSha256": "13ef3bb8b0f3b0950b0d8a4ef302da350cdf2eafcfbbdc577c7b359e521a2655",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "closeReadingReview": {
+        "reviewedAt": "2026-12-12",
+        "reviewer": "Codex reading editor",
+        "observation": "The same house now has lit windows and a dark sky.",
+        "prior": {
+          "displayedText": "The side turned from the Sun has night.",
+          "textSha256": "d84aed3185eee27e5a07fc19c727eea54063a52dd58d29f03917628485d5bc88",
+          "imageSha256": "13ef3bb8b0f3b0950b0d8a4ef302da350cdf2eafcfbbdc577c7b359e521a2655"
+        }
+      }
     },
     {
       "bookId": "first-facts-a-19-day-and-night",
       "title": "Day and Night",
       "level": "D",
       "pageNumber": 5,
-      "displayedText": "The Moon can appear by day or night.",
+      "displayedText": "I see the Moon at night. Sometimes I see it by day, too!",
       "imagePath": "/guided-reading/nonfiction/first-facts/book-19/page-005.webp",
-      "textSha256": "6d15b1c3f73523123fac59a7759ffb08afc722963d70eaae5299cc28e426ce6b",
+      "textSha256": "2b6ccf60c03e743f73141c45e8c6c0436b076fdab83878eb27140472ba99bf86",
       "imageSha256": "9de483ae12d1d451d32174cf4c592d1a96ce3f839fa888d2b6114a7c718d8f75",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "closeReadingReview": {
+        "reviewedAt": "2026-12-12",
+        "reviewer": "Codex reading editor",
+        "observation": "Both pictures show a Moon above the apple tree. The blue sky and white clouds distinguish daytime.",
+        "prior": {
+          "displayedText": "The Moon can appear by day or night.",
+          "textSha256": "6d15b1c3f73523123fac59a7759ffb08afc722963d70eaae5299cc28e426ce6b",
+          "imageSha256": "9de483ae12d1d451d32174cf4c592d1a96ce3f839fa888d2b6114a7c718d8f75"
+        }
+      }
     },
     {
       "bookId": "first-facts-a-19-day-and-night",
       "title": "Day and Night",
       "level": "D",
       "pageNumber": 6,
-      "displayedText": "Earth turns. Day changes to night.",
+      "displayedText": "While it’s night here, it’s daytime somewhere else.",
       "imagePath": "/guided-reading/nonfiction/first-facts/book-19/page-006.webp",
-      "textSha256": "d094bdc0b292345f0386b2a86474118c25fcc9f6d55190ebcbdb196612b144b6",
+      "textSha256": "db05b17c06973af432528914a52898cb3d6f943b76e83d3bfe8c80a0ada35d30",
       "imageSha256": "3bb8f39ac7bff9c3cbc1341c59977f24cfdce7c2dd001a8abadfa09dc585bd7a",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "closeReadingReview": {
+        "reviewedAt": "2026-12-12",
+        "reviewer": "Codex reading editor",
+        "observation": "Red markers span a sunlit and a dark half.",
+        "prior": {
+          "displayedText": "Earth turns. Day changes to night.",
+          "textSha256": "d094bdc0b292345f0386b2a86474118c25fcc9f6d55190ebcbdb196612b144b6",
+          "imageSha256": "3bb8f39ac7bff9c3cbc1341c59977f24cfdce7c2dd001a8abadfa09dc585bd7a"
+        }
+      }
     },
     {
       "bookId": "first-facts-a-19-day-and-night",
       "title": "Day and Night",
       "level": "D",
       "pageNumber": 7,
-      "displayedText": "Earth keeps turning. Day comes back.",
+      "displayedText": "My window fills with light again. Good morning!",
       "imagePath": "/guided-reading/nonfiction/first-facts/book-19/page-007.webp",
-      "textSha256": "7c1c193cfc6bd45ef7629935f1595d92ffb47b400e3fa0f06dfa4b886641954b",
+      "textSha256": "f21afdd5a0a0f2e829549b16628e92f8a9d3e64e281e8f1e2df17fd36f70998f",
       "imageSha256": "1e572bafaf649f91f75400f81b21f01863b9a0a98ad6913b349684c97529215d",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "closeReadingReview": {
+        "reviewedAt": "2026-12-12",
+        "reviewer": "Codex reading editor",
+        "observation": "The same cottage and tree appear in daylight, at night and as light returns.",
+        "prior": {
+          "displayedText": "Earth keeps turning. Day comes back.",
+          "textSha256": "7c1c193cfc6bd45ef7629935f1595d92ffb47b400e3fa0f06dfa4b886641954b",
+          "imageSha256": "1e572bafaf649f91f75400f81b21f01863b9a0a98ad6913b349684c97529215d"
+        }
+      }
     },
     {
       "bookId": "first-facts-a-20-my-five-senses",
@@ -21954,9 +22024,9 @@
       "title": "Day and Night",
       "level": "D",
       "pageNumber": 1,
-      "displayedText": "Sunlight reaches one side of Earth.",
+      "displayedText": "See the red dot? It marks our town.",
       "imagePath": "/guided-reading/regen/pages/gr-b-34-page-01.webp",
-      "textSha256": "07a5e01c9cda38d6c30b81934c970aa8b476f4a642d8188a9d41a95776f0fab5",
+      "textSha256": "a9f919f82c698e5769aa4cff21061bbb7005e2e2cecb935b9d3c52f0ca8902b3",
       "imageSha256": "2b2c63e1c6096f0e214625f6113a5c358f1aa4dac12caff0d7bb7219c8943536",
       "status": "approved",
       "issueCodes": [],
@@ -21980,6 +22050,16 @@
           "imageSha256": "96bbd9508e46ffe0fbfb7a28eaea731f23dc16d51a36e7e0ceb5543bb1632dcd",
           "status": "approved"
         }
+      },
+      "closeReadingReview": {
+        "reviewedAt": "2026-12-12",
+        "reviewer": "Codex reading editor",
+        "observation": "The red dot sits on a green patch facing the Sun.",
+        "prior": {
+          "displayedText": "Sunlight reaches one side of Earth.",
+          "textSha256": "07a5e01c9cda38d6c30b81934c970aa8b476f4a642d8188a9d41a95776f0fab5",
+          "imageSha256": "2b2c63e1c6096f0e214625f6113a5c358f1aa4dac12caff0d7bb7219c8943536"
+        }
       }
     },
     {
@@ -21987,9 +22067,9 @@
       "title": "Day and Night",
       "level": "D",
       "pageNumber": 2,
-      "displayedText": "That side has daytime.",
+      "displayedText": "Our playground is in the sunlight. It’s day!",
       "imagePath": "/guided-reading/regen/pages/gr-b-34-page-02.webp",
-      "textSha256": "485f0842f113846a5c70940bbaf8ed6a82f7f386250293712e9965d1c3b68002",
+      "textSha256": "6f7b509888819a5fbee522c5588e051bfccdbb318102fc0202e5bcc7c8855130",
       "imageSha256": "5bf4b9d8ea1502f615b513741e659ee26d37c0257cbb88ba46de901c6ec09cd6",
       "status": "approved",
       "issueCodes": [],
@@ -22013,6 +22093,16 @@
           "imageSha256": "a4262d9cffc1281d1f3ed9c2cc5154123ea5ceb46c42e8c7b938f245bef43a0c",
           "status": "approved"
         }
+      },
+      "closeReadingReview": {
+        "reviewedAt": "2026-12-12",
+        "reviewer": "Codex reading editor",
+        "observation": "The playground and children are in full sun.",
+        "prior": {
+          "displayedText": "That side has daytime.",
+          "textSha256": "485f0842f113846a5c70940bbaf8ed6a82f7f386250293712e9965d1c3b68002",
+          "imageSha256": "5bf4b9d8ea1502f615b513741e659ee26d37c0257cbb88ba46de901c6ec09cd6"
+        }
       }
     },
     {
@@ -22020,9 +22110,9 @@
       "title": "Day and Night",
       "level": "D",
       "pageNumber": 3,
-      "displayedText": "Earth keeps turning.",
+      "displayedText": "Watch the dot as Earth turns.",
       "imagePath": "/guided-reading/regen/pages/gr-b-34-page-03.webp",
-      "textSha256": "4c2ca6862a314c031285dcd0665c8b4db031b04be3277680aaafb3bd1dafd39b",
+      "textSha256": "9976cd2ef13cccb7bf96feeab391552c76944025cd9262b5dd7fbebaa5c8c747",
       "imageSha256": "f770b553a032ac823b2d00396619b48608c9209fe0b54b1249188ab3cd61976b",
       "status": "approved",
       "issueCodes": [],
@@ -22046,6 +22136,16 @@
           "imageSha256": "09cd8b03996247c56d73f613002bf0340fdea07758d8d324b8d6f5737c8155cb",
           "status": "approved"
         }
+      },
+      "closeReadingReview": {
+        "reviewedAt": "2026-12-12",
+        "reviewer": "Codex reading editor",
+        "observation": "The marked town approaches the dark half.",
+        "prior": {
+          "displayedText": "Earth keeps turning.",
+          "textSha256": "4c2ca6862a314c031285dcd0665c8b4db031b04be3277680aaafb3bd1dafd39b",
+          "imageSha256": "f770b553a032ac823b2d00396619b48608c9209fe0b54b1249188ab3cd61976b"
+        }
       }
     },
     {
@@ -22053,9 +22153,9 @@
       "title": "Day and Night",
       "level": "D",
       "pageNumber": 4,
-      "displayedText": "Our place turns away from the Sun.",
+      "displayedText": "Earth turns our town away from the Sun.",
       "imagePath": "/guided-reading/regen/pages/gr-b-34-page-04.webp",
-      "textSha256": "5d0f86f09ff71174637b2b5c1fe2e578731870b7b010736fb1164ee7117c4397",
+      "textSha256": "f87dc3d0638007395975e26a7807feefd416f373886b72718dd51e2c9c2643e3",
       "imageSha256": "97782c927c659a710ee6f4dfbdf1a27d0482234951bb5e03e853349d7ee067a6",
       "status": "approved",
       "issueCodes": [],
@@ -22079,6 +22179,16 @@
           "imageSha256": "09144d9b6cbb2368a2fa0097f42fe1a65ab6dd19b2ae50e3740c0f22640b3489",
           "status": "approved"
         }
+      },
+      "closeReadingReview": {
+        "reviewedAt": "2026-12-12",
+        "reviewer": "Codex reading editor",
+        "observation": "The dot sits on the dark side opposite the Sun.",
+        "prior": {
+          "displayedText": "Our place turns away from the Sun.",
+          "textSha256": "5d0f86f09ff71174637b2b5c1fe2e578731870b7b010736fb1164ee7117c4397",
+          "imageSha256": "97782c927c659a710ee6f4dfbdf1a27d0482234951bb5e03e853349d7ee067a6"
+        }
       }
     },
     {
@@ -22086,9 +22196,9 @@
       "title": "Day and Night",
       "level": "D",
       "pageNumber": 5,
-      "displayedText": "Now our sky grows dark.",
+      "displayedText": "At the beach, the Sun sets. Night begins.",
       "imagePath": "/guided-reading/regen/pages/gr-b-34-page-05.webp",
-      "textSha256": "67d58692bdd283a817f8d775f19fba895153516310947b75b532636508012367",
+      "textSha256": "5f5d224dd6ebb63e98d6e092d0199b31bcb5b9e3c5dcec3a584748b4a1ef8aaf",
       "imageSha256": "24f1a7dec9ef183df982e3926ad5b44166d551f2f6c611d4461c83ee9c4bc7cc",
       "status": "approved",
       "issueCodes": [],
@@ -22112,6 +22222,16 @@
           "imageSha256": "00ac80a3c968f4018036577b636ce22a0196d57c69fb97536430c59d01e5c867",
           "status": "approved"
         }
+      },
+      "closeReadingReview": {
+        "reviewedAt": "2026-12-12",
+        "reviewer": "Codex reading editor",
+        "observation": "The Sun touches the horizon beyond the beach.",
+        "prior": {
+          "displayedText": "Now our sky grows dark.",
+          "textSha256": "67d58692bdd283a817f8d775f19fba895153516310947b75b532636508012367",
+          "imageSha256": "24f1a7dec9ef183df982e3926ad5b44166d551f2f6c611d4461c83ee9c4bc7cc"
+        }
       }
     },
     {
@@ -22119,9 +22239,9 @@
       "title": "Day and Night",
       "level": "D",
       "pageNumber": 6,
-      "displayedText": "Earth turns. Our home moves into sunlight again.",
+      "displayedText": "Where is the dot now? Back in the sunlight!",
       "imagePath": "/guided-reading/regen/pages/gr-b-34-page-06.webp",
-      "textSha256": "bdf8da3887b008050bd51cce2fb1c04c368e33c50384b1a9cf6511efba36e905",
+      "textSha256": "d502f3c7a605260089c95c32359dd1ce5d5701290238eab7087367d600db7e6d",
       "imageSha256": "0ee3484f7e8a5e611581d6e3acbfc8018db2caa89cb205222a5b8864d7500854",
       "status": "approved",
       "issueCodes": [],
@@ -22144,6 +22264,16 @@
           "imagePath": "/guided-reading/regen/pages/gr-b-34-page-06.png",
           "imageSha256": "9c770ec574f022e096ca7b0041988aa7803267c0707661de3f8bfbd9935ad2aa",
           "status": "approved"
+        }
+      },
+      "closeReadingReview": {
+        "reviewedAt": "2026-12-12",
+        "reviewer": "Codex reading editor",
+        "observation": "The dot has come back to the bright half.",
+        "prior": {
+          "displayedText": "Earth turns. Our home moves into sunlight again.",
+          "textSha256": "bdf8da3887b008050bd51cce2fb1c04c368e33c50384b1a9cf6511efba36e905",
+          "imageSha256": "0ee3484f7e8a5e611581d6e3acbfc8018db2caa89cb205222a5b8864d7500854"
         }
       }
     },
@@ -42881,7 +43011,7 @@
       "displayedText": "I am hot.",
       "imagePath": "/guided-reading/next-steps/book-02/page-04.webp",
       "textSha256": "af02e5a4e36b3fac9a781b8cb0aa7dafba77c0cdf1674aceabf1148271540a13",
-      "imageSha256": "b32e43ab447c7e63d3eb6c5cf5c10b5fc44b33ac8cd91d4618475f7b00182284",
+      "imageSha256": "9222077a75d9a65209caab8db1acfd91f339a2dc05578ed6ea0a46726e7905c2",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
@@ -42892,6 +43022,16 @@
         "evidence": "docs/guided-reading/foundations-expansion-visual-review.json",
         "nativeDetailEvidence": ".artifacts/guided-reading-expansion-50-2026-10-28/art-next-steps-01-15.json",
         "independentSequenceEvidence": ".artifacts/guided-reading-expansion-50-2026-10-28/next-steps-01-15-peer-review-middle.json"
+      },
+      "closeReadingReview": {
+        "reviewedAt": "2026-12-12",
+        "reviewer": "Codex reading editor",
+        "observation": "Sam still sits on the cream mat in sunlight. His flushed cheeks and raised, empty hand show that sitting has not cooled him. The two shoes follow his crossed legs. His gaze leads toward the blue hut.",
+        "prior": {
+          "displayedText": "I am hot.",
+          "textSha256": "af02e5a4e36b3fac9a781b8cb0aa7dafba77c0cdf1674aceabf1148271540a13",
+          "imageSha256": "b32e43ab447c7e63d3eb6c5cf5c10b5fc44b33ac8cd91d4618475f7b00182284"
+        }
       }
     },
     {
@@ -45923,9 +46063,9 @@
       "title": "A Moth in the Shed",
       "level": "C",
       "pageNumber": 3,
-      "displayedText": "The moth is on a jug.\nI sit with Dad.\nThe net is on the mat.",
+      "displayedText": "I sit with Dad.\nThe net is on the mat.\nThe moth is on a jug!",
       "imagePath": "/guided-reading/next-steps/book-22/page-03.webp",
-      "textSha256": "87e31bc5baecb9141afcc01ac27a3788afb9bba8f1c5ced2d5cc12d266e886b6",
+      "textSha256": "818ec87f3fc2223e5c7fd8fb1170f5c46d73420fe7697967b013403ab7fe5a6f",
       "imageSha256": "41474c0acabbef73bf6189ce7aaadd697f205e5f264401f1bc5bf04f12af1895",
       "status": "approved",
       "issueCodes": [],
@@ -45937,6 +46077,16 @@
         "evidence": "docs/guided-reading/foundations-expansion-visual-review.json",
         "nativeDetailEvidence": ".artifacts/guided-reading-expansion-50-2026-10-28/art-next-steps-16-30.json",
         "independentSequenceEvidence": ".artifacts/guided-reading-expansion-50-2026-10-28/next-steps-16-30-peer-review-first.json"
+      },
+      "closeReadingReview": {
+        "reviewedAt": "2026-12-12",
+        "reviewer": "Codex reading editor",
+        "observation": "Sam sits with Dad, the net on the mat and the moth on the yellow jug. The last line highlights the prop Sam picks up on page 4.",
+        "prior": {
+          "displayedText": "The moth is on a jug.\nI sit with Dad.\nThe net is on the mat.",
+          "textSha256": "87e31bc5baecb9141afcc01ac27a3788afb9bba8f1c5ced2d5cc12d266e886b6",
+          "imageSha256": "41474c0acabbef73bf6189ce7aaadd697f205e5f264401f1bc5bf04f12af1895"
+        }
       }
     },
     {
@@ -62190,14 +62340,24 @@
       "title": "The Log Stays",
       "level": "C",
       "pageNumber": 5,
-      "displayedText": "Zoe points to the woodlice. The log keeps their home cool and damp.",
+      "displayedText": "“Look where they went,” says Zoe. “It’s cool and damp under this log.”",
       "imagePath": "/guided-reading/world-discovery/c-20/page-05.webp",
-      "textSha256": "c34ab4630e1318d8606c04cc29bd1afd6ddb1a4fc495b9e4741db2b6266c3254",
+      "textSha256": "d4245d99bd1ea69754d39fca9a9dfbaeeb937a88cfcc5a3b5ce38edb67cfbbc0",
       "imageSha256": "fc796df4efb03b8d2fa4c932e71a6e01851a061ca1a064849581824a8af6d069",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation."
+      "regenerationBrief": "November 9 complete 397-book reread and ordered cover/page review; final replacement WebPs inspected natively and rechecked in whole-book sequences. Evidence: source-art/guided-reading-remediation/2026-11-09 and source-art/world-discovery/remediation/2026-11-09; character identity, physical continuity, concrete ESL scene support, anatomy, object counts and factual detail checked. This is agent visual review, not classroom or physical-device observation.",
+      "closeReadingReview": {
+        "reviewedAt": "2026-12-12",
+        "reviewer": "Codex reading editor",
+        "observation": "Zoe points into the damp shelter under the log. The feeding woodlice on page 4 establish who she means.",
+        "prior": {
+          "displayedText": "Zoe points to the woodlice. The log keeps their home cool and damp.",
+          "textSha256": "c34ab4630e1318d8606c04cc29bd1afd6ddb1a4fc495b9e4741db2b6266c3254",
+          "imageSha256": "fc796df4efb03b8d2fa4c932e71a6e01851a061ca1a064849581824a8af6d069"
+        }
+      }
     },
     {
       "bookId": "world-discovery-c-20",
@@ -66533,11 +66693,21 @@
       "displayedText": "Tiny vessels bring blood close to body cells. Oxygen leaves the blood and helps those cells do their work.",
       "imagePath": "/guided-reading/world-discovery/d-23/page-07.webp",
       "textSha256": "e8f8e069a0dbea37b033626f40b8a3ca8ecd8a2ebe84975adbe608da002f6b32",
-      "imageSha256": "0db1a8014336f6734cd55e66b4aace26587f985fc5705a222584d44b455c17e7",
+      "imageSha256": "ae05280ec48cd3cdfea50c64550f551097eb34a59014de48daeef7ecf219998d",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "Current complete ordered artwork review: source-art/world-discovery/cohorts/21-30/complete-book-review.json#world-discovery-d-23. Every final image has current direct and independent inspection, source/byte binding and no open findings. Artwork evidence only; reader operation and human listening are separate."
+      "regenerationBrief": "Current complete ordered artwork review: source-art/world-discovery/cohorts/21-30/complete-book-review.json#world-discovery-d-23. Every final image has current direct and independent inspection, source/byte binding and no open findings. Artwork evidence only; reader operation and human listening are separate.",
+      "closeReadingReview": {
+        "reviewedAt": "2026-12-12",
+        "reviewer": "Codex reading editor",
+        "observation": "The two black arrows point down from the vessel to the pink cells. White circles mark the oxygen route. Red blood cells and the three white flow arrows remain inside the vessel.",
+        "prior": {
+          "displayedText": "Tiny vessels bring blood close to body cells. Oxygen leaves the blood and helps those cells do their work.",
+          "textSha256": "e8f8e069a0dbea37b033626f40b8a3ca8ecd8a2ebe84975adbe608da002f6b32",
+          "imageSha256": "0db1a8014336f6734cd55e66b4aace26587f985fc5705a222584d44b455c17e7"
+        }
+      }
     },
     {
       "bookId": "world-discovery-d-23",
@@ -66547,11 +66717,21 @@
       "displayedText": "Blood also carries carbon dioxide away from the cells. This waste gas will travel back to the lungs.",
       "imagePath": "/guided-reading/world-discovery/d-23/page-08.webp",
       "textSha256": "1ef5a532057368117a2371edb3448b55fc757aa486ef4f845047aebd5d7bfbfb",
-      "imageSha256": "294644606618920c0e9ed59e633c104be94acf5bca00169d5eeef065c9a50187",
+      "imageSha256": "03d5c5a571890049e74de61e891ed6448d2ce5d9c47058379a70145c08be8961",
       "status": "approved",
       "issueCodes": [],
       "issues": [],
-      "regenerationBrief": "Current complete ordered artwork review: source-art/world-discovery/cohorts/21-30/complete-book-review.json#world-discovery-d-23. Every final image has current direct and independent inspection, source/byte binding and no open findings. Artwork evidence only; reader operation and human listening are separate."
+      "regenerationBrief": "Current complete ordered artwork review: source-art/world-discovery/cohorts/21-30/complete-book-review.json#world-discovery-d-23. Every final image has current direct and independent inspection, source/byte binding and no open findings. Artwork evidence only; reader operation and human listening are separate.",
+      "closeReadingReview": {
+        "reviewedAt": "2026-12-12",
+        "reviewer": "Codex reading editor",
+        "observation": "The black arrows now point from the cells up to the vessel. Gray diamonds trace the return of carbon dioxide. Blood still moves to the right, as on page 7.",
+        "prior": {
+          "displayedText": "Blood also carries carbon dioxide away from the cells. This waste gas will travel back to the lungs.",
+          "textSha256": "1ef5a532057368117a2371edb3448b55fc757aa486ef4f845047aebd5d7bfbfb",
+          "imageSha256": "294644606618920c0e9ed59e633c104be94acf5bca00169d5eeef065c9a50187"
+        }
+      }
     },
     {
       "bookId": "world-discovery-d-23",

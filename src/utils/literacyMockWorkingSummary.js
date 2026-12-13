@@ -17,12 +17,12 @@ export function literacyMockWorkingSummary(pupil, { domains=null, now=Date.now()
   const source=(pupil?.responses || []).filter(row=>!domains || domains.includes(row.domainId));
   const independent=source.filter(row=>row.classification==='independent');
   const recent=independent.filter(row=>row.recent===true);
-  const boundaryAdaptive=pupil?.boundaryAdaptive===true || ['literacy-mock-v9','literacy-mock-v10','literacy-mock-v11','literacy-mock-v12','literacy-mock-v13','literacy-mock-v14','literacy-mock-v15','literacy-mock-v16','literacy-mock-v17'].includes(pupil?.contentVersion)
+  const boundaryAdaptive=pupil?.boundaryAdaptive===true || ['literacy-mock-v9','literacy-mock-v10','literacy-mock-v11','literacy-mock-v12','literacy-mock-v13','literacy-mock-v14','literacy-mock-v15','literacy-mock-v16','literacy-mock-v17','literacy-mock-v18'].includes(pupil?.contentVersion)
     || source.some(row=>row.itemSnapshot?.adaptiveAreaVersion===LITERACY_MOCK_V9_AREA_VERSION);
   const areaAdaptive=pupil?.areaAdaptive===true || boundaryAdaptive;
   // V17 uses the complete sequence to decide whether the Print area stops.
   // A report filter changes the observations displayed, never that decision.
-  const routingHistory=pupil?.contentVersion==='literacy-mock-v17' ? pupil.responses || [] : source;
+  const routingHistory=['literacy-mock-v17','literacy-mock-v18'].includes(pupil?.contentVersion) ? pupil.responses || [] : source;
   const boundaryStates=boundaryAdaptive ? literacyMockBoundaryStateV9(routingHistory,{contentVersion:pupil?.contentVersion}) : null;
   const sessionLimitReached = pupil?.run?.status === 'completed' && LITERACY_MOCK_SHORT_ITEM_COUNTS.includes(pupil?.maximumPlanned)
     && pupil?.run?.responses?.length >= pupil.maximumPlanned;
@@ -87,6 +87,13 @@ function boundaryObservation(domainId,state,independent) {
       const {lowerBand,upperBand}=state.boundary;
       label=`Boundary observed: ${bandName(lowerBand)} / ${bandName(upperBand)}`;
       detail=`${state.correctByBand[lowerBand]} independent correct answers at ${bandName(lowerBand)} and ${state.incorrectByBand[upperBand]} independent incorrect answers at ${bandName(upperBand)}. Recheck these tasks with different examples; this is not an established working level.`;
+      break;
+    }
+    case 'repeated_task_misses': {
+      const task = independent.at(-1)?.itemSnapshot?.adaptiveDemand?.requires;
+      label = 'Pause for teacher follow-up';
+      detail = ['Three independent misses on the same task at ' + bandName(state.streakBand) + '.', task,
+        'Model it, then try a fresh example. Check any earlier skill separately.'].filter(Boolean).join(' ');
       break;
     }
     case 'letter_limit':

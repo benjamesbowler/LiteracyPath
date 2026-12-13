@@ -44,6 +44,11 @@ async function answerFirstTask(page, id) {
     await page.getByRole("button", { name: `Aim at ${task.expected}`, exact: true }).click();
     await page.getByRole("button", { name: "Serve", exact: true }).click();
   } else {
+    if (state.freeBuilding) {
+      await page.getByRole("button", { name: "Word kits", exact: true }).click();
+      await expect.poll(async () => (await snapshot(page)).freeBuilding).toBe(false);
+      expect((await snapshot(page)).evidence.firstResponses).toEqual(state.evidence.firstResponses);
+    }
     const task = buildBurrowMissions("easy", state.seed, 0)[state.cursor];
     await page.getByRole("button", { name: `Place ${task.chunks[0]} block on the blueprint`, exact: true }).click();
   }

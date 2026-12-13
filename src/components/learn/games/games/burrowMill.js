@@ -14,8 +14,10 @@ export function buildMill(T, resources, flow) {
     return m;
   }
   const timber=(w,h,d)=>resources.get(['mill',w,h,d].join(':'),()=>new RoundedBoxGeometry(w,h,d,1,.022));
-  const hoop=(r,t)=>resources.get('hoop:'+r,()=>new T.TorusGeometry(r,t,6,32));
-  const axle=resources.get('mill:axle',()=>new T.CylinderGeometry(.11,.11,1.05,12));
+  // Rounded timbers are non-indexed. Match their vertex layout once per
+  // cached part so the wheel and cradle can each batch by material.
+  const hoop=(r,t)=>resources.get('mill:hoop:'+r+':'+t,()=>new T.TorusGeometry(r,t,6,32).toNonIndexed());
+  const axle=resources.get('mill:axle',()=>new T.CylinderGeometry(.11,.11,1.05,12).toNonIndexed());
   for(const z of [-.43,.43]) {
     for(const side of [-1,1]) part(base,timber(.115,.96,.11),oak,-1+side*.23,.13,z,-side*.45);
     part(base,timber(.48,.105,.13),sun,-1,.53,z);

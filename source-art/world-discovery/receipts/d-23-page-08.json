@@ -2,42 +2,34 @@
   "bookId": "world-discovery-d-23",
   "slot": "page-08",
   "tool": "built-in image_gen",
-  "generatedAt": "2026-11-09T07:25:41.739Z",
-  "source": "/Users/benjaminbowler/.codex/generated_images/01a1be68-5b94-7e41-9503-5126e504d3c3/exec-99250227-fedd-4f93-b6db-e5696c27dc5e.png",
-  "sourceSha256": "6fc590fea6a95d671c9057db6d9c0cf597b45dc8cdf267f5e45516539f4a582a",
+  "generatedAt": "2026-12-12T12:56:26.669Z",
+  "source": "/Users/benjaminbowler/.codex/generated_images/01a267e5-3fb9-7bd1-bf13-c7a4b4ad0438/exec-397da385-d212-42be-aa2d-c4b2232fc61e.png",
+  "sourceSha256": "dd3ffb1fa32c572708dfb51a8fcb7447bcc7dabca0a3eeae6df04b3a6d99f92a",
   "output": "public/guided-reading/world-discovery/d-23/page-08.webp",
-  "outputSha256": "294644606618920c0e9ed59e633c104be94acf5bca00169d5eeef065c9a50187",
+  "outputSha256": "03d5c5a571890049e74de61e891ed6448d2ce5d9c47058379a70145c08be8961",
   "width": 1536,
   "height": 1024,
-  "prompt": "Use this same capillary-and-four-muscle-cell teaching view for the NEXT stage: carbon dioxide moves FROM cells INTO returning blood. Preserve the same open cross-section end mouths, red vessel and red blood cells, and white blood-flow arrows pointing right. Replace the two downward transfer arrows with two restrained UPWARD arrows from the top two muscle cells toward the vessel's lower wall. Show SMALL GRAY DIAMONDS originating inside/near the muscle cells, crossing the intact vessel wall and appearing in the red blood. The gray diamond shape is the waste-gas teaching code, clearly different from pale round oxygen dots. Remove pale oxygen dots outside the vessel; keep only a few pale oxygen circles inside blood so it is never oxygen-free. Dark burgundy-red blood remains red, no blue. No blood cells outside the vessel, no holes or leakage. Keep all four muscle cells separate outside, no change to framing. No other organs, text or objects; clean flat 2D science diagram.",
+  "prompt": "Create the matching next page for the SECOND reference scientific diagram in the same landscape 3:2 full-page format. Copy the second reference's exact layout, proportions, open red blood vessel, pink muscle cells, colors and large symbols. Make ONLY these changes to show gas moving UP as in the first reference. Reverse BOTH of the large black vertical arrows to point UP from the top two pink muscle cells to the underside of the vessel. Both black arrowheads must be at the TOP of the arrows touching the underside of the vessel. Replace ALL white circular dots with clearly visible black-outlined GREY DIAMONDS, including those inside the vessel. Add two such grey diamonds inside each of the top two pink muscle cells. Keep all white horizontal arrows inside the vessel pointing RIGHT, and all five red blood cells. No text, no white dots, no down arrows, no other new marks. Pale cream background.",
   "references": [
     {
-      "path": "/Users/benjaminbowler/.codex/generated_images/01a1be68-5b94-7e41-9503-5126e504d3c3/exec-04194cd9-b50a-43d0-8f40-c73e8c0308e0.png",
-      "sha256": "26585e96d7926ef5bec05edbc0cb38a7f7ea8894f00a448f506b9a6581d9f2b9"
+      "path": "public/guided-reading/world-discovery/d-23/page-08.webp",
+      "sha256": "294644606618920c0e9ed59e633c104be94acf5bca00169d5eeef065c9a50187",
+      "priorRevision": "e97f73597"
     }
   ],
-  "manuscriptSource": {
-    "directory": "/Users/benjaminbowler/Projects/LiteracyPath-nonfiction-next-50/src/content/world-discovery/cohorts/21-30",
-    "sha256": "53f321fe6f6525dbc7142913453889b170e4387f03930954a85dc6f67239997e",
-    "isolated": true,
-    "firstNumber": 21,
-    "lastNumber": 30,
-    "topicProfile": "nonfiction-discovery"
-  },
   "visualReview": {
     "method": "codex-direct-image-inspection",
-    "date": "2026-11-09T14:07:15.512Z",
-    "sha256": "294644606618920c0e9ed59e633c104be94acf5bca00169d5eeef065c9a50187",
-    "note": "Direct inspection: distinct gray diamond carbon-dioxide symbols move from outside muscle cells upward across intact vessel wall into red returning blood; few oxygen circles remain inside, rightward flow and open cutaway ends coherent, no leaking blood cells.",
-    "reviewer": "/root/gap_taxonomy",
-    "evidence": ".artifacts/nonfiction-next-50/media-de.json",
-    "limits": "Individual image inspection recorded from the exact-hash production inspection; independent sequence, reader, scorecards and audio reviewed separately."
+    "reviewedAt": "2026-12-12",
+    "sha256": "03d5c5a571890049e74de61e891ed6448d2ce5d9c47058379a70145c08be8961",
+    "note": "The white arrows inside the vessel point right on both pages. Black arrows outside it point down with the oxygen circles on page 7 and up with the carbon dioxide diamonds on page 8. Both gases are distinct from the red blood cells. Page 9 follows the diamonds to the lungs.",
+    "sequenceEvidence": "source-art/world-discovery/remediation/2026-12-12/close-reading-complete-book-review.json",
+    "limits": "Model inspection at native size and in sequence."
   },
   "reviewedManuscriptSource": {
     "path": "src/content/world-discovery/cohorts/21-30/level-d.json",
     "bookId": "world-discovery-d-23",
-    "sha256": "5df232f7f28852b942c14d666afd07638e2d1c1dfdeef3213767d11df27540a3",
-    "reviewedAt": "2026-11-22",
-    "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json"
+    "sha256": "4378e8293d305f0e9821b6cde99a0e8a14efbdca80c07b9bfe40dd04bed64aff",
+    "reviewedAt": "2026-12-12",
+    "evidence": "source-art/world-discovery/remediation/2026-12-12/close-reading-complete-book-review.json"
   }
 }

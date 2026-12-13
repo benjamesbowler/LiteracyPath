@@ -122,7 +122,7 @@ test('@rally-pals target practice suspends learning, permits ordinary contact an
   const practice=await snapshot(page);expect(practice.evidence).toEqual(before.evidence);expect(practice.score).toBe(before.score);
   await page.getByRole('combobox',{name:'Game mode and tennis court'}).selectOption('targets:rooftop');
   await page.getByRole('combobox',{name:'Game mode and tennis court'}).selectOption('meadow');
-  const restored=await snapshot(page);expect(restored.aim).toBe(before.aim);expect(restored.roundId).toBe(before.roundId);expect(restored.evidence).toEqual(before.evidence);
+  const restored=await snapshot(page);expect(restored.mode).toBe('match');expect(restored.aim).toBe(before.aim);expect(restored.roundId).toBe(before.roundId);expect(restored.evidence).toEqual(before.evidence);
   await page.getByRole('combobox',{name:'Game mode and tennis court'}).selectOption('coop:meadow');await chooseCorrect(page);
   await expect.poll(async()=>Boolean((await snapshot(page)).ball?.direction==='near'),{timeout:15000}).toBe(true);
   expect((await snapshot(page)).ball.lob).toBe(true);expect((await snapshot(page)).mode).toBe('coop');
@@ -178,6 +178,9 @@ test.describe('recorded audio',()=>{
     const requestedEffects=[];page.on('request',request=>{if(request.url().includes('/audio/ui/'))requestedEffects.push(request.url());});
     test.setTimeout(60000);await open(page,'easy',true);await page.getByRole('button',{name:'Hear the picture cue',exact:true}).click();
     await expect.poll(async()=>(await snapshot(page)).delivery,{timeout:15000}).toBe('delivered');
+    // Delivery records the first completed cue. The replay above can still
+    // be speaking and intentionally silences contact effects until it ends.
+    await expect.poll(async()=>(await snapshot(page)).audioEffects.teachingBusy,{timeout:15000}).toBe(false);
     const before=await snapshot(page);expect(before.pictureDelivery).toBe('delivered');expect(before.supportReasons).toEqual([]);await expect(page.locator('.rally-pals-visual-model')).toHaveCount(0);
     const round=await chooseCorrect(page),after=await snapshot(page),response=after.evidence.firstResponses[0];
     expect(response.deliveryAtResponse).toBe('delivered');expect(response.stimulusDelivered).toBe(true);expect(response.independentPractice).toBe(true);expect(response.visualModel).toBe(false);
@@ -245,4 +248,29 @@ test('@rally-pals equivalent keys and pointer sources preserve normal speed and 
   await page.keyboard.up('ArrowRight');const released=await snapshot(page);await page.waitForTimeout(150);await page.mouse.up();
   expect((await snapshot(page)).player.x).toBeGreaterThan(released.player.x);
   const stopped=(await snapshot(page)).player.x;await page.waitForTimeout(150);expect((await snapshot(page)).player.x).toBeCloseTo(stopped,6);
+});
+
+test('@rally-pals slow court art keeps shot controls unavailable until the first serve can count',async({page})=>{
+  let release;
+  const artReady=new Promise(resolve=>{release=resolve;});
+  const grass=/\/materials\/grass-albedo-v1\.webp(?:\?.*)?$/;
+  await page.route(grass,async route=>{await artReady;await route.continue();});
+  const requested=page.waitForRequest(grass);
+  await page.goto(`${URL}&difficulty=easy&sound=0`,{waitUntil:'domcontentloaded'});
+  const court=page.getByTestId('rally-pals-game');
+  try{
+    await requested;
+    await expect(court).toHaveAttribute('data-renderer','loading');
+    const controls=court.locator('.rally-pals-lanes button,.rally-pals-movement button,.rally-pals-shots button');
+    await expect(controls).toHaveCount(9);
+    await expect(court.getByRole('combobox',{name:'Game mode and tennis court'})).toBeDisabled();
+    await expect(controls.and(page.locator(':disabled'))).toHaveCount(9);
+    await expect(court.getByRole('status')).toHaveText('Opening the court…');
+    expect((await snapshot(page)).evidence.firstResponses).toHaveLength(0);
+  }finally{release();}
+  await expect(court).toHaveAttribute('data-renderer','webgl');
+  await chooseCorrect(page);
+  const {evidence}=await snapshot(page);
+  expect(evidence.firstResponses).toHaveLength(1);
+  expect(evidence.firstResponses[0].correct).toBe(true);
 });

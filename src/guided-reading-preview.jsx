@@ -27,7 +27,10 @@ export function GuidedReadingPreview() {
     ? params.get("mode")
     : "student";
   const book = guidedReadingBooks.find(item => item.id === requestedBookId) || guidedReadingBooks[0];
-  const [records, setRecords] = useState(() => params.has("saved-prior-edition") && GUIDED_READING_TOPIC_EDITIONS[book.id]
+  const savedTeacher = requestedMode === "teacher" && params.has("saved-teacher");
+  const [records, setRecords] = useState(() => savedTeacher
+    ? JSON.parse(sessionStorage.getItem("guided-reading-preview-teacher") || "{}")
+    : params.has("saved-prior-edition") && GUIDED_READING_TOPIC_EDITIONS[book.id]
     ? { [book.id]: { bookId: book.id, title: GUIDED_READING_TOPIC_EDITIONS[book.id].retiredTitle, completed: true, completedAt: "2026-11-08T08:00:00Z", lastReadAt: "2026-11-08T08:00:00Z", readCount: 2, completedPages: 10, totalPages: 10, lastPageIndex: 7, wholeBookNote: "Original edition teacher note", pages: { 0: { wordTexts: ["train"], wordMarks: { 0: "support" }, note: "Original edition page note" } } } }
     : params.has("complete-c-standard")
     ? Object.fromEntries(guidedReadingBooks
@@ -45,7 +48,8 @@ export function GuidedReadingPreview() {
     : params.has("saved-reading") ? { "gr-a-27": { lastReadAt: "2026-10-12T10:00:00Z", completedPages: 1 } } : {});
   useEffect(() => {
     window.__guidedReadingPreviewRecords = records;
-  }, [records]);
+    if (savedTeacher) sessionStorage.setItem("guided-reading-preview-teacher", JSON.stringify(records));
+  }, [records, savedTeacher]);
   const staleGroupHost = params.has("stale-group") ? {
     session: {
       id: "stale-preview-session",
@@ -71,8 +75,8 @@ export function GuidedReadingPreview() {
         setRecords(current => ({ ...current, [bookId]: nextRecord }));
       }}
       speakText={() => {}}
-      studentId={requestedMode === "student" ? "guided-reading-preview" : ""}
-      studentName={requestedMode === "student" ? "Preview Reader" : ""}
+      studentId={requestedMode === "student" || savedTeacher ? "guided-reading-preview" : ""}
+      studentName={requestedMode === "student" || savedTeacher ? "Preview Reader" : ""}
     />
   );
 

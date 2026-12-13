@@ -200,7 +200,9 @@ test("an unrecognized Check sample cannot silently replace the saved question on
   const saved = { ...freshSession(), mode: "assessment", activityRevision: CYCLE_ACTIVITY_REVISION, checkRevision: 2, assessmentIndex: 4, checkSample: sample };
   const restore = session => restoreCyclePracticeSession(session, freshSession(), CYCLE_ACTIVITY_REVISION, 3);
   assert.deepEqual(restore(saved), saved);
-  for (const checkSample of [null, {...sample, version: 2}, {...sample, seed: ""}, {...sample, words: null}, {...sample, keys: [42]}]) {
+  const current = { ...saved, checkSample: { ...sample, version: 2 } };
+  assert.deepEqual(restore(current), current);
+  for (const checkSample of [null, {...sample, version: 3}, {...sample, seed: ""}, {...sample, words: null}, {...sample, keys: [42]}]) {
     const held = restore({...saved, checkSample});
     assert.equal(held.responseRecoveryIssue, "unsupported_version");
     assert.equal(held.assessmentIndex, 4);

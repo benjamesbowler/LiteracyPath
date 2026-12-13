@@ -11,7 +11,7 @@ export function StudentCycleResultDetails({ result }) {
   const practiceRows = cycleLearningResponseRows(result);
   const examples = (result.practiceManifest || []).filter(area => area.checkExamples);
   const exampleScores = ["repeated", "another_word"].map(key => ({
-    label: key === "repeated" ? "Words from practice" : "Same skill with another word",
+    label: key === "repeated" ? "Words or tasks from practice" : "Same skill with another word",
     correct: examples.reduce((sum, area) => sum + (area.checkExamples[key]?.correct || 0), 0),
     scored: examples.reduce((sum, area) => sum + (area.checkExamples[key]?.scored || 0), 0)
   })).filter(group => group.scored > 0);
@@ -30,6 +30,8 @@ export function StudentCycleResultDetails({ result }) {
         {exampleScores.length > 0 && (
           <section aria-label="Examples from practice">
             <p>Independent check answers compared with completed practice</p>
+            {examples.some(area => area.construct === "visual_letter_identity" && area.checkExamples.repeated?.scored > 0)
+              && <p>A familiar letter pair counts as repeated even when the picture changes.</p>}
             {exampleScores.map(group => <p key={group.label}>{group.label} · {group.correct} of {group.scored} correct</p>)}
           </section>
         )}

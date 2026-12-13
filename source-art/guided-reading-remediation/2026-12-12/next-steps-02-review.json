@@ -1,0 +1,47 @@
+{
+  "bookId": "next-steps-02",
+  "reviewedAt": "2026-12-12",
+  "reviewer": "Codex reading reviewer independent of the replacement artist. Native source inspection of page 4 and ordered comparison of the installed cover and all eight pages.",
+  "review": "Sam sits down in full sun. The closer view of the same mat on page 4 brings out the red cheeks, fanning hand and uncomfortable expression. The wide view on page 5 shows why sitting did not help. He runs to the blue hut and sits in its shade.",
+  "assets": [
+    {
+      "path": "/guided-reading/next-steps/book-02/cover.webp",
+      "imageSha256": "719aa24c7d8d4409784e929b90a517cb854f0935bd32ac9d3c8cd0e40e636d7f"
+    },
+    {
+      "path": "/guided-reading/next-steps/book-02/page-01.webp",
+      "imageSha256": "d3fd8d811f0f47f9159a400271987269c9d1b0ab3fea98a90f11bfed1504011b"
+    },
+    {
+      "path": "/guided-reading/next-steps/book-02/page-02.webp",
+      "imageSha256": "49feaf935f0a4cebc8cf11ef351d08d1865c726248c6abf7b94dad04a45c6a94"
+    },
+    {
+      "path": "/guided-reading/next-steps/book-02/page-03.webp",
+      "imageSha256": "670b7ee7e350720578c215fd75dfe81f91160b675cc967bb5ef69f20cbaa2aa6"
+    },
+    {
+      "path": "/guided-reading/next-steps/book-02/page-04.webp",
+      "imageSha256": "9222077a75d9a65209caab8db1acfd91f339a2dc05578ed6ea0a46726e7905c2",
+      "sourceImageGenOutput": "exec-136ddab9-2c22-4154-9099-0224f614e684.png",
+      "sourceSha256": "a2b7ef5db3b33ff1068d50abf5a2260023f609d1d007bc6fdf2261196c78f51a",
+      "notes": "Sam still sits on the cream mat in sunlight. His flushed cheeks and raised, empty hand show that sitting has not cooled him. The two shoes follow his crossed legs. His gaze leads toward the blue hut."
+    },
+    {
+      "path": "/guided-reading/next-steps/book-02/page-05.webp",
+      "imageSha256": "32ebfa66d2d3401e6a18599f0fbd6394180dfb5ccb2f767328990f8cbb3f9816"
+    },
+    {
+      "path": "/guided-reading/next-steps/book-02/page-06.webp",
+      "imageSha256": "ae62f95629e3a90c194f3a5acc0ef8e51b1d02dad507a8faab137ac9356c9b58"
+    },
+    {
+      "path": "/guided-reading/next-steps/book-02/page-07.webp",
+      "imageSha256": "cb0678bea77a3ae844a730e4944599d1cd4e65222885028e3f6bd4c76f35bd3d"
+    },
+    {
+      "path": "/guided-reading/next-steps/book-02/page-08.webp",
+      "imageSha256": "c870551d31349e79e943eb66f584fb7b2071bd78fb7c865a3ea76e150eced621"
+    }
+  ]
+}

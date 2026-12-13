@@ -114,16 +114,16 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   },
   "gr-b-34": {
     "appReadingLevel": "D",
-    "rationale": "Sunlight reaches one side of Earth and our place turns away from it; the darkening sky and alternating day and night depend on a spatial rotation explanation.",
-    "reviewedAt": "2026-11-09",
+    "rationale": "The reader tracks one red dot through a turn of Earth and connects two scenes on the ground to the changing light on a globe. The spatial reasoning supports D.",
+    "reviewedAt": "2026-12-12",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:90db76e478aac427",
+    "reviewedTextFingerprint": "fnv1a64:e0b8c302bf55d34e",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
-      "syntax": "Very short declaratives with that-side and our-place references.",
-      "vocabulary": "Sunlight, Earth, reaches and turns away.",
+      "syntax": "Two direct questions frame a short sequence with an imperative and an as-clause.",
+      "vocabulary": "Sunlight, Earth, marks, town and turns away are tied to the red dot.",
       "knowledge": "Relating a turning Earth to local day and night.",
-      "progression": "Linked causal steps rather than separate sky observations.",
+      "progression": "The reader finds the dot, watches it move into darkness and locates it again in daylight.",
       "inference": "Moderate spatial modeling despite explicit wording."
     }
   },
@@ -894,16 +894,16 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   },
   "first-facts-a-19-day-and-night": {
     "appReadingLevel": "D",
-    "rationale": "The side toward the Sun having day and the side turned from it having night explain a rotation cycle; repeated Earth turns supports syntax without removing the spatial model.",
-    "reviewedAt": "2026-11-09",
+    "rationale": "A child links daylight at home to a turning Earth, compares two skies with a visible Moon and considers simultaneous night and day in different places. This perspective shift supports D.",
+    "reviewedAt": "2026-12-12",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:46a8716a2a666b7b",
+    "reviewedTextFingerprint": "fnv1a64:7a9b0292732d1dea",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
-      "syntax": "Short repeated declaratives with toward/turned-from references.",
-      "vocabulary": "Half, toward, turned from, Earth and appear.",
+      "syntax": "First-person sentences include while-clauses and a contrast introduced by sometimes.",
+      "vocabulary": "Half, sunlight, stretch, daytime and somewhere else connect home observations to Earth.",
       "knowledge": "A rotating Earth changes the illumination of each side.",
-      "progression": "Causal states are connected through turn, night and day returning.",
+      "progression": "The child gets up, plays, compares two skies and wakes to daylight at the same window.",
       "inference": "Moderate perspective/spatial reasoning."
     }
   },
@@ -2897,16 +2897,16 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   },
   "dino-pals-26-sunnys-two-part-picnic": {
     "appReadingLevel": "C",
-    "rationale": "two different temperature preferences survive one failed shared-shade solution, then the sun/shade boundary permits one picnic with two locations. Paired contrasting sentences and explicit comparison raise demand above B.",
-    "reviewedAt": "2026-11-09",
+    "rationale": "The reader compares two different needs. A single patch of shade works for Grumpy alone. Splitting the mats lets the friends eat together where each is comfortable.",
+    "reviewedAt": "2026-12-12",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:ddce51fe80a1b870",
+    "reviewedTextFingerprint": "fnv1a64:f745681dba2ed0e2",
     "levelSystem": "literacy-guide-a-h-v1",
     "dimensionObservations": {
-      "syntax": "Paired wants/results and a three-fragment closing contrast vary the short action sentences.",
-      "vocabulary": "beneath, thick fern, sharp line, cool half and sunny half carry spatial temperature relationships.",
+      "syntax": "Paired wants and results give way to one short line of dialogue addressed to Sunny.",
+      "vocabulary": "Beneath, thick fern, sharp line, cool half and sunny half carry spatial and temperature relationships.",
       "knowledge": "Sun warms berries while shade can keep a friend cooler.",
-      "progression": "One shared placement meets only one need; observing a boundary leads to two adjacent placements.",
+      "progression": "Moving both mats to shade helps only Grumpy. Two adjacent spots let Chompy share a warm berry with Sunny.",
       "inference": "Integrate both characters' preferences to understand why splitting the mats works."
     }
   },

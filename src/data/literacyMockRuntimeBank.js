@@ -7,6 +7,10 @@ const pending = new Map();
 export async function loadLiteracyMockRuntimeBank({contentVersion = LITERACY_MOCK_VERSION, mixed = false} = {}) {
   const key = `${contentVersion}:${mixed}`;
   if (!pending.has(key)) pending.set(key, (async()=>{
+    if (mixed && contentVersion === 'literacy-mock-v18') {
+      const { LITERACY_MOCK_RUNTIME_V18 } = await import('./generated/literacyMockRuntimeV18.generated.js');
+      return LITERACY_MOCK_RUNTIME_V18.filter(item => item.mediaReady);
+    }
     if (mixed && contentVersion === 'literacy-mock-v17') {
       const { LITERACY_MOCK_RUNTIME_V17 } = await import('./generated/literacyMockRuntimeV17.generated.js');
       return LITERACY_MOCK_RUNTIME_V17.filter(item => item.mediaReady);

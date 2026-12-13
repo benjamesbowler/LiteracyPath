@@ -2695,7 +2695,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "dino-pals-26-sunnys-two-part-picnic::8": {
-    "displayedText": "Cool shade. Warm berries. One picnic for all!",
+    "displayedText": "\"One for you, Sunny,\" says Chompy.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "dino-pals-27-bossys-three-paths::1": {
@@ -3359,27 +3359,27 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-a-19-day-and-night::2": {
-    "displayedText": "The side toward the Sun has day.",
+    "displayedText": "Sunlight fills my room. I stretch and get up.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-a-19-day-and-night::3": {
-    "displayedText": "Earth turns all day and all night.",
+    "displayedText": "Earth turns while I play.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-a-19-day-and-night::4": {
-    "displayedText": "The side turned from the Sun has night.",
+    "displayedText": "Earth turns my house away from the Sun. Now it's night.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-a-19-day-and-night::5": {
-    "displayedText": "The Moon can appear by day or night.",
+    "displayedText": "I see the Moon at night. Sometimes I see it by day, too!",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-a-19-day-and-night::6": {
-    "displayedText": "Earth turns. Day changes to night.",
+    "displayedText": "While it's night here, it's daytime somewhere else.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-a-19-day-and-night::7": {
-    "displayedText": "Earth keeps turning. Day comes back.",
+    "displayedText": "My window fills with light again. Good morning!",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "first-facts-a-20-my-five-senses::1": {
@@ -4295,27 +4295,27 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-b-34::1": {
-    "displayedText": "Sunlight reaches one side of Earth.",
+    "displayedText": "See the red dot? It marks our town.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-b-34::2": {
-    "displayedText": "That side has daytime.",
+    "displayedText": "Our playground is in the sunlight. It's day!",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-b-34::3": {
-    "displayedText": "Earth keeps turning.",
+    "displayedText": "Watch the dot as Earth turns.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-b-34::4": {
-    "displayedText": "Our place turns away from the Sun.",
+    "displayedText": "Earth turns our town away from the Sun.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-b-34::5": {
-    "displayedText": "Now our sky grows dark.",
+    "displayedText": "At the beach, the Sun sets. Night begins.",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-b-34::6": {
-    "displayedText": "Earth turns. Our home moves into sunlight again.",
+    "displayedText": "Where is the dot now? Back in the sunlight!",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "gr-b-35::1": {
@@ -8935,7 +8935,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "next-steps-22::3": {
-    "displayedText": "The moth is on a jug. I sit with Dad. The net is on the mat.",
+    "displayedText": "I sit with Dad. The net is on the mat. The moth is on a jug!",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "next-steps-22::4": {
@@ -12983,7 +12983,7 @@ export const GUIDED_READING_NARRATION_CLEARANCE = Object.freeze({
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-c-20::5": {
-    "displayedText": "Zoe points to the woodlice. The log keeps their home cool and damp.",
+    "displayedText": "\"Look where they went,\" says Zoe. \"It's cool and damp under this log.\"",
     "voice": "en-US-Chirp3-HD-Leda"
   },
   "world-discovery-c-20::6": {

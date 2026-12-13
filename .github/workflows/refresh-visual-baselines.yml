@@ -284,7 +284,7 @@ jobs:
       - name: Verify complete interface source regression
         if: inputs.scope == 'hollow-blue-ui'
         run: |
-          bash tools/installVerificationFfmpeg.sh
+          bash tools/installFullUnitFfmpeg.sh
           export PATH="${RUNNER_TEMP}/literacy-verification-ffmpeg-8.1.2/bin:${PATH}"
           node tools/checkSoundSeekersSceneAudio.mjs
           npm test
@@ -396,7 +396,7 @@ jobs:
           retention-days: 3
       - name: Install pinned Skills audio verification tools
         if: inputs.scope == 'skills-trail'
-        run: bash tools/installVerificationFfmpeg.sh
+        run: bash tools/installFullUnitFfmpeg.sh
       - name: Review Home and Skills trail on Linux
         if: inputs.scope == 'skills-trail'
         run: |
@@ -428,9 +428,7 @@ jobs:
       - name: Install pinned audio verification tools for the full unit suite
         if: inputs.scope == 'teacher-simplicity' && !inputs.teacher_authenticated_only
         run: |
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends pkg-config libmp3lame-dev
-          LP_VERIFICATION_FFMPEG_FULL_UNIT=1 bash tools/installVerificationFfmpeg.sh
+          bash tools/installFullUnitFfmpeg.sh
       - name: Verify full-unit audio normalization capabilities
         if: inputs.scope == 'teacher-simplicity' && !inputs.teacher_authenticated_only
         run: node --test tests/unit/assessmentLedaNormalization.test.js
@@ -493,7 +491,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Install pinned audio verification tools
-        run: bash tools/installVerificationFfmpeg.sh
+        run: bash tools/installFullUnitFfmpeg.sh
       - name: Verify complete source, build, learning and audio contracts
         run: |
           npm test
@@ -505,8 +503,10 @@ jobs:
 
   child-regression:
     if: inputs.scope == 'child-redesign'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # Reproduce the reviewed WebP output on the same processor architecture.
+    # The browser baseline job above remains on x64.
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.0.0
@@ -514,9 +514,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Check exact image reproduction before the full suite
+        run: node --test tests/unit/canonicalImageReferences.test.js tests/unit/soundSeekersAssetManifest.test.js
       - name: Install audio verification tools
         run: |
-          bash tools/installVerificationFfmpeg.sh
+          bash tools/installFullUnitFfmpeg.sh
       - name: Full source regression, lint, build and hygiene
         run: |
           npm test
@@ -526,8 +528,10 @@ jobs:
 
   arcade-regression:
     if: inputs.scope == 'child-redesign'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # Reproduce the reviewed WebP output on the same processor architecture.
+    # The browser baseline job above remains on x64.
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.0.0
@@ -535,8 +539,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Check exact image reproduction before the full suite
+        run: node --test tests/unit/canonicalImageReferences.test.js tests/unit/soundSeekersAssetManifest.test.js
       - name: Install pinned audio verification tools
-        run: bash tools/installVerificationFfmpeg.sh
+        run: bash tools/installFullUnitFfmpeg.sh
       - name: Verify current application, learning and audio contracts
         run: |
           npm test

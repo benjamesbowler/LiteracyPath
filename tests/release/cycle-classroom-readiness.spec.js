@@ -154,7 +154,7 @@ test.describe('classroom duration', () => {
       const seed = state.practiceSeed || 'child-surface-preview:preview';
       const assessment = state.mode === 'assessment';
       if (assessment) {
-        expect(state.checkSample).toMatchObject({ version: 1, seed: 'child-surface-preview:preview:assessment' });
+        expect(state.checkSample).toMatchObject({ version: 2, seed: 'child-surface-preview:preview:assessment' });
         expect(state.frozenPracticeSeconds).toBeGreaterThanOrEqual(1800);
       }
       const rounds = buildCyclePlan(cycle, assessment ? state.checkSample.seed : seed, assessment ? 0 : state.pass, assessment,

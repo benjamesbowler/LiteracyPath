@@ -2,6 +2,7 @@ import { DRUM_TRAIL_WORDS, DRUM_TRAIL_CONTENT_VERSION } from '../data/drumTrailC
 import { replayShuffle } from './gameReplay.js';
 
 export const DRUM_TRAIL_ROUNDS = 16;
+export const DRUM_TRAIL_PRESENTATION_VERSION = 3;
 export const DRUM_TRAIL_ROUTE_POSITIONS = Object.freeze([
   { x: 23, y: 49 }, { x: 52, y: 53 }, { x: 82, y: 49 },
 ]);
@@ -55,7 +56,7 @@ export function commitDrumTrailAnswer(evidence, round, drums, context = {}) {
   const first = !evidence.firstResponses.some(row => row.roundId === round.roundId);
   const response = { roundId: round.roundId, itemId: round.id, word: round.word,
     construct: context.wordVisible ? 'multimodal-whole-word-syllable-count' : round.construct,
-    presentationVersion: context.wordVisible ? 2 : 1,
+    presentationVersion: context.wordVisible ? 2 : DRUM_TRAIL_PRESENTATION_VERSION,
     wordVisible: Boolean(context.wordVisible), pictureDelivery: context.pictureDelivery || 'not_recorded',
     expected: round.syllables, selected: drums, correct,
     stimulusDelivered: context.delivery === 'delivered', deliveryAtResponse: context.delivery || 'pending',

@@ -15,7 +15,7 @@ test("mock boundary sends only assignment token and immutable mutation inputs", 
   await saveStudentLiteracyMockRun({ client, token: "opaque", sessionId: "session", expectedRevision: 4, requestId: "answer-4", response });
   await listLiteracyMockSessions({ client, classId: "class" });
   await getLiteracyMockReport({ client, sessionId: "session" });
-  assert.deepEqual(calls[0], { name: "teacher_prepare_literacy_mock_session_v17", args: { p_class_id: "class", p_student_ids: [], p_whole_class: true, p_duration_minutes: 20, p_item_count: 25, p_request_id: null, p_window_mode: "pause_at_window_end" } });
+  assert.deepEqual(calls[0], { name: "teacher_prepare_literacy_mock_session_v18", args: { p_class_id: "class", p_student_ids: [], p_whole_class: true, p_duration_minutes: 20, p_item_count: 25, p_request_id: null, p_window_mode: "pause_at_window_end" } });
   assert.deepEqual(calls[3].args, { p_token: "opaque", p_session_id: "session", p_request_id: "answer-4", p_expected_revision: 4, p_plan: null, p_response: response });
   assert.equal(calls.every(call => BOUNDARY_RPCS.includes(call.name)), true);
   assert.equal(calls.some(call => Object.hasOwn(call.args, "p_student_id")), false);
@@ -30,7 +30,7 @@ test("offline and transport failures stay failures", async () => {
 
 test("Current catalogue availability keeps missing backend support distinct from a failed lookup", async () => {
   const call = async (name, args) => {
-    assert.equal(name, "teacher_literacy_mock_v17_available");
+    assert.equal(name, "teacher_literacy_mock_v18_available");
     assert.deepEqual(args, {});
     return { data: true, error: null };
   };
@@ -47,7 +47,7 @@ test("new tests use the latest fully published catalogue during a staged rollout
     return { data: name === 'teacher_literacy_mock_v15_available' };
   }};
   assert.equal(await getAvailableLiteracyMockVersion({ client }), 'literacy-mock-v15');
-  assert.deepEqual(calls, ['teacher_literacy_mock_v17_available', 'teacher_literacy_mock_v16_available', 'teacher_literacy_mock_v15_available']);
+  assert.deepEqual(calls, ['teacher_literacy_mock_v18_available', 'teacher_literacy_mock_v17_available', 'teacher_literacy_mock_v16_available', 'teacher_literacy_mock_v15_available']);
   assert.equal(await getAvailableLiteracyMockVersion({ client: { call: async () => ({ data: false }) } }), null);
 });
 
@@ -133,7 +133,7 @@ test('preparation retries retain their original version without sending client v
   await prepareLiteracyMockSession({ ...payload, contentVersion: 'literacy-mock-v10' });
   await prepareLiteracyMockSession({ ...payload, contentVersion: 'literacy-mock-v11' });
   await prepareLiteracyMockSession({ ...payload, contentVersion: 'literacy-mock-v13' });
-  assert.deepEqual(calls.map(call => call.name), ['teacher_prepare_literacy_mock_session_v3', 'teacher_prepare_literacy_mock_session_v4', 'teacher_prepare_literacy_mock_session_v17', 'teacher_prepare_literacy_mock_session_v8', 'teacher_prepare_literacy_mock_session_v10', 'teacher_prepare_literacy_mock_session_v11', 'teacher_prepare_literacy_mock_session_v13']);
+  assert.deepEqual(calls.map(call => call.name), ['teacher_prepare_literacy_mock_session_v3', 'teacher_prepare_literacy_mock_session_v4', 'teacher_prepare_literacy_mock_session_v18', 'teacher_prepare_literacy_mock_session_v8', 'teacher_prepare_literacy_mock_session_v10', 'teacher_prepare_literacy_mock_session_v11', 'teacher_prepare_literacy_mock_session_v13']);
   assert.deepEqual(calls[0].args, calls[1].args);
   assert.equal(calls[2].args.p_item_count, 25);
   assert.equal(calls[4].args.p_item_count, 67);

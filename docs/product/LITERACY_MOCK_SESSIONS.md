@@ -13,9 +13,35 @@ The [Reporting Bible](../reporting/REPORTING_BIBLE.md),
 surface. [The former literacy practice guide](MAP_PREPARATION.md) retains the
 source and evidence contracts for historical learning and rehearsal records.
 
+## V18 follow-up after repeated misses
+
+New sittings use V18 only when its complete catalogue is available. The client
+then tries V17, V16 and V15 in order. A retry keeps its original edition.
+Apply the schema before the catalogue. Generate both with
+`tools/generateLiteracyMockV18Schema.mjs` and
+`tools/generateLiteracyMockV18Catalogue.mjs`. Use `--check` to compare
+the committed SQL. Use `tools/generateLiteracyMockRuntime.mjs` for delivery.
+
+The same three independent misses must occur at the same above-floor step
+on the same operation in one area. Different areas may intervene. Pause
+that area and suggest teaching the task, then checking a fresh example.
+Keep any existing floor, ceiling, boundary or sampling stop. A pause supplies
+no evidence for a prerequisite. Do not turn difficulty with final sounds
+into a claim about initial sounds. A skipped or assisted response in the
+area interrupts the sequence. A failed recording consumes no answer.
+
+Sixty lesson passages have four story-specific choices each. The print and
+listening versions share their exposure family. Only listening plays the
+choices. The 46 unpunctuated editing tasks now ask which word should begin
+the second sentence with a capital. Print questions can still ask where
+the first sentence ends in punctuated text. The narration ledger in
+`source-art/assessment/literacy-mock-v18-audio.json` binds the changed
+scripts to Leda recordings. Verify with `node tools/recordLiteracyMockV18.mjs`.
+Recording uses the separate billed `--record` option and requires authorisation.
+
 ## Returning to an area in V17
 
-New sessions use V17 when the server confirms a complete publication. The
+V17 sessions require a complete publication. The
 client checks V16 and then V15 when V17 is unavailable. Retries retain the
 version saved at preparation. Apply the schema and catalogue in that order
 only on an authorised database. The two generators are
