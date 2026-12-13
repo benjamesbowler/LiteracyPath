@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, SpeakerHigh, CheckCircle } from '@phosphor-icons/react';
 import { loadLiteracyMockRuntimeBank, literacyMockTutorialIdsForVersion, scoreLiteracyMockResponse } from '../../data/literacyMockRuntimeBank.js';
 import { getStudentLiteracyMockRun, saveStudentLiteracyMockRun, recordLiteracyMockEvent, literacyMockMutationReceiptContext, verifyLiteracyMockMutationReceipt, syncStudentLiteracyMockBatch } from '../../data/literacyMockSessionCore.js';
-import { selectLiteracyMockPlan, selectLiteracyMockFreshCheck, adaptLiteracyMockPlan, replaceFailedLiteracyMockMedia, replaceInvalidLiteracyMockContent, sameLiteracyMockPlan } from '../../utils/literacyMockPlanner.js';
+import { selectLiteracyMockPlan, selectLiteracyMockFreshCheck, adaptPreparedLiteracyMockPlan, replaceFailedLiteracyMockMedia, replaceInvalidLiteracyMockContent, sameLiteracyMockPlan } from '../../utils/literacyMockPlanner.js';
 import { readAssessmentDraft, writeAssessmentDraft, removeAssessmentDraft } from '../../utils/assessmentDraftStorage.js';
 import { LiteracyMockHeader } from './LiteracyMockHeader.jsx';
 import { LiteracyMockQuestion } from './LiteracyMockQuestion.jsx';
@@ -430,7 +430,16 @@ function OwnedLiteracyMockPage({ studentId, studentName, token, focusSession, cl
         // Persist a same-level content/media repair before evaluating later
         // assistance. Neither kind of invalid evidence changes task demand.
         const repairNeeded = !sameLiteracyMockPlan(replacement.plan, run.plan);
-        if (!mediaUnavailable) adaptivePlan = mock.plan_kind === 'fresh_check' || repairNeeded ? replacement.plan : adaptLiteracyMockPlan(repairBank, run.plan, run.responses, run.mediaFailures || [], run.presentations || [], { resetUnsupported: run.presentationTracking === true, exposures, itemCount: mock.item_count, sessionId, routingPolicy: mock.routing_policy });
+        if (!mediaUnavailable) {
+          if (mock.plan_kind === 'fresh_check' || repairNeeded) adaptivePlan = replacement.plan;
+          else {
+            const adapted = adaptPreparedLiteracyMockPlan(repairBank, run, {
+              ...options, resetUnsupported: run.presentationTracking === true, itemCount: mock.item_count, sessionId,
+            }, canExpand ? bank : null);
+            adaptivePlan = adapted.plan;
+            additionalMediaItemIds = adapted.additionalMediaItemIds;
+          }
+        }
       }
     } catch (failure) { if (hasWithdrawnQuestions) contentUnavailable = true; else if (failure.code === 'mock_fresh_capacity') capacityUnavailable = true; else mediaUnavailable = true; }
     }

@@ -1,4 +1,4 @@
-import { adaptLiteracyMockPlan, replaceFailedLiteracyMockMedia, sameLiteracyMockPlan, selectLiteracyMockPlan } from '../../utils/literacyMockPlanner.js';
+import { adaptPreparedLiteracyMockPlan, replaceFailedLiteracyMockMedia, sameLiteracyMockPlan, selectLiteracyMockPlan } from '../../utils/literacyMockPlanner.js';
 import { projectMockMutation } from '../../utils/literacyMockOutbox.js';
 import { scoreLiteracyMockResponse } from '../../data/literacyMockRuntimeContract.js';
 
@@ -43,7 +43,12 @@ export function submitWholeClassMockAnswer(session, item, answer) {
     }
     plan = repair.plan;
   } else {
-    plan = adaptLiteracyMockPlan(reserve, run.plan, run.responses, run.mediaFailures, run.presentations, options);
+    const adapted = adaptPreparedLiteracyMockPlan(reserve, run, options, bank);
+    plan = adapted.plan;
+    if (adapted.additionalMediaItemIds.length) {
+      const allowed = new Set([...reserve.map(value => value.id), ...adapted.additionalMediaItemIds]);
+      reserve = bank.filter(value => allowed.has(value.id));
+    }
   }
   const nextRun = sameLiteracyMockPlan(plan, run.plan) ? run
     : projectMockMutation(run, { expectedRevision: run.revision, plan }, { itemCount: options.itemCount });
