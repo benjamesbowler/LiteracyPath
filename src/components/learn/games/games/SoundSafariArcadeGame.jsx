@@ -832,7 +832,7 @@ function drawNet(ctx, state, theme, w, h, image) {
   ctx.restore();
 }
 
-import { habitats, insectNames, speciesOf, drawPerch, drawInsect } from './soundSafariHabitats.js';
+import { habitats, insectNames, speciesOf, drawPerch, drawInsect, drawFieldTrip } from './soundSafariHabitats.js';
 function critterCenter(critter, time) {
   if ('perched' in critter) return {x:critter.x,y:critter.y};
   const wobbleX = Math.sin(time * critter.wobbleSpeed + critter.phase) * critter.wobble;
@@ -971,7 +971,7 @@ function FieldSketchbook({ sketches }) {
   });
 }
 
-function drawCritter(ctx, critter, theme, time, world, sprite, renderProfile, authoredView, habitat) {
+function drawCritter(ctx, critter, theme, time, world, sprite, renderProfile, authoredView, habitat, gazeNet) {
   const center = critterCenter(critter, time);
   const spawn = easeOut(critter.spawnT ?? 1);
   const r = critter.r * (critter.scareT > 0 ? 0.94 + Math.sin(time * 36) * 0.04 : 1) * clamp(spawn, 0.24, 1);
@@ -1015,7 +1015,7 @@ function drawCritter(ctx, critter, theme, time, world, sprite, renderProfile, au
   ctx.fill();
   ctx.restore();
 
-  const authoredBody = Number.isInteger(habitat) ? drawInsect(ctx,critter,habitat,center.x,center.y,r,critter.perched?0:time)
+  const authoredBody = Number.isInteger(habitat) ? drawInsect(ctx,critter,habitat,center.x,center.y,r,gazeNet?time:0,gazeNet)
     : authoredView?.drawCritter(ctx, world, critter, time);
   const spriteReady = imageReady(sprite);
   if (!authoredBody && spriteReady) {
@@ -1116,6 +1116,7 @@ function drawSafari(ctx, state, config, theme, images, w, h, blenderWorld, reduc
     drawWorldGeometry(ctx, state, theme, w, h, "back");
     blenderWorld?.drawLandscape(ctx,{width:w,height:h,ground:h*.88,time:state.time,world:state.level?.world,reducedMotion:reduceMotion,paused:state.paused});
   }
+  drawFieldTrip(ctx,state,w,h,reduceMotion);
   drawWorldMotion(ctx, state, theme, w, h);
   if (!state.backgroundReady) drawWorldGeometry(ctx, state, theme, w, h, "front");
   const campSize = Math.min(175, h * .25);
@@ -1141,7 +1142,7 @@ function drawSafari(ctx, state, config, theme, images, w, h, blenderWorld, reduc
       drawSoundPlaque(ctx, flight.critter.label, flight.x - width / 2, flight.y - 21, width, 42, theme, true, state.time);
     }
   }
-  for (const c of state.critters) if (!c.hidden) drawPerch(ctx,c,state.habitat);
+  for (const c of state.critters) if (!c.hidden) drawPerch(ctx,c,state.habitat,w,h);
   for (const critter of [...state.critters].sort((a, b) => (a.hitY || a.y) - (b.hitY || b.y))) {
     if (critter.hidden) continue;
     drawCritter(
@@ -1152,7 +1153,7 @@ function drawSafari(ctx, state, config, theme, images, w, h, blenderWorld, reduc
       state.level?.world || "meadow",
       palSprite,
       state.renderProfile,
-      authoredView, state.habitat
+      authoredView, state.habitat, reduceMotion || state.stillPerch ? null : state.net
     );
   }
   for (const burst of state.bursts) drawCaptureBurst(ctx, burst);

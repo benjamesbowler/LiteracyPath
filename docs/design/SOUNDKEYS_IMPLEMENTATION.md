@@ -24,6 +24,13 @@ word/prefix and writes no language response; it never highlights the bank that
 contains the expected answer. This indicator uses the existing control area and
 does not move the physical instrument keys.
 
+The keyboard keeps its touch bounds fixed as the physical bar depresses.
+The painted contact, label travel and ring start on the pressed bar. Held
+keys sustain their position and short taps get a brief visible attack.
+Free play, MIDI, duet, touch and typing use the same presentation. The
+decoration cannot read an answer. Reduced motion retains the played pose
+and active colour without moving the bar or adding rising ornaments.
+
 ## Runtime and authoring authority
 
 The leaf is `SoundKeysGame.jsx/.css` with `soundKeysWorld.js`, generated

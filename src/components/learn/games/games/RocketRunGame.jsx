@@ -1,4 +1,4 @@
-import {createRocketStation} from './rocketStation.js';
+import {createRocketStation,rocketCourseLane,rocketDestination} from './rocketStation.js';
 import { createArcadeRenderGate, arcadeDampingFactor } from '../shared/arcadeFramePolicy.js';
 import { warmArcadeScene } from '../shared/arcadeSceneWarmup.js';
 import { gameRandom, replayWithinBands } from "../../../../utils/gameReplay.js";
@@ -377,7 +377,7 @@ function startGame(THREE, mount, opts) {
   let bannerT = 0;
   function showBanner(text, seconds = 1.2) {
     const b = el("banner"); if (!b) return;
-    b.textContent = text;
+    b.textContent = homeward && text === "Fuel arc!" ? "Scout joined!" : text;
     b.style.opacity = "1"; b.style.transform = "translateX(0)";
     bannerT = seconds;
   }
@@ -1108,7 +1108,8 @@ function startGame(THREE, mount, opts) {
   let running = false, pendingRoundCue = null;
   let last = 0;
   let dock=0;
-  const station=createRocketStation(hud,opts.progressScopeKey,opts.difficulty,()=>running&&!paused&&!document.hidden);
+  const homeward=Boolean(opts.journey?.returnJourney);
+  const station=createRocketStation(hud,opts.progressScopeKey,opts.difficulty,()=>running&&!paused&&!document.hidden,opts.journey);
   let shakeV = 0;
   let hearts = 3;
   let elapsed = 0;
@@ -1224,7 +1225,7 @@ function startGame(THREE, mount, opts) {
     dock=0;
     ship.position.z=4.05;
     shipShadow.visible=true;
-    station.start(roundIx,opts.journey?.route||0);
+    station.start(roundIx);
     elapsed = 0;
     // A saved planet owns its random stream. Decorative particles and
     // frame rate never consume the words, obstacles or lane sequence.
@@ -1304,7 +1305,7 @@ function startGame(THREE, mount, opts) {
     // Keep the seeded lane stream identical. Optional fuel has its own lane
     // rule and uses a free encounter, never a second task on a reading gate.
     queue = seq.flatMap((item,i)=>item.word && seq[i+1]?.word && i%4===1
-      ? [item,{ring:true,lane:(roundIx+i)%3}] : [item]);
+      ? [item,{ring:true,lane:rocketCourseLane((roundIx+i)%3,homeward)}] : [item]);
     needed = round.needed;
     caught = 0;
     wrongHits = 0;
@@ -1315,7 +1316,7 @@ function startGame(THREE, mount, opts) {
     resetCombo();
     setFuel();
     updateHearts();
-    showBanner(roundIx===0 ? "Tap a word or steer to it" : "Round " + (roundIx + 1) + " — " + theme.name);
+    showBanner(roundIx===0 ? (homeward ? "Fly through fuel arcs to bring scouts home" : "Tap a word or steer to it") : "Round " + (roundIx + 1) + " — " + theme.name);
     if (paused || document.hidden) pendingRoundCue = target;
     else sfx(() => speakPhoneme(target));
     if (roundIx === ROUNDS_PER_GAME - 1 && !finaleComet) spawnFinaleComet(); // Comet Chase finale
@@ -1475,9 +1476,11 @@ function startGame(THREE, mount, opts) {
     clearField();
     dock=.001;
     station.dock();
-    showBanner(station.snapshot().wing+" wing restored · Docking");
+    const {wing,port}=station.snapshot();
+    showBanner(wing+" wing · Docking at "+port);
   }
   function completeDock() {
+    const arrival=station.snapshot();
     station.next();
     caughtTotal += caught; neededTotal += needed; wrongTotal += wrongHits;
     const stars = rocketRunStars(caught, needed, wrongHits);
@@ -1490,8 +1493,10 @@ function startGame(THREE, mount, opts) {
     }
     const nextTheme = ROUND_THEMES[(roundIx + (opts.journey?.route || 0)) % ROUND_THEMES.length];
     const overlay = showOverlay(
-      '<div><div style="font-size:2rem;font-weight:700;margin-bottom:4px">Planet reached!</div>' +
-      '<div style="opacity:.85;margin-bottom:12px">Entering the <b>' + nextTheme.name + '</b></div>' +
+      '<div data-rr="landing"><span>' + arrival.place + ' · ' + roundIx + ' / ' + ROUNDS_PER_GAME + '</span>' +
+      '<strong>' + arrival.port + ' · ' + arrival.wing + ' wing restored!</strong>' +
+      (homeward && arrival.fuel ? '<div>'+arrival.fuel+(arrival.fuel===1?' scout':' scouts')+' safely home</div>' : '') +
+      '<div>Next stop: '+rocketDestination(roundIx,opts.journey?.route||0,homeward)+' · '+nextTheme.name+'</div>' +
       '<button type="button" data-rr="next" style="' + overlayButtonStyle + '">Next sound →</button></div>'
     );
     const next = overlay.querySelector('[data-rr="next"]');
@@ -1514,6 +1519,7 @@ function startGame(THREE, mount, opts) {
     const overlay = showOverlay(
       '<div style="display:grid;gap:6px;justify-items:center;max-width:100%;max-height:100%;overflow:auto;padding:4px;box-sizing:border-box">' +
       '<div style="font-size:clamp(1.2rem,4vw,2rem);font-weight:800">You caught the comet!</div>' +
+      '<div data-rr="home">' + station.snapshot().place + ' · ' + (homeward ? 'Home at ' : 'Docked at ') + station.snapshot().port + '</div>' +
       '<div data-rr="rstars" style="font-size:2.3rem;letter-spacing:8px;min-height:2.5rem">✩✩✩</div>' +
       '<div style="font-size:1.15rem;opacity:.9">Score <b data-rr="rscore">0</b></div>' +
       '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;max-width:520px">' +
@@ -1614,7 +1620,7 @@ function startGame(THREE, mount, opts) {
     if (paused || document.hidden) {
       last = now;
       if (renderGate.shouldRender(true)) {
-        if (canvasFlight) presentFlight();
+        presentFlight();
         premiumRender.render(0);
       }
       return;
@@ -1753,7 +1759,7 @@ function startGame(THREE, mount, opts) {
       spawnTimer -= dt;
       if (spawnTimer <= 0 && queue.length && spawnClear) {
         const item = queue.shift();
-        const lane = item.ring ? item.lane : item.sameLane ? laneIx : Math.floor(random() * 3);
+        const lane = item.ring ? item.lane : item.sameLane ? laneIx : rocketCourseLane(Math.floor(random() * 3),homeward);
         bubbles.push(item.ring ? makeRing(lane) : item.heart ? makeHeart(lane) : item.meteor ? makeMeteor(lane) : makeBubble(item.word, item.correct, lane, item.tries));
         // Simultaneous word pairs cannot both receive an intelligible approach
         // cue. Separate encounters also preserve a readable steering window.

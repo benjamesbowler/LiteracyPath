@@ -1,3 +1,4 @@
+import { skateRoute, skateStarPaint, rollOverStar } from './spellSkateStars.js';
 import ActionTools from './ActionTools.jsx';
 import { warmArcadeScene } from '../shared/arcadeSceneWarmup.js';
 import { createSpellSkateRenderMotion } from './spellSkateRenderMotion.js';
@@ -338,6 +339,8 @@ function startGame(mount, opts) {
     new THREE.MeshBasicMaterial({ map: makeSkyTexture(theme, difficulty), side: THREE.BackSide, depthWrite: false, fog: false })
   );
   root.add(skyDome);
+  const pads=skateRoute(opts.journey);
+  const starPaint=skateStarPaint(THREE,root,theme.world,pads);
   const park = new THREE.Group();
   root.add(park);
   const pickupsRoot = new THREE.Group();
@@ -1916,6 +1919,15 @@ function startGame(mount, opts) {
     comboTimer = Math.max(0, comboTimer - dt);
     if (comboTimer <= 0 && combo > 1 && player.grind <= 0) combo = 1;
     updatePlayer(dt);
+    if(phase==='playing' && !selectedIntent && !assistRoute.length && rollOverStar(pads,player)){
+      if(!primaryOwnersReleased)starPaint.update();
+      const count=pads.filter(p=>p.lit).length;
+      if(correctionTimer<=0){
+        message=count===pads.length ? 'Star trail complete!' : 'Park stars '+count+' / '+pads.length;
+        messageTimer=1.4;
+        sfx(playPopSound);
+      }
+    }
     updatePickups(dt, time);
     updateLineNodes(dt, time);
     updateTrails(dt, time);
@@ -1984,6 +1996,7 @@ function startGame(mount, opts) {
     updateWorldChoices();
     const renderedTier = presentationHost.mode==='canvas'?'canvas':assetsLoading?qualityTier:premiumRender.render(dt);
     if(canvasPresentation){const pose=skaterAsset.presentationPose();canvasPresentation.draw({player:renderedPlayer,state:pose.state,phase:pose.phase,dt,groundHeight:sampleSkateSurface(renderedPlayer.pos.x,renderedPlayer.pos.z,rampZones,platformZones).height,choices:lineNodes.map(node=>({x:node.group.position.x,y:node.group.position.y,z:node.group.position.z})),pickups:pickups.filter(item=>!item.collected).map(item=>({x:item.group.position.x,y:item.group.position.y,z:item.group.position.z}))});}
+    if(canvasPresentation)starPaint.canvas(camera,renderer,renderedPlayer);
     if(!presented && !assetsLoading && !graphicsLoading) {
       presented=true;
       graphicsNotice.hidden=true;
@@ -2178,7 +2191,7 @@ function startGame(mount, opts) {
     actionTools:()=>[{title:'Skating line',options:lineNames.map((label,i)=>({label,selected:routeLine===i,choose:()=>{
       routeLine=i;
       if (phase==='playing' && !selectedIntent && !lineStep && !assistRoute.length) rebuildLineChoices();
-    }})),note:'Pick the route to your next flags. Skate straight onto the rail to chain a grind, or roll alongside it.'}],
+    }})),note:'Pick the route to your next flags. Skate along a rail to grind, or roll across the three painted stars.'}],
     debugSnapshot() {
       if(!running)return null;
       return {
@@ -2190,6 +2203,7 @@ function startGame(mount, opts) {
         scenery:structuredClone(gardenWorld.root.userData),materials:authoredMaterials.snapshot(),staticBatch:staticParkBatch?.snapshot()||null,
         camera:{position:camera.position.toArray(),matrix:camera.matrixWorld.toArray(),projection:camera.projectionMatrix.toArray()},
         wordDelivery,wordReceipt:wordReceipt?{...wordReceipt}:null,picture:{source:pictureUrl,delivery:pictureDelivery},supportReasons:[...supportReasons],evidence:structuredClone(evidence),
+        parkStars:pads.map(p=>({...p})),
         position: { x: player.pos.x, z: player.pos.z },
         heading: player.yaw, speed: player.speed, height: player.air,
         heldActions: [...new Set(heldKeys.values())],

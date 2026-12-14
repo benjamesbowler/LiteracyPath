@@ -186,3 +186,7 @@ approval, human listening, classroom observation, physical-device testing or
 deployment. Root's clean integration retains its own `REPAIR COMPLETE` banner,
 `repairs completed` metric and final shared persistence contracts. Required
 release-wide checks and live verification remain Root's publication scope.
+
+### Rover clearance
+
+An intact trunk blocks the rover at 3.05 world units. The rover can slide along the trunk or reverse out. The nearest intact tree within 4.2 units gets a ring at its roots, regardless of its answer. Both renderers follow the same physical positions and show wheel tracks. See `tests/unit/groveRoverBoundaries.test.js`.

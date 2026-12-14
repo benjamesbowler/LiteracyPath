@@ -867,7 +867,8 @@
 .lg-game-confirm {
   position: fixed;
   inset: 0;
-  z-index: 2;
+  /* Full-bleed game controls sit at layer 40, even when inert. */
+  z-index: 50;
   display: grid;
   place-items: center;
   background: rgba(15, 23, 42, 0.55);

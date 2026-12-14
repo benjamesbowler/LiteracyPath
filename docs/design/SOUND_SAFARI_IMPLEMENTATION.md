@@ -125,3 +125,7 @@ evidence pointer. All source/registration/contact/alpha and actual runtime
 bytes stay unchanged. `humanApproval`, human listening and
 `physicalDeviceObservation` remain `UNKNOWN`. Publication and final clean
 integration checks are owned and reported separately by Root.
+
+## Local gameplay update, 14 December 2026
+
+Reed bed, Treetop and Pond add distinct foreground plants, overhanging perches and lake reflections behind the moving choices. Insects glance towards the rim and blink. All choices use the same behaviour, independent of the target sound. Still perches and reduced motion quiet the insects. Catch geometry, movement bounds, recording delivery and response evidence remain unchanged.

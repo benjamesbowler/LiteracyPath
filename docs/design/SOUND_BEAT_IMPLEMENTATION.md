@@ -4,6 +4,14 @@ This is the first published production upgrade in the five-game Sound Beat, Soun
 
 The running path is `SoundBeatGame.jsx` → Sound Beat-only `Ps1ArcadeGame.jsx`. The original rhythm clock, authored banks, lane plans, ten sections, generous judging windows, graduated motor mercy and automatic blend remain authoritative. Supplied note cards describe rhythmic segmentation practice. They cannot establish independent spelling or reading mastery.
 
+The timing line is the exact end of each note’s approach. Tap its lit
+pad below the line, or use D, F, J and K for the four lanes. The access
+shortcuts Space, Enter and Up play the current lane with support. The rest
+of the scene ignores taps. Upcoming beats appear as small musical
+markers. Only the current sound is printed on the runway. The struck drum
+rings at its measured contact even on a retry. Reduced motion keeps the
+note approach and contact, with no scrolling accent lights or rings.
+
 ## Three actual concert worlds
 
 | Difficulty | Venue | Performers | Physical instruments |

@@ -198,6 +198,7 @@ export function createRhymePopEngine(mount, options) {
     const aim = selected ? { x: selected.x, y: selected.y } : { ...state.aim };
     const intended = selected || state.balloons.find(row => Math.hypot(row.x-aim.x, row.y-aim.y) <= row.r);
     state.aim = aim; state.actionAt = clock(); state.actionSource = source;
+    state.releaseAim = aim;
     state.queuedShot = { at: state.actionAt+.085, aim, intendedId: intended?.id || null, source }; sfx(playTapSound);
   }
   function simulate(dt) {

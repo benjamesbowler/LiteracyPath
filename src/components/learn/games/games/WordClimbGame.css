@@ -98,3 +98,19 @@
   .word-climb[data-crossing="back"] .wc-next-words { display:flex; align-items:center; gap:8px; }
   .word-climb[data-crossing="back"] .wc-ledge-preview { margin:0; }
 }
+
+/* The lit arrow follows the safe side of a real branch on all renderers. */
+.wc-light-path { position:absolute; inset:0; z-index:3; pointer-events:none; }
+.wc-lantern,.wc-lit-route { position:absolute; width:clamp(26px,4.8vmin,46px); transform:translate(-50%,-50%); filter:drop-shadow(0 0 8px #ffda57); }
+.wc-lantern { color:#3469a5; }
+.wc-light-path[data-family="medium"] .wc-lantern { color:#ef8644; }
+.wc-light-path[data-family="hard"] .wc-lantern { color:#b196f6; }
+.wc-next-words .wc-light-string { position:absolute; top:5px; left:calc(100% + 5px); display:grid; gap:5px; justify-items:center; width:22px; padding:6px 0; border-radius:15px; background:#302344db; }
+.wc-light-string i { width:12px; height:14px; border-radius:6px; border:1px solid #f7d389; box-sizing:border-box; background:#523951; }
+.wc-light-string i[data-lit="true"] { background:linear-gradient(90deg,#ff9c19,#fff6d4,#ff9c19); border:2px solid #ffe989; box-shadow:0 0 8px #ffc248; }
+@media (max-height:520px),(max-width:450px){ .wc-next-words .wc-light-string { display:none } }
+
+/* Leave the upper trunk visible as the first lantern comes into reach. */
+@media (min-width:960px) and (min-height:600px) {
+  .word-climb[data-crossing=""] .wc-next-words { left:max(18px,env(safe-area-inset-left)); transform:none; }
+}

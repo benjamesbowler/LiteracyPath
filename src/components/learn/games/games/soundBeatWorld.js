@@ -68,6 +68,8 @@ export function createSoundBeatWorld(world) {
     const scale = width / (right - left);
     const centreX = target.x + width / 2 - (membrane[0] - left) * scale;
     const baseline = target.y + (bottom - membrane[1]) * scale * compression;
+    ctx.save(); ctx.fillStyle = '#1b1a324d';
+    ctx.beginPath(); ctx.ellipse(centreX, baseline, width*.44, width*.085, 0, 0, Math.PI*2); ctx.fill(); ctx.restore();
     if (prop(ctx, row * 4, centreX, baseline, width, pressure)) return;
     ctx.fillStyle = '#bd8750'; ctx.strokeStyle = '#614326'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.roundRect(target.x - width / 2, target.y, width, drumHeight * 0.83, 10); ctx.fill(); ctx.stroke();
@@ -131,6 +133,20 @@ export function createSoundBeatWorld(world) {
         const selected = pose.limb === hand;
         const pressure = selected && pose.contact ? 1 - Math.min(1, pose.phase / 0.23) : 0;
         drum(ctx, target, height * 0.34, pressure, row);
+        if (selected && !reducedMotion && (pose.contact || pose.action === 'follow-through')) {
+          // The pressure wave comes from the pressed membrane, even when the
+          // rhythm judge asks for another try. No score is inferred from it.
+          ctx.save(); ctx.translate(target.x, target.y);
+          for (const delay of [0, .16]) {
+            const age = (pose.phase - delay) / .64;
+            if (age < 0 || age >= 1) continue;
+            ctx.globalAlpha = 1 - age;
+            ctx.strokeStyle = delay ? '#ffe57e' : '#fff'; ctx.lineWidth = 2 + 2 * (1 - age);
+            const radius = height * (.14 + .16 * age);
+            ctx.beginPath(); ctx.ellipse(0, -age * height * .22, radius, radius * .36, 0, 0, Math.PI * 2); ctx.stroke();
+          }
+          ctx.restore();
+        }
         const tip = definitions.direct ? grip : selected && pose.contact ? target : { x: grip.x + outward * height * 0.09, y: grip.y - height * (pose.action === 'anticipation' || pose.action.includes('preparation') ? 0.2 : 0.14) };
         tools.push({ limb: hand, grip, tip, target, contact: selected && pose.contact });
       }

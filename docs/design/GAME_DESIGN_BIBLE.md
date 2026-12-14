@@ -389,6 +389,15 @@ Letter Leap 2.0 is the reference brief. It records the real 0.12-second coyote w
 - **Automated checks:** `rocketRunRounds.test.js`, `premiumGameStandard.test.js`, `gameCheckpoints.test.js`, and the all-games iPad activity viewport browser check.
 - **Physical-device result:** unknown until the changed build is exercised on a real supported iPad; browser emulation is not recorded as a physical-device pass.
 
+### Arcade examples and physical feedback
+
+Open Mission guide and press Show me to follow a three-step example. Pause, replay or move one step at a time with the arrow buttons. The illustrations use separate examples and show touch and keyboard actions. They do not consume a prompt, edit a save or award evidence. The 16 Arcade titles and two Phonics journeys share this control. See `arcadeGuideExamples.js`, `ArcadeGuideDemo.jsx` and `tests/release/arcade-guide-demo.spec.js`.
+
+- Rocket Run, Letter Leap, Word Climb and Word Bridge show changes along the route through orbital landmarks, canopy movement, lanterns and fitted planks.
+- Sound Racer and Spell & Skate add optional steering challenges. Tower Tumble carries barrels through drops. Rally Pals marks the ball’s landing. Burrow Builders shows how placing or undoing a dam changes the river.
+- Sound Beat and SoundKeys show contact at the timing rail and keys. Rhyme Pop shows the path of the shot. Sound Safari responds to the player in each habitat.
+- Sentence Grove keeps the rover outside intact trunks. Sentence Express separates platform and train. Reel & Read shows where the line touches the water.
+
 ### Flagship arcade records
 
 The thirteen records below document intended version 2.0 contracts and mechanic
@@ -454,7 +463,7 @@ unknown until each changed build is exercised on a real supported iPad.
 
 #### Sound Beat 2.0
 
-- Sound Beat is a rhythm performance: tap the arriving authored sound notes; completing the sound sequence blends automatically. Space, Enter, Up and a full-stage touch tap share the action.
+- In Sound Beat, tap one of the four pads or press D, F, J or K when the corresponding note reaches the timing rail. Space, Enter or Arrow Up provides assistance. Tapping scenery does nothing. Completing the sequence blends automatically.
 - Missed words return with slower timing and wider hit windows. No extra blend confirmation is required after the sound sequence. Pause shifts the note schedule so hidden time cannot create misses.
 - Rhythm scores and completed performances describe supported practice, not independent literacy mastery. Preserve the rhythm mechanic rather than substituting untimed multiple-choice pads.
 - The word picture, recorded cues, replay, music preference and ten-track curriculum remain part of the game. Browser coverage is `arcade-gameplay-restoration.spec.js` and `sound-beat-replay.spec.js`.

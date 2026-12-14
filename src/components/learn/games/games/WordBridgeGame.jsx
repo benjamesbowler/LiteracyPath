@@ -1,3 +1,4 @@
+import { bridgeAim, paintBridgeAim, dressBridge } from './wordBridgeRig.js';
 import ActionTools from './ActionTools.jsx';
 import { withRepairedImageVersion } from '../../../../utils/repairedImageVersion.js';
 import { createWordBridgeMotion } from './wordBridgeMotion.js';
@@ -764,7 +765,7 @@ function startGame(mount, opts) {
     } else {
       targetX = clamp(x, 18, worldWidth - 18);
     }
-    return { pointerId: event.pointerId, startX: x, startY: y, targetX, action };
+    return { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, targetX, action };
   }
 
   cv.addEventListener("pointerdown", event => {
@@ -778,9 +779,9 @@ function startGame(mount, opts) {
   cv.addEventListener("pointerup", event => {
     if (!canvasPointerIntent || canvasPointerIntent.pointerId !== event.pointerId) return;
     event.preventDefault();
-    const rect = cv.getBoundingClientRect();
-    const x = event.clientX - rect.left + renderedCamera;
-    const y = event.clientY - rect.top;
+    // Track finger drift in viewport coordinates. The camera can travel more
+    // than the cancellation threshold during an otherwise stationary press.
+    const {clientX:x,clientY:y}=event;
     const intent = canvasPointerIntent;
     canvasPointerIntent = null;
     if (Math.hypot(x - intent.startX, y - intent.startY) > 32||!keysActive()) return;
@@ -1899,7 +1900,7 @@ function startGame(mount, opts) {
     liquidLine(hy + 7, 3, 0.048, now * 2.6, rimGlow, 2.5);
   }
 
-  function drawSlots() {
+  function drawSlots(time) {
     if (!slots.length) return;
     const bridgeTop = slots[0].y;
     const bridgeBottom = bridgeTop + KEY_HEIGHT;
@@ -1967,6 +1968,7 @@ function startGame(mount, opts) {
       }
     }
     ctx.restore();
+    dressBridge(ctx,{gap,slots,world,ropeAt,time:reduceMotion ? 0 : time,reverse:opts.journey?.returnJourney});
     const filledSlots = slots.filter(slot => slot.filled);
     for (let i = 0; i < filledSlots.length - 1; i += 1) {
       const a = filledSlots[i];
@@ -2377,11 +2379,12 @@ function startGame(mount, opts) {
     drawHazard(now);
     drawGround(now);
     drawPals(now, false);
-    drawSlots();
+    drawSlots(now);
     drawPals(now, true);
     drawWorkRacks();
     drawTiles(now);
     drawBuilder(now);
+    if(phase==='PLAYING') paintBridgeAim(ctx,bridgeAim(canvasPointerIntent?.action || pendingTapAction,tiles,slots));
     drawEffects();
     ctx.restore();
     drawPostFx();

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {groveGeometry} from './soundRacerLeague.js';
 import {createSportsVenueBatches} from './sportsStaticBatch.js';
 import {disposeOwnedSportsGltf,disposeOwnedSportsPrimaryGroup,disposeOwnedSportsTexture} from './sportsOwnedGltfResources.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -175,6 +176,8 @@ export function createRacerAuthoredWorld(track, world, tier, { clearance, terrai
     root.add(mesh);
   }
 
+  let near=null;
+  const size=new THREE.Vector3();
   const treeReady=new THREE.TextureLoader().loadAsync(RACER_AUTHORED_WORLD_URLS[world].scenery).then(texture=>{
     if(disposed){disposeOwnedSportsTexture(texture);return false;}
     texture.colorSpace=THREE.SRGBColorSpace;
@@ -183,7 +186,10 @@ export function createRacerAuthoredWorld(track, world, tier, { clearance, terrai
     texture.offset.set((x+.5)/data.width,(data.height-y-h+.5)/data.height);
     const geo=new THREE.PlaneGeometry(w/h,1);geo.translate(0,.5,0);
     const mat=new THREE.MeshBasicMaterial({map:texture,transparent:true,alphaTest:.16,depthWrite:true,side:THREE.DoubleSide,forceSinglePass:true});
-    treeInstances=new THREE.InstancedMesh(geo,mat,Math.max(1,foliageLocations.length));
+    const capacity=Math.max(1,foliageLocations.length);
+    near=new THREE.InstancedMesh(groveGeometry(world),new THREE.MeshStandardMaterial({roughness:.93,vertexColors:true}),capacity);
+    near.name='CircuitGrove';near.count=0;foliage.add(near);
+    treeInstances=new THREE.InstancedMesh(geo,mat,capacity);
     treeInstances.name='OriginalAuthoredWorldTrees';foliage.add(treeInstances);
     root.userData.treeDelivery='delivered';update(view,true,cameraView);return true;
   }).catch(error=>{root.userData.treeDelivery='unavailable';root.userData.failedAssets.push(String(error));return false;});
@@ -220,11 +226,16 @@ export function createRacerAuthoredWorld(track, world, tier, { clearance, terrai
     const frame = data.frames[0], [x, y, right, bottom] = frame.cell;
     const texture = new THREE.TextureLoader().load(withRepairedImageVersion(data.runtime), delivered => {
       if (disposed) { disposeOwnedSportsTexture(delivered); return; }
-      const image = composeBouncyLocomotion(data, delivered.image);
-      if (image !== delivered.image) {
-        delivered.image = image;
-        delivered.needsUpdate = true;
-      }
+      // Texture delivery can happen behind Pause. Compose the atlas once
+      // when the stands are actually needed by a visible frame.
+      instance.onBeforeRender = () => {
+        instance.onBeforeRender = THREE.InstancedMesh.prototype.onBeforeRender;
+        const image = composeBouncyLocomotion(data, delivered.image);
+        if (image !== delivered.image) {
+          delivered.image = image;
+          delivered.needsUpdate = true;
+        }
+      };
     });
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.repeat.set((right - x - 1) / data.width, (bottom - y - 1) / data.height);
@@ -281,17 +292,26 @@ export function createRacerAuthoredWorld(track, world, tier, { clearance, terrai
         addContact(p,p.radius*2.7,p.radius*2.45);
     });
     if(treeInstances){
-      let count=0;const matrix=new THREE.Matrix4();
+      let count=0,local=0;const matrix=new THREE.Matrix4();
       for(const [index,p] of foliageLocations.entries()){
         if(!racerDensityIncludes(index,density))continue;
-        if(Math.hypot(p.x-view.x,p.z-view.z)>radius+8)continue;
+        const distance=Math.hypot(p.x-view.x,p.z-view.z);
+        if(distance>radius+8)continue;
+        if(distance<104){
+          const h=p.height*(.87+.2*Math.cos(index*2.4));
+          matrix.makeRotationY(index*2.4).scale(size.setScalar(h)).setPosition(p.x,p.y,p.z);
+          near.setMatrixAt(local++,matrix);
+          addContact(p,p.height*.83,p.height*.68);
+          continue;
+        }
         const yaw=Math.atan2((cameraView?.x??view.x)-p.x,(cameraView?.z??view.z)-p.z);
         matrix.makeTranslation(p.x,p.y,p.z).multiply(new THREE.Matrix4().makeRotationY(yaw)).multiply(new THREE.Matrix4().makeScale(p.height,p.height,p.height));
         treeInstances.setMatrixAt(count++,matrix);
         addContact(p,p.height*.78,p.height*.63);
       }
       treeInstances.count=count;treeInstances.instanceMatrix.needsUpdate=true;treeInstances.computeBoundingSphere();
-      root.userData.activeAuthoredTrees=count;
+      near.count=local;near.instanceMatrix.needsUpdate=true;near.computeBoundingSphere();
+      root.userData.activeAuthoredTrees=count+local;
     }
     contact.instanceMatrix.needsUpdate=true;
     contact.computeBoundingSphere();
@@ -307,7 +327,7 @@ export function createRacerAuthoredWorld(track, world, tier, { clearance, terrai
     venues.clear();
     const parsed=template?disposeOwnedSportsGltf(template):null;
     const remaining=disposeOwnedSportsPrimaryGroup(root);
-    template = null;venueBatches=null;treeInstances=null;
+    template = null;venueBatches=null;treeInstances=near=null;
     root.userData.primaryReleased=true;root.userData.primaryRelease={parsed,remaining};
   }
   const ready=Promise.all([venueReady,treeReady,horizonReady]).then(([venuesReady,treesReady,horizonDelivered])=>{

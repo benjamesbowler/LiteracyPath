@@ -18,7 +18,7 @@ export function createTowerTumbleRenderMotion() {
         smash:data.smash>previous?.smash?data.smash:timing.smash,
         impactAge:data.impactAge<previous?.impactAge?data.impactAge:timing.impactAge,
         lift:timing.lift??3+Math.sin(timing.elapsed*.7)*3,
-        barrels:data.barrels.map(barrel=>{const old=barrelTracks.get(barrel);return old?old.track.sample(barrel,alpha,snap||old.y!==barrel.y||old.dir!==barrel.dir):barrel;})};
+        barrels:data.barrels.map(barrel=>{const old=barrelTracks.get(barrel);return old?old.track.sample(barrel,alpha,snap||Math.abs(old.y-barrel.y)>1||old.dir!==barrel.dir):barrel;})};
     }
   };
 }

@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import { createRegisteredPalArtBank } from '../shared/registeredPalArt.js';
 import { drawPhysicalPalFallback } from '../shared/physicalPalFallback.js';
 import { sentenceExpressConductorAction, sentenceExpressConductorFrame, sentenceExpressCouplingPose } from './sentenceExpressConductorPose.js';
-import { measureSentenceExpressRail } from './sentenceExpressRailGeometry.js';
+import { conductorPlatform, measureSentenceExpressRail } from './sentenceExpressRailGeometry.js';
 
 const heroes = { meadow: 'bouncy-conductor', dino: 'chompy-conductor', moonwood: 'pip-conductor' };
 const stops = { meadow: 'meadow-stops', dino: 'dino-stops', moonwood: 'moonwood-stops' };
@@ -130,16 +130,18 @@ export default function SentenceExpressAuthoredView({ stageRef, world, atlases, 
           ? sentenceExpressCouplingPose(atlases, world, { coupler: rail.contact.rightCoupler,
             railY: rail.railY, mirror: true }) : null;
         const figureHeight = Math.max(78, Math.min(132, rail.railY - 80));
-        const placement = contact?.placement || { x: Math.max(52, Math.min(width - 54, current.phase === "depart" ? width*.87 : rail.contact?.rightCoupler.x + 52 || width * .82)),
-          y: rail.railY, height: figureHeight, mirror: true };
+        const placement = contact?.placement || conductorPlatform(width,rail.railY,figureHeight,rail.front,rail.tail);
+        const h=contact?.height||placement.height;
+        actorContext.fillStyle='#1d263738';
+        actorContext.beginPath();actorContext.ellipse(placement.x,placement.y,h*.31,h*.046,0,0,Math.PI*2);actorContext.fill();
         const delivered = selected && bank.draw(actorContext, selected.key, selected.index, placement);
         if (!delivered && delivery[hero] === 'unavailable') drawPhysicalPalFallback(actorContext,
-          { world, x: placement.x, y: placement.y, height: figureHeight, direction: 'left', time: clock,
+          { world, x: placement.x, y: placement.y, height:h, direction: placement.mirror?'left':'right', time: clock,
             moving: false, action: action === 'recover' ? 'recover' : 'idle' });
         snapshot = { world, clock, paused, reducedMotion: motion.matches, action,
           art: { yard: delivery[yardKey], conductor: delivery[hero], stops: delivery[stop] },
           rail: structuredClone(rail), conductor: selected ? {
-            action, height: contact?.height || figureHeight, placement: { ...placement },
+            action, height: h, placement: { ...placement },
             pose: structuredClone(contact?.pose || bank.pose(selected.key, selected.index, placement)),
             representation: delivered ? 'original-registered-art' : delivery[hero] === 'unavailable'
               ? 'procedural-art-unavailable' : 'pending',

@@ -299,3 +299,7 @@ Cleanup removed the task's failed raw temporary capture video and a superseded
 prompt scratch file. Original art sources, current prompts/manifests, native
 motion recordings and before/after regression pixels remain active provenance
 and quality evidence.
+
+## Local gameplay update, 14 December 2026
+
+Court colours now distinguish the playing surfaces and evening lights. The bunting uses one animated mesh, and the stands respond to player returns. The approach outline tightens around the incoming ball’s destination. It changes colour only during the existing contact window for the selected footwork setting. Gold shading in Targets shows the scoring width. No scoring or evidence rules change.

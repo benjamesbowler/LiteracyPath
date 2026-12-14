@@ -1,23 +1,167 @@
-.lg-game-player .lg-premium-guide > div { background: var(--lp-white, #fff); color: var(--lp-ink, #18263e); font-family: var(--lp-font, 'Nunito', sans-serif); max-height: calc(100dvh - 24px); overflow-y: auto; }
-.lg-game-player .lg-premium-guide h2 { font-family: inherit; font-size: clamp(23px, 3vw, 32px); margin: 0; }
-.lg-guide-instruction { margin: 0; font-size: 18px; line-height: 1.4; }
-.lg-action-demo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; }
-.lg-action-demo-picture { grid-column: 1 / -1; display: grid; gap: 8px; padding: 12px; border: 1px solid var(--lp-line, #dfe3eb); border-radius: var(--lp-radius-card, 18px); background: var(--lp-cream, #f7f8fa); }
-.lg-action-demo-target { justify-self: center; font-family: var(--lp-font-reading, inherit); font-size: 24px; color: var(--lp-ink, #18263e); }
-.lg-action-demo-pieces { display: flex; justify-content: center; gap: 12px; }
-.lg-action-demo-pieces > span { flex: 1; max-width: 130px; padding: 10px; border: 2px solid var(--lp-line, #dfe3eb); border-radius: 12px; background: var(--lp-white, #fff); color: var(--lp-ink, #18263e); text-align: center; font-family: var(--lp-font-reading, inherit); font-size: 22px; }
-.lg-action-demo-pieces > .is-matched { border-color: var(--lp-sage, #3454c8); background: var(--lp-sky, #e9edf9); }
-.lg-action-demo-actor { display: flex; justify-content: center; align-items: center; gap: 12px; min-height: 48px; color: var(--lp-sage, #3454c8); font-size: 28px; }
-.lg-action-demo-actor img { width: 48px; height: 48px; object-fit: contain; }
-.lg-action-demo [role=status] { margin: 0; align-self: center; font-size: 16px; line-height: 1.4; }
-.lg-game-player .lg-action-demo > button, .lg-game-player .lg-guide-details > summary { min-height: 56px; min-width: 56px; padding: 10px 16px; border: 1px solid var(--lp-line, #dfe3eb); border-radius: 12px; background: var(--lp-cream, #f7f8fa); color: var(--lp-ink, #18263e); font: 700 15px var(--lp-font, 'Nunito', sans-serif); cursor: pointer; }
-.lg-guide-details { border-top: 1px solid var(--lp-line, #dfe3eb); padding-top: 8px; }
+/* The guide sits above both rendered and DOM games. Keep the controls
+   independent of the game's scene palette and of its full-bleed layout. */
+.lg-game-player .lg-game-confirm.lg-premium-guide {
+  --guide-ink: #162e4d;
+  --guide-blue: #174dba;
+  --guide-line: #bdcde0;
+  padding: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  background: rgb(6 20 44 / 78%);
+  font-family: var(--lp-font, 'Nunito', sans-serif);
+}
+.lg-game-player .lg-game-confirm.lg-premium-guide > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 520px);
+  max-height: calc(100dvh - 16px);
+  padding: clamp(12px, 3vw, 22px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 24px;
+  background: #fff;
+  color: var(--guide-ink);
+  text-align: center;
+}
+.lg-game-player .lg-game-confirm.lg-premium-guide .lg-premium-guide-kicker {
+  color: var(--guide-blue);
+  line-height: 1;
+}
+.lg-game-player .lg-game-confirm.lg-premium-guide h2 {
+  color: inherit;
+  font: 900 clamp(22px, 4vw, 30px)/1.08 var(--lp-font, 'Nunito', sans-serif);
+}
+.lg-game-player .lg-game-confirm.lg-premium-guide .lg-guide-instruction {
+  color: inherit;
+  font: 700 17px/1.3 var(--lp-font, 'Nunito', sans-serif);
+  text-wrap: pretty;
+}
+.lg-action-demo {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  background: linear-gradient(#e0f2ff, #edf3ff);
+  border: 1px solid #bed1ed;
+  border-radius: 20px;
+}
+.lg-demo-goal {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  text-align: left;
+  gap: 0 12px;
+}
+.lg-demo-goal img { grid-row: span 2; height: 72px; width: 72px; border-radius: 16px; object-fit: cover; }
+.lg-demo-goal span { display: flex; justify-content: space-between; color: var(--guide-blue); font-size: 15px; font-weight: 850; }
+.lg-demo-goal strong { font: 800 25px/1.12 var(--lp-font-reading, 'Nunito', sans-serif); }
+.lg-demo-pieces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+  margin: 0 0 4px;
+  list-style: none;
+}
+.lg-game-player .lg-premium-guide .lg-demo-pieces li {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-height: 58px;
+  border-radius: 14px;
+  border: 2px solid var(--guide-line);
+  padding: 4px;
+  background: white;
+  box-shadow: 0 3px 0 var(--guide-line);
+  color: var(--guide-ink);
+  font: 800 20px/1.15 var(--lp-font-reading, 'Nunito', sans-serif);
+}
+.lg-demo-pieces img { height: 60px; width: 100%; object-fit: contain; border-radius: 9px; }
+.lg-game-player .lg-premium-guide .lg-demo-pieces [data-point=true] {
+  --guide-line: #a8620b;
+  background: #fff3cc;
+}
+.lg-game-player .lg-premium-guide .lg-demo-pieces [data-marked=true] {
+  --guide-line: var(--guide-blue);
+  background: #e2ebff;
+}
+.lg-demo-pieces svg {
+  position: absolute;
+  right: -6px;
+  bottom: -8px;
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  color: #fff;
+  border-radius: 50%;
+  background: var(--guide-line);
+  animation: lg-guide-point 250ms ease-out;
+}
+@keyframes lg-guide-point { from { transform: translateY(7px); } }
+.lg-demo-step { display: grid; gap: 6px; font-size: 18px; font-weight: 800; line-height: 1.25; text-wrap: pretty; }
+.lg-demo-step > span:first-child { align-content: center; min-height: 2.5em; }
+.lg-demo-actions,
+.lg-demo-actions span { display: flex; justify-content: center; align-items: center; gap: 5px; }
+.lg-demo-actions { gap: 14px; font-size: 15px; }
+.lg-demo-actions svg { flex: none; color: var(--guide-blue); }
+.lg-demo-actions kbd { padding: 3px 7px; background: white; border: 1px solid var(--guide-line); border-bottom-width: 3px; border-radius: 6px; font: inherit; }
+.lg-demo-controls { display: grid; grid-template-columns: 56px 1fr 56px; gap: 8px; }
+.lg-game-player .lg-game-confirm.lg-premium-guide .lg-premium-guide-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
+  gap: 8px;
+}
+.lg-game-player .lg-game-confirm.lg-premium-guide :is(button, summary) {
+  min-height: 56px;
+  min-width: 56px;
+  padding: 6px;
+  border: 1px solid var(--guide-line);
+  border-radius: 13px;
+  background: white;
+  color: var(--guide-ink);
+  font: 800 16px/1.15 var(--lp-font, 'Nunito', sans-serif);
+  cursor: pointer;
+  white-space: normal;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.lg-game-player .lg-game-confirm.lg-premium-guide button { display: flex; justify-content: center; align-items: center; gap: 6px; }
+.lg-game-player .lg-game-confirm.lg-premium-guide button[aria-disabled=true] { color: #798da8; cursor: default; }
+.lg-game-player .lg-game-confirm.lg-premium-guide .lg-demo-play { background: var(--guide-blue); color: white; border-color: transparent; }
+.lg-game-player .lg-game-confirm.lg-premium-guide button.primary { background: #17479b; color: white; border-color: transparent; }
+.lg-game-player .lg-game-confirm.lg-premium-guide :is(button, summary):focus-visible { outline: 3px solid #142f63; outline-offset: 2px; }
+.lg-game-player .lg-game-confirm.lg-premium-guide summary { align-content: center; background: #f5f8fd; }
+.lg-game-player .lg-game-confirm.lg-premium-guide .lg-guide-details :is(dl, dt, dd, li) { color: var(--guide-ink); text-align: left; }
+.lg-game-player .lg-game-confirm.lg-premium-guide .lg-guide-details dl > div { display: grid; justify-content: normal; gap: 4px; }
 .lg-guide-details[open] > summary { margin-bottom: 12px; }
-.lg-game-player .lg-premium-guide .lg-guide-details :is(dl, ul) { color: var(--lp-ink-soft, #5c677a); }
-.lg-game-player .lg-premium-guide-actions > .primary { background: var(--lp-sage, #3454c8); color: #fff; border-color: transparent; }
-.lg-action-demo-actor.is-moving { animation: lg-guide-nudge 900ms ease-in-out 3; }
-@keyframes lg-guide-nudge { 50% { transform: translateX(-32px); } }
-.lg-action-demo[data-demo-kind=jump] .is-moving, .lg-action-demo[data-demo-kind=climb] .is-moving { animation-name: lg-guide-jump; }
-@keyframes lg-guide-jump { 50% { transform: translateY(-12px) translateX(12px); } }
-@media(max-height:500px) { .lg-action-demo-picture { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; } .lg-action-demo-target { font-size: 20px; } .lg-action-demo-actor { min-height: 32px; } .lg-action-demo-actor img { width: 32px; height: 32px; } .lg-guide-instruction { font-size: 16px; } }
-@media(prefers-reduced-motion:reduce) { .lg-action-demo-actor.is-moving { animation: none; } }
+
+@media (max-width: 410px), (max-height: 740px) {
+  .lg-game-player .lg-game-confirm.lg-premium-guide > div { gap: 8px; padding: 9px; border-radius: 18px; }
+  .lg-game-player .lg-game-confirm.lg-premium-guide .lg-guide-instruction { font-size: 15px; line-height: 1.2; }
+  .lg-action-demo { padding: 8px; gap: 8px; border-radius: 14px; }
+  .lg-demo-goal img { width: 48px; height: 48px; border-radius: 10px; }
+  .lg-demo-goal strong { font-size: 19px; }
+  .lg-demo-pieces { gap: 6px; }
+  .lg-game-player .lg-premium-guide .lg-demo-pieces li { min-height: 42px; font-size: 16px; padding: 2px; }
+  .lg-demo-pieces img { height: 36px; }
+  .lg-demo-pieces svg { width: 22px; height: 22px; }
+  .lg-demo-step { font-size: 16px; }
+  .lg-demo-actions { gap: 6px; font-size: 14px; }
+  .lg-demo-actions kbd { padding-inline: 4px; }
+}
+@media (max-height: 620px) and (min-width: 545px) {
+  .lg-game-player .lg-game-confirm.lg-premium-guide > div {
+    width: min(100%, 860px);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto auto 1fr auto;
+    column-gap: 12px;
+  }
+  .lg-game-player .lg-game-confirm.lg-premium-guide :is(.lg-premium-guide-kicker, h2, .lg-guide-instruction, .lg-guide-details, .lg-premium-guide-actions) { grid-column: 1; }
+  .lg-action-demo { grid-column: 2; grid-row: 1 / 6; align-self: start; gap: 5px; position: sticky; top: 0; }
+}
+@media (max-height: 350px) and (min-width: 545px) {
+  .lg-demo-goal img { width: 40px; height: 40px; }
+  .lg-demo-goal strong { font-size: 17px; }
+  .lg-demo-pieces img { height: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .lg-demo-pieces svg { animation: none; } }

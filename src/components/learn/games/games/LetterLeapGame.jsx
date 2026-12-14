@@ -1,3 +1,4 @@
+import { leapGarden, leapBloom, leapButterfly } from './letterLeapGarden.js';
 import ActionTools from './ActionTools.jsx';
 import { createLearningDwell, LEARNING_PACE } from "../../../../utils/learningPace.js";
 import { gameRandom } from '../../../../utils/gameReplay.js';
@@ -71,7 +72,13 @@ function leapLanding(p, ledges, ground, inPit, stopX) {
     if (Number.isFinite(stopX) && (x-stopX)*p.vx>0) x=stopX;
     vy=Math.min(18,vy+GRAV);
     if (vy>0) {
-      for (const s of ledges) if (x+p.w/2>s.x && x-p.w/2<s.x+s.w && y<=s.y && y+vy>=s.y) return {x,y:s.y};
+      for (const s of ledges) {
+        if (x+p.w/2<=s.x || x-p.w/2>=s.x+s.w) continue;
+        // Look ahead on the same fixed-step clock that moves the elevator.
+        const surface = s.move?.axis==='y' ?
+          s.baseY+Math.sin((s.move.t+(i+1)*FIXED_STEP)*s.move.speed)*s.move.range : s.y;
+        if (y<=surface && y+vy>=surface) return {x,y:surface};
+      }
       if(y+vy>=ground) return inPit(x) ? null : {x,y:ground};
     }
     y+=vy;
@@ -306,7 +313,11 @@ function startGame(mount, opts) {
   // line instead of leaving the player and letters floating at the old height.
   let player = null;
   let renderedHero = null;
-  let level = null;
+  let level = null, garden = null, butterflies = 0;
+  function growGarden() {
+    garden=leapGarden(level);
+    butterflies=garden.count();
+  }
   const renderMotion = createLetterLeapMotion();
   let renderCam = 0, renderCamY = 0, renderAlpha = 1, presentedMotion = null;
 
@@ -725,6 +736,7 @@ function startGame(mount, opts) {
       markSupported('world-recovery', false);
     }
     if (opts.resumedCheckpoint && !savedSession) markSupported('resume-history-unavailable', false);
+    growGarden();
     restoringSession = null;
     spores = []; for (let i = 0; i < 26; i += 1) spores.push({ x: Math.random() * 2400, y: Math.random() * H, s: 1 + Math.random() * 2.4, ph: Math.random() * 6 });
     elWorld.textContent = theme.name + " · Lvl " + (stageIdx + 1) + "/" + LEVELS_PER_DIFFICULTY;
@@ -777,7 +789,7 @@ function startGame(mount, opts) {
       elLab.textContent = canHearTarget() && status.delivery !== 'unavailable'
         ? 'Picture unavailable. Tap Hear for the word.' : phonicsPictureClue(word);
     } else {
-      elLab.textContent = "Choose letter " + (nextIx + 1) + " of " + word.length;
+      elLab.textContent = `Choose letter ${nextIx+1} · word ${wIx+1} of ${words.length}`;
     }
     syncHearControl();
   }
@@ -857,6 +869,7 @@ function startGame(mount, opts) {
     wordTransitionT = 0;
     worldLayoutWidth = Math.max(210,W - 110);
     level = makeLevel(words, world, stageIdx, opts.journey?.route || 0, gameRandom(`${opts.sessionSeed}:stage:${stageIdx}:leg:${legIx}`), worldLayoutWidth, opts.journey?.returnJourney);
+    growGarden();
     player.x = 70; player.y = groundY() - 46; player.vx = 0; player.vy = 0; player.spawnX = 70; player.feedbackTime = 0; cam = 0;
     sfx(playTapSound);
     cue.reset(currentRound()); renderWord(); persist(); speakTarget();
@@ -1223,7 +1236,21 @@ function startGame(mount, opts) {
     }
     if (!running || pendingSave) return;
     for (const hp of level.pickups) { if (hp.taken) continue; if (Math.abs(hp.x - p.x) < 28 && Math.abs(hp.y - p.y) < 32) { hp.taken = true; hearts = Math.min(MAXH, hearts + 1); updateHearts(); sfx(playStarChime); burst(hp.x, hp.y, "#ff6b8a"); } }
-    for (const cn of level.coins) { if (cn.taken) continue; if (Math.abs(cn.x - p.x) < 26 && Math.abs(cn.y - p.y) < 30) { cn.taken = true; coins += 1; evidence.motorEvents.coins++; addScore(5); addFloat(cn.x, cn.y - 16, "+5"); sfx(playPopSound); updateCoins(); } }
+    for (const cn of level.coins) {
+      if (cn.taken || Math.abs(cn.x-p.x)>=26) continue;
+      const at=garden.position(cn);
+      if (Math.abs(at.y-p.y)>=30) continue;
+      cn.taken=true;
+      coins+=1;
+      evidence.motorEvents.coins++;
+      addScore(5);
+      if (garden.buds.has(cn)) {
+        butterflies++;
+        burst(at.x,at.y,'#fff6b7');
+      }
+      addFloat(at.x,at.y-16,'+5');
+      sfx(playPopSound); updateCoins();
+    }
     for (const st of level.stars) { if (st.taken) continue; if (Math.abs(st.x - p.x) < 30 && Math.abs(st.y - p.y) < 34) { st.taken = true; starTokens += 1; addFloat(st.x, st.y - 22, "★"); sfx(playStarChime); burst(st.x, st.y, "#ffe08a"); if (level.stars.every(s => s.taken)) { addScore(250); starFlash = 1; } updateCoins(); } }
     for (const f of level.foes) {
       f.t += dt;
@@ -1547,9 +1574,25 @@ function startGame(mount, opts) {
       }
       platform(ledge);
     }
+    // A perched butterfly demonstrates the flowers that a canopy coin opens.
+    if(renderCam<205) {
+      leapBloom(ctx,24,groundY(),world,true,t);
+      leapButterfly(ctx,23+Math.sin(t*.86)*4,groundY()-57+Math.sin(t*2)*8,world,t);
+    }
     if (player && !player.onGround) {
       const landing = leapLanding(player,level.plats,groundY(),inPit,autoLeapStopX);
       if (landing) {
+        // Two grounded chevrons keep the safe landing legible on dark shelves.
+        ctx.save();
+        ctx.translate(landing.x,landing.y);
+        ctx.lineCap='round';
+        for(const side of [-1,1]) {
+          ctx.beginPath();
+          ctx.moveTo(side*22,-7);ctx.lineTo(side*17,-2);ctx.lineTo(side*10,-2);
+          ctx.strokeStyle='#1b3b48';ctx.lineWidth=6;ctx.stroke();
+          ctx.strokeStyle='#fffaab';ctx.lineWidth=3;ctx.stroke();
+        }
+        ctx.restore();
         ctx.fillStyle='rgba(21,43,60,.40)';ctx.beginPath();ctx.ellipse(landing.x,landing.y,18,4,0,0,7);ctx.fill();
       }
     }
@@ -1573,7 +1616,27 @@ function startGame(mount, opts) {
       if (b.x < renderCam - 64 || b.x > renderCam + W + 64) continue;
       bubble(b.x, b.y + bob, b.ch, display === 'inactive');
     }
-    for (const cn of level.coins) { if (cn.taken || cn.x < renderCam - 32 || cn.x > renderCam + W + 32) continue; const wob = reduceMotion ? 1 : Math.abs(Math.cos(t * 4 + cn.x)); ctx.save(); ctx.fillStyle = "#ffd34e"; ctx.strokeStyle = "#b7841a"; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cn.x, cn.y + (reduceMotion ? 0 : Math.sin(t * 3 + cn.x) * 3), 9 * wob + 1, 10, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.beginPath(); ctx.arc(cn.x - 2, cn.y - 3, 2, 0, 7); ctx.fill(); ctx.restore(); }
+    for (const cn of level.coins) {
+      if (cn.x<renderCam-45 || cn.x>renderCam+W+45) continue;
+      const {x,y}=garden.position(cn, shelf=>renderMotion.actor(shelf,renderAlpha));
+      if (garden.buds.has(cn)) leapBloom(ctx,x,y+26,world,cn.taken,t);
+      if (cn.taken) continue;
+      const wob = reduceMotion ? 1 : Math.abs(Math.cos(t*4+x));
+      const hover=cn.y + (reduceMotion ? 0 : Math.sin(t*3+x)*2);
+      ctx.save();ctx.translate(x,y+(hover-cn.y));ctx.scale(.56+.44*wob,1);
+      ctx.fillStyle='#ffca38';ctx.strokeStyle='#713b19';ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(0,0,11,0,7);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#fff2a5';ctx.strokeStyle='#cd7419';
+      ctx.beginPath();ctx.arc(0,0,7,0,7);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#f0a32e';ctx.fillRect(-2,-4,4,8);ctx.restore();
+    }
+    // Keep the little flock behind the traveller and clear of letter faces.
+    for(let i=0;paintedPlayer && i<Math.min(3,butterflies);i++) {
+      const x=paintedPlayer.x-player.face*(48+31*i);
+      const y=paintedPlayer.y-44-i*10+Math.sin(3*t+i)*8;
+      if(!level.bubbles.some(b=>!b.taken && Math.abs(x-b.x)<60 && Math.abs(y-b.y)<60))
+        leapButterfly(ctx,x,y,world,t+i);
+    }
     for (const st of level.stars) { if (!st.taken && st.x >= renderCam - 64 && st.x <= renderCam + W + 64) drawStarToken(st.x, reduceMotion ? st.y : st.y + Math.sin(t * 2 + st.x) * 4, reduceMotion ? 0 : t); }
     for (const f of level.foes) if (f.x >= renderCam - 80 && f.x <= renderCam + W + 80) drawFoe(renderMotion.actor(f, renderAlpha));
     for (const f of foeImpacts) if (f.x >= renderCam - 80 && f.x <= renderCam + W + 80) drawFoe(renderMotion.actor(f, renderAlpha));
@@ -1729,7 +1792,7 @@ function startGame(mount, opts) {
       blocks: level.blocks.filter(b => Math.abs(b.x - player.x) < 320).map(b => ({ ...b })),
       platforms: level.plats.filter(p => p.x < player.x + 320 && p.x + p.w > player.x - 320).map(p => ({ ...p })),
       pits: level.pits.filter(([a,b]) => a < player.x + 320 && b > player.x - 320).map(p => [...p]),
-      groundY: groundY(), flag: level.flag, height: H, saveHeld: Boolean(pendingSave),
+      butterflies, groundY: groundY(), flag: level.flag, height: H, saveHeld: Boolean(pendingSave),
       completionCount: evidence.completions.length, cue: cue.snapshot(),
     });
     mount.__letterLeapSnapshot = () => structuredClone({

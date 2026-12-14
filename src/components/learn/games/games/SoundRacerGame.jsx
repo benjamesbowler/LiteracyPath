@@ -1,5 +1,6 @@
 import {createRacerBendArt} from './racerBendArt.js';
 import {readMotorMemento,saveMotorMemento} from '../../../../utils/arcadeMotorMementos.js';
+import {circuitSky} from './soundRacerLeague.js';
 import {racerBends,chooseRacerLine,checkRacerExit,racerLineOffset,cleanRacerGhost,RACER_COOL_DOWN} from '../../../../utils/soundRacerLines.js';
 import { warmArcadeScene } from '../shared/arcadeSceneWarmup.js';
 import { arcadePixelRatio } from '../shared/arcadeRenderBudget.js';
@@ -504,6 +505,7 @@ function startGame(THREE, mount, opts) {
 
 
   let gateObjects = [];
+  let sky=null;
   let bends=[],bendArt=null,line=null,lastExit=null,mergeUntil=0;
   let ghost=null,ghostKey="",ghostOn=false,ghostSamples=[];
   function steerBend(direction) {
@@ -586,6 +588,7 @@ function startGame(THREE, mount, opts) {
     const model=racerKart.releasePrimary();
     racerScenery.dispose();
     const scenery=structuredClone(racerScenery.root.userData.primaryRelease);
+    sky=null;
     const groups=[trackGroup,railGroup,sceneryGroup,burstGroup,ship].map(root=>disposeOwnedSportsPrimaryGroup(root));
     if(ship?.userData.engines)ship.userData.engines.length=0;
     burstParticles=[];pulseObjects=[];roadTexture=null;
@@ -602,11 +605,12 @@ function startGame(THREE, mount, opts) {
     // blend group over its independently rendered, already coloured artwork.
     el('color-grade').style.mixBlendMode='normal';
     detachSwipeSteer=attachSwipeSteer(renderer.domElement,{threshold:40,onSteer:dir=>moveLane(dir)});
-    canvasPresentation=createRacerCanvasPresentation({world,renderer,camera,sceneData:racerScenery.canvasScene(),track});
+    canvasPresentation=createRacerCanvasPresentation({world,renderer,camera,sceneData:racerScenery.canvasScene(),track,isSuspended:()=>paused||document.hidden});
     graphicsNotice.hidden=false;graphicsNotice.textContent='Getting your kart ready…';
     canvasReady=canvasPresentation.ready.then(ready=>{
       if(generation!==loadGeneration)return false;
-      physicsClock.reset();previousKart=kart;visualKart=kart;last=performance.now();pausedFrameRendered=false;
+      physicsClock.reset();previousKart=kart;visualKart=kart;last=performance.now();
+      if(!paused)pausedFrameRendered=false;
       if(ready){releasePrimaryOwners();graphicsLoading=false;graphicsNotice.hidden=true;graphicsNotice.textContent='';}
       else{graphicsNotice.textContent='Your kart is not ready yet. ';const retry=document.createElement('button');retry.type='button';retry.textContent='Try again';retry.style.cssText='min-width:56px;min-height:56px;margin-top:8px;background:#f3f5ff;color:#18263e;border:2px solid #3454c8;border-radius:12px;touch-action:manipulation';retry.onclick=()=>{canvasPresentation.dispose();canvasPresentation=null;canvasReady=null;switchToCanvas(reason);};graphicsNotice.appendChild(retry);}return ready;
     });return canvasReady;
@@ -823,7 +827,7 @@ function startGame(THREE, mount, opts) {
     current.ready.then(ready => {
       if (!ready || racerKart !== current) return;
       if(presentationHost.mode!=='canvas')premiumRender.prepareObject(group);
-      pausedFrameRendered = false;
+      if(!paused)pausedFrameRendered = false;
     });
     return group;
   }
@@ -945,13 +949,15 @@ function startGame(THREE, mount, opts) {
         map: groundTexture
       })
     );
+    sky=circuitSky(sceneryGroup,scene,world,keyLight,fillLight);
+    const turf=world==='dino'?'.56,.28,.084':world==='moonwood'?'.058,.112,.245':'.219,.45,.112';
     ground.material.onBeforeCompile=shader=>{
       shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
         float lawnLight=dot(diffuseColor.rgb,vec3(.299,.587,.114));
         vec3 lawn=mix(diffuseColor.rgb,vec3(lawnLight),.22)*.84+vec3(.09,.065,.025);
-        diffuseColor.rgb=mix(lawn,vec3(.31,.50,.105),.64);`);
+        diffuseColor.rgb=mix(lawn,vec3(${turf}),.78);`);
     };
-    ground.material.customProgramCacheKey=()=>"sound-racer-sunlit-lawn-v2";
+    ground.material.customProgramCacheKey=()=>"sound-racer-lawn-"+world;
     ground.receiveShadow=true;
     ground.rotation.x = -Math.PI / 2;
     ground.position.set(40, -0.22, -60);
@@ -997,7 +1003,12 @@ function startGame(THREE, mount, opts) {
     const finish=new THREE.Group();
     const flagTexture=canvasTexture(512,96,(ctx,w,h)=>{
       ctx.fillStyle="#f6edc8";ctx.fillRect(0,0,w,h);
-      ctx.fillStyle="#182d3d";ctx.font="900 48px sans-serif";ctx.textAlign="center";ctx.fillText("START / FINISH",w/2,66);
+      ctx.fillStyle="#182d3d";
+      for(let row=0;row<6;row++)for(let col=0;col<4;col++)if((row+col)%2){
+        ctx.fillRect(col*16,row*16,16,16);
+        ctx.fillRect(w-(col+1)*16,row*16,16,16);
+      }
+      ctx.font="900 43px sans-serif";ctx.textAlign="center";ctx.fillText("START / FINISH",w/2,66);
     });
     const finishSign=new THREE.Mesh(new THREE.PlaneGeometry(TRACK_WIDTH,1.1),basic(0xffffff,{map:flagTexture,side:THREE.DoubleSide}));
     finishSign.position.y=4.4;finish.add(finishSign);
@@ -1049,7 +1060,7 @@ function startGame(THREE, mount, opts) {
     currentScenery.ready.then(ready => {
       if (!ready || racerScenery !== currentScenery) return;
       if(presentationHost.mode!=='canvas')premiumRender.prepareObject(currentScenery.root);
-      pausedFrameRendered = false;
+      if(!paused)pausedFrameRendered = false;
     });
     ship = makeShip();
     scene.add(ship);
@@ -1214,7 +1225,9 @@ function startGame(THREE, mount, opts) {
         warmupReceipt = { status: 'pending' };
         warmupReceipt = await warmArcadeScene({ renderer, scene, camera,
           isCurrent: () => !disposed && generation === loadGeneration && presentationHost.mode !== 'canvas',
-          renderFrame: () => renderPresentation(0) });
+          // Compilation may finish behind Pause. Only the ordinary loop
+          // may present a delayed first frame on resize or resume.
+          renderFrame: () => { if(!paused && !document.hidden)renderPresentation(0); } });
         if (disposed || generation !== loadGeneration) return;
         if (['failed', 'timeout', 'partial'].includes(warmupReceipt.status)) await switchToCanvas('scene-warmup-failed');
       }
@@ -1225,7 +1238,7 @@ function startGame(THREE, mount, opts) {
       savedRunning = true;
       running = !paused;
       if(!sessionStarted){sessionStarted=true;opts.onSessionStart?.();}
-      pausedFrameRendered = false;
+      if(!paused)pausedFrameRendered = false;
       if (hud.dataset.short !== "true") showBanner(`Track ${levelIdx + 1} — tap a sign or steer to choose`);
       else {
         bannerT = 0;
@@ -1889,7 +1902,7 @@ function startGame(THREE, mount, opts) {
         renderPresentation(dt);
         return;
       }
-      if (!pausedFrameRendered) {
+      if (!pausedFrameRendered && !document.hidden) {
         const renderedTier = renderPresentation(0);
         if (renderedTier !== 'canvas'&&renderedTier !== qualityTier) {
           qualityTier = renderedTier;
@@ -1961,7 +1974,7 @@ function startGame(THREE, mount, opts) {
         if (exit.clean) {
           boostT=Math.max(boostT,1.1);
           sfx(playWhoosh);
-          showBanner(exit.kind+" boost!");
+          showBanner(exit.kind+(exit.rings===exit.total?" · All rings! Boost!":" boost!"));
         }
       }
       laneIx = lateralOffset < -1.5 ? 0 : lateralOffset > 1.5 ? 2 : 1;
@@ -1997,7 +2010,7 @@ function startGame(THREE, mount, opts) {
       const bend=freeRoad && bends.find(b=>playerZ>=b.start && playerZ<=(line?b.end:b.start+(b.end-b.start)*.48));
       lineHint.hidden=!bend;
       if (bend) {
-        const hint=line?.kind || (bend.outside<0 ? "← Smooth · Switchback →":"← Switchback · Smooth →");
+        const hint=line ? `${line.kind} · ${line.rings} / ${line.targets.length} rings` : (bend.outside<0 ? "← Smooth · Switchback →":"← Switchback · Smooth →");
         if (lineHint.textContent!==hint) lineHint.textContent=hint;
       }
       bendArt?.update(dt,playerZ,line,ghostOn?ghost:null,freeRoad,reduceMotion);
@@ -2012,6 +2025,7 @@ function startGame(THREE, mount, opts) {
         camera.position.y += (pose.y - camera.position.y) * follow;
         camera.position.z += (pose.z - camera.position.z) * follow;
         camera.lookAt(pose.lookX, pose.lookY, pose.lookZ);
+        sky?.(camera,playerZ/track.totalLength);
       }
 
     const wantedFov = roadFov() + (boostT > 0 && !reduceMotion ? 9 : 0);
@@ -2107,7 +2121,9 @@ function startGame(THREE, mount, opts) {
     physicsClock.reset();previousKart=kart;visualKart=kart;
     if (paused) return;
     paused = true;
-    pausedFrameRendered = false;
+    // Keep the last submitted frame. A real resize explicitly invalidates
+    // it, even if assets are still loading when the viewport changes.
+    pausedFrameRendered = true;
     savedRunning = running;
     running = false;
   }

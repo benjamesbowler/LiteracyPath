@@ -100,6 +100,14 @@ export function createRacerBendArt(THREE,scene,track,bends) {
     m.visible=false;
     return m;
   });
+  const hoops=Array.from({length:4},(_,i)=>{
+    const arch=group();
+    const rim=shape(arch,new THREE.TorusGeometry(1.68,.094,6,28,Math.PI),i%2?0xffbe28:0x22b9f6,0,.75,0);
+    rim.material.emissive.setHex(i%2?0xa94b00:0x006d77);
+    for(const side of [-1,1]) box(arch,0xfff0bf,side*1.68,.39,0,.17,.78,.17);
+    arch.visible=false;
+    return arch;
+  });
   const ghost=group();
   const shell=shape(ghost,new THREE.SphereGeometry(1,10,6),0x5adceb,0,.52,0,.57);
   shell.scale.set(1.04,.43,1.55);
@@ -128,7 +136,7 @@ export function createRacerBendArt(THREE,scene,track,bends) {
     mill.visible=inRange(.18*length);
     viaduct.visible=inRange(.51*length,126,2);
     sails.rotation.z=clock*.68+.55;
-    express.position.x=14-(clock*6)%38;
+    express.position.x=17*Math.sin(clock*.39)-5;
     orchard.forEach((tree,i)=>{
       tree.visible=inRange(.82*length+i*4,82);
       tree.rotation.z=.025*Math.sin(clock*2+i);
@@ -139,6 +147,14 @@ export function createRacerBendArt(THREE,scene,track,bends) {
       const z=(bend?.start||0)+Math.floor(i/2)*((bend?.end||0)-(bend?.start||0))/13;
       m.visible=Boolean(bend && z>=progress+1.25 && (!line||line.direction===direction));
       if (m.visible) place(m,z,racerLineOffset(bend,direction,z),.12);
+    });
+    hoops.forEach((arch,i)=>{
+      const z=line?.targets?.[i];
+      arch.visible=Boolean(clear && bend && line?.bend===bend && z>progress+.55);
+      if(arch.visible){
+        place(arch,z,racerLineOffset(bend,line.direction,z),.04);
+        arch.scale.setScalar(reduced?1:1+.021*Math.sin(clock*4+i));
+      }
     });
     ghost.visible=Boolean(clear && samples && progress+5<track.raceLength);
     if (ghost.visible) place(ghost,progress+5,racerGhostPosition(samples,progress+5));

@@ -184,6 +184,11 @@ export function createSentenceGroveCanvasWorld(THREE, { canvas, atlases, getStat
         } else {
           const token = object.token, point = project(camera, token.group.position.x, token.group.position.y, token.group.position.z);
           if (!point.visible) continue;
+          const unit=worldPixelScale(camera,token.group.position);
+          context.save();context.beginPath();context.ellipse(point.x,point.y,1.88*unit,.48*unit,0,0,Math.PI*2);
+          context.fillStyle='#1524394a';context.fill();
+          if(token.reachRing?.visible){context.strokeStyle='#ffe787';context.lineWidth=3;context.stroke();}
+          context.restore();
           const drawn = drawCard(camera, kit, 'tree', token.group.position, 6.4, -token.group.rotation.z);
           if (!drawn) {
             const scale = worldPixelScale(camera, token.group.position);
@@ -198,6 +203,16 @@ export function createSentenceGroveCanvasWorld(THREE, { canvas, atlases, getStat
         const radius = worldPixelScale(camera, hazard.mesh.position) * hazard.radius;
         context.fillStyle = theme.hazard || '#C16443'; context.strokeStyle = '#18263E'; context.lineWidth = 2;
         context.beginPath(); context.arc(point.x, point.y, radius, 0, Math.PI * 2); context.fill(); context.stroke();
+      }
+      const centre=project(camera,state.vehicle.position.x,.05,state.vehicle.position.z);
+      if(centre.visible){
+        const unit=worldPixelScale(camera,state.vehicle.position);
+        context.save();context.translate(centre.x,centre.y);context.scale(2.5*unit,1.25*unit);
+        context.fillStyle='#15102124';
+        for(const size of [1,.86,.71,.55]){
+          context.beginPath();context.arc(0,0,size,0,Math.PI*2);context.fill();
+        }
+        context.restore();
       }
       prepareRover(state.vehicle);
       const driverDelivery = bank?.delivery()[driverIds[world]] || 'unavailable';

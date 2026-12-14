@@ -56,3 +56,7 @@ The new-source exclusive 320×568 profile recorded 1722 frame intervals after tw
 That profile's screenshot exposed a pre-existing portrait feedback column covering a fish word. The final CSS gives the same bottom message lane its available 304px width. Two real wrong contacts then produced a 42px-high, 16px message below every current rotated fish plaque; controls remained at least56px with an8px steering gap. The prior profile and its defective screenshot remain intact. Only this affected CSS check was repeated.
 
 Scoped cleanup removed three byte-identical displaced guard-receipt copies after verifying their retained v2 copies and SHA records. Original source art, all native videos, failures, response/cause reports, source freezes, required frames and performance evidence remain retained. Parent integration and its eight native cases now pass; the remaining shared release gates, push, automatic production and exact live program/art comparisons pass. Human listening, physical-device and classroom evidence remain UNKNOWN. Rocket Run remains the unfinished fifth Action game and is not narrowed away by this Reel milestone.
+
+### Movement on the water
+
+The wake follows the direction and speed of the boat. The ripple appears where the curved fishing line crosses the surface. A gauge and the line colour indicate strain during a catch. The water effects use the fish positions and rod geometry without looking at spelling choices. Reduced motion stops ambient drift and wake. See `reelReadWater.js` and `tests/unit/arcadeWorldContact.test.js`.

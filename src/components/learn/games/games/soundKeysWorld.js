@@ -36,10 +36,49 @@ export function soundKeysRestingPose(bank, character, frame, region, height, mir
     width: pose.destination.width, height: pose.destination.height } };
 }
 
+// All sound sources use the same instrument surface. A held key stays
+// down, and a short note gets a visible attack even on a quick key-up.
+export function soundKeysPressure(held, age, still) {
+  if (held || age < .14) return still ? 0 : 4;
+  if (age >= .32 || still) return 0;
+  const settle = (age - .14) / .18;
+  return 4 * (1 - settle) ** 2 * Math.cos(settle * Math.PI);
+}
+
+function playResonance(ctx, key, age, height, width, reeds) {
+  if (age < 0 || age >= .76) return;
+  const phase = age / .76;
+  const x = key.x + key.width / 2, y = key.y + 10;
+  const colour = reeds ? '#87e6ff' : '#ffe783';
+  ctx.save();
+  // The rings radiate from the pressed bar. The ornament has no access
+  // to correctness or the next token, including in free play and duet.
+  ctx.lineWidth = 3; ctx.strokeStyle = '#fffdde';
+  for (const delay of [0, .12]) {
+    const t = (phase - delay) / .5;
+    if (t < 0 || t > 1) continue;
+    ctx.globalAlpha = 1 - t;
+    ctx.beginPath(); ctx.ellipse(x, y - 18*t, key.width * (.2 + .37*t), 6 + t * 14, 0, 0, Math.PI*2); ctx.stroke();
+  }
+  if (height > 440 && key.y > 230) {
+    const lift = Math.min(175, key.y - 205);
+    const side = x > width / 2 ? -1 : 1;
+    ctx.translate(x + side * (24 + 13 * Math.sin(phase * Math.PI)), y - lift * (1 - (1-phase)**2));
+    ctx.globalAlpha = Math.min(1, (1-phase)*3);
+    ctx.rotate(side * .25);
+    ctx.fillStyle = colour; ctx.strokeStyle = '#15375b'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(2, 0); ctx.lineTo(2, -22);
+    ctx.quadraticCurveTo(18, -19, 12, -7); ctx.lineTo(7, -14); ctx.lineTo(7, 0);
+    ctx.ellipse(-1, 1, 8, 5.5, -.35, .3, Math.PI * 2); ctx.fill(); ctx.stroke();
+  }
+  ctx.restore();
+}
+
 export function createSoundKeysWorld(mount, { getState, getKeys, onDelivery = () => {} }) {
   const canvas = document.createElement('canvas'); canvas.className = 'sk-authored-world'; canvas.setAttribute('aria-hidden', 'true');
   mount.prepend(canvas);
   const ctx = canvas.getContext('2d', { alpha: false });
+  const motion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
   let art = createRegisteredPalArtBank(performers), currentBand = -1, assetGeneration = 0;
   let disposed = false, frameId, width = 0, height = 0, ratio = 1, previousAt = null, resized = true;
   const images = new Map(), statuses = new Map(), frames = [], cancellations = new Set();
@@ -140,17 +179,24 @@ export function createSoundKeysWorld(mount, { getState, getKeys, onDelivery = ()
     const layout=state.visibleKeys.join('|');
     if(layoutDirty||layout!==keyLayout){keyRects=getKeys().map((rect,index)=>({...rect,index}));keyLayout=layout;layoutDirty=false;layoutReads++;}
     const keys=keyRects;
+    const still = motion?.matches;
+    const press = state.visibleKeys[state.lastPress?.index] === state.lastPress?.token ? state.lastPress : null;
+    const age = press ? state.elapsed - press.at : Infinity;
     if (!keys.length) return;
     const rows = [...new Set(keys.map(key => Math.round(key.y)))];
     for (const y of rows) {
       const group = keys.filter(key => Math.round(key.y) === y);
       const left = Math.min(...group.map(key => key.x)), right = Math.max(...group.map(key => key.x + key.width));
-      part('woodenFrame', left - 8, y - 14, right - left + 16, 90);
-      part('frontFascia', left - 2, y + 43, right - left + 4, 24);
+      const rowHeight = group[0].height;
+      rounded(left - 6, y - 2, right - left + 12, rowHeight + 8, '#401f1b8c');
+      part('woodenFrame', left - 8, y - 14, right - left + 16, rowHeight + 18);
+      part('frontFascia', left - 2, y + rowHeight - 28, right - left + 4, 24);
     }
     for (const key of keys) {
-      const pressed = state.pressed.includes(state.visibleKeys[key.index]) || (state.lastPress?.index === key.index && state.elapsed - state.lastPress.at < .14);
-      const travel = pressed ? 4 : 0;
+      const held = state.pressed.includes(state.visibleKeys[key.index]);
+      const sincePress = press?.index === key.index ? age : Infinity;
+      const pressed = held || sincePress < .14;
+      const travel = soundKeysPressure(held, sincePress, still);
       part(key.index % 2 ? 'reedResonator' : 'bellResonator', key.x + key.width * .26, key.y + 22, key.width * .48, 40);
       if (!part(key.index % 2 ? 'blueBar' : 'goldBar', key.x, key.y + travel, key.width, 48)) rounded(key.x, key.y + travel, key.width, 48, '#dbeafe');
       if (pressed) { ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(key.x + key.width / 2, key.y + 8 + travel, key.width * .3, 8, 0, 0, Math.PI * 2); ctx.stroke(); }
@@ -161,7 +207,6 @@ export function createSoundKeysWorld(mount, { getState, getKeys, onDelivery = ()
     const actorHeight = Math.min(260, width < 520 ? (compactPortrait ? 50 : 148) : height < 300 ? 68 : height < 460 ? 112 : height * .32);
     for (const [actorIndex, character] of cast.entries()) {
       const atlas = `${character}-keyboard-actions-v1`;
-      const press = state.lastPress;
       const owning = press && Math.min(cast.length - 1, Math.floor(press.index * cast.length / 8)) === actorIndex;
       const stillHeld = owning && state.pressed.includes(press.token);
       const recent = owning && state.elapsed - press.at < .42;
@@ -176,7 +221,7 @@ export function createSoundKeysWorld(mount, { getState, getKeys, onDelivery = ()
         frame = stillHeld || state.elapsed - press.at < .14 ? contactFrame : 3;
         action = stillHeld ? 'sustain' : state.elapsed - press.at < .14 ? 'key-contact' : 'release';
         if (frame === contactFrame) {
-          const target = { x: key.x + key.width / 2, y: key.y + 12 };
+          const target = { x: key.x + key.width / 2, y: key.y + 8 + soundKeysPressure(stillHeld, age, still) };
           contact = soundKeysKeyContactPose(art, character, frame, target, actorHeight, key.x + key.width / 2 < width / 2);
           if (contact) placement = contact.placement;
         }
@@ -186,12 +231,20 @@ export function createSoundKeysWorld(mount, { getState, getKeys, onDelivery = ()
       const gap = compactPortrait ? 4 : 8, left = compactPortrait ? 220 : width < 700 ? 8 : width * .1;
       const availableWidth = (compactPortrait ? width - 228 : width < 700 ? width - 16 : width * .8) - gap * (cast.length - 1);
       const slotWidth = availableWidth / cast.length;
-      const bottom = compactPortrait ? keys[0].y - 4 : keys[0].y + 26;
+      const bottom = keys[0].y + (height < 320 && !compactPortrait ? 12 : -4);
       const top = compactPortrait ? 74 : width < 520 ? 216 : height < 460 ? 150 : 184;
       const region = { x: left + actorIndex * (slotWidth + gap), y: top, width: slotWidth, height: Math.max(1, bottom - top) };
       if (performers[atlas] && !contact) {
         fitted = soundKeysRestingPose(art, character, frame, region, actorHeight, actorIndex === 0);
         placement = fitted.placement;
+      }
+      if (fitted) {
+        const box = fitted.bounds;
+        ctx.save();
+        ctx.fillStyle = '#41251855';
+        ctx.beginPath(); ctx.ellipse(box.x + box.width * .5, box.y + box.height - 2,
+          box.width * .39, Math.max(3, box.height * .044), 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.restore();
       }
       const delivered = Boolean(performers[atlas] && art.draw(ctx, atlas, frame, placement));
       let fallbackDelivered = false;
@@ -212,6 +265,7 @@ export function createSoundKeysWorld(mount, { getState, getKeys, onDelivery = ()
       for (let index = 0; index < count; index += 1) part(index % 2 ? 'reedRack' : 'bellRack', width * (.08 + index * .08), height * .53, 64, 100);
       part('flowers', width - 130, height * .59, 118, 112);
     }
+    if (!still && keys[press?.index]) playResonance(ctx, keys[press.index], age, height, width, state.voice === 'reeds');
     scene = { world, actors, contacts, delivered: Boolean(images.get(`${world}-keyboard-venue-v1`) && images.get(kits[state.band]) && actors.every(actor => actor.delivered)),
       playableFallback: Boolean(venue && (images.get(kits[state.band]) || images.get(kits[state.band].replace('-v1', '-fallback-v1'))) && actors.every(actor => actor.delivered || actor.fallbackDelivered)), frameAt: at,
       renderer: 'authored-canvas', input: state.lastPress && { ...state.lastPress }, venue: statuses.get(`${world}-keyboard-venue-v1`), kit: statuses.get(kits[state.band]), actionDelivery: art.delivery(),

@@ -1,5 +1,13 @@
 # Word Bridge authored construction
 
+## Suspension bridge, 14 December 2026
+
+Each fitted plank raises a pennant and moves the counterweights. Both
+towers light when the crossing is safe. A frame follows the selected plank
+or socket while the camera pans. Cancelling a tap uses the finger's screen
+travel, so following the builder with the camera no longer cancels a
+stationary finger.
+
 Status: all three current-v3 ten-crossing outings and their actual Next/Replay
 paths have passed. The final authored wrapper also has six affected responsive
 layout bodies, nine artwork recovery bodies and four audio/save/input lifecycle

@@ -351,3 +351,7 @@ Chrome confirmed true WebGL placement/invalid markers, alongside automated
 Canvas recovery. Detailed evidence is retained in
 `.artifacts/burrow-improvements/VERIFICATION.md`. This does not claim physical
 iPad, classroom, human-listening or hosted-save acceptance.
+
+## Local gameplay update, 14 December 2026
+
+The water shader reads actual wet neighbours to draw bank foam and moving reflections. Minnows turn within the connected centre stream. Building a dam exposes soil, reduces the fish route and can stop the waterfall. Undo restores the water and wildlife. Neither renderer adds new selectable cells, placement rules or saved fields.
