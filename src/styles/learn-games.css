@@ -1582,20 +1582,14 @@
   transition: transform 120ms ease-out, box-shadow 120ms ease-out, border-color 120ms ease-out, filter 120ms ease-out;
 }
 
-.lg-game-player[data-fullbleed] .lg-premium-guide li,
 .lg-game-player[data-fullbleed] .lg-premium-complete-stat {
   border-color: rgba(116, 221, 255, 0.28);
   background: rgba(29, 56, 86, 0.72);
   color: rgb(247, 251, 255);
 }
 
-.lg-game-player[data-fullbleed] .lg-premium-guide dt,
 .lg-game-player[data-fullbleed] .lg-premium-complete-stat span {
   color: rgb(191, 211, 230);
-}
-
-.lg-game-player[data-fullbleed] .lg-premium-guide dd {
-  color: rgb(247, 251, 255);
 }
 
 .lg-game-player[data-fullbleed] .lg-sound-toggle.enabled {
@@ -1628,7 +1622,9 @@
   background: rgba(2, 8, 20, 0.74);
 }
 
-.lg-game-player[data-fullbleed] .lg-game-confirm > div,
+/* Mission guides own a light palette, regardless of the order in which
+   the game hub and player styles arrive. Keep dark chrome on other dialogs. */
+.lg-game-player[data-fullbleed] .lg-game-confirm:not(.lg-premium-guide) > div,
 .lg-game-player[data-fullbleed] .lg-game-loading {
   border: 1px solid rgba(116, 221, 255, 0.3);
   border-radius: 14px;
@@ -1639,8 +1635,8 @@
   box-shadow: 0 24px 58px rgba(0, 0, 0, 0.38), inset 0 0 24px rgba(146, 157, 175, 0.08);
 }
 
-.lg-game-player[data-fullbleed] .lg-game-confirm h2,
-.lg-game-player[data-fullbleed] .lg-game-confirm p {
+.lg-game-player[data-fullbleed] .lg-game-confirm:not(.lg-premium-guide) h2,
+.lg-game-player[data-fullbleed] .lg-game-confirm:not(.lg-premium-guide) p {
   color: rgb(247, 251, 255);
 }
 

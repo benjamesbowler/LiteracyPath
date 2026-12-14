@@ -17,6 +17,25 @@ async function openGuide(page, id) {
   return dialog;
 }
 
+test('The full-screen guide keeps dark text when the Arcade stylesheet arrives last', async ({ page }) => {
+  const dialog = await openGuide(page, 'letter-leap');
+  // Reproduce the hub and offline bundle's order even in the standalone player.
+  await page.addStyleTag({ path: 'src/styles/learn-games.css' });
+  const panel = dialog.locator(':scope > div');
+  await expect(panel).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(panel).toHaveCSS('background-image', 'none');
+  const ink = 'rgb(22, 46, 77)';
+  await dialog.getByRole('button', { name: 'Next step' }).click();
+  for (const selector of ['h2', '.lg-guide-instruction', '.lg-demo-goal strong', '.lg-demo-step > span:first-child', '.lg-demo-actions kbd']) {
+    await expect(dialog.locator(selector)).toHaveCSS('color', ink);
+  }
+  const pieces = dialog.locator('.lg-demo-pieces li');
+  for (const piece of await pieces.all()) await expect(piece).toHaveCSS('color', ink);
+  await dialog.locator('summary').click();
+  await expect(dialog.locator('dd').first()).toHaveCSS('color', ink);
+  await expect(dialog.locator('ul li').first()).toHaveCSS('color', ink);
+});
+
 test('Arcade examples show three independent steps and fit small screens', async ({ page }, testInfo) => {
   test.setTimeout(200_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
