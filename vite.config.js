@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { fileURLToPath, URL } from 'node:url'
 import { questOfflinePlugin } from './tools/viteQuestOfflinePlugin.mjs'
 import { publicImageStoragePlugin } from './tools/vitePublicImageStoragePlugin.mjs'
+import { guidedReadingTimingsPlugin } from './tools/viteGuidedReadingTimingsPlugin.mjs'
 import { pageMetadataPlugin } from './tools/vitePageMetadataPlugin.mjs'
 import { privateSourceMapDirectory } from './tools/lib/privateSourceMapDirectory.mjs'
 
@@ -27,6 +28,7 @@ const shellSupportModules = new Set([
   'accessibility/learnerAccessibility.js',
   'appState/appRuntimeServices.js',
   'appState/appViewHelpers.js',
+  'appState/teacherSettingsRoutes.js',
   'components/AuthPage.jsx',
   'components/RouteLoadingFallback.jsx',
   'components/SchoolNameInput.jsx',
@@ -56,6 +58,7 @@ const shellSupportModules = new Set([
   'policy/outcomeIndependence.js',
   'policy/progressTestPolicy.js',
   'policy/studentFocusAssignments.js',
+  'policy/studentFocusExit.js',
   'questionRepeatGuards.js',
   'utils/adventureMapProgress.js',
   'utils/adventureStationIds.js',
@@ -63,6 +66,7 @@ const shellSupportModules = new Set([
   'utils/audio/gameMusic.js',
   'utils/audio/gameSfx.js',
   'utils/audio/phonicsPlayback.js',
+  'utils/audio/studentPromptPlayback.js',
   'utils/csvCell.js',
   'utils/guidedReading/editions.js',
   'utils/lazyWithRetry.js',
@@ -74,6 +78,7 @@ const shellSupportModules = new Set([
   'utils/letterPracticeProgress.js',
   'utils/palWorlds.js',
   'utils/practiceCompletionRecords.js',
+  'utils/questLabels.js',
   'utils/imageVersion.js',
   'utils/shellArtwork.js',
   'data/generated/shellArtwork.generated.js',
@@ -163,7 +168,7 @@ export default defineConfig({
         throw new Error('Source maps require the private source-map build workflow.')
       }
     }
-  }, pageMetadataPlugin(), bundleAnalysisPlugin(), publicImageStoragePlugin(), questOfflinePlugin({
+  }, guidedReadingTimingsPlugin(), pageMetadataPlugin(), bundleAnalysisPlugin(), publicImageStoragePlugin(), questOfflinePlugin({
     includeQuestPreview: releaseQuestPreview,
     buildVariant: offlineBuildVariant
   })],

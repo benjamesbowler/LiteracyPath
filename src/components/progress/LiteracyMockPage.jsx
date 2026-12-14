@@ -73,6 +73,9 @@ function OwnedLiteracyMockPage({ studentId, studentName, token, focusSession, cl
   const [confirmedMediaFailure, setConfirmedMediaFailure] = useState(null);
   const [deviceError, setDeviceError] = useState('');
   const [preparationNotice, setPreparationNotice] = useState('');
+  // Pause only the blocked preparation. Optional prefetches must never interrupt a usable question.
+  const [cacheBlock, setCacheBlock] = useState(null);
+  const setupBlocked = cacheBlock === 'setup';
   const [preparationProgress, setPreparationProgress] = useState(0);
   const deliveryRef = useRef(null);
   const device = useRef({ box:cached, media:null, preparing:false, flushing:false, failures:0, retryAt:0, preparationFailures:0, preparationRetryAt:0 });
@@ -238,7 +241,7 @@ function OwnedLiteracyMockPage({ studentId, studentName, token, focusSession, cl
   },[client,token,sessionId,projectionFor,accept]);
   useEffect(()=>{deliveryRef.current=flushDevice;},[flushDevice]);
   useEffect(() => {
-    if (!run || !bank || !mock?.capabilities?.offlineDelivery || pending || device.current.media || device.current.preparing || Date.now() < device.current.preparationRetryAt) return undefined;
+    if (setupBlocked || !run || !bank || !mock?.capabilities?.offlineDelivery || pending || device.current.media || device.current.preparing || Date.now() < device.current.preparationRetryAt) return undefined;
     const current=device.current, controller=new AbortController(); current.preparing=true;
     current.preparationController=controller;
     let timer, media;
@@ -272,6 +275,14 @@ function OwnedLiteracyMockPage({ studentId, studentName, token, focusSession, cl
         current.media=media; current.preparationFailures=0; current.preparationRetryAt=0; setPreparationNotice(''); setOfflineMedia(media); setBoxState(current.box); owner.current.run=current.box.run; setRun(current.box.run); setReady(true); setLoading(false); setDeviceReady(true);
       } catch (failure) {
         media?.dispose();
+        if (failure.name === 'QuotaExceededError') {
+          if (owner.current.active) {
+            setPreparationNotice('');
+            setLoading(false);
+            setCacheBlock('setup');
+          }
+          return;
+        }
         if (owner.current.active && failure.code==='device_storage_failed') setDeviceError('This iPad could not save your work. Keep it open and ask your teacher for help.');
         current.preparationFailures++;
         current.preparationRetryAt=Date.now()+Math.min(30000,1000*2**Math.min(current.preparationFailures,5));
@@ -280,7 +291,7 @@ function OwnedLiteracyMockPage({ studentId, studentName, token, focusSession, cl
       } finally { clearTimeout(timer); current.preparing=false; }
     })();
     return undefined;
-  },[bank,run,mock,pending,client,token,sessionId,studentId,focusSession,contentVersion,mixedRuntime,now,savedPool]);
+  },[bank,run,mock,pending,client,token,sessionId,studentId,focusSession,contentVersion,mixedRuntime,now,savedPool,setupBlocked]);
   useEffect(() => {
     const timer=setInterval(()=>{
       void deliveryRef.current?.();
@@ -474,9 +485,10 @@ function OwnedLiteracyMockPage({ studentId, studentName, token, focusSession, cl
   const readingInstruction = mediaTarget && literacyMockReadingInstructionPath(mediaTarget);
   const includeLayoutInstruction = !mock?.capabilities?.offlineDelivery || !readingInstruction || Boolean(offlineMedia?.has([readingInstruction]));
   const currentMediaReady = !mock?.capabilities?.offlineDelivery || Boolean(offlineMedia?.has(currentMediaPaths));
+  const questionBlocked = !currentMediaReady && cacheBlock === mediaTarget?.id;
   const missingCurrentPath = !currentMediaReady && mediaTarget?.id === confirmedMediaFailure?.key ? confirmedMediaFailure?.path : null;
   useEffect(() => {
-    if (!offlineMedia || !mediaTarget || adaptationNeeded || finished) return;
+    if (!offlineMedia || !mediaTarget || adaptationNeeded || finished || questionBlocked) return;
     const key=mediaTarget.id;
     if (questionPreparation.current.key !== key) questionPreparation.current = makeMediaPreparation(key);
     const preparation = questionPreparation.current;
@@ -489,6 +501,10 @@ function OwnedLiteracyMockPage({ studentId, studentName, token, focusSession, cl
         }
       }).catch(failure=>{
         if (!owner.current.active || questionPreparation.current !== preparation) return;
+        if (failure.name === 'QuotaExceededError') {
+          setCacheBlock(key);
+          return;
+        }
         preparation.failures++;
         preparation.retryAt=Date.now()+Math.min(30000,1000*2**Math.min(preparation.failures,5));
         const missing = failure.missingPath;
@@ -511,10 +527,11 @@ function OwnedLiteracyMockPage({ studentId, studentName, token, focusSession, cl
     const extras=nextItems.map(literacyMockReadingInstructionPath).filter(Boolean);
     const upcomingPaths=mockOfflineMediaPaths(nextItems,extras).filter(path=>!skippedMediaPaths.has(path) && !unavailableDirections.current.has(path));
     void offlineMedia.ensure(upcomingPaths,{priority:1}).catch(()=>{});
-  },[offlineMedia,mediaTarget,currentMediaPaths,adaptationNeeded,finished,run,itemIndex,bank,now,missingCurrentPath,readingInstruction,skippedMediaPaths]);
+  },[offlineMedia,mediaTarget,currentMediaPaths,adaptationNeeded,finished,run,itemIndex,bank,now,missingCurrentPath,readingInstruction,skippedMediaPaths,questionBlocked]);
   useEffect(() => {
     if (!offlineMedia) return;
     if (finished) { offlineMedia.dispose(); return; }
+    if (questionBlocked) return;
     let pending=false, retryAt=0;
     const warm=()=>{
       if (pending || Date.now()<retryAt) return;
@@ -527,7 +544,7 @@ function OwnedLiteracyMockPage({ studentId, studentName, token, focusSession, cl
     warm(); const interval=setInterval(warm,30000);
     window.addEventListener('online',warm);
     return ()=>{clearInterval(interval);window.removeEventListener('online',warm);};
-  },[offlineMedia,availableBank,finished,skippedMediaPaths]);
+  },[offlineMedia,availableBank,finished,skippedMediaPaths,questionBlocked]);
   async function finishTutorial(response) {
     if (response.responseStatus !== 'answered') { setTutorialMessage('Ask your teacher to check the sound and pictures, then try again.'); return; }
     if (!scoreLiteracyMockResponse(tutorial, response.selected)) { setTutorialMessage('Look at the example, then try the buttons again.'); return; }
@@ -564,6 +581,13 @@ function OwnedLiteracyMockPage({ studentId, studentName, token, focusSession, cl
   const contentReviewBlocked = hasWithdrawnQuestions && (contentUnavailable || mediaUnavailable || Boolean(error) || !adaptationNeeded)
     || withdrawnPendingRequest && !busy && !mock?.capabilities?.contentQuarantineRepair;
   const contentReviewState = <><h2>Ask your teacher.</h2><p role="alert" data-child-instruction>A question is being checked. Your saved answers are safe.</p><p data-child-progress>{itemIndex} questions finished</p><button type="button" className="literacy-mock-next" data-child-primary onClick={retryRejected}>Try again</button></>;
+  const storageNotice = <>
+    <h2>Ask your teacher.</h2>
+    <p role="alert" data-child-instruction>This iPad needs more storage space. Keep this page open.</p>
+    <p>Free up space without clearing website data.</p>
+    <p data-child-progress>{itemIndex} {itemIndex === 1 ? 'question' : 'questions'} finished</p>
+    <button type="button" className="literacy-mock-next" data-child-primary onClick={() => setCacheBlock(null)}>Try again</button>
+  </>;
   let stateContent;
   if (bankError) stateContent = <><p role="alert" data-child-instruction>{bankError}</p><button type="button" className="literacy-mock-next" data-child-primary onClick={reloadBank}>Try again</button></>;
   else if (loading || !bank || (continuous && run && !mediaItemIds && !deviceError)) stateContent = <p role="status">Getting your questions…</p>;
@@ -573,6 +597,7 @@ function OwnedLiteracyMockPage({ studentId, studentName, token, focusSession, cl
   else if (!connected && !deviceReady && !(run && mock?.capabilities?.offlineDelivery)) stateContent = <><p data-child-instruction>Ask your teacher to check the connection.</p><button className="literacy-mock-next" type="button" data-child-primary onClick={refresh}>Try again</button></>;
   else if (finished) stateContent = <><CheckCircle size={64} aria-hidden="true"/><h2>All done. Thank you!</h2><p data-child-instruction>{boxState?.requests.length ? 'Your answers are saved on this iPad. Wait for your teacher.' : 'Your answers are saved. Wait for your teacher.'}</p><p data-child-progress>{itemIndex} questions finished</p></>;
   else if (mock?.collection_id) stateContent = <><h2>All done. Thank you!</h2><p data-child-instruction>Your teacher is collecting your answers. Leave this iPad open.</p></>;
+  else if (setupBlocked) stateContent = storageNotice;
   else if (run && mock?.capabilities?.offlineDelivery && !deviceReady) stateContent = <div><p role="status">{preparationNotice || 'Getting your questions ready on this iPad…'}</p><progress max="100" value={preparationProgress} aria-label="Getting the test ready"/></div>;
   else if (deviceReady && Date.parse(boxState?.serverRun.offlineLeaseExpiresAt) <= now + clockOffset) stateContent = <><h2>Ask your teacher.</h2><p>Your answers are safe on this iPad. This assessment session has ended.</p></>;
   else if (clockFinished) stateContent = <><p data-child-instruction>Checking with your teacher…</p><p data-child-progress>{itemIndex} questions finished</p></>;
@@ -585,6 +610,7 @@ function OwnedLiteracyMockPage({ studentId, studentName, token, focusSession, cl
   else if (capacityUnavailable) stateContent = <><h2>Ask your teacher.</h2><p role="alert" data-child-instruction>A new question at the right difficulty is not available. Your saved answers are safe.</p><p data-child-progress>{itemIndex} questions finished</p></>;
   else if (mediaUnavailable) stateContent = <><h2>Ask your teacher.</h2><p role="alert" data-child-instruction>The pictures or sounds for these questions are not available. Your saved answers are safe.</p><p data-child-progress>{itemIndex} questions finished</p></>;
   else if (adaptationNeeded) stateContent = <p role="status">Getting the next question…</p>;
+  else if (questionBlocked) stateContent = storageNotice;
   else if (skipUnavailableMedia) stateContent = <>
     <p role="status" data-child-instruction>A picture or recording did not load. This question will not count.</p>
     <button type="button" className="literacy-mock-next" data-child-primary onClick={replaceUnavailableQuestion} disabled={busy || Boolean(error) || run.helpRequests?.some(row=>row.questionId===item.id && row.status==='pending')}>Go to another question</button>

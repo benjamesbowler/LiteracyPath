@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import {
@@ -146,11 +147,10 @@ test("current protocol and exact-content failures still fail closed", () => {
 });
 
 test("student focus polling pauses while hidden and requests an iPad wake lock", async () => {
-  const source = await import("node:fs/promises").then(({ readFile }) => readFile(
-    new URL("../../src/hooks/useStudentFocusSession.js", import.meta.url),
-    "utf8"
-  ));
+  const source = await readFile(new URL("../../src/hooks/useStudentFocusSession.js", import.meta.url), "utf8");
+  const wakeLock = await readFile(new URL("../../src/hooks/useSessionWakeLock.js", import.meta.url), "utf8");
   assert.match(source, /document\.hidden[\s\S]*return/);
-  assert.match(source, /navigator\.wakeLock\?\.request/);
+  assert.match(source, /useSessionWakeLock\(/);
+  assert.match(wakeLock, /navigator\.wakeLock\?\.request/);
   assert.match(source, /document\.addEventListener\("visibilitychange"/);
 });
