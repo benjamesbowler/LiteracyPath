@@ -1,3 +1,5 @@
+import { BookOpenText, HandPointing } from '@phosphor-icons/react';
+import { getCampaignMission } from '../v3/content/campaign.js';
 import { soundSeekersRoundedCssVariables } from '../visual/visualTokens.js';
 import { withRepairedImageVersion } from '../../../utils/repairedImageVersion.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -174,7 +176,7 @@ export default function CampaignActivity({
     <header className="rounded-activity-header">
       <div className="rounded-activity-heading">
         {resident && <img className="rounded-resident-portrait" src={withRepairedImageVersion(resident.sprite)} alt={resident.name} />}
-        <div><h2>{family.title}</h2><p className={supportText ? 'rounded-written-support' : undefined} role={supportText ? 'status' : undefined} data-child-instruction="">{supportText || campaignInstructionText(beat)}</p></div>
+        <div><h2>{assembly ? family.title : getCampaignMission(beat.missionId)?.title || family.title}</h2><p className={supportText ? 'rounded-written-support' : undefined} role={supportText ? 'status' : undefined} data-child-instruction="">{supportText || campaignInstructionText(beat)}</p></div>
       </div>
       <button type="button" className="rounded-replay" onClick={onReplay} aria-label="Hear the instruction again" data-speaking={speaking ? 'true' : 'false'}><Speaker /></button>
     </header>
@@ -190,8 +192,8 @@ export default function CampaignActivity({
     </p>
     <footer className="rounded-activity-support" data-teaching={teaching ? 'true' : 'false'} data-has-undo={hasUndo ? 'true' : 'false'}>
       {!teaching && (failed ? <button type="button" onClick={() => setMediaRevision(value => value + 1)}>Try pictures again</button>
-        : !recovery && <button type="button" onClick={() => onAction?.({ type: 'REQUEST_MODEL' })} disabled={state.done || paused}>Show me</button>)}
-      {!recovery && <button type="button" onClick={() => onAction?.({ type: 'REQUEST_TEXT_SUPPORT' })} disabled={state.done || paused}>Read the clue</button>}
+        : !recovery && <button type="button" onClick={() => onAction?.({ type: 'REQUEST_MODEL' })} disabled={state.done || paused}><HandPointing weight="duotone" aria-hidden="true" />Show me</button>)}
+      {!recovery && <button type="button" onClick={() => onAction?.({ type: 'REQUEST_TEXT_SUPPORT' })} disabled={state.done || paused}><BookOpenText weight="duotone" aria-hidden="true" />Read the clue</button>}
       {hasUndo && !recovery && <button type="button" className="rounded-undo" onClick={() => onAction?.({ type: 'REMOVE_LAST' })} disabled={!canUndo} aria-label="Remove the last piece"><span aria-hidden="true">↶</span></button>}
     </footer>
   </section>;

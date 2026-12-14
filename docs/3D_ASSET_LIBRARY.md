@@ -69,6 +69,8 @@ The Arcade garden/plaza bank lives in `public/game-assets/arcade-worlds/` and is
 
 Editable sources and exact rights/modifications are retained in `source-art/arcade/garden-plaza/` and `source-art/arcade/rolling-stock/`. Rebuild each manifest with its Blender generator. `tests/unit/arcadeGardenAssets.test.js` verifies the delivered hashes, complete GLB dependencies, bounds, animation pivots and lifecycle; `tests/unit/arcadeBlenderAssets.test.js` verifies real foliage footprints against racing bends. The bank does not introduce a hosted asset service or runtime third-party requests.
 
+## Sound Seekers campaign models
+
 The Sound Seekers campaign bank in `demos/sound-seekers/assets/pals/` contains
 30 original rigged residents in addition to the four existing lead models.
 Rebuild the bank and its hash manifest with
@@ -76,3 +78,14 @@ Rebuild the bank and its hash manifest with
 `node --test tests/unit/soundSeekersCampaignPals.test.js` to check host
 coverage, embedded geometry, animation poses, hashes and the 7 MiB bank limit.
 Like the Arcade banks, these game-specific files are separate from the searchable collection.
+
+The three original landscape kits in
+`public/game-assets/sound-seekers/landscapes/` each supply one canopy and
+one skyline. The source, local axes, hashes, byte counts and rights are in
+`demos/sound-seekers/source/campaign-landscapes.json`. Regenerate them with
+Blender 5.2 using the command in `build_campaign_landscapes.py`. The world
+loads its own kit on entry. The worker recognises the exact approved paths.
+Run `node --test tests/unit/soundSeekersLandscapes.test.js tests/unit/questOfflineRangeMedia.test.js`
+and the rounded offline browser test after a change. The Bouncy source,
+walk distance and outfit preview procedure live in
+`demos/sound-seekers/assets/characters/PROVENANCE.md`.

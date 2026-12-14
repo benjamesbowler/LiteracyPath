@@ -101,8 +101,8 @@ function readTable(path) {
 }
 
 const HASHED_SHELL_ASSET = ${String(/^\/assets\/[^/]+-[\w-]{8}\.(?:js|css|woff2?)$/)};
+const QUEST_VISTAS = new Set(${JSON.stringify(Object.values(CAMPAIGN_VISTAS).flat())});
 const QUEST_MEDIA_PREFIXES = [
-  ...${JSON.stringify(Object.values(CAMPAIGN_VISTAS).flat())},
   "/guided-reading/",
   "/audio/production/en-US/guided_page/",
   "/game-assets/quest-pixel/",
@@ -118,7 +118,7 @@ const QUEST_MEDIA_PREFIXES = [
 ];
 
 function isQuestMedia(pathname) {
-  return QUEST_MEDIA_PREFIXES.some(prefix => pathname.startsWith(prefix));
+  return QUEST_VISTAS.has(pathname) || QUEST_MEDIA_PREFIXES.some(prefix => pathname.startsWith(prefix));
 }
 
 function repairedImageUrl(url, { repaired, guided }) {

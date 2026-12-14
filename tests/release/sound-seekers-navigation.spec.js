@@ -1,6 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { getCampaignStage } from '../../src/features/soundSeekers/v3/content/campaign.js';
 
+// Use the same WebGL-capable Mac browser as the world and diorama suites.
+if (process.platform === 'darwin') test.use({ channel: 'chromium' });
+
 const GAME = '[data-sound-seekers-game="rounded-campaign"]';
 const CANVAS = '.rc-landscape canvas';
 async function open(page, stage = 'meadow-01') {

@@ -44,6 +44,23 @@ test('a child can cold-start the rounded game, collect a note and reach Muddy of
     await expect(canvas).toHaveAttribute('data-player-on-spring', 'true');
     await button('Walk to Muddy').tap();
     await expect(button('Help Muddy')).toBeVisible({ timeout: 40_000 });
+    await button('Explore').tap();
+    await page.getByRole('button',{name:/My treehouse/}).tap();
+    await expect(canvas).toHaveAttribute('data-phase','home');
+    await expect.poll(()=>page.locator('.rc-item-art').first().evaluate(async el=>{
+      const image=new Image();
+      image.src=getComputedStyle(el).backgroundImage.slice(5,-2);
+      await image.decode();
+      return image.naturalWidth;
+    })).toBeGreaterThan(0);
+    await button('Back').tap();
+    await button('Explore').tap();
+    await page.getByRole('button',{name:/Root Run/}).tap();
+    await expect(canvas).toHaveAttribute('data-phase','trip');
+    await button('Guide me').tap();
+    await expect(button('Fetch the pail')).toBeVisible({timeout:30000});
+    await button('Back').tap();
+    await expect(button('Help Muddy')).toBeVisible();
     expect(errors).toEqual([]);
     await page.close();
   }

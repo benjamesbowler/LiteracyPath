@@ -32,6 +32,7 @@ export function createCampaignBeacons(scene, resources, layout) {
   scene.add(group);
   resources.remember(group);
   return {
+    group,
     position: id => targets.get(id).center,
     pick(ray) {
       const hit = ray.intersectObjects([...targets.values()].map(t => t.jewel).filter(o => o.visible),false)[0];

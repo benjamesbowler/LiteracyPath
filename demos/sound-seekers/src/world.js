@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createRenderer, disposeObject, disposeRenderer } from '../../../src/components/learn/games/shared/threeShell.js';
+import { campaignWalkRate } from '../../../src/features/soundSeekers/rounded/campaignActing.js';
 import { LANDMARKS, FIREFLIES, START, riverZ, movePlayer, canWalk } from './rules.js';
 
 const V=THREE.Vector3;
@@ -121,7 +122,7 @@ export async function createWorld(host, callbacks, settings={}) {
       acc+=dt;while(acc>=1/60){movePlayer(player,move,1/60,walkStage(),obstacles);acc-=1/60;}
       for(let i=0;i<FIREFLIES.length;i++)if(!collected.includes(i)&&Math.hypot(player.x-FIREFLIES[i].x,player.z-FIREFLIES[i].z)<1.35){collected.push(i);callbacks.collect?.(i);burstTime=t;}
     }else acc=0;
-    if(hero){hero.position.set(player.x,.02,player.z);const speed=Math.hypot(player.vx,player.vz);if(speed>.2&&!paused&&phase==='explore'){const angle=Math.atan2(player.vx,player.vz);hero.rotation.y+=Math.atan2(Math.sin(angle-hero.rotation.y),Math.cos(angle-hero.rotation.y))*Math.min(1,dt*12);}setAnimation(phase==='complete'||phase==='reward'?'Celebrate':speed>.3&&!paused&&phase==='explore'?'Walk':'Idle');if(!paused||phase==='title'){mixer.timeScale=actionName==='Walk'?Math.max(.75,speed/4):1;mixer.update(reduce?0:dt);residentMixers.forEach(m=>m.update(reduce?0:dt));}}
+    if(hero){hero.position.set(player.x,.02,player.z);const speed=Math.hypot(player.vx,player.vz);if(speed>.2&&!paused&&phase==='explore'){const angle=Math.atan2(player.vx,player.vz);hero.rotation.y+=Math.atan2(Math.sin(angle-hero.rotation.y),Math.cos(angle-hero.rotation.y))*Math.min(1,dt*12);}setAnimation(phase==='complete'||phase==='reward'?'Celebrate':speed>.3&&!paused&&phase==='explore'?'Walk':'Idle');if(!paused||phase==='title'){mixer.timeScale=actionName==='Walk'?campaignWalkRate('bouncy',speed,heroBody.scale.x):1;mixer.update(reduce?0:dt);residentMixers.forEach(m=>m.update(reduce?0:dt));}}
     const target=landmarks[Math.min(mission,landmarks.length-1)];marker.position.set(target.x,0,target.z);marker.visible=phase==='explore';ring.scale.setScalar(reduce?1:1+Math.sin(t*2)*.06);
     for(let i=0;i<stones.length;i++)stones[i].visible=(settings.chapter?restored.brook===3||restored.brook>=1&&i<3||restored.brook>=2&&i<5:mission>=2)||i===0||i===5;
     packedTokens.forEach(token=>{token.visible=settings.chapter?restored.picnic>=1:mission>=1;});

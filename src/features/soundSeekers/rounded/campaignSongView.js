@@ -79,7 +79,11 @@ export function createSongView(scene, resources, notes, layout) {
       position.y=floor + .96 + wave*.09;
       pose.position.copy(position);
       pose.rotation.set(-.28,.44 + wave*.61,-.15);
-      pose.scale.setScalar(note.raised ? .86 : 1);
+      // Keep foreground collectibles clear of the cast during greetings.
+      const ahead = (note.z - player.z)*.905+(note.x-player.x)*.427;
+      const sideways = Math.abs((note.x-player.x)*.905-(note.z-player.z)*.427);
+      const crowding = ahead>0 && ahead<7 && sideways<2;
+      pose.scale.setScalar(crowding ? .32 : note.raised ? .79 : .86);
       pose.updateMatrix();
       mesh.setMatrixAt(count,pose.matrix);
       pose.position.y=floor+.043;
@@ -132,5 +136,5 @@ export function createSongView(scene, resources, notes, layout) {
     }
     return closest;
   }
-  return {update,pick,burst,land,dispose(){mesh.dispose();halo.dispose();sparks.dispose();}};
+  return {group,update,pick,burst,land,dispose(){mesh.dispose();halo.dispose();sparks.dispose();}};
 }

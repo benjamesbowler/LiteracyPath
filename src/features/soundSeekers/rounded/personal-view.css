@@ -1,0 +1,125 @@
+.rc-game .rc-expedition, .rc-game .rc-home, .rc-game .rc-expedition-error {
+  position:absolute; z-index:4; top:var(--rc-safe-top); left:var(--rc-safe-left);
+  padding:12px 18px; border-radius:22px; background:var(--rounded-ui-paper);
+  box-shadow:var(--rc-ui-shadow); color:var(--rounded-ui-ink); font-weight:800;
+}
+.rc-game .rc-expedition {max-width:min(56%,340px);pointer-events:none}
+.rc-expedition > *, .rc-home > * {margin:0}
+.rc-game :is(.rc-expedition,.rc-home) h1 {font:900 clamp(18px,2.1vw,26px)/1.15 var(--rc-display)}
+.rc-expedition strong,.rc-home strong {color:var(--rounded-ui-cobalt);font-size:14px}
+.rc-game .rc-expedition p {margin:4px 0 0;font-size:clamp(14px,1.6vw,18px)}
+.rc-game .rc-home {
+  inset:calc(var(--rc-safe-top) + 78px) var(--rc-safe-right) var(--rc-safe-bottom) auto;
+  width:min(34%,360px);display:flex;flex-direction:column;gap:10px;overflow:auto;
+}
+.rc-home-tabs,.rc-expedition-options,.rc-expedition-pals {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rc-game .rc-expedition-options button {display:flex;align-items:center;justify-content:flex-start;gap:8px;text-align:left;padding:12px}
+.rc-game .rc-expedition-options svg {flex:none;width:32px;height:32px}
+.rc-game :is(.rc-expedition-pals,.rc-home,.rc-expedition-options) button[aria-pressed=true] {background:var(--rounded-ui-selected);color:var(--rounded-ui-cobalt);outline:2px solid currentColor}
+.rc-game .rc-expedition-pals button {display:flex;align-items:center;gap:8px}
+.rc-expedition-pals img {width:44px;height:44px;object-fit:contain}
+.rc-expedition-options small {display:block;font-size:13px}
+.rc-expedition-pals, .rc-expedition-options {margin:12px 4px}
+.rc-game .rc-expedition-error {top:40%;max-width:230px}
+@media (orientation:portrait), (max-height:480px) {
+  .rc-game .rc-home {inset:auto var(--rc-safe-right) var(--rc-safe-bottom) var(--rc-safe-left);width:auto;max-height:38%;display:grid;
+    grid-template-columns:auto 1fr;grid-template-rows:auto auto minmax(72px,1fr);align-items:center;gap:6px}
+  .rc-game .rc-home p {font-size:13px}
+  .rc-game .rc-home-stock {grid-column:span 2}
+  .rc-game .rc-home-stock button {flex-shrink:0}
+  .rc-game .rc-home-tabs button {padding:6px}
+}
+@media (max-height:480px) and (orientation:landscape) {
+  .rc-game .rc-home {inset:76px var(--rc-safe-right) var(--rc-safe-bottom) auto;width:39%;max-height:none;display:block}
+  .rc-game .rc-home p {display:none}
+  .rc-game .rc-home h1 {margin-bottom:6px}
+}
+@media(max-width:600px) {
+  .rc-game .rc-expedition {max-width:calc(100% - 165px);padding:8px}
+  .rc-game .rc-home {grid-template-columns:1fr;grid-template-rows:auto auto minmax(72px,1fr) auto}
+  .rc-game .rc-home p {display:none}
+  .rc-game .rc-home-stock {grid-column:1;grid-row:3}
+  .rc-expedition-options, .rc-expedition-pals {grid-template-columns:1fr}
+}
+
+.rc-game .rc-home-stock {
+  display:grid;
+  align-content:start;
+  overflow:auto;
+  flex:1;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:minmax(104px,1fr);
+  gap:10px;
+  padding:5px;
+  min-height:0;
+  overscroll-behavior:contain;
+}
+.rc-game .rc-home-stock button {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:2px;
+  padding:4px;
+  font-size:clamp(13px,1.24vw,16px);
+  text-align:center;
+  line-height:1.1;
+  min-width:0;
+}
+.rc-game .rc-home-stock button:disabled {
+  opacity:1;
+  color:var(--rounded-ui-muted);
+  background:var(--rounded-ui-paper);
+}
+.rc-game .rc-home-stock small {
+  font-size:12px;
+  font-weight:800;
+}
+.rc-game .rc-home-stock svg {position:absolute;top:7px;right:7px;width:19px;height:19px}
+.rc-home-stock .rc-item-art {
+  flex:none;
+  width:56px;
+  height:56px;
+  background-image:url('./campaignWardrobe.webp?inline');
+  background-size:500% 300%;
+  background-repeat:no-repeat;
+}
+@media (orientation:portrait) and (min-width:601px) {
+  .rc-game .rc-home {display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto auto auto;gap:7px}
+  .rc-game .rc-home-tabs {grid-column:1 / -1}
+  .rc-game .rc-home-stock {grid-column:1 / -1;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(98px,auto)}
+  .rc-game .rc-home strong {grid-column:1 / -1}
+}
+@media (max-width:600px), (max-height:480px) {
+  .rc-game .rc-home {padding:10px}
+  .rc-game .rc-home-stock {
+    display:flex;
+    gap:10px;
+    overflow:auto;
+    scroll-snap-type:x proximity;
+    min-height:110px;
+  }
+  .rc-game .rc-home-stock button {min-width:119px;scroll-snap-align:center}
+  .rc-home-stock .rc-item-art {width:46px;height:46px}
+}
+@media (orientation:portrait) and (max-width:600px) {
+  .rc-game .rc-home {grid-template-rows:auto auto auto auto;max-height:42%}
+}
+@media (orientation:landscape) and (max-height:480px) {
+  .rc-game .rc-home-stock {margin-top:5px}
+  .rc-game .rc-home-tabs button {min-width:0;font-size:14px}
+  .rc-game .rc-home h1 {font-size:16px}
+  .rc-game .rc-home strong {font-size:12px}
+  .rc-game .rc-home-stock button {min-width:min(107px,calc((100% - 10px)/2))}
+}
+@media (orientation:landscape) and (max-height:360px), (orientation:portrait) and (max-height:620px) {
+  .rc-game .rc-home {padding-block:6px}
+  .rc-game .rc-home strong {line-height:1.16}
+  .rc-game .rc-home h1 {margin-bottom:3px}
+  .rc-game .rc-home-stock {margin-top:3px;min-height:98px}
+  .rc-home-stock .rc-item-art {width:40px;height:40px}
+}
+@media (orientation:portrait) and (max-height:620px) {
+  .rc-game .rc-home {max-height:44%}
+}

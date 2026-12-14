@@ -141,7 +141,7 @@ test('hashed shell chunks use their exact retained bytes when only the Origin re
 });
 
 test("loaded rounded GLB bytes under Vite's hashed asset root survive an offline scene reload", async () => {
-  const modelPaths = ['characters/bouncy.glb', 'forest/tree.glb', 'forest/rock.glb', 'forest/mushrooms.glb',
+  const modelPaths = ['characters/bouncy.glb', 'forest/tree.glb', 'forest/rock.glb', 'forest/mushrooms.glb', 'forest/cottage.glb',
     'characters/woolly.glb', 'characters/splashy.glb', 'characters/clucky.glb'];
   const cast = JSON.parse(readFileSync(new URL('../../demos/sound-seekers/assets/pals/manifest.json', import.meta.url)));
   for (const id of Object.keys(cast.models)) modelPaths.push('pals/'+id+'.glb');
@@ -221,6 +221,32 @@ test("a same-origin recovery action can activate a corrected waiting worker", as
   await harness.message({ type: "LP_ACTIVATE_UPDATE" });
 
   assert.equal(harness.skipWaitingCalls, 1);
+});
+
+test("the worker can warm and replay only the approved landscape files, including the three new Blender kits", async () => {
+  const models = new Map(Object.values(CAMPAIGN_VISTAS).flat().map(path => [
+    path, readFileSync(new URL('../../public'+path, import.meta.url))
+  ]));
+  let online = true;
+  const harness = createWorkerHarness({ networkResponse: request => {
+    if (!online) throw new Error("offline");
+    const data = models.get(new URL(request.url).pathname);
+    assert.ok(data);
+    return new Response(data, { headers: { "Content-Type":"model/gltf-binary" } });
+  } });
+  const kit = CAMPAIGN_VISTAS.meadow[2];
+  await harness.message({
+    type: "LP_WARM_QUEST_ASSETS", requestId: "vista-check",
+    urls: [...models.keys(), kit+".backup", kit+"/extra", "https://elsewhere.example"+kit]
+  });
+  assert.equal(harness.messages[0].requested, models.size);
+  assert.equal(harness.messages[0].completed, models.size);
+  assert.equal(harness.cacheWrites.length, models.size);
+  online = false;
+  for (const [path, bytes] of models) {
+    const response = await harness.fetch(new Request("https://literacy.guide"+path));
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes);
+  }
 });
 
 test("the offline worker warms canonical book-character art without accepting generic game assets", async () => {
