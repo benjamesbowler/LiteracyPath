@@ -1,5 +1,13 @@
 # Letter Leap authored platforming implementation
 
+## Canopy garden, 14 December 2026
+
+A bud marks a canopy pickup. Taking its coin opens the flower and attracts
+a butterfly. Both contact and drawing follow the moving shelf. Saved coins
+restore the garden. The landing guide accounts for the lift's predicted
+height. The prompt counts the current letter and word without revealing
+the answer.
+
 ## Running animation
 
 The grounded run uses both extended strides with a passing pose between them.

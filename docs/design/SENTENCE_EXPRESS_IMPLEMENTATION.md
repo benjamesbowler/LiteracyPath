@@ -90,3 +90,7 @@ hosted-save or human-listening evidence. Required application regression, layout
 committed build, scoped push, READY deployment and matching live assets
 passed as separate release steps. The manifest records local native acceptance while keeping
 human approval and physical-device observation unknown.
+
+### Platform clearance
+
+The conductor stands beside the assembled train when there is room and moves up to the platform when the train fills its row. Drawbars connect the carriages. The word plaques and scenery leave the original coupling targets, repeated-word identities and dispatch action intact. See `sentenceExpressRailGeometry.js` and `tests/unit/arcadeWorldContact.test.js`.

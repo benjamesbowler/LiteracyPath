@@ -577,3 +577,9 @@ receipt is a distinct observation. Parent integration must apply the canonical
 world name to the shared Racer completion kicker, which currently retains
 the older Orchard Loop journey label in Dino and Moonwood. No child physics,
 learning or progress change is needed for that copy correction.
+
+### Optional routes and track landmarks
+
+Sound Racer places distinct groves and lighting around the three regions. A driver can thread the hoops on a bend. The hoops use kart position and never choose a sound, change a reading result or excuse a missed gate.
+
+Spell & Skate places three stars in the entry plaza. Rolling over one manually paints a gold tick. The route changes with the journey and reverses on the way home. It leaves spelling, trick credit and score unchanged.

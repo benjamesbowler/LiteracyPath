@@ -114,7 +114,9 @@ test('failed action sheet keeps independent original performer and retry retains
 
 test('failed venue and kit keep the lower-resolution original music world and recover together', async ({ page }) => {
   test.setTimeout(60000);
-  const failedVenue = '**/dino-keyboard-venue-v1.webp', failedKit = '**/dino-instrument-kit-v1.webp';
+  // The service shell versions these two art URLs with a query string.
+  const failedVenue = url => url.pathname.endsWith('/dino-keyboard-venue-v1.webp');
+  const failedKit = url => url.pathname.endsWith('/dino-instrument-kit-v1.webp');
   await page.route(failedVenue, route => route.abort()); await page.route(failedKit, route => route.abort());
   await openRound(page, 8, 'easy', false);
   await page.waitForFunction(() => window.__arcadePreviewSnapshot?.()?.performance?.sceneFallback?.venue === 'delivered'

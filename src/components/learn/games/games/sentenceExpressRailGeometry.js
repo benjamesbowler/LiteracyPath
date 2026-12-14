@@ -22,6 +22,15 @@ export function sentenceExpressStockGeometry(viewport, kind, stage) {
     }, representation: 'retained-rolling-stock-source-pixels' };
 }
 
+// Leave room for the caboose. A long train needs the platform above the rail.
+export function conductorPlatform(width,railY,height,first,last) {
+  const gutter=height*.52+5;
+  if(last+gutter<=width-gutter)return {x:last+gutter,y:railY,height,mirror:true};
+  if(first>=2*gutter)return {x:first-gutter,y:railY,height,mirror:false};
+  const small=Math.min(height*.72,Math.max(42,railY*.36));
+  return {x:Math.min(width-small*.55,width*.82),y:Math.max(small,railY-height*.78),height:small,mirror:true};
+}
+
 // Coupling ownership follows the last physically filled wagon. No model,
 // answer label or selected word enters this query. An unloaded/ghost stock
 // cannot establish a delivered source contact.
@@ -32,10 +41,13 @@ export function measureSentenceExpressRail(stage) {
   const last = filled.at(-1), stock = last?.querySelector('.sx-stock.is-ready');
   const kind = last?.classList.contains('sx-kind-engine') ? 'engine' : 'wagon';
   const contact = stock ? sentenceExpressStockGeometry(stock.getBoundingClientRect(), kind, bounds) : null;
+  const front=stage.querySelector('.sx-train > .sx-kind-engine')?.getBoundingClientRect();
+  const tail=stage.querySelector('.sx-train > .sx-kind-caboose')?.getBoundingClientRect();
   const rail = stage.querySelector('.sx-trackbed')?.getBoundingClientRect();
   return {
     width: bounds.width, height: bounds.height,
     railY: contact?.sole.y ?? (rail ? rail.top - bounds.top : bounds.height * .46),
+    front:front?front.left-bounds.left:0,tail:tail?tail.right-bounds.left:bounds.width,
     contact, filledCarriages: filled.length,
     sourceContactDelivery: contact ? 'delivered' : stock ? 'unregistered-kind' : 'unavailable',
     visible: contact ? contact.rightCoupler.x >= 0 && contact.rightCoupler.x <= bounds.width : false

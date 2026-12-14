@@ -9,7 +9,7 @@ import { createSentenceGroveCanvasSurface } from './starGalleryCanvasSurface.js'
 import { createGardenWorld } from '../shared/arcadeGardenWorlds.js';
 import { arcadeSurfaceTexture, createGrovePaths } from '../shared/arcadeWorldSurfaces.js';
 import { createBlenderLandmarks } from '../shared/arcadeBlenderLandmarks.js';
-import { groveVehicleYaw, nearestCuttableTree } from "./sentenceGroveContact.js";
+import { groveVehicleYaw, nearestCuttableTree, moveGroveRover } from "./sentenceGroveContact.js";
 import "../shared/arcadeMissionHud.css";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -877,6 +877,19 @@ function makeVehicle(theme, world) {
   return group;
 }
 
+function groveGroundContact() {
+  const c=document.createElement('canvas');c.width=c.height=128;
+  const ctx=c.getContext('2d');
+  const grad=ctx.createRadialGradient(64,64,0,64,64,64);
+  grad.addColorStop(0,'#151021b8');grad.addColorStop(.48,'#15102188');grad.addColorStop(1,'#15102100');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,128,128);
+  const mat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,toneMapped:false});
+  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(5,6.1),mat);
+  mesh.rotation.x=-Math.PI/2;
+  mesh.renderOrder=1;
+  return mesh;
+}
+
 function makeToken(label, isCorrect, answer, theme, position) {
   const group = new THREE.Group();
   const labelString = String(label);
@@ -1375,6 +1388,7 @@ function createStarGalleryEngine(mount, options) {
     state.sceneryActors = [];
     state.tokens = [];
     state.hazards = [];
+    state.roverShade = null;
     state.trailRoot = null;
     state.trailParticles = [];
     state.trailCursor = 0;
@@ -1465,7 +1479,8 @@ function createStarGalleryEngine(mount, options) {
     if (startCamp.userData.actor) state.sceneryActors.push(startCamp.userData.actor);
 
     state.vehicle = makeVehicle(theme, world);
-    worldRoot.add(state.vehicle);
+    state.roverShade=groveGroundContact();
+    worldRoot.add(state.vehicle,state.roverShade);
     // The drawn recovery rover has its own real cushion. Attach there first;
     // a decoded retained rover later replaces this registration through the
     // existing onReady callback without changing the physical controller.
@@ -1517,6 +1532,11 @@ function createStarGalleryEngine(mount, options) {
       const position = positions[index];
       const token = makeToken(String(entry.choice), entry.isCorrect, String(entry.choice), theme, position);
       token.choice = entry.choice;
+      token.reachRing=new THREE.Mesh(new THREE.RingGeometry(1.84,1.97,44),new THREE.MeshBasicMaterial({color:'#ffe787',transparent:true,opacity:.95,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));
+      token.reachRing.rotation.x=-Math.PI/2;
+      token.reachRing.position.y=.12;
+      token.reachRing.visible=false;token.reachRing.renderOrder=2;
+      token.group.add(token.reachRing);
       state.tokenRoot.add(token.group);
       gardenWorld?.attachTree(token);
       authoredWorld?.attachTree(token);
@@ -1776,8 +1796,7 @@ function createStarGalleryEngine(mount, options) {
     state.player.speed = clamp(state.player.speed, -maxSpeed * 0.42, maxSpeed);
     const turnPower = settings.turn * (0.28 + Math.min(1, Math.abs(state.player.speed) / Math.max(1, settings.maxSpeed)) * 0.92);
     state.player.yaw += steerInput * turnPower * dt * (state.player.speed >= 0 ? 1 : -1);
-    state.player.x += Math.sin(state.player.yaw) * state.player.speed * dt;
-    state.player.z += Math.cos(state.player.yaw) * state.player.speed * dt;
+    moveGroveRover(state.player,state.tokens,dt);
     gardenWorld?.resolvePosition(state.player);
     const clamped = clampPointToBounds(state.player, state.mapBounds, 3.4);
     const clampedX = clamped.x;
@@ -1797,6 +1816,10 @@ function createStarGalleryEngine(mount, options) {
     const roll = -visualSteer * 0.22 * speedNorm;
     const pitch = -Math.sign(visualPlayer.speed) * speedNorm * 0.035;
     state.vehicle.position.set(visualPlayer.x, 0.04 + bounce, visualPlayer.z);
+    if(state.roverShade){
+      state.roverShade.position.set(visualPlayer.x,.075,visualPlayer.z);
+      state.roverShade.rotation.z=visualPlayer.yaw;
+    }
     state.vehicle.rotation.set(pitch, groveVehicleYaw(visualPlayer.yaw), roll, "YXZ");
     for (const wheel of state.vehicle.userData.wheels || []) {
       wheel.rotation.x += visualPlayer.speed * dt * 2.2;
@@ -1911,7 +1934,9 @@ function createStarGalleryEngine(mount, options) {
     }
     // Cutting is always deliberate: Space/Enter/E, or the on-screen CUT button
     // (see tryCutNearestTree) — never a proximity accident.
-    state.nearTreeLabel = state.gateLocked ? "" : (nearestCuttableTree(state.player, state.tokens)?.label || "");
+    const inReach=state.gateLocked?null:nearestCuttableTree(state.player,state.tokens);
+    for(const token of state.tokens)token.reachRing.visible=token===inReach;
+    state.nearTreeLabel = inReach?.label || "";
   }
 
   function updateHazards(dt) {

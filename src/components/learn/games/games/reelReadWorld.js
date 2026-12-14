@@ -1,3 +1,4 @@
+import {paintReelWater,drawLineTension,reelLineControl} from './reelReadWater.js';
 import { arcadePixelRatio } from '../shared/arcadeRenderBudget.js';
 import { createRegisteredPalArtBank, drawRegisteredPalFrame } from '../shared/registeredPalArt.js';
 import { REEL_READ_ART } from './reelReadArtData.js';
@@ -116,6 +117,7 @@ export function createReelReadWorld(canvas, { difficulty, onDelivery = () => {} 
     water.addColorStop(1, ['#095557a8','#663256a8','#174d79a8'][ground]);
     ctx.fillStyle = water; ctx.fillRect(0, layout.waterTop, width, height-layout.waterTop);
     ctx.save();
+    paintReelWater(ctx,view,state,world,reducedMotion);
     ctx.translate(width*[.73,.55,.83][ground],layout.waterTop+48);ctx.scale(1,.32);
     ctx.strokeStyle='#cefafbb3';ctx.lineWidth=3;
     for (let j=0;j<3;j++) {
@@ -165,13 +167,14 @@ export function createReelReadWorld(canvas, { difficulty, onDelivery = () => {} 
       drawFish(kit, fish, layout, fish.slot);
     if (state.celebrating) drawCompoundScene(ctx,state.level.target,width,layout.waterTop,reducedMotion?1:Math.min(1,state.elapsed-state.celebrationAt));
     if (state.hook && rod) {
-      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(rod.tip.x,rod.tip.y);
-      ctx.quadraticCurveTo((rod.tip.x+state.hook.x)/2+(state.fight?.sway||0)*8,
-        (rod.tip.y+state.hook.y)/2 + Math.min(29, Math.abs(rod.tip.y-state.hook.y)*.28)*(1-Math.min(1,state.fight?.tension||0)), state.hook.x,state.hook.y); ctx.stroke();
+      ctx.strokeStyle = state.fight?.tension>.76?'#ffbf72':'#ffffff'; ctx.lineWidth = state.fight ? 3 : 2.2; ctx.beginPath(); ctx.moveTo(rod.tip.x,rod.tip.y);
+      const control=reelLineControl(state.hook,rod.tip,state.fight);
+      ctx.quadraticCurveTo(control.x,control.y,state.hook.x,state.hook.y); ctx.stroke();
       if (kit) part(kit,'hook',{x:state.hook.x-7,y:state.hook.y-12,width:14,height:24});
       if (state.fight) {
         const caught = state.fish.find(f=>f.id===state.fight.fishId);
         if (caught) drawFish(kit,{...caught,labelX:state.hook.x,labelY:state.hook.y-layout.fishBodyOffset},layout,caught.slot);
+        drawLineTension(ctx,state.hook,state.fight,reducedMotion,layout);
       }
     }
     scene = { world,character,frameAt:at,layout,boat: hull,boatRoute:view.route,actor:{frame:view.actorReady?view.frame:0,requestedFrame:view.frame,placement,bounds:view.bodyBounds,source:pose.source,sockets:pose.sockets,delivered:actorDelivered},

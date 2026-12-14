@@ -1,5 +1,12 @@
 # Word Climb production upgrade
 
+## Lantern trail, 14 December 2026
+
+The lanterns mark existing lights along the climb. Taking a light reveals
+a gold arrow on the safer side of its branch. Three lamps show progress
+along the chosen bough. These hints use the physical obstacle positions
+and stay independent of which words match the sound.
+
 Status, 5 October 2026: published in `88d76ce58c640f056b448ed781de2044260068bb`, automatic production deployment READY on `literacy.guide`. All98 linked programs,9 new artworks and3 decoded canonical recovery GLBs match. The three full paced routes, affected legacy/save/art recovery, separate ordinary-clock samples and five parent native integration bodies pass. All4,764 application tests, full lint, exact committed build and138 device/child/media checks pass. Earlier short-route evidence and original failed checks retain their original identities. Human listening, physical-device and classroom observations remain unknown.
 
 The child climbs a real tree, steers around branches, then jumps onto the printed word whose initial phoneme matches the current sound. Six, eight or ten correct solid landings reach the summit. Branch recovery, missed jumps and optional lights are motor or exploration events; they do not award or remove reading credit.

@@ -168,3 +168,7 @@ screens, device layouts and live Canvas recovery. Shared release checks belong
 to the parent integration. Browser emulation does not establish physical iPad,
 classroom, listening or hosted-progress acceptance; timing gathered under
 parallel local test load is not used to claim a performance improvement.
+
+## Local gameplay update, 14 December 2026
+
+Barrels enter at the actual ledge edge, roll at 2.2 world units per second and fall continuously to the next ledge. A barrel in flight cannot take a life or be redirected until it lands. Opening Reach still rests the hazards. The rescue line, counterweight, pulley and window lights follow accepted progress. Wrong impacts now have a bounded recoil. Barrel and rig animation add no saved state or learning evidence.

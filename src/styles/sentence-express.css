@@ -886,3 +886,41 @@ button.sx-carbox:active { transform: translateY(2px); }
 .lg-game-player[data-authored-art] .lg-physical-tools button.sx-timetable { grid-column:1/-1;width:100%;min-height:56px;font-size:15px; }
 .lg-game-player[data-authored-art] .lg-physical-tools button.sx-timetable[aria-pressed=true] { background:#e1efff; }
 @container (max-width:680px) { .sx-meaning-picture {display:none} }
+
+/* Drawbars only span physically coupled stock. Empty slots keep a gap. */
+.sx-train > .sx-carbox:not(.sx-ghostbox) + .sx-carbox:not(.sx-ghostbox)::before {
+  content:''; position:absolute; top:calc(72% - 4px); left:calc(-8px - 12%);
+  width:calc(8px + 23%); height:8px; z-index:0; pointer-events:none;
+  background:linear-gradient(90deg,transparent 39%,#674021 39% 43%,#ffce71 43% 57%,#674021 57% 61%,transparent 61%),
+    linear-gradient(#292f33 15%,#bfcacc 15% 33%,#657276 33% 67%,#233039 67%);
+  border-radius:3px; box-shadow:0 2px 2px #13252a68;
+}
+.sx-train > .sx-carbox:not(.sx-ghostbox) + .sx-kind-caboose:not(.sx-ghostbox)::before {width:calc(8px + 25%);}
+.sx-train > .sx-carbox:not(.sx-ghostbox)::after {
+  content:''; position:absolute; width:8px; height:8px; top:32%; right:14%;
+  border:2px solid #462920; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle at 35% 32%,white,#ffe99b 36%,#d87b16 72%);
+  box-shadow:0 0 7px 2px #ffdf788a;
+}
+.sx-train > .sx-carbox.sx-lit::after { background:white; box-shadow:0 0 12px 6px #ffe174; }
+.sx-train > .sx-carbox:not(.sx-ghostbox):not(.sx-kind-engine) .sx-carword {
+  top:38%; left:15%; right:15%; line-height:1.14; color:#142d35; background:#fff7db;
+  border:1px solid #6b4a2d; border-radius:5px; box-shadow:0 2px #44241177; padding:2px 0;
+  font-size:clamp(18px,2.3cqw,24px); text-shadow:none;
+}
+.sx-train > .sx-carbox.sx-lit:not(.sx-ghostbox) .sx-carword {
+  color:#17293a; background:#fff4a6; outline:3px solid #cc871f;
+}
+.sx-stage .sx-train .sx-ghostbox:not(.sx-nextslot) {opacity:.82}
+.sx-stage .sx-train .sx-ghostbox svg :is(rect,circle) {stroke:#31475e;fill:#ecf7f8aa}
+.sx-stage .sx-train .sx-nextslot svg :is(rect,circle) {stroke:#83511b;fill:#ffefb2e0}
+.sx-stage .sx-trackbed {
+  background:linear-gradient(#edebd6,#a09c89 12%,#4c4942 16%,transparent 17%),
+    repeating-linear-gradient(96deg,#603e24 0 3px,#997154 4px 24px,#65442c 25px 31px,#362b25 32px 35px,#867362 36px 60px);
+  border-top:3px solid #3d3535;
+}
+.sx-stage .sx-stock.is-ready img {filter:contrast(1.12) saturate(1.25)}
+@container (max-height: 520px) {
+  .sx-train > .sx-carbox:not(.sx-ghostbox):not(.sx-kind-engine) .sx-carword {top:34%;font-size:18px}
+  .sx-train > .sx-carbox:not(.sx-ghostbox)::after {height:5px;width:5px;top:25%;right:11%}
+}

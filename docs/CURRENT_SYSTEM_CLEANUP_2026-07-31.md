@@ -1996,3 +1996,7 @@ exports and title snapshots are recoverable from Git. The separate Woodland
 chapter shares Bouncy and retains its own progression. Landscape GLBs belong
 to the campaign bank. The shared 3D library manifest and its models are unchanged.
 The [release Bible](SOUND_SEEKERS_RELEASE_BIBLE.md) describes receipt ownership.
+
+## Arcade play and contact, 14 December 2026
+
+The Mission guide uses a separate three-step illustration in place of the previous static steps. The existing 16 games still own the prompts, awards and saved journeys. Runtime drawing uses the existing registered artwork. No change to public media or saved data was needed. Keep comparison captures and gate results in the ignored Arcade worktree evidence directory. Superseded test traces and interrupted staging output are disposable once the replacement passes.

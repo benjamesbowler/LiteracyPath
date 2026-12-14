@@ -1,5 +1,14 @@
 # Rocket Run
 
+## Outward and return flights, 14 December 2026
+
+A unique landmark identifies each of the six routes. Returning crews fly
+the ports in reverse order, with the two outside lanes mirrored. Fuel
+pickups bring a small escort into formation. The docking screen names the
+repaired wing and the next stop. All three lanes, word choices and scoring
+still share one flight simulation. The station layer now uses the same iPad
+drawing buffer limit as the flight.
+
 ## Current game
 
 The product owner's 9 October 2026 direction restores the original three-lane

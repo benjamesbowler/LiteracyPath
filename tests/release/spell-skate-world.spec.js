@@ -2,6 +2,8 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import { measureSkateTravel } from '../../src/components/learn/games/games/spellSkatePark.js';
 import { grammarGrindLadder } from '../../src/utils/grammarGrindLevels.js';
+// Run the real WebGL backend on macOS, as in the Sound Seekers suites.
+if (process.platform === 'darwin') test.use({ channel: 'chromium' });
 test.use({
   screenshot: 'only-on-failure',
   trace: 'off'

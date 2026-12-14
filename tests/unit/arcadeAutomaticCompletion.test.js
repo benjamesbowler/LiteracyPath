@@ -40,7 +40,7 @@ test('Sound Beat finishes on the final authored sound, ignores further taps and 
     const stopMusic=()=>{},showAssembly=()=>{},buildPanel={querySelector:()=>null};
     const rhythmClock={now:()=>now},soundBeatMercyPolicy=()=>({windowScale:1}),ensureMusic=()=>{},beatLanePoint=()=>({x:0,y:0}),w=100,h=100,config={accent:'gold',accent2:'green'},sfx=()=>{},playTapSound=()=>{},speakActiveNote=arg=>{if(arg?.blendAction)blends++},missCurrent=()=>{throw Error('unexpected miss')};
     const cueQueue={queued:()=>false,cancel:()=>{},pump:()=>{}},replayButton={},recovery={},artRetry={},saveRetry={},musicalWorld=null,persist=()=>{},deliveryAtResponse=()=> 'pending',currentDeliveryReceipt=()=>null,markSupported=reason=>{if(!state.supportReasons.includes(reason))state.supportReasons.push(reason)};
-    const canvas={dataset:{}},soundAllowed=()=>false,musicAllowed=()=>false,reduceMotion=true,draw=()=>{},options={};
+    const canvas={dataset:{}},soundAllowed=()=>false,musicAllowed=()=>false,motion={matches:true},draw=()=>{},options={};
     let voiceController=null,voiceUntil=0,pendingNoteCue=false,voicePending=false,voiceEndedAt=-Infinity;
     const nextTask=()=>{state.currentTask=null;state.ended=true;},finishTask=points=>{state.correct++;state.score+=points;nextTask()};
     now=1;tapBeat(0);now=2;tapBeat(1);

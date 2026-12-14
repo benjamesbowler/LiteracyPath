@@ -20,11 +20,12 @@
 .sk-stage .soundkeys-token-row span[data-model="true"] { color:#18263e; background:#ffe299; border:2px dashed #80502b; }
 .sk-stage .sk-settings { max-height:calc(100% - 85px); overflow-y:auto; overscroll-behavior:contain; }
 .sk-stage .sk-settings button { min-height:56px; }
-.sk-stage .soundkeys-keyboard button.is-down { translate:0 4px; }
+/* Keep native hit boxes and cached bar positions fixed while pressed. */
+.sk-stage .soundkeys-keyboard button.is-down :is(span, small) { translate:0 3px; }
 @container (max-height:460px) {
   .sk-stage .sk-settings { top:4px; bottom:auto; max-height:calc(100% - 8px); }
 }
-@media (prefers-reduced-motion:reduce) { .sk-stage .soundkeys-keyboard button.is-down { translate:none; } }
+@media (prefers-reduced-motion:reduce) { .sk-stage .soundkeys-keyboard button.is-down :is(span, small) { translate:none; } }
 .soundkeys-token-row .is-next{border:2px solid #2461db}
 /* Give the hint the band-name slot. Adding a row hides it under the
    controls on short landscape displays. */
@@ -34,7 +35,12 @@
 .sk-stage .soundkeys-keyboard button{height:72px;border:2px solid #2461db;border-radius:10px 10px 16px 16px;background:transparent;box-shadow:0 4px 0 #17366f44;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 4px 4px;font-size:28px;line-height:29px;user-select:none;-webkit-user-select:none}
 .soundkeys-keyboard button span{background:#fffffff2;border-radius:6px;min-width:34px;padding:0 4px}
 .soundkeys-keyboard button small{font-size:13px;line-height:15px;font-weight:700;color:#172b4d;background:#ffffffed;border-radius:4px;padding:0 4px}
-.sk-stage .soundkeys-keyboard button.is-down{border-color:#174caf;box-shadow:0 1px 0 #17366f44}
+.sk-stage .soundkeys-keyboard button.is-down{border-color:#154493;box-shadow:inset 0 3px 5px #08173170,0 0 0 3px #fff5b2}
+.sk-stage .soundkeys-keyboard button:focus-visible { outline: 3px solid #fff; outline-offset: 0; box-shadow:0 0 0 5px #174caf; }
+@media (prefers-reduced-motion:no-preference) {
+  .sk-stage .soundkeys-token-row span.is-filled { animation:sk-resonate .26s ease-out; }
+}
+@keyframes sk-resonate { 30% { transform:translateY(-3px) scale(1.06); } }
 .sk-stage .soundkeys-keyboard button.is-down span{background:#2461db;color:#fff}
 .sk-actions{position:absolute;z-index:3;bottom:8px;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,72px);gap:8px}
 .sk-actions button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;height:72px;padding:2px;font-size:13px;line-height:18px;box-shadow:0 3px 0 #172b4d18}

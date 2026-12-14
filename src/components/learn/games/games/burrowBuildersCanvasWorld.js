@@ -12,6 +12,7 @@ import { drawPhysicalPalArt, physicalPalCanvasFrame, preloadPhysicalPalArt, phys
 // the existing controller. Tight cached object layers keep large sculptures
 // cheap while still allowing the moving guide to pass behind their real walls.
 export const BURROW_CAMERA_BEARING = Math.atan2(11, 12);
+import {drawRiver,riverLayout} from './burrowRiver.js';
 export function burrowCameraTargetY(width, height, reading, freeBuilding = false) {
   if (!reading && height < 460 && width >= 360) return freeBuilding ? .8 : 3.45;
   return width < 500 ? 1.4 : -.4;
@@ -125,6 +126,7 @@ export function createBurrowCanvasWorld(mount, { state, api, diagnostics, reduce
   diagnostics.current = { frames: 0, drawCalls: 0, frameMs: [], renderMs: [], steadyFrameMs: [], steadyRenderMs: [], quality: '2d', renderer: 'canvas', pixelRatio: 1,
     software: Boolean(old.software), transition: old.transition || { reason: 'graphics-unavailable' }, priorGl: { frames: old.frames, drawCalls: old.drawCalls, textures: old.textures, quality: old.quality } };
   const resize = () => { renderGate.invalidate(); width = Math.max(1, mount.clientWidth); height = Math.max(1, mount.clientHeight); rasterRatio = diagnostics.current.software && width > 650 ? .8 : 1; canvas.width = behind.width = front.width = Math.ceil(width * rasterRatio); canvas.height = behind.height = front.height = Math.ceil(height * rasterRatio); for (const context of [ctx, behindContext, frontContext]) context.setTransform(rasterRatio, 0, 0, rasterRatio, 0, 0); diagnostics.current.pixelRatio = rasterRatio; lastKey = ''; composedSplit = composedRevision = -1; };
+  let riverPlan=null;
   let mill=null, lastShade='';
   const cache = (id, draw, bounds) => { if (!sprites.has(id)) sprites.set(id, cachedLayer(width, height, draw, bounds)); return sprites.get(id); };
   const add = (id, x, z, draw, bounds, used) => { const sprite = cache(id, draw, bounds); used.add(id); ((id.includes(':place:') || id.includes(':letters:')) ? overlays : objects).push({ depth: p.depth(x, z), tree:id.includes(':tree:'), sprite }); };
@@ -137,6 +139,7 @@ export function createBurrowCanvasWorld(mount, { state, api, diagnostics, reduce
     mill=millState(world);
     const terrain = [];
     for (let z = 0; z < 11; z++) for (let x = 0; x < 11; x++) { const tile = effectiveBurrowTerrain(world, x, z); if (tile) terrain.push({ x, z, ...tile }); }
+    riverPlan=riverLayout(terrain.filter(tile=>tile.water));
     terrain.sort((a, b) => p.depth(a.x, a.z) - p.depth(b.x, b.z));
     background?.canvas && (background.canvas.width = background.canvas.height = 0);
     background = cachedLayer(width, height, draw => {
@@ -281,6 +284,7 @@ export function createBurrowCanvasWorld(mount, { state, api, diagnostics, reduce
     ctx.clearRect(0, 0, width, height); ctx.drawImage(background.canvas, background.x, background.y);
     if (!api.current?.isPaused?.() && oldTime) heldVisualTime += Math.min(.1,(time-oldTime)/1000);
     const at = reducedMotion ? 0 : heldVisualTime, moving = !api.current?.isPaused?.() && api.current?.moving?.(), heightY = walkingHeight(world, Math.round(world.player.x), Math.round(world.player.z)) ?? 0;
+    drawRiver(ctx,p,riverPlan,at);
     const actor = p.project(world.player.x - 5, heightY + .12, world.player.z - 5), actorDepth = p.depth(world.player.x - 5, world.player.z - 5), palScale = width < 500 && height >= 460 ? 1.5 : 1.12, size = 2.2 * p.scale * palScale;
     const relative = (api.current?.facing?.() || 0) - p.angle, direction = Math.abs(Math.sin(relative)) > Math.abs(Math.cos(relative)) ? Math.sin(relative) > 0 ? 'right' : 'left' : Math.cos(relative) > 0 ? 'front' : 'back', action = current.phase === 'celebrating' ? 'celebrate' : 'carry';
     let delivered = false;

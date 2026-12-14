@@ -100,7 +100,8 @@ test("Sound Racer retains its one-shot, cleanup, cache, static-overlay, and redu
   assert.match(racer, /textureCanvasCache\.get\(resolvedKey\)/);
   assert.match(racer, /for\(const canvas of textureCanvasCache\.values\(\)\)canvas\.width=canvas\.height=1/);
   assert.match(racer, /textureCanvasCache\.clear\(\)/);
-  assert.match(racer, /if \(!pausedFrameRendered\)/);
+  assert.match(racer, /if \(!pausedFrameRendered && !document\.hidden\)/);
+  assert.match(racer, /renderFrame: \(\) => \{ if\(!paused && !document\.hidden\)renderPresentation\(0\); \}/);
   assert.match(racer, /const ambientMotionScale = reduceMotion \? 0\.2 : 1/);
   assert.match(racer, /getLedaInstructionAudioPath\("Great job"\)/);
   assert.doesNotMatch(racer, />S<\/span>[\s\S]*>sun<\/span>/);

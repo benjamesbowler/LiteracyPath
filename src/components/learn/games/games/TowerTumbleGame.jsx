@@ -1,4 +1,5 @@
 import ActionTools from './ActionTools.jsx';
+import {launchBarrel, rollBarrel} from './towerTumbleBarrels.js';
 import { createTowerTumbleRenderMotion, towerCargoProgress } from './towerTumbleRenderMotion.js';
 import { physicalPalArtDelivery } from '../shared/physicalPalArt.js';
 import { createArcadeRenderGate } from '../shared/arcadeFramePolicy.js';
@@ -124,7 +125,7 @@ export default function TowerTumbleGame({ gameToolsHost,difficulty='easy',sessio
         }else{effect(playSoftBuzz);state.mistakes++;shaken=nearby.index;struck=-1;state.supportReasons=[...new Set([...state.supportReasons,'contrast-after-wrong-response'])];state.feedback=`${nearby.chunk} does not fit here. ${sound && state.delivery==='delivered'?'Listen again.':pictureDelivery.current==='unavailable'?'Use the clue.':'Name the picture.'}`;}
         persist();publish();if(!result.correct&&sound)void replay({retry:true});
       }else{
-        const barrel=barrels.find(item=>Math.abs(item.x-state.actor.x)<1.8&&Math.abs(item.y-state.actor.y)<.9);
+        const barrel=barrels.find(item=>!item.fall&&Math.abs(item.x-state.actor.x)<1.8&&Math.abs(item.y-state.actor.y)<.9);
         if(barrel){effect(playPopSound);barrel.dir*=-1;barrel.x+=barrel.dir*.8;state.feedback='Barrel turned! Keep climbing.';publish();}
         else{effect(playWhoosh);motor('emptySwings');state.feedback='Move beside a brick, then smash.';publish();}
       }
@@ -149,7 +150,7 @@ export default function TowerTumbleGame({ gameToolsHost,difficulty='easy',sessio
       pictureDelivery.current='pending';setPictureFailed(false);world?.rebuild?.(round(),geometry,state);persist(true);publish();void replay();
     };
     const pauseUpdate=()=>{renderMotion.reset();enginePaused=playerPaused||hidden;input.clear();movement.clear();pendingInputAt=null;nudgeAt=0;autoRoute=null;simulationRemainder=0;motorVelocity=0;last=performance.now();setPaused(enginePaused);if(enginePaused){voice.pause();cancelGameSfx();persist();}else{voice.resume();const playArea=field.current?.closest('.lg-game-player-main')||field.current;if(!playArea?.contains(document.activeElement))field.current?.focus({preventScroll:true});}};
-    const snapshot=()=>({game:'tower-tumble',world:theme.id,hero:theme.hero,index:state.index,unitIndex:state.unitIndex,phase:state.phase,position:{x:state.actor.x,y:state.actor.y},choices:[...round().choices],bricks:round().bricks.map(b=>({...b})),geometry:structuredClone(geometry),scenery:{openedShortcuts:[...state.broken],collected:[...state.collected]},paused:enginePaused,score:state.score,mistakes:state.mistakes,delivery:state.delivery,hintUsed:state.hintUsed,supportReasons:[...state.supportReasons],evidence:structuredClone(state.evidence),elapsed,rescueTime,renderer:renderMode,lives:state.lives,immunity:state.immunity,barrels:barrels.map(b=>({...b})),hazardsResting:state.access&&!autoRoute,assist:state.assist,access:state.access,animation:{liftProgress:towerCargoProgress(state,round().chunks.length,impactAge,rescueTime,reduced),strikeSecondsRemaining:smash,impactAge,struckBrick:round().bricks[struck]?.id||null},simulation:{kind:'fixed-step',stepSeconds:SIMULATION_STEP,remainderSeconds:simulationRemainder},
+    const snapshot=()=>({game:'tower-tumble',world:theme.id,hero:theme.hero,index:state.index,unitIndex:state.unitIndex,phase:state.phase,position:{x:state.actor.x,y:state.actor.y},choices:[...round().choices],bricks:round().bricks.map(b=>({...b})),geometry:structuredClone(geometry),scenery:{openedShortcuts:[...state.broken],collected:[...state.collected]},paused:enginePaused,score:state.score,mistakes:state.mistakes,delivery:state.delivery,hintUsed:state.hintUsed,supportReasons:[...state.supportReasons],evidence:structuredClone(state.evidence),elapsed,rescueTime,renderer:renderMode,lives:state.lives,immunity:state.immunity,barrels:structuredClone(barrels),hazardsResting:state.access&&!autoRoute,assist:state.assist,access:state.access,animation:{liftProgress:towerCargoProgress(state,round().chunks.length,impactAge,rescueTime,reduced),strikeSecondsRemaining:smash,impactAge,struckBrick:round().bricks[struck]?.id||null},simulation:{kind:'fixed-step',stepSeconds:SIMULATION_STEP,remainderSeconds:simulationRemainder},
       motion:{grounded:state.actor.grounded,verticalVelocity:state.actor.vy,...movement.inspect()},
       performance:{...metrics,qualityChanges:[...metrics.qualityChanges],frameWindows:[...metrics.frameWindows],steadyState:steadyProfile(),averageFrameMs:metrics.frames?metrics.frameMsTotal/metrics.frames:null,averageInputMs:metrics.inputSamples?metrics.inputMsTotal/metrics.inputSamples:null,current:world?.profile?.()||null}});
     const api={pause(){playerPaused=true;pauseUpdate();},resume(){playerPaused=false;pauseUpdate();},markSupported,
@@ -256,8 +257,9 @@ export default function TowerTumbleGame({ gameToolsHost,difficulty='easy',sessio
           }}
           if(state.actor.fell){motor('falls');state.feedback='Safe landing. Your sounds are still saved.';publish();}
           const hazardsResting=state.access&&!autoRoute;if(hazardsResting)lastBarrel=elapsed;
-          if(!hazardsResting&&elapsed-lastBarrel>5&&barrels.length<5){lastBarrel=elapsed;const level=(Math.floor(elapsed/5)+geometry.variant)%3,side=Math.abs(state.actor.y-level*3)<.9?(state.actor.x<0?1:-1):(level%2?1:-1);barrels.push({x:side*7.9,y:level*3,dir:-side,spin:0});}
-          for(const barrel of barrels){if(hazardsResting)continue;barrel.x+=barrel.dir*2.2*dt;barrel.spin-=barrel.dir*dt*5;if(Math.abs(barrel.x)>8){barrel.y-=3;barrel.dir*=-1;barrel.x=Math.sign(barrel.x)*7.9;}
+          if(!hazardsResting&&elapsed-lastBarrel>5&&barrels.length<5){lastBarrel=elapsed;const level=(Math.floor(elapsed/5)+geometry.variant)%3,side=Math.abs(state.actor.y-level*3)<.9?(state.actor.x<0?1:-1):(level%2?1:-1);barrels.push(launchBarrel(geometry.platforms[level],side));}
+          for(const barrel of barrels){if(hazardsResting)continue;rollBarrel(barrel,geometry.platforms,dt);
+            if(barrel.fall)continue;
             if(state.immunity===0&&Math.abs(barrel.x-state.actor.x)<.68&&Math.abs(barrel.y-state.actor.y)<.58){state=towerTumbleLoseLife(state,geometry);barrel.consumed=true;input.clear();movement.clear();if(state.phase==='retry')autoRoute=null;effect(playSoftBuzz);state.feedback=state.lives?'Barrel bump! One life lost. Your sounds are safe.':'Route paused. Your sounds are safe. Retry with three lives.';persist();publish();}}
           barrels=barrels.filter(b=>b.y>=0&&!b.consumed);
           for(const collectible of geometry.collectibles){if(!state.collected.includes(collectible.id)&&Math.abs(collectible.x-state.actor.x)<.65&&Math.abs(collectible.y-state.actor.y-.5)<.8){state.collected=[...state.collected,collectible.id];motor('collectibles');effect(playStarChime);state.feedback=`${theme.id==='dino'?'Amber fossil':theme.id==='moonwood'?'Moon crystal':'Acorn'} found! Exploring is fun.`;publish();}}

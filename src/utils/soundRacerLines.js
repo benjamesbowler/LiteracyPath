@@ -10,30 +10,40 @@ export function racerBends(track) {
     if (!(next - start >= 82)) return [];
     const end = Math.min(next-52,start+74);
     const turn = sampleCircuitPath(track.path,end).heading - sampleCircuitPath(track.path,start).heading;
-    return [{start,end,next,outside:Math.sin(turn) >= 0 ? -1 : 1}];
+    const lap=Math.min(2,Math.floor(start/track.totalLength))||0;
+    return [{start,end,next,lap,outside:Math.sin(turn) >= 0 ? -1 : 1}];
   });
 }
 
 export function racerLineOffset(bend, direction, progress) {
   const t = Math.max(0, Math.min(1, (progress-bend.start)/(bend.end-bend.start)));
   const smooth = direction === bend.outside;
-  return direction * (smooth ? 2.3 + .65*Math.sin(Math.PI*t) : 1.2 + 1.85*Math.cos(Math.PI*2*t));
+  const arc=t+(bend.lap===1?.09:bend.lap===2?-.09:0)*Math.sin(Math.PI*t);
+  return direction * (smooth ? 2.3 + .65*Math.sin(Math.PI*arc) : 1.2 + 1.85*Math.cos(Math.PI*2*arc));
 }
 
 export function chooseRacerLine(bends,progress,direction,impacts) {
   const bend = bends.find(b=>progress>=b.start && progress<=b.start + (b.end-b.start)*.48);
   if (!bend) return null;
-  return {bend,direction,kind:direction===bend.outside?'Smooth':'Switchback',impacts,samples:0,hits:0};
+  const count=2+(bend.lap||0);
+  const targets=Array.from({length:count},(_,i)=>bend.start+(bend.end-bend.start)*(.6+.36*i/(count-1)));
+  return {bend,direction,targets,rings:0,passed:0,kind:direction===bend.outside?'Smooth':'Switchback',impacts,samples:0,hits:0};
 }
 
 export function checkRacerExit(line,kart,impacts) {
   if (!line) return null;
   const {bend,direction} = line;
   if (kart.progress < bend.start + (bend.end-bend.start)*.55) return null;
+  // Count only physical crossings in this word-free section. Rings are
+  // independent of literacy evidence, speed, assistance and journey saves.
+  while(line.passed<line.targets.length && kart.progress>=line.targets[line.passed]){
+    const z=line.targets[line.passed++];
+    if(!kart.recovered && Math.abs(kart.lateral-racerLineOffset(bend,direction,z))<1.38)line.rings++;
+  }
   line.samples++;
   if (Math.abs(kart.lateral-racerLineOffset(bend,direction,kart.progress))<1.6) line.hits++;
   if (kart.progress < bend.end) return null;
-  return {kind:line.kind,clean:line.impacts===impacts && !kart.recovered && line.hits>=.65*line.samples};
+  return {kind:line.kind,rings:line.rings,total:line.targets.length,clean:line.impacts===impacts && !kart.recovered && line.hits>=.65*line.samples};
 }
 
 // Only lateral position and distance survive. There is no word identifier,

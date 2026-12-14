@@ -256,7 +256,7 @@ export function createSkateCanvasPresentation({world,renderer,camera,sceneData,r
  return{ready,draw,prepareAthleteCandidate,selectAthleteFormat,compareAthleteCandidate,snapshot:()=>({renderer:'canvas',world,renderCount,originalAthlete:art.snapshot(),pose:lastPose?structuredClone(lastPose):null,heroDraw:lastHeroDraw?{source:[...lastHeroDraw.source],destination:[...lastHeroDraw.destination],quality:lastHeroDraw.quality,enabled:lastHeroDraw.enabled}:null,sceneDelivery:Object.fromEntries(Object.keys(assets).map(key=>[key,decoded[key]?'delivered':'unavailable'])),sceneDecodedBytes:Object.values(decoded).reduce((sum,image)=>sum+(image?image.width*image.height*4:0),0),surfaceBytes:renderer.domElement.width*renderer.domElement.height*4,ridingFaces:faces.length,deliveryStrategy:'ready-coast0/all-jump/full-state',pilot:trackPose?{drawHistory:pilotDrawHistory.map(row=>structuredClone(row)),handoffHistory:pilotHandoffHistory.map(row=>structuredClone(row))}:null}),dispose(){if(disposed)return;disposed=true;art.dispose();Object.values(assets).forEach(owner=>owner.dispose());Object.keys(decoded).forEach(key=>delete decoded[key]);lastHeroDraw=null;lastPose=null;pilotDrawHistory.length=0;pilotHandoffHistory.length=0;pilotWasAirborne=false;pilotAwaitingHandoff=false;}};
 }
 
-export function createRacerCanvasPresentation({world,renderer,camera,sceneData,track}){
+export function createRacerCanvasPresentation({world,renderer,camera,sceneData,track,isSuspended=()=>false}){
  const art=createSportsSharpArt({kind:'driver',world,registry:SPORTS_SHARP_ART_REGISTRY});
  const moonFog=world==='moonwood'?createMoonFogSourceOwner():null;
  const assets=Object.fromEntries(['horizon','scenery','grass','paving'].map(key=>[key,imageOwner(sceneData.urls[key])]));
@@ -266,8 +266,10 @@ export function createRacerCanvasPresentation({world,renderer,camera,sceneData,t
  let lastMaterialPaints={expandedFill:0,legacyFillStroke:0};
  let lastGroundOcclusion=null;
  let diagnosticSampling='inherit',lastSamplingState=null,lastProtectedDraws=[];
+ let materialsReady=false;
  function prepareMaterials(){
-  if(disposed)return;
+  if(disposed||materialsReady)return;
+  materialsReady=true;
   patterns=null;
   if(decoded.grass){
    const canvas=document.createElement('canvas');canvas.width=canvas.height=512;const ctx=canvas.getContext('2d');
@@ -281,7 +283,7 @@ export function createRacerCanvasPresentation({world,renderer,camera,sceneData,t
   for(const kind of ['grass','paving'])if(prepared[kind]){opaqueMaterials[kind]=racerPreparedMaterialIsOpaque(prepared[kind]);materialMips[kind]=createRacerMaterialMipOwner(prepared[kind]);}
   if(decoded.horizon)horizonPanels=prepareRacerHorizonPanels(decoded.horizon,world);
  }
- const ready=Promise.all([art.ready,moonFog?.ready,...Object.entries(assets).map(async([key,owner])=>{decoded[key]=await owner.ready;})]).then(values=>{prepareMaterials();return Boolean(values[0]);});
+ const ready=Promise.all([art.ready,moonFog?.ready,...Object.entries(assets).map(async([key,owner])=>{decoded[key]=await owner.ready;})]).then(values=>{if(!isSuspended())prepareMaterials();return Boolean(values[0]);});
  const v=new THREE.Vector3(),depth=new THREE.Vector3();
  const canvasVenues=sceneData.venues.flatMap(p=>{const source=racerCanvasVenueFrame(p.name);return source?[{...p,source}]:[];});
  const omittedVenueKinds=[...new Set(sceneData.venues.filter(p=>!racerCanvasVenueFrame(p.name)).map(p=>p.name))];
@@ -389,6 +391,8 @@ export function createRacerCanvasPresentation({world,renderer,camera,sceneData,t
  // Keep complete original ground in normal play; the paused DEV comparison
  // retains the strict fan-interior experiment without admitting its cost.
  function draw({kart,pose,dt=0,gates=[],groundOcclusion=false}){
+  // A paused load decodes images only. Prepare once on resize or resume.
+  if(!materialsReady)prepareMaterials();
   if(disposed||!kart)return;const canvas=renderer.domElement,ctx=renderer.context,width=canvas.width,height=canvas.height;camera.updateMatrixWorld(true);
   // The paired V15 ordinary-frame comparison admitted low world sampling.
   // Scope it to this draw so registered cast/word images and the caller's

@@ -98,6 +98,7 @@ immediately. Missing review metadata is not a publication queue.
 - [Rocket Run implementation](design/ROCKET_RUN_IMPLEMENTATION.md) — restored three-lane rocket game, onset selection, iPad rendering and retained courier production provenance
 - [Sound Safari production upgrade](design/SOUND_SAFARI_IMPLEMENTATION.md) — authored habitats, moving sound catches, picture and recorded-word cues
 - [Sentence Grove production upgrade](design/SENTENCE_GROVE_IMPLEMENTATION.md) — authored rover worlds, mixed printed language repairs and tool contact
+- [Arcade examples and physical feedback](design/GAME_DESIGN_BIBLE.md#arcade-examples-and-physical-feedback) — the Mission guide, controls and contact across 16 games
 - [Arcade saved journeys](design/GAME_DESIGN_BIBLE.md#arcade-saved-journeys) — twelve saved outings per Arcade game, replay variation and scoped continuity data
 - [Word Match progression](design/GAME_DESIGN_BIBLE.md#word-match-progression) — cycle-ordered matching, four-pair boards and frequency-ordered continuation
 - [Game visual and playability production guide](design/GAME_VISUAL_PLAYABILITY_PRODUCTION_GUIDE.md) — agent workflow for authored visual, asset, audio, performance and evidence quality

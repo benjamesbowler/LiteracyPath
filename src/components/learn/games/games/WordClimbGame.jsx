@@ -1,3 +1,4 @@
+import { climbLights } from './wordClimbLights.js';
 import { createLearningDwell, LEARNING_PACE } from "../../../../utils/learningPace.js";
 import { isInteractiveKeyTarget } from "../../../../utils/interactiveEventTarget.js";
 import { gameRandom } from "../../../../utils/gameReplay.js";
@@ -101,6 +102,8 @@ export default function WordClimbGame({ gameToolsHost, difficulty = "easy", star
   const nextWords = world.platforms.filter(p => p.row === world.step + 1 && p.kind === "word").sort((a, b) => a.x - b.x);
   const route = isPacedClimb(world.journey) ? pacedClimbSection(world.journey,world.step) : null;
   const crossing = world.journey.crossing;
+  const canLight=route && world.journey.phase==='climb' && !world.completed;
+  const trail=canLight ? climbLights(world) : null;
   const previousWord = practice.evidence.acceptedResponses.at(-1)?.selected;
   const preview = <div className="wc-ledge-preview">{nextWords.map(p => <strong key={p.id}>{p.word}</strong>)}</div>;
   const projectY = y => 100 - (y - paintedWorld.camera-viewport.cameraOffset) / viewport.viewHeight * 100;
@@ -430,6 +433,25 @@ export default function WordClimbGame({ gameToolsHost, difficulty = "easy", star
     <div ref={worldElement} className="wc-world" data-wc="world" data-view-height={viewport.viewHeight} inert={finished || saveHeld || undefined}>
       <ActionTools host={gameToolsHost} engine={climbTools}/>
       <WordClimbScene world={paintedWorld} difficulty={difficulty} renderMetrics={renderMetrics} />
+      {trail && <div className="wc-light-path" data-family={difficulty} aria-hidden="true">
+        {trail.beacons.map(({light,taken,x,y,side})=>{
+          const top=projectY(light.y);
+          if (top < -5 || top>122) return null;
+          return <div key={light.id}>
+            {!taken && light.y>paintedWorld.y+18 && <svg viewBox="0 0 50 60" className="wc-lantern" style={{left:light.x/10+'%',top:top+'%'}}>
+              <path d="M17 15C14 -2 36 -2 33 15" fill="none" stroke="#542f21" strokeWidth="4"/>
+              <path d="M7 18Q2 35 13 48H37Q48 35 43 18Z" fill="#ffb432" stroke="#542f21" strokeWidth="3"/>
+              <path d="M20 19Q14 31 21 46H29Q36 31 30 19" fill="#fff6b4"/>
+              <path d="M5 17L16 10H34L45 17V20H5ZM12 47H38L40 52H10Z" fill="currentColor" stroke="#542f21" strokeWidth="3" strokeLinejoin="round"/>
+              <circle cx="25" cy="33" r="6" fill="#fff"/>
+            </svg>}
+            {taken && y>paintedWorld.y+36 && <svg className="wc-lit-route" viewBox="0 0 44 38" style={{left:x/10+'%',top:projectY(y)+'%',transform:'translate(-50%,-50%) scaleX('+side+')'}}>
+              <path d="M5 32L19 18V5M8 15L19 5L30 15" fill="none" stroke="#67361a" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M5 32L19 18V5M8 15L19 5L30 15" fill="none" stroke="#fff5af" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>}
+          </div>;
+        })}
+      </div>}
       {world.journey.phase === "climb" && <div className="wc-next-words" aria-label={crossing ? "Choose a physical bough" : "Words on the next ledges"}>
         {crossing ? <>
           <span>{crossing.phase === 'out' ? `${route.place} · Go around the hollow`
@@ -437,6 +459,9 @@ export default function WordClimbGame({ gameToolsHost, difficulty = "easy", star
           {crossing.phase === 'back' && preview}
           <div className="wc-cross-controls">{crossing.phase==="out"?<><button type="button" onClick={()=>crossTo(-1)} aria-label="Cross left bough">← {springSide(world.step,world.journey.stageIndex)===-1?'Springy':'Steps'}</button><button type="button" onClick={()=>crossTo(1)} aria-label="Cross right bough">{springSide(world.step,world.journey.stageIndex)===1?'Springy':'Steps'} →</button></>:<button type="button" onClick={()=>crossTo(crossing.side)}>Cross to the canopy</button>}</div>
         </>:<><span>Words on the next ledges</span>{preview}
+          {trail && <div className="wc-light-string" role="img" aria-label={trail.lamps.filter(Boolean).length+" of 3 lanterns lit"}>
+            {trail.lamps.map((lit,i)=><i key={i} data-lit={lit}/>)}
+          </div>}
           {route&&<progress className="wc-route-progress" aria-label="Climb to the next word ledges" max={route.top-route.start} value={Math.max(0,world.y-route.start)}/>}
         </>}
       </div>}

@@ -1,3 +1,4 @@
+import {animatedRiver} from './burrowRiver.js';
 import { bindBurrowTap, cancelBurrowTap } from './burrowPointerInput.js';
 import { burrowStructureChanged, createBurrowPreview, burrowThumbnailPath } from './burrowPresentation.js';
 import { withRepairedImageVersion } from '../../../../utils/repairedImageVersion.js';
@@ -120,7 +121,7 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
     const detachAssetMaps = root => { const owned = new Set(gpuTextures.values()); root?.traverse(node => { for (const material of Array.isArray(node.material) ? node.material : node.material ? [node.material] : []) if (owned.has(material.map)) material.map = null; }); };
     let software = false, currentTier = detectQualityTier(), frameBudget = createQuestFrameBudgetState({ high: 'rich', medium: 'balanced', low: 'low' }[currentTier]);
     const ray = { value: null }, pointer = { value: null }, state = () => stateRef.current;
-    let billboardNormal, horizon, waterfall, fallingFoam;
+    let billboardNormal, horizon, waterfall, fallingFoam, stream;
     const layers=new Map();
     const renderGate=createArcadeRenderGate();
     let mill,trees=[],sprouts=[],sproutTime=null;
@@ -165,8 +166,18 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
         mat.customProgramCacheKey=()=>colour;
       }
       const cubeGeometry = new RoundedBoxGeometry(1, 1, 1, 2, .092), soilBatch = new THREE.InstancedMesh(cubeGeometry, earth, terrainCells.length), cliffBatch = new THREE.InstancedMesh(cubeGeometry, cliff, terrainCells.length);
-      const landCells = terrainCells.filter(cell => !cell.water), waterCells = terrainCells.filter(cell => cell.water);
-      const landBatch = new THREE.InstancedMesh(new RoundedBoxGeometry(1, 1, 1, 2, .073), grass, landCells.length), waterBatch = new THREE.InstancedMesh(cubeGeometry, water, waterCells.length);
+      const landCells = terrainCells.filter(cell => !cell.water && !cell.dryBed), waterCells = terrainCells.filter(cell => cell.water);
+      const gravelCells=terrainCells.filter(cell=>cell.dryBed);
+      if(gravelCells.length){
+        const bed=new THREE.InstancedMesh(cubeGeometry,earth,gravelCells.length);
+        bed.userData.cells=gravelCells;
+        for(const [index,cell] of gravelCells.entries()){
+          transform.position.set(cell.x-5,cell.height-.02,cell.z-5);
+          transform.scale.set(1.001,.13,1.001);transform.updateMatrix();bed.setMatrixAt(index,transform.matrix);
+        }
+        bed.receiveShadow=true;worldGroup.add(bed);rayTargets.push(bed);
+      }
+      const landBatch = new THREE.InstancedMesh(new RoundedBoxGeometry(1, 1, 1, 2, .073), grass, landCells.length), waterBatch = new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1), water, waterCells.length);
       soilBatch.userData.cells = terrainCells; landBatch.userData.cells = landCells; waterBatch.userData.cells = waterCells;
       for (const [index, cell] of terrainCells.entries()) {
         const cut = cell.water || cell.dryBed;
@@ -179,16 +190,7 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
         if (!cell.water) { const tint = new THREE.Color(cell.dryBed ? '#a9a07e' : theme.id === 'dino' ? '#e0edc6' : theme.id === 'moonwood' ? '#a1bdd0' : '#fff7d9'); tint.offsetHSL(0, 0, ((cell.x * 13 + cell.z * 17) % 5 - 2) * .012); batch.setColorAt(index, tint); }
       }
       for (const batch of [cliffBatch, soilBatch, landBatch, waterBatch]) { batch.receiveShadow = true; worldGroup.add(batch); if (batch !== cliffBatch) rayTargets.push(batch); }
-      // Fine broken ripples and bank foam belong to the live derived water,
-      // so a placed dam or channel immediately changes their visible footprint.
-      const foamGeometry = resources.get('river-foam', () => new THREE.TorusGeometry(.21, .011, 4, 15, Math.PI * 1.35));
-      const foamMaterial = resources.get('river-foam-material', () => new THREE.MeshBasicMaterial({ color: '#e6fcff', transparent: true, opacity: .55, depthWrite: false }));
-      const foam = new THREE.InstancedMesh(foamGeometry, foamMaterial, waterCells.length * 2);
-      for (const [index, cell] of waterCells.entries()) for (let ripple = 0; ripple < 2; ripple++) {
-        transform.position.set(cell.x - 5 + (ripple ? .17 : -.2), cell.height + .063, cell.z - 5 + (ripple ? -.26 : .23));
-        transform.rotation.set(-Math.PI / 2, 0, (cell.x + cell.z + ripple) * .9); transform.scale.set(1, .62, 1); transform.updateMatrix(); foam.setMatrixAt(index * 2 + ripple, transform.matrix);
-      }
-      worldGroup.add(foam);
+      stream=animatedRiver(THREE,worldGroup,waterBatch,waterCells);
       const paths = landCells.filter(cell => cell.z === 3 && [3, 7].includes(cell.x) && !world.blocks.some(block => block.x === cell.x && block.z === cell.z));
       const path = new THREE.InstancedMesh(resources.get('soil-path', () => new RoundedBoxGeometry(.66, .025, 1.01, 1, .01)), earth, paths.length);
       for (const [index, cell] of paths.entries()) { transform.position.set(cell.x - 5, cell.height + .053, cell.z - 5); transform.rotation.set(0, cell.z === 3 && cell.x > 3 ? Math.PI / 2 : 0, 0); transform.scale.set(1 + ((cell.x + cell.z) % 3) * .05, 1, 1); transform.updateMatrix(); path.setMatrixAt(index, transform.matrix); }
@@ -384,7 +386,19 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
       const drops = new THREE.BufferGeometry(), points = new Float32Array(22 * 3);
       for (let i = 0; i < 22; i++) { points[i * 3] = Math.sin(i * 9.7) * 4.8; points[i * 3 + 1] = i % 7 * .45 + 1; points[i * 3 + 2] = Math.cos(i * 12.2) * 4.8; }
       drops.setAttribute('position', new THREE.BufferAttribute(points, 3)); rain = new THREE.Points(drops, new THREE.PointsMaterial({ color: '#cee7ef', size: .055, transparent: true, opacity: .55 })); rain.visible = !reduced; worldGroup.add(rain);
-      waterfall = new THREE.Mesh(new THREE.PlaneGeometry(.89, 2.7, 4, 12), new THREE.MeshStandardMaterial({ color: theme.id === 'moonwood' ? '#94bde4' : '#a1e4ed', transparent: true, opacity: .72, roughness: .17, metalness: .15, side: THREE.DoubleSide })); waterfall.position.set(0, -1.65, 5.53); worldGroup.add(waterfall);
+      waterfall = new THREE.Mesh(new THREE.PlaneGeometry(.89, 2.7, 4, 12), new THREE.MeshStandardMaterial({ color: theme.id === 'moonwood' ? '#94bde4' : '#a1e4ed', transparent: true, opacity: .72, roughness: .17, metalness: .15, side: THREE.DoubleSide })); waterfall.position.set(0, -1.60, 5.53);
+      // Keep the lip joined to the last wet tile. The sheet projects
+      // forward, narrows and breaks into threads as it leaves the island.
+      const sheet=waterfall.geometry.attributes.position;
+      for(let i=0;i<sheet.count;i++){
+        const t=1-waterfall.geometry.attributes.uv.getY(i);
+        sheet.setX(i,sheet.getX(i)*(1-.13*t));
+        sheet.setZ(i,.34*Math.sqrt(t)-.03);
+      }
+      waterfall.geometry.computeVertexNormals();
+      waterfall.material.color.setHex(theme.id==='moonwood'?0x72a8dc:0x42cbe4);
+      waterfall.material.opacity=.89;
+      worldGroup.add(waterfall);
       const foamThreads = new THREE.BufferGeometry(); foamThreads.setAttribute('position', new THREE.BufferAttribute(new Float32Array(20 * 3), 3));
       fallingFoam = new THREE.LineSegments(foamThreads, new THREE.LineBasicMaterial({ color: '#e1fbff', transparent: true, opacity: .75 })); worldGroup.add(fallingFoam);
     });
@@ -472,6 +486,7 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
           }
           previousBlocks=world.blocks;lastWorld=world;lastCue=cue;
           mill?.animate(reduced?0:visualTime);
+          stream?.(reduced?0:visualTime);
           if (sproutTime===null) sproutTime=visualTime;
           for (const plant of sprouts) plant.scale.setScalar(reduced?1:Math.min(1,.18+(visualTime-sproutTime)*2.2));
           for(const garden of gardenMeshes)garden.object.userData.gardenPlants.scale.setScalar(.12+.88*(world.blocks[garden.index]?.growth||0));
@@ -480,7 +495,7 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
           if(rain?.visible&&!paused){const positions=rain.geometry.attributes.position;for(let i=0;i<positions.count;i++)positions.setY(i,coveredRain[i]?-2:3.5-((visualTime+i*.3)%2.7));positions.needsUpdate=true;}
           const height = walkingHeight(world, Math.round(world.player.x), Math.round(world.player.z)) ?? 0;
           actor.position.set(world.player.x - 5, height + .12, world.player.z - 5);
-          actorShadow.position.set(world.player.x - 5, height + .035, world.player.z - 5); actorShadow.visible = !renderer.shadowMap.enabled;
+          actorShadow.position.set(world.player.x - 5, height + .069, world.player.z - 5); actorShadow.visible = true;
           actor.rotation.y = actor.userData.authoredPal?.delivery === 'delivered' ? 0 : apiRef.current?.facing?.() || 0;
           const angle = (world.camera % 4) * Math.PI / 2, distance = 12, viewAngle = BURROW_CAMERA_BEARING + angle, facing = apiRef.current?.facing?.() || 0;
           const relative = facing - viewAngle, side = Math.sin(relative), front = Math.cos(relative);
@@ -530,7 +545,7 @@ function BuildWorld({ stateRef, apiRef, diagnosticsRef, revision, fallback, onFa
             waterfall.visible = flowingWater.has('5:10'); fallingFoam.visible = waterfall.visible;
             if (!apiRef.current?.isPaused?.()) {
               const foamPositions = fallingFoam.geometry.attributes.position;
-              for (let i = 0; i < 10; i++) { const y = -.35 - ((reduced ? i * .27 : visualTime / .65 + i * .27) % 2.65), x = Math.sin(i * 2.1) * .34; foamPositions.setXYZ(i * 2, x, y, 5.55); foamPositions.setXYZ(i * 2 + 1, x + .018, y - .17, 5.55); } foamPositions.needsUpdate = true;
+              for (let i = 0; i < 10; i++) { const y = -.35 - ((reduced ? i * .27 : visualTime / .65 + i * .27) % 2.65), x = Math.sin(i * 2.1) * .34; const z=5.526+.34*Math.sqrt((-y-.25)/2.7); foamPositions.setXYZ(i * 2, x, y, z); foamPositions.setXYZ(i * 2 + 1, x + .018, y - .17, z+.02); } foamPositions.needsUpdate = true;
             }
           }
           for (const label of labels) { label.quaternion.copy(camera.quaternion); if (label.userData.cell) label.scale.setScalar(Math.max(1, 26 * (camera.top - camera.bottom) / (.48 * mount.clientHeight))); if (label.userData.billboardAnchor) label.position.copy(label.userData.billboardAnchor).addScaledVector(billboardNormal, label.userData.billboardDepth || .56); }
