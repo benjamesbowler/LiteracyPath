@@ -45,3 +45,28 @@ test("spoken titles stay with their names in dialogue and narration", () => {
     "“Mr. Baptiste, look!”", "Mrs. Chen waves.", "Is Dr. Fox here?"
   ]);
 });
+
+test("the production reader keeps every cue and mismatch guard without recording audit fields", async () => {
+  const { build } = await import("vite");
+  const { guidedReadingTimingsPlugin } = await import("../../tools/viteGuidedReadingTimingsPlugin.mjs");
+  const [{ output }] = await build({
+    configFile: false,
+    logLevel: "silent",
+    plugins: [guidedReadingTimingsPlugin()],
+    build: {
+      write: false,
+      lib: { entry: "src/data/guidedReadingSentenceTimings.js", formats: ["es"] }
+    }
+  });
+  const module = output.find(chunk => chunk.isEntry);
+  const { GUIDED_READING_SENTENCE_TIMINGS: shipped } = await import(
+    "data:text/javascript;base64," + Buffer.from(module.code).toString("base64")
+  );
+  assert.deepEqual(Object.keys(shipped), Object.keys(GUIDED_READING_SENTENCE_TIMINGS));
+  for (const [bookId, pages] of Object.entries(GUIDED_READING_SENTENCE_TIMINGS)) {
+    assert.deepEqual(Object.keys(shipped[bookId]), Object.keys(pages), bookId);
+    for (const [page, { text, audioPath, intervals }] of Object.entries(pages)) {
+      assert.deepEqual(shipped[bookId][page], { text, audioPath, intervals }, bookId + " page " + page);
+    }
+  }
+});

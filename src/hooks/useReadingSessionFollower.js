@@ -4,6 +4,7 @@ import {
   READING_SESSION_CONTENT_VERSION
 } from "../data/readingSessionCore.js";
 import { warmQuestOfflineAssets } from "../utils/offlineShell.js";
+import { useSessionWakeLock } from "./useSessionWakeLock.js";
 import {
   followerRetryDelay,
   INITIAL_READING_FOLLOWER_STATE,
@@ -18,9 +19,14 @@ export function useReadingSessionFollower({
   enabled = true,
   contentVersion = READING_SESSION_CONTENT_VERSION
 }) {
-  const [state, dispatch] = useReducer(
-    reduceReadingFollowerState,
-    INITIAL_READING_FOLLOWER_STATE
+  // A new pupil may join the same book and session as the previous pupil.
+  // Wait for a poll under the current token before keeping the screen awake.
+  const [{ state, sessionToken }, dispatch] = useReducer(
+    (previous, action) => ({
+      state: reduceReadingFollowerState(previous.state, action),
+      sessionToken: action.token ?? previous.sessionToken
+    }),
+    { state: INITIAL_READING_FOLLOWER_STATE, sessionToken: "" }
   );
   const stateRef = useRef(state);
   const timerRef = useRef(null);
@@ -29,20 +35,11 @@ export function useReadingSessionFollower({
   const pollRef = useRef(null);
   const pollGeneration = useRef(0);
   const warmedSessionRef = useRef("");
-  const wakeLockRef = useRef(null);
+  useSessionWakeLock(enabled && sessionToken === token && state.contentOk ? state.session?.id : null, token);
 
   useEffect(() => {
     stateRef.current = state;
   }, [state]);
-
-  const requestWakeLock = useCallback(async () => {
-    if (!stateRef.current.session || document.hidden || !navigator.wakeLock?.request) return;
-    try {
-      wakeLockRef.current = await navigator.wakeLock.request("screen");
-    } catch {
-      wakeLockRef.current = null;
-    }
-  }, []);
 
   const poll = useCallback(async () => {
     if (stoppedRef.current || pollingRef.current || document.hidden || !enabled || !token) return;
@@ -64,7 +61,7 @@ export function useReadingSessionFollower({
       const books = session ? await loadBooks() : [];
       if (!isCurrent()) return;
       const resolved = resolveFollowerPage({ books, session, contentVersion });
-      dispatch({ type: "session", session, ...resolved });
+      dispatch({ type: "session", token, session, ...resolved });
       if (session && resolved.contentOk && warmedSessionRef.current !== session.id) {
         const { readingSessionMediaUrls } = await import("../data/readingSession.js");
         if (!isCurrent()) return;
@@ -73,7 +70,6 @@ export function useReadingSessionFollower({
           readingSessionMediaUrls(resolved.book, session.page_numbers),
           { chapterId: `reading-${session.id}` }
         );
-        void requestWakeLock();
       }
       timerRef.current = window.setTimeout(() => void pollRef.current?.(), 1000);
     } catch {
@@ -88,7 +84,7 @@ export function useReadingSessionFollower({
       pollingRef.current = false;
       if (!stoppedRef.current && !isCurrent()) void pollRef.current?.();
     }
-  }, [client, contentVersion, enabled, loadBooks, requestWakeLock, token]);
+  }, [client, contentVersion, enabled, loadBooks, token]);
 
   useEffect(() => {
     pollGeneration.current += 1;
@@ -101,7 +97,6 @@ export function useReadingSessionFollower({
     function handleVisibilityChange() {
       window.clearTimeout(timerRef.current);
       if (!document.hidden) {
-        void requestWakeLock();
         void poll();
       }
     }
@@ -115,23 +110,14 @@ export function useReadingSessionFollower({
       window.clearTimeout(timerRef.current);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("online", handleOnline);
-      void wakeLockRef.current?.release?.().catch(() => {});
-      wakeLockRef.current = null;
     };
-  }, [enabled, poll, requestWakeLock, token]);
+  }, [enabled, poll, token]);
 
   useEffect(() => {
     if (state.connection !== "ended") return undefined;
     const timer = window.setTimeout(() => dispatch({ type: "reset" }), 1800);
     return () => window.clearTimeout(timer);
   }, [state.connection]);
-
-  useEffect(() => {
-    if (state.session) return undefined;
-    void wakeLockRef.current?.release?.().catch(() => {});
-    wakeLockRef.current = null;
-    return undefined;
-  }, [state.session]);
 
   return state;
 }

@@ -7,6 +7,7 @@ import {
 import { readCachedMockFocus } from "../utils/literacyMockFocusCache.js";
 import { LITERACY_DOMAINS, LITERACY_PRACTICE_VERSION } from "../policy/literacyPracticePolicy.js";
 import { LITERACY_MOCK_SUPPORTED_VERSIONS } from "../data/literacyMockSessionCore.js";
+import { useSessionWakeLock } from "./useSessionWakeLock.js";
 
 // Frozen independent-check content remains resumable after the practice
 // upgrade. Keep its bank lazy-loaded by the check page, not by every app boot.
@@ -143,7 +144,8 @@ export function useStudentFocusSession({
   const requestRef = useRef(null);
   const stoppedRef = useRef(false);
   const pollRef = useRef(null);
-  const wakeLockRef = useRef(null);
+  const active = enabled && token && ownedState.token === token ? state : INITIAL_STUDENT_FOCUS_STATE;
+  useSessionWakeLock(active.session?.content_ok === false ? null : active.session?.id, token, studentId);
 
   useEffect(() => {
     stateRef.current = state;
@@ -153,15 +155,6 @@ export function useStudentFocusSession({
     const request = requestRef.current;
     requestRef.current = null;
     request?.controller.abort();
-  }, []);
-
-  const requestWakeLock = useCallback(async () => {
-    if (!stateRef.current.session || document.hidden || !navigator.wakeLock?.request) return;
-    try {
-      wakeLockRef.current = await navigator.wakeLock.request("screen");
-    } catch {
-      wakeLockRef.current = null;
-    }
   }, []);
 
   const poll = useCallback(async () => {
@@ -203,7 +196,6 @@ export function useStudentFocusSession({
         endedSessionId: data?.ended_session_id || "",
         at: new Date().toISOString()
       });
-      if (session) void requestWakeLock();
       timerRef.current = window.setTimeout(() => void pollRef.current?.(), 1000);
     } catch {
       if (stoppedRef.current || requestRef.current !== request) return;
@@ -216,7 +208,7 @@ export function useStudentFocusSession({
     } finally {
       if (requestRef.current === request) requestRef.current = null;
     }
-  }, [client, contentReport, contentVersion, currentView, enabled, requestWakeLock, token]);
+  }, [client, contentReport, contentVersion, currentView, enabled, token]);
 
   useEffect(() => {
     pollRef.current = poll;
@@ -235,10 +227,7 @@ export function useStudentFocusSession({
     const wake = () => {
       window.clearTimeout(timerRef.current);
       cancelPoll();
-      if (!document.hidden) {
-        void requestWakeLock();
-        void poll();
-      }
+      if (!document.hidden) void poll();
     };
     document.addEventListener("visibilitychange", wake);
     window.addEventListener("online", wake);
@@ -248,17 +237,8 @@ export function useStudentFocusSession({
       cancelPoll();
       document.removeEventListener("visibilitychange", wake);
       window.removeEventListener("online", wake);
-      void wakeLockRef.current?.release?.().catch(() => {});
-      wakeLockRef.current = null;
     };
-  }, [cancelPoll, enabled, poll, requestWakeLock, token, studentId]);
-
-  useEffect(() => {
-    if (state.session) return undefined;
-    void wakeLockRef.current?.release?.().catch(() => {});
-    wakeLockRef.current = null;
-    return undefined;
-  }, [state.session]);
+  }, [cancelPoll, enabled, poll, token, studentId]);
 
   useEffect(() => {
     if (state.connection !== "ended") return undefined;
@@ -266,5 +246,5 @@ export function useStudentFocusSession({
     return () => window.clearTimeout(timer);
   }, [state.connection]);
 
-  return enabled && token && ownedState.token === token ? state : INITIAL_STUDENT_FOCUS_STATE;
+  return active;
 }
