@@ -87,13 +87,50 @@ and exact approved resident models in both scene qualities. The shared arcade
 pixel-density policy remains active after state, quality and viewport changes.
 
 Woolly, Splashy and Clucky use their existing approved model and animation clips.
-Each resident appears once, at an authored encounter. A Pal can bound to a
-second mission when selected, face nearby Bouncy, greet arrivals and celebrate
-a newly completed repair. Restored receipts do not replay celebrations.
+Each resident appears once. The model walks to a selected mission, faces
+nearby Bouncy, greets arrivals and celebrates a newly completed repair. Restored receipts do not replay celebrations.
 Visible models and faceted beacons have native controls for keyboard and touch.
 Pause freezes reactions. Gentle movement settles attention without animation.
 Presentation reads geometry and existing receipts only. It cannot choose
 answers, change difficulty or create learning evidence.
+
+### Physical play and side trips
+
+`campaignBodies.js` owns the space occupied by Bouncy and each moving Pal.
+The player's centre, resident bodies and effective radii are on the same
+ground plane as the trees, stands, rocks, water and restored crossings.
+A jump keeps a body solid. When the map changes, preserve the learner's
+position and give the Pal a free greeting point. Test manual contact from
+multiple directions and the guided routes with actual bodies present.
+`campaignActing.js` poses the rig after clip playback. The sole projections
+in `campaignContactShadows.js` follow those poses in both detail modes.
+
+Explore opens the current place's side trip, My treehouse, music and a
+choice of local companion. The companion follows between encounters.
+`campaignTrips.js` holds one route per place. The arrows and WASD steer.
+Guide me travels to one stop. A second press, manual steering or pausing
+cancels guidance. Press E or the visible action to operate a station.
+`campaignExcursion.js` uses the existing renderer and cast. The route can
+be left at any time. Return restores the player's field position.
+
+At Hollow Tree the mat repair opens the curved crossing. In Root Run,
+fetch the pail, fit the plank, collect water, bring soap and ring the
+bell. Muddy splashes Bouncy. A fully repaired Hollow Tree also opens
+the direct bath celebration. The three world finales keep their cumulative
+reading tasks. At places 10, 20 and 30, the side trip lights the arch
+and all five main repairs light the inner stars. The festival is also
+available directly after all five repairs.
+
+The controller accepts ordered `outdoor-N` receipts and one `hideaway`
+coin per place in the scoped narrative discoveries. Partial routes resume
+at a saved stop. Completed routes can be played again. One star per main
+repair, finished side trip or coin unlocks outfit and furniture choices.
+Stars never expire or get spent. Presentation settings store choices.
+None of these optional actions adds a literacy response, unlocks another
+place, changes difficulty or awards a repair. Continue to offer Places
+and the illustrated playfield when WebGL is unavailable.
+
+### Movement and interaction
 
 Movement follows the current Game Design Bible: left/right steering at the
 lower left, independent forward/back controls at the lower right and the
@@ -226,7 +263,10 @@ same-origin catalogues. Speech synthesis is not a fallback. Teaching exposure is
 credited only after the complete still-current recording sequence, or explicitly
 labelled visual support. Option replay does not choose an answer. Pause, exit,
 new input and content change cancel obsolete cues. Muted play has a visual support
-path. Music is optional and does not start with the game.
+path. Music is off by default. `campaignScore.js` supplies one original
+round per world with arrangements for exploration, travel and home.
+The shared audio owner stops the loop for speech, lessons, pause, mute,
+hidden pages and exit. Verify the game remains playable in silence.
 
 The owner's 7 October listening review accepted the standard contextual masters
 for schwa, ear_lax, ed_id and ure_no_y. once_onset reuses the unchanged approved
@@ -301,6 +341,12 @@ synthetic stage fixtures never belong to the child route or learning evidence.
 No learner history, canonical artwork or editable approved model source is removed.
 
 ## Verification and release
+
+Check the bodies, outings, acting and landscapes with the corresponding
+`soundSeekers*.test.js` tests. The flagship Playwright cases exercise a
+running jump into Muddy, a following Pal, mid-trip resume and decorating
+the room without evidence. `tests/quest-offline/rounded-campaign.spec.js`
+opens the wardrobe and an outing on a cold offline return.
 
 Verify all thirty places and 210 mission entrances, collision-safe travel, actual
 object discoveries, all 150 exact repairs and the ending. Exercise every mechanic

@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { makeHorizon, SKYLINES } from './campaignHorizon.js';
+import { lightLandscape } from './campaignLandscapeLight.js';
 import { campaignTerrainHeight, segmentDistance } from './campaignWorldLayouts.js';
 import { CAMPAIGN_GARDENS } from '../visual/visualTokens.js';
 
@@ -22,6 +24,25 @@ function patch() {
     vertex(x + radius*u, y + height, z + radius*v, color, value * 1.32);
     indices.push(i,i+1,i+2,i+2,i+1,i+3);
   }
+  function frond(x,y,z,angle,radius,width,height,color,value) {
+    // A bowed profile and a pale tip give the blades a soft silhouette.
+    const u=Math.cos(angle),v=Math.sin(angle);
+    const start=positions.length/3;
+    for (const [reach,h,w,gain] of [[0,0,.17,.54],[.26,.67,.69,.87],[.65,1,1,1.07],[1,.94,.07,1.29]]) {
+      vertex(x+u*radius*reach-v*width*w,y+h*height,z+v*radius*reach+u*width*w,color,value*gain);
+      vertex(x+u*radius*reach+v*width*w,y+h*height,z+v*radius*reach-u*width*w,color,value*gain*.95);
+    }
+    for(let i=start;i<start+6;i+=2)indices.push(i,i+2,i+3,i,i+3,i+1);
+  }
+  function bead(x,y,z,w,h,d,color) {
+    const i=positions.length/3;
+    vertex(x,y+h,z,color,1.25);
+    for(let j=0;j<7;j++) {
+      const a=j*tau/7;
+      vertex(x+Math.cos(a)*w,y,z+Math.sin(a)*d,color,.87+.12*Math.cos(a));
+      indices.push(i,i+1+(j+1)%7,i+1+j);
+    }
+  }
   function petal(x, y, z, angle, length, width, height, color) {
     const i=positions.length/3, u=Math.cos(angle), v=Math.sin(angle);
     vertex(x,y,z,color,.78);
@@ -31,13 +52,16 @@ function patch() {
     for(let j=1;j<6;j++) indices.push(i,i+j,i+j+1);
   }
   function flower(x, y, z, height, color, stem, pollen, rotation, petals) {
-    blade(x, y, z, rotation, .025, .021, height, stem, .8);
+    blade(x, y-.025, z, rotation, .001, .033, height+.07, stem, 1);
+    blade(x, y-.025, z, rotation+1.57, .001, .031, height+.07, stem, 1);
+    frond(x,y+.08,z,rotation+.18,.17,.056,.14,stem,.98);
+    frond(x,y+.11,z,rotation+3.02,.21,.05,.14,stem,1.19);
     for (let j=0;j<petals;j++) {
       const angle = rotation + j*tau/petals;
-      const h = .09 + .07*Math.cos(angle+1.2);
-      petal(x,y+height,z,angle,.18,.058,h*.61,color);
+      const h = (petals===5?.15:petals===8?.05:.086)-.074*Math.cos(angle-1.03);
+      petal(x,y+height,z,angle,petals===8?.215:.16,petals===5?.081:.06,h,color);
     }
-    for (let j=0;j<5;j++) blade(x,y+height+.035,z,j*tau/5,.073,.046,.035,pollen,1.32);
+    bead(x,y+height+.024,z,.071,.064,.071,pollen);
   }
   function build() {
     const geometry = new THREE.BufferGeometry();
@@ -48,51 +72,22 @@ function patch() {
     geometry.computeBoundingSphere();
     return geometry;
   }
-  return {blade,flower,build};
+  return {bead,frond,flower,build};
 }
 
-// Distant scenery only, outside all playable bounds. A mesa has a stepped
-// sandstone lip, a crag has a narrow peak, a meadow hill has a rolled crown.
-function horizon(world, garden, random) {
-  const positions=[], colors=[], indices=[];
-  const profile = world === 'dino' ? [[1,0],[.8,.29],[.67,.35],[.52,.77],[.56,.85],[.47,.99],[0,1]]
-    : world === 'moonwood' ? [[1,0],[.64,.4],[.52,.46],[.17,.88],[0,1]]
-    : [[1,0],[.82,.44],[.59,.78],[.33,.96],[0,1]];
-  const sides=16;
-  for (let i=0;i<34;i++) {
-    const a=i*tau/34, d=57+random()*13, height=7+random()*(world==='meadow'?10:18);
-    const c=new THREE.Color(garden.ridge).lerp(new THREE.Color(garden.sky),random()*.26);
-    const width=11+random()*7, lean=random()*.37;
-    for (const [row,[radius,h]] of profile.entries()) for(let j=0;j<sides;j++) {
-      const b=j*tau/sides, k=positions.length/3;
-      const r=radius*width*(1+.084*Math.sin(i+3*b)+.03*Math.sin(7*b));
-      positions.push(d*Math.cos(a)+r*Math.cos(b)+h*lean*width,h*height-1,d*Math.sin(a)+r*Math.sin(b));
-      const tint=(.6+h*.57)*(world==='dino' && row===3 ? .57 : 1);
-      colors.push(c.r*tint,c.g*tint,c.b*tint);
-      if(row) {
-        const next=j===sides-1 ? k+1-sides : k+1;
-        indices.push(k-sides,k,next,next,next-sides,k-sides);
-      }
-    }
-  }
-  const geometry=new THREE.BufferGeometry();
-  geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
-  geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
-  geometry.setIndex(indices);
-  geometry.computeVertexNormals();
-  return geometry;
-}
-
-export function createCountryside(scene, resources, layout, stones, shadeMap) {
+export function createCountryside(scene, resources, layout, stones, shadeMap, lighting) {
   const garden=CAMPAIGN_GARDENS[layout.worldId];
   let seed=12539*Number(layout.stageId.slice(-2));
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
   const group=new THREE.Group();
+  const light=lighting && lightLandscape(group,scene,resources,layout,lighting);
+  const distance=makeHorizon(layout,group,random);
   const bank=patch(), detail=patch(), shadows=[];
   const petals=garden.petals.map(value=>new THREE.Color(value));
   const greens=garden.blades.map(value=>new THREE.Color(value));
   const pollen=new THREE.Color(garden.pollen);
   const gravel=new THREE.Color(garden.road);
+  const loam=gravel.clone().lerp(new THREE.Color(garden.soil),.4);
   const segments=layout.roads.flatMap(road=>road.points.slice(1).map((p,i)=>[road.points[i],p,road.width/2]));
   const water=layout.water;
   function clear(x,z) {
@@ -102,7 +97,7 @@ export function createCountryside(scene, resources, layout, stones, shadeMap) {
     const [across,along]=water.axis==='x' ? [x,z] : [z,x];
     return Math.abs(across-water.at)>water.width/2+.36 || along<water.from-.3 || along>water.to+.3;
   }
-  for (let i=0;i<5400;i++) {
+  for (let i=0;i<4180;i++) {
     const x=random()*68-34,z=random()*68-37;
     if (!clear(x,z)) continue;
     let verge=Infinity;
@@ -110,29 +105,32 @@ export function createCountryside(scene, resources, layout, stones, shadeMap) {
     const y=campaignTerrainHeight(layout,x,z);
     const rotation=random()*tau;
     if (verge<-.16) {
-      if (random()<.5) continue;
+      if(verge<-.64 || random()<.45) continue;
       for(let j=0;j<3;j++) {
-        const scale=.04+.12*random();
-        bank.blade(x+random()*.31,y+.054,z+random()*.26,rotation+j,scale,scale*.27,.01,gravel,.77+random()*.43);
+        const scale=.036+.084*random();
+        const px=x+random()*.41,pz=z+random()*.3;
+        bank.bead(px,campaignTerrainHeight(layout,px,pz)+.048,pz,scale,scale*.26,scale*.55,j?gravel:loam);
       }
       continue;
     }
     const patchiness=Math.cos(x*.81+Math.sin(z*.6))+Math.sin(z*1.38+.24*x);
-    if (verge>1 && patchiness<-.16 && random()<.8) continue;
+    if (verge>.62 && patchiness<.11 && random()<.92) continue;
     const patch=i%3===0 || verge<.6 ? bank : detail;
     const blade=greens[Math.floor(random()*greens.length)];
-    const size=(verge<.15?.12:.24)+random()*.24;
-    for(let j=0;j<6;j++) {
+    const size=(verge<.15?.1:.19)+random()*.27;
+    for(let j=0;j<5;j++) {
       const a=rotation+j*2.4;
-      patch.blade(x,y-.035,z,a,size*(.42+random()*.68),size*.16,size*(.42+random()*.56),blade,.85+random()*.23,.78);
+      patch.frond(x,y-.042,z,a,size*(.56+random()*.59),size*(layout.worldId==='dino'?.245:.14),
+        size*(.5+random()*.54),blade,.81+random()*.34);
     }
-    if (patch===bank) shadows.push([x,y+.021,z,size*1.58]);
-    if (verge>.36 && (patchiness>.55 || verge<1) && random()<.21) {
+    if (patch===bank) shadows.push([x,y+.024,z,size*1.4]);
+    if (verge>.35 && (patchiness>.72 || verge<1) && random()<.24) {
       shadows.push([x,y+.026,z,.86]);
-      const color=petals[Math.floor(random()*petals.length)];
+      const color=petals[random()<.63?SKYLINES[layout.kind][6]:Math.floor(random()*petals.length)];
       for(let j=0;j<3;j++) {
         const px=x+.33*Math.cos(rotation+j*2.1),pz=z+.33*Math.sin(rotation+j*2.1);
-        bank.flower(px,campaignTerrainHeight(layout,px,pz),pz,.28+random()*.26,color,blade,pollen,rotation,layout.worldId==='dino'?8:6);
+        bank.flower(px,campaignTerrainHeight(layout,px,pz),pz,.32+random()*.26,color,blade,pollen,rotation,
+          layout.worldId==='dino'?8:layout.worldId==='meadow'?6:5);
       }
     }
   }
@@ -140,16 +138,17 @@ export function createCountryside(scene, resources, layout, stones, shadeMap) {
   const wind={value:0};
   mat.onBeforeCompile=shader=>{
     shader.uniforms.wind=wind;
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',
+      'outgoingLight += diffuseColor.rgb*.23;\n#include <opaque_fragment>');
     shader.vertexShader='uniform float wind;\n'+shader.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\n transformed.x += .031*sin(wind*1.43+position.x*1.27+position.z*1.6)*smoothstep(.04,.46,position.y);');
   };
   const fine=new THREE.Mesh(detail.build(),mat), core=new THREE.Mesh(bank.build(),mat);
   core.receiveShadow=fine.receiveShadow=true;
-  const hills=new THREE.Mesh(horizon(layout.worldId,garden,random),mat.clone());
-  group.add(core,fine,hills);
+  group.add(core,fine);
   for(const {x,z,radius} of stones) shadows.push([x,campaignTerrainHeight(layout,x,z)+.03,z,radius*2.1]);
   const shade=new THREE.InstancedMesh(new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2),
-    new THREE.MeshBasicMaterial({color:garden.soil,map:shadeMap,transparent:true,opacity:.48,depthWrite:false}),shadows.length);
+    new THREE.MeshBasicMaterial({color:garden.soil,map:shadeMap,transparent:true,opacity:.67,depthWrite:false}),shadows.length);
   const temp=new THREE.Object3D();
   shadows.forEach(([x,y,z,radius],i)=>{
     temp.position.set(x,y,z);
@@ -162,20 +161,30 @@ export function createCountryside(scene, resources, layout, stones, shadeMap) {
   const seeds=Array.from({length:184},()=>[random()*60-30,random()*2.7+.35,random()*61-32]);
   const dots=new THREE.BufferGeometry();
   dots.setAttribute('position',new THREE.Float32BufferAttribute(seeds.flat(),3));
-  const flecks=new THREE.Points(dots,new THREE.PointsMaterial({color:garden.pollen,size:.112,transparent:true,opacity:.88,depthWrite:false}));
+  const flecks=new THREE.Points(dots,new THREE.PointsMaterial({color:garden.pollen,size:layout.worldId==='moonwood'?.32:.16,transparent:true,map:shadeMap,opacity:.93,depthWrite:false,blending:THREE.AdditiveBlending}));
   group.add(flecks);
   resources.remember(group);
   scene.add(group);
-  return {dispose:()=>shade.dispose(),update(time,low,reduced) {
-    wind.value=low||reduced?0:time;
-    fine.visible=!low;
-    flecks.visible=!low&&!reduced;
-    if (!flecks.visible) return;
-    const p=dots.attributes.position;
-    for (let i=0;i<seeds.length;i++) {
-      const [x,y,z]=seeds[i];
-      p.setXYZ(i,x+Math.sin(time*.56+i),y+.31*Math.cos(time*1.27+i),z+.5*Math.sin(i+time*.29));
-    }
-    p.needsUpdate=true;
-  }};
+  return {
+    install(stage) {
+      distance.install(stage?.getObjectByName('Skyline'));
+      const canopy = stage?.getObjectByName('Canopy');
+      if (canopy) this.tree = { scene: canopy };
+    },
+    dispose:()=>shade.dispose(),
+    update(time,low,reduced,player) {
+      distance.update(time,low,reduced);
+      light?.(time,low,reduced,player);
+      wind.value=low||reduced?0:time;
+      fine.visible=!low;
+      flecks.visible=!low&&!reduced;
+      if (!flecks.visible) return;
+      const p=dots.attributes.position;
+      for (let i=0;i<seeds.length;i++) {
+        const [x,y,z]=seeds[i];
+        p.setXYZ(i,x+Math.sin(time*.56+i),y+.31*Math.cos(time*1.27+i),z+.5*Math.sin(i+time*.29));
+      }
+      p.needsUpdate=true;
+    },
+  };
 }

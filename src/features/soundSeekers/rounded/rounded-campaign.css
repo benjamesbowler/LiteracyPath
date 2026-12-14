@@ -583,9 +583,6 @@
 
 /* One compact goal above the playfield. Keep a clear corridor between the
    thumb controls and the protected area for a jumping or landing player. */
-.rc-game[data-mode=explore] {
-  --rc-raised: 0 3px 0 var(--rounded-ui-edge), 0 7px 14px var(--rounded-ui-shadow);
-}
 .rc-game[data-mode=explore] .rc-header button,
 .rc-objective .rc-listen,
 .rc-explore-footer > .rc-jump {
@@ -725,4 +722,332 @@
 .rc-duet { display: block; color: var(--rounded-ui-cobalt); font-weight: 900; }
 @media (max-width: 640px), (max-height: 540px) {
   .rc-duet { display: none; }
+}
+
+/* Exploration and the focused activity share a single landscape. The title,
+   instructions and support controls float on it in the game's reading order. */
+.rc-game {
+  --rc-raised: 0 2px 0 var(--rounded-ui-edge), 0 4px 9px var(--rounded-ui-shadow);
+  --rc-soft-glass: color-mix(in srgb, var(--rounded-ui-paper) 95%, transparent);
+  --rc-lift: 0 3px 0 var(--rounded-ui-edge), 0 6px 16px var(--rounded-153b4d77);
+}
+.rc-game[data-mode=activity] {
+  --rc-hud-height: 56px;
+  --rc-hud-width: min(244px, calc(100% - var(--rc-safe-left) - var(--rc-safe-right) - 128px));
+}
+.rc-game[data-mode=activity] .rc-header {
+  position: absolute;
+  inset: var(--rc-safe-top) var(--rc-safe-right) auto var(--rc-safe-left);
+  padding: 0;
+  border: 0;
+  background: none;
+  min-height: var(--rc-hud-height);
+  pointer-events: none;
+}
+.rc-game[data-mode=activity] .rc-brand {
+  flex: 0 0 var(--rc-hud-width);
+  margin: 0;
+  min-height: var(--rc-hud-height);
+  padding: 7px 12px 15px;
+  border-radius: 19px;
+  font: 700 clamp(17px,2.2vw,21px)/1 var(--rc-display);
+  background: var(--rc-soft-glass);
+  box-shadow: var(--rc-lift);
+}
+.rc-game[data-mode=activity] .rc-brand small {
+  margin-top: 2px;
+  color: var(--rounded-ui-muted);
+  font: 800 12px/1.1 var(--lp-font, 'Nunito', sans-serif);
+}
+.rc-game[data-mode=activity] .rc-header > span:not(.rc-brand) {
+  display: none;
+}
+.rc-game[data-mode=activity] .rc-header button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 4px 7px;
+  font: 700 12px/1.05 var(--rc-display);
+  border-radius: 18px;
+  background: var(--rc-soft-glass);
+  box-shadow: var(--rc-lift);
+  pointer-events: auto;
+}
+.rc-game[data-mode=activity] .rc-header button:first-of-type { margin-left: auto; }
+.rc-game[data-mode=activity] .rc-header svg { font-size: 25px; color: var(--rounded-ui-cobalt); }
+.rc-game[data-mode=activity] .rc-mission-rail {
+  z-index: 3;
+  top: calc(var(--rc-safe-top) + var(--rc-hud-height) - 10px);
+  left: calc(var(--rc-safe-left) + 12px);
+  width: calc(var(--rc-hud-width) - 24px);
+  height: 5px;
+}
+.rc-mission-rail i { border-radius: 4px; }
+.rc-game[data-mode=activity] .rc-activity {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  transform: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--rounded-ui-selected);
+}
+.rc-game[data-mode=activity] .rc-activity > :is([role=alert],.rc-audio-error) {
+  position: relative;
+  z-index: 2;
+}
+.rc-game[data-mode=activity] .rc-activity:has(> [role=alert]:first-child) {
+  padding-top: calc(var(--rc-safe-top) + 68px);
+}
+
+/* Small raised controls keep the foreground readable over brightly lit foliage. */
+.rc-game[data-mode=explore] .rc-explore-footer > :is(.rc-route-status,.rc-trail-guide,.rc-field-message) {
+  border-color: var(--rounded-ui-paper);
+  background: var(--rc-soft-glass);
+  box-shadow: var(--rc-lift);
+}
+.rc-game[data-mode=explore] .rc-objective-goal { border-top: none; }
+.rc-game[data-mode=explore] .rc-listen { background: var(--rounded-ui-selected); border: none; }
+.rc-game[data-mode=explore] .rc-objective-actions .rc-primary,
+.rc-game[data-mode=explore] .rc-explore-footer > .rc-primary,
+.rc-game .rc-title .rc-primary {
+  color: var(--rounded-ui-paper); background: var(--rounded-ui-cobalt);
+  box-shadow: 0 3px 0 var(--rounded-234b73), var(--rc-ui-shadow);
+}
+.rc-game[data-mode=explore] .rc-objective-actions .rc-primary svg { color: inherit; }
+.rc-game[data-mode=explore] .rc-explore-footer > .rc-primary { border-radius: 30px; font: 650 20px/1.1 var(--rc-display); }
+.rc-game[data-mode=explore] .rc-jump:active { background: var(--rounded-ui-selected); box-shadow: inset 0 3px 4px var(--rounded-ui-shadow); }
+.rc-game[data-mode=explore] .rc-jump:active { color: var(--rounded-ui-cobalt); }
+@media(max-width: 600px), (max-height: 500px) {
+  .rc-game[data-mode=activity] { --rc-hud-width: min(182px, calc(100vw - 158px)); }
+  .rc-game[data-mode=activity] .rc-brand { font-size: 14px; line-height: 1.02; padding: 5px 9px 7px; }
+  .rc-game[data-mode=activity] .rc-mission-rail { display:none; }
+  .rc-game[data-mode=explore] .rc-explore-footer > .rc-primary { font-size: 16px; }
+}
+
+/* The name and its repair beads form the top edge of the goal. Only the
+   current Pal and their action need a background over the landscape. */
+.rc-game[data-mode=explore] {
+  --rc-night-glass: color-mix(in srgb, var(--rounded-ui-ink) 87%, transparent);
+}
+.rc-game[data-mode=explore] .rc-objective {
+  width: min(294px, calc(100% - var(--rc-safe-left) - var(--rc-safe-right)));
+  padding: 0 1px 5px;
+  border: none;
+  border-radius: 20px 20px 0 0;
+  background: none;
+  box-shadow: none;
+  scrollbar-width: thin;
+}
+.rc-game[data-mode=explore] .rc-objective-heading {
+  min-height: 34px;
+  column-gap: 6px;
+  padding: 5px 12px;
+  border-radius: 18px 18px 0 0;
+  color: var(--rounded-ui-paper);
+  background: var(--rc-night-glass);
+}
+.rc-game[data-mode=explore] .rc-objective-heading h1 {
+  margin: 0 auto 0 0; font-weight: 600; font-size: clamp(17px, 1.87vw, 21px);
+}
+.rc-game[data-mode=explore] .rc-repair-progress {
+  gap: 5px; color: inherit; font-size: 12px; white-space: nowrap;
+}
+.rc-game[data-mode=explore] .rc-repair-slots { gap: 4px; }
+.rc-game[data-mode=explore] .rc-repair-slots i { width: 7px; height: 7px; border: 1px solid var(--rounded-ui-paper); }
+.rc-game[data-mode=explore] .rc-repair-slots i[data-filled=true] { transform: rotate(45deg); border-radius: 2px; border-color: var(--rounded-fff8e2); background: var(--rounded-f3c052); }
+.rc-game[data-mode=explore] .rc-objective-goal {
+  grid-template-columns: 48px minmax(0,1fr) auto;
+  min-height: 62px;
+  padding: 3px 5px;
+  gap: 6px;
+  border-radius: 0 0 20px 20px;
+  background: var(--rc-soft-glass);
+  box-shadow: var(--rc-raised);
+}
+.rc-game[data-mode=explore] .rc-objective-goal > img { width: 48px; height: 53px; }
+.rc-game[data-mode=explore] .rc-objective-goal > p { font-size: 15px; line-height: 1.1; }
+.rc-game[data-mode=explore] .rc-listen { border-radius: 50%; font-size: 11px; gap: 0; }
+.rc-game[data-mode=explore] .rc-objective-actions { margin-top: 9px; justify-content: start; }
+.rc-game[data-mode=explore] .rc-objective-actions button { border-radius: 28px; min-width: 0; font-weight: 850; }
+.rc-game[data-mode=explore] .rc-objective-actions button:only-child {
+  flex: none; width: auto; max-width: 100%; padding-inline: 18px;
+}
+.rc-game[data-mode=explore] .rc-repair-receipt {
+  border-radius: 20px; background: var(--rounded-ffe5a1); padding: 6px; box-shadow: var(--rc-raised);
+}
+.rc-game[data-mode=explore] .rc-header button {
+  background: var(--rc-night-glass);
+  color: var(--rounded-ui-paper);
+  border: 1px solid color-mix(in srgb, var(--rounded-ui-paper) 50%, transparent);
+  box-shadow: 0 3px 7px var(--rounded-ui-shadow);
+  padding-inline: 6px;
+}
+.rc-game[data-mode=explore] .rc-header svg,
+.rc-game[data-mode=explore] .rc-header .rc-song span[role] { color: var(--rounded-ui-paper); }
+.rc-game[data-mode=explore] .rc-header .rc-expedition-door svg, .rc-game[data-mode=explore] .rc-header .rc-song svg { color: var(--rounded-f3c052); }
+.rc-game[data-mode=explore] .rc-header button:active { background: var(--rounded-ui-cobalt); }
+.rc-game[data-mode=explore] .rc-header .rc-song { padding-inline: 12px; }
+.rc-game[data-mode=explore] .rc-movement button {
+  background: var(--rc-night-glass);
+  color: var(--rounded-ui-paper);
+  border: 3px solid var(--rounded-ui-paper);
+  box-shadow: 0 3px 6px var(--rounded-ui-shadow), inset 0 -3px var(--rounded-ui-shadow);
+}
+.rc-game[data-mode=explore] .rc-movement button svg { color: inherit; }
+.rc-game[data-mode=explore] .rc-movement button:active { background: var(--rounded-ui-cobalt); }
+.rc-game[data-mode=explore] .rc-jump[aria-description] svg { color: var(--rounded-f3c052); }
+.rc-game[data-mode=explore] :is(.rc-objective-actions, .rc-explore-footer) > button[data-child-primary] {
+  border: 3px solid var(--rounded-f3c052);
+}
+.rc-game[data-mode=explore] .rc-key-hint {
+  border: none; border-radius: 18px; padding: 6px 10px;
+  background: var(--rc-night-glass); color: var(--rounded-ui-paper);
+}
+.rc-game[data-mode=explore] .rc-key-hint kbd { color: var(--rounded-f3c052); }
+.rc-game[data-mode=explore] .rc-route-status { border-radius: 22px; }
+.rc-game[data-mode=explore] .rc-route-status > button { border-radius: 50%; color: var(--rounded-ui-cobalt); background: var(--rounded-ui-selected); }
+.rc-game[data-mode=explore] .rc-route-status[data-arrived=true] { min-width: 0; }
+@media (max-width: 690px), (max-height: 500px) {
+  .rc-game[data-mode=explore] .rc-header .rc-song { padding-inline: 7px; gap: 4px; }
+  .rc-game[data-mode=explore] .rc-header button { padding-inline: 3px; }
+  .rc-game[data-mode=explore] .rc-header .rc-song strong { font-size: 13px; }
+  .rc-game[data-mode=explore] .rc-objective-goal > p { font-size: 13px; }
+  .rc-game[data-mode=explore] .rc-objective-heading { min-height: 27px; padding: 4px 9px; }
+  .rc-game[data-mode=explore] .rc-objective-heading h1 { font-size: 16px; }
+}
+@media (max-width: 600px) and (min-height: 501px) {
+  .rc-game[data-mode=explore] .rc-objective { width: auto; }
+  .rc-game[data-mode=explore] .rc-header .rc-song { max-width: calc(100% - 192px); }
+  .rc-game[data-mode=explore] .rc-objective-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .rc-game[data-mode=explore] .rc-objective-actions button:only-child { width: max-content; grid-column: 1 / -1; }
+}
+@media(max-width:360px) {
+  .rc-game[data-mode=explore] .rc-trail-guide svg { display: none; }
+}
+@media(max-height:500px) {
+  .rc-game[data-mode=explore] .rc-objective { width: clamp(142px, 26%, 244px); }
+  .rc-game[data-mode=explore] .rc-objective-goal { grid-template-columns: minmax(0,1fr) 56px; gap: 3px; padding: 2px 5px; }
+  .rc-game[data-mode=explore] .rc-objective-goal > img { display:none; }
+  .rc-game[data-mode=explore] .rc-objective-actions button:only-child { padding-inline: 12px; }
+}
+@media(max-width:640px) and (max-height:500px) {
+  .rc-game[data-mode=explore] .rc-header .rc-song { max-width: 85px; padding-inline: 3px; }
+  .rc-game[data-mode=explore] .rc-header .rc-song svg { display:none; }
+  .rc-game[data-mode=explore] .rc-header button { font-size: 11px; }
+}
+@media(hover:hover) {
+  .rc-game[data-mode=explore] :is(.rc-header, .rc-movement) button:not(:disabled):hover { background: var(--rounded-ui-cobalt); }
+}
+.rc-game .rc-dialog { border: 4px solid var(--rounded-ui-paper); background: var(--rounded-ui-selected); }
+.rc-game .rc-dialog-title h2 { font: 650 clamp(24px, 3.4vw, 34px)/1.1 var(--rc-display); }
+.rc-game .rc-dialog-title button { border-radius: 50%; }
+.rc-game .rc-dialog > button, .rc-game .rc-mission-list button { box-shadow: var(--rc-raised); border-color: var(--rounded-ui-paper); }
+.rc-game .rc-journey { background: var(--rounded-ui-paper); border-radius: 16px; }
+.rc-game .rc-journey > summary { color: var(--rounded-ui-cobalt); font-weight: 850; }
+
+/* Read as the cover of the adventure. The painted entrance is immediately
+   available while the same three-dimensional cast is being loaded. */
+.rc-game[data-mode=title] .rc-header button { border-radius: 24px; box-shadow: var(--rc-lift); }
+.rc-game .rc-title { align-items: center; }
+/* The original portrait has a paper-coloured gap between the springs.
+   Let the painted cover show through while keeping the canonical source. */
+.rc-game .rc-title-hero {
+  clip-path: polygon(evenodd, -10% -10%, 110% -10%, 110% 110%, -10% 110%, -10% -10%,
+    58.3% 100.4%, 52.7% 99.0%, 52.0% 97.9%, 52.0% 94.9%, 53.0% 92.8%,
+    55.5% 90.4%, 56.6% 89.3%, 55.2% 87.9%, 56.9% 86.1%, 55.2% 84.6%,
+    56.9% 82.8%, 55.2% 81.1%, 56.9% 79.3%, 55.2% 77.5%, 56.6% 75.8%,
+    55.2% 74.2%, 52.7% 73.4%, 50.2% 73.0%, 47.0% 73.4%, 43.4% 74.4%,
+    43.1% 75.8%, 42.0% 76.6%, 44.1% 77.3%, 44.5% 78.5%, 42.7% 79.7%,
+    41.6% 80.3%, 43.8% 80.9%, 44.5% 81.8%, 44.1% 82.8%, 42.0% 83.6%,
+    44.1% 84.4%, 44.5% 85.4%, 42.7% 86.7%, 44.1% 87.9%, 44.1% 90.4%,
+    46.3% 92.4%, 47.3% 94.7%, 47.3% 97.9%, 45.6% 99.2%, 41.3% 100.4%, 58.3% 100.4%);
+}
+.rc-game .rc-title::before {
+  background: linear-gradient(0deg, var(--rounded-183b4280), transparent 49%);
+}
+.rc-game .rc-title-page {
+  padding: 0;
+  width: min(48vw, 490px);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.rc-game .rc-title-page .rc-location, .rc-game .rc-title-page .rc-save {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  background: color-mix(in srgb, var(--rounded-ui-ink) 88%, transparent);
+  color: var(--rounded-ui-paper);
+  padding: 6px 14px;
+  border-radius: 18px;
+}
+.rc-game .rc-title h1 {
+  padding-inline: .06em;
+  font: 700 clamp(64px, 9.4vw, 115px)/.85 var(--rc-display);
+  color: var(--rounded-f3c052);
+  letter-spacing: -.035em;
+  -webkit-text-stroke: .068em var(--rounded-234b73);
+  paint-order: stroke fill;
+  text-shadow: 0 .06em var(--rounded-234b73), 0 .085em .11em var(--rounded-ui-shadow);
+  margin: .12em 0 .19em;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+.rc-game .rc-title-instruction {
+  width: fit-content;
+  max-width: 31ch;
+  background: var(--rc-soft-glass);
+  border-radius: 17px;
+  padding: 8px 13px;
+  box-shadow: var(--rc-raised);
+  font-size: clamp(16px, 1.5vw, 20px);
+  margin: 12px 0;
+}
+.rc-game .rc-title .rc-primary {
+  min-width: min(300px, 100%);
+  border: 3px solid var(--rounded-ui-paper);
+  border-radius: 42px;
+  font: 600 clamp(18px, 2.1vw, 24px)/1.12 var(--rc-display);
+  padding: 10px 18px;
+}
+.rc-game .rc-title-choices { margin-top: 12px; }
+.rc-game .rc-title-choices button { border-radius: 24px; box-shadow: var(--rc-raised); padding: 6px 14px; }
+.rc-game .rc-title .rc-save { font-size: 12px; padding: 4px 10px; margin-top: 9px; }
+@media (min-width: 701px) and (min-height: 601px) {
+  .rc-game .rc-title-hero { height: min(69%, 76vw, 655px); max-width: none; bottom: 14%; }
+}
+@media(max-width: 700px), (max-height: 600px) {
+  .rc-game .rc-title-page { width: min(100%, 370px); }
+  .rc-game .rc-title h1 {
+    white-space: nowrap;
+    font-size: clamp(33px, 9.5vw, 48px);
+    margin: .34em 0 .28em;
+    letter-spacing: -.035em;
+  }
+  .rc-game .rc-title-page .rc-location { padding: 4px 10px; font-size: 12px; }
+  .rc-game .rc-title-instruction { width: fit-content; margin: 8px 0; font-size: 15px; padding: 6px 10px; }
+  .rc-game .rc-title-choices button { font-size: 14px; }
+  .rc-game .rc-title .rc-save { font-size: 11px; margin-top: 8px; }
+  .rc-game .rc-title .rc-primary { padding: 6px 14px; }
+}
+@media(max-width:700px) and (min-height:501px) {
+  .rc-game .rc-title { align-items: end; }
+  .rc-game .rc-title-hero { bottom: 41%; height: 47%; }
+}
+@media(max-width:480px) and (min-height:501px) {
+  .rc-game .rc-title-hero { width: auto; height: 100%; bottom: auto; }
+  .rc-game .rc-title-page { margin-inline: auto; }
+}
+@media(max-height:500px) {
+  .rc-game .rc-title { align-items: center; }
+  .rc-game .rc-title-page { width: min(60vw, 376px); }
+  .rc-game .rc-title h1 { font-size: clamp(32px,6.7vw,44px); margin: 12px 0 9px; }
+  .rc-game .rc-title-choices { margin-top: 8px; }
+  .rc-game .rc-title-instruction { margin: 5px 0; font-size: 13px; max-width: 100%; }
+  .rc-game .rc-title .rc-save { font-size: 11px; margin-top: 6px; }
 }

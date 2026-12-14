@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { CAMPAIGN_STAGES } from '../../src/features/soundSeekers/v3/content/campaign.js';
 import { getCampaignWorldLayout, campaignRoute } from '../../src/features/soundSeekers/rounded/campaignWorldLayouts.js';
+import { getCampaignTrail } from '../../src/features/soundSeekers/rounded/campaignWorldTrails.js';
 import { isSongNote } from '../../src/features/soundSeekers/rounded/campaignSong.js';
 import { campaignCollisionLayout } from '../../src/features/soundSeekers/rounded/campaignWorld.js';
 
@@ -24,9 +25,13 @@ async function metrics(page) {
   return page.locator(CANVAS).evaluate(canvas=>({...canvas.dataset,tabIndex:canvas.tabIndex,width:canvas.width,height:canvas.height}));
 }
 async function objectDiscoveries(page) {
-  // Passing road notes on a delivery records a separate narrative receipt.
+  // Alternate valid routes pass through song notes or trail checkpoints.
+  // Verify every extra receipt is a real trail marker in this place.
   const ids = (await page.locator(HOST).getAttribute('data-discovered')).split(',').filter(Boolean);
-  return ids.filter(id => !isSongNote(id));
+  const stage=await page.locator(CANVAS).getAttribute('data-stage-id');
+  const trail=getCampaignTrail(getCampaignWorldLayout(stage));
+  const markers=new Set(trail.checkpoints.map((_,i)=>i===trail.checkpoints.length-1?trail.id:trail.id+'-'+(i+1)));
+  return ids.filter(id => !isSongNote(id) && !markers.has(id));
 }
 async function redraw(page,action) {
   const before=Number((await metrics(page)).renderedFrames);

@@ -1,7 +1,7 @@
 """Original Sound Seekers resident sculpts. Run with Python 3, no dependencies.
 
-World units, Y up, +Z forward. One skinned draw per resident, rigid joints
-on overlapping volumes. The control rings are the editable modelling source.
+World units, Y up, +Z forward. One skinned draw per resident, blended contact
+chains from the ground to the hips. The control rings are the editable modelling source.
 Palette and markings follow the game's CAST cutouts and story bible section 3.
 """
 import hashlib
@@ -38,6 +38,8 @@ class Sculpt:
         self.joints = {'Body': (0, 0, 0)}
         self.vertices, self.faces, self.normals, self.colors, self.skin = [], [], [], [], []
         self.part = 'Body'
+        self.occluders, self.surface, self.weights = [], [], []
+        self.gloss = None
 
     def pivot(self, name, x, y, z):
         self.part = name
@@ -46,6 +48,8 @@ class Sculpt:
     def rings(self, rows, color):
         base, n = len(self.vertices), len(rows[0])
         bind = list(self.joints).index(self.part)
+        foot = self.part.startswith('Foot')
+        rough, rim = self.gloss or ((101,35) if foot else (195,138))
         for r, row in enumerate(rows):
             tint = color if isinstance(color, str) else color[r]
             rgb = [((c/255+.055)/1.055)**2.4 for c in bytes.fromhex(tint)]
@@ -56,13 +60,23 @@ class Sculpt:
                 self.vertices.append(vertex)
                 self.normals.append(normal)
                 self.colors.append([round(c*255*(.96+.04*normal[1])) for c in rgb]+[255])
+                self.surface.append((rough,rim))
+                # Weight the limb between its hip and the planted sole. Toes
+                # and boots stay rigid, the leg shapes bend at the ankle.
+                weight = 255
+                if foot:
+                    t = max(0, min(1, (vertex[1]-.245)/.446))
+                    weight = round(255*(1-t*t*(3-2*t)))
                 self.skin.append((bind, 0, 0, 0))
+                self.weights.append((weight,255-weight,0,0))
                 if r:
                     a = base + (r-1)*n + i
                     b = base + (r-1)*n + (i+1) % n
                     self.faces.extend([a, a+n, b, b, a+n, b+n])
 
     def oval(self, x, y, z, w, h, d, color, tilt=0, pitch=0, taper=0, n=10):
+        if max(w,h,d) > .2 and min(w,h,d) > .095:
+            self.occluders.append((x,y,z,min(.61,(w*h*d)**(1/3))))
         rows = []
         for j in range(1+n//2):
             lat = pi*(j*2/n-.5)
@@ -88,7 +102,34 @@ class Sculpt:
                                for val, u, v in zip((x, y, z), ref, side)) for j in range(n)])
         self.rings(rows, color)
 
+    def contact_tint(self):
+        # Project neighbouring volumes into the hemisphere at each surface
+        # sample. The diffuse colour carries the warm, local occlusion. No
+        # dynamic shadow map or extra material pass is needed for the cast.
+        for i, (x,y,z) in enumerate(self.vertices):
+            nx,ny,nz = self.normals[i]
+            shade = 0
+            for cx,cy,cz,r in self.occluders:
+                dx,dy,dz = cx-x,cy-y,cz-z
+                distance2 = dx*dx + dy*dy + dz*dz
+                if distance2 > (r+.37)**2:
+                    continue
+                toward = nx*dx + ny*dy + nz*dz
+                if toward <= 0:
+                    continue
+                distance = sqrt(distance2)
+                coverage = min(1,r*r/distance2)
+                shade += coverage * min(1,1-(distance-r)/.37) * toward/distance
+            eye = self.surface[i][0] < 90
+            tint = min(.46, .47*shade) * (.2 if eye else 1)
+            # Preserve the hand-drawn eye glints and soften reflected light
+            # along the cheek and under the rounded belly.
+            c = self.colors[i]
+            for j,k in enumerate((.86,1,1.05)):
+                c[j] = round(c[j]*(1-tint*k))
+
     def export(self):
+        self.contact_tint()
         data, views, attrs, nodes = bytearray(), [], [], []
         def field(seq, fmt='f', bounded=False):
             while len(data) % 4:
@@ -100,7 +141,7 @@ class Sculpt:
                 data.extend(struct.pack('<'+str(size)+fmt, *item))
             view = dict(buffer=0, byteOffset=start, byteLength=len(data)-start)
             entry = dict(bufferView=len(views), componentType={'f':5126,'B':5121,'H':5123}[fmt],
-                         count=len(items), type={1:'SCALAR',3:'VEC3',4:'VEC4',16:'MAT4'}[size])
+                         count=len(items), type={1:'SCALAR',2:'VEC2',3:'VEC3',4:'VEC4',16:'MAT4'}[size])
             if bounded:
                 entry.update(min=list(map(min, zip(*items))), max=list(map(max, zip(*items))))
             attrs.append(entry)
@@ -110,15 +151,19 @@ class Sculpt:
         assert len(self.vertices) < 65536
         color = field(self.colors, 'B')
         attrs[color]['normalized'] = True
-        weights = field([(255,0,0,0)]*len(self.vertices), 'B')
+        surface = field(self.surface,'B')
+        attrs[surface]['normalized'] = True
+        weights = field(self.weights, 'B')
         attrs[weights]['normalized'] = True
         primitive = dict(attributes=dict(POSITION=field(self.vertices, bounded=True), NORMAL=field(self.normals),
-                         COLOR_0=color, JOINTS_0=field(self.skin,'B'), WEIGHTS_0=weights),
+                         COLOR_0=color, _SURFACE=surface, JOINTS_0=field(self.skin,'B'), WEIGHTS_0=weights),
                          indices=field(self.faces,'H'), material=0)
         ids, inverse = {}, []
         for name, pivot in self.joints.items():
             ids[name] = idx = len(nodes)
-            parent = 'Head' if name in ('Blink','EarLeft','EarRight') else 'Body'
+            parent = 'Head' if name in ('Blink','EarLeft','EarRight','Brow','Smile') else 'Body'
+            if name == 'Gaze':
+                parent = 'Blink'
             if idx:
                 nodes[ids[parent]].setdefault('children', []).append(idx)
             nodes.append(dict(name=name, translation=sub(pivot, self.joints[parent])))
@@ -127,8 +172,15 @@ class Sculpt:
         rig = dict(inverseBindMatrices=field(inverse), skeleton=0, joints=list(ids.values()))
         nodes.append(dict(name=self.name+'Coat', mesh=0, skin=0))
         clips = []
-        for excited in (False, True):
-            duration = 1.8 if excited else 4.1
+        gentle = self.name in ('sleepy','dozy','shy','dino-shy','dino-grumpy','stone')
+        eager = self.name in ('muddy','speedy','zippy','brave','spark','giggly','cheeky')
+        energy = .56 if gentle else 1.16 if eager else .9
+        # Each Pal has its own breathing rhythm and leg length. Walk speed
+        # is 1.35 source metres per second across all gait families.
+        for action in ('Idle','Celebrate','Walk'):
+            excited = action == 'Celebrate'
+            duration = {'Idle':3.8+(ROUTE.index(self.name)*.179)%1.12,
+                        'Celebrate':1.8, 'Walk':.91 if gentle else .69 if eager else .8}[action]
             tracks, samplers = [], []
             def track(name, path, values, times=None):
                 if name not in ids:
@@ -138,24 +190,50 @@ class Sculpt:
                 samplers.append(dict(input=field([x*duration for x in timing], bounded=True), output=field(values)))
             def rotate(name, axis, angles):
                 track(name, 'rotation', [[*(sin(a/2) if i==axis else 0 for i in range(3)), cos(a/2)] for a in angles])
+            if action == 'Walk':
+                # Five of twelve intervals are planted on each step. The
+                # opposite paw leads by half a cycle. Fore and hind contacts
+                # alternate diagonally on quadrupeds.
+                stride = 1.35 * duration
+                bob = [.051 * (1-cos(i*pi/3))*.5 for i in range(13)]
+                track('Body','translation',[(0,y,0) for y in bob])
+                for name, (x,y,z) in self.joints.items():
+                    if not name.startswith('Foot'):
+                        continue
+                    offset = 6 if name.endswith('Right') != name.startswith('FootBack') else 0
+                    keys = []
+                    for i in range(13):
+                        f = (i+offset)%12
+                        swing = max(0,(f-5)/7)
+                        arc = sin(pi*swing)
+                        reach = (2.5-f)/12 if f<=5 else -2.5*cos(pi*swing)/12
+                        keys.append((x, y + arc*.159*energy - bob[i], z + reach*stride))
+                    track(name,'translation',keys)
+                rotate('Head',2,[.069*energy*sin(i*pi/4+.24) for i in range(9)])
+                rotate('Tail',1,[.17*energy*cos(i*pi/4) for i in range(9)])
+                for sign,side in zip(SIDES,('Left','Right')):
+                    rotate('Ear'+side,2,[sign*.096*energy*sin(i*pi/3-.66) for i in range(13)])
+                    rotate('Arm'+side,0,[-sign*.42*energy*cos(i*pi/4) for i in range(9)])
+                clips.append(dict(name=action,samplers=samplers,channels=tracks))
+                continue
             track('Body','scale', [(1/v**.5,v,1/v**.5) for v in
                   ([1,.92,1.04,1,.91,1.02,.97,1,1] if excited else [1,1.02,1,1.014,1])])
             if excited:
-                track('Body','translation', [(0,y,0) for y in [0,0,.22,.31,.24,0,0,.14,.18,.13,0,0]],
+                track('Body','translation', [(0,y*energy,0) for y in [0,0,.22,.31,.24,0,0,.14,.18,.13,0,0]],
                       [0,.125,.19,.25,.31,.44,.5,.56,.61,.66,.75,1])
-            rotate('Head',2,[0,-.22,.16,-.14,.08,0] if excited else [0,.06,.04,-.08,-.1,0])
+            rotate('Head',2,[v*energy for v in ([0,-.22,.16,-.14,.08,0] if excited else [0,.06,.04,-.08,-.1,0])])
             rotate('Tail',1,[0,.42,0,-.42,0]*(4 if excited else 2))
             track('Blink','scale',[(1,v,1) for v in [1,1,.16,1,1]],[0,.65,.666,.684,1])
             for sign, side in zip(SIDES, ('Left','Right')):
                 rotate('Ear'+side,2,[0,sign*.15,0,-sign*.07,0]*(3 if excited else 1))
-                rotate('Arm'+side,2,[0,sign*1.1,sign*.58,sign*1.15,0] if excited else [0,sign*.09,0])
+                rotate('Arm'+side,2,[0,sign*1.1*energy,sign*.58*energy,sign*1.15*energy,0] if excited else [0,sign*.09,0])
             clips.append(dict(name='Celebrate' if excited else 'Idle', samplers=samplers, channels=tracks))
         while len(data)%4:
             data.append(0)
         body = dict(asset=dict(version='2.0', generator='LiteracyPath / Campaign Pals'),
                     scene=0, scenes=[dict(nodes=[0,len(nodes)-1])], nodes=nodes, skins=[rig],
                     meshes=[dict(name=self.name,primitives=[primitive])], animations=clips,
-                    materials=[dict(name='Satin',pbrMetallicRoughness=dict(metallicFactor=0,roughnessFactor=.76))],
+                    materials=[dict(name='Pal coat',pbrMetallicRoughness=dict(metallicFactor=0,roughnessFactor=.76))],
                     buffers=[dict(byteLength=len(data))],bufferViews=views,accessors=attrs)
         info = json.dumps(body,separators=(',',':')).encode()
         info += b' '*(-len(info)%4)
@@ -171,30 +249,41 @@ def face(s, y, z, w, h, depth, coat, muzzle=None, bird=False, iris='65301c', sle
     front = z+depth
     if muzzle:
         o(0,y-.33*h,front-.055,w*.58,h*.43,.16,muzzle,n=16)
+    s.pivot('Brow',0,y+.44*h,front-.115)
     for d in SIDES:
+        s.part='Head'
         o(d*w*.59,y-.19*h,front-.242*depth,.11,.053,.069,'ff9687',d*.16)
         x = d*w*.365
+        s.part='Brow'
         line(INK,(x-.09,y+.44*h,front-.14,0),(x-.04,y+.51*h,front-.09,.016),
              (x+.025,y+.51*h,front-.09,.017),(x+.08,y+.46*h,front-.13,0),n=6)
+    s.part = 'Head'
     if bird:
         o(0,y-.25*h,front,.196,.078,.226,'f77713',pitch=.1,n=14)
         o(0,y-.167*h,front+.025,.22,.094,.24,'ffac19',pitch=.09,n=14)
-    else:
+    elif s.name not in ('muddy','hungry') and s.name not in ROUTE[10:22]:
+        s.pivot('Smile',0,y-.4*h,front)
         tip = front+(.107 if muzzle else 0)
         line('653238',(-.152,y-.36*h,tip-.039,.003),(-.084,y-.42*h,tip-.012,.013),
              (0,y-.45*h,tip,.012),(.084,y-.42*h,tip-.012,.013),(.152,y-.36*h,tip-.039,.003),n=6)
     s.pivot('Blink',0,y+.095*h,front)
+    s.pivot('Gaze',0,y+.095*h,front)
+    s.gloss = (77, 6)
     for d in SIDES:
+        s.part = 'Blink'
         x = d*w*.365
         eye = y+.095*h
         o(x,eye,front-.069,.14,.179,.089,INK,n=14)
         o(x,eye-.01,front-.062,.136,.165,.093,WHITE,n=14)
+        s.part = 'Gaze'
         o(x*.966,eye-.021,front-.009,.108,.143,.057,iris,n=14)
         o(x*.966,eye-.011,front+.021,.082,.112,.041,INK,n=14)
         o(x*.966-.035,eye+.044,front+.058,.038,.041,.015,'ffffff')
         o(x*.966+.041,eye-.061,front+.058,.018,.018,.009,WHITE,n=8)
+        s.part = 'Blink'
         if sleepy:
             o(x,eye+.093,front+.032,.158,.119,.061,coat,-d*.18)
+    s.gloss = None
     s.part = 'Head'
 
 
@@ -226,20 +315,25 @@ def meadow(name):
     for d, side in zip(SIDES, ('Left','Right')):
         if farm:
             for a in SIDES:
+                s.pivot(('Foot' if a>0 else 'FootBack')+side,d*.292,.135,-.21+a*.52)
                 o(d*.292,.47,-.25+a*.52,.16,.396,.16,color,taper=-.12)
                 o(d*.292,.135,-.21+a*.52,.18,.136,.205,foot,taper=.15)
+            s.part='Body'
             if name=='hungry':
                 o(.467*d,.815,-.28,.12,.33,.36,accent,.1*d)
                 o(.433*d,1.04,-.03,.103,.2,.21,accent)
         else:
             x = d*(.36 if pig else .241)
+            s.pivot('Foot'+side,d*.566 if pig else x,.132,.21 if pig else 0)
             if not pig:
                 o(x,.287,-.005,.097 if bird else .18,.255,.155,color if not bird else foot)
             if pig:
                 o(d*.511,.282,.09,.219,.29,.24,color,-d*.55)
                 o(d*.573,.157,.232,.164,.155,.122,'eb837f',-d*.55)
+                s.part = 'Body'
                 o(d*.372,.651,.293,.126,.179,.062,accent)
                 o(d*.348,.753,.309,.092,.124,.072,accent)
+            s.part = 'Foot'+side
             for j in (-1,1) if pig else (-1,0,1):
                 o((d*.566 if pig else x)+.084*j,.105,.292 if pig else .137,.104,.105,.217 if not bird else .24,foot)
             s.pivot('Arm'+side,d*(w*.65),.985,0)
@@ -268,11 +362,15 @@ def meadow(name):
                 o(.96,.828,-.233,.138,.18,.129,foot,.77)
     face(s,y,z,w,h,.585,color,WHITE if mouse or name=='speedy' else 'ffcd83' if pet else 'ebdedd' if farm else None,bird,sleepy=name=='sleepy')
     if pig or name=='hungry':
-        o(0,y-.113,z+.603,.279,.194,.169,'f37772',n=18)
+        s.gloss=(110,80)
+        o(0,y-.113,z+.603,.265,.192,.173,'f37772',n=24)
+        s.gloss=None
         if pig:
+            s.pivot('Smile',0,y-.314,z+.516)
             line('6d3232',(-.241,y-.229,z+.533,.003),(-.156,y-.294,z+.534,.018),
                  (0,y-.344,z+.516,.019),(.156,y-.294,z+.534,.018),(.241,y-.229,z+.533,.003))
 
+        s.part='Head'
         for d in SIDES:
             o(d*.102,y-.112,z+.762,.05,.081,.026,'882e35',d*.18)
             for dx,dy,k in ((0,0,.131),(.04,.105,.094),(-.06,-.1,.1)):
@@ -357,10 +455,12 @@ def dinosaur(name):
     for d,side in zip(SIDES, ('Left','Right')):
         for row in (SIDES if quad else [0]):
             x, f = d*(.37 if quad else .347), -.177+row*.58
+            s.pivot(('FootBack' if row<0 else 'Foot')+side,x,.155,f+.084)
             o(x,.465,f,.223,.437,.235,coat,taper=-.066)
             o(x,.155,f+.084,.228,.16,.304,coat)
             for j in (-1,0,1):
                 o(x+.129*j,.084,f+.302-.046*abs(j),.073,.081,.136,CREAM,pitch=.22)
+        s.part='Body'
         for j in range(3):
             o(d*(.543-.061*j),1.043+.106*j,-.33+j*.129,.102,.083,.107,spots)
         if not quad:
@@ -410,11 +510,13 @@ def dinosaur(name):
         for j in range(3):
             o(d*w*(.328+.233*j),y+w*(.793-j*.118),z+.183,.068,.071,.096,spots)
     top = tip+(.521 if wing else .294)
+    s.pivot('Smile',0,y-.308,top-.025)
     line(INK,(-w*.61,y-.26,top-.111,.002),(-w*.33,y-.308,top-.025,.014),(0,y-.336,top-.011,.014),
          (w*.33,y-.308,top-.025,.014),(w*.61,y-.26,top-.111,.002))
     if name in ('chompy','zippy','cheeky'):
         for d in SIDES:
             o(d*.22,y-.341,top-.028,.052,.071,.039,WHITE,taper=-.432)
+    s.part='Head'
     rainbow = ['ea4452','ff8126','ffd430','5cbd61','4896db','9350bd']
     if name=='sunny':
         o(0,y+.137,z-.241,.884,.854,.218,'ffb328',n=18)
@@ -471,6 +573,7 @@ def woodland(name):
     for d,side in zip(SIDES, ('Left','Right')):
         x = d*(.363 if giant else .26)
         boot = BROWN if child else GOLD if owl else skin
+        s.pivot('Foot'+side,x,.151,.068)
         o(x,.421,0,.224 if giant else .162,.363,.174,suit if child else skin)
         o(x,.151,.068,.231,.155,.289,boot)
         if child:
@@ -479,6 +582,7 @@ def woodland(name):
         else:
             for j in (-1,0,1):
                 o(x+.131*j,.086,.277,.077,.091,.152,CREAM if dragon else boot)
+        s.part='Body'
         if wings:
             for j in range(3):
                 o(d*(.858+.074*j),1.368-.204*j,-.21,.277,.64-.076*j,.064,'f58cee' if dragon else 'c2ed4f',-d*(.799+.413*j),taper=.34)

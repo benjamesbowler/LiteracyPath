@@ -1,3 +1,4 @@
+import {courseFor,tripStamp,tripProgress} from './campaignTrips.js';
 import { isSongNote } from './campaignSong.js';
 import { prepareCampaignLearningRecovery } from "./campaignLearningResponse.js";
 import { CAMPAIGN_VERSION, CAMPAIGN_STAGES, CAMPAIGN_MISSIONS, getCampaignMission } from '../v3/content/campaign.js';
@@ -34,7 +35,11 @@ export function recordRoundedDiscovery(progress, event, now) {
   const authored = event.kind === CAMPAIGN_TRAIL_ID
     ? trail && (trail.id === event.id || (nextMark < trail.checkpoints.length && event.id === trail.id+'-'+nextMark))
     : layout?.discoveries.some(item => item.id === event.id && item.kind === event.kind);
-  if (!authored && !(event.kind === 'song' && isSongNote(event.id))) return progress;
+  if (event.kind === 'outing') {
+    const course=courseFor(CAMPAIGN_STAGES.find(item=>item.id===event.stageId));
+    const count=tripProgress(course,ids);
+    if(event.id==='hideaway' ? count<1 : count>=course.stations.length || event.id!==tripStamp(count))return progress;
+  } else if (!authored && !(event.kind === 'song' && isSongNote(event.id))) return progress;
   const id = `${event.stageId}:${event.id}`;
   if (progress.campaign.gameDiscoveries?.[id]) return progress;
   return { ...progress, updatedAt: now, campaign: { ...progress.campaign, gameDiscoveries: {

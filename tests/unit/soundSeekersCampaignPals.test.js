@@ -7,7 +7,7 @@ import { AnimationMixer, Box3 } from 'three';
 import { CAMPAIGN_MISSIONS } from '../../src/features/soundSeekers/v3/content/campaign.js';
 import manifest from '../../demos/sound-seekers/assets/pals/manifest.json' with { type:'json' };
 
-test('every campaign host has a local model, including a rig and two playable clips', async () => {
+test('every campaign host has a local model, including a rig and three playable clips', async () => {
   const current = new Set(CAMPAIGN_MISSIONS.map(m => m.residentId));
   const original = new Set(['bouncy','clucky','splashy','woolly']);
   assert.deepEqual(new Set([...original,...Object.keys(manifest.models)]),current);
@@ -20,7 +20,7 @@ test('every campaign host has a local model, including a rig and two playable cl
     total += bytes.length;
     const {scene,animations,parser} = await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
     assert.ok(parser.json.buffers.every(buffer=>!buffer.uri));
-    assert.deepEqual(animations.map(clip=>clip.name),['Idle','Celebrate']);
+    assert.deepEqual(animations.map(clip=>clip.name),['Idle','Celebrate','Walk']);
     let triangles=0;
     scene.traverse(o=>{
       if(!o.isMesh) return;

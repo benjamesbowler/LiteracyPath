@@ -4,154 +4,154 @@
   "rights": "First-party Sound Seekers game assets",
   "models": {
     "muddy": {
-      "bytes": 201312,
-      "triangles": 7100,
-      "sha256": "a4fa07b9f84d828d95559478ad717e6c9061514c038d12c4ab3d261beff423c4"
+      "bytes": 219860,
+      "triangles": 7304,
+      "sha256": "3cc89124bedcc88ccf576a68063fb698316d8ee829f8155e66a885429d37342e"
     },
     "tiny": {
-      "bytes": 178176,
+      "bytes": 191172,
       "triangles": 6224,
-      "sha256": "e48f5bce63bc6690df0857dad740f0e1f7d5cfc6e0ac6bc5c5266fb006be389d"
+      "sha256": "d58edf9d343f50043ee282c2fc0eda645db9d54d15a289506254dd8cfe9b85bb"
     },
     "shy": {
-      "bytes": 178172,
+      "bytes": 191176,
       "triangles": 6224,
-      "sha256": "4b8f521af30149b6794677a7bc38f2e11222a2d397afc8974d6af3a4b69e82b7"
+      "sha256": "4a55d8b4ae461091db1f79a8ebc886197058c93f1433114d929350423cbfad2a"
     },
     "sleepy": {
-      "bytes": 166784,
+      "bytes": 179180,
       "triangles": 5920,
-      "sha256": "4b7e6cfc27a084be9e23ee3f936753931f3f8d1c1d9435e4a18ca086c3bde285"
+      "sha256": "0cb049c64146b8eda87ab75ca16544ff0f60b35c8ce0b5a07518dd1285828c91"
     },
     "brave": {
-      "bytes": 158900,
+      "bytes": 169292,
       "triangles": 5644,
-      "sha256": "616d96ddc19740b0972e7960953a9d2ea83f9ca9389eaa41c72394b234604d5d"
+      "sha256": "f732c3944d946ab1249066c4356efd05e823db97e1d708ec7661eb45b3175287"
     },
     "giggly": {
-      "bytes": 158900,
+      "bytes": 169304,
       "triangles": 5644,
-      "sha256": "068f85668b7d990f5d062dee6a847bbe510efd91f07f2fbd0dc60772fb302cb5"
+      "sha256": "9f2afdebdd1f1d42195a2d94b81a77310a0f8b126ee5dc4a53749c428254a612"
     },
     "hungry": {
-      "bytes": 203264,
-      "triangles": 7272,
-      "sha256": "cd8efff906a240f27f9b03b2d0ba5d55fa9f0ea814aa4831071b6991d187b90e"
+      "bytes": 222196,
+      "triangles": 7476,
+      "sha256": "f6bd569e1a0fd1a3c1b7161fe9b8dad6ad363541b57b23d2a19127118d367a70"
     },
     "cuddly": {
-      "bytes": 194812,
+      "bytes": 208428,
       "triangles": 6792,
-      "sha256": "b23ee3366e7432badd876997884ab52472a5df0516c82869f94ae1ab98956596"
+      "sha256": "006976eaa0284e14f9491fbc7a55908b4cce8715ea7e76728240fc0ba1676dc1"
     },
     "noisy": {
-      "bytes": 174076,
+      "bytes": 185572,
       "triangles": 6144,
-      "sha256": "c8da1b78be2ceb67ac1cc62b45df3c3b0137c569e53f864c56dfc590d4f53db4"
+      "sha256": "f479f918d750c091c548f5850b92665ecd4fd4d2a361e4472f2324060a028be7"
     },
     "speedy": {
-      "bytes": 181768,
+      "bytes": 194920,
       "triangles": 6348,
-      "sha256": "7016d34024c7eef6da06514f80b86054ed2df854e2d3c52975b85f597c2dbe4f"
+      "sha256": "72abdd6a4fd7b9fefd9cfd8befb77c67a2a07f2f497e3cfc36a9f61b23997141"
     },
     "sunny": {
-      "bytes": 289000,
-      "triangles": 10400,
-      "sha256": "66834c10fff854ffb241e383ceb716b74a8ce1e13db9cd036652c30141fc2eff"
+      "bytes": 304632,
+      "triangles": 10352,
+      "sha256": "4d1dc9c0dc31d17a68bf0acf8caa234db2795da932427cc37fe6339b48760509"
     },
     "clumsy": {
-      "bytes": 211808,
-      "triangles": 7556,
-      "sha256": "93c21c6ae253d50dc2f6c1f4fed99d71f4c5649ce2fbc9f3517c006ec4f824e8"
+      "bytes": 224148,
+      "triangles": 7508,
+      "sha256": "e2deed1b3958b34c72efc80685c3ef75b65f05ac4fbd53f2a557639f44f3cf17"
     },
     "dozy": {
-      "bytes": 230616,
-      "triangles": 8268,
-      "sha256": "1ea67347911ac6d8f82a90b53bd8ebc359051719c2b752e5f3745a656f8301c8"
+      "bytes": 243772,
+      "triangles": 8220,
+      "sha256": "d8784d5dcfce614a5983075c3fbda2b2d52dc6ee2915e3b6d7ad5aecdacba91f"
     },
     "zippy": {
-      "bytes": 246828,
-      "triangles": 8836,
-      "sha256": "00fa2b390772c9b6112db1c006fe951ac6c1723ac78ac2d513d995f656557998"
+      "bytes": 260304,
+      "triangles": 8788,
+      "sha256": "9863963f2c3b3ba8c2891c0983e202888be5284f5afcc8572a1f4b53393630c9"
     },
     "wiggly": {
-      "bytes": 211808,
-      "triangles": 7556,
-      "sha256": "039a847690505871b57fdd639a4f98cdac0ab77e05c2b02faf0a4439c200926f"
+      "bytes": 224160,
+      "triangles": 7508,
+      "sha256": "f81293648533e26dcdcc7848404c9afaf09f15a0b627b1c9925365cd1ad9fab2"
     },
     "honky": {
-      "bytes": 218756,
-      "triangles": 7756,
-      "sha256": "b608080f01fa496c18552c4d5449741cca856ae9bab1682218693334eea5d7c7"
+      "bytes": 231016,
+      "triangles": 7708,
+      "sha256": "87a0fc90a11fd0ae1e0edfde05ffc1f3b89dc63eecb97efcc0cb62e24f232ae1"
     },
     "fancy": {
-      "bytes": 244408,
-      "triangles": 8768,
-      "sha256": "3104217b196dabbfcb60b1e858617a82060b3ed8c93eb9a244277f3a0cefd90d"
+      "bytes": 258164,
+      "triangles": 8720,
+      "sha256": "c99ba06f10239a62dba72b95146d65e8383c8becb886c734dc2c96c3bf9d4202"
     },
     "bossy": {
-      "bytes": 227876,
-      "triangles": 8076,
-      "sha256": "7408e0fec7a34d6643df3d920c8d441bb2c3e63a6e790c81e6fa0503e686d15f"
+      "bytes": 240480,
+      "triangles": 8028,
+      "sha256": "21733c498fff2c195ca10b486263bd2ada1d7ec086fe594f6da39945021fd1fd"
     },
     "dino-grumpy": {
-      "bytes": 269656,
-      "triangles": 9660,
-      "sha256": "d1abc816a0b16a006e35508a02665437ad2ff6a9ef38446f4200f8cb0257ffa9"
+      "bytes": 284472,
+      "triangles": 9612,
+      "sha256": "05e1734a03f897e3108b069eb3b4406d0dae756ee6c0de6d03fcc1f6ba90aa0d"
     },
     "cheeky": {
-      "bytes": 224280,
-      "triangles": 7956,
-      "sha256": "53a9a277f28752c690b21442b3db053dca67d759d75afe3dec03514998d4b707"
+      "bytes": 236792,
+      "triangles": 7908,
+      "sha256": "6d69274240107a31af56de03e71c8235969144bbc461c6eea3a69e2334d835ee"
     },
     "dino-shy": {
-      "bytes": 211800,
-      "triangles": 7556,
-      "sha256": "d8644befe04afd4d5a1918188dd8f0f64c4bfcc32e5368d549fec3330f59b6c3"
+      "bytes": 224108,
+      "triangles": 7508,
+      "sha256": "26c6dcd672f568e4b1ecefb1de887f1759123616db3a4cb5888d93cd11dbda96"
     },
     "chompy": {
-      "bytes": 227916,
-      "triangles": 8108,
-      "sha256": "fe3a1dc8a905eb156b52b7b33306775f163ed85e0d1b4080b73001c4318aa655"
+      "bytes": 240500,
+      "triangles": 8060,
+      "sha256": "4befcf6f580e55b9e4ed8095d74af37cd2285276d6be36b2cc4cf039ea28b140"
     },
     "wren": {
-      "bytes": 242876,
+      "bytes": 257156,
       "triangles": 8672,
-      "sha256": "a200fe3956e61387f9390921a22e233dfb00e154b14d42d994e66007a815fa8f"
+      "sha256": "59545d21075fe589efd9ef2a79b1c4ca26fe9fcf1dfaf865ec534f6d3d9f14b3"
     },
     "burrow": {
-      "bytes": 175628,
+      "bytes": 186952,
       "triangles": 6304,
-      "sha256": "df8e087c81f269d4977285a3e9f8f5aa87e6831298c33e97845bd207889a3f37"
+      "sha256": "40d43fec3ea9db442329d49dd6be2163f2f89a5f1da1798e26739869d239c2e2"
     },
     "flint": {
-      "bytes": 192228,
+      "bytes": 204296,
       "triangles": 6864,
-      "sha256": "2dc3245cba2986f0db8575e8086de47d504edc617a8bec09a6e17c1ec0f44389"
+      "sha256": "44a13b11308032082ffb56ded2b0d4b9c6f6df4fc9f9409afa600c7df4c37740"
     },
     "luna": {
-      "bytes": 184548,
+      "bytes": 196140,
       "triangles": 6560,
-      "sha256": "9e07739f86424d9f757887e2b44ff1edae11f842fe67e4ae89d3ef67f343a1cd"
+      "sha256": "c264fa4516fac0502df376936eb6570f08f543d3dae27d611d31285fde9347a4"
     },
     "glimmer": {
-      "bytes": 213384,
+      "bytes": 226868,
       "triangles": 7496,
-      "sha256": "9f7f73f1573bc1830ff8df44ec6a67adcbe54807eb902c6be737e44233f85fd2"
+      "sha256": "daf3482b8f5cb4227118aa7fcfb59e57b73f2fbbf8f212b3873b8cceda94fa9c"
     },
     "fern": {
-      "bytes": 199896,
+      "bytes": 212268,
       "triangles": 7036,
-      "sha256": "72c7ed3113ab187bf2566cd640d8859ad873bf992901cb2c89dcef4797932cb5"
+      "sha256": "d3efbcb6ba0f50ea062c0076efd3df7fc5dcd59968a697330a3cd13ae29ac0e9"
     },
     "spark": {
-      "bytes": 215916,
+      "bytes": 229048,
       "triangles": 7632,
-      "sha256": "d5098bf43d05d47fd77bc750e6d1562066d8f64df89c6c9a65ca51206803c5c3"
+      "sha256": "798c4f4453bb8d7812625840e0d30b64ce866aa3132c58290fed20a02207ce4c"
     },
     "stone": {
-      "bytes": 149128,
+      "bytes": 159336,
       "triangles": 5272,
-      "sha256": "89860a7f50bc561ed751aa9f901a975b10d5c26732407fbc55de53655ef6b9d8"
+      "sha256": "4234bf20d6ca0b7f7db26a7377920cb55dda40645b052fb9225f2c2846f3af5b"
     }
   }
 }

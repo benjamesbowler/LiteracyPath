@@ -1,3 +1,9 @@
+import { addRootCrossing, createRootBridge, rootBridgeHeight } from './campaignRootBridge.js';
+import { craftProps, finishMaterials, softBoxGeometry } from './campaignPropMaterials.js';
+import { actorShadows, groundRepairs } from './campaignContactShadows.js';
+import { createOutfits } from './campaignOutfits.js';
+import { actorFootprint, createCampaignActor, campaignWalkRate } from './campaignActing.js';
+import { occupiedGround, walkResident, settleResident } from './campaignBodies.js';
 import { CAMPAIGN_VISTAS } from './campaignVista.js';
 import { createCampaignDiorama } from './campaignDiorama.js';
 import { CAST } from '../v3/content/cast.js';
@@ -14,7 +20,7 @@ import { arcadePixelRatio } from '../../../components/learn/games/shared/arcadeR
 import { stepCampaignResident } from './campaignResidentBehavior.js';
 import { campaignGroundColour, campaignRoadGeometry, campaignSpringStoneGeometry, sampleCampaignRoads } from './campaignWorldSurface.js';
 import { getCampaignStage, getCampaignMission } from '../v3/content/campaign.js';
-import { getCampaignWorldLayout, CAMPAIGN_WORLD_THEMES, campaignTerrainHeight, campaignCanWalk, campaignRoute, campaignSegmentWalkable, segmentDistance } from './campaignWorldLayouts.js';
+import { getCampaignWorldLayout, CAMPAIGN_WORLD_THEMES, campaignTerrainHeight, campaignCanWalk, campaignRoute, campaignSegmentWalkable, segmentDistance, campaignRoadSamples } from './campaignWorldLayouts.js';
 import { CAMPAIGN_ROUNDED_RESTORATIONS, getRoundedCampaignRestoration } from './campaignRestorations.js';
 import { advanceCampaignTrail, campaignTrailTarget, campaignTrailProgress, getCampaignTrail } from './campaignWorldTrails.js';
 import { createCampaignTrailView } from './campaignTrailView.js';
@@ -183,6 +189,32 @@ export function campaignPropCollision(prop,landmark) {
   if(radius<.28)return null;
   return {kind:prop.kind,x:landmark.x+prop.x,z:landmark.z+prop.z,r:radius};
 }
+// A lookout and the return stand are physical objects. Set them to one
+// side of the road, keeping the action's original approach point walkable.
+const placement = new WeakMap();
+function discoveryStands(layout) {
+  if(placement.has(layout))return placement.get(layout);
+  const offsets=[];
+  const roads=layout.roads.flatMap(road=>[road.points,campaignRoadSamples(road)]);
+  for(const mission of layout.missions)roads.push([[layout.spawn.x,layout.spawn.z],[mission.x,mission.z]]);
+  for(const d of layout.discoveries){
+    const point=d.kind==='carry'?d.destination:d.source;
+    const r=d.kind==='carry'?.32:.45;
+    let best,score=-Infinity;
+    for(const reach of [1.38,1.67,1.96,2.24])for(let i=0;i<24;i++){
+      const a=-.72+i*Math.PI/12;
+      const x=point.x+reach*Math.cos(a),z=point.z+reach*Math.sin(a);
+      if(!campaignCanWalk(layout,x,z)) continue;
+      const dist=Math.min(...roads.map(path=>Math.min(...path.slice(1).map((b,n)=>segmentDistance(x,z,path[n],b)))));
+      const value= Math.min(0,dist-r-.59)*12 - reach + (Math.cos(a)+(d.kind==='carry'?2:-1)*Math.sin(a))*.18;
+      if(value>score){best={x,z,r,kind:d.kind==='carry'?d.standKind:d.itemKind};score=value;}
+    }
+    offsets.push(best);
+  }
+  placement.set(layout,offsets);
+  return offsets;
+}
+
 export function campaignCollisionLayout(layout,completed=[],low=false) {
   const state=getRoundedCampaignRestoration(layout.stageId,completed);
   const trees=low?layout.trees.filter((_,i)=>i%3===0):layout.trees;
@@ -195,11 +227,14 @@ export function campaignCollisionLayout(layout,completed=[],low=false) {
     minZ:layout.landmark.z+p.z-p.size*(p.kind==='path'?.35:.75),maxZ:layout.landmark.z+p.z+p.size*(p.kind==='path'?.35:.75),
     height:campaignTerrainHeight(layout,layout.landmark.x,layout.landmark.z)+p.lift+p.size*(p.kind==='path'?.085:.23)
   }));
-  return {...layout,obstacles,crossings};
+  obstacles.push(...discoveryStands(layout));
+  const rootBridge=addRootCrossing(layout,state,obstacles);
+  return {...layout,obstacles,crossings,rootBridge};
 }
 export function campaignWalkHeight(layout,x,z) {
   const ground=campaignTerrainHeight(layout,x,z);
   const deck=(layout.crossings||[]).filter(c=>x>=c.minX&&x<=c.maxX&&z>=c.minZ&&z<=c.maxZ).map(c=>c.height);
+  if(layout.rootBridge)deck.push(rootBridgeHeight(layout,x,z));
   return Math.max(ground,...deck) + campaignSpringHeight(layout, x, z);
 }
 
@@ -276,6 +311,7 @@ export function campaignRepairLookout(layout, missionId, completed) {
   if (!completed.includes(missionId)) return null;
   const repair = getRoundedCampaignRestoration(layout.stageId, completed)?.props.find(prop => prop.missionId === missionId && prop.installed);
   if (!repair) return null;
+  if (repair.kind==='mat' && layout.rootBridge) return { x:layout.rootBridge.x, z:layout.rootBridge.z };
   const subject = { x: layout.landmark.x + repair.x, z: layout.landmark.z + repair.z };
   // Stand on the camera-facing side so Bouncy and the new part share the
   // frame. Try nearby verges if a tree, water or another repair fills it.
@@ -297,29 +333,36 @@ function makeFurniture(theme,resources) {
   const colors={wood:theme.wood,cream:theme.cream,sage:theme.leaf,rose:theme.flower,gold:SOUND_SEEKERS_ROUNDED_PALETTE['e8b76e'],soil:theme.soil,rock:theme.rock,water:theme.water,white:SOUND_SEEKERS_ROUNDED_PALETTE['fff8e5'],dark:SOUND_SEEKERS_ROUNDED_PALETTE['615f5b']};
   const mats=Object.fromEntries(Object.entries(colors).map(([id,color])=>{const m=new THREE.MeshStandardMaterial({color,roughness:.88});resources.materials.add(m);return[id,m];}));
   mats.glow=new THREE.MeshStandardMaterial({color:theme.cream,emissive:theme.light,emissiveIntensity:.6,roughness:.5});resources.materials.add(mats.glow);
-  const sphere=new THREE.SphereGeometry(1,16,12),cylinder=new THREE.CylinderGeometry(1,1,1,14),torus=new THREE.TorusGeometry(1,.09,8,24),box=new THREE.BoxGeometry(1,1,1);
+  const sphere=new THREE.SphereGeometry(1,16,12),cylinder=new THREE.CylinderGeometry(1,1,1,14),torus=new THREE.TorusGeometry(1,.09,8,24),box=softBoxGeometry();
   [sphere,cylinder,torus,box].forEach(g=>resources.geometries.add(g));
   function mesh(parent,g,m,x=0,y=0,z=0,sx=1,sy=1,sz=1){const o=new THREE.Mesh(g,mats[m]||m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
   const oval=(p,x,y,z,sx,sy,sz,m)=>mesh(p,sphere,m,x,y,z,sx,sy,sz);
-  const plank=(p,x,y,z,sx,sy,sz,m='wood')=>oval(p,x,y,z,sx,sy,sz,m);
+  const plank=(p,x,y,z,sx,sy,sz,m='wood')=>mesh(p,box,m,x,y,z,2*sx,2*sy,2*sz);
   const pole=(p,x,y,z,h=.8,r=.08,m='wood')=>mesh(p,cylinder,m,x,y+h/2,z,r,h,r);
   function ring(parent,x,y,z,r,m='cream',vertical=false){const o=mesh(parent,torus,m,x,y,z,r,r,r);if(!vertical)o.rotation.x=Math.PI/2;return o;}
   function curve(parent,points,r=.06,m='cream') {const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(p=>new V(...p))),20,r,7,false);resources.geometries.add(g);g.userData.transient=true;return mesh(parent,g,m);}
-  function container(parent,wide=.58,height=.62,color='wood') {
-    const profile=[[0,0],[wide*.6,.03],[wide,.16],[wide*.95,height],[wide*.8,height],[wide*.78,.17],[0,.11]].map(p=>new THREE.Vector2(...p));
-    const g=new THREE.LatheGeometry(profile,20);resources.geometries.add(g);g.userData.transient=true;mesh(parent,g,color);ring(parent,0,height,0,wide*.89,'cream');
-  }
-  function basket(parent){container(parent);curve(parent,[[-.52,.55,0],[-.38,1.04,0],[.38,1.04,0],[.52,.55,0]]);}
+  finishMaterials(mats);
+  resources.rememberTexture(mats.wood.map);
+  const {vessel,basket,dish,textile,boat,wheel,lantern,shrubs}=craftProps({mesh,oval,plank,pole,ring,curve,resources});
   function flower(parent,x=0,z=0){pole(parent,x,.05,z,.5,.028,'sage');for(let i=0;i<5;i++){const a=i*Math.PI*2/5;oval(parent,x+Math.cos(a)*.13,.58,z+Math.sin(a)*.13,.16,.05,.12,'rose');}oval(parent,x,.6,z,.08,.06,.08,'gold');}
   function frame(parent,width=1.5,height=1.6){pole(parent,-width/2,0,0,height);pole(parent,width/2,0,0,height);plank(parent,0,height,0,width/2+.12,.08,.11);}
   function sign(parent,direction){pole(parent,0,0,0,.95);plank(parent,0,.85,0,.66,.22,.08,'cream');const dir=direction==='left'?-1:1;const arrow=new THREE.Shape();arrow.moveTo(-.3*dir,-.035);arrow.lineTo(.2*dir,-.035);arrow.lineTo(.2*dir,-.13);arrow.lineTo(.43*dir,0);arrow.lineTo(.2*dir,.13);arrow.lineTo(.2*dir,.035);arrow.lineTo(-.3*dir,.035);arrow.closePath();const g=new THREE.ShapeGeometry(arrow);resources.geometries.add(g);g.userData.transient=true;const o=mesh(parent,g,'sage',0,.85,.087);return o;}
-  function bridge(parent,length=2.26,rails=true){for(let i=0;i<12;i++)plank(parent,(i/11-.5)*length,.16,0,.15,.07,.75);if(rails){for(const z of [-.68,.68]){for(const x of [-length/2,length/2])pole(parent,x,.15,z,.62,.05);curve(parent,[[-length/2,.74,z],[0,.66,z],[length/2,.74,z]],.035,'cream');}}}
-  function shelf(parent){frame(parent,1.65,1.85);for(const y of [.35,1,1.75])plank(parent,0,y,0,.88,.07,.3);}
-  function roof(parent){const points=[new THREE.Vector2(0,.82),new THREE.Vector2(.1,.81),new THREE.Vector2(1,.15),new THREE.Vector2(1.05,0),new THREE.Vector2(.95,0),new THREE.Vector2(0,.72)];const g=new THREE.LatheGeometry(points,4);resources.geometries.add(g);g.userData.transient=true;const o=mesh(parent,g,'sage');o.rotation.y=Math.PI/4;o.scale.set(1,.75,1.25);}
+  function bridge(parent,length=2.26,rails=true){for(let i=0;i<12;i++)plank(parent,(i/11-.5)*length,.16,0,length/23,.07,.75);if(rails){for(const z of [-.68,.68]){for(const x of [-length/2,length/2])pole(parent,x,.15,z,.62,.05);curve(parent,[[-length/2,.74,z],[0,.66,z],[length/2,.74,z]],.035,'cream');}}}
+  function shelf(parent){
+    frame(parent,1.65,1.13);
+    for(const y of [.15,.56,1.12])plank(parent,0,y,0,.88,.054,.3);
+    for(const x of [-.81,.81])for(const z of [-.228,.228])pole(parent,x,0,z,1.11,.042);
+  }
+  function roof(parent,lift=0){const points=[new THREE.Vector2(0,.82),new THREE.Vector2(.1,.81),new THREE.Vector2(1,.15),new THREE.Vector2(1.05,0),new THREE.Vector2(.95,0),new THREE.Vector2(0,.72)];const g=new THREE.LatheGeometry(points,4);resources.geometries.add(g);g.userData.transient=true;const o=mesh(parent,g,'sage');o.rotation.y=Math.PI/4;o.scale.set(1,.75,1.25);o.position.y=lift+.075;}
   function crate(parent){for(const z of [-.38,.38])for(const y of [.16,.4,.64])plank(parent,0,y,z,.48,.095,.04);for(const x of [-.42,.42])for(const y of [.16,.4,.64])plank(parent,x,y,0,.04,.095,.4);plank(parent,0,.08,0,.5,.05,.42);}
   function page(parent,kind){mesh(parent,box,'cream',0,.13,0,.75,.025,.52);if(kind==='letter'){curve(parent,[[-.36,.15,-.24],[0,.15,.1],[.36,.15,-.24]],.018,'wood');}else for(let i=0;i<3;i++)plank(parent,0,.155,-.16+i*.12,.24,.008,.012,'wood');}
-  function wheel(parent,turned=false){const rotor=new THREE.Group();rotor.position.y=.65;rotor.rotation.x=turned?.44:0;parent.add(rotor);const t=ring(rotor,0,0,0,.53,'wood',true);t.rotation.y=Math.PI/2;for(let i=0;i<6;i++){const a=i*Math.PI/3;curve(rotor,[[0,0,0],[0,Math.sin(a)*.52,Math.cos(a)*.52]],.05,'cream');}oval(rotor,0,.43,0,.06,.07,.08,'rose');pole(parent,0,0,0,.7,.09);}
-  function stairs(parent){for(let i=0;i<6;i++)plank(parent,(i-2.5)*.25,.12+i*.14,0,.2,.11,.56,'rock');}
+  function stairs(parent){
+    for(let i=0;i<6;i++){
+      const half=.09+i*.07;
+      plank(parent,(i-2.5)*.25,half,0,.127,half,.56,'rock');
+      plank(parent,(i-2.5)*.25,half*2,0,.13,.022,.58,'cream');
+    }
+  }
   function prop(desc,assets) {
     if(!ROUNDED_CAMPAIGN_PROP_KINDS.includes(desc.kind))throw new Error(`Unauthored rounded prop: ${desc.kind}`);
     const g=new THREE.Group(),kind=desc.kind,s=desc.size;
@@ -341,13 +384,23 @@ function makeFurniture(theme,resources) {
         }
         break;
       }
-      case 'rock': case 'stone': case 'ledge': case 'bank': oval(g,0,kind==='ledge'?.28:.17,0,.65,kind==='ledge'?.3:.24,.55,'rock');break;
+      case 'ledge': {
+        // A root-bound stone outcrop supports the high ladder destination.
+        const h=desc.lift/s;
+        oval(g,0,.28,0,.65,.3,.55,'rock');
+        oval(g,0,-h*.4,0,.45,h*.65,.41,'rock');
+        oval(g,.02,-h*.81,.05,.53,h*.27,.415,'rock');
+        oval(g,.185,.45,0,.438,.145,.392,'sage');
+        curve(g,[[.39,.45,.19],[.438,.14,.24],[.31,-h*.3,.27],[.28,-h*.54,.305]],.036,'sage');
+        break;
+      }
+      case 'rock': case 'stone': case 'bank': oval(g,0,.17,0,.65,.24,.55,'rock');break;
       case 'pond': oval(g,0,.035,0,.95,.025,.5,'water');break;
-      case 'bucket': case 'paint': case 'pot': case 'cup': container(g,kind==='cup'?.33:.5,kind==='pot'?.58:.68,kind==='bucket'?'sage':kind==='paint'?'rose':'cream');if(kind==='bucket'){curve(g,[[-.44,.58,0],[-.32,1,0],[.32,1,0],[.44,.58,0]],.035,'wood');if(desc.filled)oval(g,0,.55,0,.35,.025,.35,'water');}if(kind==='cup')curve(g,[[.25,.58,0],[.54,.54,0],[.54,.25,0],[.25,.25,0]],.045,'wood');break;
+      case 'bucket': case 'paint': case 'pot': case 'cup': vessel(g,kind,desc.filled);break;
       case 'basket': basket(g);if(desc.accessory==='carrot'){oval(g,0,.63,0,.18,.1,.34,'gold');for(let i=0;i<3;i++)oval(g,-.1+i*.1,.8,-.13,.06,.25,.07,'sage');}if(desc.accessory==='apple')oval(g,0,.63,0,.25,.23,.25,'rose');if(desc.accessory==='blanket')plank(g,0,.68,0,.4,.08,.3,'rose');break;
-      case 'tray': case 'plate': ring(g,0,.1,0,.53,'cream');oval(g,0,.06,0,.55,.03,.4,'cream');break;
+      case 'tray': case 'plate': dish(g,kind==='tray');break;
       case 'soap': oval(g,0,.1,0,.48,.11,.27,'cream');ring(g,0,.19,0,.18,'gold');break;
-      case 'mat': case 'blanket': case 'cloth': case 'towel': case 'cover': plank(g,0,.06,0,.63,.045,.47,kind==='towel'?'cream':'rose');for(let i=-2;i<=2;i++)plank(g,i*.2,.105,0,.022,.01,.44,'cream');break;
+      case 'mat': case 'blanket': case 'cloth': case 'towel': case 'cover': textile(g,kind,desc.installed);break;
       case 'pillow': case 'cushion': oval(g,0,.16,0,.58,.16,.38,'cream');break;
       case 'rail': frame(g,1.6,.8);plank(g,0,.4,0,.8,.04,.04);break;
       case 'post': if(desc.variant==='beacon-tower'){pole(g,0,0,0,.68,.38,'cream');ring(g,0,.7,0,.44,'wood');for(const x of [-.27,.27])for(const z of [-.27,.27])pole(g,x,.7,z,.4,.027);plank(g,0,.21,.38,.12,.21,.025,'wood');break;}pole(g,0,0,0,1.25,.08,desc.worldId==='meadow'?'sage':desc.worldId==='dino'?'gold':desc.worldId==='moonwood'?'rose':'wood');break;
@@ -357,10 +410,19 @@ function makeFurniture(theme,resources) {
       case 'bridge': case 'dock': case 'raft': bridge(g,2.26,kind==='bridge');break;
       case 'ramp': bridge(g,1.5,false);g.rotation.z=.14;break;
       case 'gate': frame(g,1.7,1.1);for(const dir of [-1,1]){const wing=new THREE.Group();wing.position.set(dir*.82,0,0);wing.rotation.y=desc.open?dir*Math.PI*.43:0;g.add(wing);for(const y of [.35,.7])plank(wing,-dir*.38,y,0,.38,.065,.07);pole(wing,-dir*.74,.15,0,.75,.065);}break;
-      case 'bed': case 'bench': case 'seat': plank(g,0,kind==='bed'?.35:.65,0,.8,.1,.45);for(const x of [-.6,.6])for(const z of [-.3,.3])pole(g,x,0,z,kind==='bed'?.38:.65);if(kind==='bed')plank(g,-.65,.5,0,.1,.35,.46);break;
+      case 'bed': case 'bench': case 'seat': {
+        const top=kind==='bed'?.35:kind==='bench'?.38:.305;
+        for(const x of [-.6,.6]){
+          for(const z of [-.3,.3])pole(g,x,0,z,top);
+          plank(g,x,.176,0,.054,.06,.338);
+        }
+        for(const z of [-.294,0,.294])plank(g,0,top,z,.8,.076,.142);
+        if(kind==='bed')plank(g,-.65,.5,0,.1,.35,.46);
+        break;
+      }
       case 'roof': roof(g);break;
       case 'room': frame(g,1.6,.7);plank(g,0,.15,0,.9,.1,.7,'rock');for(const x of [-.8,.8])plank(g,x,.38,0,.08,.26,.55,'rock');break;
-      case 'dome': {const geo=new THREE.SphereGeometry(1,20,12,0,Math.PI*2,0,Math.PI/2);resources.geometries.add(geo);mesh(g,geo,'sage',0,.1,0,1,.7,1);ring(g,0,.12,0,1,'cream');break;}
+      case 'dome': {const geo=new THREE.SphereGeometry(1,20,12,0,Math.PI*2,0,Math.PI/2);geo.userData.transient=true;resources.geometries.add(geo);mesh(g,geo,'sage',0,.1,0,1,.7,1);ring(g,0,.12,0,1,'cream');break;}
       case 'frame': frame(g,1.2,1.2);curve(g,[[-.5,1.2,0],[0,1.65,0],[.5,1.2,0]],.05,'cream');break;
       case 'window': ring(g,0,.5,0,.46,'cream',true);oval(g,0,.5,0,.4,.4,.02,'water');plank(g,0,.5,.025,.035,.42,.035);plank(g,0,.5,.025,.42,.035,.035);break;
       case 'ladder': for(const x of [-.28,.28])pole(g,x,0,0,1.8,.05);for(let i=0;i<7;i++)plank(g,0,.12+i*.25,0,.32,.04,.06);g.rotation.x=-.15;break;
@@ -370,7 +432,7 @@ function makeFurniture(theme,resources) {
       case 'egg': oval(g,0,.35,0,.23,.35,.23,'cream');break;
       case 'nest': for(let i=0;i<6;i++){const t=ring(g,0,.08+i*.055,0,.53+i*.025,'wood');t.rotation.z=(i%2-.5)*.06;}oval(g,0,.08,0,.43,.035,.43,'soil');break;
       case 'feather': oval(g,0,.05,0,.14,.025,.48,'cream');curve(g,[[0,.08,-.4],[0,.08,.4]],.015,'wood');break;
-      case 'fern': case 'reed': case 'hedge': for(let i=0;i<7;i++){const a=i*Math.PI*2/7;pole(g,Math.cos(a)*.3,0,Math.sin(a)*.3,kind==='reed'?1.4:.4,.027,'sage');const leaf=oval(g,Math.cos(a)*.3,.4,Math.sin(a)*.3,.17,kind==='reed'?.55:.3,.12,'sage');leaf.rotation.z=Math.cos(a)*.5;}if(kind==='hedge')for(let i=-1;i<=1;i++)oval(g,i*.45,.45,0,.52,.45,.42,'sage');break;
+      case 'fern': case 'reed': case 'hedge': shrubs(g,kind);break;
       case 'lily': oval(g,0,.04,0,.6,.025,.5,'sage');flower(g);break;
       case 'flower': flower(g);break;
       case 'garden': oval(g,0,.06,0,.8,.065,.6,'soil');for(let i=0;i<4;i++)flower(g,(i%2-.5)*.6,(Math.floor(i/2)-.5)*.5);break;
@@ -382,11 +444,27 @@ function makeFurniture(theme,resources) {
       }
       case 'apple': oval(g,0,.25,0,.25,.25,.26,'rose');pole(g,0,.46,0,.12,.025);oval(g,.08,.53,0,.13,.03,.06,'sage');break;
       case 'bread': oval(g,0,.17,0,.48,.18,.25,'gold');for(let i=-1;i<=1;i++)plank(g,i*.2,.33,0,.025,.012,.13,'cream');break;
-      case 'parcel': mesh(g,box,'cream',0,.35,0,.78,.65,.58);plank(g,0,.69,0,.05,.018,.3,'rose');plank(g,0,.69,0,.4,.018,.04,'rose');break;
+      case 'parcel': {
+        mesh(g,box,'cream',0,.342,0,.78,.65,.58);
+        plank(g,0,.342,0,.045,.34,.297,'rose');
+        plank(g,0,.342,0,.402,.34,.04,'rose');
+        for(const side of [-1,1])curve(g,[[0,.687,0],[side*.125,.792,0],[side*.18,.712,0],[0,.687,0]],.022,'rose');
+        oval(g,0,.71,0,.055,.054,.052,'gold');
+        break;
+      }
       case 'crate': crate(g);break;
       case 'bag': oval(g,0,.33,0,.4,.34,.32,'cream');ring(g,0,.62,0,.23,'wood');break;
-      case 'cart': crate(g);for(const x of [-.5,.5])for(const z of [-.35,.35]){const t=ring(g,x,.13,z,.18,'wood',true);t.rotation.y=Math.PI/2;}curve(g,[[-.45,.7,0],[-.85,.62,0],[-1.1,.48,0]],.05,'wood');break;
-      case 'boat': oval(g,0,.17,0,.95,.24,.38,'wood');oval(g,0,.33,0,.7,.09,.25,'cream');plank(g,0,.4,0,.08,.035,.45);break;
+      case 'cart': {
+        const bed=new THREE.Group();bed.position.y=.125;g.add(bed);crate(bed);
+        for(const x of [-.49,.49])for(const z of [-.305,.305]){
+          const rim=ring(g,x,.187,z,.172,'wood',true);rim.rotation.y=Math.PI/2;
+          for(let i=0;i<3;i++)plank(g,x,.187,z,.022,.164,.018,'cream').rotation.x=Math.PI*i/3;
+          oval(g,x,.187,z,.074,.056,.056,'gold');
+        }
+        curve(g,[[-.45,.7,0],[-.85,.62,0],[-1.1,.48,0]],.05,'wood');
+        break;
+      }
+      case 'boat': boat(g);break;
       case 'letter': case 'card': page(g,kind);break;
       case 'scroll': page(g,kind);for(const x of [-.4,.4]){const c=mesh(g,cylinder,'cream',x,.16,0,.07,.53,.07);c.rotation.x=Math.PI/2;}break;
       case 'book': mesh(g,box,'sage',0,.16,0,.7,.12,.55);mesh(g,box,'cream',0,.23,0,.62,.05,.48);break;
@@ -395,17 +473,27 @@ function makeFurniture(theme,resources) {
       case 'lever': oval(g,0,.12,0,.32,.12,.3,'rock');curve(g,[[0,.15,0],[.3,.8,0]],.055,'wood');oval(g,.3,.8,0,.13,.1,.1,'gold');break;
       case 'wheel': wheel(g,desc.turned);break;
       case 'flag': pole(g,0,0,0,1.55,.04);plank(g,.24,1.25,0,.27,.18,.035,'rose');break;
-      case 'lantern': pole(g,0,0,0,.65,.055);oval(g,0,.8,0,.25,.33,.25,desc.lit===false?'cream':desc.lit||desc.installed?'glow':'cream');ring(g,0,.51,0,.25,'wood');ring(g,0,1.08,0,.25,'wood');break;
+      case 'lantern': lantern(g,desc.lit ?? desc.installed);break;
       case 'reflector': if(desc.turned)g.rotation.y=.85;pole(g,0,0,0,.75);ring(g,0,.9,0,.45,'wood',true);oval(g,0,.9,0,.4,.4,.04,'white');break;
       case 'shell': for(let i=0;i<7;i++){const a=(i/6-.5)*Math.PI*.7;const leaf=oval(g,Math.sin(a)*.18,.12,Math.cos(a)*.2,.12,.08,.4,'cream');leaf.rotation.y=a;}break;
-      case 'gem': {const geo=new THREE.OctahedronGeometry(.4);resources.geometries.add(geo);mesh(g,geo,'water',0,.4,0);break;}
-      case 'camp': frame(g,1.2,.8);roof(g);plank(g,0,.08,0,.65,.05,.5,'rose');break;
+      case 'gem': {const geo=new THREE.OctahedronGeometry(.4);geo.setIndex(Array.from({length:geo.attributes.position.count},(_,i)=>i));geo.userData.transient=true;resources.geometries.add(geo);mesh(g,geo,'water',0,.4,0);break;}
+      case 'camp': frame(g,1.2,.8);roof(g,.74);plank(g,0,.08,0,.65,.05,.5,'rose');break;
       default: throw new Error(`Missing rounded construction: ${kind}`);
+    }
+    // Exposed posts go into the earth. Other raised pieces (roof, table
+    // settings, towels) bear on the supporting furniture instead.
+    if(desc.lift>0 && desc.installed && ['sign','post','flag','reflector','lantern'].includes(kind) && desc.lift<1.8){
+      pole(g,0,-desc.lift/s-.03,0,desc.lift/s+.045,kind==='flag'?.04:kind==='lantern'?.062:.08);
     }
     g.position.set(desc.x,desc.lift,desc.z);g.scale.setScalar(s);
     return g;
   }
-  return {prop,mats,oval,pole,flower};
+  function releaseTransient(object){
+    object.traverse(({geometry})=>{
+      if(geometry?.userData.transient && resources.geometries.delete(geometry))geometry.dispose();
+    });
+  }
+  return {prop,mats,oval,pole,flower,releaseTransient};
 }
 // Batch static, tactile furniture by its actual material. All authored repairs
 // remain present in the low tier; batching trims submission work, not content.
@@ -449,7 +537,7 @@ function clearForeground(shader) {
     #include <clipping_planes_fragment>
     float depth = vViewPosition.z;
     float clearance = max(0., length(vViewPosition.xy) - 1.6) * 1.28;
-    float edge = smoothstep(9.4, 10.9, depth + clearance);
+    float edge = smoothstep(9.8, 10.4, depth + clearance);
     float grain = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(0.06711, 0.00583))));
     if (edge < grain) discard;
   `);
@@ -521,12 +609,22 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
   const w=layout.water;
   if(w){const geometry=w.circle?new THREE.CircleGeometry(w.circle[2],40):new THREE.PlaneGeometry(w.width,w.to-w.from,1,24);geometry.rotateX(-Math.PI/2);const mesh=new THREE.Mesh(geometry,waterMat),x=w.circle?.[0]??(w.axis==='x'?w.at:(w.from+w.to)/2),z=w.circle?.[1]??(w.axis==='x'?(w.from+w.to)/2:w.at);if(w.axis==='z')geometry.rotateY(Math.PI/2);const p=geometry.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,campaignTerrainHeight(layout,x+p.getX(i),z+p.getZ(i))-(layout.kind==='canyon'?1.95:.05));geometry.computeVertexNormals();mesh.position.set(x,0,z);scene.add(mesh);resources.geometries.add(geometry);}
   const furniture=makeFurniture(theme,resources);
+  let rootBridge=null;
   const springSteps = campaignSpringSteps(layout);
   const notes = campaignSong(layout, springSteps);
+  const reserved = [...layout.missions, ...notes, ...layout.discoveries.map(d=>d.source), layout.spawn, ...getCampaignTrail(layout).checkpoints.map(c=>c.point||c)];
+  let resettle=true, assistedDelay=0;
+  function walkingSpace() { return occupiedGround(collisionLayout,residents); }
+  function placeFriends() {
+    for (const r of residents) settleResident(collisionLayout,residents,r,player,reserved);
+    resettle=false;
+  }
   const found = new Set();
   const song = createSongView(scene, resources, notes, layout);
   const shadeMap=contactShadowTexture(resources);
-  const countryside = createCountryside(scene, resources, layout, springSteps, shadeMap);
+  const repairShade=new THREE.MeshBasicMaterial({map:shadeMap,color:theme.soil,transparent:true,opacity:.91,depthWrite:false});
+  resources.materials.add(repairShade);
+  const countryside = createCountryside(scene, resources, layout, springSteps, shadeMap, { terrainMat, roadMat, waterMat, sun, rim, bounce });
   const springGeometry = campaignSpringStoneGeometry(theme);
   const springMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .9 });
   resources.geometries.add(springGeometry);
@@ -553,7 +651,7 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
   // camera is easing out of the opening view or looking ahead on a trail.
   const forward = new V(-5.8, 0, -12.3).normalize();
   const right = new V().crossVectors(forward, new V(0, 1, 0)).normalize();
-  let landTime = 0, firstView = true, jumpBuffer = 0;
+  let landTime = 0, firstView = true, jumpBuffer = 0, opening=0;
   let duet = null, spin = 0;
   // Playing a call and response with a friend is free play. No saved
   // discovery, collected note, phonics action or timer is involved.
@@ -578,15 +676,14 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
   let trailIndex = 0, trailTime = 0;
   look.set(0,1,-3);
   let discoveryState={discoveredIds:[],carrying:null,operated:false};
-  let discoveryGroup=null,carriedObject=null,encounterGroup=null;
+  let wardrobe,heroActor,room,friendId=null,discoveryGroup=null,carriedObject=null,encounterGroup=null;
   let navigation=null;
   const buildCollisionLayout = () => ({ ...campaignCollisionLayout(layout, completed, low), springSteps });
   let destination=null,routeQueue=[],hero=null,mixer=null,actionName='',actions={},residents=[],contactShadows=null,restorationGroup=null,treesGroup=null,decorGroup=null,assets=null,collisionLayout=buildCollisionLayout();
   const trailView = createCampaignTrailView(scene, trail, { getHeight: (x, z) => campaignWalkHeight(collisionLayout, x, z) });
-  const contactPose=new THREE.Object3D();
   let diorama = null;
   function clearInstances(group){group?.traverse(o=>{if(o.isInstancedMesh)o.dispose();});}
-  function cleanup(){if(disposed)return;disposed=true;diorama?.dispose();diorama=null;loadingController.abort();cancelAnimationFrame(frame);observer.disconnect();canvas.removeEventListener('pointerdown',onGround);canvas.removeEventListener('webglcontextlost',lost);settings.signal?.removeEventListener('abort',cleanup);mixer?.stopAllAction();residents.forEach(r=>r.mixer.stopAllAction());clearInstances(treesGroup);clearInstances(decorGroup);clearInstances(assets?.grove);contactShadows?.dispose();breadcrumbs.dispose();springs.dispose();beacons.dispose();song.dispose();countryside.dispose();trailView.dispose();resources.dispose();scene.clear();disposeRenderer(renderer,{forceContextLoss:true});}
+  function cleanup(){if(disposed)return;disposed=true;diorama?.dispose();diorama=null;loadingController.abort();cancelAnimationFrame(frame);observer.disconnect();canvas.removeEventListener('pointerdown',onGround);canvas.removeEventListener('webglcontextlost',lost);settings.signal?.removeEventListener('abort',cleanup);room?.dispose();wardrobe?.dispose();heroActor?.dispose();mixer?.stopAllAction();residents.forEach(r=>{r.actor.dispose();r.mixer.stopAllAction();});clearInstances(treesGroup);clearInstances(decorGroup);clearInstances(assets?.grove);contactShadows?.dispose();breadcrumbs.dispose();springs.dispose();beacons.dispose();song.dispose();countryside.dispose();trailView.dispose();resources.dispose();scene.clear();disposeRenderer(renderer,{forceContextLoss:true});}
   function clearNavigation(){navigation=null;clickRing.visible=false;breadcrumbs.count=0;breadcrumbs.visible=false;}
   function stopped(){jumpBuffer=0;input.x=input.z=0;input.run=false;player.vx=player.vz=0;destination=null;routeQueue=[];acc=0;clearNavigation();}
   function collectNote() {
@@ -609,7 +706,7 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
     }
     const note = selected || notes.find(n => !found.has(n.id));
     if (!note || found.has(note.id)) return false;
-    const route = songRoute(collisionLayout, player, note, campaignGroundRoute);
+    const route = songRoute(walkingSpace(), player, note, campaignGroundRoute);
     if (!route.length) return false;
     followRoute(route, { kind: 'song', id: note.id, point: note, label: note.raised ? 'Hop onto the stone' : 'Catch the note' });
     return true;
@@ -625,14 +722,14 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
     dirty = true;
     return true;
   }
-  function followRoute(route,target){stopped();routeQueue=route;destination=routeQueue.shift();navigation=target;clickRing.position.set(target.point.x,campaignWalkHeight(collisionLayout,target.point.x,target.point.z)+.14,target.point.z);clickRing.visible=true;dirty=true;canvas.focus({preventScroll:true});}
+  function followRoute(route,target){stopped();assistedDelay=0;routeQueue=route;destination=routeQueue.shift();navigation=target;clickRing.position.set(target.point.x,campaignWalkHeight(collisionLayout,target.point.x,target.point.z)+.14,target.point.z);clickRing.visible=true;dirty=true;canvas.focus({preventScroll:true});}
   function navigationSnapshot(){return navigation ? {...navigation,arrived:!destination&&Math.hypot(player.x-navigation.point.x,player.z-navigation.point.z)<2.6} : null;}
   function fail(error){if(failed||disposed)return;failed=true;stopped();canvas.tabIndex=-1;callbacks.failure?.(error);}
   function action(name){if(actionName===name)return;const next=actions[name];if(!next)return;actions[actionName]?.fadeOut(.18);next.reset().fadeIn(.18).play();actionName=name;}
   function syncPixelRatio(){const ratio=arcadePixelRatio(low?1:1.5,host.clientWidth,host.clientHeight);if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio);}
   function resize(){if(disposed||diorama)return;const {width,height}=host.getBoundingClientRect();syncPixelRatio();renderer.setSize(Math.max(1,width),Math.max(1,height));camera.aspect=Math.max(1,width)/Math.max(1,height);camera.updateProjectionMatrix();dirty=true;}
   const observer=new ResizeObserver(resize);observer.observe(host);resize();
-  function onGround(event){if(disposed||failed||paused||phase!=='explore'||event.button>0)return;const box=canvas.getBoundingClientRect();pointer.set((event.clientX-box.left)/box.width*2-1,-(event.clientY-box.top)/box.height*2+1);ray.setFromCamera(pointer,camera);
+  function onGround(event){if(room||disposed||failed||paused||phase!=='explore'||event.button>0)return;const box=canvas.getBoundingClientRect();pointer.set((event.clientX-box.left)/box.width*2-1,-(event.clientY-box.top)/box.height*2+1);ray.setFromCamera(pointer,camera);
     const destinationId = beacons.pick(ray);
     if (destinationId) {
       if (available.includes(destinationId)) api.walkToMission(destinationId);
@@ -649,7 +746,7 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
     if (hero && ray.intersectObject(hero,true).length) { api.jump(); return; }
     const note = song.pick(pointer, camera, box, found);
     if (note) { seekNote(note); return; }
-    const hit=ray.intersectObject(ground,false)[0];if(!hit||!campaignCanWalk(collisionLayout,hit.point.x,hit.point.z)||campaignSpringAt(collisionLayout,hit.point.x,hit.point.z))return;destinationHit.copy(hit.point);const route=campaignGroundRoute(collisionLayout,player,destinationHit);if(!route.length)return;followRoute(route,{kind:'ground',label:'Along the path',point:{x:hit.point.x,z:hit.point.z}});}
+    const hit=ray.intersectObject(ground,false)[0];if(!hit||!campaignCanWalk(collisionLayout,hit.point.x,hit.point.z)||campaignSpringAt(collisionLayout,hit.point.x,hit.point.z))return;destinationHit.copy(hit.point);const route=campaignGroundRoute(walkingSpace(),player,destinationHit);if(!route.length)return;followRoute(route,{kind:'ground',label:'Along the path',point:{x:hit.point.x,z:hit.point.z}});}
   function lost(event){event.preventDefault();fail(new Error('The 3D view is unavailable. Continue on the illustrated trail; your reading progress is saved.'));}
   canvas.addEventListener('pointerdown',onGround);canvas.addEventListener('webglcontextlost',lost);
   settings.signal?.addEventListener('abort',cleanup,{once:true});
@@ -686,6 +783,7 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
     const loaded=Object.fromEntries(results.map(result=>result.value));
     assets={tree:loaded['forest/tree.glb'],rock:loaded['forest/rock.glb'],mushrooms:loaded['forest/mushrooms.glb'],cottage:loaded['forest/cottage.glb']};
     assets.vistas = vistaPaths.map(path => loaded[path]?.scene);
+    countryside.install(assets.vistas[2]);
     const [landmark, grove] = assets.vistas;
     if (landmark) {
       const z = layout.bounds.minZ - 5;
@@ -701,14 +799,18 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
     if (grove) {
       const height = new THREE.Box3().setFromObject(grove).getSize(new V()).y;
       const trees = Array.from({length:20},(_,i) => ({
-        x: i%2 ? -33 : -33 + i*3.38, z:i%2 ? -35+3.18*i : -35,
+        x: i%2 ? -45+3*Math.sin(i) : -29 + i*3.12, z:i%2 ? -35+3.18*i : -47+4*Math.cos(i),
         rotation:1.63*i, scale:(3.2+.67*Math.sin(i*3.71))/height,
       }));
+      // Slightly bury the footings of each copse on sloping ground.
+      grove.position.y-=.19;
       assets.grove = new THREE.Group();
       scene.add(assets.grove);
       instanceAsset({scene:grove},trees,assets.grove,resources,{...theme,layout},false,false);
     }
     const bouncy=loaded['characters/bouncy.glb'];hero=new THREE.Group();hero.add(bouncy.scene);hero.scale.setScalar(1.1);scene.add(hero);mixer=new THREE.AnimationMixer(bouncy.scene);actions=Object.fromEntries(bouncy.animations.map(clip=>[clip.name,mixer.clipAction(clip)]));action('Idle');
+    heroActor=createCampaignActor(hero,'bouncy');
+    wardrobe=createOutfits(hero);
     // Moving characters use the existing contact shadows. World shadows are
     // baked by the renderer only when scenery or quality changes.
     hero.traverse(object => { if (object.isMesh) object.castShadow = false; });
@@ -727,18 +829,17 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
       model.scale.setScalar(size / height);
       model.rotation.y = .4;
       scene.add(model);
-      residents.push({model, mixer:rm, id, home:{}, jobs, size, clips, actionName:'Idle', behavior:null});
+      residents.push({model, mixer:rm, id, home:{}, jobs, size, actor:createCampaignActor(model,id),radius:Math.max(actorFootprint(model),.56,size*.345), clips, actionName:'Idle', behavior:null});
     }
-    const contactGeometry=new THREE.CircleGeometry(1,24);contactGeometry.rotateX(-Math.PI/2);resources.geometries.add(contactGeometry);
-    const contactMaterial=new THREE.MeshBasicMaterial({color:SOUND_SEEKERS_ROUNDED_PALETTE['615f5b'],map:shadeMap,transparent:true,opacity:.84,depthWrite:false});resources.materials.add(contactMaterial);
-    contactShadows=new THREE.InstancedMesh(contactGeometry,contactMaterial,residents.length+1);contactShadows.frustumCulled=false;scene.add(contactShadows);
+    contactShadows=actorShadows(residents.length+1,resources,sun);
+    scene.add(contactShadows);
     function plant() {
       if (treesGroup) { clearInstances(treesGroup); scene.remove(treesGroup); }
       treesGroup = new THREE.Group();
       scene.add(treesGroup);
       const treeTheme = { ...theme, worldId: layout.worldId, layout };
-      instanceCampaignTrees(assets.tree, low ? layout.trees.filter((_, i) => i % 3 === 0) : layout.trees, treesGroup, resources, treeTheme, true);
-      instanceCampaignTrees(assets.tree, low ? layout.backdrop.filter((_, i) => i % 6 === 0) : layout.backdrop, treesGroup, resources, treeTheme, false);
+      instanceCampaignTrees(countryside.tree || assets.tree, low ? layout.trees.filter((_, i) => i % 3 === 0) : layout.trees, treesGroup, resources, treeTheme, true);
+      if (!countryside.tree) instanceCampaignTrees(assets.tree, low ? layout.backdrop.filter((_, i) => i % 6 === 0) : layout.backdrop, treesGroup, resources, treeTheme, false);
       renderer.shadowMap.needsUpdate = true;
     }
     function dress(){
@@ -768,29 +869,56 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
     }
     function discoveries(){
       if(discoveryGroup){scene.remove(discoveryGroup);discoveryGroup.traverse(o=>{if(o.geometry){o.geometry.dispose();resources.geometries.delete(o.geometry);}});}
-      if(carriedObject){hero.remove(carriedObject);carriedObject.traverse(o=>{if(o.geometry?.userData.transient){o.geometry.dispose();resources.geometries.delete(o.geometry);}});carriedObject=null;}
+      if(carriedObject){carriedObject.removeFromParent();furniture.releaseTransient(carriedObject);carriedObject=null;}
       const composition=new THREE.Group();
-      for(const d of layout.discoveries){
+      for(const [i,d] of layout.discoveries.entries()){
+        const anchor=discoveryStands(layout)[i];
         const known=discoveryState.discoveredIds.includes(d.id),delivered=d.kind==='carry'&&known;
-        const location=delivered?d.destination:d.source;
+        const location=delivered||d.kind==='operate'?anchor:{x:d.source.x+.48,z:d.source.z-.8};
         if(d.kind==='carry'){
-          const stand=furniture.prop({kind:d.standKind,x:d.destination.x+1.1,z:d.destination.z-.8,lift:0,size:.72,installed:true},assets);
-          stand.position.y+=campaignTerrainHeight(layout,d.destination.x,d.destination.z);composition.add(stand);
-          if(discoveryState.carrying===d.id){carriedObject=furniture.prop({kind:d.itemKind,x:.42,z:.35,lift:1.1,size:.45,installed:false},assets);carriedObject.traverse(object => { if (object.isMesh) object.castShadow = false; });hero.add(carriedObject);continue;}
+          const stand=furniture.prop({kind:d.standKind,x:anchor.x,z:anchor.z,lift:0,size:.72,installed:true},assets);
+          stand.position.y+=campaignTerrainHeight(layout,anchor.x,anchor.z);composition.add(stand);
+          if(discoveryState.carrying===d.id){carriedObject=furniture.prop({kind:d.itemKind,x:0,z:0,lift:0,size:.48,installed:false},assets);carriedObject.traverse(object => { if (object.isMesh) object.castShadow = false; });heroActor.grip.add(carriedObject);continue;}
         }
-        const object=furniture.prop({kind:d.itemKind,x:location.x+(delivered?1.1:.48),z:location.z-.8,lift:delivered?.35:.1,size:d.kind==='operate'?1.22:1.16,installed:false,lit:discoveryState.operated,turned:discoveryState.operated,direction:'left'},assets);
+        const object=furniture.prop({kind:d.itemKind,x:location.x,z:location.z,lift:delivered?.35:.1,size:d.kind==='operate'?1.22:1.16,installed:false,lit:discoveryState.operated,turned:discoveryState.operated,direction:'left'},assets);
         object.position.y+=campaignTerrainHeight(layout,location.x,location.z);composition.add(object);
         if(d.kind==='operate'&&known){const bloom=new THREE.Group();bloom.position.set(location.x-.8,campaignTerrainHeight(layout,location.x,location.z),location.z-.8);furniture.flower(bloom);composition.add(bloom);}
       }
       discoveryGroup=batchFurniture(composition,resources);scene.add(discoveryGroup);dirty=true;
       renderer.shadowMap.needsUpdate = true;
     }
-    function repair(){const key=completed.slice().sort().join('|');if(key===repairKey&&restorationGroup)return;repairKey=key;if(restorationGroup){scene.remove(restorationGroup);restorationGroup.traverse(o=>{if(o.geometry){o.geometry.dispose();resources.geometries.delete(o.geometry);}});}const composition=new THREE.Group(),state=getRoundedCampaignRestoration(layout.stageId,completed);for(const desc of state.props.filter(p=>(!p.missionId||p.installed)&&!(layout.water&&p.kind==='pond')))composition.add(furniture.prop(desc,assets));restorationGroup=batchFurniture(composition,resources);restorationGroup.position.set(layout.landmark.x,campaignTerrainHeight(layout,layout.landmark.x,layout.landmark.z),layout.landmark.z);scene.add(restorationGroup);
+    function repair(){
+      const key=completed.slice().sort().join('|');
+      if(key===repairKey&&restorationGroup)return;
+      repairKey=key;
+      if(restorationGroup){
+        scene.remove(restorationGroup);
+        restorationGroup.traverse(o=>{if(o.geometry){o.geometry.dispose();resources.geometries.delete(o.geometry);}});
+      }
+      const composition=new THREE.Group(),state=getRoundedCampaignRestoration(layout.stageId,completed);
+      const props=state.props.filter(p=>(!p.missionId||p.installed)&&!(layout.water&&p.kind==='pond'));
+      const mat=props.find(p=>p.kind==='mat');
+      for(const desc of props){
+        const object=furniture.prop(desc,assets);
+        if(mat && desc.kind==='bucket') object.position.y+=.104*mat.size;
+        composition.add(object);
+      }
+      restorationGroup=batchFurniture(composition,resources);
+      groundRepairs(restorationGroup,layout,props,repairShade,resources);
+      restorationGroup.position.set(layout.landmark.x,campaignTerrainHeight(layout,layout.landmark.x,layout.landmark.z),layout.landmark.z);
+      scene.add(restorationGroup);
       if(encounterGroup){scene.remove(encounterGroup);encounterGroup.traverse(o=>{if(o.geometry){o.geometry.dispose();resources.geometries.delete(o.geometry);}});}
       const encounters=new THREE.Group();
       for(const p of campaignEncounterProps(layout,completed)){const object=furniture.prop(p,assets);object.position.y+=campaignTerrainHeight(layout,p.x,p.z);encounters.add(object);}
       for(const point of layout.missions){if(completed.includes(point.missionId))continue;const job=CAMPAIGN_ROUNDED_RESTORATIONS[layout.stageId].jobs.find(j=>j.missionId===point.missionId);if(job?.before.length)continue;const side=point.missionId.includes('-side-'),object=furniture.prop({kind:side?'lantern':'book',x:point.x+1,z:point.z-.85,lift:0,size:side?.65:.85,installed:false},assets);object.position.y+=campaignTerrainHeight(layout,point.x,point.z);encounters.add(object);}
-      encounterGroup=batchFurniture(encounters,resources);scene.add(encounterGroup);collisionLayout=buildCollisionLayout();renderer.shadowMap.needsUpdate = true;}
+      encounterGroup=batchFurniture(encounters,resources);scene.add(encounterGroup);collisionLayout=buildCollisionLayout();
+      if(collisionLayout.rootBridge&&!rootBridge) {
+        rootBridge=createRootBridge(layout,resources);
+        scene.add(rootBridge);
+      }
+      if(rootBridge)rootBridge.visible=!!collisionLayout.rootBridge;
+      resettle=true;renderer.shadowMap.needsUpdate = true;
+    }
     assets.plant=plant;assets.dress=dress;assets.repair=repair;assets.discoveries=discoveries;plant();dress();repair();discoveries();callbacks.ready?.();
   } catch(error){if(!disposed){fail(error);cleanup();}}
   const trailStatus = () => ({
@@ -800,6 +928,13 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
   function snapshot(){const width=host.clientWidth,height=host.clientHeight;callbacks.snapshot?.({stageId:layout.stageId,x:player.x,z:player.z,trail:trailStatus(),nearMissionId:campaignNearMission(layout,player,available,completed),worldInteraction:campaignNearbyWorldInteraction(layout,player,discoveryState),song:{ count:found.size, total:notes.length, pairs:duet ? duet.pair + Number(duet.replied) : 0 },navigation:navigationSnapshot(),discoveryTargets:campaignDiscoveryTargets(layout,discoveryState).map(target=>{projected.copy(beacons.position(target.id)).project(camera);return {...target,x:(projected.x+1)/2*width,y:(1-projected.y)/2*height,visible:phase==='explore'&&!paused&&projected.z>-1&&projected.z<1&&Math.abs(projected.x)<.94&&Math.abs(projected.y)<.9&&Math.hypot(player.x-target.point.x,player.z-target.point.z)>2.6&&Math.hypot(player.x-target.point.x,player.z-target.point.z)<22};}),carrying:discoveryState.carrying?{id:discoveryState.carrying,kind:layout.discoveries[0].itemKind,title:layout.discoveries[0].itemTitle}:null,markers:layout.missions.map(p=>{projected.copy(beacons.position(p.missionId)).project(camera);const job=CAMPAIGN_ROUNDED_RESTORATIONS[layout.stageId].jobs.find(j=>j.missionId===p.missionId);return {missionId:p.missionId,objectKind:job?.before[0]?.kind||job?.after[0]?.kind||'lantern',x:(projected.x+1)/2*width,y:(1-projected.y)/2*height,visible:phase==='explore'&&available.includes(p.missionId)&&!completed.includes(p.missionId)&&projected.z>-1&&projected.z<1&&Math.abs(projected.x)<.94&&Math.abs(projected.y)<.9&&Math.hypot(player.x-p.x,player.z-p.z)>2.6&&Math.hypot(player.x-p.x,player.z-p.z)<29};}),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,renderedFrames,frameMs:frameAverage});}
   function update(now){
     if(disposed||failed)return;frame=requestAnimationFrame(update);
+    if(room) {
+      canvas.dataset.phase=room.kind;
+      canvas.dataset.paused=String(paused);
+      room.render(now,paused,reduced,dirty);
+      dirty=false;last=now;
+      return;
+    }
     if (diorama) {
       canvas.dataset.phase = phase;
       canvas.dataset.paused = String(paused);
@@ -818,12 +953,14 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
       last = now;
       return;
     }
-    const moving=!paused&&phase==='explore'&&(destination||input.x||input.z||player.lift||player.liftSpeed||Math.hypot(player.vx,player.vz)>0||(!reduced&&landTime>0));
+    const moving=!paused&&phase==='explore'&&(residents.some(r=>r.route?.length||r.wait>0)||destination||input.x||input.z||player.lift||player.liftSpeed||Math.hypot(player.vx,player.vz)>0||(!reduced&&landTime>0));
     if(!dirty&&!moving&&(reduced||paused||phase!=='explore')){last=now;return;}
     // Cap idle animations; a reduced idle scene never submits identical pixels.
     if(!dirty&&!moving&&!reduced&&now-drawTime<1000/30)return;
     const actual=last?(now-last)/1000:0,dt=Math.min(actual,.07);last=now;dirty=false;drawTime=now;
+    if(resettle) placeFriends();
     if(!paused&&phase==='explore'){
+      const space=walkingSpace();
       let dx=input.x,dz=input.z;
       if(dx||dz){destination=null;routeQueue=[];clearNavigation();}
       const following=Boolean(destination);
@@ -846,7 +983,18 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
           dx=distance?(destination.x-player.x)/distance:0;dz=distance?(destination.z-player.z)/distance:0;
         }
         const x = player.x, z = player.z;
-        campaignStepPlayer(collisionLayout,player,{x:dx,z:dz,run:input.run},1/60);
+        campaignStepPlayer(space,player,{x:dx,z:dz,run:input.run},1/60);
+        if (destination && !player.lift) {
+          const progress = (player.x-x)*dx + (player.z-z)*dz;
+          assistedDelay = progress < .019 ? assistedDelay+1/60 : 0;
+          if (assistedDelay>.24) {
+            assistedDelay=0;
+            const goal=routeQueue.at(-1)||destination;
+            const route=navigation?.kind==='song' ? songRoute(space,player,goal,campaignGroundRoute) : campaignGroundRoute(space,player,goal);
+            if (route.length) { destination=route.shift();routeQueue=route; }
+            else if(navigation?.kind==='ground' || Math.hypot(player.x-goal.x,player.z-goal.z)<.65) stopped();
+          }
+        }
         if (x !== player.x || z !== player.z) reachTrailMark();
         if (stepCampaignJump(player, 1/60)) {
           landTime = .22;
@@ -871,6 +1019,7 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
     if (exploring) trailTime += dt;
     trailView.update(trailIndex, trailTime, { reduced, active: phase === 'explore' });
     if (hero) {
+      const lastYaw=hero.rotation.y;
       hero.position.set(player.x, groundHeight + .04 + player.lift, player.z);
       if (speed > IDLE_SPEED && exploring) {
         const angle = Math.atan2(player.vx, player.vz);
@@ -886,15 +1035,14 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
       // The animated skeleton keeps its authored Walk/Idle tracks. The
       // enclosing pivot turns independently of steering and foot collision.
       hero.children[0].rotation.y = reduced ? 0 : 2*Math.PI*spin*spin*(3-2*spin);
-      const stretch = reduced ? 0 : player.lift > 0
-        ? clamp(player.liftSpeed / SPRING_SPEED, -1, 1) * .08
-        : -Math.sin(landTime / .22 * Math.PI) * .13;
-      hero.scale.set(1.1 * (1 - stretch / 2), 1.1 * (1 + stretch), 1.1 * (1 - stretch / 2));
       action(speed > IDLE_SPEED && exploring && !player.lift ? 'Walk' : 'Idle');
       if (!reduced && exploring) {
-        mixer.timeScale = actionName === 'Walk' ? Math.max(.8, speed / 4.6) : 1;
+        mixer.timeScale = actionName === 'Walk' ? campaignWalkRate('bouncy',speed,1.1) : 1;
         mixer.update(dt);
       }
+      const aim=partner ? Math.atan2(partner.home.x-player.x,partner.home.z-player.z)-hero.rotation.y : 0;
+      heroActor.update(dt,{speed,lift:player.lift,verticalSpeed:player.liftSpeed,turn:(hero.rotation.y-lastYaw)/Math.max(.001,dt),
+        gaze:Math.atan2(Math.sin(aim),Math.cos(aim)),carry:!!carriedObject,reduced,paused:!exploring});
     }
     const nearbyJob = campaignNearMission(layout,player,available,completed);
     const completedCount=stage.missionIds.filter(id=>completed.includes(id)).length;
@@ -907,72 +1055,78 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
         || resident.jobs.find(p => p.missionId === nearbyJob)
         || resident.jobs.find(p => p.missionId === focusMissionId && !completed.includes(p.missionId))
         || resident.jobs.find(p => !completed.includes(p.missionId)) || resident.jobs[0];
-      if (resident.job !== job) {
-        resident.departure = resident.job && exploring && !reduced ? { ...resident.home, time:trailTime } : null;
-        resident.job = job;
-        resident.home = { x:job.x - 1.63, z:job.z + .26 };
-      }
-      if (resident.departure) {
-        const from = resident.departure;
-        const t = Math.min(1,(trailTime-from.time)/1.25);
-        if (t === 1 || reduced || phase !== 'explore') {
-          resident.departure = null;
-          resident.home = { x:job.x-1.63, z:job.z+.26 };
-        }
-        else {
-          const mix = t*t*(3-2*t);
-          resident.home = {x:from.x+(job.x-1.63-from.x)*mix, z:from.z+(job.z+.26-from.z)*mix};
-        }
-      }
+      const meeting = navigation?.kind==='mission' ? navigation.id : nearbyJob;
+      const join = friendId===resident.id && !resident.jobs.some(p=>p.missionId===meeting);
+      walkResident(collisionLayout,residents,resident,player,job,exploring?dt:0,reserved,join);
       const {home, model} = resident;
+      if (!Number.isFinite(home.x)) continue;
       const floor = campaignWalkHeight(collisionLayout, home.x, home.z);
       model.position.set(home.x, floor + .04, home.z);
-      if (resident.departure) {
-        model.position.y += Math.abs(Math.sin((trailTime-resident.departure.time)*Math.PI*3/1.25))*1.23;
-      }
       const wasNear = resident.behavior?.nearby;
       resident.behavior=stepCampaignResident(resident.behavior,{home,work:player,player,completedCount,dt,active:exploring,reduced});
       // Cheat the close two-shot towards the audience so both faces read.
-      const yaw = resident.behavior.heading;
+      const walking=resident.speed>.075;
+      const yaw = walking ? resident.bearing : resident.behavior.heading;
       const contact = Math.hypot(player.x-home.x,player.z-home.z) < 3.4;
-      model.rotation.y = contact ? yaw + Math.atan2(Math.sin(.44-yaw), Math.cos(.44-yaw))*.42 : yaw;
+      const aim=contact && !walking ? yaw + Math.atan2(Math.sin(.44-yaw), Math.cos(.44-yaw))*.2 : yaw;
+      const lastHeading=model.rotation.y;
+      model.rotation.y+=Math.atan2(Math.sin(aim-model.rotation.y),Math.cos(aim-model.rotation.y))*(reduced?1:1-Math.exp(-dt*13));
       if (exploring && !reduced && resident.behavior.nearby && !wasNear) resident.welcome = .76;
       if (!reduced && resident.welcome > 0) {
         if (exploring) resident.welcome = Math.max(0, resident.welcome - dt);
-        const wave = Math.sin(resident.welcome / .76 * Math.PI);
-        model.position.y += .28 * wave * wave;
-        model.rotation.z = Math.sin(resident.welcome * 8.26) * .12 * wave;
-      } else if (reduced || !resident.welcome) model.rotation.z = 0;
-      const nextAction=resident.behavior.mode==='celebrate'&&!reduced?'Celebrate':'Idle';
+      }
+      const nextAction=walking && resident.clips.Walk ? 'Walk' : resident.behavior.mode==='celebrate'&&!reduced?'Celebrate':'Idle';
       if(resident.actionName!==nextAction&&resident.clips[nextAction]){
         if(reduced)resident.mixer.stopAllAction();else resident.clips[resident.actionName]?.fadeOut(.15);
         const next=resident.clips[nextAction];next.reset();if(!reduced)next.fadeIn(.15);next.play();resident.mixer.update(0);resident.actionName=nextAction;
       }
-      if(!reduced&&!paused&&phase==='explore')resident.mixer.update(dt);
+      resident.mixer.timeScale=nextAction==='Walk' ? campaignWalkRate(resident.id,resident.speed,model.scale.x) : 1;
+      if(!reduced&&exploring)resident.mixer.update(dt);
+      const gaze=resident.behavior.heading-model.rotation.y;
+      resident.actor.update(dt,{speed:resident.speed,turn:(model.rotation.y-lastHeading)/Math.max(.001,dt),
+        gaze:Math.atan2(Math.sin(gaze),Math.cos(gaze)),welcome:resident.welcome>0,celebrate:nextAction==='Celebrate',reduced,paused:!exploring});
     }
-    if(contactShadows){
-      const positions=[{x:player.x,z:player.z},...residents.map(resident=>resident.home)];
-      positions.forEach((position,index)=>{const spread=index?1:1+player.lift*.24;contactPose.position.set(position.x,campaignWalkHeight(collisionLayout,position.x,position.z)+.055,position.z);contactPose.scale.set(index?1.12:1.24*spread,1,index?.84:.97*spread);contactPose.updateMatrix();contactShadows.setMatrixAt(index,contactPose.matrix);});
-      contactShadows.instanceMatrix.needsUpdate=true;
-    }
+    contactShadows?.placeActors(collisionLayout,player,residents,campaignWalkHeight,heroActor);
     beacons.update(residents, available, completed, discoveryState, trailTime, reduced, phase === 'explore', player);
     song.update(player, groundHeight, found, trailTime, exploring ? dt : 0, reduced, phase === 'explore');
     breeze.value = reduced || low ? 0 : trailTime;
     if (assets?.rotor) assets.rotor.rotation.z = -.42*breeze.value;
-    countryside.update(trailTime, low, reduced);
+    countryside.update(trailTime, low, reduced, player);
     if (phase === 'title') {
       cameraTarget.set(27, 35, 38); lookTarget.set(0, 1, -3);
     } else {
-      const extra = camera.aspect < .85 ? 1.24 : 1;
+      const extra = camera.aspect < .85 ? Math.min(1.66,1.24 + Math.max(0,.65-camera.aspect)*2.25) : 1;
       const lead = reduced ? 0 : .25;
       const x = player.x + player.vx * lead, z = player.z + player.vz * lead;
       const greeting = residents.some(r => Math.hypot(player.x-r.home.x, player.z-r.home.z) < 3.4) && speed < 1;
-      const height = greeting ? 4.05 : camera.aspect > 1.95 ? 7.4 : 6.1;
-      const distance = greeting ? 8.2 : 11.35;
+      const height = greeting ? 3.5 : camera.aspect > 1.95 ? 6.6 : 5.28;
+      const distance = greeting ? 7.95 : 10.65;
+      if (exploring) opening+=dt;
+      const reveal=reduced || speed>.2 || greeting ? 0 : Math.max(0,1-opening/1.45)**3;
+      if (speed>.2) opening=2;
       const base = campaignTerrainHeight(layout, player.x, player.z);
-      cameraTarget.set(x - forward.x * distance * extra, base + height * extra, z - forward.z * distance * extra);
-      lookTarget.set(x + forward.x * 1.6, base + 1.89, z + forward.z * 1.6);
-      if (greeting) lookTarget.set(x - .81, base + 1.33, z);
+      cameraTarget.set(x - forward.x * distance * extra, base + (height + reveal*3.7) * extra, z - forward.z * distance * extra+reveal*3);
+      lookTarget.set(x + forward.x * 1.6, base + 2.15, z + forward.z * 1.6);
+      // The narrow-phone instruction spans the top of the scene. From
+      // the arrival point, centre the first host just below that panel.
+      const entry=clamp((.75-camera.aspect)*8,0,1)*clamp(1-Math.hypot(x-layout.spawn.x,z-layout.spawn.z)/7,0,1);
+      if(entry && !greeting){
+        const pal=residents.find(person=>person.job?.missionId===focusMissionId);
+        if(pal){
+          const dx=pal.home.x-x,dz=pal.home.z-z,length=Math.max(1,Math.hypot(dx,dz));
+          const yaw=clamp(Math.atan2(right.x*dx+right.z*dz,forward.x*dx+forward.z*dz),-.55,.55)*entry;
+          const ux=forward.x*Math.cos(yaw)+right.x*Math.sin(yaw);
+          const uz=forward.z*Math.cos(yaw)+right.z*Math.sin(yaw);
+          const heightBoost=entry*Math.min(1.28,.096*length);
+          cameraTarget.x=x-ux*distance*extra;
+          cameraTarget.z=z-uz*distance*extra+reveal*3;
+          lookTarget.set(x+ux*1.6,base+2.15+heightBoost,z+uz*1.6);
+        }
+      }
+      if (greeting) {
+        const friend=residents.find(r=>Math.hypot(player.x-r.home.x,player.z-r.home.z)<3.4);
+        lookTarget.set((x+friend.home.x)*.5,base+1.32,(z+friend.home.z)*.5);
+      }
       if (firstView) {
         camera.position.copy(cameraTarget);
         look.copy(lookTarget);
@@ -981,6 +1135,7 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
     }
     const damp=reduced?1:1-Math.exp(-Math.max(dt,.016)*6.5);camera.position.lerp(cameraTarget,damp);look.lerp(lookTarget,damp);camera.lookAt(look);
     renderer.render(scene,camera);renderedFrames++;if(moving)frameAverage+=(Math.min(actual*1000,250)-frameAverage)*.08;canvas.dataset.phase=phase;canvas.dataset.paused=String(paused);canvas.dataset.available=available.join(',');canvas.dataset.navigation=navigation?.kind||'';canvas.dataset.navigationTarget=navigation?.id||'';canvas.dataset.navigationArrived=String(navigationSnapshot()?.arrived||false);canvas.dataset.routeBreadcrumbs=String(breadcrumbs.count);canvas.dataset.destination=destination?`${destination.x},${destination.z}`:'';canvas.dataset.stageId=layout.stageId;canvas.dataset.playerX=player.x.toFixed(3);canvas.dataset.playerZ=player.z.toFixed(3);canvas.dataset.renderedFrames=String(renderedFrames);canvas.dataset.drawCalls=String(renderer.info.render.calls);canvas.dataset.triangles=String(renderer.info.render.triangles);canvas.dataset.frameMs=frameAverage.toFixed(2);if(now-snapshotTime>90||reduced){snapshotTime=now;snapshot();}
+    canvas.dataset.actorBodies=JSON.stringify(residents.map(r=>[r.id,+r.home.x.toFixed(3),+r.home.z.toFixed(3),+r.radius.toFixed(3)]));
     canvas.dataset.pixelRatio=String(renderer.getPixelRatio());canvas.dataset.residentStates=residents.map(resident=>`${resident.id}:${resident.behavior.mode}:${resident.model.rotation.y.toFixed(3)}:${resident.actionName}`).join(',');canvas.dataset.contactShadows=String(contactShadows?.count||0);
     canvas.dataset.reducedMotion = String(reduced);
     if (duet && Math.hypot(player.x-duet.friend.home.x,player.z-duet.friend.home.z)>=3.4) duet=null;
@@ -995,9 +1150,41 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
   }
   if(!disposed)frame=requestAnimationFrame(update);
   const api = {
+    visit(kind, makeRoom, options) {
+      if (disposed || failed || !heroActor || !assets || !kind) return;
+      stopped();
+      action('Idle');
+      mixer.update(.25);
+      const held=carriedObject;
+      if (held) held.visible=false;
+      const originalLabel=canvas.getAttribute('aria-label');
+      canvas.setAttribute('aria-label',kind==='home'?'Inside your treehouse':'Side journey. Use the arrows to move and E to act.');
+      const current=makeRoom({renderer,hero,heroActor,scene,settings:options,stage,theme,assets,shadeMap,furniture,
+        companion:residents.find(r=>r.id===stage.residentId)||residents[0],action,mixer,callbacks});
+      current.kind=kind;room=current;dirty=true;
+      return ()=>{
+        if (room!==current || disposed) return;
+        room=null;
+        current.dispose();
+        if (held) held.visible=true;
+        canvas.setAttribute('aria-label',originalLabel);
+        stopped();resize();dirty=true;renderer.shadowMap.needsUpdate=true;
+      };
+    },
+    personal(settings) {
+      if(disposed||failed)return;
+      wardrobe?.wear(settings.outfit||'classic');
+      friendId=settings.friend;
+      room?.configure?.(settings);
+      dirty=true;
+    },
+    playAction(){ if(!paused)room?.act?.(); },
     mountStage(view,resident,verb) {
       if (disposed || failed || !assets?.cast) return;
-      const stageView = createCampaignDiorama(view, renderer, assets, theme, shadeMap, resident, verb);
+      const stageView = createCampaignDiorama(view, renderer, assets, theme, shadeMap, resident, verb, {
+        scene,camera,layout,completed,player,
+        hiddenForStage:[hero,...residents.map(r=>r.model),contactShadows,clickRing,breadcrumbs,beacons.group,song.group,trailView.fieldMarker,trailView.beads].filter(Boolean)
+      });
       diorama = stageView;
       view.append(canvas);
       view.parentElement.dataset.depth = 'true';
@@ -1031,27 +1218,29 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
       }
       if(before===JSON.stringify([phase,paused,reduced,low,completed,available,focusMissionId,discoveryState.discoveredIds,discoveryState.carrying]))return;
       dirty=true;canvas.tabIndex=phase==='explore'&&!paused?0:-1;
-      if(phase!=='explore'||paused){stopped();player.lift=player.liftSpeed=landTime=spin=0;duet=null;}
+      if(phase!=='explore'||paused){room?.stop?.();room?.move?.(0,0);stopped();player.lift=player.liftSpeed=landTime=spin=0;duet=null;}
       else if(!wasInteractive&&(state.focusOnResume!==false||previousPhase!=='explore'||!wasPaused))canvas.focus({preventScroll:true});
       sun.castShadow=!low;renderer.shadowMap.enabled=!low;syncPixelRatio();
-      if(previousLow!==low&&assets){assets.plant();assets.dress();collisionLayout=buildCollisionLayout();}
+      if(previousLow!==low&&assets){assets.plant();assets.dress();collisionLayout=buildCollisionLayout();resettle=true;}
       assets?.repair();
       if(oldDiscoveries!==discoveryState.discoveredIds.join('|')||oldCarrying!==discoveryState.carrying)assets?.discoveries();
     },
-    restore(position){if(disposed||failed||!position||!campaignCanWalk(collisionLayout,position.x,position.z))return false;player.x=position.x;player.z=position.z;player.lift=player.liftSpeed=landTime=0;stopped();dirty=true;return true;},
-    move(x,z,{tapStep=false,tapOnly=false}={}){if(disposed||failed||paused||phase!=='explore')return;input.x=Number.isFinite(x)?clamp(x,-1,1):0;input.z=Number.isFinite(z)?clamp(z,-1,1):0;if(input.x||input.z){destination=null;routeQueue=[];clearNavigation();}
+    restore(position){if(disposed||failed||!position||!campaignCanWalk(collisionLayout,position.x,position.z))return false;player.x=position.x;player.z=position.z;player.lift=player.liftSpeed=landTime=0;stopped();placeFriends();dirty=true;return true;},
+    move(x,z,{tapStep=false,tapOnly=false}={}){if(room){if(!paused)room.move?.(x,z,tapStep,tapOnly);return;}if(disposed||failed||paused||phase!=='explore')return;input.x=Number.isFinite(x)?clamp(x,-1,1):0;input.z=Number.isFinite(z)?clamp(z,-1,1):0;if(input.x||input.z){destination=null;routeQueue=[];clearNavigation();}
       // A short native tap uses the same bounded collision steps as a held
       // direction, so a press released before the next frame still moves.
       if (tapStep && (input.x || input.z)) {
         const dx = right.x * input.x - forward.x * input.z, dz = right.z * input.x - forward.z * input.z;
         const x0 = player.x, z0 = player.z;
-        for (let step = 0; step < 6; step++) campaignStepPlayer(collisionLayout, player, { x: dx, z: dz, run: input.run }, 1 / 60);
+        const space=walkingSpace();
+        for (let step = 0; step < 6; step++) campaignStepPlayer(space, player, { x: dx, z: dz, run: input.run }, 1 / 60);
         if (x0 !== player.x || z0 !== player.z) { reachTrailMark(); collectNote(); }
       }
       if(tapOnly)input.x=input.z=0;dirty=true;},
     run(value){input.run=!!value;},
     seekNote: () => seekNote(),
     jump() {
+      if(room){ if(!paused)room.jump?.();return false;}
       if (disposed || failed || paused || phase !== 'explore') return false;
       if (!requestCampaignJump(player)) {
         if (navigation && !navigationSnapshot()?.arrived) return false;
@@ -1085,18 +1274,18 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
       if(disposed||failed||paused||phase!=='explore'){canvas.dataset.lastWalk='inactive';return false;}
       if(!available.includes(id)||completed.includes(id)){canvas.dataset.lastWalk='unavailable';return false;}
       const point=layout.missions.find(p=>p.missionId===id);if(!point){canvas.dataset.lastWalk='unknown';return false;}
-      const route=campaignGroundRoute(collisionLayout,player,point);
+      const route=campaignGroundRoute(walkingSpace(),player,point);
       if(!route.length){canvas.dataset.lastWalk='unreachable';return false;}
       followRoute(route,{kind:'mission',id,point:{x:point.x,z:point.z}});focusMissionId=id;canvas.dataset.lastWalk='following';return true;
     },
     interact(){if(disposed||failed||paused||phase!=='explore')return false;const result=campaignUseWorldObject(layout,player,discoveryState);if(!result.accepted)return false;discoveryState=result.state;stopped();assets?.discoveries();dirty=true;callbacks.interaction?.({stageId:layout.stageId,...result.interaction,carryingId:discoveryState.carrying});if(result.discovery)callbacks.discovery?.(result.discovery);return result.interaction;},
-    walkToDiscovery(id){if(disposed||failed||paused||phase!=='explore')return false;const target=campaignDiscoveryTargets(layout,discoveryState).find(d=>d.id===id);if(!target)return false;const route=campaignGroundRoute(collisionLayout,player,target.point);if(!route.length)return false;followRoute(route,target);return true;},
+    walkToDiscovery(id){if(disposed||failed||paused||phase!=='explore')return false;const target=campaignDiscoveryTargets(layout,discoveryState).find(d=>d.id===id);if(!target)return false;const route=campaignGroundRoute(walkingSpace(),player,target.point);if(!route.length)return false;followRoute(route,target);return true;},
     walkToTrail() {
       if (disposed || failed || paused || phase !== 'explore') return false;
       if (reachTrailMark()) return true;
       const target = campaignTrailTarget(trail, trailIndex);
       if (!target) return false;
-      const route = campaignGroundRoute(collisionLayout, player, target.point);
+      const route = campaignGroundRoute(walkingSpace(), player, target.point);
       if (!route.length) return false;
       followRoute(route, target);
       return true;
@@ -1105,12 +1294,12 @@ export async function createCampaignWorld(host,callbacks={},settings={}) {
       if (disposed || failed || paused || phase !== 'explore') return false;
       const point = campaignRepairLookout(collisionLayout, id, completed);
       if (!point) return false;
-      const route = campaignGroundRoute(collisionLayout, player, point);
+      const route = campaignGroundRoute(walkingSpace(), player, point);
       if (!route.length) return false;
       followRoute(route, { kind: 'repair', id, point });
       return true;
     },
-    stopTravel(){if(disposed||failed)return;stopped();dirty=true;},
+    stopTravel(){room?.stop?.();room?.move?.(0,0);if(disposed||failed)return;stopped();dirty=true;},
     position(){return {stageId:layout.stageId,x:player.x,z:player.z};},
     dispose:cleanup
   };

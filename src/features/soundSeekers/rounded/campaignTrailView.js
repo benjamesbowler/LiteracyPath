@@ -97,5 +97,5 @@ export function createCampaignTrailView(scene, trail, { getHeight }) {
     for (const material of [dense, light, enamel, translucent]) material.dispose();
   }
 
-  return { update, dispose };
+  return { fieldMarker, beads, update, dispose };
 }

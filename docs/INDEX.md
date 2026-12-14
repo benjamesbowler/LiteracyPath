@@ -122,7 +122,7 @@ immediately. Missing review metadata is not a publication queue.
 
 ## Current product bibles
 
-- [Sound Seekers release bible](SOUND_SEEKERS_RELEASE_BIBLE.md) — current rounded 3D campaign: 30 places, 150 main and 60 optional missions covering 40 curriculum anchors; approved character assets, scoped saves, formative evidence and verification boundaries
+- [Sound Seekers release bible](SOUND_SEEKERS_RELEASE_BIBLE.md) — rounded 3D campaign with 30 places, 150 main missions, 60 optional missions, 30 side trips and a personal treehouse. Covers 40 curriculum anchors, approved character assets, physical play, scoped saves and verification
 - [Current Sound Seekers V2 background deliveries](../source-art/sound-seekers/v2-current-delivery.json) — current clean replacements joined to immutable historical source/generation receipts.
 - [Sound Seekers question-art sources](../tools/soundSeekersQuestionArt/sources.json) — clean cartoon source atlas registration and generation prompts; rebuild with `node tools/soundSeekersQuestionArt/build.mjs`.
 - [Sound Seekers curriculum matrix](SOUND_SEEKERS_CURRICULUM_MECHANIC_MATRIX.md)

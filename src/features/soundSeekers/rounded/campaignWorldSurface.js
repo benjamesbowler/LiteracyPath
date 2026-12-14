@@ -2,9 +2,9 @@ import * as THREE from 'three';
 import { campaignCanWalk, campaignRoadSamples, campaignTerrainHeight, segmentDistance } from './campaignWorldLayouts.js';
 
 export function campaignGroundColour(theme, x, z) {
-  const patch = (Math.sin(x * .32) + Math.cos(z * .23 + x * .12) + 2) / 4;
+  const patch = (Math.sin(x * .28 + Math.sin(z*.39)) + Math.cos(z*.31 + x*.21) + 2) / 4;
   const light = .07*Math.sin(x*1.26+z*.82) + .05*Math.cos(z*1.49-x*.94);
-  return new THREE.Color(theme.soil).lerp(new THREE.Color(theme.grass), .15 + patch * .72 + light);
+  return new THREE.Color(theme.soil).lerp(new THREE.Color(theme.grass), Math.min(1, Math.max(0, .08 + patch * .73 + light)));
 }
 
 export function sampleCampaignRoads(layout) {
@@ -19,15 +19,18 @@ export function campaignSpringStoneGeometry(theme) {
   const geometry = new THREE.LatheGeometry(profile, 32);
   const positions = geometry.attributes.position;
   const shade = new THREE.Color(theme.soil).lerp(new THREE.Color(theme.rock), .42);
-  const top = new THREE.Color(theme.rock).lerp(new THREE.Color(theme.cream), .62);
+  const top = new THREE.Color(theme.rock).lerp(new THREE.Color(theme.cream), .49);
   const colors = [];
   for (let i = 0; i < positions.count; i++) {
     const x = positions.getX(i), y = positions.getY(i), z = positions.getZ(i);
     const angle = Math.atan2(z, x);
     const variation = .98 + .028 * Math.sin(angle * 5) + .017 * Math.cos(angle * 8);
     positions.setXYZ(i, x * variation, y, z * variation);
-    const speckle = .05 * Math.sin(angle * 7 + y * 17) * Math.cos(angle * 15);
+    const speckle = .1 * Math.sin(angle * 7 + y * 17) * Math.cos(angle * 15);
     const color = shade.clone().lerp(top, Math.max(0, Math.min(1, y ** 1.4 + speckle)));
+    const moss = Math.max(0,.82-.34*Math.sin(3*angle)-.66*Math.cos(2*angle)+.24*Math.cos(7*angle));
+    if (y>=.72 && Math.hypot(x,z)>.8) color.lerp(new THREE.Color(theme.leaf), Math.min(.81,moss));
+    if (y<.4) color.multiplyScalar(.62+.68*y);
     colors.push(color.r, color.g, color.b);
   }
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));

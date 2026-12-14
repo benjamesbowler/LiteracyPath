@@ -126,6 +126,32 @@ export function createAudio({
     effects.clear();
   }
 
+  let stopMusic;
+  function music(bufferFor) {
+    stopMusic?.();
+    if (!context || context.state !== 'running' || disposed || muted || current || globalThis.document?.hidden) return;
+    const buffer=bufferFor(context);
+    if (!buffer) return;
+    const source=context.createBufferSource(), bus=context.createGain();
+    source.buffer=buffer;
+    source.loop=true;
+    bus.gain.value=.075;
+    source.connect(bus);
+    bus.connect(context.destination);
+    source.start();
+    let active=true;
+    const end=()=>{
+      if (!active)return;
+      active=false;
+      source.stop();
+      source.disconnect();
+      bus.disconnect();
+      if(stopMusic===end)stopMusic=undefined;
+    };
+    stopMusic=end;
+    return end;
+  }
+
   function stop(stopDecorations = true) {
     generation += 1;
     const cancel = cancelSequence;
@@ -154,6 +180,7 @@ export function createAudio({
       report(audioContext ? 'gesture-required' : 'unsupported');
       return false;
     }
+    stopMusic?.();
     onSpeakingChange(true);
     const cancelled = new Promise(resolve => { cancelSequence = () => resolve(null); });
     // Load the following clips together to avoid gaps between letter sounds.
@@ -274,20 +301,22 @@ export function createAudio({
     }
   }
 
-  const visibilityChanged = () => { if (globalThis.document?.hidden) stop(); };
+  const visibilityChanged = () => { if (globalThis.document?.hidden) { stopMusic?.(); stop(); } };
   globalThis.document?.addEventListener('visibilitychange', visibilityChanged);
 
   return {
     unlock,
+    music,
     play: keyOrPath => sequence(Array.isArray(keyOrPath) ? keyOrPath : [keyOrPath]),
     sequence,
     preload,
     stop,
     sfx,
     effect,
-    setMuted(value) { muted = Boolean(value); if (muted) stop(); },
+    setMuted(value) { muted = Boolean(value); if (muted) { stopMusic?.(); stop(); } },
     dispose() {
       if (disposed) return;
+      stopMusic?.();
       disposed = true;
       stop();
       globalThis.document?.removeEventListener('visibilitychange', visibilityChanged);

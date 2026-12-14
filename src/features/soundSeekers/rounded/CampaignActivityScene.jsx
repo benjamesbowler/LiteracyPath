@@ -44,7 +44,7 @@ export default function CampaignActivityScene({ beat, state = {}, feedback, redu
   const carry = ['deliver', 'route', 'sail', 'place'].includes(play.action) && !assembly && beat.mechanic !== 'sound_signpost';
   // Never put a copy of a choice beside the resident as a hint.
   const repair = campaignRepairObject(beat.missionId);
-  const showRepair = repair && repair !== beat.view.objectId &&
+  const showRepair = !assembly && repair && repair !== beat.view.objectId &&
     !choices.some(choice => campaignSceneDescriptor(beat, choice)?.kind === repair);
   const parcel = className => play.action === 'sail' || !beat.view.objectId
     ? <Prop className={className} kind={play.action === 'sail' ? 'raft' : 'scene-parcel'} />
@@ -113,7 +113,7 @@ export default function CampaignActivityScene({ beat, state = {}, feedback, redu
   }
   return <div ref={sceneRef} className="rounded-family-scene campaign-activity-scene campaign-playfield"
     data-motion-key={scene.key + motion.accepted} data-chosen={motion.choiceId}
-    style={SCENE_PROP_BACKGROUNDS} data-family={beat.familyId} data-play-action={play.action} data-layout={seed % 3} data-scene-progress={scene.progress} data-scene-total={scene.total}
+    style={SCENE_PROP_BACKGROUNDS} data-family={beat.familyId} data-mission-id={beat.missionId} data-retry={feedback?.type === 'incorrect' ? 'true' : 'false'} data-play-action={play.action} data-layout={seed % 3} data-scene-progress={scene.progress} data-scene-total={scene.total}
     data-paused={paused ? 'true' : 'false'} data-reduced-motion={reducedMotion ? 'true' : 'false'} data-motion={scene.accepted ? 'accepted' : 'idle'} data-aimed-choice={aim?.id || ''}
     onPointerDown={start} onPointerMove={move} onPointerUp={finish} onPointerCancel={cancelGesture} onLostPointerCapture={cancelGesture}
     onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) cancelGesture(); }}

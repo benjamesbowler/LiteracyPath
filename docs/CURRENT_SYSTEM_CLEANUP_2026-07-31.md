@@ -1986,3 +1986,13 @@ and unrelated worktrees were not touched.
 ## Mock MAP shared assessment, November 2026
 
 V14 replaces the separate class-practice pack and class-only router at the teacher entry point. New mixed sittings on both surfaces use the versioned pupil planner and question renderer. V13 sources remain available to rebuild and verify historical publications.
+
+## Sound Seekers, December 2026
+
+The rounded campaign owns physical play, wardrobe choices and one side trip
+per place. Bouncy and the resident meshes were rebuilt at the existing paths.
+Their editable sources and rights records remain with the demo. Earlier
+exports and title snapshots are recoverable from Git. The separate Woodland
+chapter shares Bouncy and retains its own progression. Landscape GLBs belong
+to the campaign bank. The shared 3D library manifest and its models are unchanged.
+The [release Bible](SOUND_SEEKERS_RELEASE_BIBLE.md) describes receipt ownership.

@@ -1,0 +1,40 @@
+{
+  "source": "demos/sound-seekers/source/build_campaign_landscapes.py",
+  "author": "LiteracyPath",
+  "rights": "Original geometry and pigment. No external dependencies.",
+  "blender": "5.2.0 LTS",
+  "up": "Y",
+  "forward": "+Z",
+  "assets": [
+    {
+      "world": "meadow",
+      "path": "/game-assets/sound-seekers/landscapes/meadow.glb",
+      "bytes": 366316,
+      "sha256": "0bc977949572c45957174e449a1d2db76dd22bf2ca708bbdc30f89c1192d59f2",
+      "triangles": {
+        "Canopy": 9685,
+        "Skyline": 1364
+      }
+    },
+    {
+      "world": "dino",
+      "path": "/game-assets/sound-seekers/landscapes/dino.glb",
+      "bytes": 364356,
+      "sha256": "06d30eb0859d6f5b27fdcd4a93e8323cb28be10b3c1ab50300eea9dcc0c39897",
+      "triangles": {
+        "Canopy": 3704,
+        "Skyline": 7205
+      }
+    },
+    {
+      "world": "moonwood",
+      "path": "/game-assets/sound-seekers/landscapes/moonwood.glb",
+      "bytes": 395804,
+      "sha256": "d6a201c75a27efd1d87c7d59059988f24ba5b81ee3d39e12dd9fa8f9e3b2236e",
+      "triangles": {
+        "Canopy": 9492,
+        "Skyline": 2522
+      }
+    }
+  ]
+}
