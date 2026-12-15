@@ -11,12 +11,15 @@ import { getPublicBookMetadata } from "../../src/utils/guidedReading/bookLevelMe
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const run = (file, args) => spawnSync(process.execPath, [path.join(root, file), ...args], { encoding: "utf8" });
 
-test("visual scope uses the reviewed A-H bands, including both read-together H books", () => {
+test("visual scope uses the reviewed A-H bands, including the full read-together H shelf", () => {
   const result = run("tools/checkGuidedReadingVisualAlignment.mjs", ["--level", "H"]);
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Pages: 24; approved: 24;/);
+  assert.match(result.stdout, /Pages: 1008; approved: 1008;/);
   const books = getRuntimeGuidedReadingBooks();
-  assert.deepEqual(books.filter(book => getPublicBookMetadata(book).appReadingLevel === "H")
+  const high = books.filter(book => getPublicBookMetadata(book).appReadingLevel === "H");
+  assert.equal(high.length, 125);
+  assert.equal(high.filter(book => book.narrationProfile === "reading-room" && book.pages.length === 8).length, 123);
+  assert.deepEqual(high.filter(book => book.narrationProfile !== "reading-room")
     .map(book => [book.id, book.pages.length]).sort(), [
     ["bright-ideas-20", 12],
     ["meadow-pals-science-01-missing-sandwich", 12]
@@ -59,7 +62,13 @@ test("a book-only visual receipt updates that book and preserves every unrelated
     assert.equal(hAudit.pages.filter(row => row.bookId === "bright-ideas-20").length, 12);
     assert.equal(hAudit.pages.filter(row => row.bookId === "meadow-pals-science-01-missing-sandwich").length, 0,
       "the dedicated science manifest must remain the sole approval authority");
-    assert.deepEqual(hAudit.pages.filter(row => row.bookId !== "bright-ideas-20"), after.pages.filter(row => row.bookId !== "bright-ideas-20"));
+    const high = new Set(getRuntimeGuidedReadingBooks()
+      .filter(book => getPublicBookMetadata(book).appReadingLevel === "H").map(book => book.id));
+    const newReviews = hAudit.pages.filter(row => high.has(row.bookId));
+    assert.equal(newReviews.length, 996);
+    assert.ok(newReviews.every(row => row.regenerationBrief === "Scoped H fixture review"));
+    const unrelated = row => !high.has(row.bookId);
+    assert.deepEqual(hAudit.pages.filter(unrelated), after.pages.filter(unrelated));
   } finally {
     fs.rmSync(fixture, { recursive: true, force: true });
   }

@@ -13,6 +13,12 @@ const RETIRED_CONTENT = /\b(?:maths?|mathematics|mathematical(?:ly)?|numeracy)\b
 const RETIRED_PATH = /(?:^|[/_.-])(?:maths?|mathematics|numeracy)(?:$|[/_.-])/i;
 const FIRST_PARTY_PATH = /^(?:src|public|docs|tools|tests|supabase\/migrations)\//;
 const WORLD_DISCOVERY_MANUSCRIPT = /^src\/content\/world-discovery\/(?:cohorts\/\d{2}-\d{2}\/)?level-[a-e]\.json$/;
+const READING_ROOM_SOURCES = new Map([
+  ["look-121", "https://math.mit.edu/classes/18.157/S2012/lecturesonsymplecticgeometryanacannas.pdf#page=39"],
+  ["look-137", "https://math.hawaii.edu/~dale/video/Math140.pdf#page=16"],
+  ["look-220", "https://math.ucr.edu/home/baez/physics/General/Mirrors/mirrors.html"],
+  ["look-265", "https://www.sfasu.edu/academics/colleges/sciences-math/physics-engineering-astronomy/facilities-research/sundial"]
+]);
 const CLASSIFICATION_SOURCE_URL = "https://nrich.maths.org/problems/carroll-diagrams";
 const DISCOVERY_REFERENCE_METADATA = [
   { bookId: "world-discovery-a-29", url: "https://nrich.maths.org/eyfs-activities/two-halves", title: "University of Cambridge NRICH: Two Halves" },
@@ -45,12 +51,23 @@ function withoutProgrammingPrimitives(content, relativePath = "") {
 
 function withoutCanonicalScienceSourceUrl(content, relativePath) {
   const isReview = relativePath === "src/content/world-discovery/cohorts/21-30/reviews.json";
-  if (!WORLD_DISCOVERY_MANUSCRIPT.test(relativePath) && !isReview) return content;
+  const isReadingRoom = relativePath === "src/content/reading-room/books.json";
+  if (!WORLD_DISCOVERY_MANUSCRIPT.test(relativePath) && !isReview && !isReadingRoom) return content;
   let books;
   try {
     books = JSON.parse(content);
   } catch {
     return content;
+  }
+  if (isReadingRoom && Array.isArray(books)) {
+    // Four nonfiction books cite university research. Only the matching
+    // source field on the reviewed book may contain each academic address.
+    for (const book of books) {
+      const reference = READING_ROOM_SOURCES.get(book?.id);
+      if (!reference || !Array.isArray(book.sources)) continue;
+      book.sources = book.sources.map(url => url === reference ? "" : url);
+    }
+    return JSON.stringify(books, null, 2);
   }
   if (isReview) {
     if (!books || typeof books !== "object" || Array.isArray(books)) return content;

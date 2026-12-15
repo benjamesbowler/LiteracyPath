@@ -129,3 +129,21 @@ test("next-cohort academic citations are scoped to exact books and provenance fi
     assert.ok(validateLiteracyOnlyDomain({ root, files: [file] }).length);
   }
 });
+
+test("Reading Room citations stay bound to the reviewed book and sources list", () => {
+  const file = "src/content/reading-room/books.json";
+  const url = "https://math.ucr.edu/home/baez/physics/General/Mirrors/mirrors.html";
+  const book = { id: "look-220", sources: [url], pages: [{ text: "Look at the mirror." }] };
+  const root = fixture({ [file]: JSON.stringify([book]) });
+  const check = () => validateLiteracyOnlyDomain({ root, files: [file] });
+  assert.deepEqual(check(), []);
+  for (const invalid of [
+    { ...book, id: "look-121" },
+    { ...book, sources: [url, url + "/other"] },
+    { ...book, review: url },
+    { ...book, pages: [{ text: "Math lesson" }] }
+  ]) {
+    fs.writeFileSync(path.join(root, file), JSON.stringify([invalid]));
+    assert.ok(check().some(issue => /retired domain term/.test(issue)));
+  }
+});

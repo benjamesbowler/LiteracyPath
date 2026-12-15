@@ -140,7 +140,7 @@
     },
     {
       "path": "src/data/generated/mediaQaReviewItems.generated.js",
-      "sha256": "692dd7c01f427e0c483e12927c06597d9eb6916f6789c7d977fbfe9fe12f1d47"
+      "sha256": "96c95a1d081eefaaf5e69c5c17893a59ba6b0bc4f6ff7a049261fde1671378ea"
     },
     {
       "path": "src/data/generated/vocabularyRuntime.generated.js",

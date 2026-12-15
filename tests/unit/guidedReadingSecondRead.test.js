@@ -8,7 +8,8 @@ import { secondRead } from "../../src/data/guidedReadingSecondRead.js";
 test("every level G and H shared reader has a distinct second reading, a reachable clue and a real partner book", () => {
   const books = getRuntimeGuidedReadingBooks();
   const originals = books.filter(book => ["G", "H"].includes(getPublicBookMetadata(book).appReadingLevel));
-  assert.equal(originals.length, 18);
+  assert.equal(originals.filter(book => book.narrationProfile !== "reading-room").length, 18);
+  assert.equal(originals.length, 250);
   assert.deepEqual(new Set(secondRead.keys()), new Set(originals.map(book => book.id)));
   const prompts = new Set();
   for (const book of originals) {

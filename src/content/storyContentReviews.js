@@ -46,6 +46,17 @@ export const guidedReadingPolicyBaseline = Object.freeze({
   claim: "All 445 graded books and their 3,917 reading pages have current editorial review. The two shared stories have their own exact manuscript contracts. Decodable books retain the tested letter, sound and exception-word prerequisites. The current visual gate pins each image to its scene. The current narration gate binds exact text, voice and file identity. Automated signal, recognition and browser checks establish their named evidence. Teacher observation and classroom outcomes are separate."
 });
 
+// Keep the 445 earlier graded books independently locked to their review.
+export const readingRoomPolicyReview = Object.freeze({
+  format: "guided-reading-book",
+  itemCount: 553,
+  sourceFingerprint: "99339a53226605b0a9b3e3cff6b2c45bb084d47ea1b404a063921c78824c060f",
+  contentStatus: "approved",
+  policyVersion: STORY_CONTENT_POLICY_VERSION,
+  reviewedAt: "2026-12-15",
+  reviewEvidence: "The 283 Look Closely investigations and 270 series stories retain the source edition’s individual manuscript notes, questions, cast or sources and A–H placements. The reading text of each eight-page edition is independently pinned in reading-room/levelLocks.json. The 151 A–D books use the standard reading mode and the 402 E–H books use supported reading. Media checks and classroom or human listening evidence are separate."
+});
+
 // Additive shared-story reviews do not refresh or approve changes to the
 // existing graded corpus. Audio truth remains enforced by its separate gate.
 export const guidedReadingSharedStoryReviews = Object.freeze([Object.freeze({
@@ -826,6 +837,7 @@ export const actionSongPolicyReviews = Object.freeze([Object.freeze({
 export const storyContentReviewRegistry = Object.freeze({
   policyVersion: STORY_CONTENT_POLICY_VERSION,
   guidedReadingBaseline: guidedReadingPolicyBaseline,
+  guidedReadingRoom: readingRoomPolicyReview,
   guidedReadingSharedStories: guidedReadingSharedStoryReviews,
   storyQuests: storyQuestPolicyReviews,
   actionSongs: actionSongPolicyReviews,

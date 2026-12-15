@@ -15,11 +15,28 @@ The live book modules are the authority:
 - `src/data/guidedReadingDiscussionPrompts.js`
 - `src/data/meadowPalsScienceBooks.js`
 - `src/data/meadowPalsScienceNarration.js`
+- `src/data/readingRoomBooks.js`
+- `src/data/readingRoomEditorial.js`
+- `src/data/readingRoomNarration.js`
 
-The locally registered catalogue contains 447 books and 3,941 pages: 53 A, 116 B,
-92 C, 88 D, 44 E, 36 F, 16 G and 2 H. This includes 217 nonfiction books.
-These local counts do not establish production deployment or completion of
-release verification.
+The registered catalogue contains 1,000 books and 8,365 pages, with 125 books
+at each App level A–H. There are 500 fiction and 500 nonfiction titles.
+Local registration does not establish deployment, entitlement or availability
+to a particular learner.
+
+The 553 additions in [the reading room manuscripts](../../src/content/reading-room/books.json)
+keep their Home IDs, page order, text and illustration descriptions.
+[Look Closely](reading-room/look-closely.md) adds 283 nonfiction books.
+The 270 stories follow the existing series and two new settings,
+[Bell Quay](reading-room/BELL_QUAY.md) and [Daisybank Garden](reading-room/daisybank-garden.md).
+World Discovery stories share a shelf with the numbered nonfiction cohorts
+while preserving the membership of each published cohort.
+
+For a revision, review the full manuscript against its series guide, update
+the matching level, discussion, audio and illustration evidence and rebuild
+the catalogue and cover index. The web reader uses lossless WebP pages
+and shares existing matching recordings. The separate offline Home package
+has its own build, signature and device checks.
 
 Every book uses one public **App level A–H**, assigned by full-manuscript
 editorial review. The [reading-level authority](READING_LEVELS_AND_TEXT_MEASURES.md)
@@ -172,9 +189,11 @@ without moving keyboard focus. **Line focus** remains available for manual use.
 page number and seconds in the original recording, before playback-rate changes
 or page-turn pauses. For new or revised pages, split the exact text with
 `splitGuidedReadingSentences`, resolve the production MP3, and measure the decoded
-duration in milliseconds. Align its transcript to speech (the library used
-offline wav2vec2 forced alignment), then check the edges against audible speech,
-including quiet consonants and gaps. Record each interval as an inclusive start
+duration in milliseconds. Align its transcript to speech and check the
+edges against audible speech, including quiet consonants and gaps. Earlier
+editions used offline wav2vec2. The 553 additions use offline Whisper
+alignment for multi-sentence pages and 10 ms speech and pause analysis on
+all pages. Record each interval as an inclusive start
 and exclusive end, with the text, audio path and SHA-256 of the file. Run
 `node --test tests/unit/guidedReadingSentenceTimings.test.js` with media present
 and inspect playback in iPad emulation. If text, path or sentence structure no

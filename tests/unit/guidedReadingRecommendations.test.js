@@ -143,8 +143,13 @@ test("all reviewed app bands remain selectable and small bands never fill with a
     assert.ok(recommendations.every(item => item.readingLevel === level && getBookTextAnalysis(item.book).appReadingLevel === level), level);
   }
   const sharedBand = recommendBooksForStudent({ books, studentProgress: { appReadingLevel: "H" } });
-  assert.equal(sharedBand.length, 2);
-  assert.ok(sharedBand.some(item => item.book.id === "bright-ideas-20"));
+  assert.equal(sharedBand.length, 125);
+  const compact = books.filter(book => getBookTextAnalysis(book).appReadingLevel !== "H"
+    || ["bright-ideas-20", "meadow-pals-science-01-missing-sandwich"].includes(book.id));
+  const small = recommendBooksForStudent({ books: compact, studentProgress: { appReadingLevel: "H" } });
+  assert.equal(small.length, 2);
+  assert.deepEqual(new Set(small.map(item => item.book.id)),
+    new Set(["bright-ideas-20", "meadow-pals-science-01-missing-sandwich"]));
 });
 
 test("stale or unreviewed text cannot gain a recommendation from its old instructional letter", () => {

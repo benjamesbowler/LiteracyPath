@@ -1,5 +1,8 @@
+import room from "../content/reading-room/secondRead.json" with { type: "json" };
+
 // Optional teacher-led rereading. Keep the original discussion and reading mode.
 export const secondRead = new Map([
+  ...Object.entries(room),
   ["moonwood-tales-c-01", {
     page: 6,
     ask: "Pip still felt scared. How did he get to the top?",

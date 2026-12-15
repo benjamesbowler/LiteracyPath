@@ -14,6 +14,8 @@ import { storyQuestReviewFingerprint } from "./storyQuestReviewFingerprint.mjs";
 import { getStoryQuestLedaAudioPath } from "../src/data/storyQuestLedaAudio.js";
 import { buildGuidedReadingAudioInventory } from "./guidedReadingAudioPipelineLib.mjs";
 import { auditScienceReadAloudNarration } from "./meadowPalsScienceGateLib.mjs";
+import readingRoomLocks from "../src/content/reading-room/levelLocks.json" with { type: "json" };
+import { readingRoomPageRule } from "./readingRoomManuscript.mjs";
 import { validateSharedReadAloudManuscript } from "./sharedReadAloudGateLib.mjs";
 import { usesCharacterNarration } from "../src/data/sharedReadAloudContracts.js";
 import {
@@ -26,6 +28,7 @@ import {
 import {
   GUIDED_READING_RELEASE_READINESS,
   guidedReadingPolicyBaseline,
+  readingRoomPolicyReview,
   guidedReadingSharedStoryReviews,
   storyQuestPolicyReviews,
   actionSongPolicyReviews
@@ -54,9 +57,9 @@ function fingerprint(value) {
     .digest("hex");
 }
 
-function guidedReadingFingerprint() {
+function guidedReadingFingerprint(books) {
   return fingerprint({
-    books: getRuntimeGuidedReadingBooks().filter(book => !sharedStoryReviewIds.has(book.id)).map(book => ({
+    books: books.map(book => ({
       id: book.id,
       title: book.title,
       level: book.level,
@@ -174,10 +177,14 @@ for (const book of activeBooks) {
   if (book.readingBandProfile === "read-aloud") {
     for (const error of validateSharedReadAloudManuscript(book)) addError(`${label}: ${error}`);
   }
+  const roomRule = readingRoomPageRule(book, addError);
   if (book.readingBandProfile === "extended") {
+    const { minimumWords, maximumWords } = roomRule || { minimumWords: 22, maximumWords: 38 };
     for (const page of book.pages || []) {
       const count = readingWords(readablePageText(page)).length;
-      if (count < 22 || count > 38) addError(`${label}: extended page ${page.pageNumber} has ${count} words; expected 22-38`);
+      if (count < minimumWords || count > maximumWords) {
+        addError(`${label}: extended page ${page.pageNumber} has ${count} words; expected ${minimumWords}-${maximumWords}`);
+      }
     }
   }
   if (book.readingBandProfile === "standard" && book.readingPageProfile === "compact-stable") {
@@ -188,14 +195,26 @@ for (const book of activeBooks) {
     }
   }
 }
-if (activeBooks.length !== guidedReadingPolicyBaseline.itemCount + sharedStoryReviewIds.size) {
+const graded = activeBooks.filter(book => !sharedStoryReviewIds.has(book.id));
+const roomBooks = graded.filter(book => Object.hasOwn(readingRoomLocks, book.id));
+const priorBooks = graded.filter(book => !Object.hasOwn(readingRoomLocks, book.id));
+if (readingRoomPolicyReview.format !== "guided-reading-book"
+  || readingRoomPolicyReview.policyVersion !== STORY_CONTENT_POLICY_VERSION
+  || readingRoomPolicyReview.contentStatus !== "approved" || !readingRoomPolicyReview.reviewEvidence
+  || roomBooks.length !== readingRoomPolicyReview.itemCount
+  || roomBooks.length !== Object.keys(readingRoomLocks).length
+  || guidedReadingFingerprint(roomBooks) !== readingRoomPolicyReview.sourceFingerprint) {
+  addError("Reading Room review is missing or stale. Check membership, manuscripts, media and level placements.");
+}
+const expectedBookCount = guidedReadingPolicyBaseline.itemCount + sharedStoryReviewIds.size + readingRoomPolicyReview.itemCount;
+if (activeBooks.length !== expectedBookCount) {
   addError(
-    `guided-reading catalogue changed from ${guidedReadingPolicyBaseline.itemCount + sharedStoryReviewIds.size} registered books to ${activeBooks.length} books; ` +
+    `guided-reading catalogue changed from ${expectedBookCount} registered books to ${activeBooks.length} books; ` +
     "add or update item review records before accepting the change"
   );
 }
 
-const currentGuidedFingerprint = guidedReadingFingerprint();
+const currentGuidedFingerprint = guidedReadingFingerprint(priorBooks);
 if (currentGuidedFingerprint !== guidedReadingPolicyBaseline.sourceFingerprint) {
   addError(
     "guided-reading graded-corpus fingerprint changed; narrative text, media, level or membership changed without a policy-baseline update "

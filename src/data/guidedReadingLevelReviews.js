@@ -1,3 +1,4 @@
+import { READING_ROOM_LEVEL_REVIEWS } from "./readingRoomEditorial.js";
 import { GUIDED_READING_NEXT_STEPS_LEVEL_REVIEWS } from "./guidedReadingNextStepsBooks.js";
 import { GUIDED_READING_BRIGHT_IDEAS_LEVEL_REVIEWS } from "./guidedReadingBrightIdeasBooks.js";
 import { GUIDED_READING_WORLD_DISCOVERY_LEVEL_REVIEWS } from "./guidedReadingWorldDiscoveryBooks.js";
@@ -7,6 +8,7 @@ export const GUIDED_READING_LEVEL_REVIEWS = Object.freeze({
   ...GUIDED_READING_NEXT_STEPS_LEVEL_REVIEWS,
   ...GUIDED_READING_BRIGHT_IDEAS_LEVEL_REVIEWS,
   ...GUIDED_READING_WORLD_DISCOVERY_LEVEL_REVIEWS,
+  ...READING_ROOM_LEVEL_REVIEWS,
   "gr-a-26": {
     "appReadingLevel": "C",
     "rationale": "Five pets need different things. The last question asks the child to compare two cases and supply the missing answer.",
