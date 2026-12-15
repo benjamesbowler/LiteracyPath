@@ -1,5 +1,13 @@
 # Current system cleanup — 31 July 2026
 
+## 15 December 2026 · Reading library expansion
+
+The [Guided Reading index](guided-reading/INDEX.md) lists the new manuscripts,
+series guides and reader bindings. Keep the earlier 447 book IDs and their
+saved records intact. The additional 553 use the same catalogue, access and
+quarantine rules. Reuse matching production recordings by content and keep
+Home signing material, local checks and device state outside the web release.
+
 ## 13 December 2026 · Lesson pacing, reading and classroom evidence
 
 [Present](PRESENT_REDESIGN_2026-07-28.md) supplies the core lesson and

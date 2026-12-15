@@ -1710,12 +1710,6 @@
       "kind": "historical-assessment-review-source"
     },
     {
-      "id": "held-970b76e92d80ec48",
-      "path": "/media/initial-sounds/images/y/yellow.webp",
-      "sha256": "4dbbd88c4f3c221a01a3a2cd88db545ee9021be3bd624456136cd612da2d8036",
-      "kind": "historical-assessment-review-source"
-    },
-    {
       "id": "held-63e3c3af845955d0",
       "path": "/media/learn/images/cycle-23/hang.webp",
       "sha256": "f3458e819ac66da3b37d53ff5dc8b4e3ea9c391c983c6877a73ef9a1a9513f47",
@@ -2610,12 +2604,6 @@
       "kind": "historical-assessment-review-source"
     },
     {
-      "id": "held-5a0d2455666793bb",
-      "path": "/media/vocabulary/images/lap.webp",
-      "sha256": "9d12290efb985c824786b27904c79eae85f7263d49d8c5666bd22d98f4b6d675",
-      "kind": "historical-assessment-review-source"
-    },
-    {
       "id": "held-a617d4baf317c46f",
       "path": "/media/vocabulary/images/last.webp",
       "sha256": "ccfdac9516d0368edb86785558c0f100ed4329ba97d620fef1c5f6d3b17b828f",
@@ -3212,7 +3200,7 @@
   ],
   "proof": {
     "kind": "app-visual-held-source-proof-v1",
-    "assetDefinitions": "31fe9000a6194bbf957378ecece67d1646db917a2e8bc622ef07ef543e34c3d2",
+    "assetDefinitions": "931cab98388da00ec9636e17334d3fd8a1ef3b343462170e96240a9712a51718",
     "assets": [
       {
         "id": "held-e6932cfaaebfc75f",
@@ -8495,29 +8483,6 @@
         }
       },
       {
-        "id": "held-970b76e92d80ec48",
-        "path": "/media/initial-sounds/images/y/yellow.webp",
-        "kind": "historical-assessment-review-source",
-        "sha256": "4dbbd88c4f3c221a01a3a2cd88db545ee9021be3bd624456136cd612da2d8036",
-        "sources": [
-          "runtime-media-registry",
-          "source-literal:src/content/appVisualAssetReviews.generated.js",
-          "source-literal:src/data/generated/mediaQaReviewItems.generated.js"
-        ],
-        "eligibility": {
-          "valid": true,
-          "role": {
-            "sourceRole": "historical-administrative-assessment-thumbnail",
-            "learnerSelected": false,
-            "reviewRows": {
-              "count": 1,
-              "sha256": "c06a573ddaaf6f284476d888f9bd0a17e6fae850f5da6fa6c6759dc348f92c89"
-            },
-            "newPixelApproval": false
-          }
-        }
-      },
-      {
         "id": "held-63e3c3af845955d0",
         "path": "/media/learn/images/cycle-23/hang.webp",
         "kind": "historical-assessment-review-source",
@@ -12114,31 +12079,6 @@
         }
       },
       {
-        "id": "held-5a0d2455666793bb",
-        "path": "/media/vocabulary/images/lap.webp",
-        "kind": "historical-assessment-review-source",
-        "sha256": "9d12290efb985c824786b27904c79eae85f7263d49d8c5666bd22d98f4b6d675",
-        "sources": [
-          "runtime-media-registry",
-          "source-literal:src/content/appVisualAssetReviews.generated.js",
-          "source-literal:src/data/generated/mediaQaReviewItems.generated.js",
-          "source-literal:src/data/generated/vocabularyRuntime.generated.js",
-          "source-literal:src/data/vocabularyMediaLexicon.js"
-        ],
-        "eligibility": {
-          "valid": true,
-          "role": {
-            "sourceRole": "historical-administrative-assessment-thumbnail",
-            "learnerSelected": false,
-            "reviewRows": {
-              "count": 6,
-              "sha256": "45c70da9ed136e419546c5015b7ebd0ece3d2b463826d2efd890a33a977910e9"
-            },
-            "newPixelApproval": false
-          }
-        }
-      },
-      {
         "id": "held-a617d4baf317c46f",
         "path": "/media/vocabulary/images/last.webp",
         "kind": "historical-assessment-review-source",
@@ -14525,8 +14465,8 @@
       }
     ],
     "graph": {
-      "count": 1714,
-      "sha256": "3e59ef459e0f3018192a1a7b2484f462a3423986749e8e8f05ed2d7731b0662a",
+      "count": 1790,
+      "sha256": "d622e6ddf2a3a5e50c7683da3d7fcc4c3ef524d57f45f0848f5057ec0c52c6b1",
       "modules": [
         "demos/sound-seekers/assets/audio/brook-complete.mp3",
         "demos/sound-seekers/assets/audio/brook.mp3",
@@ -14717,6 +14657,36 @@
         "demos/sound-seekers/assets/forest/mushrooms.glb",
         "demos/sound-seekers/assets/forest/rock.glb",
         "demos/sound-seekers/assets/forest/tree.glb",
+        "demos/sound-seekers/assets/pals/bossy.glb",
+        "demos/sound-seekers/assets/pals/brave.glb",
+        "demos/sound-seekers/assets/pals/burrow.glb",
+        "demos/sound-seekers/assets/pals/cheeky.glb",
+        "demos/sound-seekers/assets/pals/chompy.glb",
+        "demos/sound-seekers/assets/pals/clumsy.glb",
+        "demos/sound-seekers/assets/pals/cuddly.glb",
+        "demos/sound-seekers/assets/pals/dino-grumpy.glb",
+        "demos/sound-seekers/assets/pals/dino-shy.glb",
+        "demos/sound-seekers/assets/pals/dozy.glb",
+        "demos/sound-seekers/assets/pals/fancy.glb",
+        "demos/sound-seekers/assets/pals/fern.glb",
+        "demos/sound-seekers/assets/pals/flint.glb",
+        "demos/sound-seekers/assets/pals/giggly.glb",
+        "demos/sound-seekers/assets/pals/glimmer.glb",
+        "demos/sound-seekers/assets/pals/honky.glb",
+        "demos/sound-seekers/assets/pals/hungry.glb",
+        "demos/sound-seekers/assets/pals/luna.glb",
+        "demos/sound-seekers/assets/pals/muddy.glb",
+        "demos/sound-seekers/assets/pals/noisy.glb",
+        "demos/sound-seekers/assets/pals/shy.glb",
+        "demos/sound-seekers/assets/pals/sleepy.glb",
+        "demos/sound-seekers/assets/pals/spark.glb",
+        "demos/sound-seekers/assets/pals/speedy.glb",
+        "demos/sound-seekers/assets/pals/stone.glb",
+        "demos/sound-seekers/assets/pals/sunny.glb",
+        "demos/sound-seekers/assets/pals/tiny.glb",
+        "demos/sound-seekers/assets/pals/wiggly.glb",
+        "demos/sound-seekers/assets/pals/wren.glb",
+        "demos/sound-seekers/assets/pals/zippy.glb",
         "demos/sound-seekers/assets/pictures/bag.webp",
         "demos/sound-seekers/assets/pictures/bat.webp",
         "demos/sound-seekers/assets/pictures/bed.webp",
@@ -15009,11 +14979,13 @@
         "src/components/learn/games/games/burrowPartMeshes.js",
         "src/components/learn/games/games/burrowPointerInput.js",
         "src/components/learn/games/games/burrowPresentation.js",
+        "src/components/learn/games/games/burrowRiver.js",
         "src/components/learn/games/games/factoryParcelDelivery.js",
         "src/components/learn/games/games/index.js",
         "src/components/learn/games/games/letterLeapArt.generated.js",
         "src/components/learn/games/games/letterLeapContact.js",
         "src/components/learn/games/games/letterLeapCue.js",
+        "src/components/learn/games/games/letterLeapGarden.js",
         "src/components/learn/games/games/letterLeapLearning.js",
         "src/components/learn/games/games/letterLeapMetrics.js",
         "src/components/learn/games/games/letterLeapMill.js",
@@ -15034,6 +15006,7 @@
         "src/components/learn/games/games/racerCanvasWorldArt.js",
         "src/components/learn/games/games/racerGroundOcclusion.js",
         "src/components/learn/games/games/racerSamplingDiagnostic.js",
+        "src/components/learn/games/games/rallyPalsCourt.js",
         "src/components/learn/games/games/rallyPalsFrameBudget.js",
         "src/components/learn/games/games/rallyPalsRenderMotion.js",
         "src/components/learn/games/games/recognitionContrasts.js",
@@ -15042,6 +15015,7 @@
         "src/components/learn/games/games/reelReadEngine.js",
         "src/components/learn/games/games/reelReadPresentation.jsx",
         "src/components/learn/games/games/reelReadRenderMotion.js",
+        "src/components/learn/games/games/reelReadWater.js",
         "src/components/learn/games/games/reelReadWorld.js",
         "src/components/learn/games/games/rhymePopArtData.js",
         "src/components/learn/games/games/rhymePopEngine.js",
@@ -15049,6 +15023,7 @@
         "src/components/learn/games/games/rhymePopWorld.js",
         "src/components/learn/games/games/rocketCourierAsset.js",
         "src/components/learn/games/games/rocketFlightView.js",
+        "src/components/learn/games/games/rocketOrbit.js",
         "src/components/learn/games/games/rocketStation.js",
         "src/components/learn/games/games/sentenceExpressArt.generated.js",
         "src/components/learn/games/games/sentenceExpressConductorPose.js",
@@ -15073,6 +15048,7 @@
         "src/components/learn/games/games/soundKeysWorld.js",
         "src/components/learn/games/games/soundRacerAuthoredWorld.js",
         "src/components/learn/games/games/soundRacerKartAsset.js",
+        "src/components/learn/games/games/soundRacerLeague.js",
         "src/components/learn/games/games/soundRacerScenery.js",
         "src/components/learn/games/games/soundRacerSigns.js",
         "src/components/learn/games/games/soundSafariArt.generated.js",
@@ -15090,6 +15066,7 @@
         "src/components/learn/games/games/spellSkateAuthoredWorld.js",
         "src/components/learn/games/games/spellSkatePark.js",
         "src/components/learn/games/games/spellSkateRenderMotion.js",
+        "src/components/learn/games/games/spellSkateStars.js",
         "src/components/learn/games/games/spellSkaterAsset.js",
         "src/components/learn/games/games/sportsCanvasRenderer.js",
         "src/components/learn/games/games/sportsDirectionalArt.js",
@@ -15119,6 +15096,7 @@
         "src/components/learn/games/games/starGallerySceneryData.js",
         "src/components/learn/games/games/starGalleryStepper.js",
         "src/components/learn/games/games/starGallerySurfaceProjection.js",
+        "src/components/learn/games/games/towerTumbleBarrels.js",
         "src/components/learn/games/games/towerTumbleRenderMotion.js",
         "src/components/learn/games/games/towerTumbleSceneKit.js",
         "src/components/learn/games/games/towerTumbleWorld.js",
@@ -15141,6 +15119,7 @@
         "src/components/learn/games/games/wordBridgePracticeSession.js",
         "src/components/learn/games/games/wordBridgeRecoveryArt.js",
         "src/components/learn/games/games/wordBridgeRepair.js",
+        "src/components/learn/games/games/wordBridgeRig.js",
         "src/components/learn/games/games/wordBridgeScenery.generated.js",
         "src/components/learn/games/games/wordBridgeSceneryPose.js",
         "src/components/learn/games/games/wordClimbArt.generated.js",
@@ -15152,6 +15131,7 @@
         "src/components/learn/games/games/wordClimbInput.js",
         "src/components/learn/games/games/wordClimbJourney.js",
         "src/components/learn/games/games/wordClimbLearning.js",
+        "src/components/learn/games/games/wordClimbLights.js",
         "src/components/learn/games/games/wordClimbMotion.js",
         "src/components/learn/games/games/wordClimbPacedRoute.js",
         "src/components/learn/games/games/wordClimbPracticeSession.js",
@@ -15338,8 +15318,13 @@
         "src/content/literacy-interactions/stories.js",
         "src/content/literacy-reference/questions.json",
         "src/content/literacy-reference/source-manifest.json",
+        "src/content/reading-room/books.json",
+        "src/content/reading-room/discussion.json",
+        "src/content/reading-room/levelLocks.json",
+        "src/content/reading-room/secondRead.json",
         "src/content/transfer/transferContextPolicy.js",
         "src/content/transfer/transferMissionRegistry.js",
+        "src/content/transfer/transferMissionReviews.js",
         "src/content/world-discovery/cohorts.json",
         "src/content/world-discovery/cohorts/11-20/level-a.json",
         "src/content/world-discovery/cohorts/11-20/level-b.json",
@@ -15358,9 +15343,9 @@
         "src/content/world-discovery/level-c.json",
         "src/content/world-discovery/level-d.json",
         "src/content/world-discovery/level-e.json",
-        "src/content/world-discovery/registrations/2026-12-12/01-10-reading-repairs.json",
-        "src/content/world-discovery/registrations/2026-12-12/11-20-close-reading-repairs.json",
-        "src/content/world-discovery/registrations/2026-12-12/21-30-close-reading-repairs.json",
+        "src/content/world-discovery/registrations/2026-12-13/01-10-word-clarity.json",
+        "src/content/world-discovery/registrations/2026-12-13/11-20-word-clarity.json",
+        "src/content/world-discovery/registrations/2026-12-13/21-30-word-clarity.json",
         "src/content/world-discovery/reviews.json",
         "src/copy/benchmarkRunnerCopy.js",
         "src/copy/childCopy.js",
@@ -15483,6 +15468,7 @@
         "src/data/generated/mediaQaReview.generated.js",
         "src/data/generated/presentNarration.generated.js",
         "src/data/generated/rallyPalsArt.generated.js",
+        "src/data/generated/readingRoomAudio.generated.js",
         "src/data/generated/repairedImageRevisions.generated.js",
         "src/data/generated/shellArtwork.generated.js",
         "src/data/generated/shellAudioPaths.generated.js",
@@ -15508,6 +15494,7 @@
         "src/data/guidedReadingNextStepsBooks.js",
         "src/data/guidedReadingPublication.js",
         "src/data/guidedReadingRegenBooks.js",
+        "src/data/guidedReadingSecondRead.js",
         "src/data/guidedReadingSentenceTimings.js",
         "src/data/guidedReadingSeriesBooks.js",
         "src/data/guidedReadingSmallStepsBooks.js",
@@ -15541,6 +15528,7 @@
         "src/data/levelOneContentQuality.js",
         "src/data/literacyInteractionBank.js",
         "src/data/literacyMockActionCapacityV11.js",
+        "src/data/literacyMockAudioDelivery.js",
         "src/data/literacyMockAudioV11.js",
         "src/data/literacyMockBank.js",
         "src/data/literacyMockBeginnerReadingV12.js",
@@ -15666,6 +15654,9 @@
         "src/data/questionMediaResolver.js",
         "src/data/questionReviewNotes.js",
         "src/data/questionTypeGuide.js",
+        "src/data/readingRoomBooks.js",
+        "src/data/readingRoomEditorial.js",
+        "src/data/readingRoomNarration.js",
         "src/data/readingSession.js",
         "src/data/readingSessionCore.js",
         "src/data/reportAudienceTemplates.js",
@@ -15750,32 +15741,54 @@
         "src/features/soundSeekers/rounded/CampaignActivity.jsx",
         "src/features/soundSeekers/rounded/CampaignActivityScene.jsx",
         "src/features/soundSeekers/rounded/CampaignLearningScene.jsx",
+        "src/features/soundSeekers/rounded/PersonalView.jsx",
         "src/features/soundSeekers/rounded/RoundedCampaign.jsx",
         "src/features/soundSeekers/rounded/campaign-activity-scene.css",
         "src/features/soundSeekers/rounded/campaign-activity.css",
+        "src/features/soundSeekers/rounded/campaignActing.js",
         "src/features/soundSeekers/rounded/campaignActivitySceneState.js",
         "src/features/soundSeekers/rounded/campaignAssetFetch.js",
         "src/features/soundSeekers/rounded/campaignAudioCatalog.js",
+        "src/features/soundSeekers/rounded/campaignBath.js",
+        "src/features/soundSeekers/rounded/campaignBeacons.js",
+        "src/features/soundSeekers/rounded/campaignBodies.js",
+        "src/features/soundSeekers/rounded/campaignContactShadows.js",
         "src/features/soundSeekers/rounded/campaignController.js",
         "src/features/soundSeekers/rounded/campaignCountryside.js",
+        "src/features/soundSeekers/rounded/campaignCraft.js",
+        "src/features/soundSeekers/rounded/campaignDiorama.js",
+        "src/features/soundSeekers/rounded/campaignExcursion.js",
         "src/features/soundSeekers/rounded/campaignFeedback.js",
+        "src/features/soundSeekers/rounded/campaignHorizon.js",
+        "src/features/soundSeekers/rounded/campaignLandscapeLight.js",
         "src/features/soundSeekers/rounded/campaignLearningResponse.js",
         "src/features/soundSeekers/rounded/campaignNavigation.js",
+        "src/features/soundSeekers/rounded/campaignOutfits.js",
         "src/features/soundSeekers/rounded/campaignPlayfield.js",
         "src/features/soundSeekers/rounded/campaignPresentation.js",
+        "src/features/soundSeekers/rounded/campaignPropMaterials.js",
         "src/features/soundSeekers/rounded/campaignQuestionArt.js",
         "src/features/soundSeekers/rounded/campaignQuestionArtOffline.js",
+        "src/features/soundSeekers/rounded/campaignRelief.js",
         "src/features/soundSeekers/rounded/campaignResidentBehavior.js",
         "src/features/soundSeekers/rounded/campaignRestorations.js",
+        "src/features/soundSeekers/rounded/campaignRootBridge.js",
         "src/features/soundSeekers/rounded/campaignSceneArt.generated.json",
+        "src/features/soundSeekers/rounded/campaignScore.js",
         "src/features/soundSeekers/rounded/campaignSong.js",
         "src/features/soundSeekers/rounded/campaignSongView.js",
+        "src/features/soundSeekers/rounded/campaignStageContext.js",
+        "src/features/soundSeekers/rounded/campaignStations.js",
         "src/features/soundSeekers/rounded/campaignSummary.js",
         "src/features/soundSeekers/rounded/campaignTrailView.js",
+        "src/features/soundSeekers/rounded/campaignTreehouse.js",
+        "src/features/soundSeekers/rounded/campaignTrips.js",
+        "src/features/soundSeekers/rounded/campaignVista.js",
         "src/features/soundSeekers/rounded/campaignWorld.js",
         "src/features/soundSeekers/rounded/campaignWorldLayouts.js",
         "src/features/soundSeekers/rounded/campaignWorldSurface.js",
         "src/features/soundSeekers/rounded/campaignWorldTrails.js",
+        "src/features/soundSeekers/rounded/personal-view.css",
         "src/features/soundSeekers/rounded/rounded-campaign.css",
         "src/features/soundSeekers/soundSeekersEntry.js",
         "src/features/soundSeekers/v3/campaignStorage.js",
@@ -15818,6 +15831,7 @@
         "src/hooks/useReadingSessionFollower.js",
         "src/hooks/useReadingSessionHost.js",
         "src/hooks/useReducedMotion.js",
+        "src/hooks/useSessionWakeLock.js",
         "src/hooks/useStudentFocusSession.js",
         "src/hooks/useStudentFocusSessionHost.js",
         "src/index.css",
@@ -16100,6 +16114,7 @@
         "src/utils/literacyMockReadiness.js",
         "src/utils/literacyMockReport.js",
         "src/utils/literacyMockResponse.js",
+        "src/utils/literacyMockResponseProfile.js",
         "src/utils/literacyMockRetakePool.js",
         "src/utils/literacyMockTeacherPending.js",
         "src/utils/literacyMockWorkingSummary.js",
@@ -16118,6 +16133,7 @@
         "src/utils/palWorlds.js",
         "src/utils/phonics/phonicsHeuristics.js",
         "src/utils/phonicsAcceptance.js",
+        "src/utils/phonicsPicturePrompts.js",
         "src/utils/phonicsProgress.js",
         "src/utils/phonicsTargetPresentation.js",
         "src/utils/practiceCompletionRecords.js",
@@ -16244,23 +16260,23 @@
         "src/utils/workshopObjects.js"
       ],
       "edges": {
-        "count": 4212,
-        "sha256": "86447c34b7f9412262be6cb6de5db1791826d0108533483dea82596b309936b1"
+        "count": 4364,
+        "sha256": "9f2c18c1f5a7cc1484662b57648fcae2dbeca75ffe7585041d2ff0e6866bb87c"
       },
       "issues": [],
       "dynamic": []
     },
     "runtimeBooks": {
-      "count": 4388,
-      "sha256": "c57cbc1a3e4a58e068c72cea997d5a20bdc604608f53efb58eadc6be752da8cd",
-      "books": 447,
+      "count": 9365,
+      "sha256": "c6208869d2e51d057109bcaed910c81f78e22d809082b3f741028bb977251798",
+      "books": 1000,
       "bindings": {
-        "count": 447,
-        "sha256": "088a0f3c6538dac0e054098922b7f87c7e1d028989c48d8ab786d6c503af99cb"
+        "count": 1000,
+        "sha256": "0554ec2c3a63450e2b823b798b6b1257824bafeaed686cb8a4c6e2a31115a058"
       },
       "publicIndexBindings": {
-        "count": 447,
-        "sha256": "685f83bcdc2721c894b562949151b95521ad4174c0adba81c4bddbaace8d7751"
+        "count": 1000,
+        "sha256": "7e0f129742b3017891ad83c34d967015d6d296ccf146e6c23454024690e75811"
       }
     },
     "dynamicArtworkLoaders": {
@@ -16868,7 +16884,7 @@
     },
     "historicalAdministrativeSources": {
       "cohort": "tools/manifests/app-visual-historical-review-sources.json",
-      "cohortSha256": "d1fc29b79c8c5f3e1d4444a14249d9dafe53d5104170cf5d86b43adc25d86ca7",
+      "cohortSha256": "22804c0c1b3f57d37385669dc4ddd570d97c4713662b1976034d5da0203228da",
       "sourcePins": [
         {
           "path": "src/components/admin/MediaQaReviewPage.jsx",
@@ -16916,7 +16932,7 @@
         },
         {
           "path": "src/data/generated/mediaQaReviewItems.generated.js",
-          "sha256": "692dd7c01f427e0c483e12927c06597d9eb6916f6789c7d977fbfe9fe12f1d47"
+          "sha256": "96c95a1d081eefaaf5e69c5c17893a59ba6b0bc4f6ff7a049261fde1671378ea"
         },
         {
           "path": "src/data/generated/vocabularyRuntime.generated.js",
@@ -16946,14 +16962,18 @@
       "mergedQaRows": 14557,
       "errors": [],
       "exactRetainedPurposeBindings": {
-        "count": 1020,
-        "sha256": "22f417b1c26738e40fa3485512825b7fb50d1557392e9b171f442bbe735c1222"
+        "count": 1013,
+        "sha256": "4fbd8f4573f081dd01c442a6fee4079bd31ef74273eb95870caa910440b7dc7e"
       }
     },
     "runtimeSources": {
-      "count": 1892,
-      "sha256": "c7de983280330358bb91a892c1024703124bcdaed0015eb1f5e735e964e47434",
+      "count": 1948,
+      "sha256": "4763043fa78a6cdfe449ce398e4319bc1df76daa1b27bfee94eb6f28d9f36876",
       "files": [
+        {
+          "path": "demos/sound-seekers/assets/pals/manifest.json",
+          "sha256": "9b6c42513c328f01ab561aa02de3e9c68cc4e380372ae0145987da8c77b517e0"
+        },
         {
           "path": "demos/sound-seekers/chapter.config.mjs",
           "sha256": "1b80b2217e2d220ec6d5badc614eac161eda6b9fc5081e0d03a92dd647fe8b6a"
@@ -16979,12 +16999,20 @@
           "sha256": "e26ae540b877ca087fdf1304a55a4e319b14e0999be596ec3c7e74817c44917a"
         },
         {
+          "path": "demos/sound-seekers/source/campaign-landscapes.json",
+          "sha256": "e7c6ad709336696f6d5b968c88d932e7209bd1ddca052546d0d540aae6c7c457"
+        },
+        {
           "path": "demos/sound-seekers/source/chapter-media-provenance.json",
           "sha256": "3cb4c8bec9caa2a45357d2c3c5ed69c332028129919648f4eb84cf0c6931c404"
         },
         {
           "path": "demos/sound-seekers/source/chapter.test.mjs",
           "sha256": "2840175bf0a6dada8d560f9966a8d7e69fb10ede6db57646f06fa8f547dc5497"
+        },
+        {
+          "path": "demos/sound-seekers/source/render_wardrobe.mjs",
+          "sha256": "2ad63b14c6ab002e9f2eb1575efd5dfd766dc90170e7c97eec3457f4f806b943"
         },
         {
           "path": "demos/sound-seekers/source/rules.test.mjs",
@@ -17000,7 +17028,7 @@
         },
         {
           "path": "demos/sound-seekers/src/audio.js",
-          "sha256": "8de93fde73a537e09b0ab25c7d32be06b686630404ac1d8e2ae604199850d015"
+          "sha256": "071a0efcd1242837879a814ca510baa5f7556e325c90ebb85782ac5e9c7ca3d7"
         },
         {
           "path": "demos/sound-seekers/src/chapter/chapter.css",
@@ -17060,7 +17088,7 @@
         },
         {
           "path": "demos/sound-seekers/src/world.js",
-          "sha256": "d958eadc831823ede7dbf3a8696988fa45a268b040a49221ae2178c60c9b6972"
+          "sha256": "70d668d7289d786b78e4d6480d151839ee69a86e8503f269d2622bc100e74f9e"
         },
         {
           "path": "demos/sound-seekers/vite.config.mjs",
@@ -17148,7 +17176,7 @@
         },
         {
           "path": "preview/rounded-campaign.html",
-          "sha256": "9206f0f523e293d3dcd81340c8f1dbfcaea81cf0ac2df5eab707db53be994bbb"
+          "sha256": "e7b280c2c554c06eff6555b7b2692592bab3b4b12d0a1519eb9f2b603da35faf"
         },
         {
           "path": "preview/sound-racer-preview.html",
@@ -17412,7 +17440,7 @@
         },
         {
           "path": "src/components/AppSurface.jsx",
-          "sha256": "420fab79711406800a6f67cffb4d4e9ad3cd6c5e24d5be607b2e40b8e8439c29"
+          "sha256": "69336f2b57ef58663c32b7005374821fba2348bfae43f94645a71d6790a3a02c"
         },
         {
           "path": "src/components/assessment/assessment-start-guide.css",
@@ -17540,11 +17568,11 @@
         },
         {
           "path": "src/components/cycle-practice/cycleCheckSampling.js",
-          "sha256": "380288b3389da9bd903de154beceab32f852b86e025b74cfc712923c8a7f6333"
+          "sha256": "41df70afa4c39c9a9eecff0938e0a908005eb41627e2036281e1a0dae15983ce"
         },
         {
           "path": "src/components/cycle-practice/cyclePracticeAudio.js",
-          "sha256": "51d0f7b864c3dbb03b2e25fc2a2f4f6f00e6bcbdea5499fcc8680f25755c82bf"
+          "sha256": "9cee919e5a8a6dc05b3e13247b55159069bf2a8a00b1e6ff67ddf1e765fbdcab"
         },
         {
           "path": "src/components/cycle-practice/cyclePracticeAudioScripts.js",
@@ -17552,7 +17580,7 @@
         },
         {
           "path": "src/components/cycle-practice/cyclePracticeContent.js",
-          "sha256": "2ddcde9ee5a9a6d683d3420a917aaa29cbabb58c361f5ef1a7996e59c2dfa4b3"
+          "sha256": "a363458fd45c23f4af3ae7546a9d18c58249c0e4763dcf4cd71b8b5f639d024b"
         },
         {
           "path": "src/components/cycle-practice/cyclePracticeCorrections.js",
@@ -17560,7 +17588,7 @@
         },
         {
           "path": "src/components/cycle-practice/CyclePracticePage.jsx",
-          "sha256": "a1c214e8f2df166268a02454e73afee6cb8fc70043b024fafc8f25793954ad45"
+          "sha256": "fde171bc614fba7025d3212b1b3b2399ec9f6667934d067a7b28475fdd459b26"
         },
         {
           "path": "src/components/cycle-practice/cyclePracticeRecovery.js",
@@ -17600,7 +17628,7 @@
         },
         {
           "path": "src/components/elQuest/elQuestEngine.js",
-          "sha256": "0b6ac663747a9a54844f688a8c4538c02353288ca96415abfe4735f351a8c180"
+          "sha256": "a916e982be0c9aa1c4d788a09cf17c5a8daedc8aba34b707dc948bdf875af98d"
         },
         {
           "path": "src/components/elQuest/ElSkillsQuest.jsx",
@@ -17652,7 +17680,7 @@
         },
         {
           "path": "src/components/guided-reading/BookDiscussionPanel.jsx",
-          "sha256": "5eb66577886472d781368290f933ec96e75c5bc79eee46c64abc8826a76b465b"
+          "sha256": "87a9d76be16cc167b96bc6bb8b0f6a9c119b8ea5192381bb1d5fb514d3b5dba5"
         },
         {
           "path": "src/components/guided-reading/BookLevelGuide.jsx",
@@ -17684,15 +17712,15 @@
         },
         {
           "path": "src/components/guided-reading/GuidedReadingPage.jsx",
-          "sha256": "84e042d3ab4e077e613cdd1b28aa1a6ea2d9bf3b8848fcba9095c21ff5e1d467"
+          "sha256": "89ba8036b38ee56f87dfc4fd0067de0a03d5180d5d16c72c478c443bb7816bf9"
         },
         {
           "path": "src/components/guided-reading/guidedReadingTransport.css",
-          "sha256": "986c96539f41986e4f3875759c6ba411b8620bf4f17b40ce6ac7d7af0b0a24c4"
+          "sha256": "700b00678bba8d8377d0c179c896a47d98f15df03d8326266e1907bc52876e2b"
         },
         {
           "path": "src/components/guided-reading/GuidedReadingTransport.jsx",
-          "sha256": "9e9404b2323ff2771bff7761c3bc3df36c2f946d272f321b17d4218957824945"
+          "sha256": "5960f2e7797287b0a611696d4ed166568a7bdbe247e3024c740303d51b35dcbe"
         },
         {
           "path": "src/components/guided-reading/ImmersiveReader.jsx",
@@ -17744,7 +17772,7 @@
         },
         {
           "path": "src/components/learn/games/games/AdventureGame.jsx",
-          "sha256": "e418d73d8413038c8b8f0aea9700aab4b35b3ef13e3821e1f1a91c339602f8bc"
+          "sha256": "f5f1157b1391e7d94798780f78a039c95d2db6e159f62dc77f50740ad6a62ed0"
         },
         {
           "path": "src/components/learn/games/games/adventureSceneGeometry.js",
@@ -17776,19 +17804,19 @@
         },
         {
           "path": "src/components/learn/games/games/BlendAndBuild.jsx",
-          "sha256": "a8b51d70c5d8d5b3c3676f0cb974bc366d3e508cb51bd7382fe356d5169e01c6"
+          "sha256": "0275aebd22a7020c42edc21cace79690ed1a4f0babcf6fa4103f365ad9b75575"
         },
         {
           "path": "src/components/learn/games/games/burrowBuildersCanvasWorld.js",
-          "sha256": "44cdd6b30f28f9ba68a7803ae7d21c5602404b8f165a8c3f6533006aaa66eb62"
+          "sha256": "a47b6537248e165ff8874f0fd8803898bac727d41f78b2a4e6572bac3060949a"
         },
         {
           "path": "src/components/learn/games/games/BurrowBuildersGame.css",
-          "sha256": "f53c82571f7fa68a7ae8e4b35910faab3d8e441c933bc56817904bc8a0ccc87e"
+          "sha256": "03ecd76549acb06abea35356ba2583f22b851e9b708d7c06ce79b9dcd2c74573"
         },
         {
           "path": "src/components/learn/games/games/BurrowBuildersGame.jsx",
-          "sha256": "0a4fa957623f5856d420044220640a6d70e01a15518ccc3205cb6b12914ac3ac"
+          "sha256": "d6932195cdd9aa796bea33cb774b3b5ef9b611145cb8cb4c39a3ebdad9f9ccf8"
         },
         {
           "path": "src/components/learn/games/games/burrowMill.js",
@@ -17807,8 +17835,12 @@
           "sha256": "c4457e8a383d4b50209ac22d89d440b973b87023cbdcce1dfe270d34c20c908f"
         },
         {
+          "path": "src/components/learn/games/games/burrowRiver.js",
+          "sha256": "f44db6fb0ba251ffe8c496b217d05f9ef9fd853b7446e6dda5ed09e0f3029c88"
+        },
+        {
           "path": "src/components/learn/games/games/CVCWordBuilder.jsx",
-          "sha256": "219e1deeee244385cd7cf154c1efafb221622cfb21ae84f2484c7421aadce19e"
+          "sha256": "6f82d5ff60aef290ff2a2eb94c2469b8b315dd38476506721a8e496d6926de6e"
         },
         {
           "path": "src/components/learn/games/games/DrumTrailGame.css",
@@ -17824,7 +17856,7 @@
         },
         {
           "path": "src/components/learn/games/games/GrammarGrindGame.jsx",
-          "sha256": "f84312b922f0f7bccf8329990ac8227cd44211aa25c4e345ec1e4d7e0f11a910"
+          "sha256": "a2226da31c112f53a53d3b6521a756c9f78fa7dd0d5011dcff1af575a1998833"
         },
         {
           "path": "src/components/learn/games/games/GroveReader.jsx",
@@ -17840,11 +17872,11 @@
         },
         {
           "path": "src/components/learn/games/games/LanternLagoonGame.jsx",
-          "sha256": "e8b575704f9c87ab7d337feceb9dcaa9917a22c4b8db4c4fe98e108a7f89e9f3"
+          "sha256": "3cbac15483bb00b14982eeef4b506c4bd9eec9e3b8248a436a1510d1ed3d33f8"
         },
         {
           "path": "src/components/learn/games/games/LetterGarden.jsx",
-          "sha256": "5a96399e79b019b55a41fa806fd41d9fe16aeb03437937b89af526af3395cf3a"
+          "sha256": "6adca9e534890248a78eaf84436086b181ca88e6c3eb365a37254a037af16d2a"
         },
         {
           "path": "src/components/learn/games/games/letterLeapArt.generated.js",
@@ -17860,11 +17892,15 @@
         },
         {
           "path": "src/components/learn/games/games/LetterLeapGame.css",
-          "sha256": "d1ec97d6b8e02a49c37a6556196682a57109760399d920b04ae9a699ee50cd03"
+          "sha256": "54d373bf5f3774f322afb7db7503837845ced79049635ba31cb567a0a124833b"
         },
         {
           "path": "src/components/learn/games/games/LetterLeapGame.jsx",
-          "sha256": "b7d7fdc4390e0438e729127f3ae5ebbfa241a98c1583e9b82428baff90f10359"
+          "sha256": "8b0420e865f964ba49921dd9af43be4a4c96f4e99302970e783202dadd9346d3"
+        },
+        {
+          "path": "src/components/learn/games/games/letterLeapGarden.js",
+          "sha256": "f6132288ee01414d32a27620ea1bc696b85f52915e3fdd59172e399b0174f18a"
         },
         {
           "path": "src/components/learn/games/games/letterLeapLearning.js",
@@ -17900,11 +17936,11 @@
         },
         {
           "path": "src/components/learn/games/games/phonics-building.css",
-          "sha256": "a62e5aa744911d52476f5bb9c6b5a3e80c577fb945c21447f0e5c4b777451a8e"
+          "sha256": "3fc21697fd4011d06f7c388ab668112c398c63616e2eed8a9b474e99a7511875"
         },
         {
           "path": "src/components/learn/games/games/phonics-play.css",
-          "sha256": "16b578e0cf6e3ddfbf97364e6aefcb540c8f85caafa42303ce0f69e94b16a2f1"
+          "sha256": "e6298236b0fbd9945ef928436b5214b001360a1673cdc6c827fdd98f5511206e"
         },
         {
           "path": "src/components/learn/games/games/phonics-recognition-overhaul.css",
@@ -17912,11 +17948,11 @@
         },
         {
           "path": "src/components/learn/games/games/phonics-sentence-worlds.css",
-          "sha256": "04a1deea0817b1f59e8e1d959c764952d8981874e458ca6e1f5086ab0009cd6c"
+          "sha256": "9cfc9bdeb3d1068fe708153ee5aeb432725576a6a2d7aa5f3f07843e6d7f6e1a"
         },
         {
           "path": "src/components/learn/games/games/phonicsBuildingRounds.js",
-          "sha256": "14dc68115c020e72e5c0e6687442225bea4ad247541042a69c798e748045c1c5"
+          "sha256": "a7c28414e9eee752e83bfc88b4b8603278c56d1e0c49e36a53854415b133682b"
         },
         {
           "path": "src/components/learn/games/games/PhonicsPlayConstruction.jsx",
@@ -17928,7 +17964,7 @@
         },
         {
           "path": "src/components/learn/games/games/PhonicsPlayShared.jsx",
-          "sha256": "78a1c04f083f52c0e5664fe5dd8a677f6d72c540b3d1fc6aeb35b2060f6c03ec"
+          "sha256": "707a5b1226367ec8a68eb455a62aa3576f849e4dfd949572ae5e318d136335c2"
         },
         {
           "path": "src/components/learn/games/games/phonicsSession.js",
@@ -17940,15 +17976,15 @@
         },
         {
           "path": "src/components/learn/games/games/PopTheWord.jsx",
-          "sha256": "6a493125420bd1c00843fed3645f9ae2c97b3b317352ee42e3966429cb18cc20"
+          "sha256": "78e7a08b1fc711f13c1a11789ddda474635d5806b8cc79ed94fc65c17302b691"
         },
         {
           "path": "src/components/learn/games/games/Ps1ArcadeGame.jsx",
-          "sha256": "5b2186c9f7e228f0224a0c55406c83a309f7baaf6d88b1df71e1e4a34fb3b53c"
+          "sha256": "13fbe87c2560e51d4597de5ac70fce71ef6f195a976a1721671220331aabfa7d"
         },
         {
           "path": "src/components/learn/games/games/racerBendArt.js",
-          "sha256": "c1263b32c404467be5a2968e8d27e78bfd5157be35a92f6e08b910074a2ca189"
+          "sha256": "7fdcfb08c71951bd7724c9d7cb42b9f0cda7fe06755ad08f8cb00023b81c3b9d"
         },
         {
           "path": "src/components/learn/games/games/racerCanvasWorldArt.js",
@@ -17967,6 +18003,10 @@
           "sha256": "7fd1a0012099eeabc54c1254f5b0e8eb3cc100dded2f8bc9ade56e018202f689"
         },
         {
+          "path": "src/components/learn/games/games/rallyPalsCourt.js",
+          "sha256": "a4328a4d718365b4998a7fe56a80816fd5da8c116927ccd0b6409c98c6578c97"
+        },
+        {
           "path": "src/components/learn/games/games/rallyPalsFrameBudget.js",
           "sha256": "1fc08187e6cc351c03b422d210391ad26b20cd50c7c61115df38ff8c4e45d35d"
         },
@@ -17976,7 +18016,7 @@
         },
         {
           "path": "src/components/learn/games/games/RallyPalsGame.jsx",
-          "sha256": "9f712f92a34bbc4dda08cac3dffe07fd8da4b489b14b0bee713698bba6ed76ab"
+          "sha256": "f9775cc334d79f50c38a84145aa2f6bf1e2429390a7b3ddc74d24da840c40262"
         },
         {
           "path": "src/components/learn/games/games/rallyPalsRenderMotion.js",
@@ -17984,7 +18024,7 @@
         },
         {
           "path": "src/components/learn/games/games/ReadingRace.jsx",
-          "sha256": "d8c392b7799da54328e3d2ff5927e67c58860a251da47eeb60942284937057a7"
+          "sha256": "4d8d441da02190c71cf07379210f017f5b83c7173366bd870ad4493d5a3f4669"
         },
         {
           "path": "src/components/learn/games/games/recognitionContrasts.js",
@@ -18023,8 +18063,12 @@
           "sha256": "b7ddac6c100def5e02bdca034e912431589d721c1de0c17639789d4f435a2ae8"
         },
         {
+          "path": "src/components/learn/games/games/reelReadWater.js",
+          "sha256": "f6fb7e3aa1ff42ab0439b7312f1e068adcce174b0c3ce252fdd7cd17c2c06b64"
+        },
+        {
           "path": "src/components/learn/games/games/reelReadWorld.js",
-          "sha256": "a01f82f244e165f4854a3bb23fefb3c5d133639302e0f1632b9a091e6a73d615"
+          "sha256": "2e0e7449ee467db6bec1eb962d7d7711c6edc203728c51a80366ee607bdf1558"
         },
         {
           "path": "src/components/learn/games/games/RhymePopArcadeGame.jsx",
@@ -18036,7 +18080,7 @@
         },
         {
           "path": "src/components/learn/games/games/rhymePopEngine.js",
-          "sha256": "3386469c742b8845bb0e60547809ec360916ee240db75ad10a0e60a7954374c8"
+          "sha256": "d4a806e37a863a645678b3d5bb4a5376179453b076b11c7d1170783d1c9444c1"
         },
         {
           "path": "src/components/learn/games/games/RhymePopGame.css",
@@ -18048,7 +18092,7 @@
         },
         {
           "path": "src/components/learn/games/games/rhymePopWorld.js",
-          "sha256": "f92159cd312b1f09fe0553352823f9d9552aa5ae4c955dad591b745d00452094"
+          "sha256": "817fb42ab60ac980bff3548b8fbbf80126a4950964b7d9d563c40e52b70fb5ca"
         },
         {
           "path": "src/components/learn/games/games/RiverStage.css",
@@ -18064,11 +18108,15 @@
         },
         {
           "path": "src/components/learn/games/games/RocketFlight.css",
-          "sha256": "d8163679f7d8d2370d4c9d624c971efb086000d6bf393fa14b087f867cbf60ee"
+          "sha256": "ba0b932c02c050ec09fda8f213fbe5fc47174f7f19882514cc9c704eccddac49"
         },
         {
           "path": "src/components/learn/games/games/rocketFlightView.js",
           "sha256": "8971b27dc0c6aa276f6e4701248cc358adf43de606f313c787fa8e2d8e55bdff"
+        },
+        {
+          "path": "src/components/learn/games/games/rocketOrbit.js",
+          "sha256": "931749da04549da3162d96b776d7e58fb353e6dee4f3beb0aadb2127daf74517"
         },
         {
           "path": "src/components/learn/games/games/rocketRunCraftAnatomy.js",
@@ -18104,7 +18152,7 @@
         },
         {
           "path": "src/components/learn/games/games/RocketRunGame.jsx",
-          "sha256": "f2c0bc340a85ad8756012acafacc404d9767bc89234a0571ae5f70e99112950d"
+          "sha256": "f9cbbb26f86a4721c1f21994610396662e05eeaab87e237e0c727456a85f691b"
         },
         {
           "path": "src/components/learn/games/games/rocketRunPresentation.jsx",
@@ -18140,7 +18188,7 @@
         },
         {
           "path": "src/components/learn/games/games/rocketStation.js",
-          "sha256": "70e843abc79d7db50dd9b3c5dcfb9f754622508f96a984e48d90498781237a6a"
+          "sha256": "954a92135555156c1fa0eaf67ce54ea913bb9688b3373a62a3eb2e2ce837d1d7"
         },
         {
           "path": "src/components/learn/games/games/SentenceExpressArcade.jsx",
@@ -18152,7 +18200,7 @@
         },
         {
           "path": "src/components/learn/games/games/SentenceExpressAuthoredView.jsx",
-          "sha256": "c727c314191e2de650174f81d7a777e0ec3cdfd15ff8054372f593abfd1bac7b"
+          "sha256": "c87b1d2d112d399cd763fb0137d17c76caa8b1f4f66f8c3bb6b3d597e9d78873"
         },
         {
           "path": "src/components/learn/games/games/sentenceExpressConductorPose.js",
@@ -18188,7 +18236,7 @@
         },
         {
           "path": "src/components/learn/games/games/sentenceExpressRailGeometry.js",
-          "sha256": "a889f988a417dbdad79e1483a4b88460c977adc8ec749711c3309f8274f493f2"
+          "sha256": "c06220b59a9a6a2f94401ab3cd993120c7501416acff14d83f93f8dffa82b2fc"
         },
         {
           "path": "src/components/learn/games/games/sentenceExpressReadback.js",
@@ -18204,7 +18252,7 @@
         },
         {
           "path": "src/components/learn/games/games/sentenceGroveContact.js",
-          "sha256": "59818eb2b58800ae868e34d752ec3042da4593436aed4a4b0354659a6ffb6363"
+          "sha256": "632df7333df355316e2ab7e6c30c97fe3d4f931ecfa169445754d44849a7a070"
         },
         {
           "path": "src/components/learn/games/games/sentenceGroveLayout.js",
@@ -18220,7 +18268,7 @@
         },
         {
           "path": "src/components/learn/games/games/sentenceWorkshopModel.js",
-          "sha256": "03f005ff3d5ef9e9d389b30e83de6aa30d26b9c93416a6d062853a689d890feb"
+          "sha256": "680d1568cfe3e98498eaa9b28dffbbf3ec2c26b818ac4044783cc6aaa71d5fd8"
         },
         {
           "path": "src/components/learn/games/games/SightWordMemory.jsx",
@@ -18248,7 +18296,7 @@
         },
         {
           "path": "src/components/learn/games/games/soundBeatWorld.js",
-          "sha256": "b02a967d87dec361346eeb973fc021df7823d0349f46f55e9df09bb8d3d28f14"
+          "sha256": "1695bdfe02ecb4e28e83f0ce57b2f2fb61f7ca44e5cbdd0516ddadd479fa9873"
         },
         {
           "path": "src/components/learn/games/games/soundKeysArtData.js",
@@ -18256,31 +18304,35 @@
         },
         {
           "path": "src/components/learn/games/games/SoundKeysGame.css",
-          "sha256": "26a6ce90c5293dfd8bebbde5d415de88844361826cde2ca6bc5bb9f92c3778e2"
+          "sha256": "f93188ba4d479ce3bf1a216f8f0b9edb1bf4b3a90902f22688365f425c40a9ca"
         },
         {
           "path": "src/components/learn/games/games/SoundKeysGame.jsx",
-          "sha256": "7f9ffaf48df5aa153e3a94b6584f6612183b26272fe1a5780bd95083b0ae9986"
+          "sha256": "b9d2fce51bba8c6c68f266c4a766a2418425b7f122a5161e0de02556262eb064"
         },
         {
           "path": "src/components/learn/games/games/soundKeysOctave.js",
-          "sha256": "e7a0c8960f99d7684affe590371ecc810bebccb6aa84d893b958643b96c31e2e"
+          "sha256": "745c9cae82f8b1095702e8e6f36ed6e17b98ed0980b470ab5bcd6cd7d57bde21"
         },
         {
           "path": "src/components/learn/games/games/soundKeysWorld.js",
-          "sha256": "f15439a8d3fff3aaae60d4986d0b57e73e79878ac5095b8170b5eeda92b7eed0"
+          "sha256": "07b75caee86876bd27b743bfbb2409b2d5139c36a19fe8952dfb53a238aad100"
         },
         {
           "path": "src/components/learn/games/games/soundRacerAuthoredWorld.js",
-          "sha256": "9dd99f0b7915bfb4e834fc266f9106c53cefedd488cd3dd5406cbc44f4edca7a"
+          "sha256": "186b3a3e75bcec72b9390582f5a8b8b7d37a3c37920a08bed3b9593e9b5ac6b5"
         },
         {
           "path": "src/components/learn/games/games/SoundRacerGame.jsx",
-          "sha256": "3d622555af85961a984eda5b63efc07b749ad36e25c5e24b8c730a5b7f0119c6"
+          "sha256": "18aeb7aa2def87f88ca946b68a0816abe3831d16863e87242199e993f369b80f"
         },
         {
           "path": "src/components/learn/games/games/soundRacerKartAsset.js",
           "sha256": "79dc419be971bda75c44e7992a84a705df68c6bd7e232948f8c7682915a78f60"
+        },
+        {
+          "path": "src/components/learn/games/games/soundRacerLeague.js",
+          "sha256": "66c29077f9751e3096656e673fa558ca948e6c0f408ec483372c61dda8fc4590"
         },
         {
           "path": "src/components/learn/games/games/soundRacerScenery.js",
@@ -18296,7 +18348,7 @@
         },
         {
           "path": "src/components/learn/games/games/SoundSafariArcadeGame.jsx",
-          "sha256": "ed2595bb2c6726cd37810eaeacb5c0df660e692e8146aaacc5f182c7127c8c2b"
+          "sha256": "40ed65ba933813bc3cf68b4ad73cfe0478848fc92e47709becc14d7aff34bf10"
         },
         {
           "path": "src/components/learn/games/games/soundSafariArt.generated.js",
@@ -18324,7 +18376,7 @@
         },
         {
           "path": "src/components/learn/games/games/soundSafariHabitats.js",
-          "sha256": "b908ab339f0821e220c40916a71a5c402430ffaa7ddfa00946c4f6db04dde10e"
+          "sha256": "68fa4093aaa66c228910744fb2a2138527bca4a0a9b48f29e6d37d2b5eaac312"
         },
         {
           "path": "src/components/learn/games/games/soundSafariLearning.js",
@@ -18352,7 +18404,7 @@
         },
         {
           "path": "src/components/learn/games/games/SoundSortFactory.jsx",
-          "sha256": "b29e0e83d9cbc4f7163875ad8fcef67653f7e9cbd0bd4ca74e599f5c52a1a9a3"
+          "sha256": "d625fa8112116c9b76438201ac40d37a6b64cbaa39796f9ade7a85477ca1defb"
         },
         {
           "path": "src/components/learn/games/games/spellSkateAuthoredWorld.js",
@@ -18371,12 +18423,16 @@
           "sha256": "1c4ddbc14ef22bdd8d6e3ed711a5196f038169b51d44b376c689562cc25033da"
         },
         {
+          "path": "src/components/learn/games/games/spellSkateStars.js",
+          "sha256": "0388ef1e64a1e7774d50fa12b18822ef3fad71a169788a73450ebfadf0189cda"
+        },
+        {
           "path": "src/components/learn/games/games/SpellSkateWorld.css",
-          "sha256": "db5c122eb40d81489860e66720aa8eeedce6b1432d37019d9db4d3e46fc2544f"
+          "sha256": "bc7879c1650a8aa0a1cb473eae06fc381e3e3915204ec86f126b1a84e962e72b"
         },
         {
           "path": "src/components/learn/games/games/sportsCanvasRenderer.js",
-          "sha256": "a3b83f0152747bfd2f55517b5dcf72afac65e66726e07c47067b173499020adb"
+          "sha256": "5e22a4ded08fce959cde3fe7306265634be64f28944e5a44304ec5fea75a8d89"
         },
         {
           "path": "src/components/learn/games/games/sportsDirectionalArt.js",
@@ -18420,7 +18476,7 @@
         },
         {
           "path": "src/components/learn/games/games/StarGalleryArcadeGame.jsx",
-          "sha256": "f9e523aeac739ae40ac771333dcc673eb9b3b45fc8b7f8b672afefce1416fffb"
+          "sha256": "3c108936109d64905127f26858220646444c340ab06840d926aa6ce6eb2c18df"
         },
         {
           "path": "src/components/learn/games/games/starGalleryArt.generated.js",
@@ -18440,7 +18496,7 @@
         },
         {
           "path": "src/components/learn/games/games/starGalleryCanvasWorld.js",
-          "sha256": "92b9153ce418642ecbb49859a858efb2ec0749d1da02198cf9114ec21e21d6eb"
+          "sha256": "857180243989e05e919f0a5c343a35cef077888d1b896e8df3c7df23effd80f1"
         },
         {
           "path": "src/components/learn/games/games/starGalleryCue.js",
@@ -18484,7 +18540,7 @@
         },
         {
           "path": "src/components/learn/games/games/starGalleryScenery.js",
-          "sha256": "8728e8442c066792036cdcf9133e7823587ee49f876a8790cd63aeb992352b72"
+          "sha256": "14fafab2c95154f688969d3c86da015a05a0da06f6f7d3d335885d44a40571cb"
         },
         {
           "path": "src/components/learn/games/games/starGallerySceneryData.js",
@@ -18499,16 +18555,20 @@
           "sha256": "df088f338188c17cc14c705174faec840667edba0bf13c600d84a0f2ea175f60"
         },
         {
+          "path": "src/components/learn/games/games/towerTumbleBarrels.js",
+          "sha256": "e879fb3170870520cf02286ae8c60fe9985ae25302da6c42f640ca2eead08e49"
+        },
+        {
           "path": "src/components/learn/games/games/TowerTumbleGame.css",
-          "sha256": "44c562eb78bc09266c4809f1a38f0420538caa5c2e83f35ac4a992fc9bf90d25"
+          "sha256": "ea21b6d24ce2fad4ee536717ee9d11fc3c443cb9636d2240b035cf3b5fd3a8b8"
         },
         {
           "path": "src/components/learn/games/games/TowerTumbleGame.jsx",
-          "sha256": "f86b2dc25ab0d178018c9c885c26e305dae2622dc24c266461a7ffc9a1de5a89"
+          "sha256": "34e3afa9069c64a5aafd993aa154fa8c19e81e7efb7e29ca36c25cb17c75a3cd"
         },
         {
           "path": "src/components/learn/games/games/towerTumbleRenderMotion.js",
-          "sha256": "b01435919966a67c524fd17e4826bbee3a6e42b32be2acdb2fa24d182d0dc236"
+          "sha256": "5111a0d3d19f775f2f737da2bd709901f620372a39401e12905b6a896ff97b52"
         },
         {
           "path": "src/components/learn/games/games/towerTumbleSceneKit.js",
@@ -18516,7 +18576,7 @@
         },
         {
           "path": "src/components/learn/games/games/towerTumbleWorld.js",
-          "sha256": "0a3b7195daa037b377c9fbb2a1e1056b1d7cab7aeea9c26375444d24cdb5e7db"
+          "sha256": "22191b3dc4e250d2e0886bb14c61c17c278d5dd1ae4f20c7a9c4f5fbc2f058a5"
         },
         {
           "path": "src/components/learn/games/games/usePhonicsMotion.js",
@@ -18564,7 +18624,7 @@
         },
         {
           "path": "src/components/learn/games/games/wordBridgeContent.js",
-          "sha256": "7e105b849fee27d50bc04bd73553d3d88ddee191fa5fde638b0cc176861fcb43"
+          "sha256": "9ceb471b9f93c92629c2ce3f03cbf9e808e7e47e8a210585b99101f6bb00a81d"
         },
         {
           "path": "src/components/learn/games/games/wordBridgeCue.js",
@@ -18572,11 +18632,11 @@
         },
         {
           "path": "src/components/learn/games/games/WordBridgeGame.css",
-          "sha256": "4c7fb83c3f986c7a925250ac3e39c24f6c02665e892586c5af6b240e4c383a48"
+          "sha256": "7eed6dd12069809869fee9be9cf39076e7e4d4121152a5528cac8a8ce3a35a5c"
         },
         {
           "path": "src/components/learn/games/games/WordBridgeGame.jsx",
-          "sha256": "686e234736a3043973ed716e00984e1dbdc3235ab8cd84836e6e3bca6c77dc33"
+          "sha256": "c79be4533f816df89e6000c93f055580f11a7911ee1b133d275bb15ad67f97f5"
         },
         {
           "path": "src/components/learn/games/games/wordBridgeLearning.js",
@@ -18605,6 +18665,10 @@
         {
           "path": "src/components/learn/games/games/wordBridgeRepair.js",
           "sha256": "3fce15501186764f12bad9fce2850cf3f18a62b7b7ed7e336d556063692fcebf"
+        },
+        {
+          "path": "src/components/learn/games/games/wordBridgeRig.js",
+          "sha256": "c5aabfab81d07e1ff47d126194d73cc07faf7ea5b4ae602e9e0b21d130ad2551"
         },
         {
           "path": "src/components/learn/games/games/wordBridgeScenery.generated.js",
@@ -18636,11 +18700,11 @@
         },
         {
           "path": "src/components/learn/games/games/WordClimbGame.css",
-          "sha256": "4dd2682cbfd31e5424ea65ee10cb91a88ce13ea8b4758b939d5ab0a617c23f5c"
+          "sha256": "94e8bf930e7b458246854c45357b3b3374f787b2df6a49690a15d9b328fb0dca"
         },
         {
           "path": "src/components/learn/games/games/WordClimbGame.jsx",
-          "sha256": "f8d0cc941e49eaa23918667abdc7078c4356a9e2cea6bc180d7e879db4b0459e"
+          "sha256": "6423c48a2a4d7b39e2166168be6dc9c4eb62ea11e991f80e9e17f895ec02cd35"
         },
         {
           "path": "src/components/learn/games/games/wordClimbHollow.js",
@@ -18657,6 +18721,10 @@
         {
           "path": "src/components/learn/games/games/wordClimbLearning.js",
           "sha256": "55df0ac3673347023cb0d08fe99b6a7a2c88e5406349dd894b16354478b24937"
+        },
+        {
+          "path": "src/components/learn/games/games/wordClimbLights.js",
+          "sha256": "1a5d609b42dc1582298da293df452b829b7fbd2438f04aa012b0f91cf271c033"
         },
         {
           "path": "src/components/learn/games/games/wordClimbMotion.js",
@@ -18760,15 +18828,15 @@
         },
         {
           "path": "src/components/learn/games/shared/arcadeGuideDemo.css",
-          "sha256": "4fdec1066747bbaced8f1b6b717422ee718dd08ff7cb7cc1ea4a77615eecd617"
+          "sha256": "a60f68166ebcbf6459a2df9fe355eca811d89f9aa09bcf822c333cc768d56d63"
         },
         {
           "path": "src/components/learn/games/shared/ArcadeGuideDemo.jsx",
-          "sha256": "231476fff262d154f4fac3b478d923becb1424b665458e512452a87758a4e791"
+          "sha256": "5352c39139516410899948b61c96caf333b72150ef25623e85aed7951c12f6b2"
         },
         {
           "path": "src/components/learn/games/shared/arcadeGuideExamples.js",
-          "sha256": "11b32df129441246589b781083d7d3112e1a5aeef05681a127b1c0a0fc1e0ab6"
+          "sha256": "bdb068424ada5a82049d3d632c6ebec69ce0ff894dcc7aed694a924a0b47276e"
         },
         {
           "path": "src/components/learn/games/shared/arcadeJourneyBriefs.js",
@@ -18788,7 +18856,7 @@
         },
         {
           "path": "src/components/learn/games/shared/arcadePremiumProfiles.js",
-          "sha256": "3307202b2503727ae29b8260b3b3e7309233169084f4d15898f92c662f2e1bd1"
+          "sha256": "e9b144034e9c6f93ee766261e471712b851cfc92802f3b00a3d28ff321240acb"
         },
         {
           "path": "src/components/learn/games/shared/arcadePremiumRender.js",
@@ -18856,7 +18924,7 @@
         },
         {
           "path": "src/components/learn/games/shared/phonicsPracticeBriefs.js",
-          "sha256": "c4aa2c426de7e950872047f2e83f5bfcec1c7cae557722d85301e7eae8de843c"
+          "sha256": "d03005892fe32c0e8f071f92c7d7d86276e659173c5affdbf318f53d64a244f5"
         },
         {
           "path": "src/components/learn/games/shared/physicalArcadeBriefs.js",
@@ -19060,7 +19128,7 @@
         },
         {
           "path": "src/components/PresentPage.jsx",
-          "sha256": "3d66d6fe2febc42b994359cb3930f72a3ee6006869fb725cbb624c1de226b04f"
+          "sha256": "52d1a10e770255bc15c9d7cbc47c0dc1d16ec18775d66163f0f74644f14a432f"
         },
         {
           "path": "src/components/progress/IndependentProgressCheckPage.jsx",
@@ -19080,7 +19148,7 @@
         },
         {
           "path": "src/components/progress/LiteracyMockPage.jsx",
-          "sha256": "b79068472d6beabb2df824085a60a72176f1fbf27f24351ca41eb68c798c8688"
+          "sha256": "d853c66d6f77bf3bf07db24c3e81f593b76849b188739329569f733c8bcca6a0"
         },
         {
           "path": "src/components/progress/LiteracyMockPassage.jsx",
@@ -19088,11 +19156,11 @@
         },
         {
           "path": "src/components/progress/LiteracyMockQuestion.jsx",
-          "sha256": "6f662fe3c7a7ced55d29793dd1f48f6067d944c12316bfa4d95b03deae11348c"
+          "sha256": "e038070a75e8da2b4e9162ba1df185f9b542b1f0253d79a888fea894a255a648"
         },
         {
           "path": "src/components/progress/LiteracyMockReport.jsx",
-          "sha256": "4702e96bf45ac709d8191d6db06f6f9ea2b6fe9f19adc8ad74cb89a218dde558"
+          "sha256": "be76f30a449e3e33d501f536280bf4416e247df365b465a216f3156d0c8fa2d7"
         },
         {
           "path": "src/components/progress/LiteracyMockSpelling.jsx",
@@ -19268,7 +19336,7 @@
         },
         {
           "path": "src/components/reports/StudentReportViews.jsx",
-          "sha256": "0f44460f721c195b76af07a6ef7f82e17a2fc598d906df2b51441daa107f6ba7"
+          "sha256": "0168148017e40a539850ca3845fe852ffd1e1ababd6bd0df1557883ba172d212"
         },
         {
           "path": "src/components/reports/TeacherActivityHistory.jsx",
@@ -19360,7 +19428,7 @@
         },
         {
           "path": "src/components/StudentHomePage.jsx",
-          "sha256": "4d5d91a2baca4708ef0171625a482b67cd95fb55fa1b1235101ee6adfbfc1db8"
+          "sha256": "a063e0812c040cf1a4aa3d0574c7228d028846b68682a73712861dbdd4f9a82f"
         },
         {
           "path": "src/components/StudentLoginFlow.jsx",
@@ -19524,7 +19592,7 @@
         },
         {
           "path": "src/components/teacher/transfer/TransferEvidencePanel.jsx",
-          "sha256": "7ffb37719d2ce69b05462fb7cb7f7c0ee06ffe6aa639fd80db4b0d2a64f19eda"
+          "sha256": "cbd83326a95dac814a17b72ac7aa27d05c201964d2f1e9c57c30bcd593b9eb14"
         },
         {
           "path": "src/components/teacher/ui/TeacherDialog.jsx",
@@ -19552,7 +19620,7 @@
         },
         {
           "path": "src/components/teacher/wholeClassPracticeModel.js",
-          "sha256": "8044fa01a9081e6e2a87b1a2520e129d41d646bc0a59cc5e1d3df0ccb5b04e8d"
+          "sha256": "fffed20206e0b6ecaa90e887164a4852e879bbbda83c54faf0303b522e19f3e9"
         },
         {
           "path": "src/components/TeacherAssessmentsPage.jsx",
@@ -19576,15 +19644,15 @@
         },
         {
           "path": "src/components/transfer/TransferMissionCard.jsx",
-          "sha256": "c08de63934d3669facf168f0b235148c525a66ddef3f170864e45b5355c84388"
+          "sha256": "e7523d1c839e18adcc02df1e147da840d622663549ba5a52dd87662b7fca2850"
         },
         {
           "path": "src/components/transfer/TransferMissionResult.jsx",
-          "sha256": "0160beab94735a5a308e209aed2639d3a23080ee5528972433b8b613ef1bbae2"
+          "sha256": "716b2ce333dabd294414f223c622d45adb2ab62f411340d8e1166fcd39258f0d"
         },
         {
           "path": "src/components/transfer/TransferMissionRunner.jsx",
-          "sha256": "2ea499011424e8dbef27410eb353810c03492f0b3ac4843762cdc55dad353e14"
+          "sha256": "0ab13ddfa844df6dee3dc18e5bff4967b620fc263e2f6e13054c6a39f749f372"
         },
         {
           "path": "src/components/TryModePage.jsx",
@@ -19600,7 +19668,7 @@
         },
         {
           "path": "src/content/appVisualAssetReviews.generated.js",
-          "sha256": "77e97497f698959e86f3e4413a5726d65a4ee971ea7365160e1b74cb87e995aa"
+          "sha256": "194daa80a73caa7725a3f9e77881f9fde1f60ea8e5d48662e6aeee9e5496e6bf"
         },
         {
           "path": "src/content/assessments/curriculumReleaseBoard.generated.js",
@@ -19656,11 +19724,11 @@
         },
         {
           "path": "src/content/comprehension/additionalPassages.js",
-          "sha256": "e6292d421ab31ccd3514ec3594b816d2a705478d89fe9ace3766848e877d6e25"
+          "sha256": "1d0e14ca9cba42f716b109318de4c8a8ae5080a58afcaa8692f15ad0dda63b4a"
         },
         {
           "path": "src/content/comprehension/audio.generated.js",
-          "sha256": "7aae8a2d2b4f004086f08010448cf0b6d088e55a974f6245fb779febb5a8c20e"
+          "sha256": "5d60a45dbbaf4650e0181b469e1d01b172129f18ba7d06c2777422298c56ef9c"
         },
         {
           "path": "src/content/comprehension/audio.js",
@@ -19668,7 +19736,7 @@
         },
         {
           "path": "src/content/comprehension/audioManifest.generated.json",
-          "sha256": "f4b836cbec27e53fa4eef61898d679c9662238048718eb34a5f4f01aa6be343e"
+          "sha256": "ab0c7e52773c8d875b88128a073ff6fe060163346117e77ad2acdb05bf3592b3"
         },
         {
           "path": "src/content/comprehension/expansionPassages.js",
@@ -19716,11 +19784,11 @@
         },
         {
           "path": "src/content/cycle-shorts/audio.generated.js",
-          "sha256": "c42c8920598fd0557c09c2203a2ba5d3c5f5186630bb0144625dea14e00d9748"
+          "sha256": "808bae25f91c8f97bd68b05be41ae6970badc2ad0700e36e4e575e6621c3a1df"
         },
         {
           "path": "src/content/cycle-shorts/audioManifest.generated.json",
-          "sha256": "caea83e1cbf97fe406fc8d7a1f10c31b4e29aa29ff8ece1a79343ebcb5b35521"
+          "sha256": "09af383063ff72de785d626ada65ce9d9eca36c7552de02dc4c977ca61eb2cae"
         },
         {
           "path": "src/content/cycle-shorts/passages.js",
@@ -19744,23 +19812,23 @@
         },
         {
           "path": "src/content/guidedReadingContextualWordAudio.json",
-          "sha256": "113b0dfd4b681d06b4fc585f26cfed537755bac19a326ff751446d61d0a547ab"
+          "sha256": "06f17d0c57eda3ea00b4848eeb52fcb2875e394d825b00f001338754d25fc954"
         },
         {
           "path": "src/content/guidedReadingHumanFictionRewrites.js",
-          "sha256": "4dcaaa86ae660933917586328c15991b5ef766c115b455e568c523e7c562c076"
+          "sha256": "ec5bf9a0517f085ddd6ef02e33952a639ccfcd196a255ce3882460e1ff1c955d"
         },
         {
           "path": "src/content/guidedReadingIllustrationDescriptions.js",
-          "sha256": "dfc650d105ca136c8b9f858d6714aa9a06632284df0edf0e2caf7d825c303569"
+          "sha256": "038b1864a073d0f749b4bfdb995bda3a5515375e23170fa5af2e334ea80c437e"
         },
         {
           "path": "src/content/guidedReadingStoryBibleRewrites.js",
-          "sha256": "2b21b5a263374dea1351d1805ba73feac54606182160fdf35f4e443c7aa59605"
+          "sha256": "20a4c154cd1689bb66fb07b277698a90771fd6e184299785aaa19ff600a9e880"
         },
         {
           "path": "src/content/guidedReadingWorldFictionRewrites.js",
-          "sha256": "1e4612f6416f607283c4e78640cd331159be5d39287e2f203c6ce18f2bf7755e"
+          "sha256": "d267f715d019e37163c2c886babd6851b352934b01d70a22102bd84bd3866c57"
         },
         {
           "path": "src/content/illustrationStyle.js",
@@ -19819,32 +19887,56 @@
           "sha256": "7d07e8394ff4bcaa643e9836d603642371f5b14a196c02a81a804def3e55f1d6"
         },
         {
+          "path": "src/content/reading-room/audio.json",
+          "sha256": "c321c6970d848ca18a0bf725a09a7ee381be24e770b1f9c9ed78a3c77c69ba17"
+        },
+        {
+          "path": "src/content/reading-room/audioLocks.json",
+          "sha256": "05f327f6c6e86242220384c1f05fccd8d7628eed1dbfe267d262731349f2991d"
+        },
+        {
+          "path": "src/content/reading-room/books.json",
+          "sha256": "0c712877f0c5a3dcaa548463b29c0d3a14367db62bba7589edeab418aa34d1fe"
+        },
+        {
+          "path": "src/content/reading-room/discussion.json",
+          "sha256": "069ef520250de3f9fb9b4f387e87ade82567660ac50ed44cae1f8f72bbf4ba67"
+        },
+        {
+          "path": "src/content/reading-room/levelLocks.json",
+          "sha256": "a7ee5f1749569f7f868b68fcc18bd4f6dd371061d771a124988b3b29db2ade7c"
+        },
+        {
+          "path": "src/content/reading-room/secondRead.json",
+          "sha256": "565771811000159acc9868d8c5f574c6ce7410b44e0863a88f0923919e65ae29"
+        },
+        {
           "path": "src/content/storyContentPolicy.js",
           "sha256": "ab67ad052357c55b5bb9de3918182f8e8b0b7b7d2f85661f01520912c5f8c774"
         },
         {
           "path": "src/content/storyContentReviews.js",
-          "sha256": "c5c7b44d43c36bd8e4ce6cf1bae223153ad9345bca3261f4240356ca128b4a47"
+          "sha256": "694579cb538ac89cb69924fb10c7afaafb6df579a8e190c21fa82bb542833b66"
         },
         {
           "path": "src/content/storyQuestNarrationManifest.generated.json",
-          "sha256": "1c5a0dfc816558c2130e64a6a550d44a7c649683d6cbc65c89deca574ecf7b4e"
+          "sha256": "163ceac9a85831dd47a0e2647de1466d0c80e4df1566c4e4b678bf3b41e22527"
         },
         {
           "path": "src/content/transfer/transferContextPolicy.js",
-          "sha256": "eec45cff301826d1db98fc7d86efcc792f746ba8884092f95bc671402bc2b06b"
+          "sha256": "a875b563393b627a26cfce4e90d2efbfc8bca0100855e6a04033244e654f4eca"
         },
         {
           "path": "src/content/transfer/transferMissionRegistry.js",
-          "sha256": "830eff64c0c535b23a71f5e7aa35649f8d343ac8b101f58bf1809ede98d28793"
+          "sha256": "ebf4f7691bff363e6da72b242d2b402412301e2abed9a345d836d157ac340257"
         },
         {
           "path": "src/content/transfer/transferMissionReviews.js",
-          "sha256": "1c9b3a92206325c4c38ae12197b12437ff393b7ea90af94c012cd496284fbd61"
+          "sha256": "8209b95f23cfbcd4784f37c5b61f83f090c0533643f0c952cc5e8e9c91d4f99a"
         },
         {
           "path": "src/content/world-discovery/cohorts.json",
-          "sha256": "452c08884a2041ddf33fcf31117675be06360a8cca380c4d18dba1cd2c5dac08"
+          "sha256": "00b21b9038f8348ea62c7d875d6b31cd0accaa05fc8aa58b6d3122b2b0568938"
         },
         {
           "path": "src/content/world-discovery/cohorts/11-20/level-a.json",
@@ -19856,7 +19948,7 @@
         },
         {
           "path": "src/content/world-discovery/cohorts/11-20/level-c.json",
-          "sha256": "1268d3ef4d7cf2cd58662c7f610ba5e50ed1b0e3be89b37dbecbd14730ba1330"
+          "sha256": "d88ea978898692a38c6b730ee313843687b775d87161a7b8aaaa157d816d92a1"
         },
         {
           "path": "src/content/world-discovery/cohorts/11-20/level-d.json",
@@ -19864,19 +19956,19 @@
         },
         {
           "path": "src/content/world-discovery/cohorts/11-20/level-e.json",
-          "sha256": "3508e58da4310b0aee7d069615ecc132fb3b4140d5618d851ccc7472c4985761"
+          "sha256": "5a48b392afb9d33fb70de05983ff4cf2dc192bef16e62751faaddc9e0674e46d"
         },
         {
           "path": "src/content/world-discovery/cohorts/11-20/reviews.json",
-          "sha256": "9f1630d7d3fb6a4f4f383f67e41fa3ad769d38b218270c0b800775a47e0b06fb"
+          "sha256": "d181223cf9f78fb9f77bc61dc8d372d4e04ede87e1c761e1c9f99ad8957662f2"
         },
         {
           "path": "src/content/world-discovery/cohorts/21-30/level-a.json",
-          "sha256": "238da6e337ed4b870c1e5a7b05fb55e9c62af3fde6f4529cd9884cc8f149d613"
+          "sha256": "b7948c6a976f619397db3d288e87d151e060d4f9eb362a933c66af2db3f3b05b"
         },
         {
           "path": "src/content/world-discovery/cohorts/21-30/level-b.json",
-          "sha256": "255a60926f97b3eef25485de4b983b6ff1bc17be4027ccd0a5f648410029d4f7"
+          "sha256": "d80f2ce97ea231bd6aa188aeaf3711b1a472f55083f6a60ea8209144b96ca431"
         },
         {
           "path": "src/content/world-discovery/cohorts/21-30/level-c.json",
@@ -19888,11 +19980,11 @@
         },
         {
           "path": "src/content/world-discovery/cohorts/21-30/level-e.json",
-          "sha256": "49a1b6fc6ed527a038082b7b1f56d525671713b8c889f5ef5175a818cbafea3f"
+          "sha256": "036461609c3c679398d3b1f718904a227224695cbf35398b77f0aa9767dae90a"
         },
         {
           "path": "src/content/world-discovery/cohorts/21-30/reviews.json",
-          "sha256": "a68afd44724efa8b3e134ad744c020366ff362c4bff5fe431dee90ff4480cd29"
+          "sha256": "9e4aaa89927430ff059fbb8b495590708021661af088cf6adb53f915e190da89"
         },
         {
           "path": "src/content/world-discovery/level-a.json",
@@ -19908,11 +20000,11 @@
         },
         {
           "path": "src/content/world-discovery/level-d.json",
-          "sha256": "b9471fe2b43e681728740a2fba4def143a557a71a9ece4d2c791387415683293"
+          "sha256": "6ee0872073628d89a748e022078a8379915664a97bb26de5e3f061839b25d555"
         },
         {
           "path": "src/content/world-discovery/level-e.json",
-          "sha256": "cbd74c0485d8c2a1654c1990b08796c4fae39e4f5a52c33d2752039207c9c50d"
+          "sha256": "fc3aaafa06ce941eb5bdc2c097b00523dcd2f351a413d6d2e1187ff799422f3a"
         },
         {
           "path": "src/content/world-discovery/registrations/01-10.json",
@@ -20003,12 +20095,36 @@
           "sha256": "da24d7b5ed44a0be69481396be0a10c6292b1fa6427a387e5f6d8217f0655d9e"
         },
         {
+          "path": "src/content/world-discovery/registrations/2026-12-13/01-10-page-review.json",
+          "sha256": "18f0d8176b9045c42daf218be0113ae95329f27e56e5ebb6cb8544876993c4ae"
+        },
+        {
+          "path": "src/content/world-discovery/registrations/2026-12-13/01-10-word-clarity.json",
+          "sha256": "ceaf8c6aa97494f0ecec5025da669bb8094bec785a30a373378708b0960a4526"
+        },
+        {
+          "path": "src/content/world-discovery/registrations/2026-12-13/11-20-page-review.json",
+          "sha256": "9900618326fe5999af14118ac2273d012528ea804d71f6cf9e56aa1dd69d85f2"
+        },
+        {
+          "path": "src/content/world-discovery/registrations/2026-12-13/11-20-word-clarity.json",
+          "sha256": "dce2be63efe086b86b06487fdbfd055542469a5179f3e69e42abefb129392bb3"
+        },
+        {
+          "path": "src/content/world-discovery/registrations/2026-12-13/21-30-page-review.json",
+          "sha256": "8a5d07512b283cf81f926f75024459272a40ba3ecc6e24ed6674952e368efef6"
+        },
+        {
+          "path": "src/content/world-discovery/registrations/2026-12-13/21-30-word-clarity.json",
+          "sha256": "50042a18346df352e25e9bb6badd085d9d46375676993f1daa75815157494657"
+        },
+        {
           "path": "src/content/world-discovery/registrations/21-30.json",
           "sha256": "0c89dbf266b163bb33560d91693883858eacb8cfb11851cebf56e52b08ccef09"
         },
         {
           "path": "src/content/world-discovery/reviews.json",
-          "sha256": "fcfa87cb889c073860e2ffe8ec618ab14644f2a4da35def665dca107eadf5af4"
+          "sha256": "26e90e20efb5da393843707d2e531171101e586d972670104876415fe3e5ffb4"
         },
         {
           "path": "src/copy/benchmarkRunnerCopy.js",
@@ -20188,7 +20304,7 @@
         },
         {
           "path": "src/data/childWordAudioOverrides.js",
-          "sha256": "6eb3376ead62d85289134f7f0de09457505415ee054efa367392e99ebd58c55f"
+          "sha256": "927afcd682a409cfc120b44a6e39251940f0044baa7499adb021e8195bef9d34"
         },
         {
           "path": "src/data/childWordImageOverrides.js",
@@ -20380,19 +20496,19 @@
         },
         {
           "path": "src/data/generated/audioFilePaths.generated.js",
-          "sha256": "0087dfcbff805aaf1a6d947e20934c600a8c26f8770ebe349b622304010473f5"
+          "sha256": "35a9138326c9bf2e0d2ac6959c96377040988b577d464d7df9b57fad8eda9b81"
         },
         {
           "path": "src/data/generated/audioGuidedReadingPaths.generated.js",
-          "sha256": "92ea5c189154eb00405f4b6e29aaa70af40ae999f3226eb8a9001ea9b93b8ead"
+          "sha256": "2dff54f647f88046366adf4b650a57660b9c1d9103085cd89074085d0c629162"
         },
         {
           "path": "src/data/generated/audioPhonemePaths.generated.js",
-          "sha256": "02bab0ae859e9bb783e7da8bc8c4d20c58a1bdb672093c52969fe47900efef55"
+          "sha256": "b8e6f0c523ac4c63af662d5fd9c3754331f1fcfa551ea22e4314dcbbef958ed5"
         },
         {
           "path": "src/data/generated/audioQuestPaths.generated.js",
-          "sha256": "aad96c8feac8e287e3d615584656c9cb26c03797683fb1c73e6b7b67a80d0479"
+          "sha256": "bdba570f1a72c1b0046cb2cdfced4ed04c06ca3baa813e8ee67a782280c2856a"
         },
         {
           "path": "src/data/generated/cyclePracticeInstructionAudio.generated.js",
@@ -20400,31 +20516,31 @@
         },
         {
           "path": "src/data/generated/guidedReadingBookIndex.generated.js",
-          "sha256": "25d9dd6241254e91a9915445f9d11fece8c93cde0c3ba8473279e88c4363f8de"
+          "sha256": "deb7eb1b030c082411873f23150e4d01e786eb574b0661ea109f755190f2e8dd"
         },
         {
           "path": "src/data/generated/guidedReadingCoverRenditions.generated.js",
-          "sha256": "f6eddc68ab7b80f588165df01e2e14656ba8165ce77425e461add15e9febd1fc"
+          "sha256": "90cce3f95c58509656e40b675fa9d73fcb27ac6db7d0009db593bf9c1035d992"
         },
         {
           "path": "src/data/generated/guidedReadingImageRevisions.generated.js",
-          "sha256": "f5ec6baab07af37bfea2b6c78bab86d36f44c72cc485e5a7d59de1df8384fe3d"
+          "sha256": "edf76b59bc5b6d704303764e9de7c5ce0732a5ecc3943e6c022405bf6b36171b"
         },
         {
           "path": "src/data/generated/guidedReadingImmutableDeliveryPaths.generated.js",
-          "sha256": "3fc0dafc39341feffffa930f9a9b9efaadc4dab2de5e5c4c0c5c4bd663d30d13"
+          "sha256": "d3f883cb1de926c3224045d86c005b98e16667bc361c3df0ae857f360f4d6105"
         },
         {
           "path": "src/data/generated/guidedReadingLedaGaps.generated.js",
-          "sha256": "eb72e8cfd6ccc4c07c283ae6897c82515d1ebe58380b75cf4f140a17b11fa18e"
+          "sha256": "a91bd02c0f6bc2c7db4847a5d43bb6783a40062d893d3cf458ed3431218e8a37"
         },
         {
           "path": "src/data/generated/guidedReadingNarrationClearance.generated.js",
-          "sha256": "531df3b176ef9c41e6ee7c01746470818ebf5c67276295892d49c8c42a03cc3c"
+          "sha256": "873163e433c85b651da9897ce41a4fadbf215f26209e5db487ff6cc3e6260ba9"
         },
         {
           "path": "src/data/generated/guidedReadingNarrationProvenance.generated.js",
-          "sha256": "600ab2ddb72f5f65c534513ba09b9cd74144f4677423a35da0e60afea156735c"
+          "sha256": "174d579207b1d45e78b386a7afb1c9c22c8d3c8a3603a84f23b2dd2c9015149c"
         },
         {
           "path": "src/data/generated/guidedReadingPageRenditions.generated.js",
@@ -20432,7 +20548,7 @@
         },
         {
           "path": "src/data/generated/guidedReadingTextAnalysis.generated.js",
-          "sha256": "36adc0d7cc59235b923149c52a02db689ab3f314915f489a51d487db50628b59"
+          "sha256": "591ccfd3198a455d9b9c370bf74b253b61f77e2949dd20695f568c95b224a8ca"
         },
         {
           "path": "src/data/generated/hfwCuratedSentences.generated.js",
@@ -20464,7 +20580,7 @@
         },
         {
           "path": "src/data/generated/ledaWordAudio.generated.js",
-          "sha256": "6ddcf0bb879ca32d35c39b67eeb0efb2638b16c91630ae7f49b8cd76cf5f5c31"
+          "sha256": "ecf1ff875ab9d1480296b08d733818efc579d2757e1086f353721359a4b7e44b"
         },
         {
           "path": "src/data/generated/literacyMockAudioV11.generated.js",
@@ -20540,7 +20656,7 @@
         },
         {
           "path": "src/data/generated/mediaQaReviewItems.generated.js",
-          "sha256": "692dd7c01f427e0c483e12927c06597d9eb6916f6789c7d977fbfe9fe12f1d47"
+          "sha256": "96c95a1d081eefaaf5e69c5c17893a59ba6b0bc4f6ff7a049261fde1671378ea"
         },
         {
           "path": "src/data/generated/presentNarration.generated.js",
@@ -20559,8 +20675,12 @@
           "sha256": "7349748b6f9efc435ca328b162a4f64a39ae4862a30d9db7926b399e76edb375"
         },
         {
+          "path": "src/data/generated/readingRoomAudio.generated.js",
+          "sha256": "9de719e11cbbf9af9d6a93a40a0bdb9d1d749224ca39f3a43debb43e9851ac13"
+        },
+        {
           "path": "src/data/generated/repairedImageRevisions.generated.js",
-          "sha256": "e4a7fd97646e25f1dc3cce0d7b0abf33f03f804fba579c387e1a2054a46d6bdb"
+          "sha256": "dd42b1680a064122861c2f07252a6a34d12921ec29c456f80bc3577a0cec65ad"
         },
         {
           "path": "src/data/generated/shellArtwork.generated.js",
@@ -20572,11 +20692,11 @@
         },
         {
           "path": "src/data/generated/storyQuestLedaAudio.generated.js",
-          "sha256": "49d679d0a41ec1dbc68cded3cbd3c74154fdb976f8287d736d946270ca6d8e3c"
+          "sha256": "600c202efa5e50ba7db235ec4492b9d8c26597973c07ebf4d3de16c4d336fd67"
         },
         {
           "path": "src/data/generated/studentBookTitleAudio.generated.js",
-          "sha256": "3f5e80f2695d137473eb21ea4df7b7e5b86afa40416ff5be882d5e285067d1be"
+          "sha256": "170b122947026cc252478c31e30a15ad7e6434ac62ed89024ed1bc047e2166ff"
         },
         {
           "path": "src/data/generated/studentNavigationAudio.generated.js",
@@ -20592,7 +20712,7 @@
         },
         {
           "path": "src/data/generated/worldDiscoveryCohorts.generated.js",
-          "sha256": "44aa174ad6c244e42c6a1423b387430e481f69effffdcaeca3179429487a3047"
+          "sha256": "33f71441ad6967700a15e98002c8f738424f5bf8fd25be6d6b6a5e374bb4e245"
         },
         {
           "path": "src/data/guardianPortalApi.js",
@@ -20600,15 +20720,15 @@
         },
         {
           "path": "src/data/guidedReadingBookMetadata.js",
-          "sha256": "508d0edd5487bd560629c6ee5518fba084ca823cd7c6cdc59422d0c82b15c0cb"
+          "sha256": "8f2ed80e534f3527c39799c62ffd9cdc99f4050b3e9db258ffa283346753efec"
         },
         {
           "path": "src/data/guidedReadingBooks.js",
-          "sha256": "cc0a1a6cd8de2145fdfed536c2518d6d5c9e57ca59cc20c8670475b39f096b2d"
+          "sha256": "067a82d4f4a4a9becb85f5e6df148a7cf6535ff892f3b9ec6a3169963720268f"
         },
         {
           "path": "src/data/guidedReadingBridgeBooks.js",
-          "sha256": "958c781d666602d2b813578d3e29fe356c7ad607ee2180f9bf913a4ff57f55ac"
+          "sha256": "6b672dbf6f1520bf3e8c419c56e54f46eac4eb6bc8f37132a1e13fee0b603ecd"
         },
         {
           "path": "src/data/guidedReadingBridgeBooks.manifest.js",
@@ -20616,7 +20736,7 @@
         },
         {
           "path": "src/data/guidedReadingBrightIdeasBooks.js",
-          "sha256": "3acfd5464f81bbf4e64c0a58bed0032378138e085d1d88f09e09588459e1302f"
+          "sha256": "3c1b65c35e0fafc525664a5f0dbce79a4ef174a23ce56a8de0a83260f222856e"
         },
         {
           "path": "src/data/guidedReadingContextualWordAudio.js",
@@ -20624,11 +20744,11 @@
         },
         {
           "path": "src/data/guidedReadingDiscussionPrompts.core.js",
-          "sha256": "fdac34d7687419db47d17e90cd5b996a90ac43873f9666193f8c9de7397b8949"
+          "sha256": "a3cd72159d217be70a43bfe985ae233b05df7349769bc57512ba31514ac1e354"
         },
         {
           "path": "src/data/guidedReadingDiscussionPrompts.js",
-          "sha256": "51d28b00500331279a8aa73b4188c45c091af088a04ccc946950d61d6ddcebc9"
+          "sha256": "901d3d76d3230d8490afae6a89f97432f11672985a283e3eda5cdca30bca30de"
         },
         {
           "path": "src/data/guidedReadingDiscussionPrompts.science.js",
@@ -20636,19 +20756,19 @@
         },
         {
           "path": "src/data/guidedReadingDiscussionPrompts.series.js",
-          "sha256": "52a8179abb8199c88ff5b31ede9716f1e44ee16b4dd7ac503337bea18a65d804"
+          "sha256": "c53aa94d52040c08d65cf5c50e5046d93fc8d99dab909fab5cc21dc5c8e0c3d5"
         },
         {
           "path": "src/data/guidedReadingDiscussionPrompts.willow.js",
-          "sha256": "50c35f839648f2071633b1a1c77ec2713ab04cf31b7e79646d20e46fd93dc077"
+          "sha256": "5d608fabc92d40b52d660ab38b08331db3c42237b6b3d7f712cfe74ae60e13a0"
         },
         {
           "path": "src/data/guidedReadingDiscussionPrompts.world.js",
-          "sha256": "cb47e2e1c9fb11c49939bf07444bff44d52ac979a7ee7ac00651e00e5519dc6c"
+          "sha256": "39c2fbbd12f8ea1d28f2ab6bfa227947eccb96230d434a979b5f7da41bff597e"
         },
         {
           "path": "src/data/guidedReadingLevelReviews.js",
-          "sha256": "d896bb0562a04c461e2e5fea7d54f9221a3d00453a08a84a4fd4f74e1422a341"
+          "sha256": "956bea481b3a82c34f16b6b8acb1bb8405e649bce3f2c6d479761b7df396db7c"
         },
         {
           "path": "src/data/guidedReadingLexileMeasures.js",
@@ -20656,7 +20776,7 @@
         },
         {
           "path": "src/data/guidedReadingNextStepsBooks.js",
-          "sha256": "372ae27182519d9b0e424c2faf0a7d9b8633992cb23fbc9faa1bf08ce5fa9a11"
+          "sha256": "249756dfa3444e36cec1cc1bff7dffde7f8348921e3c5118874bd9b301e5ab4a"
         },
         {
           "path": "src/data/guidedReadingPublication.js",
@@ -20664,7 +20784,11 @@
         },
         {
           "path": "src/data/guidedReadingRegenBooks.js",
-          "sha256": "138dbd1b8a7fa54e0feeea6362e4bdc827c89e84410259e1a55dfd58e68ac460"
+          "sha256": "69b94bcf7f5470de9215a3108c50fc2db5670bff28aa625b433ba5b02da67940"
+        },
+        {
+          "path": "src/data/guidedReadingSecondRead.js",
+          "sha256": "4954d57553134048443cfc183c98051975ef519e8825f1ed2c5e93487cb79fb7"
         },
         {
           "path": "src/data/guidedReadingSelBooks.draft.js",
@@ -20672,15 +20796,15 @@
         },
         {
           "path": "src/data/guidedReadingSentenceTimings.js",
-          "sha256": "46cb691acc5e31f50faad943a83abd69348c8b58bbf9dd1843c6f2f6d9145fa7"
+          "sha256": "94252327f8614e582198f4a9f06b708bb51900821a1a3a96498644fbeb9d61de"
         },
         {
           "path": "src/data/guidedReadingSeriesBooks.js",
-          "sha256": "c14ba1bff9bbe058a2cf0781c6ddfdddd714f4b00892008a37a90aabdea9e3d5"
+          "sha256": "01afa3924bc3d64312b9353cf4f33ef0564152781edb3d8150bfc86a82ef3a7e"
         },
         {
           "path": "src/data/guidedReadingSmallStepsBooks.js",
-          "sha256": "297927788a79a5c7fbe5086a00dc34c71e3d7657921cfe25cf44e74529fd630f"
+          "sha256": "fca9b73446cd1fac061b68d99c61e70c47b82392b95d203045a9d3fac875d76d"
         },
         {
           "path": "src/data/guidedReadingSmallStepsDescriptions.js",
@@ -20692,7 +20816,7 @@
         },
         {
           "path": "src/data/guidedReadingWorldExpansionBooks.js",
-          "sha256": "e7b797e2996b3410acc465f639675cdc51b578b61427f0afe2dd8ad3c4585d6b"
+          "sha256": "529c2de34202b8874ff358459163530983556e537d9f139f373ad732489d3740"
         },
         {
           "path": "src/data/guidedStoryBooks.js",
@@ -20776,7 +20900,7 @@
         },
         {
           "path": "src/data/ledaProductionAudio.js",
-          "sha256": "a61d5296aed32a2b845c9c9b179621560586c07d19b3eed887e8a0ed7d191dbb"
+          "sha256": "db18980358a27825548b8ce73efd76cbbbd0c96719d4af4ca6a48c15242f7d97"
         },
         {
           "path": "src/data/ledaProductionVoice.js",
@@ -20811,12 +20935,16 @@
           "sha256": "f144025585c318ff12afeacbcad02132a016f3c779a2cab0a7329e2666dfb36d"
         },
         {
+          "path": "src/data/literacyMockAudioDelivery.js",
+          "sha256": "a1e34d91755826acb1ef8d41a164b02d08a5a2028562b35535fae2d91a849949"
+        },
+        {
           "path": "src/data/literacyMockAudioV11.js",
           "sha256": "5361dc199db0a2214ef7dfd95a44bc1ee2825abbbd182d95a8523a75baa717ed"
         },
         {
           "path": "src/data/literacyMockBank.js",
-          "sha256": "1c430d85a9515d244083f426ce377b1706c2cef61ebec5a80f5b4588eecae11e"
+          "sha256": "3dcd545e334967dbb0cffb810ed7b504ed61d6c91fdce59722a745426beba1c2"
         },
         {
           "path": "src/data/literacyMockBeginnerReadingV12.js",
@@ -20924,7 +21052,7 @@
         },
         {
           "path": "src/data/literacyMockFourChoiceFoundationsV11.js",
-          "sha256": "274c009be7c4141dd913df819dd23a68675b16fdb0b6e8a721f7a4ffacd27b1b"
+          "sha256": "34d40257012886e49d9f5b926dbb07647ebb700307ecb760cf0687e9cd4be532"
         },
         {
           "path": "src/data/literacyMockFourChoiceMeaningV11.js",
@@ -20944,11 +21072,11 @@
         },
         {
           "path": "src/data/literacyMockLanguageCapacity.js",
-          "sha256": "22ec3d80b44a05b930572120236e2090c75ace276eac72c1d039c8740c6f3f20"
+          "sha256": "a03d154480933890a1e8300b91987397ba3d659a057f106d9a96de714d660824"
         },
         {
           "path": "src/data/literacyMockPhonicsCapacityV11.js",
-          "sha256": "969dbc7dd3515d237e4713342bbcf6cb5ddc522bcc49819e4f5791b0a094bab7"
+          "sha256": "78fc4bfa4456b6ec6fe1915198a553bbeb21348d714f123042c2dfd5a4044d8d"
         },
         {
           "path": "src/data/literacyMockPhonicsDepth.js",
@@ -21016,7 +21144,7 @@
         },
         {
           "path": "src/data/literacyMockReviewedFoundations.js",
-          "sha256": "15c47442118d59fd5112a241f3cce8963126de5f02632b252b3bcfe367c6780e"
+          "sha256": "cda322d7ae7f3bc31368e8c901f8050c6e39339b051179f2b486ce4dd9d17750"
         },
         {
           "path": "src/data/literacyMockReviewedLanguage.js",
@@ -21040,7 +21168,7 @@
         },
         {
           "path": "src/data/literacyMockSoundTransformationsV10.js",
-          "sha256": "6e9fde823f496fc1ffdd5796d1de361da09ba61862ffa2e4c2a3dc78e90b3a44"
+          "sha256": "ed20912536e57f09b77033b48b0c828f34ec4fb6d11c7bec125db2651dab5597"
         },
         {
           "path": "src/data/literacyMockSpatialCapacity.js",
@@ -21136,7 +21264,7 @@
         },
         {
           "path": "src/data/literacyMockWritingCapacity.js",
-          "sha256": "21d166cade7c780c233c1e6534225fd4ad3388e92bb9111712a8863b2720a68f"
+          "sha256": "b37992fc249d0e381e16e3ccb7eaa70313c07468d55efecd9ae4fefc22dea396"
         },
         {
           "path": "src/data/literacyMockWritingCapacityV11.js",
@@ -21296,7 +21424,7 @@
         },
         {
           "path": "src/data/productCatalogFacts.js",
-          "sha256": "8a43ce3ce9236ea47d979c045949a37d270eafba508c5a836d6e7edcea268c8f"
+          "sha256": "4aff61f78e892700d2e30ee1dd0b490f2780f3ee7015d0ee620187b99d9c2e4f"
         },
         {
           "path": "src/data/progressCheckInstructions.js",
@@ -21359,6 +21487,18 @@
           "sha256": "1e04b50cdc47aa4d4b8ef4cb5963f8ca27f233d8313a3079a8fcf4e0cf6c930e"
         },
         {
+          "path": "src/data/readingRoomBooks.js",
+          "sha256": "791135e522e945e46bc7879ec4aff07ba2f9f14c9c656225bc126420911a80c6"
+        },
+        {
+          "path": "src/data/readingRoomEditorial.js",
+          "sha256": "b9d0b8e3eb7a1467e75d86e36a85b1437d0f33a78834b8539aacd2b7bcd27734"
+        },
+        {
+          "path": "src/data/readingRoomNarration.js",
+          "sha256": "5729a1b324524e7d9552ebb11d19092a81315d7d0c6cc17b1737ba1d74fb9075"
+        },
+        {
           "path": "src/data/readingSession.js",
           "sha256": "797bad7380226dcf630afa28f724c7cc6c8fd7b140ab7e4a557c51f30bd8d3ed"
         },
@@ -21416,7 +21556,7 @@
         },
         {
           "path": "src/data/sourceOfTruthRegistry.js",
-          "sha256": "985a80cb3babc02d5ec83947844d3913be18727af2aa976cfc1dc43a03a53b0c"
+          "sha256": "6814208339ade9b52f26c8cd8690e0c237e773164a1f381dbbbf1c0440857507"
         },
         {
           "path": "src/data/storyQuestLedaAudio.js",
@@ -21972,19 +22112,23 @@
         },
         {
           "path": "src/features/soundSeekers/rounded/campaign-activity-scene.css",
-          "sha256": "28bd9c818254242ae36b7063dfe80f77476f0459f223298cb036ad9e15240a91"
+          "sha256": "b4ab984faf3f231464f1718da7c7fbf08b2fbb3c6d70a1d4e0cd1a88f18ea621"
         },
         {
           "path": "src/features/soundSeekers/rounded/campaign-activity.css",
-          "sha256": "c95f7ddcb9c37b2b7e7a1837bc3beb49e0bc4c35292a7f0f4b8c41b3f31ec3b4"
+          "sha256": "0ada47673a6af7f3002e2f4db24e1c70618c1ba3e4e5c3c772b8be602830a1d4"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/campaignActing.js",
+          "sha256": "63a8b067095639712f4433e3f97256e4c9096ab622ac86d19c36e7e9f60678b8"
         },
         {
           "path": "src/features/soundSeekers/rounded/CampaignActivity.jsx",
-          "sha256": "e75fe5dd2b95b6e3c70e491a9929ad04a617ae5e4ac5ddd58562d64c66ad5c11"
+          "sha256": "e4f069753568ed02c1a503f966ce8f9dc06f5cb83b007bf64b8a62b56807bbad"
         },
         {
           "path": "src/features/soundSeekers/rounded/CampaignActivityScene.jsx",
-          "sha256": "8e5dadf8733af731fd3e064a32febee915c4a092abac723609fafc3273b31605"
+          "sha256": "48b8b4588bfb70c8163e9dabc1e340a0c37611098da9ed89e55a425d27f3dc9e"
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignActivitySceneState.js",
@@ -21999,16 +22143,52 @@
           "sha256": "98ef6170a68ada5d0453b7870dfe2b789f5ccbf1b386c19f39e80913537d1f31"
         },
         {
+          "path": "src/features/soundSeekers/rounded/campaignBath.js",
+          "sha256": "36637065345e98147ca3ac1dac8ea824aa6828905447a958a13be9c37896199d"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/campaignBeacons.js",
+          "sha256": "58e346bc410ef790b25e0d02e1ae3d10d4431bff2a870fc3409d3a25332aea85"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/campaignBodies.js",
+          "sha256": "a6cd41eff2d32fd604ba88f2e4ac579c4887f1779a5609f9ed6f3c0edd2cbe1b"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/campaignContactShadows.js",
+          "sha256": "347f997a908d5194e632a502d3855ec9af02fe0decdcfc1eec1eb86da62223e4"
+        },
+        {
           "path": "src/features/soundSeekers/rounded/campaignController.js",
-          "sha256": "a394e9dbf524a320fb0fb3680c4f47e73a6e7a5ef6ac12e212f537a17a2dfab7"
+          "sha256": "948e8bb815c8c93dc7b883b560034cb19089b4e3163e55f8ad98642bd2983dfd"
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignCountryside.js",
-          "sha256": "6055c2cca8c286629d6df3a7d7a5715386ee7c17cad391fe9de4d54c7f0a3ea7"
+          "sha256": "c88d68a8b68ad4e0688693b57d9a0dbf7bfcebe8adf94e0de075c19f7acd858e"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/campaignCraft.js",
+          "sha256": "e031554e9df65840db3845fe23e1ceda598f65b243be1bce9fa993430fb413ec"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/campaignDiorama.js",
+          "sha256": "df9351150f6759d9105dfc2dc1e4a3246a15619f36fbd7edc8cd13d9daf19390"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/campaignExcursion.js",
+          "sha256": "10b89be432fcfdb7b3e5c4f9f3ac9c4cb056998cea52da067717c793bdb84954"
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignFeedback.js",
           "sha256": "189cc49c74062a3290570f8d43607e307a7c3a29ecc59844553efba3745a12a4"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/campaignHorizon.js",
+          "sha256": "08fb3f4d28bae936cd7f3f68eedae9fd0bb697d402050f9ea4d01986ec8a4f68"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/campaignLandscapeLight.js",
+          "sha256": "ed406685efc399a58e1d465ae4e540dcaf88714dd14575dfd7761a1a8885e62e"
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignLearningResponse.js",
@@ -22020,7 +22200,11 @@
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignNavigation.js",
-          "sha256": "14b1a92c24a453ed9a8d203dd34f37c5e740a24e32fc44fec65345663369a593"
+          "sha256": "771fb9c2255194dca755b4d6cb4150412a8d79b60ca4717ea1a29cd32a489f04"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/campaignOutfits.js",
+          "sha256": "9d7db206dbe18e36e06c8472e948b29b635c6d9a3307b84a450a2973f9e8da38"
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignPlayfield.js",
@@ -22031,6 +22215,10 @@
           "sha256": "407c5229bd092675662afc7ee226c3b4a1c0dbd9958064bfdcee601da530279c"
         },
         {
+          "path": "src/features/soundSeekers/rounded/campaignPropMaterials.js",
+          "sha256": "bf9b68ce0422cba2c6ee09cf89ced00b537abd273c4212b52d941d5c6ee50608"
+        },
+        {
           "path": "src/features/soundSeekers/rounded/campaignQuestionArt.js",
           "sha256": "eb44b0b16627f733dfea191d23a80533106f8c7ce6db8d8dac58e48bcc831108"
         },
@@ -22039,16 +22227,28 @@
           "sha256": "067919f9931c1b741518ff30e5a6a59400ce96c4e1a295f77a6ff7fbb313414a"
         },
         {
+          "path": "src/features/soundSeekers/rounded/campaignRelief.js",
+          "sha256": "b3e181df9a6460a80c7824dbe79cad5a66046c1b212401c9036475d28a8ada5c"
+        },
+        {
           "path": "src/features/soundSeekers/rounded/campaignResidentBehavior.js",
           "sha256": "758c435502adc0c4bbb1891cab98a0deebdb812b2362f36947e99ac46346c6d4"
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignRestorations.js",
-          "sha256": "b081f25ab977d8be75e1cf0ccf22798cef908c37170dbe57e28f8d6afdda9f9e"
+          "sha256": "fb5a50d96ca82b4f3d8dafd1c2da8daf8862d978e558d906cd4c1778ef297e56"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/campaignRootBridge.js",
+          "sha256": "68ab7c359524a8ee6fbb013498be4aa3846589d14bd2b353b0b7fd36117749f0"
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignSceneArt.generated.json",
           "sha256": "45a65314222390cd383c919335584d0d30c391f9f94d84d3da5a83a011af93ca"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/campaignScore.js",
+          "sha256": "556473143cc17c023ab0195d3c50221c56c1b3ad2a2fa793bbeba3de99def0b3"
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignSong.js",
@@ -22056,7 +22256,15 @@
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignSongView.js",
-          "sha256": "c2cc60d5a1c946595db7c0de1fd640042feea8c0330933b7ba8c586141b6360a"
+          "sha256": "aa8ef28544f051f28384de4296fe4fb4fcc7b06e03ff136f98615d23cdf3c9bd"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/campaignStageContext.js",
+          "sha256": "01e97dd6d5da381c0fabedc3bc14ff6131b9caac34bf18d74cb1f610bdfb2958"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/campaignStations.js",
+          "sha256": "0a41b22d467a36f03eb865b23fa358513f6db8425e2f5d7a929452464e8bea3c"
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignSummary.js",
@@ -22064,11 +22272,23 @@
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignTrailView.js",
-          "sha256": "80547d7cb904db5a726ca27e3b46681cc5adf8c8af85080ad872dab5ba7ccaed"
+          "sha256": "73684002f20d6c3d43b914c60dee5f04bbc3678db759cb033432e440a9fa1a1e"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/campaignTreehouse.js",
+          "sha256": "782b080e7f78b647a2ed2b9a26176beef8531176a714272fadaa43e5672cdc74"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/campaignTrips.js",
+          "sha256": "8338c867e8069c2415e86d37236d49b379f90f16d7b718c21f4c72b233843ed7"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/campaignVista.js",
+          "sha256": "7e48fb73aefb4376a0898497d71c28b66881991c30b9409913d5443496ade567"
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignWorld.js",
-          "sha256": "95814662817618dbcf3dbf55150aa1a77971beaa9cfdf218a10dc0fe3e8819fd"
+          "sha256": "a570c7de2cd8f0c62bb821644712aacef29f4546be71b8cc74173ced513ae852"
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignWorldLayouts.js",
@@ -22076,19 +22296,27 @@
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignWorldSurface.js",
-          "sha256": "540b819df7db72edfda2c51fd6c3b3acd87d1cce1d340ddbbfdc9b1fd2151e28"
+          "sha256": "1ae4a8c1bbcff5e007c0329d065cb92391cdbb590f4c79255775f7b56ecf1e73"
         },
         {
           "path": "src/features/soundSeekers/rounded/campaignWorldTrails.js",
           "sha256": "f211edd00acddf119c4876e9e86fca1eb370c249d2a3a96bf9d99465af5ce4a7"
         },
         {
+          "path": "src/features/soundSeekers/rounded/personal-view.css",
+          "sha256": "f64fc2ad08ff0dff8b524a13dc187e7f3517b4994115c4bfa2ced3a38d3f04d5"
+        },
+        {
+          "path": "src/features/soundSeekers/rounded/PersonalView.jsx",
+          "sha256": "99e971ff79ba2053d799b856abfe84b331ef94d8f653ce1d1173b855e120f9fa"
+        },
+        {
           "path": "src/features/soundSeekers/rounded/rounded-campaign.css",
-          "sha256": "6493760cbd914363d8fb2083c87c381b9778702074d207a9645c4b991f188ede"
+          "sha256": "cb84ea7a1381a20d4116cf5d3705500fca497a6fe711794f64cde32b71d09007"
         },
         {
           "path": "src/features/soundSeekers/rounded/RoundedCampaign.jsx",
-          "sha256": "2c263028013892d8914dce9fcd423f28964ef8b34b0c983e71ea37e95889920d"
+          "sha256": "efa0a0534e3e24505dbd049ee83f09cf1a675d22160394c9282c0a8739c8818c"
         },
         {
           "path": "src/features/soundSeekers/runtime/inputBridge.js",
@@ -22504,7 +22732,7 @@
         },
         {
           "path": "src/hooks/useReadingSessionFollower.js",
-          "sha256": "0979c72b59841e30d2638d918aa83e63a113c8452847b2a56f306cb919c68e09"
+          "sha256": "f7d55343b2352a494330f51bea79ca9e830af080b516f4508efa95b1b3c27dfd"
         },
         {
           "path": "src/hooks/useReadingSessionHost.js",
@@ -22515,8 +22743,12 @@
           "sha256": "3b95dd915d028a9718e50cef5b7f97e7fbc8b3e398ee270960d14229c0fb1d0e"
         },
         {
+          "path": "src/hooks/useSessionWakeLock.js",
+          "sha256": "7d8d2ea4bad066b3e198e4c780cbf865e4f025f24e77170fc93a7e787eb4aca1"
+        },
+        {
           "path": "src/hooks/useStudentFocusSession.js",
-          "sha256": "e3c156cbb1ed11e57d13886a072f5872abf0f2dcd4d0efc738309e40a6890963"
+          "sha256": "2f283c17f5ef595c3b77aae204ec025cd380764d8dc8746b1cf3fa592e5b4b0b"
         },
         {
           "path": "src/hooks/useStudentFocusSessionHost.js",
@@ -22548,7 +22780,7 @@
         },
         {
           "path": "src/policy/adventureContinuation.js",
-          "sha256": "1312edc9b2d46d5e6c734b4c8c8617eaf66211b270a83b9d4d8c48aef029f3d8"
+          "sha256": "ef9b2fae8cc9510c8b393dee732693f193410b41544a05a21900b28c61e4b2be"
         },
         {
           "path": "src/policy/assessmentMediaEvidence.js",
@@ -22568,7 +22800,7 @@
         },
         {
           "path": "src/policy/childLibraryPolicy.js",
-          "sha256": "e8b8eccc1796d508ad4ada9fa064563ec46ff538b957b99e7d39820a72d5baf3"
+          "sha256": "ae4854012f47d44f3e97a4771c0644ec99bb32d9f7125345efdb5e33c8142bf9"
         },
         {
           "path": "src/policy/childMediaCapturePolicy.js",
@@ -22648,7 +22880,7 @@
         },
         {
           "path": "src/policy/literacyItemEligibility.js",
-          "sha256": "fbce12cb75be7b1b5b197d3c7e928f5eb02384a540349dcabe23214a3b0b08fb"
+          "sha256": "e72fdb11f97591b97913c425dd08d8c977bc0e0f9c22a1df74786af93a79440b"
         },
         {
           "path": "src/policy/literacyMockAdaptivePolicy.js",
@@ -22812,7 +23044,7 @@
         },
         {
           "path": "src/policy/transferMissionPolicy.js",
-          "sha256": "203ff1b4a92ea10ea3d3043957fb0fcdebca6c843e2d475c6b3272afae06edc6"
+          "sha256": "3f8740e2f69aa551a929b053845e73d6f2f8d5f1814a826f1b9b8b36a4172591"
         },
         {
           "path": "src/policy/tryModeSession.js",
@@ -22856,7 +23088,7 @@
         },
         {
           "path": "src/student-home-preview.jsx",
-          "sha256": "297f77892845c7dfd3a16127657d8773046842cffbf6ee5f1dd83a5358998225"
+          "sha256": "5f0693bda59b6e987a643d7b2d65c710ad47283b820f9b6264832a65d872a25c"
         },
         {
           "path": "src/student-login-preview.jsx",
@@ -22876,7 +23108,7 @@
         },
         {
           "path": "src/styles/adventure-woodland.css",
-          "sha256": "1f74765542e8ce6edcb55c1b78fe9beb56320e042a6ec43313be967402facaeb"
+          "sha256": "eb1c904ec557118666f160bbd8e6292086f9f5e3b641cbbe2c72691476b0c77b"
         },
         {
           "path": "src/styles/arcade-dark.css",
@@ -22968,7 +23200,7 @@
         },
         {
           "path": "src/styles/learn-games.css",
-          "sha256": "b1d5bfa42fd88fdf290f6a42766892bd6685acf6af5154d83b60977460a89cc1"
+          "sha256": "735d2e6cfab321dcd5e40dda18265a56244955ad3435adb0c5e9d97d5b054605"
         },
         {
           "path": "src/styles/learning-response.css",
@@ -22988,7 +23220,7 @@
         },
         {
           "path": "src/styles/literacy-mock.css",
-          "sha256": "c6a62b80de0959a23be6d3a94238b02e5f51b33478dafd2d6f2ca074d255ed4e"
+          "sha256": "3fcbe119d0386479048b32700766391726ae961509833d0677dc9a0fcef1a490"
         },
         {
           "path": "src/styles/literacy-practice.css",
@@ -23032,7 +23264,7 @@
         },
         {
           "path": "src/styles/present.css",
-          "sha256": "f9d96a9a3a057b27e7b9d2797d23349f4464a2abed6caa256f9f5b4190791c84"
+          "sha256": "e52115338a4099d75cd3b5bc7cce4835169593bf8fa0bc4f8bf838fc38403f45"
         },
         {
           "path": "src/styles/progress-check.css",
@@ -23068,7 +23300,7 @@
         },
         {
           "path": "src/styles/sentence-express.css",
-          "sha256": "2774509068876423f8bafc596059de5d3d62076aaebb20d5a777379b1565d3f0"
+          "sha256": "53d4467347a2d458237715006105965b1977479ea672f0bdbed3ca908db5beb2"
         },
         {
           "path": "src/styles/skills-block-quest.css",
@@ -23116,7 +23348,7 @@
         },
         {
           "path": "src/styles/transfer-missions.css",
-          "sha256": "217be26083e593a54a0be704b14ae7b2af44d4ae2b95a13ec006f79f499d94ea"
+          "sha256": "51597a4ddd77c6467689dddc622affa1a90e9fe4219ac6f3aaa03f634c512c5e"
         },
         {
           "path": "src/styles/try-mode.css",
@@ -23172,11 +23404,11 @@
         },
         {
           "path": "src/utils/adventureMapReporting.js",
-          "sha256": "16a916090ec8bed05a75707aefc790dba527e58e919ccdc1883a2614b2cc41df"
+          "sha256": "1ca3790b33a9c19db1cc5f22aaf57b8f13f7ce99a506584e5e7ede87c3025ad2"
         },
         {
           "path": "src/utils/adventureRounds.js",
-          "sha256": "4a2c4f741b807454fe837d877bf856b641280e055738e36f97b7f05a67151c83"
+          "sha256": "db81f16e549133874f71ca54cac5ab42d38a40e9b984953b70bad0061f264979"
         },
         {
           "path": "src/utils/adventureStationIds.js",
@@ -23316,7 +23548,7 @@
         },
         {
           "path": "src/utils/buildingGrowingRounds.js",
-          "sha256": "61bebb64575927d15dd1230d336689d697ec5d26ddb68c5113bde7b913065860"
+          "sha256": "8ec89c35c200b9898799c64145811ab32f5f96e6cd77c1a1cf055ea33bae0942"
         },
         {
           "path": "src/utils/burrowBuildersRules.js",
@@ -23396,7 +23628,7 @@
         },
         {
           "path": "src/utils/dailyMission.js",
-          "sha256": "949e36b8e351d8e939e1a482c9e5d92e76d1fa8128dff6a987e8d327c8630f7d"
+          "sha256": "2d511c871bb6b982b212729a311bc532b30b0522ccf6271ab85c6167fcbb8924"
         },
         {
           "path": "src/utils/dailyMissionState.js",
@@ -23612,7 +23844,7 @@
         },
         {
           "path": "src/utils/guidedReading/followAlong.js",
-          "sha256": "81eed1572d1dde8337bad70497d6cfd0467da8078df481e61b630006b726b274"
+          "sha256": "87aa87be048e5493581dd3ae4af45c1b2aa34024fbc1d68c6006ef654f88de5f"
         },
         {
           "path": "src/utils/guidedReading/mediaVersion.js",
@@ -23620,7 +23852,7 @@
         },
         {
           "path": "src/utils/guidedReading/normalizeReadableBook.js",
-          "sha256": "cb15db533e8dadcef8d146acbfa340197c6a4eac9a66b53ddb99ad0977390c3e"
+          "sha256": "84105da8de810767e7f89035df6886737e5b45c8b894063a9dff9ce94b4d3e06"
         },
         {
           "path": "src/utils/guidedReading/pageRenditions.js",
@@ -23636,7 +23868,7 @@
         },
         {
           "path": "src/utils/guidedReading/readAloudPolicy.js",
-          "sha256": "e2f8ef8dd2680f4c961cec84b8b0772ef1f11861a59fabbc2b605acc154c6750"
+          "sha256": "a3c93c2950c907c7d128f4575698aa7b09b0ffc5f5f5d478aed5d83ab45acdaa"
         },
         {
           "path": "src/utils/guidedReading/recommendationExplanation.js",
@@ -23744,7 +23976,7 @@
         },
         {
           "path": "src/utils/literacyEvidence.js",
-          "sha256": "505d048877e70b7b6e97e18d68621cba4167199b9b4a9a5369e011a31eefe525"
+          "sha256": "d55b0b10ab32306e438aa79e449f77aee31088fe43cdbe1eb9cae813f4e16f5b"
         },
         {
           "path": "src/utils/literacyMockAreaPlanner.js",
@@ -23752,7 +23984,7 @@
         },
         {
           "path": "src/utils/literacyMockBoundaryPlanner.js",
-          "sha256": "1c6c923d24e2413b8f43406837a4a421d1870a28d85fc2148003011dff61a9d9"
+          "sha256": "95a61e38b242ed9960923b89b42f5842f4329379ca6e628b9f5096b0fc5e3550"
         },
         {
           "path": "src/utils/literacyMockCollectionNotice.js",
@@ -23772,7 +24004,7 @@
         },
         {
           "path": "src/utils/literacyMockOfflineMedia.js",
-          "sha256": "cf5e659e8a4bae2be49ebea73015283dc31bf372b111f9d76870f39f8a02fc95"
+          "sha256": "efe9dd875ead484ca5ccb8a161e7bd980a3ab9612cfff5882327dc7911e93580"
         },
         {
           "path": "src/utils/literacyMockOutbox.js",
@@ -23780,19 +24012,23 @@
         },
         {
           "path": "src/utils/literacyMockPlanner.js",
-          "sha256": "7972c367ad3e95c7757a324d257b0b06ceea917df658d4fabd46785455a82bdb"
+          "sha256": "b606344d51b5e2b9f5695dff1f10208d2fc5dd464faf40346dfba06eae8e68f0"
         },
         {
           "path": "src/utils/literacyMockReadiness.js",
-          "sha256": "e522a1dadf5908f643339d2a74865af4b1eaec0a1eecbb4fd7d329383f3ff401"
+          "sha256": "6aa4a008cdac5bb8ed75c92eaf62aacc422546a973c69a7dc0123577e0fe5efb"
         },
         {
           "path": "src/utils/literacyMockReport.js",
-          "sha256": "27b755d59c1da3003c858d8e322f0e214ca259c04532dac3d4f12e7a7bd49cf2"
+          "sha256": "1de9c19958d1f156b9ef26e49a09abb9051d6c10e01e57e454db11183e7c423a"
         },
         {
           "path": "src/utils/literacyMockResponse.js",
           "sha256": "7706a6a89c7e93f840e8e145c31b270b946514f288ba39ae14f2e8f9fb61e186"
+        },
+        {
+          "path": "src/utils/literacyMockResponseProfile.js",
+          "sha256": "3ae85990a8f4c84de1010babd23bc4f2a40bf79b9c9e105fd8bdea7741a7e36d"
         },
         {
           "path": "src/utils/literacyMockRetakePool.js",
@@ -23856,7 +24092,7 @@
         },
         {
           "path": "src/utils/mockAudioPreparation.js",
-          "sha256": "a5ab332f859d3cce6d8b4698a7f9cedd874c3e982763245aa02be0d252ad4bb2"
+          "sha256": "a4e3cbb0edddb70d34e4ad7fb666b49b4bcd32a352ec121bee43de7ca0d7fc51"
         },
         {
           "path": "src/utils/mockExecutableCache.js",
@@ -23881,6 +24117,10 @@
         {
           "path": "src/utils/phonicsAcceptance.js",
           "sha256": "743e7b7813605699923d54849f15e814253252e27e5b5d4bbb283363bc335c4a"
+        },
+        {
+          "path": "src/utils/phonicsPicturePrompts.js",
+          "sha256": "f900fad921d18073e6b9eb368d1ea256fd89977a8c8d550f15efe3725cc4abf6"
         },
         {
           "path": "src/utils/phonicsProgress.js",
@@ -23916,7 +24156,7 @@
         },
         {
           "path": "src/utils/present/presentationBuilder.js",
-          "sha256": "7086ffd3533463156f2cb88145edc5d42b276a76784cac47b7bfa6817619976a"
+          "sha256": "902dc3733613ebca31f0db9a0185942aa25b2ef2839985c0d61a3ec3aebde46c"
         },
         {
           "path": "src/utils/present/presentationClassGames.js",
@@ -23968,7 +24208,7 @@
         },
         {
           "path": "src/utils/progressCheckAudio.js",
-          "sha256": "768e06a7c682e1491bebcc35a7ac06e0421d875dcc63973377af771c65fcba15"
+          "sha256": "e814d5d871ab07948ac41f0382ba510081d19b570852f89ce74396303724ea50"
         },
         {
           "path": "src/utils/progressKeys.js",
@@ -24116,7 +24356,7 @@
         },
         {
           "path": "src/utils/recognitionPractice.js",
-          "sha256": "b7cfb219906ad941b71aca1b70dc1c0581fa0850aaaf3dbaf11ec6b5ba44b71f"
+          "sha256": "d0c2e0841fd5e0d094609e1f9216318cca023dac5b32ce7481c751765fe81d4d"
         },
         {
           "path": "src/utils/reelReadCastAim.js",
@@ -24288,7 +24528,7 @@
         },
         {
           "path": "src/utils/soundRacerLines.js",
-          "sha256": "6c46cbb883e5cd795902a33cfd79de06814f3990eafd0aa618c12169772b11fb"
+          "sha256": "341de5833ec2cde2c395b9fcfbbe797d07bd6001241a3e73a02e3f56960cb4f4"
         },
         {
           "path": "src/utils/soundRacerPhysics.js",
@@ -24448,11 +24688,11 @@
         },
         {
           "path": "src/utils/transfer/scoreTransferEvidence.js",
-          "sha256": "78d7543ab447c7ee572d6418c01f1cc9d7e6acb8cdabc46a966992ef52bd32f0"
+          "sha256": "86ee4034dcaf3e06b3d5d23d62b62471be1526024610beb85245e25144e68850"
         },
         {
           "path": "src/utils/transfer/selectTransferMission.js",
-          "sha256": "06d39342f43c96b9b12b1340090eec9b996ccd369e26356ce3326972620a702b"
+          "sha256": "7269319031e51c09aba082ee0759bea2b74f1a686f4ad245bbe460a374926bf8"
         },
         {
           "path": "src/utils/treasureTrail.js",
@@ -24559,13 +24799,13 @@
       },
       {
         "path": "tools/manifests/app-visual-historical-review-sources.json",
-        "sha256": "d1fc29b79c8c5f3e1d4444a14249d9dafe53d5104170cf5d86b43adc25d86ca7"
+        "sha256": "22804c0c1b3f57d37385669dc4ddd570d97c4713662b1976034d5da0203228da"
       }
     ],
     "policies": [
       {
         "path": "src/policy/literacyItemEligibility.js",
-        "sha256": "fbce12cb75be7b1b5b197d3c7e928f5eb02384a540349dcabe23214a3b0b08fb"
+        "sha256": "e72fdb11f97591b97913c425dd08d8c977bc0e0f9c22a1df74786af93a79440b"
       },
       {
         "path": "src/policy/literacyMockVersions.js",

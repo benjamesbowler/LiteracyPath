@@ -123,7 +123,7 @@ function readingPageParagraphs(book, page) {
 }
 
 function getFollowAlongIntervals(book, page, audioPath) {
-  const timing = GUIDED_READING_SENTENCE_TIMINGS[book?.id]?.[page?.pageNumber];
+  const timing = GUIDED_READING_SENTENCE_TIMINGS[book?.id]?.[page?.storyPageNumber ?? page?.pageNumber];
   if (!timing) return null;
   return matchingGuidedReadingSentenceIntervals(timing, page.text, audioPath, readingPageParagraphs(book, page).flat().length);
 }

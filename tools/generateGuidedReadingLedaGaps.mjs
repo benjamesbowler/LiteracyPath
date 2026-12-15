@@ -209,7 +209,7 @@ if (previousPageText && guidedReadingBooks.some(book => (book.pages || []).some(
   throw new Error("Previous page text is still used by a live page; its mapping cannot be retired.");
 }
 const brokenExactOverrides = inventory.pages.filter(
-  row => row.origin === "exact_text_override" && !row.exactLedaAudioResolves
+  row => row.exactOverride && !row.exactLedaAudioResolves
 );
 const preflightFailed = Boolean(
   inventory.pageAudioTextMismatchCount
@@ -245,7 +245,7 @@ const pageTexts = new Set(
     // Existing generated gaps must remain in the rebuilt module. Excluding a
     // resolved gap here would erase its lookup entry on the next run.
     .filter(row => row.origin === "gap_generator" || !row.exactLedaAudioResolves)
-    .filter(row => row.origin !== "exact_text_override")
+    .filter(row => !row.exactOverride)
     .map(row => row.displayedText)
 );
 if (requestedPageText && !pageTexts.has(requestedPageText)) {
@@ -269,6 +269,8 @@ function collectVisibleWordAudio(text, tokenPattern) {
 }
 
 for (const book of selectedBooks) {
+  // Fixed, page-specific word bindings must never enter the shared dictionary.
+  if (book.narrationProfile === "reading-room") continue;
   for (const page of book.pages || []) {
     if (page.active === false) continue;
     // Match the Guided Reader surface: hyphenated compounds are one tappable

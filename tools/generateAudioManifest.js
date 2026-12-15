@@ -73,6 +73,8 @@ const phonemeDirectories = new Set([
   "/audio/production/en-US/pattern"
 ]);
 const guidedReadingDirectories = new Set([
+  "/audio/production/en-US/guided_page/reading-room",
+  "/audio/production/en-US/isolated_word/reading-room",
   "/audio/production/en-US/guided_page",
   "/audio/production/en-US/supplemental",
   "/audio/production/en-US/isolated_word",

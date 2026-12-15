@@ -17,6 +17,8 @@ import { GUIDED_READING_SMALL_STEPS_BOOKS } from "./guidedReadingSmallStepsBooks
 import { GUIDED_READING_NEXT_STEPS_BOOKS } from "./guidedReadingNextStepsBooks.js";
 import { GUIDED_READING_BRIGHT_IDEAS_BOOKS } from "./guidedReadingBrightIdeasBooks.js";
 import { GUIDED_READING_WORLD_DISCOVERY_BOOKS } from "./guidedReadingWorldDiscoveryBooks.js";
+import { readingRoomNarration } from "./readingRoomNarration.js";
+import { READING_ROOM_BOOKS } from "./readingRoomBooks.js";
 import { MEADOW_PALS_SCIENCE_BOOKS } from "./meadowPalsScienceBooks.js";
 import { getMeadowPalsSciencePageNarration } from "./meadowPalsScienceNarration.js";
 import { GUIDED_READING_STORY_BIBLE_REWRITES as GUIDED_READING_CORE_REWRITES } from "../content/guidedReadingStoryBibleRewrites.js";
@@ -234,6 +236,7 @@ function applyStoryBibleRewrite(book = {}) {
 }
 
 function applyGuidedReadingNarrationTruth(book = {}) {
+  if (book.narrationProfile === "reading-room") return readingRoomNarration(book);
   return {
     ...book,
     pages: (book.pages || []).map((page, index) => {
@@ -3351,7 +3354,8 @@ const activeGuidedReadingBaseBooks = [
   ...GUIDED_READING_NEXT_STEPS_BOOKS,
   ...GUIDED_READING_BRIGHT_IDEAS_BOOKS,
   ...GUIDED_READING_WORLD_DISCOVERY_BOOKS,
-  ...MEADOW_PALS_SCIENCE_BOOKS
+  ...MEADOW_PALS_SCIENCE_BOOKS,
+  ...READING_ROOM_BOOKS
 ];
 
 export const guidedReadingRelevelAudit = activeGuidedReadingBaseBooks.map(book => {

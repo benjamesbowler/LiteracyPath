@@ -1,3 +1,5 @@
+import readingRoomLocks from "../src/content/reading-room/audioLocks.json" with { type: "json" };
+import { getReadingRoomPageAudioPath } from "../src/data/readingRoomNarration.js";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -122,6 +124,22 @@ export function resolveGuidedReadingPageAudio(text = "") {
   return { audioPath: "", transcript: "", origin: "unknown", exactOverride: false };
 }
 
+// This edition owns each take by book and printed page. The same words
+// in another story may intentionally use a different recording.
+function readingRoomResolution(bookId, page) {
+  const expected = readingRoomLocks.books[bookId]?.[page.pageNumber];
+  const text = readablePageText(page);
+  const current = page.bookId === bookId && expected?.textSha256 === sha256(text)
+    && readingRoomLocks.voice === LEDA_PRODUCTION_VOICE;
+  return {
+    audioPath: current ? getReadingRoomPageAudioPath(page) : "",
+    transcript: current ? text : "",
+    expectedAudioSha256: expected?.audioSha256,
+    origin: "reading_room_manifest",
+    exactOverride: true
+  };
+}
+
 export function collectGuidedReadingPageInventory(books, repositoryRoot) {
   const rows = [];
   for (const book of books.filter(candidate => candidate.active !== false)) {
@@ -134,13 +152,16 @@ export function collectGuidedReadingPageInventory(books, repositoryRoot) {
         : canonicalVisibleText(page.pageAudioText);
       const pageAudioTextMatches = declaredPageAudioText === null
         || declaredPageAudioText === displayedText;
-      const resolution = resolveGuidedReadingPageAudio(displayedText);
+      const resolution = book.narrationProfile === "reading-room"
+        ? readingRoomResolution(book.id, page)
+        : resolveGuidedReadingPageAudio(displayedText);
       const evidence = audioFileEvidence(repositoryRoot, resolution.audioPath);
       const transcriptMatches = Boolean(resolution.transcript)
         && sameSpokenWords(displayedText, resolution.transcript);
       const exactLedaAudioResolves = Boolean(
         resolution.audioPath
         && evidence.audioExists
+        && (!resolution.expectedAudioSha256 || evidence.audioSha256 === resolution.expectedAudioSha256)
         && transcriptMatches
         && pageAudioTextMatches
         && LEDA_PRODUCTION_VOICE === "en-US-Chirp3-HD-Leda"
@@ -180,11 +201,13 @@ export function findNormalizedPageTextCollisions(rows, exactOverrides = exactPag
     .map(([normalizedText, group]) => {
       const exactTexts = [...new Set(group.map(row => row.displayedText))].sort();
       if (exactTexts.length < 2) return null;
-      const overrideTexts = exactTexts.filter(text => Boolean(exactOverrides[text]));
+      const overrideTexts = exactTexts.filter(text => Boolean(exactOverrides[text])
+        || group.filter(row => row.displayedText === text)
+          .every(row => row.origin === "reading_room_manifest" && row.exactLedaAudioResolves));
       // A normalized map can safely own one exact spelling. Every additional exact
       // spelling must be explicitly mapped so object construction cannot silently
       // overwrite punctuation or prosody variants.
-      const unresolvedExactTexts = exactTexts.filter(text => !exactOverrides[text]).slice(1);
+      const unresolvedExactTexts = exactTexts.filter(text => !overrideTexts.includes(text)).slice(1);
       return {
         normalizedText,
         exactTexts,

@@ -1,3 +1,4 @@
+import { READING_ROOM_METADATA } from "./readingRoomEditorial.js";
 import { GUIDED_READING_NEXT_STEPS_METADATA } from "./guidedReadingNextStepsBooks.js";
 import { GUIDED_READING_BRIGHT_IDEAS_METADATA } from "./guidedReadingBrightIdeasBooks.js";
 import { GUIDED_READING_WORLD_DISCOVERY_METADATA } from "./guidedReadingWorldDiscoveryBooks.js";
@@ -57,6 +58,7 @@ export const GUIDED_READING_BOOK_METADATA = Object.freeze(Object.fromEntries(
     ...Object.entries(GUIDED_READING_NEXT_STEPS_METADATA),
     ...Object.entries(GUIDED_READING_BRIGHT_IDEAS_METADATA),
     ...Object.entries(GUIDED_READING_WORLD_DISCOVERY_METADATA),
+    ...Object.entries(READING_ROOM_METADATA),
     [MISSING_SANDWICH_BOOK_ID, Object.freeze({
       readingBandProfile: "read-aloud",
       readingMode: "supported-read-together"

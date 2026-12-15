@@ -76,6 +76,11 @@ function buildTitlePage(book = {}, pages = []) {
     image: coverImage,
     text: book.titlePageText || `${title}\nby ${author}\nillustrated by ${illustrator}`,
     audio: null,
+    ...(book.narrationProfile === "reading-room" ? {
+      bookId: book.id,
+      narrationProfile: "reading-room",
+      pageAudioText: title
+    } : {}),
     ...(book.narrationProfile === "meadow-science-character-dialogue" ? {
       bookId: book.id,
       narrationProfile: "meadow-science-title"

@@ -281,3 +281,59 @@ test("teacher page notes keep pages 2 and 6, their dates and unmarked accuracy a
     updatedAt: "2026-12-07T01:30:00.000Z"
   });
 });
+
+for (const [id, title] of [["story-044", "A Bed of Bumps"], ["look-020", "A Print from a Wheel"]]) {
+  test("Reading Room guest search, narration and word help for " + title, async ({ page }, info) => {
+    const recordings = (await import("../../src/content/reading-room/audio.json", { with: { type: "json" } })).default[id];
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.addInitScript(() => {
+      const play = HTMLMediaElement.prototype.play;
+      window.roomAudio = [];
+      HTMLMediaElement.prototype.play = function (...args) {
+        this.addEventListener("playing", () => window.roomAudio.push(new URL(this.currentSrc).pathname), { once: true });
+        return play.call(this, ...args);
+      };
+    });
+    const button = (from, name) => from.getByRole("button", { name, exact: true });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await button(page, "Try for free").tap();
+    await button(page, "Start playing").tap();
+    const chooser = page.getByRole("dialog", { name: "Choose your Little Literacy Guide" });
+    if (await chooser.isVisible()) await chooser.getByRole("button", { name: "Fluff Bob and Nan" }).tap();
+    await button(page.getByRole("navigation", { name: "Where to go" }), "Books").tap();
+    await button(page, "Find a book").tap();
+    const finder = page.getByRole("dialog", { name: "Find a book" });
+    await button(finder, "Find by title").tap();
+    await finder.getByRole("searchbox", { name: "Book title", exact: true }).fill(title);
+    await button(finder, "See 1 book").tap();
+    const card = page.locator('[data-book-id="' + id + '"]');
+    await expect(card.locator(".kg-book-title")).toHaveText(title);
+    await expect.poll(() => card.locator("img").first().evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+    await card.tap();
+    const reader = page.getByRole("region", { name: title + " full-screen reader" });
+    const progress = reader.getByRole("status", { name: "Reading progress" });
+    await expect(progress).toHaveText(/Page 1 of 8/);
+    await expect.poll(() => reader.locator(".guided-page-image").evaluate(image =>
+      image.complete && image.naturalWidth > 0 && new URL(image.currentSrc).pathname
+    )).toBe("/guided-reading/reading-room/" + id + "/page-1.webp");
+    const more = reader.getByLabel("More reader controls");
+    await more.tap();
+    await button(reader, "Follow along").tap();
+    await more.tap();
+    const started = path => expect.poll(() => page.evaluate(() => window.roomAudio)).toContain(path);
+    await button(reader, "Hear this page").tap();
+    await started(recordings[1].audio);
+    await expect(reader.locator(".guided-sentence--narrating")).toBeVisible();
+    await page.screenshot({ path: info.outputPath(id + ".png") });
+    await reader.locator(".guided-word").first().tap();
+    await started(recordings[1].words[0]);
+    await more.tap();
+    await button(reader, "Hear the whole book").tap();
+    await expect(progress).toHaveText(/Page 2 of 8/, { timeout: 30_000 });
+    await started(recordings[2].audio);
+    await button(reader, "Back to Books").tap();
+    await expect(card).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+}
