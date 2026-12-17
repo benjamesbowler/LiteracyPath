@@ -1,3 +1,4 @@
+import { isValidFirstSoundChoice } from "../../data/cycleSoundWords.js";
 import ActivityButton from "../ActivityButton.jsx";
 import { withRepairedImageVersion } from "../../utils/repairedImageVersion.js";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
@@ -52,13 +53,14 @@ function ChoiceActivity({ round, disabled, onCommit, onHear, onReplayPart, onMed
   const rhyme = round.mechanicId === "rhymeMatch";
   const spellingTransfer = round.variant === "spellingTransfer";
   const spelling = spellingTransfer || round.variant === "longVowelSpelling" || round.variant === "supplementalSpelling";
+  const isCorrect = choice => String(choice.value) === String(round.answer) || isValidFirstSoundChoice(round, choice.value);
   const select = choice => {
     if (disabled || lock.current) return;
     lock.current = true;
     setSelected(choice.value);
     const supportUsed = spellingTransfer ? [showWord ? "word_model" : "partial_word_model"]
       : pictureNamesUsed.current ? ["picture_name_replay"] : [];
-    if (onCommit({ correct: String(choice.value) === String(round.answer), selected: choice.value, evidence: { supportLevel, ...(supportUsed.length ? { independent: false, supportUsed } : {}) } }) === false) {
+    if (onCommit({ correct: isCorrect(choice), selected: choice.value, evidence: { supportLevel, ...(supportUsed.length ? { independent: false, supportUsed } : {}) } }) === false) {
       lock.current = false; setSelected(null);
     }
   };
@@ -80,9 +82,9 @@ function ChoiceActivity({ round, disabled, onCommit, onHear, onReplayPart, onMed
       </div>}
     <div className={`cycle-play-choices${spelling ? " cycle-vowel-choices" : ""}`} role="group" aria-label={pictureChoice ? "Choose a picture" : round.variant === "wordListen" ? "Choose a word" : spelling ? (round.variant === "longVowelSpelling" ? "Choose a vowel spelling" : "Choose a spelling") : "Choose a letter"}>
       {round.choices.map(choice => <div className="cycle-choice-wrap" key={choice.id || choice.value}>
-        <ActivityButton type="button" className={`cycle-answer wa-choice ${pictureChoice ? "cycle-answer--picture" : round.variant === "wordListen" ? "cycle-answer--word" : "cycle-answer--letter"}${supportLevel >= 2 && String(choice.value) === String(round.answer) ? " cycle-answer--hint" : ""}`} aria-label={choice.label || String(choice.value)} aria-pressed={selected === choice.value} disabled={disabled || selected !== null} onClick={() => select(choice)}>
+        <ActivityButton type="button" className={`cycle-answer wa-choice ${pictureChoice ? "cycle-answer--picture" : round.variant === "wordListen" ? "cycle-answer--word" : "cycle-answer--letter"}${supportLevel >= 2 && isCorrect(choice) ? " cycle-answer--hint" : ""}`} aria-label={choice.label || String(choice.value)} aria-pressed={selected === choice.value} disabled={disabled || selected !== null} onClick={() => select(choice)}>
           {pictureChoice ? <Picture src={choice.image} word={choice.label} onFailure={onMediaFailure} /> : <span>{choice.label || choice.value}</span>}
-          <span className="cycle-choice-marker" aria-hidden="true">{selected === choice.value && <CycleIcon name={String(choice.value) === String(round.answer) ? "tick" : "retry"} />}</span>
+          <span className="cycle-choice-marker" aria-hidden="true">{selected === choice.value && <CycleIcon name={isCorrect(choice) ? "tick" : "retry"} />}</span>
         </ActivityButton>
         {pictureChoice && <HearPicture choice={choice} disabled={disabled} onHear={(...args) => { if (round.variant === 'wordMeaning') pictureNamesUsed.current = true; onHear?.(...args); }} />}
       </div>)}

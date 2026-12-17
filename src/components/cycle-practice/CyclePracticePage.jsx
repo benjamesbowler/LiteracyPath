@@ -19,6 +19,7 @@ import { companionPortraitPath } from '../../data/companionArtwork.js';
 
 import "../../styles/cycle-practice.css";
 
+import { firstSoundResponseRound } from "../../data/cycleSoundWords.js";
 import { cycleActivityRevision, cycleCheckRevision, CYCLE_PRACTICE_MINIMUM_SECONDS, CYCLE_PRACTICE_VERSION, CYCLE_PRACTICE_POLICY_VERSION, cycleQuestionRecord, summarizeCycleRecords, requiresCycleAudio } from "../../policy/cyclePracticePolicy.js";
 import { LearningTeachingCard } from "../learning/LearningTeachingCard.jsx";
 import { createLearningResponseEpisode, commitLearningResponse, advanceLearningResponseReceipt, recordLearningGuidedAction, recordLearningGuidedStep, startLearningWithModel, selectFreshLearningTransfer, learningStimulusSignature, learningGuidedModelIsPlaced, learningResponseCompletionEvent } from "../../utils/learningResponseState.js";
@@ -417,7 +418,7 @@ function CyclePracticeSession({
     commitGuard.current = true;
     activity();
     const current = stateRef.current;
-    const responseRound = objectLearningQuestion(currentRound, currentObject);
+    const responseRound = firstSoundResponseRound(objectLearningQuestion(currentRound, currentObject), outcome);
     const record = cycleQuestionRecord(responseRound, { ...outcome, evidence: {
       ...outcome.evidence,
       ...(mode === "assessment" && current.checkSample ? { practiceComparison: checkPracticeComparison(responseRound, current.checkSample) } : {}),

@@ -3,16 +3,17 @@ import { longVowelCycle } from "../data/longVowelCycles.js";
 import { cycleSpellingExtension, hasRevisedCycleSpellingExtension } from "../data/cycleSpellingExtensions.js";
 
 export const CYCLE_ACTIVITY_REVISION = "cycle-play-familiar-words-2026-10-28";
-export const CYCLE_CHECK_REVISION = 2;
 export const CYCLE_16_ALL_CHECK_REVISION = 3;
 export const CYCLE_SPELLING_SCOPE_CHECK_REVISION = 4;
+export const CYCLE_FIRST_SOUND_CHECK_REVISION = 5;
+export const CYCLE_CHECK_REVISION = CYCLE_FIRST_SOUND_CHECK_REVISION;
 
 function usesRevisedSpellingScope(cycleNumber) {
   return Boolean(longVowelCycle(cycleNumber) || hasRevisedCycleSpellingExtension(cycleNumber));
 }
 
-export function defaultCycleCheckRevision(cycleNumber) {
-  return usesRevisedSpellingScope(cycleNumber) ? CYCLE_SPELLING_SCOPE_CHECK_REVISION : CYCLE_CHECK_REVISION;
+export function defaultCycleCheckRevision() {
+  return CYCLE_CHECK_REVISION;
 }
 
 export function cycleCheckRevision(state, cycleNumber) {

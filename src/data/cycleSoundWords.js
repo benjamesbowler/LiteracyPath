@@ -70,7 +70,38 @@ const FINAL_SOUND_OVERRIDES = Object.freeze({
   cake: 'k', snake: 'k', envelope: 'p', engine: 'n', vine: 'n', gate: 't', kite: 't', thumb: 'm', glove: 'v',
   six: 'x', fox: 'x', box: 'x', wax: 'x', ax: 'x',
 });
+// These pictures are taught as endings only. Their first sounds still count
+// when judging an answer, without adding targets to existing sorting decks.
+const ADDITIONAL_FIRST_SOUNDS = Object.freeze({
+  box: 'b', bank: 'b', bang: 'b', cliff: 'k', dress: 'd', fall: 'f', fizz: 'f',
+  gong: 'g', grass: 'g', glass: 'g', hall: 'h', hill: 'h', long: 'l', moss: 'm',
+  puff: 'p', rang: 'r', rung: 'r', six: 's', sink: 's', spring: 's', string: 's',
+  song: 's', wax: 'w', wall: 'w', wing: 'w',
+});
+
 export function cycleSoundMatches(word, grapheme, position = cycleSoundPosition(grapheme)) {
+  return cycleSoundExampleMatches(word, grapheme, position)
+    || (position === 'first' && Object.hasOwn(ADDITIONAL_FIRST_SOUNDS, word)
+      && cycleSoundsEquivalent(ADDITIONAL_FIRST_SOUNDS[word], grapheme));
+}
+
+// A saved question can still offer two valid pictures. Only a first-sound
+// prompt accepts this alternative, never a request for a particular word.
+export function isValidFirstSoundChoice(round, value) {
+  return round.construct === 'initial_sound_picture_identification'
+    && round.choices?.some(choice => choice.value === value)
+    && cycleSoundMatches(value, round.targetGrapheme, 'first');
+}
+
+// Keep the original item ID and target. The receipt and spoken feedback
+// should reflect the picture actually chosen on a retained question.
+export function firstSoundResponseRound(round, outcome) {
+  if (!outcome.correct || outcome.selected === round.answer || !isValidFirstSoundChoice(round, outcome.selected)) return round;
+  const chosen = round.choices.find(choice => choice.value === outcome.selected);
+  return { ...round, answer: chosen.value, audio: chosen.audio };
+}
+
+export function cycleSoundExampleMatches(word, grapheme, position = cycleSoundPosition(grapheme)) {
   if (position === 'first') {
     // /kw/ begins with /k/. A queen or quilt cannot be marked wrong when
     // the child is finding the first /k/ sound (spelled c or k).
