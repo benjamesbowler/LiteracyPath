@@ -1,20 +1,17 @@
 import { useEffect, useRef } from "react";
 
-const FOCUSABLE_SELECTOR = [
-  "button:not([disabled])",
-  "input:not([disabled])",
-  "select:not([disabled])",
-  "textarea:not([disabled])",
-  "a[href]",
-  "[tabindex]:not([tabindex='-1'])"
-].join(",");
+const TAB_STOP_SELECTOR = "button, input, select, textarea, a[href], summary, [tabindex]";
 
-function focusableElements(dialog) {
-  return [...dialog.querySelectorAll(FOCUSABLE_SELECTOR)]
-    .filter(element =>
-      !element.hasAttribute("hidden")
-      && element.getAttribute("aria-hidden") !== "true"
-    );
+function tabStops(dialog) {
+  // Arrow-key grids expose one tab stop. Check tabIndex before measuring layout
+  // so that moving through a long book list only measures the active button.
+  return [...dialog.querySelectorAll(TAB_STOP_SELECTOR)].filter(element =>
+    element.tabIndex >= 0
+    && !element.matches(":disabled")
+    && !element.closest("[hidden], [inert], [aria-hidden='true']")
+    && element.getClientRects().length > 0
+    && getComputedStyle(element).visibility === "visible"
+  );
 }
 
 export function TeacherDialog({
@@ -43,9 +40,9 @@ export function TeacherDialog({
     const dialog = dialogRef.current;
     if (!dialog) return undefined;
 
-    const preferred = dialog.querySelector("[data-autofocus]");
-    const first = focusableElements(dialog)[0];
-    (preferred || first || dialog).focus();
+    const initialStops = tabStops(dialog);
+    const preferred = initialStops.find(element => element.hasAttribute("data-autofocus"));
+    (preferred || initialStops[0] || dialog).focus();
 
     function handleKeyDown(event) {
       if (event.key === "Escape" && closeOnEscape && onCloseRef.current) {
@@ -54,7 +51,7 @@ export function TeacherDialog({
         return;
       }
       if (event.key !== "Tab" || !trapFocus) return;
-      const candidates = focusableElements(dialog);
+      const candidates = tabStops(dialog);
       if (!candidates.length) {
         event.preventDefault();
         dialog.focus();

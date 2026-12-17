@@ -187,10 +187,10 @@ test("revising long A preserves Cycle 16 checks already in progress and scopes t
   assert.equal(replacement.clock, clock);
   assert.equal(replacement.earnedCount, 7);
   assert.equal(replacement.paused, true);
-  assert.equal(cycleCheckRevision(replacement, 16), 4);
+  assert.equal(cycleCheckRevision(replacement, 16), 5);
   assert.equal(cycleCheckRevision({ ...replacement, mode: "assessment", checkRevision: 3 }, 16), 3);
-  assert.equal(cycleCheckRevision(replacement, 17), 4);
-  assert.equal(cycleCheckRevision(replacement, 22), 2);
+  assert.equal(cycleCheckRevision(replacement, 17), 5);
+  assert.equal(cycleCheckRevision(replacement, 22), 5);
   const pendingAttempt = { attemptId: "frozen-before-all" };
   assert.equal(restoreCyclePracticeSession({ ...earlierCheck, pendingAttempt }, freshSession(), revision).pendingAttempt, pendingAttempt);
 });

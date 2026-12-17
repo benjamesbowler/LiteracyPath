@@ -10,8 +10,8 @@ import { getApprovedPhonemeAudioPath } from '../../data/approvedPhonemeAudio.js'
 import { longVowelCycle, longVowelSpellingAppearsInWord, previousLongVowelCycle } from '../../data/longVowelCycles.js';
 import { cycleSpellingExtension, previousCycleSpellingExtension } from '../../data/cycleSpellingExtensions.js';
 import { supplementalSpellingFoils, supplementalSpellingLabel } from './cycleSpellingActivity.js';
-import { CYCLE_SPELLING_SCOPE_CHECK_REVISION, CYCLE_16_ALL_CHECK_REVISION, CYCLE_PRACTICE_MINIMUM_SECONDS, defaultCycleCheckRevision } from '../../policy/cyclePracticePolicy.js';
-import { CYCLE_SOUND_WORDS, cycleSoundsEquivalent, cycleSoundPosition, cycleSoundMatches, isCyclePictureWordEligible } from '../../data/cycleSoundWords.js';
+import { CYCLE_FIRST_SOUND_CHECK_REVISION, CYCLE_SPELLING_SCOPE_CHECK_REVISION, CYCLE_16_ALL_CHECK_REVISION, CYCLE_PRACTICE_MINIMUM_SECONDS, defaultCycleCheckRevision } from '../../policy/cyclePracticePolicy.js';
+import { CYCLE_SOUND_WORDS, cycleSoundsEquivalent, cycleSoundPosition, cycleSoundMatches, cycleSoundExampleMatches, isCyclePictureWordEligible } from '../../data/cycleSoundWords.js';
 export { CYCLE_SOUND_WORDS, cycleSoundsEquivalent, cycleSoundPosition, cycleSoundMatches } from '../../data/cycleSoundWords.js';
 import { cycleCardGraphemes, taughtCycleGraphemes, taughtCycleHighFrequencyWords, selectPracticePass, wordContrast, CYCLE_FINAL_SOUND_WORDS } from '../../utils/cyclePracticeVariation.js';
 import { isKnownBadAudioPath } from '../../data/knownBadWordAudio.js';
@@ -298,24 +298,33 @@ export function buildCyclePracticePools(cycle, seed, check = false, checkRevisio
     for (const word of coverage[grapheme] || []) {
       const common = { targetGrapheme: grapheme, soundAudio, soundPosition: position };
       const endingPart = ENDING_PARTS.has(grapheme);
-      const distractors = shuffled(picturePool.filter(w => !cycleSoundMatches(w, grapheme)), `${seed}:pictures:${word}`).slice(0, 2);
+      // Keep the seeded order stable. Skip a second correct picture only
+      // after shuffling, and retain the exact options of a started Check.
+      const candidates = shuffled(picturePool.filter(w => !cycleSoundExampleMatches(w, grapheme)), `${seed}:pictures:${word}`);
+      const screenFirstSound = position === 'first' && (!check || checkRevision >= CYCLE_FIRST_SOUND_CHECK_REVISION);
+      const distractors = [];
+      for (const candidate of candidates) {
+        if (screenFirstSound && cycleSoundMatches(candidate, grapheme, position)) continue;
+        distractors.push(candidate);
+        if (distractors.length === 2) break;
+      }
       if (distractors.length === 2) pools.pictureSound.push(roundBase(cycle, 'pictureSound', word, { ...common, instructionKey: endingPart ? 'endingPart' : position === 'ending' ? 'endingSound' : 'firstSound', choices: [word, ...distractors].map(picture), answer: word, construct: endingPart ? 'ending_pattern_picture_identification' : position === 'ending' ? 'ending_sound_picture_identification' : 'initial_sound_picture_identification' }));
       const choices = soundChoices(grapheme, taught, `${seed}:letters:${word}`);
       if (choices.length > 1) {
         pools.letterMatch.push(roundBase(cycle, 'letterMatch', word, { ...common, instructionKey: endingPart ? 'letterEndingPart' : position === 'ending' ? 'endingLetterSound' : 'letterSound', choices, answer: grapheme, construct: endingPart ? 'grapheme_pattern_matching' : 'grapheme_phoneme_matching' }));
         const binCandidates = taught.filter(g => g === grapheme || (
-          !cycleSoundMatches(word, g, position)
+          !cycleSoundExampleMatches(word, g, position)
           && (position !== 'first' || cycleSoundPosition(g) === 'first')
-          && picturePool.some(w => cycleSoundMatches(w, g, position) && !cycleSoundMatches(w, grapheme, position))
+          && picturePool.some(w => cycleSoundExampleMatches(w, g, position) && !cycleSoundExampleMatches(w, grapheme, position))
         ));
         const binOptions = soundChoices(grapheme, binCandidates, `${cycle.id}:bins:${word}`, check ? 2 : binCandidates.length);
         for (const alternate of binOptions.slice(1)) {
           const other = alternate.value, bins = [binOptions[0], alternate];
-          const sameWords = shuffled(picturePool.filter(w => w !== word && cycleSoundMatches(w, grapheme, position) && !cycleSoundMatches(w, other, position)), `${cycle.id}:same:${word}`);
-          const contrastWords = shuffled(picturePool.filter(w => cycleSoundMatches(w, other, position) && !cycleSoundMatches(w, grapheme, position)), `${cycle.id}:contrast:${word}`);
+          const sameWords = shuffled(picturePool.filter(w => w !== word && cycleSoundExampleMatches(w, grapheme, position) && !cycleSoundExampleMatches(w, other, position)), `${cycle.id}:same:${word}`);
+          const contrastWords = shuffled(picturePool.filter(w => cycleSoundExampleMatches(w, other, position) && !cycleSoundExampleMatches(w, grapheme, position)), `${cycle.id}:contrast:${word}`);
           const sortedWords = sameWords.length ? [word, sameWords[0], contrastWords[0]] : [word, ...contrastWords.slice(0, 2)];
           if (sortedWords.length !== 3 || sortedWords.some(w => !w)) continue;
-          const objects = sortedWords.map(w => ({ word: w, image: picture(w).image, audio: cycleWordAudio(w), answer: cycleSoundMatches(w, grapheme, position) ? grapheme : other }));
+          const objects = sortedWords.map(w => ({ word: w, image: picture(w).image, audio: cycleWordAudio(w), answer: cycleSoundExampleMatches(w, grapheme, position) ? grapheme : other }));
           const candidate = roundBase(cycle, 'soundSort', word, { ...common, instructionKey: endingPart ? 'sortEndingPart' : position === 'ending' ? 'sortEndingSound' : 'sortFirstSound', choices: bins, objects, answer: grapheme, construct: endingPart ? 'ending_pattern_classification' : position === 'ending' ? 'ending_sound_classification' : 'initial_sound_classification' });
           const key = cyclePracticeSemanticKey(candidate);
           // A scarce ending such as ung still needs its own learning turn.

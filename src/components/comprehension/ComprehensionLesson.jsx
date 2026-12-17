@@ -98,6 +98,19 @@ export default function ComprehensionLesson({passage:p,invitation,discussion,mod
  const supportText=`${p.cycleNumber?'Learning words':'Pattern words'}: ${(learningWords||getPassagePhonicsWords(p)).join(', ')}. Support words: ${p.supportWords.join(', ')||'No additional words'}. Word help: ${p.wordHelp.map(([word,meaning])=>`${word}: ${meaning}`).join('. ')}. Read new words together first. You can listen to the story for help.`;
  function questionMove(index){setClue(false);setStatusOpen(false);onNext(index);}
  function toggleSupport(panel){setSupport(support===panel?null:panel);setStatusOpen(false);}
+ let answerAction = null;
+ if (mode !== 'student') {
+  answerAction = <button className="rc-primary" onClick={() => { onReveal(); setClue(!reveal); }}>
+   {reveal ? 'Hide answer' : 'Reveal answer'}
+  </button>;
+ } else if (!hasFeedback) {
+  answerAction = <button className="rc-primary" disabled={!selection} onClick={() => { onCheck(); setClue(true); }}>
+   Check answer
+  </button>;
+ } else if (compact) {
+  // The clue occupies the question panel here. On wider screens it stays beside the choices.
+  answerAction = <button onClick={() => setClue(true)}>{response?.correct ? 'Read story clue' : 'Story clue'}</button>;
+ }
  const nav=<div className="rc-lesson-question-nav">{mode!=='student' && p.discussion && !questionIndex
   ? <button aria-label="Talk before answering" onClick={onFinish}>Talk</button>
   : <button className="rc-previous" disabled={!questionIndex} onClick={()=>questionMove(questionIndex-1)}>Previous</button>}{questionIndex<p.questions.length-1?<button className={mode==='student'&&response?.correct?'rc-primary':undefined} disabled={mode==='student'&&!response?.correct} onClick={()=>questionMove(questionIndex+1)}>Next</button>:mode==='student'?<button className={practice.completed?'rc-primary':undefined} disabled={!practice.completed} onClick={onFinish}>Finish</button>:p.discussion&&<button aria-label="Talk about the story" onClick={onFinish}>Talk</button>}</div>;
@@ -114,8 +127,8 @@ export default function ComprehensionLesson({passage:p,invitation,discussion,mod
       <div className="rc-lesson-question-title"><p>Question {questionIndex+1} of {p.questions.length}</p><h2 tabIndex={-1} data-lesson-question-title="">{q.prompt}</h2></div>
       {showingClue?<div className="rc-lesson-clue"><h3 tabIndex={-1} data-clue-title="">Story clue</h3><PagedText text={feedback} kind="story clue"/><button className={mode==='student'&&!response?.correct?'rc-primary':undefined} onClick={()=>setClue(false)}>Back to choices</button></div>:<>
        <div className="rc-options rc-lesson-options" role="group" aria-label="Answer choices">{q.options.map((option,index)=><button key={option} aria-label={option} aria-pressed={(selection||(mode==='student'?currentPracticeChoice(q,response?.last):''))===option} disabled={mode==='student'&&Boolean(response?.correct)} data-correct={mode!=='student'&&reveal&&option===q.answer?true:undefined} onClick={()=>onSelect(option)}><span className="rc-option-letter" aria-hidden="true">{'ABCD'[index]}</span><span>{option}</span></button>)}</div>
-       <div className="rc-lesson-check">{mode==='student'?response?.correct?<button onClick={()=>setClue(true)}>Read story clue</button>:<button className="rc-primary" disabled={!selection||checked} onClick={()=>{onCheck();setClue(true);}}>Check answer</button>:<button className="rc-primary" onClick={()=>{onReveal();setClue(!reveal);}}>{reveal?'Hide answer':'Reveal answer'}</button>}{hasFeedback&&mode==='student'&&!response?.correct&&<button onClick={()=>setClue(true)}>Story clue</button>}</div>
-       {hasFeedback&&<div className="rc-lesson-inline-feedback" role="status">{compact?feedback:<PagedText text={feedback} kind="answer feedback"/>}</div>}
+       {answerAction && <div className="rc-lesson-check">{answerAction}</div>}
+       {hasFeedback && !compact && <div className="rc-lesson-inline-feedback" role="status"><PagedText text={feedback} kind="answer feedback"/></div>}
       </>}
       {nav}
      </>}

@@ -181,6 +181,12 @@ separates scored items using words from practice from another word with
 the same mapping. The comparison comes from the client practice manifest.
 Missing media and supported answers stay outside both score counts.
 
+Cycle Check revision 5 excludes pictures with the same initial sound from
+wrong answers, including words taught for their endings. This preserves
+the order of existing sorting decks. A saved earlier check keeps its choices.
+If two pictures start with the requested sound, either is accepted and the
+feedback names the chosen picture. Completed responses stay unchanged.
+
 The last response is frozen before saving; retrying a failed save resends that
 same attempt. A saved result is announced only after the corresponding save
 succeeds. Children see a brief completion celebration; teachers retain the
