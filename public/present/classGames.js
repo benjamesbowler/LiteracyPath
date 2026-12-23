@@ -46,6 +46,11 @@
       text('[data-' + kind + '-progress]', 'Round ' + (run.index + 1) + ' of ' + cards.length + ' · ' + label);
       text('[data-' + kind + '-next]', run.index === cards.length - 1 ? 'Play again' : kind === 'scramble' ? 'Next sentence' : 'Next round');
     }
+    // The recording itself and the presence of its button can both give away the answer.
+    function detectiveAudio(src) {
+      run.hearSrc = src || '';
+      hidden('[data-detective-hear]', !run.hearSrc);
+    }
     function detectiveRound() {
       var card = run.cards[run.index];
       if (!card) return;
@@ -58,7 +63,7 @@
       all('[data-detective-answer]').forEach(function (node) { node.setAttribute('aria-pressed', 'false'); root.setPresentOutcome(node); });
       disabled('[data-detective-answer]', false);
       disabled('[data-detective-repair],[data-detective-next]', true);
-      hidden('[data-detective-hear]', !card.audioPath);
+      detectiveAudio('');
     }
     function missingRound() {
       if (run.rounds.length) {
@@ -208,6 +213,8 @@
           run.answered = true;
           all('[data-detective-answer]').forEach(function (node) { node.setAttribute('aria-pressed', String(node === answer)); root.setPresentOutcome(node); });
           var agrees = (answer.dataset.detectiveAnswer === 'yes') === card.matches;
+          if (run.hearSrc && !agrees) stopAudio();
+          detectiveAudio(agrees && card.matches ? card.audioPath : '');
           root.setPresentOutcome(answer, agrees ? 'correct' : 'incorrect');
           feedback('[data-detective-feedback]', agrees ? (card.matches ? 'The sentence is true for this picture. Read it together.' : 'The sentence is false for this picture. Talk about how to repair it.') : 'Look again at the picture and each word. Talk about your choice.', agrees ? 'correct' : 'incorrect');
           disabled('[data-detective-repair],[data-detective-next]', false); return true;
@@ -215,7 +222,7 @@
         if (hit('[data-detective-repair]')) {
           if (!run.answered) return true;
           stopAudio(); run.repaired = true; text('[data-detective-sentence]', card.correctSentence);
-          hidden('[data-detective-hear]', !card.correctAudioPath);
+          detectiveAudio(card.correctAudioPath);
           // The model now differs from the draft that was judged.
           disabled('[data-detective-answer]', true);
           all('[data-detective-answer]').forEach(function (node) { node.setAttribute('aria-pressed', 'false'); root.setPresentOutcome(node); });
@@ -228,7 +235,7 @@
           }
           return true;
         }
-        if (hit('[data-detective-hear]')) { var src = run.repaired ? card.correctAudioPath : card.audioPath; if (src) playAudio(src); return true; }
+        if (hit('[data-detective-hear]')) { if (run.hearSrc) playAudio(run.hearSrc); return true; }
       }
       if (run.type === 'missing') {
         if (hit('[data-missing-hide]')) {

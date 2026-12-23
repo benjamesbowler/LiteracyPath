@@ -22,6 +22,10 @@ before accepting a response. A short meaning clue stands in for missing art and
 serves as alternative text. The target spelling stays hidden until success,
 with partial spelling help after two mistakes. Saved rounds retain their targets.
 Pop the Word and Word Rescue avoid spoken choices with the same pronunciation.
+Pop the Word prints proper names, languages, nationalities, I and I'll with
+their capitals while retaining the original recording and progress keys.
+Fresh Medium and Hard boards pair capitalised choices even when both are
+distractors. A saved board keeps its original choices and order.
 
 Every game keeps native named response buttons of at least 56 CSS pixels, one
 visible current task, specific wrong-answer coaching, automatic feedback and

@@ -1,7 +1,36 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { hasSpokenFoil, hfwOptions, memoryBoards, sentencePractice, sentenceTiles, sightWordPool } from '../../src/utils/recognitionPractice.js';
+import { hasSpokenFoil, hfwOptions, memoryBoards, popWordLabel, popWordOptions, sentencePractice, sentenceTiles, sightWordPool } from '../../src/utils/recognitionPractice.js';
+import { gameRandom } from '../../src/utils/gameReplay.js';
 import { SENTENCES, SIGHT_WORDS } from '../../src/data/learnGamesData.js';
+
+test('Pop prints names, languages and the pronoun I without changing the saved words', () => {
+  const labels = ['America', 'Indian', "I'll", 'English', 'Europe', 'Africa', 'French', 'England',
+    'Japanese', 'British', 'France', 'Greek', 'Washington', 'I', 'march', 'rose', 'may', "it's"];
+  for (const label of labels) {
+    assert.equal(popWordLabel(label.toLowerCase()), label);
+    assert.equal(popWordLabel(label), label);
+  }
+});
+
+for (const level of ['medium', 'hard']) {
+  test(`Pop keeps capitals in company for both targets and distractors in ${level}`, () => {
+    const pool = sightWordPool(level);
+    const capital = word => /^[A-Z]/.test(popWordLabel(word));
+    let capitalDistractors = 0;
+    for (const target of pool) {
+      const options = popWordOptions(target, pool, gameRandom(target));
+      assert.ok(options.includes(target) && options.every(word => pool.includes(word)));
+      assert.equal(options.length, 6);
+      assert.equal(new Set(options.map(popWordLabel)).size, 6);
+      assert.equal(hasSpokenFoil(target, options), false);
+      const count = options.filter(capital).length;
+      assert.notEqual(count, 1, target);
+      if (!capital(target) && count) capitalDistractors++;
+    }
+    assert.ok(capitalDistractors > 0, 'two capitals must not signal a capitalised target');
+  });
+}
 
 test('spoken hard word choices exclude both directions of ambiguous pairs', () => {
   const pool = sightWordPool('hard');

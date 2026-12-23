@@ -162,9 +162,10 @@ explains and repairs before the teacher advances. Participation is unscored.
   Neither the answer position nor every round's outcome is fixed. Everyone gives
   thumbs up for true or down for false before the teacher selects.
   A wrong choice is retained for discussion with red retry feedback; a correct choice has green confirmation. Read and compare explicitly reveals
-  the true sentence. False printed drafts never replay a correct
-  sentence recording; Hear is offered only for the exact visible true/repaired
-  sentence. Next round is deliberate; the final control becomes Play again and
+  the true sentence. Teachers read the initial draft aloud. Keep Hear hidden
+  before an answer and during a retry so the controls never reveal the answer.
+  Offer Hear after a correct True choice or Read and compare, using the exact
+  visible sentence recording. Next round is deliberate; the final control becomes Play again and
   resets the three-round set. From cycle two, every session includes an actual
   earlier practice sentence; the week includes last-week and rotating older
   retrieval. Review points to the source practice cycle, never a future lesson
