@@ -1630,7 +1630,7 @@ export function buildCyclePresentation(cycleId, { day = "", format = "core", dis
   <button id="startBtn" type="button" disabled>${ICON_PLAY}<span>Start presentation</span></button>
   <p id="start-shortcuts">Arrow keys change slides · R reveals · B pauses the screen · F toggles full screen</p>
 </div>
-<script src="${assetUrl("/present/audio.js")}"></script><script src="${assetUrl("/present/classGames.js")}"></script><script src="${deckScriptUrl}"></script>
+<script src="${assetUrl("/present/audio.js")}"></script><script src="${assetUrl("/present/classGames.js?v=2")}"></script><script src="${deckScriptUrl}"></script>
 </body></html>`;
   return { title, slideCount: slides.length, html, slideIndex, lessonPlan, manifest };
 }

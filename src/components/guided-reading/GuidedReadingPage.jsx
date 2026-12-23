@@ -1476,10 +1476,15 @@ export function GuidedReadingPage({
     if (nextIndex !== pageIndex) activeSessionHost?.onTurn?.(nextIndex);
   }
 
+  function cancelPageSwipe() {
+    touchStartRef.current = null;
+  }
+
   function handlePageTouchStart(event) {
-    const touch = event.touches?.[0];
-    if (!touch) return;
+    if (event.touches.length !== 1) return;
+    const touch = event.touches[0];
     touchStartRef.current = {
+      identifier: touch.identifier,
       x: touch.clientX,
       y: touch.clientY
     };
@@ -1487,9 +1492,10 @@ export function GuidedReadingPage({
 
   function handlePageTouchEnd(event) {
     const start = touchStartRef.current;
-    const touch = event.changedTouches?.[0];
-    touchStartRef.current = null;
-    if (!start || !touch) return;
+    cancelPageSwipe();
+    if (!start || event.touches.length || event.changedTouches.length !== 1) return;
+    const touch = event.changedTouches[0];
+    if (touch.identifier !== start.identifier) return;
 
     const deltaX = touch.clientX - start.x;
     const deltaY = touch.clientY - start.y;
@@ -2652,6 +2658,9 @@ export function GuidedReadingPage({
             isReaderFullscreen ? "fullscreen" : ""
           ].filter(Boolean).join(" ")}
           ref={guidedReaderShellRef}
+          // A second finger anywhere in the reader cancels the page swipe, even on the toolbar.
+          onTouchStartCapture={cancelPageSwipe}
+          onTouchCancel={cancelPageSwipe}
           aria-label={`${selectedBook.title} full-screen reader`}
           data-learning-lane="language_and_meaning"
           data-reading-purpose={selectedReadingPurpose?.id || "supported"}

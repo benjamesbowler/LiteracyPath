@@ -4,7 +4,7 @@ import { ParadeEncore } from "./ValleyEncore.jsx";
 import { ArcadePracticeGame } from "./ArcadePracticeGame.jsx";
 import { CAST } from "../../../../features/soundSeekers/v3/content/cast.js";
 import { gameRandom } from "../../../../utils/gameReplay.js";
-import { hasSpokenFoil, hfwOptions } from "../../../../utils/recognitionPractice.js";
+import { hasSpokenFoil, popWordLabel, popWordOptions } from "../../../../utils/recognitionPractice.js";
 import { hasRecordedSpeech, speakWord } from "../../../../utils/learnGamesAudio.js";
 import { selectFreshLearningTransfer } from "../../../../utils/learningResponseState.js";
 import { playPopSound } from "../../../../utils/audio/gameSfx.js";
@@ -17,16 +17,25 @@ import "./phonics-recognition-overhaul.css";
 
 const wordForm = word => word === "i" ? "I" : word;
 
+function presentPopQuestion(question) {
+  return {
+    ...question,
+    display: popWordLabel(question.word),
+    answerOptions: question.answerOptions.map(option => ({ ...option, label: popWordLabel(option.id) }))
+  };
+}
+
 export function FestivalWordStage({ scene, state, round, setRound, correct, miss,
   finish, isSoundEnabled, totalRounds, schedule, recordFirstResponse, paused, resume, onSnapshot, onAcceptStage, discovered = [], modelFirst = false }) {
   const { begin: holdResult, waitFor: ownReplay } = useLearningResult(paused);
   const target = wordForm(state.words[round]);
+  const targetLabel = popWordLabel(target);
   const pool = useMemo(() => [...new Set(state.pool.map(wordForm))], [state.pool]);
   const seed = `${state.sessionSeed}:${state.rerollKey}:${round}:${target}`;
   const options = useMemo(() => {
     const saved = resume?.options?.map(wordForm);
     if (saved?.includes(target) && new Set(saved).size === saved.length) return saved;
-    return hfwOptions(target, pool, gameRandom(seed));
+    return popWordOptions(target, pool, gameRandom(seed));
   }, [target, pool, seed, resume]);
   // correct counts accepted curriculum slots, including modeled closures. At
   // zero-based slot r it is r before acceptance and r + 1 after acceptance.
@@ -66,7 +75,7 @@ export function FestivalWordStage({ scene, state, round, setRound, correct, miss
     const planned = new Set(state.words.map(wordForm));
     const candidates = pool.filter(word => !planned.has(word))
       .sort((a, b) => Number(options.includes(b)) - Number(options.includes(a)))
-      .map(word => questionFor(word, `pop:transfer:${word}`, hfwOptions(word, pool, gameRandom(`${seed}:transfer:${word}`))));
+      .map(word => questionFor(word, `pop:transfer:${word}`, popWordOptions(word, pool, gameRandom(`${seed}:transfer:${word}`))));
     return { question, transfer: selectFreshLearningTransfer(question, candidates) };
   }, [target, round, options, seed, pool, state.words, isSoundEnabled]);
   const snapshot = extra => ({ options, still, popped, wrong, attempts: attempts.current, recovery, learningEpisode,
@@ -122,7 +131,7 @@ export function FestivalWordStage({ scene, state, round, setRound, correct, miss
   const float = ["Boat", "Train", "Crown"][scene.helper];
   return <section className={`pr-game pr-pop pp-play${recovery ? " is-learning" : ""}${paused || still || keyboardFocus ? " pr-paused" : ""}`} data-engine-paused={Boolean(paused)} data-phonics-mode="target" aria-label="Pop the Word balloon festival">
     <header className="pr-objective">
-      <div><strong>{recovery ? freshTurn ? "Try a new word" : "Learn with Chompy" : spokenCueAvailable ? "Pop the word you hear" : <>Match <b>{target}</b></>}</strong><span>{recovery ? freshTurn ? "Listen or read, then choose." : lessonPhase === "finish_teaching" ? "Match this word to finish together." : "Match the example, then try a fresh word." : "Tap a balloon to help Chompy’s festival."}</span></div>
+      <div><strong>{recovery ? freshTurn ? "Try a new word" : "Learn with Chompy" : spokenCueAvailable ? "Pop the word you hear" : <>Match <b>{targetLabel}</b></>}</strong><span>{recovery ? freshTurn ? "Listen or read, then choose." : lessonPhase === "finish_teaching" ? "Match this word to finish together." : "Match the example, then try a fresh word." : "Tap a balloon to help Chompy’s festival."}</span></div>
       <span className="pr-count">{correct}/{totalRounds}<small>balloons</small></span>
       {!recovery && <><button type="button" className="pr-replay" disabled={!canHear || paused} aria-label="Hear target" onClick={() => ownReplay(replay())}>♪<small>Hear</small></button>
         <button type="button" className="pr-float-choice" aria-label={`Change float, now ${float}`} disabled={paused || popped} onClick={() => scene.setHelper((scene.helper + 1) % 3)}>{float} ↻</button>
@@ -136,7 +145,7 @@ export function FestivalWordStage({ scene, state, round, setRound, correct, miss
         <LearningPracticeTask id={recovery.id || recovery.task?.episode.id || lesson.question.id} instrument="recognition_target" question={lesson.question} expected={target}
           transfer={lesson.transfer ? { question: lesson.transfer, expected: lesson.transfer.word } : null} checkpoint={recovery.task}
           modelFirst={recovery.modelFirst} initialResponse={recovery.modelFirst ? null : { selected: recovery.selected, correct: false }} supportUsed={["word_contrast"]}
-          paused={paused} explanation={task => `Look at ${task.word}. Read all its letters and match the whole word.`}
+          paused={paused} presentQuestion={presentPopQuestion} explanation={task => `Look at ${task.display}. Read all its letters and match the whole word.`}
           onReplay={async task => {
             if (task.word !== lessonWord) return "unavailable";
             const delivery = await replayLesson();
@@ -166,9 +175,9 @@ export function FestivalWordStage({ scene, state, round, setRound, correct, miss
         {options.map((word, index) => <button type="button" key={word} data-word={word}
           className={`pp-word-balloon pr-word-balloon pr-balloon-${index}${popped && word === target ? " is-popped" : ""}${wrong === word ? " is-wrong" : ""}`}
           disabled={paused || popped || acceptingNative} onFocus={() => setKeyboardFocus(true)} onBlur={() => setKeyboardFocus(false)}
-          onClick={() => pop(word)} aria-label={`Pop ${word}`}>
+          onClick={() => pop(word)} aria-label={`Pop ${popWordLabel(word)}`}>
           <span className="pr-balloon-shine" aria-hidden="true" />
-          <strong>{word}</strong><span className="pr-balloon-knot" aria-hidden="true" />
+          <strong>{popWordLabel(word)}</strong><span className="pr-balloon-knot" aria-hidden="true" />
           {popped && word === target && <span className="pr-pop-check" aria-hidden="true">✓</span>}
         </button>)}
       </div>}
@@ -178,14 +187,14 @@ export function FestivalWordStage({ scene, state, round, setRound, correct, miss
       </div>}
       <div className={`pr-chompy${popped ? " is-cheering" : ""}`} aria-hidden="true"><img src={CAST.chompy.heroSprite} alt="" onError={event => { event.currentTarget.hidden = true; }} /><span /></div>
       <div className="pr-festival-stall" aria-label="Your festival word tickets">
-        {discovered.length ? discovered.slice(-5).map(item => <span key={item.id}>{item.sentence}<i aria-hidden="true">✓</i></span>)
+        {discovered.length ? discovered.slice(-5).map(item => <span key={item.id}>{popWordLabel(item.sentence)}<i aria-hidden="true">✓</i></span>)
           : <strong>Read a word. Win a word ticket!</strong>}
       </div>
     </div>
     <p className="pr-feedback" role="status">{recovery ? freshTurn ? lessonPhase === "receipt" ? "Your new choice is kept." : "Read the new word and choose its matching answer." : lessonPhase === "finish_teaching" ? "Let's finish this word together." : recovery.modelFirst ? "Learn the word together, then try a new one." : "Your first choice is kept. Learn the word together, then try a new one."
       : acceptingNative ? "Your choice is kept. Save it to carry on."
-        : popped ? `${target}! That is the word. Chompy’s festival is growing.`
-        : spokenCueAvailable ? "Listen, read the words, then pop the matching balloon." : `Find the balloon that says ${target}.`}</p>
+        : popped ? `${targetLabel}! That is the word. Chompy’s festival is growing.`
+        : spokenCueAvailable ? "Listen, read the words, then pop the matching balloon." : `Find the balloon that says ${targetLabel}.`}</p>
   </section>;
 }
 

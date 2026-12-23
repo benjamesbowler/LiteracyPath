@@ -55,7 +55,7 @@ export function hasSpokenFoil(target, options) {
   return options.some(word => word.toLowerCase() !== normalized && ambiguous.has(word.toLowerCase()));
 }
 
-export function hfwOptions(target, pool, random = Math.random, foilCount = 5) {
+function rankedWordFoils(target, pool, random) {
   const normalized = target.toLowerCase();
   const ambiguous = sameSpokenWords(normalized);
   const neighbours = new Set(WORD_NEIGHBOURS.filter(group => group.includes(normalized)).flat());
@@ -65,7 +65,35 @@ export function hfwOptions(target, pool, random = Math.random, foilCount = 5) {
     const rank = word => neighbours.has(word.toLowerCase()) ? 0 : word[0] === target[0] ? 1 : Math.abs(word.length - target.length) <= 1 ? 2 : 3;
     return rank(a) - rank(b);
   });
-  return shuffled([target, ...candidates.slice(0, foilCount)], random);
+  return candidates;
+}
+
+export function hfwOptions(target, pool, random = Math.random, foilCount = 5) {
+  return shuffled([target, ...rankedWordFoils(target, pool, random).slice(0, foilCount)], random);
+}
+
+// These standalone spellings have capital initials. Audio, scoring and
+// checkpoints still use the original curriculum keys.
+const POP_CAPITALS = new Map([
+  'I', "I'll", 'America', 'Indian', 'English', 'Europe', 'Africa', 'French',
+  'England', 'Japanese', 'British', 'France', 'Greek', 'Washington'
+].map(label => [label.toLowerCase(), label]));
+
+export function popWordLabel(word) {
+  return POP_CAPITALS.get(word.toLowerCase()) ?? word;
+}
+
+export function popWordOptions(target, pool, random = Math.random) {
+  const candidates = rankedWordFoils(target, pool, random);
+  const foils = candidates.slice(0, 5);
+  const capital = word => POP_CAPITALS.has(word.toLowerCase());
+  // Pair capitals even when they are distractors. Keep the strongest contrasts
+  // and never reach outside the tier (Easy has only the pronoun I).
+  if ([target, ...foils].filter(capital).length === 1) {
+    const partner = candidates.find(word => capital(word) && !foils.includes(word));
+    if (partner) foils[foils.findLastIndex(word => !capital(word))] = partner;
+  }
+  return shuffled([target, ...foils], random);
 }
 
 const COLLECTION_OBJECTS = ["cat", "bat", "fan", "hat", "tree", "flag", "frog", "lamp", "fish", "train"];

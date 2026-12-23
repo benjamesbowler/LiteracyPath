@@ -37,6 +37,58 @@ async function moveAudioToSentence(page, timing, sentenceIndex) {
   }, (start + end) / 2);
 }
 
+test("reader swipes ignore extra fingers and cancelled touches without losing narration or the bookmark", async ({ page }, info) => {
+  const reader = await openReader(page, "small-steps-02");
+  const progress = reader.getByRole("status", { name: "Reading progress" });
+  const spread = number => reader.locator(`.guided-page-layout[data-page-number="${number}"]`);
+  const bookmark = () => page.evaluate(() => window.__guidedReadingPreviewRecords["small-steps-02"]?.lastPageIndex);
+  for (const number of [2, 3, 4]) {
+    await reader.getByRole("button", { name: "Next page", exact: true }).click();
+    await expect(spread(number)).toBeVisible();
+  }
+  await expect.poll(bookmark).toBe(3);
+  await reader.getByRole("button", { name: "Hear this page", exact: true }).click();
+  await expect.poll(() => page.evaluate(() => window.__guidedReadingPlayingAudio?.currentTime)).toBeGreaterThan(0);
+
+  // Playwright WebKit supports taps but has no multi-finger gesture driver.
+  // Dispatch bubbling touch lists so the actual reader handles each sequence.
+  const gesture = (number, steps) => spread(number).evaluate((target, events) => {
+    const touch = ([identifier, clientX]) => ({ identifier, clientX, clientY: 200, target });
+    for (const [type, active, changed] of events) {
+      const event = new Event(type, { bubbles: true, cancelable: true });
+      Object.assign(event, { touches: active.map(touch), changedTouches: changed.map(touch) });
+      if (!target.dispatchEvent(event)) throw new Error(`Reader prevented native ${type}`);
+    }
+  }, steps);
+  const a = [1, 300], b = [2, 400], moved = [1, 200];
+  await gesture(4, [
+    // Neither finger moved, but the second finger lifts first.
+    ["touchstart", [a], [a]], ["touchstart", [a, b], [b]],
+    ["touchend", [a], [b]], ["touchend", [], [a]],
+    // Pinch, then lift both fingers together.
+    ["touchstart", [a], [a]], ["touchstart", [a, b], [b]],
+    ["touchmove", [moved, b], [moved]], ["touchend", [], [moved, b]],
+    // An unrelated or cancelled contact must never finish the swipe.
+    ["touchstart", [a], [a]], ["touchend", [], [b]],
+    ["touchstart", [a], [a]], ["touchcancel", [], [a]], ["touchend", [], [moved]]
+  ]);
+  await expect(progress).toHaveText(/Page 4 of/);
+  await expect.poll(bookmark).toBe(3);
+  expect(await page.evaluate(() => window.__guidedReadingPlayingAudio.paused)).toBe(false);
+  await page.screenshot({ path: info.outputPath("reader-touch.png"), animations: "disabled" });
+
+  await gesture(4, [["touchstart", [a], [a]], ["touchend", [], [moved]]]);
+  await expect(spread(5)).toBeVisible();
+  await expect.poll(bookmark).toBe(4);
+  await reader.getByRole("button", { name: "Back to Books", exact: true }).click();
+  await page.getByRole("button", { name: /Story books/ }).click();
+  await page.getByRole("button", { name: /Small Steps/ }).click();
+  await page.getByRole("button", { name: /Mud on a Rug/ }).click();
+  await expect(progress).toHaveText(/Page 5 of/);
+  await gesture(5, [["touchstart", [moved], [moved]], ["touchend", [], [a]]]);
+  await expect(progress).toHaveText(/Page 4 of/);
+});
+
 test("page narration follows the chosen sentence and keeps its pause, replay and stop controls", async ({ page }, testInfo) => {
   const reader = await openReader(page, "small-steps-02");
   const progress = reader.getByRole("status", { name: "Reading progress" });

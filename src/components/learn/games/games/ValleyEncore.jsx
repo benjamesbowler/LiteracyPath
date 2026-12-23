@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { WORD_MATCH_WORDS } from "../../../../utils/wordMatchProgression.js";
+import { popWordLabel } from "../../../../utils/recognitionPractice.js";
 import { CAST } from "../../../../features/soundSeekers/v3/content/cast.js";
 import { cancelSpeech, hasRecordedSpeech, speak, speakWord } from "../../../../utils/learnGamesAudio.js";
 import { stopCueAudio } from "../../../../utils/audio/cuePlayer.js";
@@ -107,7 +108,7 @@ export function ParadeEncore({ state, sound, helper }) {
   const words = state.words.slice(start, start + 4);
   return <Encore title="Read the parade">
     <p>{["Boat", "Train", "Crown"][helper]} parade</p>
-    <div>{words.map(word => <button type="button" key={word} onClick={() => { if (sound) void speakWord(word); }}>{word}</button>)}</div>
+    <div>{words.map(word => <button type="button" key={word} onClick={() => { if (sound) void speakWord(word); }}>{popWordLabel(word)}</button>)}</div>
     <button type="button" onClick={() => setStart((start + 4) % state.words.length)}>Next float</button>
   </Encore>;
 }

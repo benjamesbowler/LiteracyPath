@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { parse } from '@babel/parser';
+import { buildCyclePresentation } from '../../src/utils/present/presentationBuilder.js';
 
 // A small DOM surface keeps the lifecycle tests deterministic without installing
 // a browser substitute. The release browser suite exercises actual markup.
@@ -62,6 +63,42 @@ function fixture(type, data, selectors, options = {}) {
     advance(ms) { now += ms; [...timers.values()].forEach(callback => callback()); [...timeouts].forEach(([id, timer]) => { if (timer.at <= now) { timeouts.delete(id); timer.callback(); } }); },
     append(name, value, content = '') { const node = game.appendChild(new Element('button', { [`data-${name}`]: value }, document)); node.textContent = content; return node; } };
 }
+test('Sentence Detective offers no audio clue before a decision in any of the 27 cycles', () => {
+  let count = 0;
+  for (let cycle = 1; cycle <= 27; cycle++) for (const day of ['monday', 'thursday', 'friday']) {
+    const deck = buildCyclePresentation(`cycle-${cycle}`, { day, discussion: true });
+    assert.match(deck.html, /<button[^>]*data-detective-hear hidden>/);
+    const { rounds } = deck.manifest.slides.find(slide => slide.construct === 'supported-sentence-picture-comparison');
+    const f = fixture('detective', { detectiveRounds: JSON.stringify(rounds) },
+      ['detective-image', 'detective-sentence', 'detective-feedback', 'detective-repair', 'detective-next', 'detective-hear']);
+    const yes = f.append('detective-answer', 'yes'), no = f.append('detective-answer', 'no');
+    f.controller.reset(f.game);
+    const hear = f.get('detective-hear');
+    for (const round of rounds) {
+      count++;
+      assert.equal(f.get('detective-sentence').textContent, round.sentence);
+      assert.equal(hear.hidden, true);
+      f.click('detective-hear');
+      f.controller.handleClick(round.matches ? no : yes);
+      assert.equal(hear.hidden, true);
+      f.click('detective-hear');
+      assert.deepEqual(f.audio, []);
+      f.controller.handleClick(round.matches ? yes : no);
+      assert.equal(hear.hidden, !round.matches);
+      f.click('detective-hear');
+      assert.deepEqual(f.audio.splice(0), round.matches ? [round.audioPath] : []);
+      f.click('detective-repair');
+      assert.equal(f.get('detective-sentence').textContent, round.correctSentence);
+      assert.equal(hear.hidden, false);
+      f.click('detective-hear');
+      assert.deepEqual(f.audio.splice(0), [round.correctAudioPath]);
+      f.click('detective-next');
+    }
+    assert.equal(hear.hidden, true, 'Play again resets replay');
+  }
+  assert.equal(count, 243);
+});
+
 function scramble(sentence = 'A cat sat.') {
   const f = fixture('scramble', { scrambleCard: JSON.stringify({ sentence, imagePath: '/cat.png', audioPath: '/cat.mp3' }) }, ['scramble-model', 'scramble-image', 'scramble-bank', 'scramble-draft', 'scramble-start', 'scramble-count', 'scramble-check', 'scramble-reset', 'scramble-hear', 'scramble-feedback'], { shuffle: values => values });
   f.controller.reset(f.game); return f;
