@@ -92,12 +92,21 @@ records the earlier 397-book review and its remediation evidence, including the
 first two World Discovery cohorts. It remains historical evidence, not a new
 publication or media approval for the fifty additions.
 
-Students and classes can tap to hear examples in *Stop the Drum* and *The
-Doorbell*. The open and damped taps use the same drum recording with different
-decay times. Both that recording and the two-note doorbell were generated with
-Sound and trimmed for playback. The clips in `public/audio/reading-effects/`
-load only on request. They stop for narration, page changes and exit, and have
-no effect on reading records. Page choices live in `ReadingSoundButton.jsx`.
+Students and classes can tap to hear a sound when it helps explain a page.
+The [page selections](../../src/utils/guidedReading/readingSounds.js) use each
+book's original page numbers. Keep clues anonymous and leave quiet moments
+alone. The clips were generated with Sound, trimmed and levelled for playback.
+Counted sounds reuse the same take, including the two and three drops in
+*Tiny Holes in a Pot*. The open and damped examples in *Stop the Drum* use
+different decay times from one recording.
+
+Keep new clips in `public/audio/reading-effects/guided-reading/`. This path
+keeps them outside Home activity packs, Quest's audio list and offline warmup.
+Only a tap requests a clip. Narration, page changes and exit stop playback.
+Sound buttons never change a reading record. Run
+`node --test tests/unit/guidedReadingSounds.test.js` for file and size checks
+and `node tools/checkGuidedReadingSoundPages.mjs` to exercise the selected
+pages in both iPad orientations and play every distinct recording.
 
 The [10 November topic replacements](WORLD_DISCOVERY_TOPIC_REPLACEMENTS_2026-11-10.md)
 record five broader ESL discovery manuscripts and their exact current media
