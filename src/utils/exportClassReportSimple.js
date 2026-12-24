@@ -65,11 +65,26 @@ function bySeverity(left, right) {
  * list would send a teacher to the wrong child.
  */
 export function buildWhoNeedsYou(model = {}) {
+  // Use the pupil's current grid judgments. A class priority or an overall
+  // percentage cannot identify which skill that pupil needs to practice.
+  const practiceByStudent = new Map();
+  for (const skill of model.heatmap || []) {
+    const label = skill.displaySkillName || skill.skillName;
+    if (!label) continue;
+    for (const cell of skill.cells || []) {
+      if (!cell.studentId || !cell.policyReady || cell.statusId !== REPORT_STATUS_IDS.DEVELOPING) continue;
+      if (!practiceByStudent.has(cell.studentId)) practiceByStudent.set(cell.studentId, []);
+      practiceByStudent.get(cell.studentId).push(label);
+    }
+  }
+
   return (model.studentRows || [])
     .map(student => {
       const scored = student.currentEvidence?.scored ?? student.totalQuestions ?? student.savedAnswers ?? 0;
       const accuracy = student.currentEvidence ? student.currentEvidence.accuracy : student.accuracy;
       const sufficiency = evaluateEvidenceSufficiency(scored);
+      const support = student.supportSkills || [];
+      const practice = practiceByStudent.get(student.studentId) || [];
       return {
         student: student.studentName || "Unnamed",
         status: canonicalStatusId(student.status?.id || student.status),
@@ -79,7 +94,8 @@ export function buildWhoNeedsYou(model = {}) {
         // An accuracy computed from four answers is a number, not a finding, so
         // it is suppressed entirely rather than shown with a caveat nobody reads.
         accuracy: sufficiency.ready && Number.isFinite(accuracy) ? accuracy : null,
-        focus: (student.supportSkills || []).slice(0, 3).join(", "),
+        focus: support.length ? support.slice(0, 3).join(", ")
+          : practice.length ? `Practice ${practice.slice(0, 3).join(", ")}` : "",
         note: sufficiency.ready ? "" : sufficiency.label
       };
     })

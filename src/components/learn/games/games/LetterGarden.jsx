@@ -33,7 +33,7 @@ function GardenBed({ rounds, state, isSoundEnabled }) {
   const [wrongLetter, setWrongLetter] = useState(() => state.worldSnapshot?.gardenHintIndex === state.index
     ? state.worldSnapshot?.gardenWrongLetter || "" : "");
   const [mistakes, setMistakes] = useState(() => state.worldSnapshot?.gardenHintIndex === state.index ? state.worldSnapshot.gardenHintMistakes || 0 : 0);
-  const { canHear, replay } = useRecordedPracticeCue(round.word, isSoundEnabled && !state.paused, true, state.ownReplay);
+  const { canHear, replay, unavailable, delivered } = useRecordedPracticeCue(round.word, isSoundEnabled && !state.paused, true, state.ownReplay);
   const letters = solved ? [...round.word] : [...round.sourceWord];
   const seeds = useMemo(() => {
     const expected = round.word[round.changeIndex], old = round.sourceWord[round.changeIndex];
@@ -54,13 +54,13 @@ function GardenBed({ rounds, state, isSoundEnabled }) {
       setMistakes(mistakes + 1);
       state.onWorldSnapshot?.({ ...state.worldSnapshot, gardenHintIndex: state.index, gardenHintMistakes: mistakes + 1, gardenWrongLetter: letter });
     }
-    state.pickLetter(letter);
+    state.pickLetter(letter, !canHear || unavailable ? "unavailable" : delivered ? "delivered" : "requested", replay);
   }
   return <section className={`pb-stage pb-garden${solved ? " is-grown" : ""}${state.paused ? " is-paused" : ""}`} data-building-game="garden" data-aw-mode="garden" data-aw-index={state.index} data-target={round.word} data-source={round.sourceWord} data-change-index={round.changeIndex} data-built={state.grown.length}>
     <header className="pb-hud">
       <div><strong>Change a letter in {round.sourceWord}</strong><p>Tap a seed for the highlighted letter.</p></div>
       <span className="pb-progress" aria-label={`${state.grown.length} of ${rounds.length} completed`}>{state.grown.length}/{rounds.length}</span>
-      <button type="button" className="pb-replay" disabled={state.paused || !canHear} onClick={replay} aria-label="Hear target word"><span aria-hidden="true">♪</span></button>
+      <button type="button" className="pb-replay" disabled={state.paused || !canHear} onClick={() => state.replayTarget(replay)} aria-label="Hear target word"><span aria-hidden="true">♪</span></button>
     </header>
     <div className="pb-world">
       <div className="pb-garden-guide"><img onError={event => { event.currentTarget.hidden = true; }} src={CAST.woolly.heroSprite || CAST.woolly.sprite} alt={CAST.woolly.name} draggable="false" /></div>

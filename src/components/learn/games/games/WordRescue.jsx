@@ -135,7 +135,7 @@ export function RiversideRescueStage({ rounds, state, isSoundEnabled }) {
     answeredRef.current = word === task.word;
     setLastWrong(word === task.word ? "" : word);
     setCarried(word === task.word ? word : "");
-    state.choose(word, spokenCueAvailable, !spokenCueAvailable ? "unavailable" : delivered ? "delivered" : "requested");
+    state.choose(word, spokenCueAvailable, !spokenCueAvailable ? "unavailable" : delivered ? "delivered" : "requested", replay);
   }
   function move(direction) {
     if (!state.paused && !solved) motion.current = direction;
@@ -151,7 +151,7 @@ export function RiversideRescueStage({ rounds, state, isSoundEnabled }) {
       }
     }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) motion.current = 0; }}>
     <header className="pr-objective">
-      <button type="button" className="pr-replay" disabled={!canHear || state.paused} aria-label="Hear target word" onClick={() => state.ownReplay?.(replay())}>
+      <button type="button" className="pr-replay" disabled={!canHear || state.paused} aria-label="Hear target word" onClick={() => state.replayTarget(replay)}>
         <svg viewBox="0 0 32 32" width="35" height="35" fill="currentColor" aria-hidden="true"><path d="M2 11H8L16 5V27L8 21H2Z"/><path d="M21 11Q26 16 21 21M25 6Q34 16 25 26" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/></svg>
       </button>
       <div><strong>{spokenCueAvailable ? "Find the word" : `Match “${task.word}”`}</strong></div>

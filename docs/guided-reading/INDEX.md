@@ -92,6 +92,13 @@ records the earlier 397-book review and its remediation evidence, including the
 first two World Discovery cohorts. It remains historical evidence, not a new
 publication or media approval for the fifty additions.
 
+Students and classes can tap to hear examples in *Stop the Drum* and *The
+Doorbell*. The open and damped taps use the same drum recording with different
+decay times. Both that recording and the two-note doorbell were generated with
+Sound and trimmed for playback. The clips in `public/audio/reading-effects/`
+load only on request. They stop for narration, page changes and exit, and have
+no effect on reading records. Page choices live in `ReadingSoundButton.jsx`.
+
 The [10 November topic replacements](WORLD_DISCOVERY_TOPIC_REPLACEMENTS_2026-11-10.md)
 record five broader ESL discovery manuscripts and their exact current media
 reviews. [Edition history](BOOK_EDITION_HISTORY.md) preserves prior results and
