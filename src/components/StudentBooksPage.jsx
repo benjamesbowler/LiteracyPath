@@ -231,7 +231,10 @@ export function StudentBooksPage({
   const catalogueRef = useRef(null);
   const returnToBook = useRef(null);
   const filterTriggerRef = useRef(null);
-  const pageSize = useSyncExternalStore(subscribeToViewport, booksPerPage, () => 2);
+  const viewportCapacity = useSyncExternalStore(subscribeToViewport, booksPerPage, () => 2);
+  // Enlarged titles need the width of the shelf. Page the actual list so
+  // keyboard navigation and returning from the reader use the same capacity.
+  const pageSize = largeLabels ? 1 : viewportCapacity;
   const observeTitle = useCallback(node => {
     if (!node) return;
     const observer = new ResizeObserver(([entry]) => setLargeLabels(entry.contentRect.height > 60));
