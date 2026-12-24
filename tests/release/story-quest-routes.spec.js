@@ -210,9 +210,22 @@ test("scene actions reveal different clues and replay keeps discoveries across v
   const marker = reader.locator(".story-quest-illustration-focus");
   await expect(marker).toBeVisible();
   await expect(marker).toHaveCSS("animation-name", "none");
+  const detail = reader.locator(".story-quest-clue-card");
+  const picture = detail.locator("img");
+  await expect(detail).toBeVisible();
+  await expect(detail).toHaveCSS("animation-name", "none");
+  await expect.poll(() => picture.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+  const before = await picture.evaluate(image => image.style.transform);
   await second.click();
   await expect(second).toHaveAttribute("aria-pressed", "true");
   await expect(reader.getByText("That hello could fill the whole barn!")).toBeVisible();
+  await expect(picture).toBeVisible();
+  expect(await picture.evaluate(image => image.style.transform)).not.toBe(before);
+  await expect(reader.getByRole("button", { name: "Hear what you found" })).toBeEnabled();
+  expect(await detail.evaluate(element => {
+    const box = element.getBoundingClientRect();
+    return box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight;
+  })).toBe(true);
   await expect(reader).toHaveAttribute("data-page-id", "p04_call_shy");
 
   for (let step = 0; step < 3; step += 1) {

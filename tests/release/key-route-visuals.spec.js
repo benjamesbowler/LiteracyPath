@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { getRuntimeGuidedReadingBooks } from "../../src/utils/guidedReading/runtimeBooks.js";
 
 import { expectVisibleImagesReady } from "./support/visualReadiness.js";
 
@@ -218,8 +219,25 @@ for (const viewport of [
     await collections.selectOption("dino-pals");
     await expect(collections).toHaveValue("dino-pals");
     await page.getByRole("button", { name: "Back to shelf", exact: true }).click();
-    await expect(page.locator(".kg-book-card").first()).toBeVisible();
-    expect(await page.locator(".kg-book-card").evaluateAll(nodes => nodes.every(node => node.dataset.bookId.startsWith("dino-pals-")))).toBe(true);
+    // Both the original series and Reading Room stories belong here. Compare
+    // every page with the editorial series, independently of the filter code.
+    const expected = getRuntimeGuidedReadingBooks().filter(book => book.seriesId === "dino-pals").map(book => book.id);
+    const shelf = page.locator(".kg-books");
+    await expect(shelf).toHaveAttribute("data-book-count", String(expected.length));
+    const cards = shelf.locator(".kg-book-card");
+    const next = shelf.getByRole("navigation", { name: "Books pages" }).getByRole("button", { name: "Next", exact: true });
+    const seen = [];
+    const pages = Number(await shelf.getAttribute("data-book-pages"));
+    expect(pages).toBeGreaterThan(1);
+    expect(pages).toBeLessThanOrEqual(expected.length);
+    for (let index = 1; index <= pages; index += 1) {
+      await expect(shelf).toHaveAttribute("data-book-page", String(index));
+      await expect(cards.first()).toBeVisible();
+      seen.push(...await cards.evaluateAll(nodes => nodes.map(node => node.dataset.bookId)));
+      if (index < pages) await next.click();
+    }
+    await expect(next).toHaveAttribute("aria-disabled", "true");
+    expect(seen.sort()).toEqual(expected.sort());
   });
 }
 
