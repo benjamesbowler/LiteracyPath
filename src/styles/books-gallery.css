@@ -50,6 +50,9 @@
 /* Reserve the cover column before decode, even when the text wraps at 200%. */
 .kg-stage .kg-books[data-large-labels] .kg-picture-shelf .kg-book-card { grid-template: minmax(0, 1fr) / minmax(54px, 1fr) minmax(0, 3fr); align-items: center; }
 .kg-stage .kg-books[data-large-labels] .kg-picture-shelf .kg-book-card-main { grid-column: 2; grid-row: 1; }
+/* The full-size title sits beside the cover. Use the book icon alone in
+   the narrower loading well so the same title never wraps out of it. */
+.kg-stage .kg-books[data-large-labels] .kg-picture-shelf .kg-book-cover-fallback-art strong { display: none; }
 .kg-stage .kg-books .kg-picture-shelf .kg-book-title { display: block; grid-column: auto; grid-row: auto; -webkit-line-clamp: unset; line-clamp: unset; font-size: 18px; line-height: 1.22; white-space: normal; overflow: visible; overflow-wrap: anywhere; }
 .kg-stage .kg-books .kg-picture-shelf .kg-book-purpose { font-size: 14px; line-height: 1.25; white-space: normal; }
 .kg-stage .kg-books .kg-book-read { color: #5C677A; font-size: 14px; font-weight: 800; }
@@ -94,6 +97,12 @@
 .kg-book-discovery-guide dd { font-size: 15px; }
 .kg-stage .kg-books .kg-book-discovery-modes button[aria-pressed="true"] { border-color: #3454C8; background: #E9EDF9; }
 .kg-stage .kg-books :is(button, select):focus-visible { outline: 3px solid #18263E !important; outline-offset: -3px !important; }
+/* Keep the focus ring inside the card from its first frame, including while
+   a late image is decoding. The app-wide button transition includes offsets. */
+.kg-stage .kg-books .kg-picture-shelf .kg-book-card {
+  outline-offset: -3px;
+  transition-property: background-color, color, border-color, box-shadow;
+}
 @media (min-width: 470px) {
   .kg-book-discovery :is(.kg-book-discovery-modes, .kg-book-discovery-links) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
