@@ -87,6 +87,8 @@ const guidedReadingDirectories = new Set([
 // this on-demand feature manifest. Guided Reading still gets its own smaller
 // manifest and does not pay for this one until a quest/game is opened.
 const questDirectories = new Set(Object.keys(compactDirectories));
+// Reader-only sound buttons use explicit paths, never the shared Leda resolver.
+questDirectories.delete("/audio/reading-effects/guided-reading");
 const selectDirectories = directories => Object.fromEntries(
   Object.entries(compactDirectories).filter(([directory]) => directories.has(directory))
 );

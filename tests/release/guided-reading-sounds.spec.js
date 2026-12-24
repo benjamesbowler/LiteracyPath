@@ -5,7 +5,7 @@ const effectPath = "/audio/reading-effects/";
 const button = (reader, name) => reader.getByRole("button", { name, exact: true });
 const spread = (reader, n) => reader.locator('.guided-page-layout[data-page-number="' + n + '"]');
 
-async function openBook(page, number, mode = "student") {
+async function openBook(page, bookId, mode = "student") {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(prefix => {
     const play = HTMLMediaElement.prototype.play;
@@ -17,7 +17,7 @@ async function openBook(page, number, mode = "student") {
       return play.apply(this, args);
     };
   }, effectPath);
-  await page.goto("/preview/guided-reading-preview.html?book=world-discovery-a-" + number + "&mode=" + mode);
+  await page.goto("/preview/guided-reading-preview.html?book=" + bookId + "&mode=" + mode);
   const reader = page.getByRole("region", { name: /full-screen reader/ });
   await expect(spread(reader, 1)).toBeVisible({ timeout: 30000 });
   return reader;
@@ -45,10 +45,31 @@ async function playToEnd(page, reader, label, file, restoredLabel = label) {
   await expect(button(reader, restoredLabel)).toBeEnabled();
 }
 
+test("One Little Drip fetches only the selected example, even when the next page has a different sound", async ({ page }) => {
+  const requests = new Set();
+  page.on("request", request => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith(effectPath)) requests.add(path.slice(effectPath.length));
+  });
+  const reader = await openBook(page, "world-discovery-b-20");
+  const label = "Hear the sound";
+  await expect(button(reader, label)).toBeEnabled();
+  expect([...requests]).toEqual([]);
+  await playToEnd(page, reader, label, "guided-reading/drip.mp3");
+  await next(reader, 2);
+  await next(reader, 3);
+  await expect(button(reader, label)).toBeEnabled();
+  expect([...requests]).toEqual(["guided-reading/drip.mp3"]);
+  await playToEnd(page, reader, label, "guided-reading/drip-three.mp3");
+  expect([...requests]).toEqual(["guided-reading/drip.mp3", "guided-reading/drip-three.mp3"]);
+  await next(reader, 4);
+  await expect(reader.locator(".guided-picture-sound")).toHaveCount(0);
+});
+
 test("Stop the Drum contrasts the same tap, keeps quiet pages silent and gives narration priority", async ({ page }, info) => {
   const requests = [];
   page.on("request", request => { if (request.url().includes(effectPath)) requests.push(request.url()); });
-  const reader = await openBook(page, 25);
+  const reader = await openBook(page, "world-discovery-a-25");
   const tap = button(reader, "Tap the drum");
   await expect(tap).toBeVisible();
   expect(requests).toEqual([]);
@@ -85,7 +106,7 @@ test("Stop the Drum contrasts the same tap, keeps quiet pages silent and gives n
 });
 
 test("The Doorbell waits for the indoor scene, recovers from a failed load and stops on exit", async ({ page }, info) => {
-  const reader = await openBook(page, 26, "class");
+  const reader = await openBook(page, "world-discovery-a-26", "class");
   const ring = button(reader, "Ring the bell");
   for (let n = 1; n <= 4; n++) {
     await expect(reader.locator(".guided-picture-sound")).toHaveCount(0);
@@ -111,7 +132,7 @@ test("Word help keeps the illustration and the sound button visible on a small p
   const { width, height } = STUDENT_DEVICE_PROFILES.find(profile =>
     profile.family === "small-phone" && info.project.name.endsWith(profile.orientation));
   await page.setViewportSize({ width, height });
-  const reader = await openBook(page, 25);
+  const reader = await openBook(page, "world-discovery-a-25");
   const control = button(reader, "Tap the drum");
   await control.tap();
   await reader.locator(".guided-word").last().tap();
