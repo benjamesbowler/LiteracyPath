@@ -54,6 +54,15 @@ async function observeTarget(page, src) {
   }, src);
 }
 
+// WebKit may block the opening prompt. In that case Word Rescue offers
+// printed matching and correctly skips automatic coaching. Establish that
+// the target played before simulating a failure of the subsequent replay.
+async function hearTarget(page, { src, hear }) {
+  await observeTarget(page, src);
+  await hear.tap();
+  await expect.poll(() => page.evaluate(() => window.replayProbe.ended)).toBe(1);
+}
+
 async function verifyRetry(page, game, audioDelivery, index = 0) {
   const result = await saved(page, game.mode);
   expect(result.score).toBe((index + 1) * game.points);
@@ -81,12 +90,10 @@ for (const game of games) {
 
   test(`${game.title} only credits an actual replay after the first mistake`, async ({ page }) => {
     await open(page, game, true);
-    const { src, hear, wrong, correct } = await controls(page, game.mode);
-    await observeTarget(page, src);
-    await hear.tap();
-    await expect.poll(() => page.evaluate(() => window.replayProbe.ended)).toBe(1);
-    await wrong.tap();
-    await correct.tap();
+    const round = await controls(page, game.mode);
+    await hearTarget(page, round);
+    await round.wrong.tap();
+    await round.correct.tap();
     const first = await verifyRetry(page, game, "not_requested");
     expect(first.audioDelivery).toBe("delivered");
 
@@ -104,30 +111,28 @@ for (const game of games) {
   test(`${game.title} excludes failed, interrupted and cancelled coaching`, async ({ page }) => {
     await open(page, game, true);
     const first = await controls(page, game.mode);
-    await observeTarget(page, first.src);
+    await hearTarget(page, first);
     await page.evaluate(() => { window.replayProbe.failure = true; });
     await first.wrong.tap();
     await expect.poll(async () => (await saved(page, game.mode)).retryAudio?.delivery).toBe("failed");
     await first.correct.tap();
-    await verifyRetry(page, game, "failed");
+    expect((await verifyRetry(page, game, "failed")).audioDelivery).toBe("delivered");
 
     const second = await controls(page, game.mode, 1);
-    await observeTarget(page, second.src);
+    await hearTarget(page, second);
     await page.evaluate(() => { window.replayProbe.stall = true; });
     await second.wrong.tap();
     await expect.poll(async () => (await saved(page, game.mode)).retryAudio?.delivery).toBe("requested");
     await page.getByRole("button", { name: "Turn spoken audio and game sounds off" }).tap();
     await second.correct.tap();
-    await verifyRetry(page, game, "interrupted", 1);
+    expect((await verifyRetry(page, game, "interrupted", 1)).audioDelivery).toBe("delivered");
 
     const third = await controls(page, game.mode, 2);
     await page.getByRole("button", { name: "Turn spoken audio and game sounds on" }).tap();
     await third.wrong.tap();
     await page.getByRole("button", { name: `Pause ${game.title}` }).tap();
     await page.getByRole("button", { name: "Resume game" }).tap();
-    await observeTarget(page, third.src);
-    await third.hear.tap();
-    await expect.poll(() => page.evaluate(() => window.replayProbe.ended)).toBe(1);
+    await hearTarget(page, third);
     expect(await page.evaluate(() => window.replayProbe.plays)).toBe(1);
     await third.correct.tap();
     await verifyRetry(page, game, "delivered", 2);
