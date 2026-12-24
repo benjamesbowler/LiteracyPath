@@ -17,6 +17,18 @@ while their soles meet the same platform baseline. Mirrored movement, drawing
 and head contact share the registration. Muted retry feedback asks for another
 letter so it never points to a hidden replay control.
 
+Between physics steps, the player keeps the falling pose until the feet reach
+the interpolated platform. A jump uses its launch velocity as soon as the
+player lifts off. These visual rules leave simulation and scoring unchanged.
+
+Run `node tools/inspectLetterLeapSprites.mjs` with `sprite-gen` on PATH or
+`SPRITE_GEN_BIN` pointing to the executable. This offline check samples the
+registered artwork for all three heroes at both sizes in both directions.
+It writes frames, SpriteGen reports and a review sheet to
+`.artifacts/quest-tools/letter-leap/`. The checks cover pose order, clipping,
+repeated frames and baseline alignment. SpriteGen leaves stride unverified
+because the alternating feet lack a continuous single-foot tracking region.
+
 ## iPad rendering repair — 9 October 2026
 
 The retained illustration, character registration and fixed-step platform
