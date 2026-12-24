@@ -314,6 +314,32 @@
   background: transparent;
 }
 
+/* Reserve space below the artwork. There is no overlay on the illustration
+   and no change to the text area or to pages without a listening example. */
+.guided-page-image-card:has(.guided-picture-sound) {
+  flex-direction: column;
+  align-items: center;
+}
+
+.guided-page-image-card:has(.guided-picture-sound) .guided-page-image {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.guided-page-image-card .lp-button.guided-picture-sound {
+  flex: none;
+  min-height: 48px !important; /* Override the shared 40px button minimum. */
+  max-width: calc(100% - 8px);
+  margin: 6px auto;
+  gap: 6px;
+  font-size: 16px !important;
+}
+
+.guided-page-image-card .guided-picture-sound:focus-visible {
+  outline: 3px solid var(--lp-ink);
+  outline-offset: 2px;
+}
+
 .guided-reading-reader-open .guided-reader-shell.picture-book .guided-page-reading {
   min-width: 0;
   min-height: 0;
@@ -586,6 +612,10 @@
     grid-row: 1;
     contain: size;
     min-height: 72px;
+  }
+  /* Keep room for the full picture above a two-line sound button. */
+  .guided-reading-reader-open .guided-reader-shell.picture-book .guided-page-layout:has(.guided-decoding-support) .guided-page-image-card:has(.guided-picture-sound) {
+    min-height: 150px;
   }
   .guided-reading-reader-open .guided-reader-shell.picture-book .guided-page-layout:has(.guided-decoding-support) .guided-page-reading {
     display: contents;

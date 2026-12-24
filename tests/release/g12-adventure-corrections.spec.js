@@ -81,7 +81,7 @@ test("Word Rescue resumes known progress, then Start over clears the route", asy
   await page.getByRole("button", { name: `Read ${word} plank` }).tap();
   await expect(scene).toHaveAttribute("data-aw-index", "1");
   const first = await saved(page,"rescue");
-  expect(first.evidence.firstResponses[0]).toMatchObject({ target: word, response: word, correct: true, independent: false, practiceOnly: true, supportUsed: ["word_cue_unavailable"] });
+  expect(first.evidence.firstResponses[0]).toMatchObject({ target: word, response: word, correct: true, independent: false, practiceOnly: true, supportUsed: ["printed_target"], audioDelivery: "unavailable" });
   const second = await matchWord(page);
   await page.reload();
   await page.getByRole("alertdialog").getByRole("button", { name: "Continue", exact: true }).tap();

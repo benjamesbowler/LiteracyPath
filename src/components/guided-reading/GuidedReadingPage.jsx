@@ -1,4 +1,5 @@
 import { discoveryTitle } from "../../utils/guidedReading/discoveryTitle.js";
+import ReadingSoundButton from "./ReadingSoundButton.jsx";
 import { currentGuidedReadingRecord, getCurrentGuidedReadingRecord, guidedReadingProgressKey, guidedReadingContentId, GUIDED_READING_TOPIC_EDITIONS } from "../../utils/guidedReading/editions.js";
 import {lazy,Suspense} from "react";
 const CycleShortsLibrary = lazy(()=>import("./CycleShortsLibrary.jsx"));
@@ -699,6 +700,7 @@ export function GuidedReadingPage({
   const guidedReaderShellRef = useRef(null);
   const missionReturnPendingRef = useRef(false);
   const pageAudioRef = useRef(null);
+  const pictureSoundRef = useRef(null);
   const wordSupportAudioRef = useRef(null);
   const wordSupportElementRef = useRef(null);
   const highlightTimerRef = useRef(null);
@@ -1521,6 +1523,7 @@ export function GuidedReadingPage({
   }
 
   function stopPageAudio() {
+    pictureSoundRef.current?.stop();
     wholeBookAbortRef.current?.abort();
     wholeBookAbortRef.current = null;
     wholeBookSequenceAudioRef.current = null;
@@ -1932,6 +1935,7 @@ export function GuidedReadingPage({
   }
 
   function stopWordSupportAudio() {
+    pictureSoundRef.current?.stop();
     const activeAudio = wordSupportAudioRef.current;
     if (!activeAudio) return;
     wordSupportAudioRef.current = null;
@@ -3036,6 +3040,20 @@ export function GuidedReadingPage({
                     onLoad={() => setReaderLayoutVersion(version => version + 1)}
                     src={page.image}
                   />
+                  {readAloudControlsEnabled && (isStudentMode || isClassMode) && (
+                    <ReadingSoundButton
+                      ref={pictureSoundRef}
+                      bookId={selectedBook.id}
+                      pageNumber={page.pageNumber}
+                      narrating={isPageAudioPlaying || isWholeBookReading || isReadAloudLoading || isReadAloudPaused}
+                      beforePlay={() => {
+                        if (pageAudioRef.current || wholeBookAbortRef.current) return false;
+                        wordSupportPlaybackTokenRef.current += 1;
+                        stopWordSupportAudio();
+                        return true;
+                      }}
+                    />
+                  )}
                 </div>
 
                 <div className={`guided-page-reading${isPageAudioPlaying ? " guided-page-listening" : ""}`}>

@@ -722,6 +722,42 @@ test("class spreadsheet requires class coverage and prints the current status of
   assert.equal(matrixNotes.get("five"), "Not checked");
 });
 
+test("class spreadsheet names the pupil's developing skill only when there is no support priority", async () => {
+  // Initial and final sounds scores. Six pupils have the same overall result
+  // but need different practice. Gia has a support priority and Hal's
+  // individual checks are too short for a skill judgment.
+  const scores = {
+    Ada: [7, 9], Bo: [7, 9], Cal: [7, 9],
+    Dee: [9, 7], Eli: [9, 7], Fay: [9, 7],
+    Gia: [7, 6], Hal: [4, 4]
+  };
+  const students = Object.keys(scores).map(name => ({
+    id: `student-${name}`, name, class_id: "class-1"
+  }));
+  const assessmentHistory = students.flatMap(({ id, name }) =>
+    scores[name].map((correctCount, skill) => ({
+      attemptId: `${id}-${skill}`, studentId: id, studentName: name, classId: "class-1",
+      skillId: skill ? "final_sounds" : "initial_sounds", skillName: skill ? "Final Sounds" : "Initial Sounds",
+      assessmentType: "skill_checkpoint", administrationStatus: "completed", completedAt: NOW.toISOString(),
+      totalQuestions: name === "Hal" ? 5 : 10, correctCount
+    })));
+  const model = buildClassReportModel({ students, classId: "class-1", assessmentHistory, now: NOW });
+  const workbook = await createSimpleClassReportWorkbook({ model, generatedAt: NOW });
+  const reopened = new workbook.constructor();
+  await reopened.xlsx.load(await workbook.xlsx.writeBuffer());
+  const sheet = reopened.getWorksheet("Report");
+  const focus = {};
+  sheet.eachRow(row => {
+    const name = row.getCell(2).text;
+    if (Object.hasOwn(scores, name)) focus[name] = row.getCell(5).text;
+  });
+  assert.deepEqual(focus, {
+    Ada: "Practice Initial Sounds", Bo: "Practice Initial Sounds", Cal: "Practice Initial Sounds",
+    Dee: "Practice Final Sounds", Eli: "Practice Final Sounds", Fay: "Practice Final Sounds",
+    Gia: "Final Sounds", Hal: ""
+  });
+});
+
 test("moving a student does not move class-owned assessment history", () => {
   const students = [{ id: "student-1", name: "Sam", class_id: "class-b" }];
   const classes = [

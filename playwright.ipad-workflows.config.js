@@ -6,7 +6,7 @@ const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: "tests/release",
-  testMatch: ["ipad-webkit-workflows.spec.js", "quest-ipad-camera.spec.js", "guided-reading-follow-along.spec.js", "guided-reading-page-renditions.spec.js", "pop-word-capitals.spec.js", "report-download-names.spec.js", "story-clue-retry.spec.js", "teacher-dialog-focus.spec.js"],
+  testMatch: ["ipad-webkit-workflows.spec.js", "quest-ipad-camera.spec.js", "guided-reading-follow-along.spec.js", "guided-reading-page-renditions.spec.js", "guided-reading-sounds.spec.js", "adventure-replay-evidence.spec.js", "pop-word-capitals.spec.js", "report-download-names.spec.js", "story-clue-retry.spec.js", "teacher-dialog-focus.spec.js"],
   timeout: 120_000,
   expect: { timeout: 12_000 },
   workers: 1,
