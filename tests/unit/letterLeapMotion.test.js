@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createLetterLeapMotion } from '../../src/components/learn/games/games/letterLeapMotion.js';
+import { letterLeapPose, letterLeapRegisteredPose, LETTER_LEAP_CAST } from '../../src/components/learn/games/games/letterLeapSceneKit.js';
 const step=1/60;
 function run(cadence) {
   const motion=createLetterLeapMotion(), player={x:0,y:77,h:46}, support={x:0,y:100}, level={};
@@ -47,4 +48,42 @@ test('pause/resume, resize and respawn reset render history; fresh actors never 
   assert.equal(motion.actor(replacement,.5).x,900);
   assert.equal(motion.frame({...state,level:{},cam:850},.5).cam,850);
   assert.deepEqual(player,{x:80,y:20},'painting does not write back into save/collision state');
+});
+
+test('the airborne drawing lasts until the soles reach a moving shelf', () => {
+  const motion = createLetterLeapMotion();
+  const player = { x: 120, y: 65, h: 46, vx: 4.8, vy: 13, anim: 0, onGround: false, squash: 0 };
+  const shelf = { x: 100, y: 100 };
+  motion.capture({ level: {}, player }, [player, shelf]);
+  Object.assign(player, { x: 124.8, y: 76.75, vy: 0, onGround: true, squash: .28 });
+  shelf.y = 99.75;
+  for (const alpha of [0, .25, .5, .99, 1]) {
+    const view = motion.actor(player, alpha);
+    const shelfY = motion.actor(shelf, alpha).y;
+    const expectedGap = 12 * (1 - alpha);
+    assert.equal(letterLeapPose(view), alpha < 1 ? 'fall' : 'land', `${expectedGap}px above shelf`);
+    for (const world of Object.keys(LETTER_LEAP_CAST)) for (const mirror of [false, true]) {
+      const pose = letterLeapRegisteredPose(world, view, { x: view.x, y: view.y + view.h / 2, height: 76, mirror });
+      assert.ok(Math.abs(shelfY - pose.registration.sockets.feet.y - expectedGap) < 1e-8);
+    }
+  }
+  assert.equal(player.onGround, true);
+  assert.equal(player.vy, 0);
+});
+
+test('launch goes straight from grounded to takeoff, even between fixed steps', () => {
+  for (const vy of [-12.98, -19, -3.38, .62]) {
+    const player = { x: 120, y: 77, h: 46, vx: 0, vy: 0, onGround: true, squash: 0 };
+    const motion = createLetterLeapMotion();
+    motion.capture({ level: {}, player }, [player]);
+    Object.assign(player, { vy, y: player.y + vy, onGround: false });
+    assert.equal(letterLeapPose(motion.actor(player, 0)), 'idle');
+    for (const alpha of [.1, .5, .9, 1]) {
+      const view = motion.actor(player, alpha);
+      assert.equal(letterLeapPose(view), letterLeapPose(player));
+      assert.ok(Math.abs(view.y - (77 + vy * alpha)) < 1e-8);
+    }
+    assert.equal(player.onGround, false);
+    assert.equal(player.vy, vy);
+  }
 });
