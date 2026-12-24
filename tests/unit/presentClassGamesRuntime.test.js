@@ -274,7 +274,6 @@ test('spelling check marks the intact draft and Undo/reset clear its result', ()
   assert.equal(preview.hidden, false);
   assert.equal(workspace.hidden, true);
   assert.deepEqual(slots.children.map(node => node.textContent), ['', '', '']);
-  assert.equal(preview.hidden, false); assert.equal(workspace.hidden, true);
 });
 
 test('sorting keeps wrong card available, colours the selected group, then clears on reset', () => {

@@ -70,6 +70,14 @@ retained version or disable its Version URL while a retained deployment uses it.
 To disable shared hosting for a new release, disable the receipt and rebuild;
 do not change routing on already stripped prebuilt output.
 
+The additional production fallback is `dpl_AjjPAja6M1ScNXQ3DxKc4T5s8yZ3`
+(source `ed34c60351eacfe41577567b17feb0cff8a53211`), assigned to
+`literacy-path-rollback-safe.vercel.app`. Its alias requires Vercel sign-in;
+the public production aliases are separate. Preserve this explicit fallback
+and its immutable media versions alongside the live release and at least two
+other successful production rollbacks. Do not remove or reassign its alias
+during routine cleanup.
+
 Run `node --test tests/unit/sharedMediaStorage.test.js` for free-only receipt,
 routing precedence, source/staging boundaries, exact-byte verification and
 failure-safety checks. Remove task-created staging clones and full builds after
@@ -108,3 +116,35 @@ not by itself bound the number of retained deployments or erase existing usage.
 Preserve the live site, active previews and at least three prior production
 rollbacks when reviewing retention. Never remove immutable versions still used
 by retained releases.
+
+## Version 4 collection growth
+
+The current library exceeds the Free file count in the original words and
+stories collections. Version 4 splits each of those into `-a` (filenames
+starting with ASCII A–M, case insensitive) and `-b` (all other filenames).
+Speech, readers, app and art keep their existing groups, giving eight bounded
+collections. Routing uses the same partition as publication and verification;
+older version 2 and 3 receipts remain supported for rollbacks.
+
+The publisher now prepares version 4. Every collection must still fit the
+19,000-file guard, every served file must pass full-byte verification, and final
+normal deployment output must remain at most 150 MB. These guards stop releases
+when growth needs a fresh publication; they never upgrade the account. On macOS,
+publication staging uses independent native APFS clones in bounded copy batches
+because Node's Linux clone flag otherwise falls back to full copies.
+Vercel builds enforce the same output budget even if an older receipt is
+selected; changing receipt versions cannot disable the deployment limit.
+
+`tools/ignoreUnchangedDeployment.mjs` skips Git builds when only documentation,
+tests or CI files changed since Vercel's last successful deployment for that
+branch. Only Markdown documentation is skipped; JSON data and test fixtures
+remain build inputs, including production lineage receipts. It compares the
+whole change set using `VERCEL_GIT_PREVIOUS_SHA`, so a
+docs-only last commit cannot hide earlier application changes in the same push.
+Missing history or any other changed path always builds. This leaves repository
+checks running while avoiding another stored copy of an unchanged app.
+An explicit redeploy with no Git differences still builds, preserving
+environment-only updates.
+The existing production-only automatic build policy is retained. Run an
+intentional verification preview with a per-deployment Ignore Build Step
+override; do not enable automatic builds for every development push.

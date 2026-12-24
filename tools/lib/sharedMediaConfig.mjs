@@ -6,10 +6,16 @@ export function sharedMediaVercelConfig(base, release) {
   const { routes: original, error } = getTransformedRoutes(structuredClone(base));
   if (error) throw new Error(`Invalid base Vercel routing: ${error.message}`);
   const patterns = [
-    '^(/audio/production/en-US/isolated_word/.*)$',
+    ...(release.schemaVersion === 4 ? [
+      '^(/audio/production/en-US/isolated_word/[a-mA-M].*)$',
+      '^(/audio/production/en-US/isolated_word/[^a-mA-M].*)$'
+    ] : ['^(/audio/production/en-US/isolated_word/.*)$']),
     '^(/audio/production/en-US/(?:assessment_prompt|assessment_passage|instruction)/.*)$',
-    '^(/audio/production/en-US/(?:guided_page|supplemental|story_page|comprehension)/.*)$',
-    ...(release.schemaVersion === 3 ? ['^(/guided-reading/.*)$', '^(/assets/.*)$'] : []),
+    ...(release.schemaVersion === 4 ? [
+      '^(/audio/production/en-US/(?:guided_page|supplemental|story_page|comprehension)/[a-mA-M].*)$',
+      '^(/audio/production/en-US/(?:guided_page|supplemental|story_page|comprehension)/[^a-mA-M].*)$'
+    ] : ['^(/audio/production/en-US/(?:guided_page|supplemental|story_page|comprehension)/.*)$']),
+    ...(release.schemaVersion >= 3 ? ['^(/guided-reading/.*)$', '^(/assets/.*)$'] : []),
     `^(/(?:${rootsForVersion(release.schemaVersion).join('|')})/.*)$`
   ];
   const mediaRoutes = cohortsForVersion(release.schemaVersion).map((cohort, index) => ({

@@ -1,7 +1,10 @@
 // Static assets only: no R2, Worker script, database or metered compute binding.
 export const MEDIA_ROOTS = Object.freeze(['audio', 'guided-reading', 'images', 'game-assets', 'media', 'action-songs', 'models']);
-export const cohortsForVersion = version => version === 3 ? ['words', 'speech', 'stories', 'readers', 'app', 'art'] : [...COHORTS];
-export const rootsForVersion = version => version === 3 ? [...MEDIA_ROOTS, 'assets'] : [...MEDIA_ROOTS];
+export const cohortsForVersion = version => version === 4
+  ? ['words-a', 'words-b', 'speech', 'stories-a', 'stories-b', 'readers', 'app', 'art']
+  : version === 3 ? ['words', 'speech', 'stories', 'readers', 'app', 'art'] : [...COHORTS];
+export const rootsForVersion = version => version >= 3
+  ? [...MEDIA_ROOTS, 'assets', ...(version === 4 ? ['learn-decks'] : [])] : [...MEDIA_ROOTS];
 export const COHORTS = Object.freeze(['words', 'speech', 'stories', 'art']);
 export const MAX_ASSET_BYTES = 25 * 1024 * 1024;
 export const MAX_COHORT_FILES = 19_000; // Headroom under the 20,000-file Free limit.
@@ -17,17 +20,19 @@ export function validMediaPath(pathname, version = 2) {
 
 export function mediaCohort(pathname, version = 2) {
   if (!validMediaPath(pathname, version)) throw new Error('Invalid public media path');
-  if (version === 3 && pathname.startsWith('/guided-reading/')) return 'readers';
-  if (version === 3 && pathname.startsWith('/assets/')) return 'app';
-  if (pathname.startsWith('/audio/production/en-US/isolated_word/')) return 'words';
+  if (version >= 3 && pathname.startsWith('/guided-reading/')) return 'readers';
+  if (version >= 3 && pathname.startsWith('/assets/')) return 'app';
+  if (pathname.startsWith('/audio/production/en-US/isolated_word/')) return version === 4
+    ? (/^\/audio\/production\/en-US\/isolated_word\/[a-m]/i.test(pathname) ? 'words-a' : 'words-b') : 'words';
   if (/^\/audio\/production\/en-US\/(assessment_prompt|assessment_passage|instruction)\//.test(pathname)) return 'speech';
-  if (/^\/audio\/production\/en-US\/(guided_page|supplemental|story_page|comprehension)\//.test(pathname)) return 'stories';
+  if (/^\/audio\/production\/en-US\/(guided_page|supplemental|story_page|comprehension)\//.test(pathname)) return version === 4
+    ? (/^\/audio\/production\/en-US\/(guided_page|supplemental|story_page|comprehension)\/[a-m]/i.test(pathname) ? 'stories-a' : 'stories-b') : 'stories';
   return 'art';
 }
 
 export function validateRelease(release) {
   if (!release?.enabled) return false;
-  if (![2, 3].includes(release.schemaVersion) || release.provider !== 'cloudflare-static-free') throw new Error('Invalid free static media release');
+  if (![2, 3, 4].includes(release.schemaVersion) || release.provider !== 'cloudflare-static-free') throw new Error('Invalid free static media release');
   for (const cohort of cohortsForVersion(release.schemaVersion)) {
     const entry = release.cohorts?.[cohort];
     if (!entry || !HASH_PATTERN.test(entry.manifestSha256) || !Number.isSafeInteger(entry.files)

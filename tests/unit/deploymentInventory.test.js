@@ -57,6 +57,8 @@ test('Vercel input filtering retains production lineage receipts while excluding
 test('release budget fails closed at 150 MB and full-media preparation cannot ship on Vercel', () => {
   assert.doesNotThrow(() => assertDeploymentBudget({ bytes: 150_000_000, schemaVersion: 3 }));
   assert.throws(() => assertDeploymentBudget({ bytes: 150_000_001, schemaVersion: 3 }), /150 MB storage budget/);
+  assert.throws(() => assertDeploymentBudget({ bytes: 150_000_001, schemaVersion: 4 }), /150 MB storage budget/);
+  assert.throws(() => assertDeploymentBudget({ bytes: 150_000_001, schemaVersion: 2, vercel: true }), /150 MB storage budget/);
   assert.doesNotThrow(() => assertDeploymentBudget({ bytes: 5e9, schemaVersion: 3, prepare: true }));
   assert.throws(() => assertDeploymentBudget({ bytes: 5e9, schemaVersion: 3, prepare: true, vercel: true }), /cannot run in a Vercel deployment/);
 });

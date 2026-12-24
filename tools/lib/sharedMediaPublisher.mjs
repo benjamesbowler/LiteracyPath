@@ -2,10 +2,13 @@ import { createHash } from 'node:crypto';
 import { createReadStream, constants } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { cohortsForVersion, rootsForVersion, MAX_ASSET_BYTES, MAX_COHORT_FILES, MANIFEST_PATH,
   HASH_PATTERN, STATIC_HEADERS, mediaCohort, validateRelease } from '../../infra/shared-media/protocol.mjs';
 
 export const sha256 = value => createHash('sha256').update(value).digest('hex');
+const runFile = promisify(execFile);
 const signature = stat => [stat.ino, stat.size, stat.mtimeMs, stat.ctimeMs].join(':');
 
 export async function hashFile(file) {
@@ -93,12 +96,29 @@ export async function stageSharedMedia(plan, directory) {
   await fs.mkdir(staging, { recursive: false });
   for (const cohort of cohortsForVersion(plan.schemaVersion)) {
     const root = path.join(staging, cohort, 'assets');
+    const groups = new Map();
     for (const file of cohorts[cohort].files) {
       if (signature(await fs.stat(file.file)) !== file.signature) throw new Error('Media changed before staging');
       const destination = path.join(root, file.pathname.slice(1));
       await fs.mkdir(path.dirname(destination), { recursive: true });
-      await fs.copyFile(file.file, destination, constants.COPYFILE_FICLONE);
-      if (await hashFile(destination) !== file.sha256) throw new Error('Media staging checksum mismatch');
+      const directory = path.dirname(destination);
+      if (!groups.has(directory)) groups.set(directory, []);
+      groups.get(directory).push({ ...file, destination });
+    }
+    for (const [directory, files] of groups) {
+      if (process.platform === 'darwin') {
+        // Node's FICLONE falls back to full copies on macOS. Native APFS clones
+        // keep immutable staging independent without another multi-GB copy.
+        // Bounded argument batches avoid the platform's exec size limit.
+        for (let offset = 0; offset < files.length; offset += 32) {
+          await runFile('/bin/cp', ['-c', ...files.slice(offset, offset + 32).map(file => file.file), directory]);
+        }
+      } else {
+        for (const file of files) await fs.copyFile(file.file, file.destination, constants.COPYFILE_FICLONE);
+      }
+      for (const file of files) {
+        if (await hashFile(file.destination) !== file.sha256) throw new Error('Media staging checksum mismatch');
+      }
     }
     await fs.mkdir(path.join(root, '_shared-media'), { recursive: true });
     await fs.writeFile(path.join(root, MANIFEST_PATH.slice(1)), cohorts[cohort].body);

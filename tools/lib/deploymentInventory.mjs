@@ -44,7 +44,7 @@ export async function prepareDeploymentInventory({ distRoot, publicRoot }) {
 // Preparation is a local publication input, never a deployable full-media build.
 export function assertDeploymentBudget({ bytes, schemaVersion, prepare = false, vercel = false }) {
   if (prepare && vercel) throw new Error('Full-media preparation cannot run in a Vercel deployment');
-  if (schemaVersion === 3 && !prepare && bytes > 150_000_000) {
+  if ((schemaVersion >= 3 || vercel) && !prepare && bytes > 150_000_000) {
     throw new Error(`Deployment output is ${bytes} bytes, above the 150 MB storage budget. Refresh verified shared media before releasing; source assets retained.`);
   }
 }
