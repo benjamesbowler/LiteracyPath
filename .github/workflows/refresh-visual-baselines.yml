@@ -66,7 +66,7 @@ on:
         type: boolean
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}${{ inputs.scope == 'storage-regression' && format('-storage-{0}', inputs.storage_phase) || '' }}
   cancel-in-progress: true
 
 jobs:
