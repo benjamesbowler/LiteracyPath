@@ -284,6 +284,9 @@ test(`keyboard focus keeps the last book fully painted through late cover decodi
     const enlarged = await enlargeText(page);
     expect(enlarged.length).toBeGreaterThan(20);
     expect(enlarged.filter(value => !Number.isFinite(value.after) || Math.abs(value.after - value.before * 2) >= .1)).toEqual([]);
+    await expect(page.locator(".kg-books")).toHaveAttribute("data-large-labels", "true");
+    await expect(page.locator(".kg-book-card")).toHaveCount(1);
+    await expect(page.locator(".kg-books")).toHaveAttribute("data-book-pages", String(getRuntimeGuidedReadingBooks().length));
   }
   const card = page.locator(".kg-book-card").last(), cover = card.locator(".kg-book-cover");
   const focusGeometry = () => card.evaluate(element => {
@@ -306,6 +309,8 @@ test(`keyboard focus keeps the last book fully painted through late cover decodi
   await expect(cover).toHaveAttribute("data-book-cover-state", "loading");
   const loading = await focusGeometry(), loadingCover = await cover.boundingBox();
   expect(loadingCover.height).toBeGreaterThan(0);
+  await expect(cover).toBeInViewport({ ratio: 1 });
+  await expect(cover.locator(".kg-book-cover-fallback-art svg")).toBeVisible();
   await page.evaluate(() => { window.holdBookDecodes = false; window.releaseBookDecodes.splice(0).forEach(release => release()); });
   await expect(cover).toHaveAttribute("data-book-cover-state", "ready");
   await expect(cover.locator(".kg-book-cover-fallback-art")).toBeHidden();
