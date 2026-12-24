@@ -22,12 +22,16 @@ export function rhymePopStageLayout(width, height, count = 7) {
   const radius = clamp(width * .029, portrait && !short ? 32 : 30, 44);
   const rows = portrait ? 2 : 1;
   const firstCount = rows === 2 ? Math.ceil(count / 2) : count;
-  const fieldTop = portrait ? short ? 177 : 219 : short ? 150 : Math.max(194, height * .29);
+  const fieldTop = portrait ? short ? 177 : 219 : short ? clamp(123 + (height - 260) * .4, 123, 154) : Math.max(194, height * .29);
   const rowGap = short ? 64 : Math.max(72, height * .16);
   const slots = Array.from({ length: count }, (_, index) => {
     const row = index < firstCount ? 0 : 1, rowCount = row === 0 ? firstCount : count - firstCount;
     const column = row ? index - firstCount : index;
-    return { x: (column + .5) * width / rowCount, y: fieldTop + row * rowGap, r: radius };
+    // A flat row puts the outside words directly behind their neighbours
+    // on a short screen. Bow the ends down to give each its own line of sight.
+    const edge = Math.min(index, count - index - 1);
+    const drop = short && !portrait ? (edge === 0 ? 40 : edge === 1 ? 9 : 0) : 0;
+    return { x: (column + .5) * width / rowCount, y: fieldTop + row * rowGap + drop, r: radius };
   });
   return { width, height, slots, radius, portrait, short,
     heroHeight: portrait ? short ? clamp((height-286)*.95, 52, 128) : clamp(height * .22, 86, 128) : clamp(height * .28, 86, 225),
@@ -69,6 +73,48 @@ export function rhymeOperatorPlacement(art, actionId, frame, layout, geometry) {
   if (left < region.left) placement.x += region.left-left;
   else if (right > region.right) placement.x -= right-region.right;
   return placement;
+}
+
+// Aim depends only on the pointer or the currently focused balloon. Lock the
+// painted mouth through contact even if a pointer moves during the 85 ms windup.
+export function rhymeSightGeometry(state, width, height) {
+  const tracking = state.balloons.find(balloon => balloon.id === state.keyboardBubbleId);
+  const release = state.elapsed - state.actionAt < .15 && state.releaseAim;
+  return rhymeLauncherGeometry(width, height, release || tracking || state.aim);
+}
+
+function drawSight(ctx, geometry, elapsed, still) {
+  const { muzzle, target, direction } = geometry;
+  const span = (target.x - muzzle.x) * direction.x + (target.y - muzzle.y) * direction.y;
+  if (span < 18) return;
+  ctx.save();
+  // Draw beneath every printed choice. The dots indicate direction only.
+  const spacing = Math.max(15, span / 19);
+  for (let d = spacing * (still ? .6 : (elapsed * 1.7) % 1); d < span; d += spacing) {
+    const x = muzzle.x + direction.x * d, y = muzzle.y + direction.y * d;
+    ctx.beginPath(); ctx.arc(x, y, 4 - 1.7 * d / span, 0, Math.PI * 2);
+    ctx.lineWidth = 1.8; ctx.strokeStyle = '#153959cc'; ctx.stroke();
+    ctx.fillStyle = '#fff7c4'; ctx.fill();
+  }
+  ctx.restore();
+}
+
+function scatterStreamers(ctx, burst, life) {
+  const phase = 1 - life;
+  const palette = ['#fff4a6', '#ff728d', '#63eff1', '#ffbe3e'];
+  ctx.save(); ctx.translate(burst.x, burst.y);
+  ctx.globalAlpha = Math.min(1, life * 2.5);
+  for (let i = 0; i < 12; i++) {
+    const angle = i * Math.PI / 6 + .19;
+    const distance = 18 + (1 - life * life) * (36 + (i % 3) * 13);
+    const x = Math.cos(angle) * distance;
+    const y = Math.sin(angle) * distance + phase * (phase * 54 - 36);
+    ctx.save(); ctx.translate(x, y); ctx.rotate(angle + phase * (i % 2 ? 7 : -7));
+    ctx.fillStyle = palette[i % 4];
+    ctx.fillRect(-5, -2, 10, 3 + Math.sin(phase * 14 + i));
+    ctx.restore();
+  }
+  ctx.restore();
 }
 
 export function createRhymePopWorld(canvas, { difficulty, onDelivery = () => {} }) {
@@ -118,12 +164,42 @@ export function createRhymePopWorld(canvas, { difficulty, onDelivery = () => {} 
       const scale = Math.max(width / venue.asset.width, height / venue.asset.height);
       ctx.drawImage(venue.image, (width - venue.asset.width * scale) / 2, (height - venue.asset.height * scale) / 2, venue.asset.width * scale, venue.asset.height * scale);
     }
+    // The windsock and bunting sit behind every word. Their motion carries
+    // no information about which balloons belong to this family.
+    const breeze = state.steadyAir || reducedMotion?.matches ? 0 : Math.sin(state.elapsed*1.5);
+    ctx.save(); ctx.translate(width*.08,height*.44);
+    ctx.strokeStyle='#7a4329';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,62);ctx.stroke();
+    ctx.scale(Math.min(1,width/640),Math.min(1,width/640));
+    ctx.rotate(state.steadyAir?1.38:.3+breeze*.22);
+    for(let n=0;n<5;n++){
+      ctx.fillStyle=n%2?'#fff6d2':'#db442e';
+      ctx.beginPath();ctx.moveTo(0,n-12);ctx.lineTo(15,n-11);ctx.lineTo(15,11-n);ctx.lineTo(0,12-n);ctx.fill();
+      ctx.translate(15,0);ctx.rotate(.11*breeze);
+    }
+    ctx.restore();
+    ctx.save();ctx.translate(width*.08,height*.44+18);ctx.lineWidth=2;ctx.strokeStyle='#735835';
+    ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-width*.04,18,-width*.08,-5);ctx.stroke();
+    for(let i=0;i<3;i++) {
+      ctx.save();ctx.translate(-(i+1)*width*.02,4);ctx.rotate(-breeze*.33);
+      ctx.fillStyle=['#ffc031','#2b959b','#de5944'][i];ctx.beginPath();ctx.moveTo(-6,0);ctx.lineTo(6,0);ctx.lineTo(0,15);ctx.fill();ctx.restore();
+    }
+    ctx.restore();
     // Decorative layers are independent of labels and correctness.
     if (kit) for (const side of [0, 1]) part(kit, 'rail', { x: side ? width - Math.min(180, width * .22) : 0, y: height - 54,
       width: Math.min(180, width * .22), height: 58 });
+    const geometry = rhymeSightGeometry(state, width, height);
+    if (!state.celebrating) drawSight(ctx, geometry, state.elapsed, reducedMotion?.matches || state.steadyAir);
     for (const balloon of state.balloons) {
       const r = balloon.r, index = (balloon.id + state.stage * 3) % 5;
       const rect = kit?.asset.parts.balloons[index], face = kit?.asset.parts.faces[index];
+      ctx.save();
+      ctx.fillStyle = 'rgba(19,48,84,.18)';
+      ctx.beginPath(); ctx.arc(balloon.x + 2, balloon.y + 5, r * .99, 0, Math.PI * 2); ctx.fill();
+      if (state.keyboardBubbleId === balloon.id) {
+        ctx.lineWidth = 9; ctx.strokeStyle = '#fff5bb';
+        ctx.beginPath(); ctx.arc(balloon.x, balloon.y, r + 5, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.restore();
       if (kit) {
         const scale = r * 2.12 / (rect[2] - rect[0]);
         ctx.drawImage(kit.image, rect[0], rect[1], rect[2]-rect[0], rect[3]-rect[1], balloon.x - (face[0]-rect[0])*scale,
@@ -141,11 +217,17 @@ export function createRhymePopWorld(canvas, { difficulty, onDelivery = () => {} 
         ctx.beginPath(); ctx.arc(balloon.x, balloon.y, r + 5, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
       }
     }
-    const geometry = rhymeLauncherGeometry(width, height, state.aim);
-    const frame = rhymeLauncherActionFrame(state.elapsed, state.actionAt, state.aim.x, width, state.errorAt, state.celebrationAt);
+    const frame = rhymeLauncherActionFrame(state.elapsed, state.actionAt, geometry.target.x, width, state.errorAt, state.celebrationAt);
     const placement = rhymeOperatorPlacement(art, actionId, frame, layout, geometry);
     const pose = art.pose(actionId, frame, placement), pressPose = art.pose(actionId, 6, placement);
     const socket = pressPose.sockets[RHYME_POP_ART[actionId].anatomy];
+    ctx.save();
+    for (const [x, y, radius] of [[placement.x, placement.y, placement.height * .4],
+      [geometry.pivot.x, geometry.supportFloor, geometry.barrelLength * .54]]) {
+      ctx.fillStyle = '#4b231d58';
+      ctx.beginPath(); ctx.ellipse(x, y, radius, radius * .13, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
     const leverBase = { x: socket.x + 4, y: layout.floor - 6 }, restGrip = { x: socket.x - 3, y: socket.y - 10 };
     const leverGrip = frame === 6 ? socket : restGrip;
     if (kit) {
@@ -174,8 +256,15 @@ export function createRhymePopWorld(canvas, { difficulty, onDelivery = () => {} 
     }
     for (const shot of state.shots) {
       if (!reducedMotion?.matches) {
-        ctx.strokeStyle = '#ffffffa8'; ctx.lineWidth = 3; ctx.beginPath();
-        shot.trail.forEach((point, index) => index ? ctx.lineTo(point.x, point.y) : ctx.moveTo(point.x, point.y)); ctx.stroke();
+        ctx.save(); ctx.lineCap = 'round';
+        for (const [i, point] of shot.trail.entries()) {
+          const next = shot.trail[i + 1] || shot, phase = (i + 1) / shot.trail.length;
+          ctx.globalAlpha = phase * .85;
+          ctx.strokeStyle = '#fff2a4'; ctx.lineWidth = shot.r * phase;
+          ctx.beginPath(); ctx.moveTo(point.x, point.y); ctx.lineTo(next.x, next.y); ctx.stroke();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth *= .44; ctx.stroke();
+        }
+        ctx.restore();
       }
       if (!part(kit, 'orb', { x: shot.x-shot.r, y: shot.y-shot.r, width: shot.r*2, height: shot.r*2 })) {
         ctx.fillStyle = '#ffcf3d'; ctx.beginPath(); ctx.arc(shot.x, shot.y, shot.r, 0, Math.PI*2); ctx.fill();
@@ -183,6 +272,7 @@ export function createRhymePopWorld(canvas, { difficulty, onDelivery = () => {} 
     }
     for (const burst of state.bursts) {
       const life = 1 - (state.elapsed-burst.at)/.5; if (life <= 0) continue;
+      if (!reducedMotion?.matches) scatterStreamers(ctx, burst, life);
       ctx.save(); ctx.globalAlpha = reducedMotion?.matches ? 1 : life;
       part(kit, 'ribbon', { x: burst.x-24, y: burst.y-20-(reducedMotion?.matches ? 0 : (1-life)*24), width: 48, height: 42 }); ctx.restore();
     }

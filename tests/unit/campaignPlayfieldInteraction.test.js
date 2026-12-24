@@ -61,12 +61,22 @@ test('all family action sounds are distinct bounded owned PCM with retained prov
 });
 
 test('a physical effect neither cancels speech nor claims stimulus delivery, and stop owns both buses', async () => {
-  const sources=[];
+  const sources=[], tones=[];
   class Context {
     state='running';sampleRate=44100;currentTime=0;destination={};
     resume(){return Promise.resolve();}
     close(){return Promise.resolve();}
-    createGain(){return {gain:{value:1},connect(){},disconnect(){}};}
+    createGain(){
+      const gain = {value:1, setValueAtTime(){}, exponentialRampToValueAtTime(v){this.peak=Math.max(this.peak||0,v);}};
+      return {gain,connect(){},disconnect(){}};
+    }
+    createOscillator(){
+      return {
+        frequency:{}, connect(envelope){this.envelope=envelope;},
+        start(t){this.time=t; tones.push(this);},
+        stop(t){if(t===undefined)this.cancelled=true;}, disconnect(){}
+      };
+    }
     createBuffer(){return {duration:0,length:1};}
     decodeAudioData(){return Promise.resolve({duration:.3,length:1000});}
     createBufferSource(){
@@ -84,7 +94,22 @@ test('a physical effect neither cancels speech nor claims stimulus delivery, and
   assert.equal(voice.stopped,undefined);
   const effects=sources.filter(s=>s.buffer?.length===1000);
   assert.equal(effects.length,2);
+  audio.sfx('spring');
+  assert.equal(tones.length,2);
+  assert.ok(tones.every(t=>t.envelope.gain.peak===.16));
+  const tune=[392,440,494,523,494,440,415,392];
+  audio.sfx('song',tune);
+  assert.ok(tones.slice(0,2).every(t=>t.cancelled));
+  assert.deepEqual(tones.slice(2).map(t=>t.frequency.value),tune);
+  assert.deepEqual(tones.slice(2).map(t=>t.time),tune.map((_,i)=>i*.2));
+  assert.ok(tones.every(t=>t.envelope.gain.peak===.16));
+  assert.equal(voice.stopped,undefined);
   audio.stop();
+  assert.ok(tones.every(t=>t.cancelled));
+  audio.setMuted(true);
+  audio.sfx('song',tune);
+  audio.sfx('spring');
+  assert.equal(tones.length,10);
   assert.equal(await speech,false);
   assert.ok(effects.every(s=>s.stopped));
   audio.dispose();

@@ -6,7 +6,7 @@
   "scripts": {
     "check:security-remediation": "npm audit --audit-level=high && node --test tests/unit/csvCell.test.js tests/unit/privateSourceMapDirectory.test.js tests/unit/learnGamesProgressSecurity.test.js tests/unit/databasePolicyContract.test.js tests/unit/hostedSchemaDriftContract.test.js tests/unit/studentLoginPolicy.test.js && node tools/db/verifyGameProgressSecurity.mjs",
     "dev": "vite",
-    "prebuild": "node tools/buildPhysicalPalArtData.mjs && node tools/generateGameRecoveryAssets.mjs && node tools/generateAudioManifest.js && node tools/generateLedaWordLookup.mjs && node tools/generateShellAudioPaths.mjs && node tools/generateLiteracyMockRuntime.mjs && node tools/generateVocabularyRuntime.mjs && node tools/generateBookIndex.js && node tools/generateSageSoft.mjs && node tools/registerWorldDiscoveryCohorts.mjs --check && node tools/buildGuidedReadingReplacementImages.mjs --check",
+    "prebuild": "node tools/buildPhysicalPalArtData.mjs && node tools/generateGameRecoveryAssets.mjs && node tools/generateReadingRoomAudio.mjs && node tools/generateAudioManifest.js && node tools/generateLedaWordLookup.mjs && node tools/generateShellArtwork.mjs && node tools/generateShellAudioPaths.mjs && node tools/generateLiteracyMockRuntime.mjs && node tools/generateVocabularyRuntime.mjs && node tools/generateBookIndex.js && node tools/generateSageSoft.mjs && node tools/registerWorldDiscoveryCohorts.mjs --check && node tools/buildGuidedReadingReplacementImages.mjs --check",
     "build": "vite build",
     "gen:image": "node tools/generateImage.mjs",
     "analyze": "ANALYZE_BUNDLE=true vite build",
@@ -284,7 +284,7 @@
     "jszip": "^3.10.1",
     "openai": "^6.38.0",
     "pdf-lib": "1.17.1",
-    "phaser": "^4.2.0",
+    "phaser": "^4.3.0",
     "postprocessing": "^6.39.2",
     "pptxgenjs": "^4.0.1",
     "react": "^19.2.6",
@@ -321,7 +321,7 @@
     },
     "exceljs": {
       "archiver": "8.0.0",
-      "unzipper": "0.12.4",
+      "unzipper": "0.12.5",
       "uuid": "11.1.1"
     },
     "brace-expansion": "5.0.12",

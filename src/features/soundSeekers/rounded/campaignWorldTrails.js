@@ -54,6 +54,15 @@ export function getCampaignTrail(layout) {
   return { id: CAMPAIGN_TRAIL_ID, stageId: layout.stageId, worldId: layout.worldId, label: theme.label, origin: layout.spawn, checkpoints };
 }
 
+// Existing final lookout receipts remain authoritative. The earlier markers
+// are separate narrative discoveries so concurrent visits merge by union.
+export function campaignTrailProgress(trail, discoveries = []) {
+  if (discoveries.includes(trail.id)) return trail.checkpoints.length;
+  let index = 0;
+  while (index+1 < trail.checkpoints.length && discoveries.includes(trail.id+'-'+(index+1))) index++;
+  return index;
+}
+
 export function campaignTrailTarget(trail, index) {
   const point = trail?.checkpoints[index];
   return point ? { id: trail.id, kind: CAMPAIGN_TRAIL_ID, label: point.label, point } : null;

@@ -133,13 +133,13 @@ export const storyQuests = [
       {
         "id": "p05_tiny_tracks",
         "text": [
-          "Pip follows wet tracks to the rock.",
-          "Stone leans down.",
-          "A tiny foot slips behind the moss."
+          "The wet tracks stop at the rock.",
+          "“Look, Stone!” says Pip.",
+          "Tiny toes stick out from under the moss."
         ],
         "imageUrl": "/images/story-quests/moonwood/pip-stone-loud-thing/p05_tiny_tracks.webp?v=4f55434462bd",
         "imageAlt": "Pip crouches beside three clear wet frog prints ending at the mossy rock. Stone bends above him. One tiny green frog foot peeps behind the moss.",
-        "audioUrl": "/audio/production/en-US/story_page/pip-follows-wet-tracks-to-the-rock-stone-leans-down-a-tiny-foot-slips-be-9b2ea86579.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/the-wet-tracks-stop-at-the-rock-look-stone-says-pip-tiny-toes-stick-out-a2607e2eef.mp3",
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
@@ -158,13 +158,13 @@ export const storyQuests = [
       {
         "id": "p05_reeds_shake",
         "text": [
-          "Pip parts the reeds beside the rock.",
-          "Stone leans down.",
-          "Something small opens a very wide mouth."
+          "Pip parts the shaking reeds by the rock.",
+          "“Look, Stone!”",
+          "A tiny green face opens a huge mouth."
         ],
         "imageUrl": "/images/story-quests/moonwood/pip-stone-loud-thing/p05_reeds_shake.webp?v=84f06295ac01",
         "imageAlt": "Pip holds two reeds apart, revealing a tiny green frog with its mouth opening on the mossy rock. Stone bends to look, remaining much larger than Pip.",
-        "audioUrl": "/audio/production/en-US/story_page/pip-parts-the-reeds-beside-the-rock-stone-leans-down-something-small-ope-679254d336.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/pip-parts-the-shaking-reeds-by-the-rock-look-stone-a-tiny-green-face-ope-edd6c54cd7.mp3",
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
@@ -468,7 +468,7 @@ export const storyQuests = [
     "hook": "A croak shakes Hollow Oak. What in the marsh made that sound?",
     "readingSupport": "Listen together or read with an adult; independent reading depends on the child’s taught words and reading experience.",
     "coverImageAlt": "A tiny voice makes a very big noise.",
-    "contentRevision": "2026-09-29-story-quests-v2"
+    "contentRevision": "2026-12-12-story-choices"
   },
   {
     "id": "mw_ra_c_02_fern_wren_walking_garden",
@@ -954,12 +954,12 @@ export const storyQuests = [
         "id": "p12_ending_calm",
         "text": [
           "Wren gives the dancer one green drop.",
-          "Its leaves lift. Its feet keep tapping.",
-          "\"Leaves and feet!\" says Wren."
+          "Up go the leaves. Pit-pat!",
+          "“Leaves and feet!” says Wren."
         ],
         "imageUrl": "/images/story-quests/moonwood/fern-wren-walking-garden/p12_ending_calm.webp?v=e1f0f321ab8d",
         "imageAlt": "Wren releases one green drop onto the smallest dancing seedling. Its two leaves rise upright while its purple root-feet keep tapping. Fern watches beside the other two washed, resting pots inside the closed garden gate.",
-        "audioUrl": "/audio/production/en-US/story_page/wren-gives-the-dancer-one-green-drop-its-leaves-lift-its-feet-keep-tappi-d65e47f77e.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/wren-gives-the-dancer-one-green-drop-up-go-the-leaves-pit-pat-leaves-and-133463df6a.mp3",
         "narrationNeedsRebuild": false,
         "choicePrompt": "Read again or finish?",
         "skillTags": [
@@ -987,7 +987,7 @@ export const storyQuests = [
     "hook": "Wren’s potion gives the flowerpots feet.",
     "readingSupport": "Listen together or read with an adult; independent reading depends on the child’s taught words and reading experience.",
     "coverImageAlt": "Wren’s potion gives the flowerpots feet.",
-    "contentRevision": "2026-09-29-story-quests-v2"
+    "contentRevision": "2026-12-12-story-choices"
   },
   {
     "id": "mw_ra_c_03_luna_burrow_star_shell_door",
@@ -1425,21 +1425,20 @@ export const storyQuests = [
       {
         "id": "p10_door_open_ending",
         "text": [
-          "Burrow draws the stars on his map.",
-          "Luna points with one wing.",
-          "\"It's you, Luna!\" says Burrow."
+          "Burrow draws the blue stars on his map.",
+          "Luna points. Two eyes. Two wings.",
+          "“It’s you, Luna!” says Burrow."
         ],
         "imageUrl": "/images/story-quests/moonwood/luna-burrow-star-shell-door/p10_door_open_ending.webp?v=0e3345e5909d",
         "imageAlt": "Burrow draws an owl-shaped arrangement of the room’s blue star crystals in an empty corner of his map. Luna indicates the matching constellation above them with her feathered wing; the door remains open behind them.",
-        "audioUrl": "/audio/production/en-US/story_page/burrow-draws-the-stars-on-his-map-luna-points-with-one-wing-it-s-you-lun-4c765f775e.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/burrow-draws-the-blue-stars-on-his-map-luna-points-two-eyes-two-wings-it-49bf6530f7.mp3",
         "narrationNeedsRebuild": false,
         "choicePrompt": "Read again or finish?",
         "skillTags": [
           "luna",
           "burrow",
           "map",
-          "stars",
-          "wing"
+          "stars"
         ],
         "choices": [
           {
@@ -1460,7 +1459,7 @@ export const storyQuests = [
     "hook": "A glowing map leads to a locked door.",
     "readingSupport": "Listen together or read with an adult; independent reading depends on the child’s taught words and reading experience.",
     "coverImageAlt": "A glowing map leads to a locked door.",
-    "contentRevision": "2026-09-29-story-quests-v2"
+    "contentRevision": "2026-12-12-story-choices"
   },
   {
     "id": "mw_ra_c_04_dewdrop_flint_lost_glow",
@@ -1667,13 +1666,13 @@ export const storyQuests = [
       {
         "id": "p06_glow_cave",
         "text": [
-          "The glow sleeps on dry moss.",
-          "Its round body gives off gold light.",
-          "\"Its stream is dry,\" says Dewdrop."
+          "A tiny snore. Dewdrop nods. “That’s our glow.”",
+          "It sleeps on the dry moss.",
+          "Gold light spills across the empty stream."
         ],
         "imageUrl": "/images/story-quests/moonwood/dewdrop-flint-lost-glow/p06_glow_cave.webp?v=5e26e9722756",
         "imageAlt": "A small round gold creature sleeps curled on a dry moss mound inside the cave. The empty stream channel reaches the mound. Flint and Dewdrop look in from the entrance; Flint’s lantern is still lit.",
-        "audioUrl": "/audio/production/en-US/story_page/the-glow-sleeps-on-dry-moss-its-round-body-gives-off-gold-light-its-stre-c3c345a66e.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/a-tiny-snore-dewdrop-nods-that-s-our-glow-it-sleeps-on-the-dry-moss-gold-0937a2a4b2.mp3",
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
@@ -1982,7 +1981,7 @@ export const storyQuests = [
     "hook": "The paths are dark. Where is the little glow?",
     "readingSupport": "Listen together or read with an adult; independent reading depends on the child’s taught words and reading experience.",
     "coverImageAlt": "The paths are dark. Where is the little glow?",
-    "contentRevision": "2026-09-29-story-quests-v2"
+    "contentRevision": "2026-12-12-story-choices"
   },
   {
     "id": "dp_ra_b_01_chompy_big_lunch_hunt",
@@ -2323,10 +2322,10 @@ export const storyQuests = [
       {
         "id": "p08_thank_you_ending",
         "imageUrl": "/images/story-quests/dino-pals/chompy-lunch-hunt/p08_thank_you_ending.webp?v=7fd130d148cc",
-        "audioUrl": "/audio/production/en-US/story_page/grumpy-takes-a-bite-of-melon-chompy-s-tummy-stops-rumbling-6c0e4acd0f.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/grumpy-bites-the-melon-chompy-munches-berries-no-more-rumbles-6913218a15.mp3",
         "text": [
-          "Grumpy takes a bite of melon.",
-          "Chompy’s tummy stops rumbling."
+          "Grumpy bites the melon. Chompy munches berries.",
+          "No more rumbles!"
         ],
         "choices": [
           {
@@ -2342,7 +2341,9 @@ export const storyQuests = [
         "imageAlt": "Grumpy eats melon while Chompy, Sunny and Bouncy enjoy their own picnic plates.",
         "narrationNeedsRebuild": false,
         "skillTags": [
+          "chompy",
           "grumpy",
+          "berries",
           "melon"
         ],
         "replayPrompt": "What if you take the berries straight to Sunny?",
@@ -2351,10 +2352,10 @@ export const storyQuests = [
       {
         "id": "p04_sunny_shares",
         "imageUrl": "/images/story-quests/dino-pals/chompy-lunch-hunt/p04_sunny_shares.webp?v=5137f6361d19",
-        "audioUrl": "/audio/production/en-US/story_page/sunny-brings-fruit-to-the-picnic-rock-chompy-puts-down-his-berry-basket-a49dd8930e.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/sunny-brings-fruit-to-the-rock-melon-slices-chompy-sets-down-his-berry-b-33c56086de.mp3",
         "text": [
-          "Sunny brings fruit to the picnic rock.",
-          "Chompy puts down his berry basket."
+          "Sunny brings fruit to the rock. Melon slices!",
+          "Chompy sets down his berry basket."
         ],
         "choices": [
           {
@@ -2363,14 +2364,14 @@ export const storyQuests = [
           }
         ],
         "choicePrompt": "",
-        "imageAlt": "Sunny brings fruit and Chompy puts his full green leaf basket on Big Flat Rock.",
+        "imageAlt": "Sunny holds out a leaf plate of melon slices. Chompy sets his basket of berries on the flat rock.",
         "narrationNeedsRebuild": false,
         "skillTags": [
           "chompy",
           "sunny",
           "berry",
           "basket",
-          "picnic",
+          "melon",
           "fruit",
           "rock"
         ]
@@ -2557,7 +2558,7 @@ export const storyQuests = [
     "shortTitle": "Chompy’s Picnic",
     "childSynopsis": "Will everyone find a favourite picnic food?",
     "hook": "Will everyone find a favourite picnic food?",
-    "contentRevision": "2026-09-29-story-quests-v2"
+    "contentRevision": "2026-12-12-story-choices"
   },
   {
     "id": "dp_ra_b_02_sunnys_rainy_day_rescue",
@@ -2623,10 +2624,10 @@ export const storyQuests = [
       {
         "id": "p01_start",
         "imageUrl": "/images/story-quests/dino-pals/sunny-rainy-rescue/p01_start.webp?v=e3c45d004217",
-        "audioUrl": "/audio/production/en-US/story_page/cold-rain-soaks-grumpy-and-dozy-sunny-looks-for-a-dry-place-247e8a06f3.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/rain-grumpy-and-sunny-look-for-shelter-dozy-hugs-his-dripping-pillow-5ccf3d0d23.mp3",
         "text": [
-          "Cold rain soaks Grumpy and Dozy.",
-          "Sunny looks for a dry place."
+          "Rain! Grumpy and Sunny look for shelter.",
+          "Dozy hugs his dripping pillow."
         ],
         "choices": [
           {
@@ -2646,7 +2647,7 @@ export const storyQuests = [
           "grumpy",
           "dozy",
           "rain",
-          "dry"
+          "pillow"
         ],
         "play": {
           "prompt": "Help Sunny find a dry spot.",
@@ -3039,7 +3040,7 @@ export const storyQuests = [
     "shortTitle": "Sunny’s Rainy Rescue",
     "childSynopsis": "Help Sunny find shelter from the rain.",
     "hook": "Dozy's pillow is getting soaked. Can Sunny find a dry place?",
-    "contentRevision": "2026-09-29-story-quests-v2"
+    "contentRevision": "2026-12-12-story-choices"
   },
   {
     "id": "dp_ra_b_03_grumpy_almost_good_day",
@@ -4442,7 +4443,7 @@ export const storyQuests = [
             "nextPageId": "p03_moss"
           }
         ],
-        "choicePrompt": "What can lie flat?",
+        "choicePrompt": "The leaf tips. What can stay flat?",
         "imageAlt": "Shy’s leaf tips and the snail slides gently back onto the sand.",
         "narrationNeedsRebuild": false,
         "skillTags": [
@@ -4469,7 +4470,7 @@ export const storyQuests = [
             "nextPageId": "p03_moss"
           }
         ],
-        "choicePrompt": "What can lie flat?",
+        "choicePrompt": "The twig rolls. What can stay still?",
         "imageAlt": "A rounded twig rolls and the snail withdraws into its shell; Shy pauses to give it space.",
         "narrationNeedsRebuild": false,
         "skillTags": [
@@ -4751,7 +4752,7 @@ export const storyQuests = [
     "shortTitle": "Shy’s Snail Trail",
     "childSynopsis": "Help one tiny snail reach the cool shade.",
     "hook": "Help one tiny snail reach the cool shade.",
-    "contentRevision": "2026-09-29-story-quests-v2"
+    "contentRevision": "2026-12-12-story-choices"
   },
   {
     "id": "story_quest_short_a_sam_pam_01",
@@ -4973,7 +4974,7 @@ export const storyQuests = [
         "text": [
           "Pam can pat the cat."
         ],
-        "imageUrl": "/images/story-quests/sam-pam/page-03.webp?v=b1801bba555a",
+        "imageUrl": "/images/story-quests/sam-pam/page-03.webp?v=7a4b0e3cd006",
         "audioUrl": "/audio/production/en-US/story_page/pam-can-pat-the-cat-d2ec1ea06e.mp3",
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
@@ -5516,11 +5517,11 @@ export const storyQuests = [
         ],
         "choices": [
           {
-            "label": "Wear the hat",
+            "label": "Clucky wears the hat",
             "nextPageId": "p09_pond_ending"
           },
           {
-            "label": "Lend it to Muddy",
+            "label": "Muddy wears the hat",
             "nextPageId": "p09_fancy_muddy_ending"
           }
         ],
@@ -5607,7 +5608,7 @@ export const storyQuests = [
     "shortTitle": "The Missing Hat",
     "childSynopsis": "Where did Clucky’s red hat go?",
     "hook": "Clucky's red hat blows away. Where should Muddy and Splashy look?",
-    "contentRevision": "2026-09-29-story-quests-v2"
+    "contentRevision": "2026-12-12-story-choices"
   },
   {
     "id": "mp_ra_a_02_shy_cuddly_quiet_adventure",
@@ -6049,7 +6050,7 @@ export const storyQuests = [
       {
         "id": "p02_bouncy",
         "text": [
-          "Bouncy springs up and catches it."
+          "Bouncy springs up and catches it!"
         ],
         "imageUrl": "/images/story-quests/meadow-pals/bouncy-speedy-map/p02_bouncy.webp?v=53f971841ac9",
         "audioUrl": "/audio/production/en-US/story_page/bouncy-springs-up-and-catches-it-381df69ae9.mp3",
@@ -6070,10 +6071,10 @@ export const storyQuests = [
       {
         "id": "p04_map_caught",
         "text": [
-          "Speedy runs ahead and catches it."
+          "Speedy runs. Snap! He catches it!"
         ],
         "imageUrl": "/images/story-quests/meadow-pals/bouncy-speedy-map/p04_map_caught.webp?v=d33b135395e0",
-        "audioUrl": "/audio/production/en-US/story_page/speedy-runs-ahead-and-catches-it-5e24824571.mp3",
+        "audioUrl": "/audio/production/en-US/story_page/speedy-runs-snap-he-catches-it-8caeecf1ff.mp3",
         "narrationNeedsRebuild": false,
         "choicePrompt": "",
         "skillTags": [
@@ -6255,7 +6256,7 @@ export const storyQuests = [
     "shortTitle": "The Flying Map",
     "childSynopsis": "Their map blows away. Where is Tiny?",
     "hook": "Their map blows away before they can find Tiny at the big tree.",
-    "contentRevision": "2026-09-29-story-quests-v2"
+    "contentRevision": "2026-12-12-story-choices"
   },
   {
     "id": "mp_ra_a_04_brave_tiny_big_little_rescue",
@@ -6545,7 +6546,7 @@ export const storyQuests = [
         "imageUrl": "/images/story-quests/meadow-pals/brave-tiny-rescue/p07_clucky_happy.webp?v=0dfd1623f3b5",
         "audioUrl": "/audio/production/en-US/story_page/tiny-gives-clucky-the-hat-e2206d123c.mp3",
         "narrationNeedsRebuild": false,
-        "choicePrompt": "How will Clucky thank them?",
+        "choicePrompt": "Two feathers or a turn in the hat?",
         "skillTags": [
           "hat"
         ],
@@ -6636,7 +6637,7 @@ export const storyQuests = [
     "shortTitle": "The Little Rescue",
     "childSynopsis": "Brave falls into a flowerpot. Who can help?",
     "hook": "Brave falls into a flowerpot while helping Clucky find her hat.",
-    "contentRevision": "2026-09-29-story-quests-v2"
+    "contentRevision": "2026-12-12-story-choices"
   }
 ];
 

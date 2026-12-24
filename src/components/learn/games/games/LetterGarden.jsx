@@ -1,5 +1,8 @@
+import { GardenEncore } from "./ValleyEncore.jsx";
 import { AdventureGame } from "./AdventureGame.jsx";
 import { useMemo, useState } from "react";
+import { phonicsPictureClue } from "../../../../utils/phonicsPicturePrompts.js";
+import { getChildWordAsset } from "../../../../data/childAssets.js";
 import { CAST } from "../../../../features/soundSeekers/v3/content/cast.js";
 import { WordPicture, PhonicsTargetHint } from "./PhonicsPlayShared.jsx";
 import { useRecordedPracticeCue } from "../shared/useRecordedPracticeCue.js";
@@ -16,47 +19,66 @@ function Flower({ grown, kind = "sunflower" }) {
   </svg>;
 }
 
+function gardenClue(word) {
+  return phonicsPictureClue(word) || ({
+    gave: "Handed over", form: "A shape", hive: "A home for bees", sand: "On a beach", bull: "A big farm animal",
+    boom: "A loud noise", chap: "A man", carp: "A kind of fish", feel: "Touch", wish: "A hope",
+    woof: "A dog’s bark", fishes: "Tries to catch fish", strung: "Put on a thread", drain: "Water runs down it",
+    shoot: "A new sprout", shark: "A big fish", chard: "Leafy greens", cheep: "A chick’s call", store: "A shop"
+  })[word] || "Grow";
+}
+
 function GardenBed({ rounds, state, isSoundEnabled }) {
   const round = rounds[state.index], solved = state.grown.some(item => item.id === round.id);
-  const [wrong, setWrong] = useState("");
+  const [wrongLetter, setWrongLetter] = useState(() => state.worldSnapshot?.gardenHintIndex === state.index
+    ? state.worldSnapshot?.gardenWrongLetter || "" : "");
   const [mistakes, setMistakes] = useState(() => state.worldSnapshot?.gardenHintIndex === state.index ? state.worldSnapshot.gardenHintMistakes || 0 : 0);
-  const { canHear, replay } = useRecordedPracticeCue(round.word, isSoundEnabled && !state.paused, true, state.ownReplay);
+  const { canHear, replay, unavailable, delivered } = useRecordedPracticeCue(round.word, isSoundEnabled && !state.paused, true, state.ownReplay);
   const letters = solved ? [...round.word] : [...round.sourceWord];
   const seeds = useMemo(() => {
     const expected = round.word[round.changeIndex], old = round.sourceWord[round.changeIndex];
-    // Three plausible seeds keep the direct choice readable on small phones.
-    // Difficulty comes from the word/grapheme contrast, never smaller targets.
-    const count = 3;
-    const chosen = new Set([expected, old, ...round.bank.filter(letter => letter !== expected && letter !== old).slice(0, count - 2)]);
+    // Preserve the order of the valid seeds from older, alphabet-padded
+    // saved banks. Only a reviewed third spelling can add a third seed.
+    const chosen = new Set([expected, old, round.contrastWord?.[round.changeIndex]]);
     return round.bank.filter(letter => chosen.has(letter));
   }, [round]);
+  const keep = [round.sourceWord.slice(0, round.changeIndex), round.sourceWord.slice(round.changeIndex + 1)].filter(Boolean).join(" and ");
+  const wrong = !solved && seeds.includes(wrongLetter) && wrongLetter !== round.word[round.changeIndex]
+    ? `You picked ${wrongLetter}. Keep ${keep}. Try ${round.changeIndex === 0 ? "the first sound" : "letter " + (round.changeIndex + 1)} again.` : "";
+  const comparison = wrong && (wrongLetter === round.sourceWord[round.changeIndex] ? round.sourceWord : round.contrastWord);
+  const prior = comparison || round.sourceWord;
   function plant(letter) {
     if (state.paused || solved) return;
-    const next = [...round.sourceWord]; next[round.changeIndex] = letter;
-    if (next.join("") !== round.word) {
-      setWrong(`${letter} makes ${next.join("")}. Listen again. Change letter ${round.changeIndex + 1}.`);
+    if (letter !== round.word[round.changeIndex]) {
+      setWrongLetter(letter);
       setMistakes(mistakes + 1);
-      state.onWorldSnapshot?.({ ...state.worldSnapshot, gardenHintIndex: state.index, gardenHintMistakes: mistakes + 1 });
+      state.onWorldSnapshot?.({ ...state.worldSnapshot, gardenHintIndex: state.index, gardenHintMistakes: mistakes + 1, gardenWrongLetter: letter });
     }
-    else setWrong("");
-    state.pickLetter(letter);
+    state.pickLetter(letter, !canHear || unavailable ? "unavailable" : delivered ? "delivered" : "requested", replay);
   }
   return <section className={`pb-stage pb-garden${solved ? " is-grown" : ""}${state.paused ? " is-paused" : ""}`} data-building-game="garden" data-aw-mode="garden" data-aw-index={state.index} data-target={round.word} data-source={round.sourceWord} data-change-index={round.changeIndex} data-built={state.grown.length}>
     <header className="pb-hud">
       <div><strong>Change a letter in {round.sourceWord}</strong><p>Tap a seed for the highlighted letter.</p></div>
       <span className="pb-progress" aria-label={`${state.grown.length} of ${rounds.length} completed`}>{state.grown.length}/{rounds.length}</span>
-      <button type="button" className="pb-replay" disabled={state.paused || !canHear} onClick={replay} aria-label="Hear target word"><span aria-hidden="true">♪</span></button>
+      <button type="button" className="pb-replay" disabled={state.paused || !canHear} onClick={() => state.replayTarget(replay)} aria-label="Hear target word"><span aria-hidden="true">♪</span></button>
     </header>
     <div className="pb-world">
-      <div className="pb-garden-guide"><img src={CAST.woolly.heroSprite || CAST.woolly.sprite} alt={CAST.woolly.name} draggable="false" /></div>
-      <div className="pb-garden-goal"><span>Grow</span><WordPicture key={round.word} word={round.word} answerNeutral={!solved} />{solved && <strong>{round.word}</strong>}<PhonicsTargetHint word={round.word} mistakes={mistakes} solved={solved} /></div>
+      <div className="pb-garden-guide"><img onError={event => { event.currentTarget.hidden = true; }} src={CAST.woolly.heroSprite || CAST.woolly.sprite} alt={CAST.woolly.name} draggable="false" /></div>
+      <div className="pb-garden-pictures has-comparison">
+        <div className="pb-garden-choice">
+          <span>{comparison ? "You made" : "Before"}</span>
+          {getChildWordAsset(prior)?.image ? <WordPicture key={prior} word={prior} secret /> : <small>{gardenClue(prior)}</small>}
+          <strong>{prior}</strong>
+        </div>
+        <div className="pb-garden-goal"><span>{!solved ? gardenClue(round.word) : "Grown"}</span><WordPicture key={round.word} word={round.word} answerNeutral={!solved} />{solved && <strong>{round.word}</strong>}<PhonicsTargetHint word={round.word} mistakes={mistakes} solved={solved} /></div>
+      </div>
       <div className="pb-word-bed">
         <div className="pb-garden-row" role="group" aria-label="Word garden"><div className="pb-garden-letters">{letters.map((letter, index) => <span className={`pb-garden-letter${index === round.changeIndex ? " is-changing" : ""}${solved ? " is-solved" : ""}`} key={index} aria-label={`${index === round.changeIndex ? "Change " : ""}letter ${index + 1}: ${letter}`}>{letter}<span className="pb-letter-marker" aria-hidden="true">{index === round.changeIndex ? solved ? "✓" : "↓" : ""}</span></span>)}</div><Flower grown={solved} kind={round.flower} /></div>
         <div className="pb-piece-bank pb-seed-bank" role="group" aria-label="Letter seeds">{seeds.map(letter => <button type="button" key={letter} className="pb-tile pb-seed" data-seed={letter} disabled={state.paused || solved} onClick={() => plant(letter)} aria-label={`Plant ${letter}`}>{letter}<span aria-hidden="true">✦</span></button>)}</div>
       </div>
       <div className="pb-grown-garden" aria-label="Plants grown">{state.grown.filter(item => solved || item.word !== round.word).slice(-5).map(item => <div key={item.id}><Flower grown kind={item.flower} /><span>{item.word}</span></div>)}</div>
     </div>
-    <p className="pb-feedback" role="status" aria-live="polite">{solved ? `${round.sourceWord} becomes ${round.word}! Your flower is growing.` : wrong || `Keep the other letters. Change letter ${round.changeIndex + 1} to match the picture.`}</p>
+    <p className="pb-feedback" role="status" aria-live="polite">{solved ? `${round.sourceWord} becomes ${round.word}! Your flower is growing.` : wrong || `Keep the other letters. Change letter ${round.changeIndex + 1} to match the clue.`}</p>
   </section>;
 }
 
@@ -67,5 +89,5 @@ export function LetterGardenStage(props) {
 }
 
 export default function LetterGarden(props) {
-  return <AdventureGame {...props} title="Letter Garden" mode="garden" stageComponents={{ garden: LetterGardenStage }} roundBuilders={{ garden: buildPhonicsGardenRounds }} />;
+  return <AdventureGame Review={GardenEncore} {...props} title="Letter Garden" mode="garden" stageComponents={{ garden: LetterGardenStage }} roundBuilders={{ garden: buildPhonicsGardenRounds }} />;
 }

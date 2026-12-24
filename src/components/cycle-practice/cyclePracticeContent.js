@@ -1,16 +1,17 @@
+import { CYCLE_CHECK_SAMPLE_VERSION, selectCycleCheckExamples } from './cycleCheckSampling.js';
 import { getChildWordAsset } from '../../data/childAssets.js';
 import { curatedChildWordImageOverrides } from '../../data/childWordImageOverrides.js';
 import { findAssessmentMediaCandidates } from '../../data/assessmentMediaRegistry.js';
 import { assessmentImageStyleBlockedPaths } from '../../data/assessmentImageStyleBlocklist.js';
 import { imageQaReviewBlockedPaths } from '../../data/generated/imageQaReviewBlocklist.generated.js';
-import { getCyclePracticeWordAudio } from './cyclePracticeAudio.js';
+import { getCyclePracticeWordAudio, publishedCycleCheckRound } from './cyclePracticeAudio.js';
 import { getPreferredPhonemeAudioPath } from '../../data/phonemeAudioBank.js';
 import { getApprovedPhonemeAudioPath } from '../../data/approvedPhonemeAudio.js';
 import { longVowelCycle, longVowelSpellingAppearsInWord, previousLongVowelCycle } from '../../data/longVowelCycles.js';
 import { cycleSpellingExtension, previousCycleSpellingExtension } from '../../data/cycleSpellingExtensions.js';
 import { supplementalSpellingFoils, supplementalSpellingLabel } from './cycleSpellingActivity.js';
-import { CYCLE_SPELLING_SCOPE_CHECK_REVISION, CYCLE_16_ALL_CHECK_REVISION, CYCLE_PRACTICE_MINIMUM_SECONDS, defaultCycleCheckRevision } from '../../policy/cyclePracticePolicy.js';
-import { CYCLE_SOUND_WORDS, cycleSoundsEquivalent, cycleSoundPosition, cycleSoundMatches, isCyclePictureWordEligible } from '../../data/cycleSoundWords.js';
+import { CYCLE_FIRST_SOUND_CHECK_REVISION, CYCLE_SPELLING_SCOPE_CHECK_REVISION, CYCLE_16_ALL_CHECK_REVISION, CYCLE_PRACTICE_MINIMUM_SECONDS, defaultCycleCheckRevision } from '../../policy/cyclePracticePolicy.js';
+import { CYCLE_SOUND_WORDS, cycleSoundsEquivalent, cycleSoundPosition, cycleSoundMatches, cycleSoundExampleMatches, isCyclePictureWordEligible } from '../../data/cycleSoundWords.js';
 export { CYCLE_SOUND_WORDS, cycleSoundsEquivalent, cycleSoundPosition, cycleSoundMatches } from '../../data/cycleSoundWords.js';
 import { cycleCardGraphemes, taughtCycleGraphemes, taughtCycleHighFrequencyWords, selectPracticePass, wordContrast, CYCLE_FINAL_SOUND_WORDS } from '../../utils/cyclePracticeVariation.js';
 import { isKnownBadAudioPath } from '../../data/knownBadWordAudio.js';
@@ -93,10 +94,12 @@ const EXTRA_IMAGES = Object.freeze({
   rung: '/images/cycle-practice/rung.webp',
   fizz: '/images/cycle-practice/fizz.webp',
 });
+// These two review registers ship with the app. Index rejected stems once
+// instead of scanning every rejected file for every picture in every pool.
+const imageStem = path => path.replace(/\.(png|webp|jpe?g)$/i, '');
+const blockedStems = new Set([...assessmentImageStyleBlockedPaths, ...imageQaReviewBlockedPaths].map(imageStem));
 function allowedImage(path) {
-  if (!path) return false;
-  const stem = path.replace(/\.(png|webp|jpe?g)$/i, '');
-  return ![...assessmentImageStyleBlockedPaths, ...imageQaReviewBlockedPaths].some(blocked => blocked.replace(/\.(png|webp|jpe?g)$/i, '') === stem);
+  return Boolean(path) && !blockedStems.has(imageStem(path));
 }
 const imageCache = new Map();
 export function cycleWordImage(word) {
@@ -110,7 +113,15 @@ export function cycleWordAudio(word) {
   const path = getCyclePracticeWordAudio(word);
   return path && !isKnownBadAudioPath(path) ? path : '';
 }
+// Resolve a word once per loaded catalogue. Each round gets its own choice
+// object so a renderer cannot modify the next child's deck.
+const pictureCache = new Map();
 function picture(word) {
+  if (!pictureCache.has(word)) pictureCache.set(word, resolvePicture(word));
+  const choice = pictureCache.get(word);
+  return choice && { ...choice };
+}
+function resolvePicture(word) {
   if (!isCyclePictureWordEligible(word)) return null;
   // New shared media must not expand this Cycle revision's picture pool and
   // reshuffle saved seeded decks. Admit skunk's recording and the repaired
@@ -287,24 +298,33 @@ export function buildCyclePracticePools(cycle, seed, check = false, checkRevisio
     for (const word of coverage[grapheme] || []) {
       const common = { targetGrapheme: grapheme, soundAudio, soundPosition: position };
       const endingPart = ENDING_PARTS.has(grapheme);
-      const distractors = shuffled(picturePool.filter(w => !cycleSoundMatches(w, grapheme)), `${seed}:pictures:${word}`).slice(0, 2);
+      // Keep the seeded order stable. Skip a second correct picture only
+      // after shuffling, and retain the exact options of a started Check.
+      const candidates = shuffled(picturePool.filter(w => !cycleSoundExampleMatches(w, grapheme)), `${seed}:pictures:${word}`);
+      const screenFirstSound = position === 'first' && (!check || checkRevision >= CYCLE_FIRST_SOUND_CHECK_REVISION);
+      const distractors = [];
+      for (const candidate of candidates) {
+        if (screenFirstSound && cycleSoundMatches(candidate, grapheme, position)) continue;
+        distractors.push(candidate);
+        if (distractors.length === 2) break;
+      }
       if (distractors.length === 2) pools.pictureSound.push(roundBase(cycle, 'pictureSound', word, { ...common, instructionKey: endingPart ? 'endingPart' : position === 'ending' ? 'endingSound' : 'firstSound', choices: [word, ...distractors].map(picture), answer: word, construct: endingPart ? 'ending_pattern_picture_identification' : position === 'ending' ? 'ending_sound_picture_identification' : 'initial_sound_picture_identification' }));
       const choices = soundChoices(grapheme, taught, `${seed}:letters:${word}`);
       if (choices.length > 1) {
         pools.letterMatch.push(roundBase(cycle, 'letterMatch', word, { ...common, instructionKey: endingPart ? 'letterEndingPart' : position === 'ending' ? 'endingLetterSound' : 'letterSound', choices, answer: grapheme, construct: endingPart ? 'grapheme_pattern_matching' : 'grapheme_phoneme_matching' }));
         const binCandidates = taught.filter(g => g === grapheme || (
-          !cycleSoundMatches(word, g, position)
+          !cycleSoundExampleMatches(word, g, position)
           && (position !== 'first' || cycleSoundPosition(g) === 'first')
-          && picturePool.some(w => cycleSoundMatches(w, g, position) && !cycleSoundMatches(w, grapheme, position))
+          && picturePool.some(w => cycleSoundExampleMatches(w, g, position) && !cycleSoundExampleMatches(w, grapheme, position))
         ));
         const binOptions = soundChoices(grapheme, binCandidates, `${cycle.id}:bins:${word}`, check ? 2 : binCandidates.length);
         for (const alternate of binOptions.slice(1)) {
           const other = alternate.value, bins = [binOptions[0], alternate];
-          const sameWords = shuffled(picturePool.filter(w => w !== word && cycleSoundMatches(w, grapheme, position) && !cycleSoundMatches(w, other, position)), `${cycle.id}:same:${word}`);
-          const contrastWords = shuffled(picturePool.filter(w => cycleSoundMatches(w, other, position) && !cycleSoundMatches(w, grapheme, position)), `${cycle.id}:contrast:${word}`);
+          const sameWords = shuffled(picturePool.filter(w => w !== word && cycleSoundExampleMatches(w, grapheme, position) && !cycleSoundExampleMatches(w, other, position)), `${cycle.id}:same:${word}`);
+          const contrastWords = shuffled(picturePool.filter(w => cycleSoundExampleMatches(w, other, position) && !cycleSoundExampleMatches(w, grapheme, position)), `${cycle.id}:contrast:${word}`);
           const sortedWords = sameWords.length ? [word, sameWords[0], contrastWords[0]] : [word, ...contrastWords.slice(0, 2)];
           if (sortedWords.length !== 3 || sortedWords.some(w => !w)) continue;
-          const objects = sortedWords.map(w => ({ word: w, image: picture(w).image, audio: cycleWordAudio(w), answer: cycleSoundMatches(w, grapheme, position) ? grapheme : other }));
+          const objects = sortedWords.map(w => ({ word: w, image: picture(w).image, audio: cycleWordAudio(w), answer: cycleSoundExampleMatches(w, grapheme, position) ? grapheme : other }));
           const candidate = roundBase(cycle, 'soundSort', word, { ...common, instructionKey: endingPart ? 'sortEndingPart' : position === 'ending' ? 'sortEndingSound' : 'sortFirstSound', choices: bins, objects, answer: grapheme, construct: endingPart ? 'ending_pattern_classification' : position === 'ending' ? 'ending_sound_classification' : 'initial_sound_classification' });
           const key = cyclePracticeSemanticKey(candidate);
           // A scarce ending such as ung still needs its own learning turn.
@@ -478,7 +498,74 @@ export function cyclePracticeSemanticKey(round) {
   return [round.mechanicId, round.variant || '', round.targetWord, round.targetGrapheme || '', Array.isArray(round.answer) ? round.answer.join('|') : round.answer].join(':');
 }
 
-export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, { includeSpellingTransfer = true, checkRevision = defaultCycleCheckRevision(cycle?.cycleNumber) } = {}) {
+// Additional spoken picture cues are reserved for checks. Putting them in
+// practice would reshuffle decks that children have already started.
+const CASE_CUES = {
+  a: [['ankle', '/media/initial-sounds/images/a/ankle.webp']],
+  i: [['inside', '/media/initial-sounds/images/i/inside.webp']],
+  m: [['mug', '/media/initial-sounds/images/m/mug.webp']],
+  u: [['up', '/images/child-mode/initial-sounds/up.webp'], ['under', '/images/child-mode/initial-sounds/under.webp']],
+  y: [['yellow', '/media/initial-sounds/images/y/yellow.webp']],
+};
+
+function checkPicture(word, image) {
+  const audio = cycleWordAudio(word);
+  if (!audio || !allowedImage(image) || !isCyclePictureWordEligible(word)) return null;
+  return { id: word, label: word, value: word, audio, image };
+}
+
+// Two early pools have only one pictured example. Preserve the same
+// grapheme choices and coverage, but give a new word its own evidence key.
+function varySingleExample(cycle, round, used) {
+  const build = cycle.cycleNumber === 2 && round.construct === 'grapheme_word_building'
+    && round.targetWord === 'mat' && round.choices.some(choice => choice.value === 's');
+  const ending = round.construct === 'ending_sound_picture_identification'
+    && round.targetGrapheme === 'zz' && round.targetWord === 'fizz'
+    && !round.choices.some(choice => choice.value === 'bee');
+  if (!build && !ending) return round;
+  const targetWord = build ? 'sat' : 'buzz';
+  if (used.has(targetWord)) return round;
+  const media = checkPicture(targetWord, '/images/cycle-practice/' + targetWord + '-v3.webp');
+  if (!media) return round;
+  const letters = ['s', 'a', 't'];
+  const next = { ...round, targetWord, image: media.image, audio: media.audio, ...(build
+    ? { letters, graphemes: letters, answer: letters }
+    : { answer: targetWord, nameEveryPicture: true,
+      choices: round.choices.map(choice => choice.value === round.answer ? media : choice) }) };
+  const semanticKey = cyclePracticeSemanticKey(next);
+  used.add(targetWord);
+  return { ...next, semanticKey, id: cycle.id + ':' + semanticKey };
+}
+
+// A letter has only two case directions. A new picture and a different
+// taught contrast reduce reliance on a familiar prompt, but the same pair
+// still tests the same task. Keep its ID and semantic key for reporting.
+function varyCaseExamples(cycle, rounds, sample) {
+  const used = new Set([...sample.words, ...rounds.map(round => round.targetWord)]);
+  const coverage = cyclePictureCoverage();
+  const letters = cycleTaughtGraphemes(cycle).filter(g => g.length === 1);
+  return rounds.map(round => {
+    if (!sample.keys.includes(round.semanticKey)) return round;
+    if (round.variant !== 'letterCase') return sample.version === 2 ? round : varySingleExample(cycle, round, used);
+    const seed = `${sample.seed}:${round.id}`;
+    const alternatives = (coverage[round.targetGrapheme] || []).filter(word => !used.has(word));
+    const word = shuffled(alternatives, seed + ':case-picture')[0];
+    let media = word && picture(word);
+    if (!media && sample.version >= 3) {
+      media = CASE_CUES[round.targetGrapheme]?.map(([cue, image]) => checkPicture(cue, image))
+        .find(cue => cue && !used.has(cue.value));
+    }
+    if (media) used.add(media.value);
+    const contrast = shuffled(letters.filter(g => g !== round.targetGrapheme), seed + ':case-contrast');
+    const choices = [round.targetGrapheme, ...contrast.slice(0, round.choices.length - 1)].map(letter => {
+      const value = round.answer === round.targetGrapheme ? letter : letter.toUpperCase();
+      return { id: value, value, label: value };
+    });
+    return { ...round, choices, ...(media && { targetWord: media.value, image: media.image, audio: media.audio }) };
+  });
+}
+
+export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, { includeSpellingTransfer = true, checkSample, checkRevision = defaultCycleCheckRevision(cycle?.cycleNumber) } = {}) {
   if (!cycle?.cycleNumber) return { rounds: [], unavailable: ['Cycle content'] };
   const lesson = longVowelLessonForPlan(cycle.cycleNumber, check, checkRevision);
   const extension = spellingExtensionForPlan(cycle, check, checkRevision);
@@ -663,7 +750,11 @@ export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, { i
       first.splice(redundant, 1);
     }
     const selectedIds = new Set(first.map(r => r.id));
-    rounds = [...first, ...rounds.filter(r => !selectedIds.has(r.id))].slice(0, Math.max(10, first.length));
+    const selected = [...first, ...rounds.filter(r => !selectedIds.has(r.id))].slice(0, Math.max(10, first.length));
+    rounds = selectCycleCheckExamples(selected, rounds, checkSample);
+    if (checkSample?.version === 2 || checkSample?.version === CYCLE_CHECK_SAMPLE_VERSION) {
+      rounds = varyCaseExamples(cycle, rounds, checkSample);
+    }
   }
   let previousAnswerPosition = -1;
   rounds = rounds.map((round, index) => {
@@ -673,7 +764,8 @@ export function buildCyclePracticePlan(cycle, seed, pass = 0, check = false, { i
       if (correctIndex === previousAnswerPosition) { choices = [...choices.slice(1), choices[0]]; correctIndex = choices.findIndex(choice => choice.value === round.answer); }
       previousAnswerPosition = correctIndex;
     }
-    return { ...round, ...(choices ? { choices } : {}), ...(check ? { stationId: 'check', stationTitle: 'Cycle Check' } : {}) };
+    const ordered = choices ? { ...round, choices } : round;
+    return check ? publishedCycleCheckRound({ ...ordered, stationId: 'check', stationTitle: 'Cycle Check' }) : ordered;
   });
   return { rounds, unavailable: rounds.length ? [] : ['Cycle content'], ...(!check ? { blueprint: cyclePracticeSessionBlueprint(cycle, rounds) } : {}) };
 }

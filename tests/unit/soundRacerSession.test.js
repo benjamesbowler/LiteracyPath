@@ -5,7 +5,7 @@ import {newSoundRacerPractice,recordRacerWordChoice} from '../../src/utils/sound
 import {buildSoundRacerRace} from '../../src/utils/soundRacerRace.js';
 import {soundRacerLadder} from '../../src/utils/soundRacerTracks.js';
 import {createKart,stepKart} from '../../src/utils/soundRacerPhysics.js';
-import {SOUND_RACER_CONTENT_VERSION} from '../../src/data/arcadeContentVersions.js';
+import {SOUND_RACER_CONTENT_VERSION, SOUND_RACER_LEGACY_CONTENT_VERSION} from '../../src/data/arcadeContentVersions.js';
 const sessionSeed=41,journeyIndex=3,difficulty='easy',index=0;
 const races=soundRacerLadder(difficulty).map((target,i)=>buildSoundRacerRace(target,{difficulty,seed:`${sessionSeed}:${i}`}));
 const context={sessionSeed,journeyIndex,difficulty,index,races};
@@ -20,7 +20,7 @@ function fixture(forSeed=sessionSeed){
   return {version:SOUND_RACER_CONTENT_VERSION,checkpointSemantics:'active-track-index',sessionSeed:forSeed,journeyIndex,difficulty,index,
     signature:soundRacerSignature(race),kart,timeMs:3000,score:130,levelStartScore:0,shield:3,wordsCorrect:1,wordsWrong:0,
     missedCorrect:0,obstaclesHit:0,caughtCorrectWords:[choice.word],supportReasons:['mission-help'],evidence,
-    levelResults:races.map(()=>null),gates:race.gates.map(gate=>({...gate,resolved:gate===choice,hintShown:false,tries:0}))};
+    levelResults:races.map(()=>null),gates:race.gates.map(gate=>({...gate,resolved:gate.z===choice.z,hintShown:false,tries:0}))};
 }
 test('genuine uint32 seed boundaries preserve their generated circuit, earned receipt and held-zero local JSON recovery',()=>{
   for(const seed of [0,0x7fffffff,0x80000000,0xffffffff]){
@@ -61,5 +61,39 @@ test('valid visual matching and graphics recovery retain conservative practice c
       levelIndex:index,target:race.target,hasLaneIntent:true,targetDelivery:'delivered',motorAssist:true,
       targetReceipt:{source:'/audio/phonemes/b.mp3',deliveredAt:'2026-10-04T07:00:00.000Z',playTimeMs:850},...overrides});
     assert.ok(validateSoundRacerSession(raw,context));
+  }
+});
+
+test('a legacy cup resumes only against its original single-sign course and version',()=>{
+  const old=soundRacerLadder(difficulty).map((target,i)=>buildSoundRacerRace(target,{
+    difficulty,seed:sessionSeed+':'+i,version:SOUND_RACER_LEGACY_CONTENT_VERSION}));
+  const raw=fixture(),race=old[index];
+  raw.version=raw.evidence.contentVersion=SOUND_RACER_LEGACY_CONTENT_VERSION;
+  raw.signature=soundRacerSignature(race);
+  raw.gates=race.gates.map(gate=>({...gate,resolved:gate.z<=raw.kart.progress,hintShown:false,tries:0}));
+  raw.wordsCorrect=0;raw.caughtCorrectWords=[];raw.evidence.firstResponses=[];raw.evidence.completions=[];
+  assert.ok(validateSoundRacerSession(raw,{...context,races:old}));
+  assert.equal(validateSoundRacerSession(raw,context),null);
+  raw.version=raw.evidence.contentVersion=SOUND_RACER_CONTENT_VERSION;
+  assert.equal(validateSoundRacerSession(raw,context),null);
+});
+
+test('paired retries must preserve the complete original contrast exactly once',()=>{
+  const raw=fixture();
+  const goal=raw.gates.find(gate=>gate.correct&&!gate.resolved);
+  const retry=raw.gates.filter(gate=>gate.z===goal.z).map(gate=>{
+    gate.resolved=true;
+    return {...gate,tries:1,catchup:true,resolved:false,z:races[0].raceLength+42};
+  });
+  raw.gates.push(...retry);
+  assert.ok(validateSoundRacerSession(raw,context));
+  for (const edit of [
+    gates=>gates.pop(), gates=>gates.splice(-2), gates=>gates.at(-1).word='spoofed',
+    gates=>gates.at(-1).z++, gates=>gates.at(-2).resolved=true,
+    gates=>gates.push(...retry.map(gate=>({...gate,z:gate.z+72}))),
+  ]) {
+    const altered=structuredClone(raw);
+    edit(altered.gates);
+    assert.equal(validateSoundRacerSession(altered,context),null);
   }
 });

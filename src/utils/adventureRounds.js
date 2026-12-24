@@ -3,6 +3,7 @@
 // round can be play-tested by unit tests.
 import { CVC_WORDS, SIGHT_WORDS } from "../data/learnGamesData.js";
 import { LETTER_EXAMPLES } from "../data/elSkillsBlockCycles.js";
+import { phonicsPicture } from "./phonicsPicturePrompts.js";
 import { hasWordAudio } from "./questAudio.js";
 import { hasKnownBadWordAudio } from "../data/knownBadWordAudio.js";
 import { buildGrowingGardenRounds } from "./buildingGrowingRounds.js";
@@ -76,7 +77,7 @@ export function buildSortRounds(difficulty = "easy", random = Math.random) {
   const pairs = SORT_PAIRS[difficulty] || SORT_PAIRS.easy;
   const shifts = shuffle(pairs, random).map((pair, shift) => {
     const [keyA, keyB] = shuffle(pair, random);
-    const wordsFor = key => cleanPool(LETTER_EXAMPLES[key] || []).filter(w => w.startsWith(key) && hasWordAudio(w));
+    const wordsFor = key => cleanPool(LETTER_EXAMPLES[key] || []).filter(w => w.startsWith(key) && hasWordAudio(w) && phonicsPicture(w));
     let a = wordsFor(keyA);
     let b = wordsFor(keyB);
     // In s-vs-sh style rounds (one grapheme is a prefix of the other) membership
@@ -99,16 +100,21 @@ export function buildSortRounds(difficulty = "easy", random = Math.random) {
 }
 
 // ── Letter Garden: change one known word, grow a labeled plant ─────────────
-export function buildGardenRounds(difficulty = "easy", random = Math.random) {
-  return buildGrowingGardenRounds(difficulty, random);
+export function buildGardenRounds(difficulty, random = Math.random) {
+  return buildGrowingGardenRounds(random);
 }
 
-export function buildAdventureRoundSet(mode, difficulty = "easy", version = 0, random = Math.random) {
+// Use the game's actual builder once. Generating a legacy outing first would
+// consume part of the seed and change the deck that players see.
+export function buildAdventureRoundSet(mode, difficulty = "easy", version = 0, random = Math.random, {
+  sort = buildSortRounds,
+  garden = buildGardenRounds
+} = {}) {
   return {
     version,
     rescue: mode === "rescue" ? buildRescueRounds(difficulty, random) : [],
-    sort: mode === "sort" ? buildSortRounds(difficulty, random) : null,
-    garden: mode === "garden" ? buildGardenRounds(difficulty, random) : []
+    sort: mode === "sort" ? sort(difficulty, random) : null,
+    garden: mode === "garden" ? garden(difficulty, random) : []
   };
 }
 

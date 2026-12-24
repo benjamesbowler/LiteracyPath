@@ -14,7 +14,7 @@ const normalizeReadingText = text => String(text || "").replace(/\s+([.,!?;:])/g
 const wordAudio = word => `/guided-reading/audio/words/${String(word).toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "")}.mp3`;
 
 const words = text => normalizeReadingText(text)
-  .replace(/[.,!?;:()"]+/g, "")
+  .replace(/[.,!?;:()“”"]+/g, "")
   .split(/\s+/)
   .filter(Boolean)
   .map(word => ({ text: word, audioPath: wordAudio(word) }));
@@ -38,7 +38,7 @@ const SERIES = Object.freeze({
       woolly: "MEADOW-WOOLLY — cream-yellow lamb with natural wool silhouette; gentle, patient and steady.",
       shy: "MEADOW-SHY — small gray mouse with rounded ears and tail; quiet, cautious and observant.",
       cuddly: "MEADOW-CUDDLY — orange cat with visible whiskers and cat tail; warm, enthusiastic and affectionate.",
-      bouncy: "MEADOW-BOUNCY — yellow woolly lamb with two coil-spring legs and two visible feet; energetic and optimistic; never a dinosaur.",
+      bouncy: "MEADOW-BOUNCY — yellow lamb, two woolly arms and two separate spring legs, each ending in one cloven hoof. Four limbs total. Energetic and optimistic.",
       tiny: "MEADOW-TINY — very small gray field mouse and the smallest recurring Meadow character; resourceful and willing.",
       brave: "MEADOW-BRAVE — small yellow chick, smaller than Clucky and Woolly; bold, curious and action-first.",
       grumpy: "MEADOW-GRUMPY — short stocky dark-brown goat with two straight slim tan horns angled backward, white muzzle, small white chin beard, white chest patch, white tail tip and black hooves; compact quadruped body, gruff face and stable scale; values quiet, privacy and direct boundaries; never the retired curled-horn ram model and never a pig.",
@@ -256,7 +256,7 @@ const books = [
     targetSkills: ["art-process", "materials"], sightWords: ["a", "the", "she", "down", "every", "her"],
     pages: [
       ["Woolly wants to make a cloud.", "Woolly studies a clean low wooden board with a simple cloud shape laid in loose shed wool."],
-      ["She gathers tufts of soft wool.", "Woolly gathers only loose shed wool into a small neat pile; her coat remains full."],
+      ["She gathers wool for the board.", "Woolly gathers only loose shed wool into a small neat pile; her coat remains full."],
       ["Wind blows wool off the board.", "A breeze lifts the loose wool pieces away from the bare board in different directions."],
       ["Woolly chases the loose wool.", "Woolly trots after the last drifting pieces beside the barn."],
       ["Muddy spreads mud on the board.", "Muddy uses one hoof to spread a thin even mud layer over the same board."],
@@ -419,7 +419,7 @@ const books = [
       ["Fancy wants a moonleaf arch before sunset.", "Fancy arranges purple moon-shaped leaves and long branches beside Big Flat Rock; sun is lowering."],
       ["She balances long branches on three round stones.", "Three visibly round base stones support a tall narrow branch arch while Fancy adjusts it."],
       ["Whoosh! Wind shakes the branches. The stones roll. The arch falls.", "The branches shake in the wind, the round stones roll apart, and the arch falls against the grass."],
-      ["Fancy studies the pieces. The round stones roll.", "Fancy crouches thoughtfully beside separated leaves, branches and rolling stones."],
+      ["Fancy looks at the stones. “Our arch needs flat feet!”", "Fancy crouches thoughtfully beside separated leaves, branches and rolling stones."],
       ["Grumpy brings three flat stones. They stay still.", "Low heavy Grumpy pushes three broad flat stones into a stable row."],
       ["Wiggly bends two branches into a low curve.", "Pale-blue Wiggly uses his long body carefully to bend two branches over the bases."],
       ["Fancy ties each moonleaf with a strong grass knot.", "Fancy secures each purple leaf with visible grass knots on the low arch."],
@@ -480,8 +480,8 @@ const books = [
       ["He stacks all four bowls on his back.", "Four nested but unstable bowls sit high across Clumsy's back as he starts walking."],
       ["Clatter! One turn sends every bowl downhill.", "All four bowls roll harmlessly apart on grass after Clumsy turns."],
       ["Clumsy follows. Where does each bowl stop?", "Clumsy observes four bowls stopped at different terrain features down the slope."],
-      ["The big bowl lands on Big Flat Rock.", "The widest bowl sits on top of Big Flat Rock."],
-      ["The small bowls bump into roots and stop.", "The smaller bowls nest securely in separate shallow spaces between roots."],
+      ["The big bowl sits on Big Flat Rock.", "The widest bowl sits on top of Big Flat Rock."],
+      ["The small bowls are stuck between the roots.", "The smaller bowls nest securely in separate shallow spaces between roots."],
       ["Clumsy brings them back, one at a time.", "Clumsy carefully carries a single water-filled bowl low and level."],
       ["This time he sets them on flat ground. Ready for the games!", "Four filled bowls stand in a row on flat ground, ready for the games."]
     ]
@@ -512,18 +512,18 @@ const books = [
     storyPromise: "Sunny must seat Grumpy and Chompy for lunch before noon, but one shaded spot makes Chompy's berries cold and damp.",
     storySpine: "Sunny puts both friends in deep shade, satisfying only Grumpy, then divides the picnic along the sun-and-shade line.",
     failedAttempt: "The all-shade picnic cools Grumpy but leaves Chompy's berries damp and unappealing.", turningPoint: "Sunny notices the rock's clear boundary between warm sun and cool shade.",
-    resolution: "Two connected halves give Grumpy cool space and Chompy warm berries.", landing: "Sunny serves one shared picnic across the visible temperature line.",
+    resolution: "Two connected halves give Grumpy cool space and Chompy warm berries.", landing: "Chompy reaches across the rock to offer Sunny a berry.",
     duplicateAudit: "Distinct from food hunts and consent repairs: the problem is simultaneous contrasting temperature needs solved by spatial zoning.",
-    targetSkills: ["contrasting-needs", "sun-shade"], sightWords: ["the", "one", "before", "but", "on", "across"],
+    targetSkills: ["contrasting-needs", "sun-shade"], sightWords: ["the", "one", "for", "you", "on", "she"],
     pages: [
       ["Sunny picks Big Flat Rock for a picnic.", "Sunny arranges a small picnic basket at Big Flat Rock in midday light."],
       ["Grumpy wants shade. Chompy wants warm berries.", "Grumpy points toward cool fern shade while Chompy holds a bowl of berries toward sunlight."],
       ["Sunny moves both mats beneath one thick fern.", "Sunny moves both mats and the berry bowl fully under dense fern shade."],
       ["Grumpy cools down. Chompy's berries stay cool.", "Grumpy rests comfortably while Chompy examines visibly cool dewy berries."],
       ["Sunny spots the sharp line between sun and shade.", "Sunny looks at a crisp boundary dividing sunlit and shaded halves of the rock."],
-      ["She places Grumpy's mat on the cool half.", "Grumpy's mat sits completely within the cool shaded half with clear personal space."],
+      ["She leaves Grumpy’s mat in the shade.", "Grumpy's mat sits completely within the cool shaded half with clear personal space."],
       ["Chompy warms berries on the sunny half.", "Chompy's berry bowl sits in warm sunlight on the connected other half."],
-      ["Cool shade. Warm berries. One picnic for all!", "Sunny sits at the boundary while Grumpy and Chompy enjoy their chosen adjacent halves."],
+      ["“One for you, Sunny,” says Chompy.", "Chompy offers Sunny a red berry from the sunny side of the rock. Grumpy rests on the green mat in the shade."],
     ]
   },
   {

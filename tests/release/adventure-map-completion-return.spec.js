@@ -1,3 +1,4 @@
+import { isAdventureEndingSpellingRound } from "../../src/components/elQuest/adventureRoundModel.js";
 import { test, expect } from "@playwright/test";
 import { writeFile } from "node:fs/promises";
 import { buildStationRounds } from "../../src/components/elQuest/elQuestEngine.js";
@@ -7,6 +8,16 @@ import { resolveAdventureRoundAudio } from "../../src/components/elQuest/adventu
 
 test.use({ trace: process.env.LP_CYCLE_FULL_MAP_TOUR === '1' ? 'off' : 'retain-on-failure' });
 
+async function seedPractice(page, cycle) {
+  // Populate only completed practice. No score, quest or media result is seeded.
+  const ids = cycle.cycleNumber >= 25 ? ["pattern", "chain", "spell", "hunt"] : ["letters", "sounds", "hunt", "quick"];
+  const stations = Object.fromEntries(ids.map(id => [id, true]));
+  await page.addInitScript(progress => {
+    const key = "lp-el-quest:child-surface-preview";
+    if (!localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify(progress));
+  }, { ...emptyElQuestProgress(), cycles: { [cycle.id]: { stations, stationVisits: Object.fromEntries(ids.map(id => [id,1])) } } });
+}
+
 async function finishQuest(page, cycleNumber = 1, beforeAnswer = async () => {}, touch = false) {
   const activate = button => touch ? button.tap() : button.click();
   const view = page.locator('[data-quest-view="round"]');
@@ -15,7 +26,8 @@ async function finishQuest(page, cycleNumber = 1, beforeAnswer = async () => {},
   const cycle = elSkillsBlockCycles.find(item => item.cycleNumber === cycleNumber);
   const rounds = buildStationRounds(cycle, "check", { seed });
   for (const [index, round] of rounds.entries()) {
-    await expect(view.getByRole("heading", { name: `${index + 1} of ${rounds.length}`, exact: true })).toBeVisible();
+    await expect(view.locator(".adventure-round-frame__counter")).toHaveText(`${index + 1} / ${rounds.length}`);
+    await expect(view).toHaveAttribute("data-round-type", round.mechanicId);
     await beforeAnswer(round, index);
     if (round.mechanicId === "wordMemory") {
       for (const word of round.words) {
@@ -33,7 +45,7 @@ async function finishQuest(page, cycleNumber = 1, beforeAnswer = async () => {},
       const answers = Array.isArray(round.answer) ? round.answer : [round.answer];
       for (const answer of answers) {
         await activate(view.getByRole("button", {
-          name: round.choiceStyle === "picture" || round.mechanicId === "sightWordChoice" ? `Choose ${answer}` : answer,
+          name: round.choiceStyle === "picture" || round.mechanicId === "sightWordChoice" ? `Choose ${answer}` : isAdventureEndingSpellingRound(round) ? `-${answer}` : answer,
           exact: true
         }));
       }
@@ -66,6 +78,7 @@ test.describe('all-cycle native-audio completion tour', () => {
           return play.apply(this, args);
         };
       });
+      await seedPractice(page, cycle);
       await page.goto(`/preview/child-surfaces.html?surface=adventure-map&quest=${cycle.id}&station=check&preserveAdventure=1`);
       await finishQuest(page, cycle.cycleNumber, async (round, index) => {
         const audio = resolveAdventureRoundAudio(round);
@@ -91,6 +104,8 @@ test.describe('all-cycle native-audio completion tour', () => {
       const recovered = await page.evaluate(() => JSON.parse(localStorage.getItem('lp-el-quest:child-surface-preview')));
       expect(recovered.cycles[cycle.id].stars).toBeGreaterThan(0);
       expect(recovered.cycles[cycle.id].plays).toBe(1);
+      expect(recovered.cycles[cycle.id].lastCheck.questionRecords).toHaveLength(delivered.length);
+      expect(recovered.cycles[cycle.id].lastCheck.questionRecords.every(row => row.responseStatus === "correct")).toBe(true);
       expect(errors).toEqual([]);
       expect(mediaFailures).toEqual([]);
       const resultPath = testInfo.outputPath('quest-result.json');
@@ -111,7 +126,7 @@ test("a completed cycle returns to the current map and opens the next stop", asy
     window.dispatchEvent(new CustomEvent("lp-progress-hydrated"));
   }, { ...emptyElQuestProgress(), cycles: { "cycle-1": { stations: { letters: true, sounds: true, hunt: true, quick: true } } } });
   await page.locator('[data-child-primary]').click();
-  await page.getByRole("button", { name: /^Cycle Quest/ }).click();
+  await expect(page.locator('[data-quest-view="round"]')).toHaveAttribute("data-station-id", "check");
   await finishQuest(page);
   await page.getByRole("button", { name: "Back to the map", exact: true }).click();
   await expect(page.locator('[data-stop="cycle-1"]')).toHaveAttribute("data-node-state", "done");
@@ -119,12 +134,13 @@ test("a completed cycle returns to the current map and opens the next stop", asy
   await expect(page.locator('[data-stop="cycle-2"]')).toBeVisible();
   await expect(page.getByText("Your sound and word path", { exact: true })).toHaveCount(0);
   await page.locator('[data-child-primary]').click();
-  await expect(page.locator('[data-quest-view="cycle"] .sbq-kicker')).toHaveText("Cycle 2");
+  await expect(page.locator('[data-quest-view="round"]')).toHaveAttribute("data-cycle-id", "cycle-2");
 });
 
 test("the standalone quest return has a visible map viewport after completion", async ({ page }) => {
   test.setTimeout(90_000);
-  await page.goto("/preview/child-surfaces.html?surface=adventure-map&quest=cycle-1&station=check");
+  await seedPractice(page,elSkillsBlockCycles.find(item=>item.cycleNumber===1));
+  await page.goto("/preview/child-surfaces.html?surface=adventure-map&quest=cycle-1&station=check&preserveAdventure=1");
   await finishQuest(page);
   await page.getByRole("button", { name: "Back to your path", exact: true }).click();
   const viewport = page.locator(".sbq-map-viewport");

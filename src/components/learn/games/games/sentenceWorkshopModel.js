@@ -26,7 +26,10 @@ export function factoryChoiceRule(bins) {
 export function factoryRetryFeedback(word, target, chosen) {
   // A shorter overlapping prefix is still literally at the start of the
   // word. Explain the selected chute without claiming “ship does not start s”.
-  return `${word} starts with ${target}. You chose ${chosen}. Try the ${target} chute.`;
+  const cue = word.startsWith(chosen) ? "Both fit. Pick the longer group."
+    : chosen.startsWith(target) ? "Only the first letter fits. Try again."
+      : "Say the word slowly. Check the first letter.";
+  return `You chose ${chosen}. ${cue}`;
 }
 
 // One outing samples reviewed contrasts rather than replaying the entire
@@ -38,9 +41,15 @@ export function buildFactoryOuting(difficulty = "easy", random = Math.random) {
   const simple = shifts.filter(items => !complex.includes(items));
   const selected = difficulty === "hard" ? [...complex.slice(0, 4), ...simple.slice(0, 4)]
     : difficulty === "medium" ? [...complex.slice(0, 2), ...simple.slice(0, 4)] : simple.slice(0, 4);
-  const items = shuffled(selected, random).flatMap((shiftItems, shift) => {
+  const items = [];
+  shuffled(selected, random).forEach((shiftItems, shift) => {
+    // Shuffle the whole shift so the second answer isn't always the other
+    // chute. Contrasts can share a word at a shift boundary.
     const { binA, binB } = shiftItems[0];
-    return shuffled([binA, binB].flatMap(bin => shuffled(shiftItems.filter(item => item.bin === bin), random).slice(0, 2)), random).map(item => ({ ...item, shift }));
+    const samples = [binA, binB].flatMap(bin => shuffled(shiftItems.filter(item => item.bin === bin), random).slice(0, 2));
+    const parcels = shuffled(samples, random);
+    if (parcels[0].word === items.at(-1)?.word) parcels.push(parcels.shift());
+    items.push(...parcels.map(item => ({ ...item, shift })));
   });
   return { binA: items[0].binA, binB: items[0].binB, items, shifts: selected.length };
 }

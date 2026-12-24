@@ -124,10 +124,17 @@ function palImg(world, pose, cls = "") {
 function isCharacterMedia(src) {
   return src.includes('/pals/') || src.includes('/game-assets/sound-seekers/characters/');
 }
+// A yellow bus invites the answer “bus”. Keep it out of both picture lookups.
+const unsupportedPictureWords = new Set(["thin", "boy", "yellow"]);
+
 function wordImage(word) {
   // The shared "thin" artwork is an open book with no thickness contrast.
   // Keep thin in taught-code reading, but do not use it as a picture cue.
-  if (word === "thin") return "";
+  // The boy illustration carries background writing. A plurality contrast
+  // would also give the wrong cue for this single-word activity.
+  if (unsupportedPictureWords.has(word)) return "";
+  if (word === "toy") return assetUrl("/images/assessment/objective-words/toy.webp");
+  if (word === "hurt") return assetUrl("/images/assessment/release-support/targets/hurt-7ee201.webp");
   if (word === "cry") return assetUrl("/images/assessment/language/variants/antonyms-synonyms/cry-weep-01.webp");
   const asset = getChildWordAsset(word) || {};
   return assetUrl(asset.image || "");
@@ -824,7 +831,7 @@ export function presentationDailyReviewContent(cycleId, day = 'monday') {
   const previousCards = previous ? reviewFocusCards(previous) : [];
   // A vowel-sound week supplies more spellings than a letter week. Sample the
   // opening recall so the complete Friday review has time in the lesson.
-  const recapCards = (cards, maximum) => (cards.some(card=>card.longVowel || card.extension) && cards.length > maximum
+  const recapCards = (cards, maximum) => (cards.length > maximum
     ? pickPer(cards, cycle.cycleNumber, maximum, index)
     : cards).map(focusCardKey);
   const choose=(items,current,recent,identity,olderCount)=>{
@@ -834,8 +841,8 @@ export function presentationDailyReviewContent(cycleId, day = 'monday') {
     return [...priority,...older.slice(offset),...older.slice(0,offset)].slice(0,priority.length+olderCount);
   };
   return {
-    cards:choose(available.cards,recapCards(currentCards, key === 'friday' ? 4 : 2),recapCards(previousCards, 2),focusCardKey,key==='friday'?8:4),
-    words:choose(available.words,currentWords,previous?.highFrequencyWords||[],word=>word,key==='friday'?8:4)
+    cards:choose(available.cards,recapCards(currentCards, key === 'friday' ? 3 : 2),recapCards(previousCards, 2),focusCardKey,key==='friday'?4:1),
+    words:choose(available.words,currentWords,previous?.highFrequencyWords||[],word=>word,key==='friday'?4:1)
   };
 }
 
@@ -844,7 +851,7 @@ function letterRecapItem(card, cycleNumber=1, day='monday') {
   // Rotate familiar, correctly mapped anchors rather than apple every week.
   const preferred = {a:"apple",t:"turtle",f:"fish",r:"rug",w:"web",u:"umbrella",k:"kite",y:"yo-yo",z:"zebra",q:"queen",wh:"wheel"};
   const candidates = card.longVowel || card.extension ? card.words : [...new Set([preferred[card.spelling], ...exampleWords(card.spelling, 6)].filter(Boolean))];
-  const anchorImage = word => wordImage(word) || assetUrl(initialSoundWordBank.find(item => item.active && item.targetWord === word)?.imagePath || "");
+  const anchorImage = word => unsupportedPictureWords.has(word) ? "" : wordImage(word) || assetUrl(initialSoundWordBank.find(item => item.active && item.targetWord === word)?.imagePath || "");
   const pictured=candidates.filter(word=>anchorImage(word)&&wordAudioPath(word));
   const offset=(cycleNumber+Object.keys(DAY_LABELS).indexOf(day))%Math.max(1,pictured.length);
   const anchorWord = pictured[offset] || candidates.find(word => wordAudioPath(word)) || "";
@@ -1141,7 +1148,7 @@ function dailyReadingSlides(cycle, world, day) {
 
 
 
-function assembleDailySlides(cycle, world, plan) {
+function assembleDailySlides(cycle, world, plan, discussion) {
   const { day } = plan;
   const index = Object.keys(DAY_LABELS).indexOf(day);
   const cards = cardsAvailableOn(cycle, day);
@@ -1165,6 +1172,7 @@ function assembleDailySlides(cycle, world, plan) {
   if (freshExtensions.length) newSoundSlides.push(spellingFocusSlide(freshExtensions, world));
   const activities = buildPresentActivityViews({cycle,world,day,dayIndex:index,slide,esc,wordAudio,wordImage,audioButton,sentenceAudio:presentationSentenceAudio,mediaUrl:assetUrl,shuffle:shufflePresentationChoices,review:presentationReviewContent(cycle.id,day),initialSoundCards:cards});
   const readingSlides=dailyReadingSlides(cycle,world,day);
+  const fullWritingBlock = traceCards.length === 4 || (traceCards.length === 3 && freshExtensions.length >= 3);
   const extraRound = html => html && { html, priority: "extra" };
   const extensionReading = extensionReadingSlide(cycle, world, day);
   const coreBlends = readingSlides.length ? readingSlides : [activities.sort];
@@ -1172,8 +1180,8 @@ function assembleDailySlides(cycle, world, plan) {
   const fridayBlends = friday ? dailyReadingSlides(cycle, world, "thursday") : [];
   const earlierReadingSlides = earlierReading.flatMap((card, i) => {
     const reread = sentenceSlide(cycle, world, day, false, card);
-    if (i === 1) return [reread, language(card, "punctuation", (cycle.cycleNumber + 1) % 3)];
-    if (i === 3) return [reread, language(card, "grammar", i)];
+    if (i === 1) return [reread, extraRound(language(card, "punctuation", (cycle.cycleNumber + 1) % 3))];
+    if (i === 3) return [reread, extraRound(language(card, "grammar", i))];
     return [extraRound(reread)];
   });
   const weeklyCards = longVowel && day === "thursday" ? pickPer(cards, cycle.cycleNumber, Math.min(4, cards.length), index) : reviewFocusCards(cycle);
@@ -1185,14 +1193,14 @@ function assembleDailySlides(cycle, world, plan) {
   const weekly = slide(world, `<p class="p-kicker">Our week · Monday to Thursday</p><p class="p-teacher-prompt">Say the sounds and read the words from this week.</p><div data-review-carousel data-review-items="${esc(JSON.stringify(weekItems))}">${weeklyAnchor}<p class="p-review-count">1 / ${weekItems.length}</p><div class="p-lesson-actions"><button class="p-audio p-audio-ghost" type="button" data-review-prev disabled>Back</button><button class="p-audio" type="button" data-review-hear>Hear</button>${hasAnchoredWeeklyReview ? `<button type="button" class="p-audio p-audio-ghost" data-review-anchor-hear ${firstWeekly.anchorAudio ? "" : "hidden"}>Hear ${esc(firstWeekly.anchorWord || "")}</button>` : ""}<button class="p-audio" type="button" data-review-next>Next card</button></div><div data-review-variants></div></div>`,{cls:"p-week-roundup",section:"Review",teacher:"Recap the letters and words taught Monday to Thursday. No new teaching on Friday.",meta:{target:"Monday–Thursday learning",construct:"weekly-retrieval",newTargets:[],reviewItems:weekItems,requiredAudio:weekItems.map(item=>({src:item.audio,type:"audio",role:"weekly-review",transcript:item.audioTranscript || item.target,required:true}))}});
   const groups = [
     [...cumulativeReviewSlides(cycle,world,day,"letters"),...cumulativeReviewSlides(cycle,world,day,"words")],
-    friday ? [weekly] : [...newSoundSlides,...traceCards.flatMap(card=>[writingSlide(card,world,"upper"),writingSlide(card,world,"lower")]),...plan.newWords.map(word=>sightWordSlide(word,cycle,world)),...(day==='thursday'?[weekly]:[])],
-    [...blendSlides.map((html, i) => friday && i > 0 ? extraRound(html) : html), ...fridayBlends.map((html, i) => i > 0 ? extraRound(html) : html), ...(friday && extensionReading ? [extraRound(extensionReading)] : [])],
-    [...buildPresentPhonology({cycle,day,names:presentGameSchedule(cycle.cycleNumber,day),world,slide,esc,wordAudio,wordImage,mediaUrl:assetUrl,shuffle:shufflePresentationChoices}),...buildPresentClassGames({cycle,day,world,slide,esc,mediaUrl:assetUrl,sentenceAudio:presentationSentenceAudio,wordAudio,shuffle:shufflePresentationChoices,focusWords:plan.newWords.length?plan.newWords:sightWordsAvailableOn(cycle,day),words:[...new Set([...sightWordsAvailableOn(cycle,day),...presentationReviewContent(cycle.id,day).words])],letters:cards.filter(card=>!card.longVowel).map(card=>({...card,text:displayGrapheme(card),audio:graphemeAudio(card.spelling)}))}),...(presentGameSchedule(cycle.cycleNumber,day).includes("pairs")?[sightMatchSlide(cycle,world,day)]:[]),wordBuildSlide(cycle,world,day),...(["monday","wednesday","friday"].includes(day)?[pictureMatchSlide(cycle,world,day)]:[activities.sort]),...(friday ? [...[1, 2].flatMap(round => [extraRound(wordBuildSlide(cycle, world, day, round)), extraRound(pictureMatchSlide(cycle, world, day, round))]), activities.sort] : [])],
+    friday ? [weekly] : [...newSoundSlides,...traceCards.flatMap(card=>[writingSlide(card,world,"upper"),writingSlide(card,world,"lower")]),...plan.newWords.map(word=>sightWordSlide(word,cycle,world)),...(day==='thursday'?[extraRound(weekly)]:[])],
+    [...blendSlides.map((html, i) => (friday || fullWritingBlock) && i > 0 ? extraRound(html) : html), ...fridayBlends.map((html, i) => i > 0 ? extraRound(html) : html), ...(friday && extensionReading ? [extraRound(extensionReading)] : [])],
+    [...buildPresentPhonology({cycle,day,names:presentGameSchedule(cycle.cycleNumber,day),world,slide,esc,wordAudio,wordImage,mediaUrl:assetUrl,shuffle:shufflePresentationChoices}).map((html, i) => fullWritingBlock && i > 0 ? extraRound(html) : html),...buildPresentClassGames({cycle,day,world,slide,esc,mediaUrl:assetUrl,sentenceAudio:presentationSentenceAudio,wordAudio,shuffle:shufflePresentationChoices,focusWords:plan.newWords.length?plan.newWords:sightWordsAvailableOn(cycle,day),words:[...new Set([...sightWordsAvailableOn(cycle,day),...presentationReviewContent(cycle.id,day).words])],letters:cards.filter(card=>!card.longVowel).map(card=>({...card,text:displayGrapheme(card),audio:graphemeAudio(card.spelling)}))}).map(html => fullWritingBlock ? extraRound(html) : html),...(presentGameSchedule(cycle.cycleNumber,day).includes("pairs")?[sightMatchSlide(cycle,world,day)]:[]),wordBuildSlide(cycle,world,day),...(["monday","wednesday","friday"].includes(day)?[pictureMatchSlide(cycle,world,day)]:[activities.sort]),...(friday ? [...[1, 2].flatMap(round => [extraRound(wordBuildSlide(cycle, world, day, round)), extraRound(pictureMatchSlide(cycle, world, day, round))]), activities.sort] : [])],
     [sentenceSlide(cycle,world,day),language(todayReading[0],'punctuation',(cycle.cycleNumber+index)%3),sentenceSlide(cycle,world,day,true),language(todayReading[1],'grammar',index),...earlierReadingSlides,slide(world,`<p class="p-kicker">${day === "friday" ? "Weekly round-up" : "Today's round-up"}</p><p class="p-teacher-prompt">${day === "friday" ? "Name your favourite game. Say a sound, read a word, and explain one picture sentence." : "Say today's sounds and words. Show your teacher one thing you remember."}</p><div class="p-roundup-stimulus">${(day === "friday" ? cycle.highFrequencyWords : [...new Set([...(longVowel ? cards.map(displayGrapheme) : traceCards.map(displayGrapheme)),...freshExtensions.map(displayGrapheme),...plan.newWords])]).map(text=>`<span>${esc(text)}</span>`).join("")}</div>`,{cls:"p-daily-roundup",section:"Review",teacher:"Invite a few individual responses before the story; supported practice is not a formal score.",meta:{target:day === "friday" ? "Weekly recap" : "Daily recap",construct:"round-up"}})]
   ];
   groups[groups.length-1].push(...buildPresentCycleShorts({cycle,world,day,slide,esc,audioButton,shuffle:shufflePresentationChoices,assetUrl}));
   let elapsed = 0;
-  return groups.flatMap((group, i) => {
+  const assembled = groups.flatMap((group, i) => {
     const block = plan.blocks[i];
     const start = elapsed;
     elapsed += block.minutes;
@@ -1203,11 +1211,103 @@ function assembleDailySlides(cycle, world, plan) {
         .replace("</section>", `<p class="p-pacing">${start}–${elapsed} min · ${esc(block.label)}</p></section>`);
     });
   });
+  const priority = reserveThinkingTime(assembled, plan.minutes, fullWritingBlock);
+  return discussion ? makeDiscussionRoute(priority, plan, index) : priority;
 }
 
-function assembleSlides(cycle, world, plan) {
+const DEFAULT_RESPONSE_SECONDS = 12;
+const DEFAULT_TRANSITION_SECONDS = 20;
+const EXTRA_THINKING_SECONDS = 2;
+
+// Preserve every slide, its turn count and teacher access through Slides.
+// Only later oral rounds or a familiar sound sort during a full writing
+// block can move. Protect the new code, reading and individual retrieval.
+function reserveThinkingTime(slides, minutes, fullWritingBlock) {
+  const extraPractice = [];
+  let seconds = 0;
+  slides.forEach((html, index) => {
+    const record = readTeachingRecord(html);
+    const { priority, block, responseTurns } = readSlidePacing(html, record);
+    if (priority !== "core") return;
+    const cost = responseTurns * (DEFAULT_RESPONSE_SECONDS + EXTRA_THINKING_SECONDS) + DEFAULT_TRANSITION_SECONDS;
+    seconds += cost;
+    if (block === "games" && record.oralRound > 1 && record.oralRoundCount === 3) {
+      extraPractice.push({ index, cost, rank: record.oralRound === 2 ? 1 : 2 });
+    } else if (fullWritingBlock && block === "games" && record.construct === "initial-phoneme") {
+      // Eight writing models leave room for today’s code and individual
+      // retrieval. The earlier consonant sort returns on Thursday and Friday.
+      extraPractice.push({ index, cost, rank: 3 });
+    }
+  });
+  const budget = minutes * 60;
+  // Keep the older retrieval round ahead of a second same-week example.
+  for (const { index, cost } of extraPractice.sort((a, b) => a.rank - b.rank)) {
+    if (seconds <= budget) break;
+    slides[index] = slides[index].replace('data-lesson-priority="core"', 'data-lesson-priority="extra"');
+    seconds -= cost;
+  }
+  return slides;
+}
+
+// Keep each discussion and its stimulus together. A teacher can still open
+// individual extensions in Slides, or choose the longer route at launch.
+const DISCUSSION_RESPONSE_SECONDS = 16;
+const DISCUSSION_RESERVE_SECONDS = 60;
+function makeDiscussionRoute(slides, plan, dayIndex) {
+  const groups = new Map();
+  const friday = plan.day === "friday";
+  let time = DISCUSSION_RESERVE_SECONDS;
+  let sentences = 0;
+  let blends = 0;
+  function offer(key, rank, index, cost) {
+    if (!groups.has(key)) groups.set(key, { rank, indices: [], seconds: 0 });
+    const group = groups.get(key);
+    group.indices.push(index);
+    group.seconds += cost;
+  }
+  slides.forEach((html, index) => {
+    const record = readTeachingRecord(html);
+    const { priority, block, responseTurns } = readSlidePacing(html, record);
+    if (priority !== "core") return;
+    const cost = responseTurns * (DISCUSSION_RESPONSE_SECONDS + EXTRA_THINKING_SECONDS) + DEFAULT_TRANSITION_SECONDS;
+    time += cost;
+    const { construct, target, oralRound } = record;
+    if (construct === "supported-shared-reading") {
+      sentences++;
+      if (sentences > 2) offer("reread-" + index, 1, index, cost);
+      else if (sentences === 2 - dayIndex % 2) offer("sentence", 4, index, cost);
+    } else if (["supported-basic-grammar", "supported-print-conventions"].includes(construct)) {
+      if (sentences === 2 - dayIndex % 2) offer("sentence", 4, index, cost);
+    } else if (block === "games" && oralRound > 1) {
+      offer("oral-" + index, oralRound === 2 ? 2 : 5, index, cost);
+    } else if (block === "blend" && ++blends > 1) {
+      offer("blend-" + index, 6, index, cost);
+    } else if (construct === "high-frequency-word-matching" && (friday || plan.day === "thursday")) {
+      offer("pairs", 7, index, cost);
+    } else if (construct === "letter-formation" && record.letterCase === "upper"
+        && (target?.length > 1 || dayIndex >= 2)) {
+      // Rehearse the lowercase spelling in the text. Capital traces for
+      // familiar letters and letter strings can be practised afterwards.
+      offer("capital-traces", 8, index, cost);
+    } else if (block === "games" && plan.day === "tuesday" && construct === "initial-phoneme") {
+      offer("sort", 9, index, cost);
+    } else if (friday && construct === "supported-sentence-picture-comparison") {
+      offer("detective", 9, index, cost);
+    }
+  });
+  for (const group of [...groups.values()].sort((a, b) => a.rank - b.rank)) {
+    if (time <= plan.minutes * 60) break;
+    for (const i of group.indices) {
+      slides[i] = slides[i].replace('data-lesson-priority="core"', 'data-lesson-priority="extra"');
+    }
+    time -= group.seconds;
+  }
+  return slides;
+}
+
+function assembleSlides(cycle, world, plan, discussion) {
   if (cycle.type === "assessment") return [titleSlide(cycle,world),routinesSlide(cycle,world),endSlide(cycle,world)];
-  return assembleDailySlides(cycle, world, plan);
+  return assembleDailySlides(cycle, world, plan, discussion);
 }
 
 function plainText(html = "") {
@@ -1287,9 +1387,9 @@ function timingForSlides(slides, plan, {
   const requestedBudget = Number(planningBudgetMinutes);
   const budgetMinutes = Number.isFinite(requestedBudget) && requestedBudget > 0
     ? Math.min(180, Math.max(1, requestedBudget)) : defaultBudgetMinutes;
-  const responseSeconds = Math.min(120, Math.max(1, Number(timingAllowances.responseSeconds) || 12));
+  const responseSeconds = Math.min(120, Math.max(1, Number(timingAllowances.responseSeconds) || DEFAULT_RESPONSE_SECONDS));
   const requestedTransition = Number(timingAllowances.transitionSeconds);
-  const transitionSeconds = Number.isFinite(requestedTransition) ? Math.min(120, Math.max(0, requestedTransition)) : 20;
+  const transitionSeconds = Number.isFinite(requestedTransition) ? Math.min(120, Math.max(0, requestedTransition)) : DEFAULT_TRANSITION_SECONDS;
   const estimate = items => {
     const seconds = items.reduce((total, item) => total + item.responseTurns * responseSeconds + transitionSeconds, 0);
     return plan ? Math.round(seconds / 6) / 10 : Math.ceil(seconds / 60);
@@ -1299,6 +1399,9 @@ function timingForSlides(slides, plan, {
     return {
       estimatedMinutes: estimate(items),
       priorityEstimatedMinutes: estimate(prioritySlides),
+      priorityResponseTurns: prioritySlides.reduce((count, item) => count + item.responseTurns, 0),
+      priorityWithWaitSeconds: prioritySlides.reduce((total, item) =>
+        total + item.responseTurns * (responseSeconds + EXTRA_THINKING_SECONDS) + transitionSeconds, 0),
       extraSlideCount: items.length - prioritySlides.length
     };
   };
@@ -1310,6 +1413,7 @@ function timingForSlides(slides, plan, {
     observedMinutes: null,
     responseSeconds,
     transitionSeconds,
+    extraThinkingSeconds: EXTRA_THINKING_SECONDS,
     estimateBasis: "Planning estimate based on the time allowed for responses and slide transitions. Actual classroom time varies.",
     blocks: (plan?.blocks || []).map(block => ({
       id: block.id,
@@ -1318,11 +1422,12 @@ function timingForSlides(slides, plan, {
   };
 }
 
-export function presentationLessonTiming(cycleId, day, { format, planningBudgetMinutes, timingAllowances } = {}) {
+export function presentationLessonTiming(cycleId, day, { format, discussion = false, planningBudgetMinutes, timingAllowances } = {}) {
   const cycle = getPresentationCycle(cycleId);
   if (!cycle || cycle.type === "assessment") return null;
   const plan = presentationDayPlan(cycleId, day, { format });
-  const slides = assembleDailySlides(cycle, presentationWorldFor(cycle), plan);
+  const slides = assembleDailySlides(cycle, presentationWorldFor(cycle), plan, discussion);
+  if (discussion) timingAllowances = { responseSeconds: DISCUSSION_RESPONSE_SECONDS, ...timingAllowances };
   return timingForSlides(slides.map(html => readSlidePacing(html)), plan, { planningBudgetMinutes, timingAllowances });
 }
 
@@ -1449,7 +1554,7 @@ export function buildPresentationPrintHtml(cycleId, options = {}) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(deck.title)} · exact lesson materials</title><style>${fontFaces()}body{font-family:Andika,Arial,sans-serif;color:#201e1d;margin:20mm}h1{font-size:24px}h2{font-size:21px}.material{break-after:page}.boxes,.tiles{display:flex;gap:8mm;flex-wrap:wrap;margin:12mm 0}.boxes span{width:35mm;height:35mm;border:2px solid #201e1d}.tiles span{min-width:22mm;padding:5mm;border:2px dashed #201e1d;font-size:34px}img{height:45mm;width:55mm;object-fit:contain}.writing-lines{height:60mm;background:repeating-linear-gradient(white 0,white 14mm,#82796a 14.4mm,white 15mm)}.sort-headings,.print-cards{display:flex;gap:8mm;flex-wrap:wrap}.sort-headings span{border:2px solid #201e1d;padding:8mm;flex:1}.print-cards figure{border:2px dashed #201e1d;padding:4mm;margin:0;display:flex;flex-direction:column;font-size:24px}.teacher{break-before:page}.teacher li{margin:5mm 0}@page{size:A4;margin:15mm}</style></head><body><h1>${esc(deck.title)}</h1><p>Use these exact selected activity materials. Children respond before the teacher model. Planning budget: ${deck.manifest.timing.budgetMinutes} minutes; estimate: ${deck.manifest.timing.estimatedMinutes} minutes. ${esc(deck.manifest.timing.estimateBasis)}</p>${pages}<section class="teacher"><h1>Teacher key and preparation</h1><p>Keep this portion private. Supported participation is not a formal Cycle Check.</p><ol>${deck.manifest.slides.map(item=>`<li><strong>${esc(item.title)} · ${esc(item.target)}</strong>${item.answer ? `<p>Model: ${esc(item.answer)}</p>`:''}<p>${esc(item.teacher.model)}</p></li>`).join('')}</ol></section></body></html>`;
 }
 
-export function buildCyclePresentation(cycleId, { day = "", format = "core", startIndex = 0, sessionId = "", reviewPolicy = {}, quiet = true, speech = true, retrievalMode = "retrieval", sortMode = "auto", planningBudgetMinutes = null, timingAllowances = {}, returnHash = "#teacher/teach" } = {}) {
+export function buildCyclePresentation(cycleId, { day = "", format = "core", discussion = false, startIndex = 0, sessionId = "", reviewPolicy = {}, quiet = true, speech = true, retrievalMode = "retrieval", sortMode = "auto", planningBudgetMinutes = null, timingAllowances = {}, returnHash = "#teacher/teach" } = {}) {
   const cycle = getPresentationCycle(cycleId);
   if (!cycle) throw new Error("Unknown cycle");
   const requestedDay = normalizeDay(day);
@@ -1457,7 +1562,8 @@ export function buildCyclePresentation(cycleId, { day = "", format = "core", sta
   const formatKey = normalizeFormat(format);
   const world = presentationWorldFor(cycle);
   const dayPlan = dayKey ? presentationDayPlan(cycleId, dayKey, { format: formatKey }) : null;
-  const slides = assembleSlides(cycle, world, dayPlan);
+  const slides = assembleSlides(cycle, world, dayPlan, discussion);
+  if (discussion) timingAllowances = { responseSeconds: DISCUSSION_RESPONSE_SECONDS, ...timingAllowances };
   const slideIndex = indexSlides(slides);
   const projectedSlides = slides.map(html => html.replace(/<template data-teacher-(?:note|record)>[\s\S]*?<\/template>/g, ""));
   const initial = Number.isFinite(Number(startIndex)) ? Math.max(0, Math.min(slides.length - 1, Math.trunc(Number(startIndex)))) : 0;
@@ -1465,7 +1571,7 @@ export function buildCyclePresentation(cycleId, { day = "", format = "core", sta
   const title = dayKey ? `${baseTitle} - ${DAY_LABELS[dayKey]} - ${PRESENTATION_FORMATS.find(item => item.value === formatKey).label}` : baseTitle;
   const deckScriptUrl = assetUrl("/present/deck.js");
   const railLabel = dayKey ? `${railTitle(cycle)} · ${DAY_LABELS[dayKey]}` : railTitle(cycle);
-  const deckKey = `${cycleId}:${dayKey}:${formatKey}:${reviewPolicy.mode || "full-cumulative"}:${(reviewPolicy.graphemes || []).join(',')}:${(reviewPolicy.words || []).join(',')}:${retrievalMode}:${sortMode}`;
+  const deckKey = `${cycleId}:${dayKey}:${formatKey}:${reviewPolicy.mode || "full-cumulative"}:${(reviewPolicy.graphemes || []).join(',')}:${(reviewPolicy.words || []).join(',')}:${retrievalMode}:${sortMode}${discussion ? ":discussion" : ""}`;
   const manifest = manifestForSlides(cycle, slides, slideIndex, {
     day: dayKey, format: formatKey, reviewPolicy, deckKey, sortMode, planningBudgetMinutes, timingAllowances, dayPlan
   });
@@ -1482,7 +1588,7 @@ export function buildCyclePresentation(cycleId, { day = "", format = "core", sta
       activities: slideIndex.filter(item => item.block === block.id).map(item => item.title)
     })),
     timeWarning: timing.estimatedMinutes > timing.budgetMinutes && timing.extraSlideCount
-      ? "The full lesson may take longer than planned. Use the Slides list to leave extra practice for later."
+      ? "Next skips extra practice. Use Slides to revisit those rounds."
       : timing.estimateBasis
   } : null;
   const reviewPattern = manifest.slides.find(item => item.patternFocus)?.patternFocus;
@@ -1524,7 +1630,7 @@ export function buildCyclePresentation(cycleId, { day = "", format = "core", sta
   <button id="startBtn" type="button" disabled>${ICON_PLAY}<span>Start presentation</span></button>
   <p id="start-shortcuts">Arrow keys change slides · R reveals · B pauses the screen · F toggles full screen</p>
 </div>
-<script src="${assetUrl("/present/audio.js")}"></script><script src="${assetUrl("/present/classGames.js")}"></script><script src="${deckScriptUrl}"></script>
+<script src="${assetUrl("/present/audio.js")}"></script><script src="${assetUrl("/present/classGames.js?v=2")}"></script><script src="${deckScriptUrl}"></script>
 </body></html>`;
   return { title, slideCount: slides.length, html, slideIndex, lessonPlan, manifest };
 }

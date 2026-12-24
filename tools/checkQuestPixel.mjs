@@ -13,8 +13,9 @@ const requireText = (source, needle, label) => {
 };
 
 const packageJson = JSON.parse(read("package.json"));
-if (!String(packageJson.dependencies?.phaser || "").includes("4.2.0")) {
-  fail("Phaser 4.2.0 is not pinned in dependencies");
+const lock = JSON.parse(read("package-lock.json"));
+if (packageJson.dependencies?.phaser !== "^4.3.0" || lock.packages?.["node_modules/phaser"]?.version !== "4.3.0") {
+  fail("Quest expects the verified Phaser 4.3.0 camera in the dependency lock");
 }
 
 const viteConfig = read("vite.config.js");
@@ -326,7 +327,7 @@ assets.push(
   "seedwake/characters/samurai-blue/idle.png",
   "seedwake/characters/samurai-green/idle.png"
 );
-const premiumResidents = ["pip", "moss", "tumble", "bramble"];
+const premiumResidents = ["bouncy", "pip", "moss", "tumble", "bramble"];
 assets.push("seedwake/characters-premium/SOURCE.md");
 for (const resident of premiumResidents) {
   assets.push(

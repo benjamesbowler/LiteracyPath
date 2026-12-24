@@ -292,7 +292,16 @@ test("every logged-in child destination fits an iPad without hidden controls", a
     if (nativeScrollers.length) {
       const evidence = await expectNativeControlsReachable(bounded, `${route.id} catalogue`, nativeScrollers);
       if (route.id === "student-home") {
-        expect(evidence.changedScrollPosition, "Home must actually scroll to its lower destinations").toBe(true);
+        // On iPad all eight doors can fit. Require a real scroll whenever the catalogue overflows.
+        const home = bounded.locator(".kg-home");
+        const doors = home.locator(".kg-home-door");
+        await expect(doors).toHaveCount(8);
+        await expect(doors.and(home.locator('[data-rail-destination="sounds"]'))).toBeVisible();
+        if (await home.evaluate(element => element.scrollHeight > element.clientHeight + 1)) {
+          expect(evidence.changedScrollPosition, "Home must scroll to its lower destinations").toBe(true);
+        } else {
+          for (const door of await doors.all()) await expect(door).toBeInViewport({ ratio: 1 });
+        }
       }
     }
   }

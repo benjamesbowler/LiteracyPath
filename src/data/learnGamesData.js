@@ -1,4 +1,4 @@
-import {withRepairedImageVersion} from '../utils/repairedImageVersion.js';
+import {withShellImageVersion} from '../utils/shellArtwork.js';
 
 export const CVC_WORDS = {
   easy: [
@@ -35,7 +35,7 @@ export const RHYMING_PAIRS = [
   ["bed", "red"],
   ["car", "star"],
   ["pen", "hen"],
-  ["bus", "us"],
+  ["dig", "wig"],
   ["map", "cap"],
   ["pig", "big"],
   ["top", "hop"],
@@ -44,7 +44,7 @@ export const RHYMING_PAIRS = [
   ["sit", "hit"],
   ["hug", "bug"],
   ["wet", "pet"],
-  ["dot", "got"],
+  ["dot", "pot"],
   ["win", "fin"],
   ["jug", "rug"]
 ];
@@ -132,7 +132,7 @@ export const SENTENCE_FIX = {
     { kind: "word", prompt: "Choose the best word.", display: "I ___ a red bus.", say: "I see a red bus.", answer: "see", options: ["see", "sit", "sun"] },
     { kind: "capital", prompt: "Which word starts the sentence?", display: "___ dog can dig.", say: "My dog can dig.", answer: "My", options: ["My", "my", "mY"] },
     { kind: "end", prompt: "Finish this calm telling sentence.", display: "The pig is in the mud___", say: "The pig is in the mud.", answer: ".", options: [".", "?", "!"] },
-    { kind: "word", prompt: "Choose the best word.", display: "The fox sat in the ___.", say: "The fox sat in the box.", answer: "box", options: ["box", "bus", "bat"] },
+    { kind: "word", prompt: "Choose the best word.", display: "The fox sat in the ___.", say: "The fox sat in the box.", answer: "box", options: ["box", "but", "bat"] },
     { kind: "end", prompt: "Finish this question.", display: "Is the bug on the rug___", say: "Is the bug on the rug?", answer: "?", options: [".", "?", "!"] }
   ],
   medium: [
@@ -179,7 +179,7 @@ export const WORD_FAMILIES = {
   "-UN": ["sun", "run", "fun", "bun"],
   "-EN": ["pen", "hen", "ten", "men", "den"],
   "-ET": ["net", "wet", "jet", "pet", "get", "vet"],
-  "-OT": ["pot", "hot", "dot", "got", "cot", "lot"],
+  "-OT": ["pot", "hot", "dot", "cot"],
   "-UG": ["bug", "hug", "mug", "rug", "dug", "jug"],
   "-IN": ["pin", "win", "fin", "bin", "tin", "chin"]
 };
@@ -558,7 +558,7 @@ export const GAME_LIST = [
     engineModule: "src/components/learn/games/games/BurrowBuildersGame.jsx",
     assetManifest: "source-art/arcade/physical-worlds/manifest.json"
   }
-].map(game => ({ ...game, menuArt: withRepairedImageVersion(`/images/learn-games/menu/${game.id}.webp`) }));
+].map(game => ({ ...game, menuArt: withShellImageVersion(`/images/learn-games/menu/${game.id}.webp`) }));
 
 // Catalogue grouping is independent of Daily Challenge and saved-journey
 // eligibility. Moving a learning game between menu sections must retain saves.

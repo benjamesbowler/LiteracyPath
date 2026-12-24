@@ -1,8 +1,11 @@
 import * as THREE from 'three';
+import {groveGeometry} from './soundRacerLeague.js';
 import {createSportsVenueBatches} from './sportsStaticBatch.js';
 import {disposeOwnedSportsGltf,disposeOwnedSportsPrimaryGroup,disposeOwnedSportsTexture} from './sportsOwnedGltfResources.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { sampleCircuitPath, offsetCircuitPoint, RACER_ROAD_WIDTH } from '../../../../utils/soundRacerPhysics.js';
+import { composeBouncyLocomotion } from '../shared/bouncyLocomotion.js';
+import { withRepairedImageVersion } from '../../../../utils/repairedImageVersion.js';
 import { PHYSICAL_PAL_ART } from '../shared/physicalPalArtData.js';
 import { RALLY_PALS_WORLD_ART } from '../../../../utils/rallyPalsRules.js';
 import { RACER_SURFACE_METRES, racerHorizonMapFragment } from './racerCanvasWorldArt.js';
@@ -68,6 +71,51 @@ export function racerVenuePlacements(track, clearance, terrainHeight, tier = 'hi
   return result;
 }
 
+// One soft texture per owner, batched across grounded scenery. This also
+// works at the low quality tier where dynamic shadow maps are disabled.
+export function racerContactShadows(capacity=1) {
+  // A radial alpha map needs no second graphics context. Use texel
+  // centres and linear filtering so small distant shadows stay soft.
+  const size=64;
+  const pixels=new Uint8Array(size*size*4).fill(255);
+  for(let i=0;i<size*size;i++){
+    const r=Math.hypot((i%size)+.5-size/2,Math.floor(i/size)+.5-size/2)/(size/2);
+    pixels[4*i+3]=Math.round(r<.4 ? 255-33*r/.4 : 222*Math.max(0,1-r)/.6);
+  }
+  const map=new THREE.DataTexture(pixels,size,size);
+  map.magFilter=THREE.LinearFilter;
+  map.minFilter=THREE.LinearMipmapLinearFilter;
+  map.generateMipmaps=true;
+  map.needsUpdate=true;
+  const material=new THREE.MeshBasicMaterial({color:0x15262c,map,transparent:true,opacity:.52,
+    depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-3});
+  const geometry=new THREE.PlaneGeometry(1,1);
+  geometry.rotateX(-Math.PI/2);
+  const shadows=new THREE.InstancedMesh(geometry,material,capacity);
+  shadows.name='Ground contact';shadows.count=0;
+  return shadows;
+}
+
+// Move a conflicting tree further out on its own verge. Never move it across
+// the road or plant one in the neighbouring hairpin to avoid a building.
+export function spaceRacerTrees(locations,venues,track,clearance,terrainHeight) {
+  const trees=[];
+  for (const original of locations) {
+    const road=sampleCircuitPath(track.path,original.distance);
+    const dx=original.x-road.x,dz=original.z-road.z,length=Math.max(.1,Math.hypot(dx,dz));
+    const radius=original.height*.43;
+    for (let push=0;push<=21;push+=7) {
+      const x=original.x+dx*push/length,z=original.z+dz*push/length;
+      if (venues.some(p=>Math.hypot(p.x-x,p.z-z)<radius+p.radius*1.28+1.4)) continue;
+      if (trees.some(p=>Math.hypot(p.x-x,p.z-z)<radius+p.height*.29)) continue;
+      if (push && clearance(track.path,x,z)<RACER_ROAD_WIDTH/2+radius+1) continue;
+      trees.push({...original,x,z,y:terrainHeight(track.path,x,z)});
+      break;
+    }
+  }
+  return trees;
+}
+
 export function createRacerAuthoredWorld(track, world, tier, { clearance, terrainHeight }) {
   const root = new THREE.Group(); root.name = `${world}-AuthoredRacingVillage`;
   const venues = new THREE.Group(); venues.name = 'RouteBoundVenueInstances'; root.add(venues);
@@ -79,6 +127,24 @@ export function createRacerAuthoredWorld(track, world, tier, { clearance, terrai
   let view = { x: track.path[0].x, z: track.path[0].z };
 
   const placements = racerVenuePlacements(track, clearance, terrainHeight, tier);
+  const landmarks=[[.18,10,4],[.51,8,2],[.51,-8,2],
+    ...Array.from({length:6},(_,i)=>[.82+i*4/track.totalLength,i%2?9:-9,3])];
+  const reserved=landmarks.map(([fraction,offset,radius])=>({
+    ...offsetCircuitPoint(sampleCircuitPath(track.path,track.totalLength*fraction),offset),radius
+  }));
+  const ordinal=new Map();
+  for (let i=placements.length-1;i>=0;i--) {
+    const p=placements[i];
+    if (reserved.some(q=>Math.hypot(p.x-q.x,p.z-q.z)<p.radius+q.radius+1)) placements.splice(i,1);
+  }
+  const counts={};
+  for(const p of placements) {
+    ordinal.set(p,counts[p.name]||0);
+    counts[p.name]=ordinal.get(p)+1;
+  }
+  const contactMatrices=new WeakMap();
+  const contact=racerContactShadows(placements.length+128);
+  root.add(contact);
   root.userData = { assetState: 'loading', venueCount: placements.length, world, source: 'sound-racer/venues', failedAssets: [], treeDelivery:'pending' };
 
   // A continuous far panorama surrounds the complete circuit. These alpha
@@ -110,6 +176,8 @@ export function createRacerAuthoredWorld(track, world, tier, { clearance, terrai
     root.add(mesh);
   }
 
+  let near=null;
+  const size=new THREE.Vector3();
   const treeReady=new THREE.TextureLoader().loadAsync(RACER_AUTHORED_WORLD_URLS[world].scenery).then(texture=>{
     if(disposed){disposeOwnedSportsTexture(texture);return false;}
     texture.colorSpace=THREE.SRGBColorSpace;
@@ -118,7 +186,10 @@ export function createRacerAuthoredWorld(track, world, tier, { clearance, terrai
     texture.offset.set((x+.5)/data.width,(data.height-y-h+.5)/data.height);
     const geo=new THREE.PlaneGeometry(w/h,1);geo.translate(0,.5,0);
     const mat=new THREE.MeshBasicMaterial({map:texture,transparent:true,alphaTest:.16,depthWrite:true,side:THREE.DoubleSide,forceSinglePass:true});
-    treeInstances=new THREE.InstancedMesh(geo,mat,Math.max(1,foliageLocations.length));
+    const capacity=Math.max(1,foliageLocations.length);
+    near=new THREE.InstancedMesh(groveGeometry(world),new THREE.MeshStandardMaterial({roughness:.93,vertexColors:true}),capacity);
+    near.name='CircuitGrove';near.count=0;foliage.add(near);
+    treeInstances=new THREE.InstancedMesh(geo,mat,capacity);
     treeInstances.name='OriginalAuthoredWorldTrees';foliage.add(treeInstances);
     root.userData.treeDelivery='delivered';update(view,true,cameraView);return true;
   }).catch(error=>{root.userData.treeDelivery='unavailable';root.userData.failedAssets.push(String(error));return false;});
@@ -153,7 +224,19 @@ export function createRacerAuthoredWorld(track, world, tier, { clearance, terrai
   function addSpectators() {
     const data = PHYSICAL_PAL_ART[WORLD_CHARACTER[world]];
     const frame = data.frames[0], [x, y, right, bottom] = frame.cell;
-    const texture = new THREE.TextureLoader().load(data.runtime,delivered=>{if(disposed)disposeOwnedSportsTexture(delivered);});
+    const texture = new THREE.TextureLoader().load(withRepairedImageVersion(data.runtime), delivered => {
+      if (disposed) { disposeOwnedSportsTexture(delivered); return; }
+      // Texture delivery can happen behind Pause. Compose the atlas once
+      // when the stands are actually needed by a visible frame.
+      instance.onBeforeRender = () => {
+        instance.onBeforeRender = THREE.InstancedMesh.prototype.onBeforeRender;
+        const image = composeBouncyLocomotion(data, delivered.image);
+        if (image !== delivered.image) {
+          delivered.image = image;
+          delivered.needsUpdate = true;
+        }
+      };
+    });
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.repeat.set((right - x - 1) / data.width, (bottom - y - 1) / data.height);
     texture.offset.set((x + .5) / data.width, (data.height - bottom + .5) / data.height);
@@ -191,20 +274,51 @@ export function createRacerAuthoredWorld(track, world, tier, { clearance, terrai
     const density = Math.min(1, densityForTier(currentTier) / initialDensity);
     venueBatches?.setVisible(({location:p,ordinal:index})=>racerDensityIncludes(index,density)&&Math.hypot(p.x-view.x,p.z-view.z)<=radius+p.radius);
     root.userData.activeVenueSurfaces=venueBatches?.snapshot().visibleSurfaces||0;
+    contact.count=0;
+    const addContact=(p,diameter,depth)=>{
+      let pose=contactMatrices.get(p);
+      if(!pose){
+        const rise=terrainHeight(track.path,p.x,p.z+1)-p.y;
+        const bank=terrainHeight(track.path,p.x+1,p.z)-p.y;
+        pose=new THREE.Matrix4().makeRotationX(-Math.atan(rise)).multiply(new THREE.Matrix4().makeRotationZ(Math.atan(bank)))
+          .multiply(new THREE.Matrix4().makeScale(diameter,1,depth));
+        pose.setPosition(p.x,p.y+.11,p.z);
+        contactMatrices.set(p,pose);
+      }
+      contact.setMatrixAt(contact.count++,pose);
+    };
+    if (venueBatches) placements.forEach(p=>{
+      if (Math.hypot(p.x-view.x,p.z-view.z)<=radius+p.radius && racerDensityIncludes(ordinal.get(p),density))
+        addContact(p,p.radius*2.7,p.radius*2.45);
+    });
     if(treeInstances){
-      let count=0;const matrix=new THREE.Matrix4();
+      let count=0,local=0;const matrix=new THREE.Matrix4();
       for(const [index,p] of foliageLocations.entries()){
         if(!racerDensityIncludes(index,density))continue;
-        if(Math.hypot(p.x-view.x,p.z-view.z)>radius+8)continue;
+        const distance=Math.hypot(p.x-view.x,p.z-view.z);
+        if(distance>radius+8)continue;
+        if(distance<104){
+          const h=p.height*(.87+.2*Math.cos(index*2.4));
+          matrix.makeRotationY(index*2.4).scale(size.setScalar(h)).setPosition(p.x,p.y,p.z);
+          near.setMatrixAt(local++,matrix);
+          addContact(p,p.height*.83,p.height*.68);
+          continue;
+        }
         const yaw=Math.atan2((cameraView?.x??view.x)-p.x,(cameraView?.z??view.z)-p.z);
         matrix.makeTranslation(p.x,p.y,p.z).multiply(new THREE.Matrix4().makeRotationY(yaw)).multiply(new THREE.Matrix4().makeScale(p.height,p.height,p.height));
         treeInstances.setMatrixAt(count++,matrix);
+        addContact(p,p.height*.78,p.height*.63);
       }
       treeInstances.count=count;treeInstances.instanceMatrix.needsUpdate=true;treeInstances.computeBoundingSphere();
-      root.userData.activeAuthoredTrees=count;
+      near.count=local;near.instanceMatrix.needsUpdate=true;near.computeBoundingSphere();
+      root.userData.activeAuthoredTrees=count+local;
     }
+    contact.instanceMatrix.needsUpdate=true;
+    contact.computeBoundingSphere();
   }
-  function setFoliagePlacements(locations){foliageLocations=locations.map(p=>({...p}));}
+  function setFoliagePlacements(locations){
+    foliageLocations=spaceRacerTrees(locations,[...placements,...reserved],track,clearance,terrainHeight);
+  }
   function dispose() {
     if(disposed)return;
     disposed = true; root.parent?.remove(root);
@@ -213,7 +327,7 @@ export function createRacerAuthoredWorld(track, world, tier, { clearance, terrai
     venues.clear();
     const parsed=template?disposeOwnedSportsGltf(template):null;
     const remaining=disposeOwnedSportsPrimaryGroup(root);
-    template = null;venueBatches=null;treeInstances=null;
+    template = null;venueBatches=null;treeInstances=near=null;
     root.userData.primaryReleased=true;root.userData.primaryRelease={parsed,remaining};
   }
   const ready=Promise.all([venueReady,treeReady,horizonReady]).then(([venuesReady,treesReady,horizonDelivered])=>{

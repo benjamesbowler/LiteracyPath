@@ -24,8 +24,8 @@ registered plush character atlases provide the world. The approved mockup remain
 
 Each theme has three selectable settings, independent of difficulty and saved
 outings: Meadow/Rooftop/Moonlit, Fern Club/Clifftop/Fossil Lights, and Moonwood
-Garden/Observatory/Starlight. The court selector also offers three playable
-modes. **Match** retains the six learning serves and normal opponent movement.
+Garden/Observatory/Starlight. The court selector offers the original three modes and additional
+partner choices. **Match** retains the six learning serves and normal opponent movement.
 **Co-op** adds a six-return team goal, a more generous returning rival and lobs
 toward the player; a motor miss resets that sport streak while preserving the
 sound response. **Targets** suspends the learning serve and its selected aim,
@@ -33,6 +33,14 @@ uses a golden physical target with shot/hit counts and ordinary tennis returns,
 and records no linguistic completion or additional learning evidence. Returning
 to Match or Co-op restores the cue, history and child’s prior aim. Every mode
 keeps independent movement, native zone aiming, broad court aiming and drive/lob.
+
+**Slow rally** sends a gentle lob to the centre each time. **P1 first** and
+**P2 first** use the same return and alternate who serves each new sound on
+a shared court. All three options aim for three consecutive returns. Dropping
+a ball resets the cooperative streak while retaining the accepted sound.
+A wrong sound remains a separate response. Paired serves carry shared-court
+support in the practice record. During play the crowd fades near net crossing,
+the racket follows through and a brief ellipse marks the bounce.
 
 ## Learning and control contract
 
@@ -291,3 +299,7 @@ Cleanup removed the task's failed raw temporary capture video and a superseded
 prompt scratch file. Original art sources, current prompts/manifests, native
 motion recordings and before/after regression pixels remain active provenance
 and quality evidence.
+
+## Local gameplay update, 14 December 2026
+
+Court colours now distinguish the playing surfaces and evening lights. The bunting uses one animated mesh, and the stands respond to player returns. The approach outline tightens around the incoming ball’s destination. It changes colour only during the existing contact window for the selected footwork setting. Gold shading in Targets shows the scoring width. No scoring or evidence rules change.

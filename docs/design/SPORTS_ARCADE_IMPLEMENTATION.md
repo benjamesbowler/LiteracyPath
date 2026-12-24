@@ -7,7 +7,7 @@ thirty route openings and endpoints remained WebGL in default visible
 Chromium 148 on this Mac's reported Metal M4 backend. The parent still owns
 integration against its current host, whole-product gates and release.
 
-Sound Racer has completed all three ten-circuit cups through actual three-lap
+Before the paired gates change, Sound Racer completed all three ten-circuit cups through actual three-lap
 races and genuine saved continuation. Easy's retained cup combines eight
 Canvas circuits with two default-visible WebGL circuits; Medium and Hard are
 fresh cups whose ten circuits each remained WebGL. Easy and Hard exercise
@@ -25,22 +25,45 @@ native animation clips replace the old single-character presentation.
 | Sound Racer (`sound-racer`) | `SoundRacerGame.jsx`, `soundRacerPhysics.js`, `soundRacerRace.js`, `soundRacerTracks.js` | `soundRacerKartAsset.js`, `soundRacerAuthoredWorld.js`, `soundRacerScenery.js`, `artwork/games/sound-racer/`, `source-art/arcade/sound-racer-3d/` |
 | Spell & Skate (`grammar-grind`) | `GrammarGrindGame.jsx`, `spellSkatePark.js`, `grammarGrindLevels.js` | `spellSkaterAsset.js`, `spellSkateAuthoredWorld.js`, `artwork/games/spell-skate/`, `source-art/arcade/spell-skate-3d/` |
 
-Racer retains ten circuits and three driven laps per circuit. Left/right and
-A/D plus held touch steering own the kart's retained aim; Down/brake controls
-speed. A default lane never creates a response, word penalty or word credit.
-Road alignment, guardrails and visual recovery are motor support. Printed word
-gates practise `grapheme-phoneme-onset-recognition`; their target grapheme stays
-visible beside the recorded-phoneme replay action.
+Racer retains ten circuits and three driven laps per circuit. Left/right,
+A/D and held touch controls steer. Down and Brake slow the kart. The default
+pace keeps the kart moving. Wait for me slows to a stop on each approach,
+then resumes driving as soon as the child chooses a side. The race clock
+stops while parked and the choice of pace survives local continuation. Boost ribbons, hazards and guardrails affect driving.
 
-Racer word boards keep a fixed world size while their decorative rings grow
-on approach. The opaque board stays within the lane pitch. The shared
-`soundRacerReadability.js` projects the actual Three sprite transform for
-Canvas, avoiding a second size or height rule during renderer recovery.
-Development inspection reports that same projected rectangle and nominal text
-height; these measurements are not child-reading or physical-device proof.
-The authored paving retains its original UV scale with a matte, warm material
-to reduce reflection glare. Camera, speed, cue lead, contacts and quality
-fallback policy remain the existing gameplay authorities.
+On longer bends the first fresh steering press selects either the outside
+line or the switchback. The kart follows the marked curve until the exit or
+another steering correction. Clean exits earn a brief speed boost. The kart
+merges towards the centre and boosts end 37 metres before the next pair,
+ahead of the 26 metre sign window. These controls never arm a word. After
+a full circuit without an impact or recovery, the optional Ghost button
+shows the previous clean drive between approaches. It uses only local
+lateral samples taken every two metres, separate from learning evidence.
+
+The windmill, moving train on the viaduct and orchard identify the three
+sectors. A damped suspension follows grade changes. Tree placement shares
+the same clearance and ground checks as the venues. Scenery and road
+markers have no collision authority.
+
+In version 4, two equally lit timber gates share a crossing. Each pair has
+one recorded target and one contrast, with similar endings preferred. The
+session seed determines the words, sides and spacing. Both renderers
+project the same gate anchors into two native buttons that grow with the
+approach. A new press, swipe or tap while visible owns one word on that
+pass. The kart must physically reach its lane. Coasting or holding through
+another gate creates no literacy response. Pausing, leaving the tab or
+recovering graphics clears the selection. A missed target returns with
+the same contrast and fresh input. Target replay, muted audio and retry
+support remain attached to practice. The on-screen word and target stay
+visible during selection.
+
+Local continuation validates the complete course signature and saved pair
+before restoring. A valid version 3 cup retains its original single-sign
+layout and evidence version. Its next press must still own a visible gate.
+New cups use version 4. The earlier full-cup runs above apply to the prior
+layout. Dedicated paired-gate coverage lives in
+`soundRacerIntent.test.js`, `soundRacerSession.test.js`,
+`sound-racer-readability.spec.js` and `sound-racer-circuit.spec.js`.
 
 Skate retains three ten-word banks per difficulty, ordinary momentum,
 reverse/braking, curved banks, quarter pipes, bowl and rail/grind destinations.
@@ -554,3 +577,9 @@ receipt is a distinct observation. Parent integration must apply the canonical
 world name to the shared Racer completion kicker, which currently retains
 the older Orchard Loop journey label in Dino and Moonwood. No child physics,
 learning or progress change is needed for that copy correction.
+
+### Optional routes and track landmarks
+
+Sound Racer places distinct groves and lighting around the three regions. A driver can thread the hoops on a bend. The hoops use kart position and never choose a sound, change a reading result or excuse a missed gate.
+
+Spell & Skate places three stars in the entry plaza. Rolling over one manually paints a gold tick. The route changes with the journey and reverses on the way home. It leaves spelling, trick credit and score unchanged.

@@ -305,6 +305,7 @@ export function AppSurface({ surface }) {
   // until it does.
   const [soundMapSkillFilter, setSoundMapSkillFilter] = useState("");
 
+  const mockInProgress = studentFocus?.session?.resolved_config?.plan_kind === "mock";
   const refreshGuidedReadingReviews = useCallback(async () => {
     setGuidedReadingReviewState({ error: null, rows: [], status: "loading" });
     const { loadGuidedReadingBookReviews } = await import("../data/guidedReadingPublication.js");
@@ -348,11 +349,13 @@ export function AppSurface({ surface }) {
     // The list is only ever used by an admin reviewing books and by a signed-in
     // child's shelf, so those are the only two sessions that fetch it.
     if (!teacherId && !studentSession?.token) return undefined;
+    // The offline assessment has no book catalogue. Refresh it on exit.
+    if (mockInProgress) return undefined;
     const timer = window.setTimeout(() => {
       void refreshGuidedReadingReviews();
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [authReady, isAdmin, refreshGuidedReadingReviews, sessionMode, studentSession?.token, teacherId, trySession]);
+  }, [authReady, isAdmin, mockInProgress, refreshGuidedReadingReviews, sessionMode, studentSession?.token, teacherId, trySession]);
 
   // Missing review rows are accepted. A recorded quarantine removes the book.
   // A real service error still fails closed because the app cannot know which
@@ -1157,6 +1160,22 @@ export function AppSurface({ surface }) {
     setStudentArcadeOpen(false);
     setAppView(APP_VIEWS.STUDENT_HOME);
   };
+  function planTeachingGroup(group, classId, period) {
+    const ids = group.studentIds;
+    if (classId !== selectedClassId || !ids?.length || !ids.every(id => {
+      const student = selectedClassStudent(id);
+      return student && !student.archived_at;
+    })) {
+      setMessage("The class has changed. Refresh the report before planning this group.");
+      return;
+    }
+    setPracticeRequest({ classId, recommendation: {
+      key: JSON.stringify([group.focus, ids]), studentIds: ids, focus: group.focus,
+      groupLabel: `${group.groupName} · ${group.focus}`.slice(0, 120),
+      reportGroup: { ...group, period }
+    } });
+    goToTeacherIntent(APP_VIEWS.TEACHER_DASHBOARD);
+  }
   function planFocusedPractice(row) {
     const owned = selectedClassStudent(row?.id || studentId);
     const focus = row?.focus || row?.label || row?.currentSkill;
@@ -1595,7 +1614,8 @@ export function AppSurface({ surface }) {
             studentName={studentName}
             progressScopeKey={childProgressScopeKey}
             quarantinedBookIds={quarantinedReadingBookIds}
-            taughtTargetKeys={Object.entries(mastery).filter(([,record])=>Number(record?.attempts||0)>0).map(([skillId])=>skillId)}
+            readingAnchorCycle={guidedReadingStudentProgress?.elPlacement?.anchorCycle}
+            confirmedTransferPlacement={selectedStudentEvidenceReady ? confirmedElPlacement : null}
             onOpenPhonicsLearn={() => {
               setStudentLearnIsland("letters");
               setStudentArcadeOpen(false);
@@ -1818,6 +1838,7 @@ export function AppSurface({ surface }) {
         <PageBoundary resetKey="teacher-today">
           <Suspense fallback={<LazyPageFallback label="Loading dashboard..." />}>
             <TeacherTodayPage
+              assessmentHistory={assessmentArchiveReady ? assessmentHistory : null}
               initialPracticeRequest={practiceRequest}
               onPracticeRequestConsumed={() => setPracticeRequest(null)}
               classList={classList}
@@ -2378,6 +2399,7 @@ export function AppSurface({ surface }) {
               })}
               renderClassReport={(onBack, classReportOptions = {}) => (
                 <TeacherReportsPage
+                  onPlanGroup={planTeachingGroup}
                   embedded
                   allAssessmentHistory={assessmentHistory}
                   allAnswerHistory={classDashboard.flatMap(
@@ -2674,6 +2696,7 @@ export function AppSurface({ surface }) {
           initialCycleId={studentSessionContext.cycleId || teacherCycleId}
           initialBookId={studentSessionContext.bookId || ""}
           initialGameId={studentSessionContext.gameId || ""}
+          initialSkillId={studentSessionContext.skillId || ""}
           onClose={() => setStudentSessionSetupOpen(false)}
           onOpenLiteracyTest={context => {
             setStudentSessionSetupOpen(false);

@@ -15,7 +15,10 @@ const outputPath = path.join(
   "src/data/generated/guidedReadingNarrationClearance.generated.js"
 );
 const writeClearance = process.argv.includes("--write");
-const inventory = buildGuidedReadingAudioInventory(guidedReadingBooks, repositoryRoot);
+// The Reading Room has separate, page-specific receipts and runtime clearance.
+const inventory = buildGuidedReadingAudioInventory(
+  guidedReadingBooks.filter(book => book.narrationProfile !== "reading-room"), repositoryRoot
+);
 
 const preflightFailed = Boolean(
   inventory.pageAudioTextMismatchCount || inventory.unresolvedNormalizedCollisionCount

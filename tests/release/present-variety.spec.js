@@ -95,22 +95,27 @@ test('projection pause freezes the active mix countdown and requires deliberate 
 
 test('Sentence Detective retains wrong selections for repair and updates all three pictured rounds',async({page})=>{
  const deck=await deckPage(page,'cycle-9','monday'),active=await jump(page,deck,'p-sentence-detective');
+ const hear=active.locator('[data-detective-hear]');
  const rounds=JSON.parse(await active.locator('[data-detective-rounds]').getAttribute('data-detective-rounds'));expect(new Set(rounds.map(round=>round.matches)).size).toBe(2);expect(rounds).toHaveLength(3);expect(new Set(rounds.map(round=>round.imagePath)).size).toBeGreaterThanOrEqual(2);
  for(const [index,round] of rounds.entries()){
   await expect(active.locator('[data-detective-progress]')).toContainText(`Round ${index+1} of 3`);
   const image=active.locator('[data-detective-image]');await expect(image).toHaveAttribute('src',round.imagePath);await expect.poll(()=>image.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
   await expect(active.locator('[data-detective-sentence]')).toHaveText(round.sentence);
+  await expect(hear).toBeHidden();
   for(const answer of await active.locator('[data-detective-answer]').all())await expect(answer).toBeEnabled();
   const wrong=active.locator(`[data-detective-answer="${round.matches?'no':'yes'}"]`);await wrong.press('Enter');
+  await expect(hear).toBeHidden();
   await expect(wrong).toHaveAttribute('aria-pressed','true');await expect(active.locator('[data-detective-sentence]')).toHaveText(round.sentence);
   await expect(active.locator('[data-detective-feedback]')).toContainText('Talk about your choice');expect(await active.locator('[data-detective-feedback]').innerText()).not.toMatch(/wrong|lose|life|score/i);
   await active.locator('[data-detective-repair]').press('Space');await expect(active.locator('[data-detective-sentence]')).toHaveText(round.correctSentence);
+  await expect(hear).toBeVisible();
   for(const answer of await active.locator('[data-detective-answer]').all()) { await expect(answer).toBeDisabled(); await expect(answer).toHaveAttribute('aria-pressed','false'); }
   await expect(active.locator('[data-detective-feedback]')).toHaveAttribute('data-feedback','revealed');
   await page.screenshot({animations:'disabled',path:`${artifacts}/detective-round-${index+1}.png`});
   await active.locator('[data-detective-next]').press('Enter');
  }
  await expect(active.locator('[data-detective-sentence]')).toHaveText(rounds[0].sentence);await expect(active.locator('[data-detective-repair]')).toBeDisabled();
+ await expect(hear).toBeHidden();
 });
 
 test("What's Missing removes the hidden answer from accessible labels, then reveals and restores all items",async({page})=>{

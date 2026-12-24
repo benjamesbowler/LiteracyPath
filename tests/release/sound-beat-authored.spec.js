@@ -10,7 +10,7 @@ const nativeSnapshot = page => page.evaluate(() => {
   const value = window.__arcadePreviewSnapshot();
   const { beatIndex, wordCompleteAt, targetTime, clockTime, lane, paused, ended, stage, score, wordsEnded,
     judgement, currentTask, lastPadEvent, performance: scene, voicePending, speechQueue, supportReasons } = value;
-  return { beatIndex, wordCompleteAt, targetTime, clockTime, lane, paused, ended, stage, score, wordsEnded,
+  return { assembly:value.assembly, beatIndex, wordCompleteAt, targetTime, clockTime, lane, paused, ended, stage, score, wordsEnded,
     judgement, currentTask, lastPadEvent, performance: scene, voicePending, speechQueue, supportReasons,
     firstResponseCount: value.evidence.firstResponses.length, lastFirstResponse: value.evidence.firstResponses.at(-1),
     lastAcceptedResponse: value.evidence.acceptedResponses.at(-1), motorEvents: value.evidence.motorEvents };
@@ -102,12 +102,18 @@ for (const difficulty of ['easy', 'medium', 'hard']) {
         await writeFile(test.info().outputPath('native-outing-progress.json'), JSON.stringify({ difficulty, inputs, sections, stage: state.stage, status: 'running', timing: 'ordinary browser/audio clock; real DFJK' }));
       }
       if (state.ended) break;
+      if (state.assembly) {
+        for (const part of state.currentTask.item.beats.slice(state.assembly.prefix.length))
+          await page.getByRole('button',{name:`Add ${part}`, exact:true}).first().click();
+        continue;
+      }
       if (state.wordCompleteAt !== null) { await page.waitForTimeout(50); index -= 1; continue; }
       inputs.push(await hit(page, false, true));
     }
     await expect(page.getByRole('alertdialog', { name: 'Sound Beat complete', exact: true })).toBeVisible({ timeout: 20000 });
     const final = await snapshot(page), duration = await page.evaluate(() => performance.now()) - started;
     await writeFile(test.info().outputPath('native-outing-progress.json'), JSON.stringify({ difficulty, inputs, sections, final, status: 'completed', timing: 'ordinary browser/audio clock; real DFJK' }));
+    expect(final.evidence.assemblies).toHaveLength(10);
     expect(stages.size).toBe(10); expect(final.ended).toBe(true); expect(final.wordsEnded).toBe(difficulty === 'hard' ? 43 : 48);
     expect(final.evidence.completions).toHaveLength(final.wordsEnded); expect(final.evidence.firstResponses.length).toBeGreaterThan(140);
     expect(final.evidence.firstResponses.every(row => row.independentEncodingPractice === false && row.wordVisible === false && row.practiceOnly)).toBe(true);

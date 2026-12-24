@@ -97,7 +97,8 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 568, height: 320 }
 test('Pop offers a playable printed prompt when sound is off', async ({ page }) => {
   await open(page);
   const before = await read(page), target = before.gameState.words[0];
-  await expect(page.locator('.pr-objective strong')).toHaveText(`Pop ${target}`);
+  await expect(page.locator('.pr-objective strong')).toHaveText(`Match ${target}`);
+  await expect(page.locator('.pr-objective b')).toHaveText(target);
   await expect(page.getByRole('button', { name: 'Hear target', exact: true })).toBeDisabled();
   await page.getByRole('button', { name: `Pop ${target}`, exact: true }).click();
   await expect.poll(async () => (await read(page)).round).toBe(1);

@@ -1,3 +1,5 @@
+import { bridgeAim, paintBridgeAim, dressBridge } from './wordBridgeRig.js';
+import ActionTools from './ActionTools.jsx';
 import { withRepairedImageVersion } from '../../../../utils/repairedImageVersion.js';
 import { createWordBridgeMotion } from './wordBridgeMotion.js';
 import { arcadePixelRatio } from '../shared/arcadeRenderBudget.js';
@@ -21,8 +23,9 @@ import {
 } from "../../../../utils/curriculumLadder.js";
 import { makeCatchUp } from "../../../../utils/catchUpQueue.js";
 import { starRubric } from "../../../../utils/starRubric.js";
-import { wordBridgeContentLadder, wordBridgeContentVersion } from './wordBridgeContent.js';
-import { speak, speakWord, hasRecordedSpeech } from "../../../../utils/learnGamesAudio.js";
+import { wordBridgeContentLadder, wordBridgeContentVersion, wordBridgeMeaningClue } from './wordBridgeContent.js';
+import { bridgeRepair, bridgeSag } from './wordBridgeRepair.js';
+import { speak, speakWord, speakPhoneme, hasRecordedSpeech } from "../../../../utils/learnGamesAudio.js";
 import { isInteractiveKeyTarget } from "../../../../utils/interactiveEventTarget.js";
 import { isPrimaryActionKey, laneDirectionForKey } from "../shared/premiumGameStandard.js";
 import { WORD_BRIDGE_ATLASES } from './wordBridgeArt.generated.js';
@@ -220,7 +223,7 @@ function liquidWaveY(x, baseY, amp, freq, phase) {
   return baseY + Math.sin(x * freq + phase) * amp + Math.sin(x * freq * 0.43 + phase * 1.7) * amp * 0.38;
 }
 
-export default function WordBridgeGame({
+export default function WordBridgeGame({ gameToolsHost,
   difficulty = "easy",
   sessionSeed = 0, journey = null,
   startLevel = 0, resumedCheckpoint = false, checkpointContentVersion, progressScopeKey = null,
@@ -270,6 +273,8 @@ export default function WordBridgeGame({
   }, [difficulty, sessionSeed]);
 
   return (
+    <>
+    <ActionTools host={gameToolsHost} engine={engineRef} />
     <div
       ref={mountRef}
       style={{
@@ -282,6 +287,7 @@ export default function WordBridgeGame({
         touchAction: "none"
       }}
     />
+    </>
   );
 }
 
@@ -357,7 +363,7 @@ function startGame(mount, opts) {
   hud.style.cssText = "position:absolute;inset:0;pointer-events:none;font-family:var(--kid-font-display,Fredoka,sans-serif);color:#fff;z-index:4";
   hud.innerHTML =
     '<div data-wb-panel="target" style="position:absolute;top:14px;left:16px;display:flex;align-items:center;gap:12px;background:rgba(7,10,22,.72);border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 26px rgba(0,0,0,.26);padding:9px 16px 10px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 15px) 100%,0 100%)">' +
-      '<img data-wb="picture" alt="Word picture. Tap Hear for its name." style="width:56px;height:56px;object-fit:contain;border-radius:10px;background:#fffaf0;display:none" />' +
+      '<img data-wb="picture" alt="Word picture" style="width:56px;height:56px;object-fit:contain;border-radius:10px;background:#fffaf0;display:none" />' +
       '<div data-wb="level" style="min-width:54px;height:54px;display:grid;place-items:center;font-size:1.35rem;font-weight:950;color:#071033;background:#ffd34e;box-shadow:inset 0 -6px 0 rgba(0,0,0,.24)">1</div>' +
       '<div style="display:grid;gap:4px"><div data-wb="lab" style="font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.78">Build the word</div>' +
       '<div data-wb="target" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"></div></div>' +
@@ -378,6 +384,7 @@ function startGame(mount, opts) {
   const elPatience = hud.querySelector('[data-wb="patience"]');
   const elBanner = hud.querySelector('[data-wb="banner"]');
   const elHear = hud.querySelector('[data-wb="hear"]');
+  const pictureCue = hud.querySelector('[data-wb="picture"]');
   if (reduceMotion) elBanner.style.transition = "none";
 
   function targetSpeechText() {
@@ -396,10 +403,73 @@ function startGame(mount, opts) {
     const available = canHearTarget();
     elHear.style.display = available ? "grid" : "none";
     elHear.disabled = !available;
+    if (!currentLevel) return;
+    const target = currentLevel.target;
+    const sentence = Array.isArray(target);
+    if (!sentence && phonicsTargetHint(target, levelMistakes)) return;
+    const heardOrPlaying = available && cue.snapshot().delivery !== "unavailable";
+    const prompt = heardOrPlaying ? (sentence ? "Build the sentence" : "Build the word you hear")
+      : !sentence && pictureCue.style.display === "block" ? "Build the picture word"
+        : wordBridgeMeaningClue(target);
+    if (elLab.textContent !== prompt) elLab.textContent = prompt;
   }
 
   // "Hear the word" is exposed only when this exact target has a recording.
-  let resultDwell = null;
+  let resultDwell = null, repairEnabled=Boolean(opts.journey?.returnJourney),repairPanel=null;
+  let blendVoice=null, repairVoice=null, sounding=-1;
+  function stopBlend(){
+    blendVoice?.abort();blendVoice=null;sounding=-1;
+  }
+  async function blendBridge() {
+    const pair=bridgeRepair(currentLevel.target,stageIdx);
+    if (!pair || !opts.getSound?.() || paused || saveHeld) return;
+    stopBlend();
+    const voice=new AbortController();blendVoice=voice;
+    try {
+      for (const [index,unit] of pair.current.entries()) {
+        if (voice.signal.aborted || !opts.getSound?.()) return;
+        await speakPhoneme(unit.toLowerCase(),{signal:voice.signal,onStart:()=>{if(!voice.signal.aborted)sounding=index;}});
+        if(!voice.signal.aborted)sounding=-1;
+      }
+      if(!voice.signal.aborted && !paused && opts.getSound?.()) await speakTarget();
+    } finally {
+      if(blendVoice===voice){blendVoice=null;sounding=-1;}
+    }
+  }
+  function offerRepair() {
+    const pair=bridgeRepair(currentLevel.target,stageIdx);
+    if (!repairEnabled || !pair || repairPanel) return;
+    const panel=document.createElement('div');repairPanel=panel;
+    panel.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(390px,96%);max-height:78%;overflow:auto;box-sizing:border-box;padding:15px;border-radius:24px;background:#fff7e3;color:#162f4d;text-align:center;font:800 19px Nunito,system-ui;box-shadow:0 8px 0 #76421d;z-index:6';
+    panel.setAttribute('role','group');panel.setAttribute('aria-label','Repair a second span');
+    const title=document.createElement('strong');title.textContent='Change one sound to make '+pair.partner+'.';
+    title.setAttribute('aria-live','polite');panel.append(title);
+    const span=document.createElement('div');span.style.cssText='border-top:4px solid #8e613c;border-bottom:4px solid #8e613c;display:flex;justify-content:center;gap:4px;margin:12px 0';
+    pair.current.forEach(text=>{
+      const plank=document.createElement('span');plank.textContent=text.toLowerCase();
+      plank.style.cssText='background:linear-gradient(#feda8a,#edaa56);border-radius:8px;width:70px;padding:8px 0;font-size:25px';
+      span.append(plank);
+    });panel.append(span);
+    const rack=document.createElement('div');panel.append(rack);
+    function button(parent,label,run) {
+      const el=document.createElement('button');el.type='button';el.textContent=label;
+      el.style.cssText='min-height:56px;min-width:68px;margin:4px;color:white;background:#205494;border-radius:14px;padding:8px;border:0;font:inherit';
+      el.onclick=()=>{if(!paused&&!saveHeld)run();};parent.append(el);return el;
+    }
+    for(const choice of pair.choices) button(rack,choice.toLowerCase(),()=>{
+      if(choice!==pair.next[pair.index]) {title.textContent='Try a different sound for '+pair.partner+'.';return;}
+      const slat=span.children[pair.index];slat.textContent=choice.toLowerCase();
+      if(!reduceMotion)slat.animate?.([{transform:'translateY(-32px) rotate(-5deg)'},{transform:'translateY(0)'}],{duration:360});
+      title.textContent='You made '+pair.partner+'!';rack.hidden=true;
+      if(opts.getSound?.() && hasRecordedSpeech(pair.partner)) {
+        repairVoice=new AbortController();
+        void speakWord(pair.partner,{signal:repairVoice.signal});
+      }
+      next.focus({preventScroll:true});
+    });
+    const next=button(panel,'Continue',()=>{repairVoice?.abort();panel.remove();repairPanel=null;});
+    mount.append(panel);rack.firstChild.focus({preventScroll:true});
+  }
   function speakTarget() {
     if (!currentLevel || !canHearTarget()) { cue.stop(); return; }
     const voice = cue.play(learningRounds[stageIdx]);
@@ -608,6 +678,7 @@ function startGame(mount, opts) {
 
   function updateActionButton() {
     const label = builder?.carrying ? "DROP" : "PICK";
+    btnAction.dataset.firstPick = String(!wordsDone && label === "PICK" && !slots.some(slot => slot.filled));
     if (label === actionButtonLabel) return;
     actionButtonLabel = label;
     btnAction.textContent = label;
@@ -694,7 +765,7 @@ function startGame(mount, opts) {
     } else {
       targetX = clamp(x, 18, worldWidth - 18);
     }
-    return { pointerId: event.pointerId, startX: x, startY: y, targetX, action };
+    return { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, targetX, action };
   }
 
   cv.addEventListener("pointerdown", event => {
@@ -708,9 +779,9 @@ function startGame(mount, opts) {
   cv.addEventListener("pointerup", event => {
     if (!canvasPointerIntent || canvasPointerIntent.pointerId !== event.pointerId) return;
     event.preventDefault();
-    const rect = cv.getBoundingClientRect();
-    const x = event.clientX - rect.left + renderedCamera;
-    const y = event.clientY - rect.top;
+    // Track finger drift in viewport coordinates. The camera can travel more
+    // than the cancellation threshold during an otherwise stationary press.
+    const {clientX:x,clientY:y}=event;
     const intent = canvasPointerIntent;
     canvasPointerIntent = null;
     if (Math.hypot(x - intent.startX, y - intent.startY) > 32||!keysActive()) return;
@@ -952,7 +1023,7 @@ function startGame(mount, opts) {
 
     phase = "PLAYING";
     phaseTimer = 0;
-    setBanner(isSentence ? "Build the sentence" : "Build the word you hear", 1.9);
+    setBanner(!wordsDone ? "Walk to a plank. Tap Pick." : isSentence ? "Build the sentence" : "Build the word", 2.4);
 
     elLab.textContent = isSentence ? "Build the sentence" : "Build the word";
     elHear?.setAttribute("aria-label", isSentence ? "Hear the sentence" : "Hear the word");
@@ -1012,6 +1083,7 @@ function startGame(mount, opts) {
   function levelComplete() {
     if (phase === "LEVEL_COMPLETE") return;
     phase = "LEVEL_COMPLETE";
+    offerRepair();
     phaseTimer = (Array.isArray(currentLevel.target) ? LEARNING_PACE.sentence : LEARNING_PACE.word) / 1000;
     resultDwell?.cancel();
     resultDwell = createLearningDwell({ minimumMs: phaseTimer * 1000, onAdvance: () => {} });
@@ -1160,6 +1232,7 @@ function startGame(mount, opts) {
         renderTargetHUD();
         if (slots.every(s => s.filled)) {
           phase = "PALS_CROSSING";
+          if (opts.getSound?.()) void blendBridge();
           bridgeGlow = 1.3;
           setBanner(`${targetSpeechText()} — bridge complete!`, 1.2);
           pals.forEach(pal => { pal.speed = Math.max(pal.speed, (worldWidth - 24 - pal.x) / 1.1); });
@@ -1170,7 +1243,7 @@ function startGame(mount, opts) {
         wobbleT = 0.48;
         levelMistakes += 1;
         sfx(playSoftBuzz);
-        setBanner(levelMistakes >= 2 ? mismatchFeedback(carried.glyph, slot.needed, true) : "Keep your built parts. Try another piece.", 1.8);
+        setBanner(levelMistakes >= 2 ? mismatchFeedback(carried.glyph, slot.needed, true) : `${carried.glyph} fits another space. Keep your built parts.`, 1.8);
         renderTargetHUD();
         if (levelMistakes >= 2) addFloat(slot.x + slot.w / 2, slot.y - 10, `needs ${slot.needed}`, "#fff4bf");
       } else {
@@ -1178,7 +1251,7 @@ function startGame(mount, opts) {
         wobbleSlot = slot.order;
         wobbleT = 0.48;
         sfx(playSoftBuzz);
-        setBanner(levelMistakes >= 2 ? mismatchFeedback(carried.glyph, slot.needed) : "Listen again. Try another piece.", 1.9);
+        setBanner(levelMistakes >= 2 ? mismatchFeedback(carried.glyph, slot.needed) : `${carried.glyph} does not fit here. Try another piece.`, 1.9);
         renderTargetHUD();
         const returnedTile = returnCarriedTileToBank();
         if (returnedTile) {
@@ -1200,6 +1273,7 @@ function startGame(mount, opts) {
         constructionMotion=newWordBridgeConstructionMotion('pickup',tiles[idx].physicalId);constructionPiece=null;constructionSlot=null;
         sfx(playTapSound);
         emitBurst(tiles[idx].x, tiles[idx].y, theme.tile, 6, 0.55);
+        setBanner(`Carrying ${tiles[idx].glyph}. Choose a space.`, 1.4);
       }
     }
   }
@@ -1212,7 +1286,7 @@ function startGame(mount, opts) {
     constructionMotion=advanceWordBridgeConstructionMotion(constructionMotion,dt);
     if(!constructionMotion){constructionPiece=null;constructionSlot=null;}
     phaseTimer -= dt;
-    if (phase === "LEVEL_COMPLETE" && phaseTimer <= 0 && !resultDwell?.active) { startStage(); return; }
+    if (!repairPanel && phase === "LEVEL_COMPLETE" && phaseTimer <= 0 && !resultDwell?.active) { startStage(); return; }
     const crossingPals = pals.filter(pal => pal.state !== "crossed");
     const cameraTarget = phase === "PALS_CROSSING" && crossingPals.length ? Math.max(...crossingPals.map(pal => pal.x)) : builder.x;
     cameraX += (clamp(cameraTarget - W * .45, 0, worldWidth - W) - cameraX) * Math.min(1, dt * 7);
@@ -1286,7 +1360,7 @@ function startGame(mount, opts) {
       }
     }
 
-    if (phase === "PALS_CROSSING") {
+    if (phase === "PALS_CROSSING" && !blendVoice) {
       bridgeGlow = Math.max(bridgeGlow, 0.35);
       for (const pal of pals) {
         if (pal.state === "waiting") pal.state = "walking";
@@ -1826,7 +1900,7 @@ function startGame(mount, opts) {
     liquidLine(hy + 7, 3, 0.048, now * 2.6, rimGlow, 2.5);
   }
 
-  function drawSlots() {
+  function drawSlots(time) {
     if (!slots.length) return;
     const bridgeTop = slots[0].y;
     const bridgeBottom = bridgeTop + KEY_HEIGHT;
@@ -1873,6 +1947,28 @@ function startGame(mount, opts) {
     }
     ctx.shadowBlur = 0;
 
+    // One tensioned suspension rope. Every hanger has the same ends and
+    // every sound gets the same span, including a two-letter grapheme.
+    ctx.save();ctx.lineCap='round';
+    const load=x=>reduceMotion?0:bridgeSag(x,gap,pals);
+    const ropeAt=x=>bridgeTop-117+Math.sin(Math.PI*(x-gap.x)/gap.w)*42+load(x);
+    for(const x of [gap.x,gap.x+gap.w]){
+      ctx.fillStyle='#58351f';ctx.fillRect(x-7,bridgeTop-125,14,134);
+      ctx.fillStyle='#b57a3a';ctx.fillRect(x-4,bridgeTop-125,5,134);
+    }
+    for(const [colour,width] of [['#452915',8],['#f4bc60',4]]){
+      ctx.lineWidth=width;ctx.strokeStyle=colour;ctx.beginPath();
+      for(let i=0;i<=36;i++){const x=gap.x+i*gap.w/36;ctx.lineTo(x,ropeAt(x));}
+      ctx.stroke();
+    }
+    ctx.lineWidth=3;ctx.strokeStyle='#785025';
+    for(const slot of slots) {
+      for(const x of [slot.x+5,slot.x+slot.w-5]){
+        ctx.beginPath();ctx.moveTo(x,ropeAt(x));ctx.lineTo(x,bridgeTop+7+load(x));ctx.stroke();
+      }
+    }
+    ctx.restore();
+    dressBridge(ctx,{gap,slots,world,ropeAt,time:reduceMotion ? 0 : time,reverse:opts.journey?.returnJourney});
     const filledSlots = slots.filter(slot => slot.filled);
     for (let i = 0; i < filledSlots.length - 1; i += 1) {
       const a = filledSlots[i];
@@ -1893,7 +1989,8 @@ function startGame(mount, opts) {
       const dx = isWobble ? Math.sin(wobbleT * 44) * 4 : 0;
       const snapY = s.snap > 0 ? -Math.sin(s.snap * Math.PI * 6) * s.snap * 5 : 0;
       ctx.save();
-      ctx.translate(dx, snapY);
+      ctx.translate(dx, snapY+load(s.x+s.w/2));
+      if(i===sounding){ctx.strokeStyle='#fff9a6';ctx.lineWidth=6;ctx.strokeRect(s.x-2,s.y-2,s.w+4,s.h+4);}
 
       if (s.filled) {
         if(!reduceMotion&&constructionMotion?.kind==='place'&&constructionSlot===s.order){ctx.restore();continue;}
@@ -2050,11 +2147,42 @@ function startGame(mount, opts) {
     }
   }
 
+  function pointAtPlanks(x, y, angle = 0) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.beginPath();
+    ctx.moveTo(-10,-8);
+    ctx.lineTo(0,1);
+    ctx.lineTo(10,-8);
+    ctx.strokeStyle = '#24374d';
+    ctx.lineWidth = 9;
+    ctx.lineJoin = ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.strokeStyle = '#ffe57e';
+    ctx.lineWidth = 5;
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function drawTiles(now) {
+    const guide = btnAction.dataset.firstPick === 'true';
+    let visible = false, nearest = null;
     for (const t of tiles) {
       if (t.placed || t.lost) continue;
       if(!reduceMotion&&constructionMotion?.kind==='recover'&&constructionMotion.physicalId===t.physicalId)continue;
       drawTile(t, now);
+      // Point at the loose planks as a group, never at the right letter.
+      if (!guide) continue;
+      if (!nearest || Math.abs(t.x - builder.x) < Math.abs(nearest.x - builder.x)) nearest = t;
+      if (t.x > renderedCamera && t.x < renderedCamera + W) {
+        visible = true;
+        pointAtPlanks(t.x, t.y - t.h / 2 - 11 + (reduceMotion ? 0 : 3 * Math.sin(now * 4)));
+      }
+    }
+    if (!visible && nearest) {
+      const left = nearest.x < renderedCamera;
+      pointAtPlanks(renderedCamera + (left ? 18 : W - 18), nearest.y, left ? Math.PI / 2 : -Math.PI / 2);
     }
   }
 
@@ -2075,6 +2203,15 @@ function startGame(mount, opts) {
     const drawHeld = (surface, carried) => {
       const sample=constructionMotion?.physicalId===carried.physicalId?wordBridgeConstructionSample(constructionMotion,surface,{reducedMotion:reduceMotion}):null;
       const shown=sample?.surface||surface;
+      if(sample?.kind==='place' && !sample.attachedToMeasuredPalms && !reduceMotion) {
+        const end=constructionMotion.destination.centre;
+        const arc=32*Math.sin(Math.PI*(sample.progress-.25)/.75);
+        shown.centre.y-=arc;
+        ctx.save();ctx.lineWidth=4;ctx.strokeStyle='#593921';ctx.beginPath();
+        ctx.moveTo(surface.centre.x,surface.centre.y-32);ctx.lineTo(shown.centre.x,shown.centre.y-41);ctx.lineTo(end.x,end.y-32);ctx.stroke();
+        ctx.fillStyle='#f9c15f';ctx.beginPath();ctx.arc(shown.centre.x,shown.centre.y-41,9,0,7);ctx.fill();ctx.stroke();
+        ctx.restore();
+      }
       const registeredLabel = !sample || sample.attachedToMeasuredPalms
         ? wordBridgeHeldGlyphLayout(shown, builder.facing) : null;
       ctx.save(); ctx.translate(shown.centre.x, shown.centre.y); ctx.rotate(shown.angle);
@@ -2117,7 +2254,7 @@ function startGame(mount, opts) {
     ctx.ellipse(x, GROUND_Y - 4, 12, 4, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    const palAsset = sceneAssets.pals[index % sceneAssets.pals.length];
+    const palAsset = sceneAssets.pals[(index + journeyIndex + stageIdx + Number(Boolean(opts.journey?.returnJourney))) % sceneAssets.pals.length];
     if (imageReady(palAsset)) {
       const img = palAsset.image;
       const frameW = img.naturalWidth || img.width;
@@ -2152,7 +2289,10 @@ function startGame(mount, opts) {
     for (let i = 0; i < pals.length; i += 1) {
       const isCrossing = pals[i].state === "walking";
       if (crossingOnly !== isCrossing) continue;
-      drawPal(presentation.actor(pals[i], renderAlpha), i, now);
+      const pal=presentation.actor(pals[i],renderAlpha);
+      ctx.save();
+      if(isCrossing) ctx.translate(0,(reduceMotion?0:bridgeSag(pal.x,gap,pals))-Math.max(0,Math.min(1,(pal.x-gap.x+42)/42,(gap.x+gap.w+42-pal.x)/42))*(KEY_HEIGHT-7));
+      drawPal(pal,i,now);ctx.restore();
     }
   }
 
@@ -2239,11 +2379,12 @@ function startGame(mount, opts) {
     drawHazard(now);
     drawGround(now);
     drawPals(now, false);
-    drawSlots();
+    drawSlots(now);
     drawPals(now, true);
     drawWorkRacks();
     drawTiles(now);
     drawBuilder(now);
+    if(phase==='PLAYING') paintBridgeAim(ctx,bridgeAim(canvasPointerIntent?.action || pendingTapAction,tiles,slots));
     drawEffects();
     ctx.restore();
     drawPostFx();
@@ -2288,7 +2429,7 @@ function startGame(mount, opts) {
   }
   window.addEventListener("blur", clearHeldControls);
 
-  function pause() { persistPractice(); resultDwell?.pause(); paused = true; stepRemainder = 0; clearHeldControls(); cue.stop(); }
+  function pause() { stopBlend();repairVoice?.abort();persistPractice(); resultDwell?.pause(); paused = true; stepRemainder = 0; clearHeldControls(); cue.stop(); }
 
   function resumeInterruptedTarget() {
     // Host handover and save recovery can stop a not-yet-ended opening cue.
@@ -2309,6 +2450,7 @@ function startGame(mount, opts) {
   }
 
   function teardown() {
+    stopBlend();repairVoice?.abort();
     resultDwell?.cancel();
     cue.dispose();
     persistPractice();
@@ -2391,7 +2533,12 @@ function startGame(mount, opts) {
   startStage();
   if (restoredPractice) restorePractice(restoredPractice);
 
-  return { teardown, pause, resume, inspect: snapshot,debugSnapshot:snapshot,soundChanged(){
+  return { teardown, pause, resume, inspect: snapshot,debugSnapshot:snapshot,
+    actionTools:()=>[{title:'Second span',options:[
+      {label:'Repair after a short word',selected:repairEnabled,choose:()=>{repairEnabled=!repairEnabled;}}
+    ],note:'Swap one sound and keep the rest of the bridge. This extra practice earns no points.'}],
+    soundChanged(){
+    stopBlend();repairVoice?.abort();
     cue.stop();syncHearControl();
     if(opts.getSound?.()&&!paused&&!saveHeld&&!document.hidden)void speakTarget();
   }, markSupported(reason = 'mission-help') {

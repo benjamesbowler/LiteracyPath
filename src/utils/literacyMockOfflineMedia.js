@@ -1,3 +1,4 @@
+import { resolveLiteracyMockAudioPath } from '../data/literacyMockAudioDelivery.js';
 import { readMockAssetBlob } from './mockAssetDownload.js';
 import { withRepairedImageVersion } from './repairedImageVersion.js';
 import { resolveLiteracyMockImagePath } from '../data/literacyMockImageDelivery.js';
@@ -7,7 +8,7 @@ export const MOCK_OFFLINE_MEDIA_MAX_ASSETS = 768;
 export const MOCK_OFFLINE_MEDIA_V11_MAX_ASSETS = 1024;
 // The longer V11 route reserves more small recordings. Historical publications
 // retain their original admission limit; all versions share the same byte caps.
-export const mockOfflineMediaAssetLimit = contentVersion => ['literacy-mock-v11','literacy-mock-v12','literacy-mock-v13','literacy-mock-v14','literacy-mock-v15','literacy-mock-v16'].includes(contentVersion)
+export const mockOfflineMediaAssetLimit = contentVersion => ['literacy-mock-v11','literacy-mock-v12','literacy-mock-v13','literacy-mock-v14','literacy-mock-v15','literacy-mock-v16','literacy-mock-v17','literacy-mock-v18'].includes(contentVersion)
   ? MOCK_OFFLINE_MEDIA_V11_MAX_ASSETS : MOCK_OFFLINE_MEDIA_MAX_ASSETS;
 
 function validMockMediaPath(path) {
@@ -31,10 +32,12 @@ export async function createMockOfflineMedia(paths, { cacheStorage = globalThis.
   let disposed = false, bytes = 0, backgroundActive = 0;
   async function retain(path, controller) {
     let timer, abort, renew;
-    // Caller/allow-list identities stay canonical. A repaired image may only
-    // reuse the cache entry for its current reviewed revision, never old art
+    // Caller/allow-list identities stay canonical. Repaired media may only
+    // reuse the cache entry for its current reviewed revision, never old bytes
     // retained under the canonical key by an earlier publication.
-    const transportPath = withRepairedImageVersion(resolveLiteracyMockImagePath(path));
+    const transportPath = path.startsWith('/audio/')
+      ? resolveLiteracyMockAudioPath(path)
+      : withRepairedImageVersion(resolveLiteracyMockImagePath(path));
     try {
       return await Promise.race([(async () => {
         let response = await cache.match(transportPath);

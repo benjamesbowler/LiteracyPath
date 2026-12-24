@@ -78,7 +78,16 @@ estimate. Inactive, hidden and paused intervals do not satisfy it.
 ## Instruction and feedback
 
 Activities open ready for input. Every question plays its short recorded instruction and exact target automatically when browser audio permission allows it. The
-persistent speaker replays the same cue. Picture speakers name unfamiliar
+persistent speaker replays the same cue. For a high-frequency word, Sentence
+plays the example in context and Word plays its isolated recording. A replay
+of either part cannot stand in for delivery of the full cue. After the complete
+cue plays, answering during Sentence or Word replay retains that evidence. If a required
+recording fails, a child may still answer. Only a successful full replay before
+answering restores eligibility for independent listening evidence.
+
+Picture choices keep the complete illustration inside a white rounded card.
+The illustration and its surrounding card accept the same touch.
+Picture speakers name unfamiliar
 objects, removing non-target vocabulary barriers. Recorded wording and the
 visible caption come from `cyclePracticeAudioScripts.js` and its generated
 Leda manifest. No device speech synthesis or live generation service is used.
@@ -149,6 +158,35 @@ matching remains in practice. A review check omits a redundant question only whe
 questions still cover its assigned target and response construct.
 The app records the check revision when a child enters the check, so a learner
 resuming an older check finishes its original seeded questions.
+At the handover, a new check saves a versioned snapshot of the words,
+tasks and sound mappings encountered in completed practice, along with
+the check seed. A different taught example can replace a familiar one only
+with the same task, construct, sound position and spelling. Assigned word
+recognition stays intact. Unseen inventory never counts as exposure.
+Guided transfer provides no extra completion toward the 36-task minimum.
+
+Sample version 2 can vary the spoken picture and taught distractors when
+both directions of a case pair have already appeared. Matching the original
+letter again keeps its semantic key and is still reported as a repeat. The
+earlier version retains its original examples and distractors on resume.
+Version 3 keeps all older snapshots replayable. A repeated letter case can
+use a new spoken example when the practice pictures run out. A Cycle 2
+builder can use *sat* after *mat* with the same four tiles. The final /z/
+check can use *buzz* after *fizz*. The app names every picture in display
+order on that item so a child hears the intended word for the bee.
+Neither change adds a word to the practice deck or the assigned word list.
+Earlier checks without a snapshot keep their original order. A newer or
+unreadable snapshot is held for recovery. The on-screen teacher view
+separates scored items using words from practice from another word with
+the same mapping. The comparison comes from the client practice manifest.
+Missing media and supported answers stay outside both score counts.
+
+Cycle Check revision 5 excludes pictures with the same initial sound from
+wrong answers, including words taught for their endings. This preserves
+the order of existing sorting decks. A saved earlier check keeps its choices.
+If two pictures start with the requested sound, either is accepted and the
+feedback names the chosen picture. Completed responses stay unchanged.
+
 The last response is frozen before saving; retrying a failed save resends that
 same attempt. A saved result is announced only after the corresponding save
 succeeds. Children see a brief completion celebration; teachers retain the

@@ -52,10 +52,13 @@ const existingTitleAudio = new Map();
 if (bookTitles) {
   for (const book of getRuntimeGuidedReadingBooks()) {
     // Only a cover recording or an exact title match can introduce this book.
-    const audio = getMeadowPalsScienceTitleNarration(book)?.audioPath
+    const audio = book.narrationProfile === "reading-room"
+      ? getGuidedReadingPageAudioPath({ bookId: book.id, pageNumber: 0, narrationProfile: book.narrationProfile, text: book.title })
+      : getMeadowPalsScienceTitleNarration(book)?.audioPath
       || getGuidedReadingPageAudioPath({text: book.title})
       || getLedaInstructionAudioPath(book.title)
       || getLedaWordAudioPath(book.title);
+    if (book.narrationProfile === "reading-room" && !audio) throw new Error("Unbound Reading Room title " + book.id);
     existingTitleAudio.set(book.title, audio);
   }
 }
@@ -78,7 +81,7 @@ if (dryRun) {
   console.log(JSON.stringify({ voice, totalClips: rows.length, missing: missing.map(({ text, audio }) => ({ text, audio })) }, null, 2));
   process.exit(0);
 }
-if (verify && missing.length) throw new Error(`${missing.length} student support recordings missing`);
+if ((verify || process.argv.includes("--offline")) && missing.length) throw new Error(`${missing.length} student support recordings missing`);
 const token = missing.length ? execFileSync('gcloud',['auth','application-default','print-access-token'],{encoding:'utf8'}).trim() : '';
 const temporary = await fs.mkdtemp(path.join(os.tmpdir(),'student-support-audio-'));
 const metadata = {}, lookup = {};

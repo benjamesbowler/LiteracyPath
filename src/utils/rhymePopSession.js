@@ -21,7 +21,7 @@ export function rhymePopResponse(evidence, level, { stage, unit, selected, choic
   const row = { responseId, round: stage, stage, unit, word: level.targetWord, selected, expected: [...level.rhymingWords],
     choices: choices.map(({ id, word }) => ({ id, word })), correct, source, at, points: correct ? points : 0,
     supportReasons: reasons, deliveryAtResponse: matched ? 'delivered' : 'pending', deliveryReceipt: matched && structuredClone(matched),
-    wordVisible: false, choicesVisible: true, selectedWordVisible: true, cueKind, practiceOnly: true, construct: RHYME_POP_CONSTRUCT,
+    wordVisible: reasons.includes('named-picture'), choicesVisible: true, selectedWordVisible: true, cueKind, practiceOnly: true, construct: RHYME_POP_CONSTRUCT,
     independentRhymePractice: correct && !repeated && !reasons.length && Boolean(matched) };
   return { row, evidence: { ...evidence,
     firstResponses: repeated ? evidence.firstResponses : [...evidence.firstResponses, row],
@@ -60,7 +60,7 @@ export function validateRhymePopSession(value, { seed, stage, journeyIndex = 0, 
       && row.word === target.targetWord && same(row.expected, target.rhymingWords) && [...target.rhymingWords, ...target.distractors].includes(row.selected)
       && row.correct === target.rhymingWords.includes(row.selected) && Number.isFinite(row.at) && row.at >= 0 && row.at <= value.elapsed
       && support(row.supportReasons) && ['pointer', 'keyboard', 'assistive'].includes(row.source)
-      && row.wordVisible === false && row.choicesVisible === true && row.selectedWordVisible === true && row.practiceOnly === true && row.construct === RHYME_POP_CONSTRUCT
+      && row.wordVisible === row.supportReasons.includes('named-picture') && row.choicesVisible === true && row.selectedWordVisible === true && row.practiceOnly === true && row.construct === RHYME_POP_CONSTRUCT
       && ['word', 'meaning-context'].includes(row.cueKind)
       && Array.isArray(row.choices) && row.choices.length <= target.visibleBalloons && row.choices.some(choice => choice.word === row.selected)
       && row.choices.every(choice => integer(choice.id) && choice.id < value.nextId && [...target.rhymingWords, ...target.distractors].includes(choice.word))

@@ -210,13 +210,17 @@ a new session. Hydration preserves whole sessions and reports same-identity
 conflicts instead of merging a wrong first response into a later correct answer.
 Legacy stars and play counts have unknown response evidence.
 
-Drum Trail shows the unsegmented word and its picture on every turn. Its new
-responses use picture-and-word syllable practice with presentation version 2;
-word visibility and actual picture/audio delivery are frozen at the response.
-Printed-word access never becomes independent oral-only evidence. Earlier
-recorded responses retain their original modality. Showing syllable chunks,
-mission help and retries remain supported practice; the game never establishes
-formal mastery or hearing/reading proficiency.
+Drum Trail uses presentation version 3 for new oral syllable practice. The
+child hears the whole word and sees its picture. The spelling stays hidden
+until a correct response. If both cues fail, the child can ask for a new word
+without recording a guess. Keep picture delivery, audio delivery, word
+visibility and support as they were at the time of the response.
+
+Only a first response after the recording finishes can count as independent
+oral practice, and only when the child has had no model or other support.
+Retries and the drum-and-dot model are supported practice. Preserve previous
+responses in their original versions, including version 2 with visible text.
+The activity does not establish mastery or hearing or reading proficiency.
 
 ## Self-chosen Skills practice
 
@@ -269,3 +273,27 @@ create new explanatory speech through browser TTS. Original built correct parts
 survive teaching. Unknown/old archives retain their recorded scoring semantics;
 new practice and Progress Check instruments require explicit admission and cannot
 fall through to formal Skills evidence.
+
+## Optional Transfer Missions
+
+Home offers these short challenges separately from formal assessment and the
+in-lesson response system. The learner needs a confirmed EL placement and the
+spellings used by the task. The CVC set requires the single-letter choices,
+digraphs also require sh, ch and th, and blends require Late Partial or later.
+An attempt count, candidate placement or another child's record cannot unlock
+a challenge. Opening one counts toward the daily limit. The same reviewed
+version can resume after a break while the prerequisites remain in place.
+
+Each mission rehearses its own response format, then samples three items.
+The single-word, sentence and short-text contexts describe the printed task.
+They do not certify that a child has never seen a word. Listening is optional
+on the single-word spelling clues. The record distinguishes a request for a
+word recording from a correction. A first miss is saved before the answer
+model appears, including when a child leaves at that point. Only the worked
+choice can finish that item. The observation preserves both responses.
+
+Version `transfer-v3-2026.12` keeps the existing mission IDs, completion history,
+progress schema and evidence purpose. Responses from an older version are never
+carried into a revised prompt. Teachers can see old results without invented
+first-choice detail. Neither corrections nor first tries award mastery, change
+placement or replace a later independent check.

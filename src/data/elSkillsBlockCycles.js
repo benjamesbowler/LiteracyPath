@@ -83,33 +83,27 @@ const FORMATION = {
 };
 
 const GUIDED_READING_FICTION_SEQUENCE = [
-  { bookId: "bob-and-nan-01", title: "Bob and Nan", level: "A" },
-  { bookId: "bob-and-nan-03-fluff", title: "Bob, Nan and Fluff", level: "A" },
-  { bookId: "bob-and-nan-02-park", title: "Bob and Nan go to the Park", level: "A" },
-  { bookId: "bob-and-nan-06-zoo", title: "Nan and Bob go to the Zoo", level: "A" },
-  { bookId: "james-and-anna-02-chips", title: "James and Anna and Chips", level: "B" },
-  { bookId: "james-and-anna-05-tree-house", title: "James and Anna build a Tree House", level: "B" },
-  { bookId: "ja-b-06", title: "James and Anna visit Grandma's Farm", level: "B" },
-  { bookId: "ja-b-09", title: "James and Anna's New Bikes", level: "B" },
-  { bookId: "dino-pals-15-sneezy-and-the-waterfall", title: "Sneezy and the Waterfall", level: "B" },
-  { bookId: "moonwood-tales-c-01", title: "Moonwood Tales 1", level: "C" },
-  { bookId: "ab-c-01", title: "Aiden and Betty Start Grade 1", level: "C" },
-  { bookId: "moonwood-tales-c-05", title: "Moonwood Tales 5", level: "C" }
+  { bookId: "bob-and-nan-01", title: "Bob and Nan", level: "B", reason: "Read the first three pages aloud. What does Nan want that Bob wants too?" },
+  { bookId: "bob-and-nan-03-fluff", title: "Bob, Nan and Fluff", level: "B", reason: "Ask for a prediction after Bob tells Fluff to sit. Follow Fluff across the next two pages." },
+  { bookId: "bob-and-nan-02-park", title: "Bob and Nan go to the Park", level: "B", reason: "Pause at the swings. Who gets there first? Ask children to point to the words that tell them." },
+  { bookId: "bob-and-nan-06-zoo", title: "Nan and Bob go to the Zoo", level: "B", reason: "Start with six fingers for the zoo card. Put one down for the big cat and another for the red bird. Keep count as you read." },
+  { bookId: "james-and-anna-02-chips", title: "James and Anna and Chips", level: "D", reason: "Have one child say “Drop!” and another act out what Chips does with Dad’s hat." },
+  { bookId: "james-and-anna-05-tree-house", title: "James and Anna build a Tree House", level: "D", reason: "Read James’s plan. Draw the four things he wants and check them against his list." },
+  { bookId: "ja-b-06", title: "James and Anna visit Grandma's Farm", level: "D", reason: "Name the two jobs Grandma has to do. Which job has already started by the time we see the basket?" },
+  { bookId: "ja-b-09", title: "James and Anna's New Bikes", level: "D", reason: "Compare what Anna checks with where James looks. What happens to James next?" },
+  { bookId: "dino-pals-15-sneezy-and-the-waterfall", title: "Sneezy and the Waterfall", level: "D", reason: "Pause after the first push. What is stopping the water? Ask for a plan before you turn the page." }
 ];
 
 const GUIDED_READING_NONFICTION_SEQUENCE = [
-  { bookId: "first-facts-level-a-13-fruit", title: "Fruit", level: "A" },
-  { bookId: "first-facts-level-a-08-my-pet", title: "My Pet", level: "A" },
-  { bookId: "first-facts-level-a-11-at-the-farm", title: "At the Farm", level: "A" },
-  { bookId: "first-facts-level-a-07-bugs", title: "Bugs", level: "A" },
-  { bookId: "first-facts-level-a-05-the-sky", title: "The Sky", level: "A" },
-  { bookId: "first-facts-level-a-01-colors", title: "Colors", level: "A" },
-  { bookId: "first-facts-level-a-06-animals-can", title: "Animals Can!", level: "A" },
-  { bookId: "first-facts-level-a-17-a-seed-grows", title: "A Seed Grows", level: "A" },
-  { bookId: "gr-a-27", title: "Day and Night", level: "B" },
-  { bookId: "gr-a-26", title: "What Is a Map?", level: "B" },
-  { bookId: "gr-b-31", title: "Animal Homes", level: "B" },
-  { bookId: "gr-c-37", title: "How Seeds Travel", level: "C" }
+  { bookId: "gr-a-28", title: "Colors", level: "B", reason: "Read the first page. Say “apple” together, then listen for the same first sound in “am”." },
+  { bookId: "first-facts-a-11-pets-we-love", title: "Caring for Pets", level: "C", reason: "Find one thing dogs and cats both need. Point to it on each page." },
+  { bookId: "first-facts-a-07-animals-on-the-farm", title: "Animals on the Farm", level: "C", reason: "Point to the cow, then her calf. Which one eats hay? Which one drinks milk?" },
+  { bookId: "first-facts-a-10-bugs-all-around-us", title: "Small Creatures Around Us", level: "D", reason: "Look for the butterfly and the bees. Which stays still and which move from flower to flower?" },
+  { bookId: "first-facts-a-18-the-moon", title: "The Moon", level: "D", reason: "Ask where moonlight comes from. Read the first two pages and let children change their answers." },
+  { bookId: "first-facts-a-01-look-at-the-colors", title: "Colors We Can See", level: "C", reason: "Find two things that can look yellow. Ask children to name two more in the room." },
+  { bookId: "first-facts-a-06-baby-animals", title: "Baby Animals", level: "C", reason: "Name each grown animal. Ask a partner to say its baby’s name. Swap roles after the kitten." },
+  { bookId: "first-facts-a-03-little-seeds-grow", title: "A Seed Starts to Grow", level: "C", reason: "Show a closed fist for the seed coat. Open it when you hear the words that tell you it splits." },
+  { bookId: "first-facts-a-19-day-and-night", title: "Day and Night", level: "D", reason: "Shine a torch on a ball. Turn the ball slowly and follow one spot from day into night." }
 ];
 
 function selectGuidedReadingBook(sequence, cycleNumber) {
@@ -125,15 +119,12 @@ function makeGuidedReadingRecommendation(book, type, seed, focusLetters) {
     .filter(Boolean);
   const hfwConnections = seed.highFrequencyWords || [];
   const patternConnections = focusLetters.map(card => card.spelling).filter(Boolean);
-  const focusLabel = skillConnections.length ? skillConnections.slice(0, 3).join(", ") : "review routines";
   return {
     bookId: book.bookId,
     title: book.title,
     level: book.level,
     type,
-    reason: type === "fiction"
-      ? `A ${book.level}-level fiction read that gives students story language while listening for ${focusLabel}.`
-      : `A ${book.level}-level non-fiction read that builds knowledge and gives students a real-world reason to listen for ${focusLabel}.`,
+    reason: book.reason,
     skillConnections,
     hfwConnections,
     patternConnections,

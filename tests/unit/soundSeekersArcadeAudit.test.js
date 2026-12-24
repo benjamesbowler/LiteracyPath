@@ -100,7 +100,8 @@ test("Sound Racer retains its one-shot, cleanup, cache, static-overlay, and redu
   assert.match(racer, /textureCanvasCache\.get\(resolvedKey\)/);
   assert.match(racer, /for\(const canvas of textureCanvasCache\.values\(\)\)canvas\.width=canvas\.height=1/);
   assert.match(racer, /textureCanvasCache\.clear\(\)/);
-  assert.match(racer, /if \(!pausedFrameRendered\)/);
+  assert.match(racer, /if \(!pausedFrameRendered && !document\.hidden\)/);
+  assert.match(racer, /renderFrame: \(\) => \{ if\(!paused && !document\.hidden\)renderPresentation\(0\); \}/);
   assert.match(racer, /const ambientMotionScale = reduceMotion \? 0\.2 : 1/);
   assert.match(racer, /getLedaInstructionAudioPath\("Great job"\)/);
   assert.doesNotMatch(racer, />S<\/span>[\s\S]*>sun<\/span>/);
@@ -171,7 +172,8 @@ test("Sentence Express keeps its current cue beside the choices and names both r
     source("src/styles/sentence-express.css")
   ]);
   assert.match(express, /className="sx-objective" data-child-instruction/);
-  assert.match(express, /className="sx-target">\{targetSentence\}/);
+  assert.match(express, /className="sx-target">\{task === "build" && coveredModel === train\.id \? "Build it from memory\." : targetSentence\}/);
+  assert.match(express, /aria-label=\{coveredModel === train\.id \? "Show sentence" : "Cover sentence"\}/);
   assert.match(express, /aria-label=\{isSoundEnabled \? "Hear the sentence again" : "Sentence replay unavailable while sound is off"\}/);
   assert.match(express, /"Instruction replay unavailable while sound is off" : "Hear the instruction again"/);
   assert.match(express, /className="sx-taskbar"[\s\S]*className="sx-workbench"/);
@@ -200,7 +202,7 @@ test("reported Arcade objectives and replay controls keep child-readable hierarc
   assert.match(grove, /data-role="replay"[\s\S]*?min-width:220px;min-height:56px[\s\S]*?font-size:16px/);
   assert.match(grove, /nodes\.replay\.addEventListener\("click", event =>/);
 
-  assert.match(soundKeys, /className="sk-picture-replay" aria-label=\{isSoundEnabled \? 'Hear target word again' : 'Word replay unavailable while sound is off'\}/);
+  assert.match(soundKeys, /className="sk-picture-replay" aria-description=\{freePlay \|\| celebrating \? undefined : pictureDescription\} aria-label=\{isSoundEnabled \? 'Hear target word again' : 'Word replay unavailable while sound is off'\}/);
   assert.match(soundKeys, /disabled=\{!isSoundEnabled \|\| freePlay\}/);
   assert.match(soundKeys, /onClick=\{\(\) => \{ speak\(target\.id, false, \{ manual: true \}\); persistRef\.current\?\.\(\); field\.current\?\.focus/);
   assert.match(soundKeysCss, /min-width:56px;min-height:56px/);

@@ -660,9 +660,9 @@
       {
         "pageNumber": 5,
         "text": "Zoe blocks the light with a card.\nThe bright spot disappears.",
-        "imageBrief": "Opaque blue card intercepts flashlight light before mirror; flashlight spot now on card and screen dark.",
-        "imageAlt": "Zoe holds a blue card between the flashlight and mirror. A bright spot appears on the card; the white screen has none.",
-        "pageDescription": "Zoe holds a blue card between the flashlight and mirror. A bright spot appears on the card; the white screen has none.",
+        "imageBrief": "A bright spot shines on the blue card Zoe holds between the flashlight and the mirror. The white screen has no spot. Light blocked before mirror; source still on.",
+        "imageAlt": "A bright spot shines on the blue card Zoe holds between the flashlight and the mirror. The white screen has no spot.",
+        "pageDescription": "A bright spot shines on the blue card Zoe holds between the flashlight and the mirror. The white screen has no spot.",
         "state": "Light blocked before mirror; source still on.",
         "embeddedImageText": ""
       },
@@ -701,8 +701,8 @@
       },
       "visual": {
         "page": 5,
-        "prompt": "Why is the white screen dark here?",
-        "lookFor": "The blue card stops the flashlight’s light before it reaches the mirror."
+        "prompt": "Why has the bright spot disappeared from the screen?",
+        "lookFor": "Zoe’s blue card blocks the light before it reaches the mirror. The bright spot is on the card now."
       }
     },
     "levelRationale": "Candidate B: a controlled visible change, short sentences and repeated props support cause and comparison. Diagram arrows are declared teaching marks, not visible light ropes.",

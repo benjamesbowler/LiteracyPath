@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Record V16 vocabulary cues locally from the exact authored JavaScript."""
+"""Record vocabulary and story cues locally from the exact authored JavaScript."""
 
 import argparse
 import json
@@ -47,6 +47,7 @@ def get_renderer(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stories", action="store_true", help="Render the V17 evidence stories")
     parser.add_argument("--model", type=Path, required=True, help="Local Kokoro v1.0 checkpoint or ONNX model")
     parser.add_argument("--config", type=Path, help="Local Kokoro config.json for the PyTorch version")
     parser.add_argument("--voice", type=Path, help="Local af_heart.pt for the PyTorch version")
@@ -60,6 +61,8 @@ def main():
     os.environ["HF_HUB_OFFLINE"] = "1"
     requests = json.loads(subprocess.check_output([
         "node", "--input-type=module", "-e",
+        "import {storyAudioRequests} from './src/data/literacyMockV17.js';console.log(JSON.stringify(storyAudioRequests()));"
+        if args.stories else
         "import {mockVocabularyV16AudioRequests} from './src/data/literacyMockVocabularyV16.js';"
         "console.log(JSON.stringify(mockVocabularyV16AudioRequests()));",
     ], cwd=root))

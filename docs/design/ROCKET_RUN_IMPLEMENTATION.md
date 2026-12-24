@@ -1,21 +1,49 @@
 # Rocket Run
 
+## Outward and return flights, 14 December 2026
+
+A unique landmark identifies each of the six routes. Returning crews fly
+the ports in reverse order, with the two outside lanes mirrored. Fuel
+pickups bring a small escort into formation. The docking screen names the
+repaired wing and the next stop. All three lanes, word choices and scoring
+still share one flight simulation. The station layer now uses the same iPad
+drawing buffer limit as the flight.
+
 ## Current game
 
 The product owner's 9 October 2026 direction restores the original three-lane
-rocket style. The live registry imports `RocketRunGame.jsx`: steering into a
-word makes the onset choice, with no separate Catch action. Its existing
-target replay, retry, round continuation, checkpoints and engine-owned
-completion remain active. The catalogue restores the matching earlier header
-treatment so the target replay remains unobscured. The courier-flight replacement is outside the live
-registry; its retained sources and checks below are production provenance,
-not the current gameplay specification.
+rocket style. The live registry imports `RocketRunGame.jsx`. The courier
+sources below document an earlier production effort. The three-lane game
+owns the current flight, steering and scoring rules.
 
-`arcadeRenderBudget.js` owns the shared backing-pixel ceiling. Apple touch
-devices, including desktop-identifying iPad Safari, start with direct rendering,
-one backing pixel per CSS pixel and no shadow/post-processing passes. Source
-art, lane coordinates, word/audio pacing and scoring are independent of this
-graphics choice. Browser checks are separate from physical-device evidence.
+The leading word appears on a native control as it approaches the illuminated
+capture ring. Tap the word, press Up, or steer into its lane with a fresh
+press. There is no confirmation step. Only that particular carrier can count
+at the nose crossing. A missed target comes back, including a same-lane
+assist after repeated misses. A fresh selection is still required.
+Coasting, crossing a different carrier and pausing clear any stale aim.
+The target sound remains replayable throughout each planet.
+
+Each planet now has a named port. The wing control cycles through Solar,
+Garden and Lab. Each accepted word adds one module. On the final catch the
+rocket docks automatically. Completed wings appear in later flights using
+the child’s local practice session. Optional fuel pickups affect the wake
+and scenery only. They use a separate lane rule and never change the
+word stream, word speed, score or count.
+
+A live WebGL loss switches the renderer to Canvas in place. The same
+native word button, selected carrier, remaining approach distance, station,
+voice owner and simulator clock continue through the switch. An ordinary
+pause still clears the selected word.
+
+`rocketFlightView.js` places the word and ring for both WebGL and Canvas.
+If the WebGL renderer cannot start, Canvas draws the themed sky, rocket,
+corridor and pickups. Both views consume the live three-lane simulation,
+including seed, planet, spawn spacing, speed, audio, retries and pause. The
+same planet and seed retain the same word plan across renderers and retries.
+The landing screen, next planet, checkpoints and completion remain engine
+owned. The shared backing-pixel ceiling still applies. Browser checks are
+separate from physical-device evidence.
 
 Current checks include `rocket-run-audio-replay.spec.js`,
 `arcade-ipad-performance.spec.js`, `rocketRunRounds.test.js` and

@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { STUDENT_MINIMUM_TARGET_PX } from '../../src/policy/studentDeviceMatrix.js';
+import { fillMockQuestion } from './support/mockAnswer.js';
+import { LITERACY_MOCK_RUNTIME_V18 } from '../../src/data/generated/literacyMockRuntimeV18.generated.js';
 
 const url = '/tests/fixtures/literacy-mock.html';
 test.describe.configure({ timeout: 60000 });
@@ -54,6 +56,8 @@ async function chooseAnswer(page, current = null) {
       await byId(current.answer[i]).click();
       await page.getByRole('button', { name: new RegExp(`^Space ${i + 1} for`) }).click();
     }
+  } else if (current.alphabetSpelling) {
+    await page.getByRole('textbox', { name:'Your spelling' }).fill(current.answer);
   } else if (current.format === 'build_word') {
     function compose(text, choices) {
       if (!text) return [];
@@ -137,7 +141,7 @@ for (const format of ['choice', 'multi_select', 'order', 'match', 'select_text',
   });
 }
 
-for (const questionId of ['lp3.sequencing.l1.A.last_event.v4', 'mock.depth.listen_main_idea.bridge', 'mock.v4.comprehension.listen_key_details.who.l2.soup']) {
+for (const questionId of ['lp3.sequencing.l1.A.last_event.v4', 'mock.depth.listen_main_idea.bridge', 'mock.v4.comprehension.listen_key_details.who.l2.soup', 'mock.v17.listening.roof', 'mock.v17.reading.tea']) {
   test(`new recordings play natively with the correct reading/listening roles: ${questionId}`, async ({ page }) => {
     test.setTimeout(120000);
     await page.addInitScript(() => {
@@ -155,7 +159,7 @@ for (const questionId of ['lp3.sequencing.l1.A.last_event.v4', 'mock.depth.liste
     page.on('response', response => {
       if (response.ok() && /\.mp3(?:\?|$)/.test(response.url())) served.add(new URL(response.url()).pathname);
     });
-    await open(page, `&mode=format&item=${questionId}`);
+    await open(page, `&mode=format&item=${questionId}${questionId.startsWith("mock.v17.") ? "&version=literacy-mock-v17" : ""}`);
     const current = await item(page);
     expect(current.mediaReady).toBe(true);
     expect(await page.evaluate(() => new Audio() instanceof HTMLAudioElement)).toBe(true);
@@ -252,6 +256,126 @@ test('teacher start, sound check, pause and resume preserve the current selectio
   await expect.poll(async () => (await server(page)).run.responses.length).toBe(1);
 });
 
+test('V18 practice recovers, teaches real spelling controls and keeps its five attempts outside a full adaptive sitting', async ({ page }, info) => {
+  test.setTimeout(240000);
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await simulatedAudio(page);
+  const options = '&version=literacy-mock-v18&count=15&policy=continuous-v1&warmup=1';
+  await open(page, options + '&mode=teacher');
+  await openPreparation(page);
+  await page.getByRole('combobox', { name: 'Questions', exact: true }).selectOption('15');
+  await page.getByRole('button', { name: 'Prepare for 2 students' }).click();
+  await page.getByRole('button', { name: 'Start assessment', exact: true }).click();
+  await expect.poll(async () => (await server(page)).session.mock.state).toBe('running');
+  expect((await server(page)).calls.some(call => call.name === 'teacher_prepare_literacy_mock_session_v18')).toBe(true);
+  await open(page, options);
+  await page.getByRole('button', { name:'Circle', exact:true }).click();
+  await page.getByRole('button', { name:'Check my sound' }).click();
+  await next(page);
+  const tutorials = await page.evaluate(() => window.__literacyMock.tutorials());
+  for (const [index, example] of tutorials.entries()) {
+    await expect(page.locator('[data-child-progress]')).toHaveText(`Button practice ${index + 1} of 5`);
+    if (example.format === 'build_word') {
+      expect(example.alphabetSpelling).toBe(true);
+      const input = page.getByRole('textbox', { name:'Your spelling' });
+      const keys = page.getByRole('group', { name:'Alphabet' });
+      await expect(keys.getByRole('button')).toHaveCount(26);
+      await input.fill('cap');
+      await next(page);
+      await expect(page.getByText(/try the buttons again/)).toBeVisible();
+      await page.getByRole('button', { name:'Erase a letter' }).click();
+      await keys.getByRole('button', { name:'t', exact:true }).click();
+      await expect(input).toHaveValue('cat');
+      await expect(page.getByText(/try the buttons again/)).toHaveCount(0);
+      const sizes = await keys.getByRole('button').evaluateAll(buttons => buttons.map(b => b.getBoundingClientRect().width));
+      expect(Math.min(...sizes)).toBeGreaterThanOrEqual(44);
+      await page.screenshot({ path:info.outputPath('spelling-practice.png') });
+    } else {
+      if (example.format === 'multi_select') {
+        await page.locator('.literacy-mock-choice img').first().dispatchEvent('error');
+        await expect(page.getByText('Go to another question')).toHaveCount(0);
+        await page.getByRole('button', { name:'Try the example again' }).click();
+      }
+      await chooseAnswer(page, example);
+    }
+    expect((await server(page)).run).toBeNull();
+    await next(page, 30000);
+  }
+  const outcomes = [];
+  for (let i = 0; i < 15; i++) {
+    await expect(page.getByRole('region', { name:`Question ${i + 1}`, exact:true })).toBeVisible({ timeout:30000 });
+    const current = await item(page);
+    const correct = i % 4 !== 2;
+    const seed = (await server(page)).run.plan.seed;
+    await fillMockQuestion(page, current, seed, correct);
+    await next(page, 30000);
+    outcomes.push(correct);
+    await expect.poll(async () => (await server(page)).run.responses.length).toBe(i + 1);
+    if (i === 5) await page.reload();
+  }
+  await expect(page.getByText('All done. Thank you!')).toBeVisible();
+  const { run } = await server(page);
+  expect(run.responses.map(row => row.isCorrect)).toEqual(outcomes);
+  expect(new Set(run.responses.map(row => row.domainId)).size).toBe(8);
+  expect(run.mediaFailures).toHaveLength(0);
+});
+
+test('V18 optional spelling practice returns to the saved draft without answering', async ({page}) => {
+  await simulatedAudio(page);
+  const word = LITERACY_MOCK_RUNTIME_V18.find(q => q.alphabetSpelling && q.answer !== 'cat');
+  await open(page, `&version=literacy-mock-v18&policy=continuous-v1&count=15&presented=1&item=${encodeURIComponent(word.id)}`);
+  const input = page.getByRole('textbox', { name:'Your spelling' });
+  await input.fill('fox');
+  await page.getByRole('button', { name:'Practice the buttons' }).click();
+  await expect(page.getByLabel('Worked example')).toContainText('cat');
+  await expect(input).toHaveValue('');
+  await input.fill('ca');
+  await page.getByRole('button', { name:'Back to my question' }).click();
+  await expect(input).toHaveValue('fox');
+  expect((await server(page)).run.responses).toHaveLength(0);
+});
+
+test('V18 phone spelling keeps the typed word visible at the last letter', async ({page}, info) => {
+  await simulatedAudio(page);
+  await page.setViewportSize({ width:320, height:568 });
+  const word = LITERACY_MOCK_RUNTIME_V18.find(q => q.alphabetSpelling && q.image && q.answer !== 'disk');
+  await open(page, `&mode=format&version=literacy-mock-v18&item=${encodeURIComponent(word.id)}`);
+  const input = page.getByRole('textbox', { name:'Your spelling' });
+  const keys = page.getByRole('group', { name:'Alphabet' });
+  await page.locator('.literacy-mock-question').evaluate(el => { el.scrollTop = el.scrollHeight; });
+  await keys.getByRole('button', { name:'z', exact:true }).click();
+  await expect(input).toHaveValue('z');
+  await expect(input).toBeInViewport({ ratio:1 });
+  await expect(page.getByRole('button', { name:'Erase a letter' })).toBeInViewport({ ratio:1 });
+  await expect.poll(() => keys.evaluate(group => [...group.children].every(button => {
+    const box = button.getBoundingClientRect();
+    return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === button;
+  }))).toBe(true);
+  await page.screenshot({ path:info.outputPath('phone-spelling.png') });
+  await keys.getByRole('button', { name:'a', exact:true }).click();
+  await expect(input).toHaveValue('za');
+});
+
+test('V18 printed lines stay intact even on the smallest phone', async ({page}, info) => {
+  test.setTimeout(180000);
+  await simulatedAudio(page);
+  await page.setViewportSize({ width:320, height:568 });
+  const passages = LITERACY_MOCK_RUNTIME_V18.filter(q => q.domainId === 'print' && q.passage.includes('\n'));
+  expect(passages).toHaveLength(27);
+  for (const q of passages) {
+    await open(page, `&mode=format&version=literacy-mock-v18&item=${encodeURIComponent(q.id)}`);
+    const lines = page.locator('.literacy-mock-print-lines');
+    await expect(lines).toHaveText(q.passage);
+    const measured = await lines.evaluate(container => {
+      const text = container.querySelector('p');
+      return { rows:Math.round(text.offsetHeight / parseFloat(getComputedStyle(text).lineHeight)),
+        fits:container.scrollWidth <= container.clientWidth && container.scrollHeight <= container.clientHeight };
+    });
+    expect(measured, q.id).toEqual({ rows:q.passage.split('\n').length, fits:true });
+    if (q.id.includes('flowerpot')) await page.screenshot({ path:info.outputPath('print-lines.png') });
+  }
+});
+
 test('a lost answer receipt survives reload and retries exactly once without duplicating evidence', async ({ page }) => {
   await simulatedAudio(page);
   await open(page);
@@ -344,7 +468,7 @@ test('an explicitly timed sample ends without scoring questions not answered', a
 });
 
 test('teacher can switch from a selected pupil to full class and prepare valid whole-class arguments', async ({ page }) => {
-  await open(page, '&mode=teacher');
+  await open(page, '&mode=teacher&version=literacy-mock-v17');
   await expect(page.getByRole('button', { name: 'Pause assessment', exact: true })).toBeVisible();
   await openPreparation(page);
   await page.getByRole('radio', { name: 'Individual or selected students', exact: true }).check();
@@ -354,10 +478,10 @@ test('teacher can switch from a selected pupil to full class and prepare valid w
   await page.getByRole('button', { name: 'Prepare for 2 students', exact: true }).click();
   await page.getByRole('button', { name: 'Retry the same preparation', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Start assessment', exact: true })).toBeVisible();
-  const call = (await server(page)).calls.find(call => call.name === 'teacher_prepare_literacy_mock_continuous_session');
+  const call = (await server(page)).calls.find(call => call.name === 'teacher_prepare_literacy_mock_session_v17');
   expect(call.args.p_student_ids).toEqual([]);
   expect(call.args.p_whole_class).toBe(true);
-  const preparations = (await server(page)).calls.filter(call => call.name === 'teacher_prepare_literacy_mock_continuous_session');
+  const preparations = (await server(page)).calls.filter(call => call.name === 'teacher_prepare_literacy_mock_session_v17');
   expect(preparations).toHaveLength(2);
   expect(preparations[0].args).toEqual(preparations[1].args);
   const preparedId = (await server(page)).session.id;
@@ -381,7 +505,7 @@ test('teacher can switch from a selected pupil to full class and prepare valid w
   expect(additions).toHaveLength(2); expect(additions[0].args).toEqual(additions[1].args);
   await expect(page.getByRole('button',{name:'Pause assessment',exact:true})).toBeVisible();
   await page.getByRole('button', { name: 'View Alex’s report', exact: true }).click();
-  await expect(page.getByText('All 47 skills and next steps', { exact: true })).toBeVisible();
+  await expect(page.getByText('All 50 skills and next steps', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Live', exact: true }).click();
   await page.getByRole('button', { name: 'Finish assessment', exact: true }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
@@ -502,7 +626,7 @@ test('a hung save exposes a recoverable timeout and retries the original request
 });
 
 test('teacher timeouts preserve verified rows and recover preparation without a second session', async ({ page }) => {
-  await open(page, '&mode=teacher');
+  await open(page, '&mode=teacher&version=literacy-mock-v17');
   await expect(page.getByRole('button', { name: 'Pause assessment', exact: true })).toBeVisible();
   await page.evaluate(() => window.__literacyMock.setFault('hang-status'));
   await page.getByRole('button', { name: 'Refresh progress', exact: true }).click();
@@ -519,7 +643,7 @@ test('teacher timeouts preserve verified rows and recover preparation without a 
   await page.evaluate(() => window.__literacyMock.setFault(null));
   await page.getByRole('button', { name: 'Retry the same preparation', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Start assessment', exact: true })).toBeVisible();
-  const requests = (await server(page)).calls.filter(call => call.name === 'teacher_prepare_literacy_mock_continuous_session');
+  const requests = (await server(page)).calls.filter(call => call.name === 'teacher_prepare_literacy_mock_session_v17');
   expect(requests).toHaveLength(2); expect(requests[0].args).toEqual(requests[1].args);
 });
 
@@ -867,7 +991,9 @@ for (const version of ['literacy-mock-v1', 'literacy-mock-v2']) test(`${version}
 });
 
 for (const count of [24, 43]) test(`a complete v4 ${count}-question mixed sitting adapts every sampled task and saves every response`, async ({ page }) => {
-  test.setTimeout(120000);
+  // Leave the per-answer deadlines intact. A full sitting has 19 more
+  // presentations and confirmed saves than the short historical form.
+  test.setTimeout(count * 5000);
   await simulatedAudio(page); await open(page, `&version=literacy-mock-v4&count=${count}`);
   const initial = await page.evaluate(() => window.__literacyMock.planItems());
   const answered = [];
@@ -880,9 +1006,9 @@ for (const count of [24, 43]) test(`a complete v4 ${count}-question mixed sittin
     expect(current.adaptiveMixedEligible).toBe(true);
     const prior = answered.some(value => value.skillId === current.skillId && value.constructClaim === current.constructClaim);
     expect(current.level).toBe(prior ? 2 : 1);
-    await expect.poll(async () => (await server(page)).run.presentations.some(value => value.questionId === current.id)).toBe(true);
+    await expect.poll(() => page.evaluate(id => window.__literacyMock.state().run.presentations.some(value => value.questionId === id), current.id)).toBe(true);
     await chooseAnswer(page, current); await next(page);
-    await expect.poll(async () => (await server(page)).run.responses.length).toBe(index + 1);
+    await expect.poll(() => page.evaluate(() => window.__literacyMock.state().run.responses.length)).toBe(index + 1);
     answered.push(current);
     if (index === 12) await page.reload({ waitUntil: 'domcontentloaded' });
   }
@@ -993,7 +1119,7 @@ for (const kind of ['mixed', 'fresh']) test(`${kind} registration keeps server e
 });
 
 test('an uncertain preparation keeps its retry visible and blocks competing session actions', async ({ page }) => {
-  await open(page, '&mode=teacher');
+  await open(page, '&mode=teacher&version=literacy-mock-v17');
   await expect(page.getByRole('button', { name: 'Pause assessment', exact: true })).toBeVisible();
   await openPreparation(page);
   await page.evaluate(() => window.__literacyMock.setFault('receipt-lost'));
@@ -1010,7 +1136,7 @@ test('an uncertain preparation keeps its retry visible and blocks competing sess
   await expect(retry).toBeVisible();
   await retry.click();
   await expect(page.getByRole('button', { name: 'Start assessment', exact: true })).toBeEnabled();
-  const requests = (await server(page)).calls.filter(call => call.name === 'teacher_prepare_literacy_mock_continuous_session');
+  const requests = (await server(page)).calls.filter(call => call.name === 'teacher_prepare_literacy_mock_session_v17');
   expect(requests).toHaveLength(2);
   expect(requests[0].args).toEqual(requests[1].args);
 });
@@ -1036,7 +1162,7 @@ test('an uncertain control blocks preparation until its exact retry is confirmed
 });
 
 test('teacher reload recovers a lost preparation receipt without creating a second draft', async ({ page }) => {
-  await open(page, '&mode=teacher');
+  await open(page, '&mode=teacher&version=literacy-mock-v17');
   await expect(page.getByRole('button', { name: 'Pause assessment', exact: true })).toBeVisible();
   await openPreparation(page);
   await page.evaluate(() => window.__literacyMock.setFault('receipt-lost'));
@@ -1052,7 +1178,7 @@ test('teacher reload recovers a lost preparation receipt without creating a seco
   const recovered = await server(page);
   expect(recovered.session.id).toBe(committed.session.id);
   expect(recovered.archives).toHaveLength(committed.archives.length);
-  const requests = recovered.calls.filter(call => call.name === 'teacher_prepare_literacy_mock_continuous_session');
+  const requests = recovered.calls.filter(call => call.name === 'teacher_prepare_literacy_mock_session_v17');
   expect(requests).toHaveLength(2);
   expect(requests[0].args).toEqual(requests[1].args);
 });
@@ -1081,14 +1207,14 @@ test('same-session external phase navigation opens Live and preserves a pending 
   expect(requests[0].args).toEqual(requests[1].args);
 });
 
-test('late history leaves an edited preparation open with its audience and break choice intact', async ({ page }) => {
+test('late history leaves an edited preparation open with its audience and question cap intact', async ({ page }) => {
   await open(page, '&mode=teacher&warmup=1&holdHistory=1');
   const workspace = page.locator('[data-session-protocol="mock"]');
   await expect(workspace).toHaveAttribute('data-session-phase', 'prepare');
   await page.getByRole('radio', { name: 'Individual or selected students', exact: true }).check();
   await page.getByRole('checkbox', { name: 'Bailey', exact: true }).check();
-  await page.getByText('Break settings', { exact: true }).click();
-  await page.getByRole('combobox', { name: 'Time before a break', exact: true }).selectOption('10');
+  await expect(page.getByText(/No time limit. Use Pause assessment for a break/)).toBeVisible();
+  await page.getByRole('combobox', { name: 'Questions', exact: true }).selectOption('15');
   await expect.poll(async () => (await server(page)).calls.some(call => call.name === 'teacher_list_literacy_mock_history_page')).toBe(true);
   await page.evaluate(() => window.__literacyMock.releaseHistory());
   await expect(page.getByRole('button', { name: 'Start assessment', exact: true })).toBeVisible();
@@ -1096,7 +1222,7 @@ test('late history leaves an edited preparation open with its audience and break
   await expect(page.getByRole('checkbox', { name: 'Bailey', exact: true })).toBeVisible();
   await expect(page.getByRole('checkbox', { name: 'Bailey', exact: true })).toBeChecked();
   await expect(page.getByRole('checkbox', { name: 'Alex', exact: true })).not.toBeChecked();
-  await expect(page.getByRole('combobox', { name: 'Time before a break', exact: true })).toHaveValue('10');
+  await expect(page.getByRole('combobox', { name: 'Questions', exact: true })).toHaveValue('15');
   await expect(page.getByRole('button', { name: 'Prepare for 1 student', exact: true })).toBeEnabled();
 });
 
@@ -1212,7 +1338,7 @@ test('late assistance commits a failed harder item repair before adapting its re
   const seeded = await page.evaluate(async () => {
     const { loadLiteracyMockBank } = await import('/src/data/literacyMockBank.js');
     const { adaptLiteracyMockPlan, replaceFailedLiteracyMockMedia } = await import('/src/utils/literacyMockPlanner.js');
-    const bank = await loadLiteracyMockBank();
+    const bank = await loadLiteracyMockBank({ contentVersion: 'literacy-mock-v4' });
     const byId = new Map(bank.map(item => [item.id, item]));
     const record = window.__literacyMock.state();
     const responses = record.run.plan.itemIds.slice(0, 8).map((questionId, index) => {
@@ -1401,12 +1527,15 @@ test('an older pending V14 preparation resumes through its original service afte
 });
 
 for (const scenario of [
+  { name: 'V18', query: '&version=literacy-mock-v18', rpc: 'teacher_prepare_literacy_mock_session_v18', copy: 'After three independent misses on the same task at the same step' },
+  { name: 'V17', query: '&version=literacy-mock-v17', rpc: 'teacher_prepare_literacy_mock_session_v17', copy: 'After two independent misses in an area' },
   { name: 'V16', query: '&version=literacy-mock-v16', rpc: 'teacher_prepare_literacy_mock_session_v16', copy: 'The test starts at Starter and adjusts gradually' },
   { name: 'V15', query: '&version=literacy-mock-v15', rpc: 'teacher_prepare_literacy_mock_session_v15', copy: 'The test starts at Starter and adjusts across areas' },
   { name: 'an unavailable catalogue', query: '&version=literacy-mock-v14&availability=missing', rpc: null, copy: 'The adaptive question catalogue is unavailable.' },
   { name: 'a transport failure', query: '&availability=network', rpc: null, copy: 'Test availability could not be checked.' }
 ]) test(`mock preparation shows the actual route for ${scenario.name}`, async ({ page }) => {
   await open(page, `&mode=teacher${scenario.query}`);
+  await openPreparation(page);
   await page.getByLabel('Questions', { exact: true }).selectOption('15');
   await expect(page.getByText('Expect one or two First steps questions per area.', { exact: false })).toHaveCount(0);
   await page.getByRole('button', { name: 'Prepare for 2 students', exact: true }).click();
@@ -1417,7 +1546,7 @@ for (const scenario of [
 });
 
 
-for (const version of ['v14', 'v16']) test(`${version} timed pupil chooses the same adaptive items after losing its cached reserve and reloading`, async ({page}) => {
+for (const version of ['v14', 'v16', 'v17', 'v18']) test(`${version} timed pupil chooses the same adaptive items after losing its cached reserve and reloading`, async ({page}) => {
   test.setTimeout(120000);
   const { loadLiteracyMockRuntimeBank } = await import('../../src/data/literacyMockRuntimeBank.js');
   const contentVersion = `literacy-mock-${version}`;
@@ -1448,4 +1577,44 @@ for (const version of ['v14', 'v16']) test(`${version} timed pupil chooses the s
   const final=(await server(page)).run;
   expect(final.plan.itemIds[4]).toBe(teacher.rounds[4].id);
   expect(final.responses.map(row=>row.isCorrect)).toEqual([true,true,false,true]);
+});
+
+test('a timed V18 pupil can resume with only the original plan and receive a fresh task at the required demand', async ({page}) => {
+  test.setTimeout(120000);
+  const { loadLiteracyMockRuntimeBank } = await import('../../src/data/literacyMockRuntimeBank.js');
+  const { createWholeClassMockSession, submitWholeClassMockAnswer } = await import('../../src/components/teacher/wholeClassPracticeModel.js');
+  const { fillMockQuestion } = await import('./support/mockAnswer.js');
+  const contentVersion = 'literacy-mock-v18';
+  const bank = await loadLiteracyMockRuntimeBank({contentVersion, mixed:true});
+  const teacher = createWholeClassMockSession(bank, {
+    sessionId:'mock-session', studentId:'student-a', itemCount:15, routingPolicy:'continuous-v1'
+  });
+  const poolKey = 'lp-mock-pool:student-a:mock-session';
+  await simulatedAudio(page);
+  await open(page, '&version=literacy-mock-v18&policy=continuous-v1&timed=1&count=15');
+  const question = number => page.getByRole('region',{name:'Question '+number,exact:true});
+  await expect(question(1)).toBeVisible({timeout:45000});
+  const before = (await server(page)).run;
+  await page.evaluate(([key, ids]) => localStorage.setItem(key, JSON.stringify(ids)), [poolKey, before.plan.itemIds]);
+  await page.reload();
+  await expect(question(1)).toBeVisible({timeout:45000});
+  const first = teacher.rounds[0];
+  expect((await server(page)).run.plan.itemIds[0]).toBe(first.id);
+  const selected = await fillMockQuestion(page, first, teacher.seed, true);
+  const expected = submitWholeClassMockAnswer(teacher, first, {questionId:first.id,selected,responseStatus:'answered'});
+  expect(before.plan.itemIds).not.toContain(expected.rounds[1].id);
+  await forwardAction(page).click();
+  await expect(question(2)).toBeVisible({timeout:30000});
+  const run = (await server(page)).run;
+  expect(run.responses.map(row => row.questionId)).toEqual([first.id]);
+  const next = teacher.byId.get(run.plan.itemIds[1]);
+  expect(next.domainId).toBe(expected.rounds[1].domainId);
+  expect(next.adaptiveAreaBand).toBe(expected.rounds[1].adaptiveAreaBand);
+  expect(before.plan.itemIds).not.toContain(next.id);
+  await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key)), poolKey)).toContain(next.id);
+  await page.reload();
+  await expect(question(2)).toBeVisible({timeout:45000});
+  const restored = (await server(page)).run;
+  expect(restored.plan.itemIds[1]).toBe(next.id);
+  expect(restored.responses).toEqual(run.responses);
 });

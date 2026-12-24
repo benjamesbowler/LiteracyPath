@@ -1,4 +1,4 @@
-// Frozen pre-28-October-2026 Skills sources used by already published Mock MAP versions.
+// Frozen Skills sources used by already published Mock MAP versions.
 // Current Skills teaching content may improve without rewriting an old test's stimulus or key.
 const history = [
   {
@@ -3827,6 +3827,139 @@ const history = [
       "audioPath": "/audio/production/en-US/isolated_word/yell-558560c767.mp3",
       "_source": "v3_initial_sounds",
       "_sourceFile": "src/data/v3/banks/initial_sounds.v3.generated.js",
+      "literacyDomainId": "sound_awareness",
+      "literacyModality": "recognition"
+    }
+  },
+  {
+    "index": 267,
+    "item": {
+      "id": "lp3.final_sounds.l1.C.l.v6",
+      "bankStandardVersion": 3,
+      "grade": "K-2",
+      "skillId": "final_sounds",
+      "assessmentSkillId": "final_sounds",
+      "skillName": "Final Sounds",
+      "skill": "Final Sounds",
+      "level": 1,
+      "assessmentLevel": 1,
+      "difficulty": 1,
+      "phase": 1,
+      "assessmentPhase": 1,
+      "phaseTarget": "level_1_phase_1",
+      "form": "C",
+      "itemType": "final_sound",
+      "itemKey": "l",
+      "formatType": "ENDING_SOUND_WORD_MATCH",
+      "templateType": "ENDING_SOUND_WORD_MATCH",
+      "questionType": "multiple_choice",
+      "prompt": "Which word has the same final sound?",
+      "question": "Which word has the same final sound?",
+      "spokenPrompt": "Tail. Which word has the same final sound?",
+      "choices": [
+        "duck",
+        "pool",
+        "train",
+        "leaf"
+      ],
+      "answerOptions": [
+        {
+          "value": "duck",
+          "label": "duck",
+          "text": "duck",
+          "word": "duck",
+          "alt": "Picture for duck"
+        },
+        {
+          "value": "pool",
+          "label": "pool",
+          "text": "pool",
+          "word": "pool",
+          "alt": "Picture for pool"
+        },
+        {
+          "value": "train",
+          "label": "train",
+          "text": "train",
+          "word": "train",
+          "alt": "Picture for train"
+        },
+        {
+          "value": "leaf",
+          "label": "leaf",
+          "text": "leaf",
+          "word": "leaf",
+          "alt": "Picture for leaf"
+        }
+      ],
+      "answer": "pool",
+      "correctAnswer": "pool",
+      "distractorRationales": {
+        "duck": "D-RIME-NEAR",
+        "train": "D-RIME-NEAR",
+        "leaf": "D-POSITION"
+      },
+      "mediaTier": "image-optional",
+      "phonicsPosition": "final",
+      "hadPTD": false,
+      "nonGating": false,
+      "retentionOnly": false,
+      "evidenceModality": "audio+print",
+      "evidenceRole": "mastery",
+      "constructClaim": "final_sound_comparison_with_print_support",
+      "hideWrittenLabels": false,
+      "displayPassageDuringResponse": true,
+      "suppressStimulusAudio": false,
+      "audioRole": "target_word",
+      "targetWord": "tail",
+      "v3AuthoredMedia": {
+        "target": true,
+        "cards": false
+      },
+      "assessmentMediaDecision": {
+        "itemId": "lp3.final_sounds.l1.C.l.v6",
+        "role": "target-or-scene",
+        "paths": [
+          "/images/assessment/language/variants/homophones-homonyms/tail-tale-01.webp"
+        ],
+        "constructReview": "approved",
+        "answerNeutral": "approved",
+        "alt": "tail"
+      },
+      "requiredImageAssetKey": "tail",
+      "stimulusMediaId": "tail",
+      "active": true,
+      "qaStatus": "verified",
+      "source": "skills_rebuild_v3_2026_08",
+      "provenance": {
+        "generatedBy": "assessment-rebuild-gate",
+        "sourceFile": "tools/assessmentRebuild/authoring/final_sounds.mjs",
+        "wave": "",
+        "standardVersion": "v3"
+      },
+      "notes": "",
+      "imagePath": "/images/assessment/language/variants/homophones-homonyms/tail-tale-01.webp",
+      "imageUrl": "/images/assessment/language/variants/homophones-homonyms/tail-tale-01.webp",
+      "targetImage": "/images/assessment/language/variants/homophones-homonyms/tail-tale-01.webp",
+      "targetImagePath": "/images/assessment/language/variants/homophones-homonyms/tail-tale-01.webp",
+      "resolvedImageAssetKey": "tail",
+      "imageAlt": "tail",
+      "audio": "/audio/production/en-US/isolated_word/tail-23d7cc9413.mp3",
+      "audioUrl": "/audio/production/en-US/isolated_word/tail-23d7cc9413.mp3",
+      "audioPath": "/audio/production/en-US/isolated_word/tail-23d7cc9413.mp3",
+      "optionImageMediaGaps": [
+        {
+          "field": "answerOptions",
+          "optionCount": 4,
+          "imageCount": 3,
+          "missingOptions": [
+            "pool"
+          ],
+          "normalizedToTextOnly": true
+        }
+      ],
+      "_source": "v3_final_sounds",
+      "_sourceFile": "src/data/v3/banks/final_sounds.v3.generated.js",
       "literacyDomainId": "sound_awareness",
       "literacyModality": "recognition"
     }

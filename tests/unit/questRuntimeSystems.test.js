@@ -1678,6 +1678,13 @@ test("all chapter casts resolve to animated resident sheets in both display mode
     }
   }
 
+  const guide = questPixelResidentKey("seedwake-meadow", buildTrailSection("s1").guide.friend);
+  assert.equal(guide, "seedwake-egg-boy", "saved Seedwake identity changed");
+  for (const [index, resolve] of [questPixelResidentPath, questPixelResidentIdlePath, questPixelResidentItemPath, questPixelResidentJumpPath].entries()) {
+    const file = ["walk", "idle", "item", "jump"][index];
+    assert.equal(resolve(guide), "/game-assets/quest-pixel/seedwake/characters-premium/bouncy/" + file + ".png",
+      "Use Meadow Bouncy throughout the trail and ceremony");
+  }
   for (const resident of ["seedwake-mask-frog", "seedwake-green-pig", "seedwake-shaman-lion", "seedwake-egg-boy"]) {
     assert.equal(questPixelResidentFrameSize(resident), 64, `${resident} did not receive the authored Seedwake upgrade`);
     const residentPath = questPixelResidentPath(resident);

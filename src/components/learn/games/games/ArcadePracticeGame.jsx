@@ -17,6 +17,7 @@ import { ProgressStars } from "../shared/ProgressStars.jsx";
 import { BuildGame, FamilyGame } from "./PhonicsPlayConstruction.jsx";
 import { loadLearnGamesProgress } from "../../../../utils/learnGamesProgress.js";
 import { phonicsSessionKey, loadPhonicsSession, savePhonicsSession } from "./phonicsSession.js";
+import { workshopVisits, readValleyChoice, revisitWord, rememberValleyChoice } from "./valleyPractice.js";
 import { PlayHero } from "./PhonicsPlayShared.jsx";
 
 function shuffle(items, random = Math.random) {
@@ -44,7 +45,7 @@ function starScore(correct, total, wrongs) {
   return correct > 0 ? 1 : 0;
 }
 
-function GameComplete({ title, stars, score, onRestart, onNextLevel }) {
+function GameComplete({ title, stars, score, onRestart, onNextLevel, children }) {
   return (
     <div className="lg-game-complete">
       <ConfettiCelebration show={stars > 0} />
@@ -53,6 +54,7 @@ function GameComplete({ title, stars, score, onRestart, onNextLevel }) {
       <ProgressStars stars={stars} size="lg" />
       <p>{score} points</p>
       {stars > 0 && <p className="kid-coins-earned">+{stars * 7} coins for your Hollow!</p>}
+      {children}
       <div className="lg-completion-actions">
         {onNextLevel && <button type="button" className="lg-game-primary" onClick={onNextLevel}>Next level</button>}
         <button type="button" className="lg-game-primary" onClick={onRestart}>
@@ -67,6 +69,7 @@ export function ArcadePracticeGame({
   title,
   mode,
   stageComponents = {},
+  Review,
   roundBuilders = {},
   difficulty = "easy",
   sessionSeed = 0,
@@ -103,6 +106,8 @@ export function ArcadePracticeGame({
   // A saved short outing keeps its original generated length and receipt.
   const totalRounds = saved?.gameState?.rounds?.length || saved?.gameState?.words?.length || plannedRounds;
   const initialRoundCount = saved ? (saved.gameState.boards?.length || saved.gameState.total || saved.gameState.sentences?.length || saved.gameState.fixes?.length || totalRounds) : mode === "memory" ? ({easy:8,medium:7,hard:6}[difficulty] || 8) : mode === "sentence" ? SENTENCES[sentenceTier].length - 1 : mode === "family" ? (roundBuilders.family || buildBlendMissions)(difficulty, sessionSeed ? gameRandom(`${sessionSeed}:0`) : Math.random).length : totalRounds;
+  const [helper, setHelper] = useState(() => saved?.helper || 0);
+  const choiceKey = `${sessionKey}:scenery`;
   const stageSnapshotRef = useRef(saved?.stage || null);
   const saveStateRef = useRef(saved);
   const acceptedReceiptsRef = useRef(saved?.acceptedReceipts || []);
@@ -139,6 +144,7 @@ export function ArcadePracticeGame({
     setDiscoveries(current => [...current, item]);
   }
 
+  const { family: familyBuilder, sentence: sentenceBuilder, quiz: quizBuilder } = roundBuilders;
   const gameState = useMemo(() => {
     if (version === 0 && saved) return saved.gameState;
     // Restart increments version purely to re-roll random word/order choices.
@@ -147,33 +153,36 @@ export function ArcadePracticeGame({
     if (mode === "memory") return withReroll(memoryBoards(difficulty, sessionSeed ? gameRandom(`${sessionSeed}:${version}`) : Math.random, firstMemoryBoard));
 
     if (mode === "family") {
-      const missions = (roundBuilders.family || buildBlendMissions)(difficulty, sessionSeed ? gameRandom(`${sessionSeed}:${version}`) : Math.random);
+      const missions = (familyBuilder || buildBlendMissions)(difficulty, sessionSeed ? gameRandom(`${sessionSeed}:${version}`) : Math.random);
       return withReroll({ missions, total: missions.length });
     }
 
-    if (mode === "sentence") return withReroll((roundBuilders.sentence || sentencePractice)(difficulty, totalRounds, sessionSeed ? gameRandom(`${sessionSeed}:${version}`) : Math.random));
+    if (mode === "sentence") return withReroll((sentenceBuilder || sentencePractice)(difficulty, totalRounds, sessionSeed ? gameRandom(`${sessionSeed}:${version}`) : Math.random));
 
     if (mode === "quiz") {
-      const source = SENTENCE_FIX[difficulty] || SENTENCE_FIX.easy;
+      const authored = SENTENCE_FIX[difficulty] || SENTENCE_FIX.easy;
+      const source = quizBuilder ? quizBuilder(authored) : authored;
       return withReroll({ fixes: shuffle(source, sessionSeed ? gameRandom(`${sessionSeed}:${version}`) : Math.random).slice(0, totalRounds) });
     }
 
     if (mode === "target") {
       const pool = sightWordPool(difficulty);
-      return withReroll({ pool, words: shuffle(pool, sessionSeed ? gameRandom(`${sessionSeed}:${version}`) : Math.random).slice(0, totalRounds) });
+      const [revisit] = readValleyChoice(choiceKey, pool);
+      const shuffled = shuffle(pool, sessionSeed ? gameRandom(`${sessionSeed}:${version}`) : Math.random);
+      return withReroll({ pool, words: revisitWord(shuffled, revisit).slice(0, totalRounds) });
     }
 
     if (mode === "build") {
-      return withReroll({ rounds: buildCvcWorkshopRounds(difficulty, totalRounds, sessionSeed ? gameRandom(`${sessionSeed}:${version}`) : Math.random) });
+      return withReroll({ rounds: workshopVisits(buildCvcWorkshopRounds(difficulty, totalRounds, sessionSeed ? gameRandom(`${sessionSeed}:${version}`) : Math.random)) });
     }
 
     return withReroll({ words: pickWords(difficulty, totalRounds) });
-  }, [difficulty, mode, totalRounds, version, saved, sessionSeed, firstMemoryBoard, roundBuilders.family, roundBuilders.sentence]);
+  }, [difficulty, mode, totalRounds, version, saved, sessionSeed, firstMemoryBoard, familyBuilder, sentenceBuilder, quizBuilder, choiceKey]);
 
   useLayoutEffect(() => {
-    saveStateRef.current = { gameState, round, score, correct, streak, wrongs: wrongsRef.current, evidence: responseEvidenceRef.current, discoveries, stage: stageSnapshotRef.current, modelNext, acceptedReceipts: acceptedReceiptsRef.current };
+    saveStateRef.current = { gameState, helper, round, score, correct, streak, wrongs: wrongsRef.current, evidence: responseEvidenceRef.current, discoveries, stage: stageSnapshotRef.current, modelNext, acceptedReceipts: acceptedReceiptsRef.current };
     if (!completedRef.current && !recoveryBlocked) savePhonicsSession(sessionKey, saveStateRef.current);
-  }, [gameState, round, score, correct, streak, discoveries, sessionKey, modelNext, recoveryBlocked]);
+  }, [gameState, helper, round, score, correct, streak, discoveries, sessionKey, modelNext, recoveryBlocked]);
   function saveStage(snapshot) {
     stageSnapshotRef.current = { round, data: snapshot };
     if (!recoveryBlocked && !completedRef.current && saveStateRef.current) return savePhonicsSession(sessionKey, { ...saveStateRef.current, wrongs: wrongsRef.current, evidence: responseEvidenceRef.current, stage: stageSnapshotRef.current });
@@ -328,6 +337,10 @@ export function ArcadePracticeGame({
     const result = resultReady(nextCorrect);
     setStars(result[0]);
     setCompleted(true);
+    if (mode === "target") {
+      const missed = responseEvidenceRef.current.firstResponses.find(row => !row.correct && gameState.pool.includes(row.target));
+      rememberValleyChoice(choiceKey, missed ? [missed.target] : []);
+    }
     if (isSoundEnabled) playCelebrationFanfare();
     onComplete?.(...result);
   }
@@ -366,7 +379,9 @@ export function ArcadePracticeGame({
 
   if (recoveryBlocked) return <div role="alert"><h2>Your saved practice is kept safe.</h2><p>This version cannot open it. Ask a grown-up to update the app, then carry on.</p></div>;
   if (completed) {
-    return <GameComplete title={title} stars={stars} score={score} onRestart={onRequestReplay || restart} onNextLevel={onRequestNextLevel} />;
+    return <GameComplete title={title} stars={stars} score={score} onRestart={onRequestReplay || restart} onNextLevel={onRequestNextLevel}>
+      {Review && <Review state={gameState} choiceKey={choiceKey} helper={helper} difficulty={difficulty} sound={isSoundEnabled} />}
+    </GameComplete>;
   }
 
   const MemoryStage = stageComponents.memory || MatchGame;
@@ -383,6 +398,7 @@ export function ArcadePracticeGame({
         round={round}
         setRound={setRound}
         state={gameState}
+        scene={{ helper, setHelper, choiceKey }}
         paused={isPaused}
         resume={resumeStage}
         onSnapshot={saveStage}
@@ -407,6 +423,7 @@ export function ArcadePracticeGame({
         key={`family-${version}-${round}`}
         schedule={schedule}
         state={gameState}
+        scene={{ helper, setHelper, choiceKey }}
         paused={isPaused}
         resume={resumeStage}
         onSnapshot={saveStage}
@@ -433,6 +450,7 @@ export function ArcadePracticeGame({
         onModelNext={setModelNext}
         key={`s-${version}-${round}`}
         state={gameState}
+        scene={{ helper, setHelper, choiceKey }}
         paused={isPaused}
         resume={resumeStage}
         onSnapshot={saveStage}
@@ -461,6 +479,7 @@ export function ArcadePracticeGame({
         onModelNext={setModelNext}
         key={`f-${version}-${round}`}
         state={gameState}
+        scene={{ helper, setHelper, choiceKey }}
         paused={isPaused}
         resume={resumeStage}
         onSnapshot={saveStage}
@@ -490,6 +509,7 @@ export function ArcadePracticeGame({
         onModelNext={setModelNext}
         key={`target-${version}-${round}`}
         state={gameState}
+        scene={{ helper, setHelper, choiceKey }}
         paused={isPaused}
         resume={resumeStage}
         onSnapshot={saveStage}
@@ -517,6 +537,7 @@ export function ArcadePracticeGame({
       <BuildStage
         key={`b-${version}-${round}`}
         state={gameState}
+        scene={{ helper, setHelper, choiceKey }}
         paused={isPaused}
         resume={resumeStage}
         onSnapshot={saveStage}

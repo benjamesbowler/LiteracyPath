@@ -22,6 +22,7 @@ for (const difficulty of ['easy', 'medium', 'hard']) {
       assert.equal(candidate.join(''), round.word);
       assert.equal(round.bank.filter(letter => letter === round.word[round.changeIndex]).length, 1);
       assert.equal(new Set(round.bank).size, round.bank.length);
+      assert.equal(round.bank.includes('q'),false,round.id);
       const image = getChildWordAsset(round.word)?.image;
       assert.ok(image && existsSync(`public${image}`), `${round.word} has no owned picture`);
       assert.equal(hasKnownBadWordAudio(round.word), false);

@@ -20,6 +20,13 @@ that ton has written “-un”. Local
 spit/took distractors preserve the original contrasts while providing actual
 recorded names. Global rhyme and vocabulary banks remain unchanged.
 
+The dotted sight follows the focused balloon or pointer. At launch the
+barrel keeps the queued direction through the lever contact, even if the
+pointer moves before the orb appears. The dots indicate the initial direction
+only. They do not predict an answer, wind, banks or impacts. The trail
+follows the orb’s actual recorded positions. Reduced motion keeps the
+direction and stationary reward ribbon and removes the trail and streamers.
+
 ## Runtime and original art
 
 `RhymePopArcadeGame.jsx` mounts the leaf presentation, engine and Canvas world.

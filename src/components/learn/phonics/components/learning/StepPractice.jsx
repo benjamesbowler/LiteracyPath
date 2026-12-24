@@ -23,12 +23,21 @@ export default function StepPractice({ questions, sessionId = "letter-practice",
   const original = questions[saved.index];
   const task = original && adapt(original);
   const candidates = useMemo(() => {
-    const [letter, round, practiceStep] = String(questions[0]?.id || "").split(":");
+    const [round, step] = ({
+      "picture-word": [2, 2], "letter-pair": [2, 3], "letter-sound": [3, 2], "word-letter": [3, 3]
+    })[original?.mode] || [];
+    const letter = original?.targetLetter;
     if (!letter) return [];
-    return Array.from({ length: 8 }, (_, seed) => buildLetterPracticeQuestions({ letter, round: Number(round), step: Number(practiceStep), seed: `transfer:${questions[0].id}:${seed}` }))
+    return Array.from({ length: 8 }, (_, seed) => buildLetterPracticeQuestions({ letter, round, step, seed: `transfer:${questions[0].id}:${seed}` }))
       .flat().map((question, index) => adapt({ ...question, id: `${question.id}:transfer:${index}` }));
-  }, [questions]);
-  const transferQuestion = task && selectFreshLearningTransfer(task, candidates, { excludedIds: questions.map(question => question.id) });
+  }, [questions, original?.targetLetter, original?.mode]);
+  // A review error needs practice on the letter the child actually missed.
+  // Change the visible case for a pair or heard sound, not just the id.
+  const transferQuestion = task && selectFreshLearningTransfer(task,
+    candidates.filter(candidate => candidate.targetLetter === task.targetLetter
+      && (task.mode !== "letter-pair" || candidate.targetDisplay !== task.targetDisplay)
+      && (task.mode !== "letter-sound" || candidate.answer !== task.answer)),
+    { excludedIds: questions.map(question => question.id) });
   function save(next) { const ok = onCheckpoint?.(next) !== false; if (!ok && next.index !== owner.current.index) return false; owner.current = next; setSaved(next); return ok; }
   function close(episode) {
     if (complete.current || owner.current.answers.some(answer => answer.episode.id === episode.id)) return;
@@ -57,8 +66,8 @@ export default function StepPractice({ questions, sessionId = "letter-practice",
       onReplay={question => playQuestion(question)} onModelReplay={question => playQuestion(question, true)}
       supportUsed={["letter_practice_model"]}
       allowQuestionReview
-      explanation={question => question.mode === "picture-word" ? `Listen to ${question.word}. Match its picture.`
+      explanation={(question, selected) => question.mode === "picture-word" ? `${selected ? `You chose ${selected}. ` : ""}Find ${question.word}.`
         : question.mode === "letter-pair" ? `${question.targetDisplay} and ${question.answer} are the same letter.`
-          : `${question.word} ${getLessonByLetter(question.targetLetter)?.matchPosition === "end" ? "ends" : "starts"} with ${question.answer}. Match that letter.`} />
+          : `${question.word[0].toUpperCase()}${question.word.slice(1)} ${getLessonByLetter(question.targetLetter)?.matchPosition === "end" ? "ends" : "starts"} with ${question.answer}. Tap ${question.answer}.`} />
   </div>;
 }

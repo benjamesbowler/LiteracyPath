@@ -2,12 +2,12 @@
 export const CYCLE_SHORT_PICTURES = {
   "cycle-short-1": {
     "src": "/images/comprehension/cycle-shorts/cycle-short-1.webp",
-    "sourceText": "I am Muddy. An ant is on my mat. I lift the ant. The ant is on a leaf.",
+    "sourceText": "I am Muddy. An ant is on my mat. I lift the ant. It steps off my hoof onto a leaf.",
     "alt": "First: An ant stands on the mat beside Muddy. Next: Muddy gently lifts the ant on one forehoof. Last: The ant rests safely on a leaf beside Muddy and the mat."
   },
   "cycle-short-2": {
     "src": "/images/comprehension/cycle-shorts/cycle-short-2.webp",
-    "sourceText": "Muddy sits on a mat. The mat tips. Muddy gets off. The mat is flat.",
+    "sourceText": "Muddy sits on a mat. He slides to the edge. The mat tips up! Muddy hops off. Down goes the mat.",
     "alt": "First: Muddy sits on a mat on the grass. Next: One edge of the mat tips up under Muddy; he steps off. Last: Muddy stands beside the empty mat, which lies flat again."
   },
   "cycle-short-3": {
@@ -22,7 +22,7 @@ export const CYCLE_SHORT_PICTURES = {
   },
   "cycle-short-5": {
     "src": "/images/comprehension/cycle-shorts/cycle-short-5.webp",
-    "sourceText": "Muddy sits on a log. The log rolls. Muddy gets off. Muddy sits on the mat.",
+    "sourceText": "Muddy sits on a log. The log rolls. Off he jumps! Muddy sits on the mat. This time it stays flat.",
     "alt": "First: Muddy sits on a round log beside a mat. Next: The round log rolls under Muddy and he steps off safely. Last: Muddy sits on the mat as the log rests nearby."
   },
   "cycle-short-6": {
@@ -36,9 +36,9 @@ export const CYCLE_SHORT_PICTURES = {
     "alt": "First: An open tin is stuck in a shallow mud patch beside Muddy. Next: Muddy pulls the tin out with a hooked stick, visibly connected to the tin. Last: The recovered tin rests on a log beside Muddy; the stick is nearby."
   },
   "cycle-short-8": {
-    "src": "/images/comprehension/cycle-shorts/cycle-short-8.webp",
-    "sourceText": "Muddy has a bag. That bag is wet. It is not a bed for an ant. Muddy sets the bag in the sun. Now the bag is dry.",
-    "alt": "First: Muddy holds a visibly wet bag with water dripping from it; a little ant waits nearby. Next: Muddy sets the wet bag on dry grass in bright sunshine. Last: The same bag is dry in the sunshine beside Muddy and the ant; no water drops remain."
+    "src": "/images/comprehension/cycle-shorts/cycle-short-8-nap.webp",
+    "sourceText": "An ant wants to nap on Muddy’s bag. “Not yet!” says Muddy. “That bag is wet!” He sets the bag in the sun. Now it is dry. The ant naps on top.",
+    "alt": "First: An ant yawns beside Muddy’s dripping bag. Next: Muddy puts the damp bag in the sun while the ant waits. Last: The ant lies asleep on top of the dry bag."
   },
   "cycle-short-9": {
     "src": "/images/comprehension/cycle-shorts/cycle-short-9.webp",
@@ -76,14 +76,14 @@ export const CYCLE_SHORT_PICTURES = {
     "alt": "First: Muddy looks at eggs beside Clucky, who has a whisk in a pot. Next: Clucky lifts the whisk and its handle slips from her wing; Muddy reaches for it. Last: Muddy has caught the whisk safely and gives it back to Clucky beside the pot and eggs."
   },
   "cycle-short-22": {
-    "src": "/images/comprehension/cycle-shorts/cycle-short-22.webp",
-    "sourceText": "Muddy has a pink cup. Muddy puts it under the tap by the barn. Why does the sink fill up? A leaf blocks the hole. Muddy lifts out the leaf. The water goes down and the sink is empty.",
-    "alt": "First: Muddy holds a pink cup under a running tap at the barn sink; water builds up because a leaf covers the drain hole. Next: Muddy lifts the blocking leaf from the drain hole; water begins to flow down. Last: The sink is empty of standing water; the pink cup rests nearby and Muddy holds the removed leaf."
+    "src": "/images/comprehension/cycle-shorts/cycle-short-22-drain.webp",
+    "sourceText": "Muddy fills his pink cup at the barn. He turns off the tap. The sink is still full. A leaf blocks the hole. Muddy lifts out the leaf. Down goes the water! Only the cup is full now.",
+    "alt": "First: Muddy fills a pink cup at the tap. A leaf covers the drain in the full sink. Next: Muddy lifts the leaf as the water drains. The full pink cup rests on the ledge. Last: The sink is empty. The cup is still full on the ledge."
   },
   "cycle-short-24": {
-    "src": "/images/comprehension/cycle-shorts/cycle-short-24.webp",
-    "sourceText": "Muddy hears a buzz by the bell. “Which bug is it?” asks Muddy. A bee lands on the bell. Muddy must ring the bell or his friends may miss lunch. He waits for the bee to fly off. Then Muddy rings the bell for lunch.",
-    "alt": "First: Muddy looks at a bee flying beside a farm lunch bell. Next: The bee lands on the bell; Muddy waits with his forehooves away from the bell. Last: The bee has flown clear and Muddy rings the bell beside a picnic blanket."
+    "src": "/images/comprehension/cycle-shorts/cycle-short-24-branch.webp",
+    "sourceText": "Muddy reaches for the bell on the branch. He hears a buzz. A bee lands on the bell. What if his friends miss lunch? He waits for the bee to fly off. Then he rings the bell.",
+    "alt": "First: Muddy reaches towards the bell hanging on an orange string from a tree branch. A bee flies nearby. Next: The bee lands on the bell; Muddy waits with his forehooves away from the bell. Last: The bee has flown clear and Muddy rings the bell beside a picnic blanket."
   },
   "cycle-short-26": {
     "src": "/images/comprehension/cycle-shorts/cycle-short-26.webp",
@@ -92,13 +92,13 @@ export const CYCLE_SHORT_PICTURES = {
   },
   "cycle-short-27": {
     "src": "/images/comprehension/cycle-shorts/cycle-short-27.webp",
-    "sourceText": "Muddy has a big apple for his friend Splashy. First he puts it on a flat log. The apple rolls into the grass. Muddy picks it up and washes it. Clucky cuts it in half. Muddy and Splashy each eat half by the pond.",
+    "sourceText": "Muddy has an apple for his friend Splashy. First he sets it on a log. It rolls into the grass. “There!” calls Clucky. Muddy picks it up and washes it. Clucky cuts it in half. Muddy and Splashy each eat half by the pond.",
     "alt": "First: One big apple has rolled off a flat log into the grass beside Muddy and Splashy. The log and Muddy’s forehooves are empty; exactly one apple is visible. Next: Muddy picks up and washes the same apple in a basin of clean water. Last: Clucky stands beside an EMPTY cutting board; Muddy and Splashy each hold exactly one half of the one apple beside the pond. Exactly two apple halves total in the entire final panel, one in each friend’s forelimbs. No extra apple, slices or halves on the cutting board or ground."
   },
   "cycle-short-14": {
-    "src": "/images/comprehension/cycle-shorts/cycle-short-14-color.webp",
+    "src": "/images/comprehension/cycle-shorts/cycle-short-14-color-fit.webp",
     "sourceText": "Steam rose from Muddy's pot of soup. A small lid lay by the sink. Muddy tried it on the pot. Part of the soup still showed around the edge. On the shelf was a bigger lid. That one was a good fit and covered all the soup.",
-    "alt": "First: The small lid does not fit the big pot. Next: Muddy gets a bigger lid from the shelf. Last: The bigger lid fits the pot."
+    "alt": "First: Muddy holds the small lid against one side of the pot. Soup shows beside it. A larger lid is on the shelf. Next: Muddy reaches for the larger lid. The small lid rests on the counter. Last: The larger lid covers all the soup."
   },
   "cycle-short-16": {
     "src": "/images/comprehension/cycle-shorts/cycle-short-16-color.webp",

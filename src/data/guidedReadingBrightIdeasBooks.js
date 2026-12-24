@@ -1458,7 +1458,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 10,
-        "text": "The roof gave us a sound.\nThe gauge gave us amounts we could compare.",
+        "text": "Which shower left more rain?\nWe couldn’t tell by listening. The gauge showed us.",
         "imageBrief": "Dot closes the clipboard beside the empty refitted gauge; roof drips fall far away on the left. Clean bright outlined flat cartoon, preserving the accepted scale and gauge master.",
         "imageAlt": "Dot holds her closed clipboard beside the empty gauge as she and Dad look toward the roof drips.",
         "state": "Dot closes the clipboard beside the empty refitted gauge; roof drips fall far away on the left.",
@@ -1515,9 +1515,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Read the two measurements and explain which shower left more, using the text rather than a guessed picture height.",
       "fluency": "Reread pages 5–8 with clear pauses after each measurement."
     },
-    "reviewedAt": "2026-11-22",
-    "reviewedTextFingerprint": "fnv1a64:1b616c4635febf74",
-    "reviewedManuscriptSha256": "28d4bfcac74911d5c5bcdfeaf3b696a606513064689993a51a82f6a8d2ce83c1",
+    "reviewedAt": "2026-12-13",
+    "reviewedTextFingerprint": "fnv1a64:7239572bcc8a6ae5",
+    "reviewedManuscriptSha256": "377371cb6b1caa82f4af71dafe2c43ebf416e5db326e79c07e82bd95a00b9e27",
     "readingMode": "predictable-levelled",
     "additionalPrerequisites": []
   },

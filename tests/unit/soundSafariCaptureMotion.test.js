@@ -4,7 +4,7 @@ import { createSoundSafariCaptureMotion } from '../../src/components/learn/games
 
 const catchEvent = slot => ({ id: `accepted-catch:${slot}`, roundId: 'heard-word:4', slot, slotCount: 3,
   centre: { x: 600, y: 170 }, radius: 45, width: 1000, height: 600,
-  critter: { type: 2, phase: .4, vx: -20, color: 1, spriteFrame: 3 } });
+  critter: { label: "sh", type: 2, phase: .4, vx: -20, color: 1, spriteFrame: 3 } });
 const destination = slot => ({ x: 400 + slot * 60, y: 550 });
 
 test('accepted creature follows the earned slot, retains its real body identity and never creates a learning or controller event', () => {
@@ -12,7 +12,7 @@ test('accepted creature follows the earned slot, retains its real body identity 
   assert.equal(motion.begin(input), true); assert.equal(motion.begin(input), false);
   const first = motion.sample(1000, 600, destination)[0];
   assert.deepEqual([first.x, first.y, first.radius], [600, 170, 45]);
-  assert.equal(first.critter.type, 2); assert.equal(first.critter.vx, -20);
+  assert.equal(first.critter.label, "sh"); assert.equal(first.critter.type, 2); assert.equal(first.critter.vx, -20);
   for (let step = 0; step < 24; step++) motion.advance(1 / 60);
   const earned = motion.sample(1000, 600, destination)[0];
   assert.equal(earned.phase, 'guide'); assert.deepEqual([earned.x, earned.y, earned.radius], [460, 550, 12]);

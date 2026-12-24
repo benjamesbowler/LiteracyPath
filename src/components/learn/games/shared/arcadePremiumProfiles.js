@@ -105,7 +105,7 @@ export const ARCADE_PREMIUM_PROFILES = Object.freeze({
     mission: "Tap the arriving sounds to perform the word.",
     objective: "Practise the sound sequence of a word through a musical performance.",
     action: "Tap as each sound reaches the line; a finished sequence blends automatically.",
-    controls: Object.freeze(["Tap: Space, Enter or Up", "Touch: tap the stage on the beat"]),
+    controls: Object.freeze(["Tap the lit pad as the note reaches the line.", "Use D, F, J or K for the four pads. Space, Enter or Up play the current pad with help."]),
     retry: "Missed notes return with a slower, wider timing window.",
     completionTitle: "Set complete",
     rewardLabel: "words performed"

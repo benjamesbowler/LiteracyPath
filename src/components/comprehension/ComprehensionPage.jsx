@@ -10,8 +10,9 @@ import { resolveComprehensionPassageAudio, resolveComprehensionQuestionAudio } f
 import { createComprehensionPlayer } from '../../content/comprehension/playback.js';
 import { STOP_CHILD_AUDIO_EVENT, stopAllChildAudio } from '../../utils/audio/childAudioLifecycle.js';
 import { groupCompletionPrefix, readGroupCompletion, saveGroupCompletion } from '../../content/comprehension/groupCompletion.js';
-import { currentPracticeChoice, readPractice, reducePractice, savePractice, practiceQuestion } from '../../content/comprehension/practice.js';
-import { buildComprehensionDocument, openComprehensionPrint, teachingPrompts } from '../../content/comprehension/print.js';
+import { rereadInvitation } from '../../content/comprehension/rereads.js';
+import { currentPracticeChoice, priorReadingCount, readPractice, reducePractice, savePractice, practiceQuestion } from '../../content/comprehension/practice.js';
+import { buildComprehensionDocument, openComprehensionPrint, teachingPrompts, worksheetQuestion } from '../../content/comprehension/print.js';
 import { TeacherPageShell, TeacherPageHeader } from '../teacher/ui/TeacherPrimitives.jsx';
 import { WorksheetPreview } from '../WorksheetPreview.jsx';
 import ChildPageControls from '../ChildPageControls.jsx';
@@ -140,11 +141,16 @@ export function PassageWorkspace({passage:p,teacher,scope,print,busy,printNote,p
  const [preview,setPreview]=useState(false);
  const practiceScope=teacher?`${scope}:teacher-preview`:scope;
  const [practice,setPractice]=useState(()=>readPractice(storage(),practiceScope,p));
+ const [visits,setVisits]=useState(()=>priorReadingCount(storage(),practiceScope,p,practice));
+ const invitation = visits ? rereadInvitation(p,visits-1) : null;
+ const discussion = invitation?.prompt || p.discussion || 'Tell the story in your own words.';
  const [saved,setSaved]=useState(true);
  const [supportOpen,setSupportOpen]=useState(false);
  const fullscreenEntry=useRef(null);
  const heading=useRef(null);const questionHeading=useRef(null);const completeHeading=useRef(null);
- const q=practiceQuestion(p,practice,questionIndex);
+ const q=mode==='whole'&&printable
+  ? worksheetQuestion(p.questions[questionIndex])
+  : practiceQuestion(p,practice,questionIndex);
  const response=practice.responses[q.id];
  const prompts=teachingPrompts(p);
  const {audioNote,playAudio,stopAudio}=useComprehensionAudio(`${p.id}:${mode}:${questionIndex}`);
@@ -155,7 +161,7 @@ export function PassageWorkspace({passage:p,teacher,scope,print,busy,printNote,p
  function changeMode(value){stopAudio();setMode(value);setNotes(false);setReveal(false);setQuestionIndex(0);setSelection('');setChecked(false);setShowComplete(false);}
  function finishQuestions(){stopAudio();setShowComplete(true);}
  function leaveDiscussion(){
-  if(mode==='student')update({type:'reset'});
+  if(mode==='student'){ update({type:'reset'}); setVisits(n=>n+1); }
   setShowComplete(false);
   nextQuestion(mode==='student'?0:questionIndex);
  }
@@ -167,10 +173,10 @@ export function PassageWorkspace({passage:p,teacher,scope,print,busy,printNote,p
  const previewDoc=preview?buildComprehensionDocument({passageIds:[p.id],variant:childVariant}):null;
  const printPanel=printable&&<section className="rc-print rc-panel" aria-label="Printable worksheets"><h2>Read, write and colour</h2>{!onBackToPassages&&<p>Black-and-white pages with character outlines, handwriting lines and space to draw.</p>}<div className="rc-actions"><label>Page<select value={printVariant} onChange={e=>setPrintVariant(e.target.value)}><option value="choice">Read and choose · multiple choice</option><option value="picture">Picture story</option><option value="worksheet">Read and write answers</option><option value="extension">Draw, retell and find words</option><option value="pair">Multiple choice and drawing pages</option>{teacher&&<option value="teacher">Teacher guide and answers</option>}</select></label><button disabled={busy} onClick={()=>print([p.id],printVariant)}>Print / Save as PDF</button><button aria-expanded={preview} onClick={()=>setPreview(!preview)}>{preview?'Hide preview':'Preview page'}</button></div>{previewDoc&&<div className="rc-preview">{printVariant==='pair'&&<p>Showing the reading sheet. Choose the drawing page above to preview it.</p>}<WorksheetPreview html={previewDoc.html} title={previewDoc.title}/></div>}</section>;
  return <>{!onBackToPassages&&<div className={`rc-workspace rc-mode-${mode}`} hidden={lessonOpen}>
-  <header className="rc-story-heading"><div><p className="rc-focus">{p.focus} · {p.wordCount} words</p><h1 ref={heading} tabIndex={-1} data-child-title={teacher?undefined:""}>{p.title}</h1></div><img src={`/images/worksheets/${p.character}-colouring.webp`} alt={`${titleCase(p.character)}, the character in this story`}/></header>
+  <header className="rc-story-heading"><div><p className="rc-focus">{invitation ? "Reread · Talk it over · " : ""}{p.focus} · {p.wordCount} words</p><h1 ref={heading} tabIndex={-1} data-child-title={teacher?undefined:""}>{p.title}</h1></div><img src={`/images/worksheets/${p.character}-colouring.webp`} alt={`${titleCase(p.character)}, the character in this story`}/></header>
   <div className="rc-workspace-actions"><button ref={fullscreenEntry} className="rc-fullscreen-entry" onClick={enterLesson}>Full screen</button>{teacher&&onGroupCompleted&&<label className="rc-group-check"><input type="checkbox" aria-label={`Whole group completed: ${p.title}`} checked={groupCompleted} disabled={groupCompletionDisabled} onChange={e=>onGroupCompleted(e.target.checked)}/> Whole group completed</label>}</div>
   {teacher&&<div className="rc-modes" role="group" aria-label="Teaching mode">{[['whole','Whole group'],['small','Small group'],['student','Student practice']].map(([id,label])=><button key={id} aria-pressed={mode===id} onClick={()=>changeMode(id)}>{label}</button>)}</div>}
-  {teacher&&<p className="rc-note">{mode==='student'?'Teacher preview. Responses stay on this device and do not become student results.':mode==='small'?'Read with your group, discuss the story, then find the evidence together.':'Read on the class screen. Reveal each answer when you are ready.'}</p>}
+  {teacher&&<p className="rc-note">{mode==='student'?'Teacher preview. Responses stay on this device and do not become student results.':mode==='small'?'Read with your group, discuss the story, then find the evidence together.':printable?'Choices match the printed sheet. Reveal each answer when you are ready.':'Read on the class screen. Reveal each answer when you are ready.'}</p>}
   <section className="rc-support rc-panel"><button aria-expanded={supportOpen} onClick={()=>setSupportOpen(!supportOpen)}>Words to read together</button>{supportOpen&&<div><p><strong>{p.cycleNumber?'Learning words:':'Pattern words:'}</strong> {[...exactWords].map(w=>p.cycleNumber&&w==='i'?'I':w).join(', ')}</p><p><strong>Support words:</strong> {p.supportWords.join(', ')||'No additional words.'}</p>{teacher&&<p><strong>Before reading:</strong> {p.prerequisites.join('; ')}.</p>}<div className="rc-word-help"><strong>Word help</strong>{p.wordHelp.map(([word,meaning])=><p key={word}><strong>{word}:</strong> {meaning}</p>)}</div><p>Read new words together first. You can listen to the story for help.</p></div>}</section>
   {teacher&&mode==='small'&&<section className="rc-private rc-panel"><button aria-expanded={notes} onClick={()=>setNotes(!notes)}>Teacher notes · show privately</button>{notes&&<div><h2>Before</h2><p>{prompts.before}</p><h2>During</h2><p>{prompts.during}</p><h2>After</h2><p>{prompts.after}</p><details><summary>Answer guidance</summary>{p.questions.map(q=><p key={q.id}><strong>{q.prompt}</strong> {q.answer}. Listen for: {q.evidence.join(' ')}</p>)}</details><p>Hide these notes before showing the screen to the group.</p></div>}</section>}
   <div className="rc-reading-layout">
@@ -179,7 +185,7 @@ export function PassageWorkspace({passage:p,teacher,scope,print,busy,printNote,p
     <p className="rc-speech-note" role="status">{audioNote}</p>
    </section>
    <section className="rc-question rc-panel" aria-label="Comprehension questions">
-    {showComplete?<div className="rc-complete" data-child-choices=""><h2 data-child-progress="" ref={completeHeading} tabIndex={-1}>{mode==='student'?'You finished this practice!':'Talk about the story'}</h2><p>{p.discussion || 'Tell the story in your own words.'}</p><p>{p.draw}</p>{printable&&<button data-child-primary="" className="rc-primary" onClick={()=>print([p.id],'extension')} disabled={busy}>Print a drawing page</button>}<button onClick={leaveDiscussion}>{mode==='student'?'Start again':'Back to questions'}</button></div>:<>
+    {showComplete?<div className="rc-complete" data-child-choices=""><h2 data-child-progress="" ref={completeHeading} tabIndex={-1}>{mode==='student'?'You finished this practice!':'Talk about the story'}</h2><p>{discussion}</p>{invitation&&teacher&&<p>{invitation.evidence.join(' ')}</p>}<p>{p.draw}</p>{printable&&<button data-child-primary="" className="rc-primary" onClick={()=>print([p.id],'extension')} disabled={busy}>Print a drawing page</button>}<button onClick={leaveDiscussion}>{mode==='student'?'Start again':'Back to questions'}</button></div>:<>
      <p className="rc-focus" data-child-progress="">Question {questionIndex+1} of {p.questions.length}</p><h2 ref={questionHeading} tabIndex={-1}>{q.prompt}</h2>
      <button className="rc-audio-question" onClick={()=>playAudio(resolveComprehensionQuestionAudio(q))}>Hear question and choices</button>
      {mode!=='student'&&<p>Choose together. Then reveal the answer.</p>}
@@ -187,7 +193,7 @@ export function PassageWorkspace({passage:p,teacher,scope,print,busy,printNote,p
      {mode==='student'?<>
       {(!response?.correct)&&<button className="rc-primary" data-child-primary="" disabled={!selection||checked} onClick={()=>{stopAudio();update({type:'answer',questionId:q.id,value:selection});setChecked(true);}}>Check answer</button>}
       {(checked||response?.correct||(!selection&&response))&&<div className="rc-feedback" role="status"><strong>{response?.correct?'That fits the story.':'Look back at this part. Try another answer.'}</strong><p>{q.evidence.join(' ')}</p></div>}
-     </>:<><p>Point to the part of the story that helps.</p><button className="rc-primary" aria-expanded={reveal} onClick={()=>{stopAudio();setReveal(!reveal);}}>{reveal?'Hide answer and evidence':'Reveal answer and evidence'}</button>{reveal&&<div className="rc-feedback"><p><strong>Answer: {q.answer}</strong></p><p>{q.evidence.join(' ')}</p><p>Accept answers in the reader’s own words when they match the story.</p></div>}</>}
+     </>:<><p>Point to the part of the story that helps.</p><button className="rc-primary" aria-expanded={reveal} onClick={()=>{stopAudio();setReveal(!reveal);}}>{reveal?'Hide answer and evidence':'Reveal answer and evidence'}</button>{reveal&&<div className="rc-feedback"><p><strong>Answer: {q.answerLabel??q.answer}</strong></p><p>{q.evidence.join(' ')}</p><p>Accept answers in the reader’s own words when they match the story.</p></div>}</>}
      <div className="rc-question-nav">{mode!=='student' && p.discussion && questionIndex===0
        ? <button onClick={finishQuestions}>Discuss first</button>
        : <button disabled={questionIndex===0} onClick={()=>nextQuestion(questionIndex-1)}>Previous question</button>}{questionIndex<2?<button data-child-primary={mode==='student'&&response?.correct?"":undefined} className={mode==='student'&&response?.correct?"rc-primary":undefined} disabled={mode==='student'&&!response?.correct} onClick={()=>nextQuestion(questionIndex+1)}>Next question</button>:mode==='student'?<button data-child-primary={response?.correct?"":undefined} className={response?.correct?"rc-primary":undefined} disabled={!practice.completed} onClick={finishQuestions}>Finish practice</button>:p.discussion&&<button onClick={finishQuestions}>Discuss the story</button>}</div>
@@ -197,5 +203,5 @@ export function PassageWorkspace({passage:p,teacher,scope,print,busy,printNote,p
   </div>
   {!saved&&<p role="status">Progress is available while this page stays open. This browser could not keep it for reload.</p>}
   {printPanel}
- </div>}{(lessonOpen||onBackToPassages)&&<ComprehensionLesson passage={p} teacher={teacher} mode={mode} groupCompleted={groupCompleted} onGroupCompleted={onGroupCompleted} groupCompletionDisabled={groupCompletionDisabled} groupCompletionSaved={groupCompletionSaved} q={q} questionIndex={questionIndex} selection={selection} response={response} checked={checked} reveal={reveal} showComplete={showComplete} practice={practice} highlight={highlight} audioNote={audioNote} saved={saved} pictures={picturesShown} onPictureToggle={()=>setPicturesShown(!picturesShown)} onExit={exitLesson} backToPassages={Boolean(onBackToPassages)} backLabel={backLabel} printPanel={onBackToPassages?printPanel:null} onPrintDrawing={onBackToPassages&&printable?()=>print([p.id],'extension'):null} printBusy={busy} printNote={onBackToPassages?printNote:undefined} onStoryAudio={()=>playAudio(resolveComprehensionPassageAudio(p))} onQuestionAudio={()=>playAudio(resolveComprehensionQuestionAudio(q))} onStop={()=>stopAudio('Audio stopped.')} onHighlight={()=>setHighlight(!highlight)} onRead={index=>update({type:'read',index})} onSelect={option=>{setSelection(option);setChecked(false);}} onCheck={()=>{stopAudio();update({type:'answer',questionId:q.id,value:selection});setChecked(true);}} onReveal={()=>{stopAudio();setReveal(!reveal);}} onNext={nextQuestion} onFinish={finishQuestions} onReset={leaveDiscussion} learningWords={[...exactWords].map(w=>p.cycleNumber&&w==='i'?'I':w)} renderText={value=>passageSentences(value).map(sentenceText)}/>}</>;
+ </div>}{(lessonOpen||onBackToPassages)&&<ComprehensionLesson invitation={invitation} discussion={discussion} passage={p} teacher={teacher} mode={mode} groupCompleted={groupCompleted} onGroupCompleted={onGroupCompleted} groupCompletionDisabled={groupCompletionDisabled} groupCompletionSaved={groupCompletionSaved} q={q} questionIndex={questionIndex} selection={selection} response={response} checked={checked} reveal={reveal} showComplete={showComplete} practice={practice} highlight={highlight} audioNote={audioNote} saved={saved} pictures={picturesShown} onPictureToggle={()=>setPicturesShown(!picturesShown)} onExit={exitLesson} backToPassages={Boolean(onBackToPassages)} backLabel={backLabel} printPanel={onBackToPassages?printPanel:null} onPrintDrawing={onBackToPassages&&printable?()=>print([p.id],'extension'):null} printBusy={busy} printNote={onBackToPassages?printNote:undefined} onStoryAudio={()=>playAudio(resolveComprehensionPassageAudio(p))} onQuestionAudio={()=>playAudio(resolveComprehensionQuestionAudio(q))} onStop={()=>stopAudio('Audio stopped.')} onHighlight={()=>setHighlight(!highlight)} onRead={index=>update({type:'read',index})} onSelect={option=>{setSelection(option);setChecked(false);}} onCheck={()=>{stopAudio();update({type:'answer',questionId:q.id,value:selection});setChecked(true);}} onReveal={()=>{stopAudio();setReveal(!reveal);}} onNext={nextQuestion} onFinish={finishQuestions} onReset={leaveDiscussion} learningWords={[...exactWords].map(w=>p.cycleNumber&&w==='i'?'I':w)} renderText={value=>passageSentences(value).map(sentenceText)}/>}</>;
 }

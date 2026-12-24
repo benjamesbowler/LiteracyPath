@@ -314,6 +314,32 @@
   background: transparent;
 }
 
+/* Reserve space below the artwork. There is no overlay on the illustration
+   and no change to the text area or to pages without a listening example. */
+.guided-page-image-card:has(.guided-picture-sound) {
+  flex-direction: column;
+  align-items: center;
+}
+
+.guided-page-image-card:has(.guided-picture-sound) .guided-page-image {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.guided-page-image-card .lp-button.guided-picture-sound {
+  flex: none;
+  min-height: 48px !important; /* Override the shared 40px button minimum. */
+  max-width: calc(100% - 8px);
+  margin: 6px auto;
+  gap: 6px;
+  font-size: 16px !important;
+}
+
+.guided-page-image-card .guided-picture-sound:focus-visible {
+  outline: 3px solid var(--lp-ink);
+  outline-offset: 2px;
+}
+
 .guided-reading-reader-open .guided-reader-shell.picture-book .guided-page-reading {
   min-width: 0;
   min-height: 0;
@@ -335,6 +361,10 @@
   box-shadow: none;
 }
 
+.guided-reading-reader-open .guided-reader-shell.picture-book .guided-page-listening .guided-page-text-frame:not(:has(.follow-along-active)) {
+  box-shadow: 0 0 0 2px #c78f24;
+}
+
 .guided-reading-reader-open .guided-reader-shell.picture-book .guided-page-text {
   height: auto;
   max-height: 100%;
@@ -348,6 +378,49 @@
    compact-library rule must not shrink their printed words to 16px. */
 .guided-reading-reader-open .guided-reader-shell.picture-book .guided-word {
   font-size: inherit !important;
+}
+
+/* Keep a full child-sized tap area when extra beginner spacing would
+   otherwise hide words at the end of a longer graded page. */
+.guided-reader-shell .guided-page-text[data-compact-word-targets] {
+  max-inline-size: 100%;
+  word-spacing: normal;
+}
+.guided-reader-shell .guided-page-text[data-compact-word-targets] .guided-word {
+  min-width: 44px;
+  min-height: 44px !important;
+  margin: 0;
+  padding: 0 !important;
+  border-width: 0 !important;
+}
+
+/* Some dialogue needs a scroll even at the minimum reading size.
+   Keep the chevrons in the margin so they never cover the print. */
+.guided-page-text-frame:is([data-more-above], [data-more-below]) {
+  position: relative;
+}
+.guided-reading-reader-open .guided-reader-shell.picture-book .guided-page-text-frame:is([data-more-above], [data-more-below]) .guided-page-text {
+  padding-inline-end: 24px;
+}
+.guided-page-text-frame[data-more-above]::before,
+.guided-page-text-frame[data-more-below]::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: 7px;
+  width: 10px;
+  height: 10px;
+  border-right: 3px solid #284670;
+  border-bottom: 3px solid #284670;
+  pointer-events: none;
+}
+.guided-page-text-frame[data-more-above]::before {
+  top: 8px;
+  transform: rotate(-135deg);
+}
+.guided-page-text-frame[data-more-below]::after {
+  bottom: 8px;
+  transform: rotate(45deg);
 }
 
 /* AutoFit measures the printed glyphs synchronously at each candidate size.
@@ -515,6 +588,11 @@
   .guided-reading-reader-open .guided-reader-shell.picture-book[data-reading-flow="word-targets"] .guided-page-layout {
     grid-template-rows: minmax(0, 40fr) minmax(0, 60fr);
   }
+  /* Six 44px rows plus the reading inset need a little more of the spread
+     on the smallest upright phones. Keep the picture and help unobstructed. */
+  .student-guided-reading-page .guided-reader-shell.picture-book .guided-page-layout:has([data-compact-word-targets]):not(:has(.guided-decoding-support)) {
+    grid-template-rows: minmax(0, 1fr) minmax(0, clamp(60%, 286px, 70%));
+  }
   .guided-reading-reader-open .guided-reader-shell.picture-book .guided-page-layout[data-text-layout="long"] {
     grid-template-rows: minmax(0, min(37.5vw, 22dvh)) minmax(0, 1fr);
   }
@@ -534,6 +612,10 @@
     grid-row: 1;
     contain: size;
     min-height: 72px;
+  }
+  /* Keep room for the full picture above a two-line sound button. */
+  .guided-reading-reader-open .guided-reader-shell.picture-book .guided-page-layout:has(.guided-decoding-support) .guided-page-image-card:has(.guided-picture-sound) {
+    min-height: 150px;
   }
   .guided-reading-reader-open .guided-reader-shell.picture-book .guided-page-layout:has(.guided-decoding-support) .guided-page-reading {
     display: contents;

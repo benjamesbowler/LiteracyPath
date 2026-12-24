@@ -65,6 +65,18 @@ async function contained(page) {
     const world = document.querySelector('.lantern-world').getBoundingClientRect();
     const boxes = nodes.map(node => node.getBoundingClientRect());
     const issues = [];
+    const pairs = document.querySelector('.lantern-islands.has-paired-scenes');
+    if (pairs) {
+      const pieces = document.querySelectorAll('.lantern-stepping-route i, .lantern-stepping-route :is(img,svg), .lantern-traveller');
+      const routeTop = Math.min(...Array.from(pieces, item => item.getBoundingClientRect().top));
+      const animals = pairs.querySelectorAll('.lantern-animal-art, .lantern-animal-fallback');
+      const base = Math.max(...boxes.map(box => box.bottom), ...Array.from(animals, animal => animal.getBoundingClientRect().bottom));
+      if (base > routeTop) issues.push({ kind: 'route covers a choice', base, routeTop });
+      for (const animal of pairs.querySelectorAll('.lantern-actor > :is(img,svg)')) {
+        const art = animal.getBoundingClientRect();
+        if (art.top < world.top - .1) issues.push({ kind: 'clipped animal', top: art.top, edge: world.top });
+      }
+    }
     boxes.forEach((box, index) => {
       if (box.width < 55.9 || box.height < 55.9) issues.push({ index, kind: 'small', width: box.width, height: box.height });
       if (box.left < world.left - .1 || box.top < world.top - .1 || box.right > world.right + .1 || box.bottom > world.bottom + .1) issues.push({ index, kind: 'outside', box: box.toJSON(), world: world.toJSON() });
@@ -230,6 +242,7 @@ test('sound-off unknown placement and failed assets keep supported evidence and 
   await page.route('**/images/arcade/lantern-lagoon/*.webp', route => route.abort());
   await open(page, 'sound=off');
   await expect(page.locator('.lantern-lagoon')).toHaveAttribute('data-mode', 'listening');
+  await expect(page.locator('.lantern-mode')).toHaveText('Read together');
   await expect(page.locator('.lantern-audio-notice')).toContainText('Sound is off');
   await expect(page.locator('.lantern-animal-fallback')).toHaveCount(3);
   await expect(page.locator('.lantern-traveller > .lantern-prop-fallback')).toBeVisible();
@@ -259,11 +272,30 @@ test('reload retains seed, choices, first error and support; missing local host 
 
 test('mode change opens approved bridge support without crediting an unfinished reading response', async ({ page }) => {
   await open(page, 'cycle=10&sound=off');
-  await page.getByRole('button', { name: 'Read richer messages with a grown-up', exact: true }).click();
+  await page.getByRole('button', { name: 'New story with a grown-up', exact: true }).click();
   const state = await snapshot(page); expect(state.round).toBe(0); expect(state.score).toBe(0);
   expect(state.deck.rounds[0].id).toBe('duck-under-bridge');
   expect(state.evidence.firstResponses).toHaveLength(0); await contained(page);
   await correct(page); expect((await snapshot(page)).evidence.firstResponses[0].responseMode).toBe('adult_supported');
+});
+
+test('a new story with a grown-up preserves the first reading error and original question on return', async ({page})=>{
+  await open(page, 'cycle=10&sound=off');
+  const original=(await snapshot(page)).deck.rounds[0];
+  const wrong=original.choices.find(choice=>choice.id!==original.answerId);
+  await page.locator(`[data-choice-id="${wrong.id}"]`).click();
+  const first=(await snapshot(page)).evidence.firstResponses;
+  expect(first[0].correct).toBe(false);
+  await page.getByRole('button',{name:'New story with a grown-up',exact:true}).click();
+  await correct(page);
+  const supported=(await snapshot(page)).evidence.firstResponses;
+  expect(supported[0].responseMode).toBe('adult_supported');
+  await page.getByRole('button',{name:'Back to my messages',exact:true}).click();
+  const restored=await snapshot(page);
+  expect(restored.deck.rounds[restored.round]).toEqual(original);
+  expect(restored.evidence.firstResponses).toEqual(first);
+  await correct(page);
+  expect((await snapshot(page)).evidence.firstResponses).toEqual(first);
 });
 
 test('checkpoint zero without local support history cannot recreate an independent first response', async ({ page }) => {
@@ -433,7 +465,14 @@ for (const [name, viewport] of Object.entries({ portrait: { width: 320, height: 
     await page.route('**/images/arcade/lantern-lagoon/*.webp', route => route.abort());
     const { seed, index } = curatedPlans.find(item => item.scene.id === 'duck-two-clauses');
     await open(page, `cycle=12&sound=off&mode=together&difficulty=hard&seed=${seed}&start=${index}`, viewport);
-    await expect(page.locator('.lantern-animal-fallback')).toHaveCount(6);
+    // Three live pairs and a separate animal on every completed route step.
+    await expect(page.locator('.lantern-island .lantern-animal-fallback')).toHaveCount(6);
+    for (const island of await page.locator('.lantern-island').all()) {
+      await expect(island.locator('.lantern-actor > .lantern-animal-fallback')).toBeVisible();
+      await expect(island.locator('.lantern-companion > .lantern-animal-fallback')).toBeVisible();
+    }
+    await expect(page.locator('.lantern-stepping-route .lantern-animal-fallback')).toHaveCount(index);
+    await expect(page.locator('.lantern-animal-fallback')).toHaveCount(6 + index);
     await expect(page.locator('.lantern-traveller > .lantern-prop-fallback')).toBeVisible();
     expect(await page.locator('.lantern-lagoon img').count()).toBe(0);
     await contained(page);

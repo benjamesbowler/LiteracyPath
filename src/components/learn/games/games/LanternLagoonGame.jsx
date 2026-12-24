@@ -1,3 +1,5 @@
+import { createPortal } from 'react-dom';
+import { SceneDirector } from './RiverStage.jsx';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotion } from '../../../../hooks/useReducedMotion.js';
 import { createLearningDwell, LEARNING_PACE } from '../../../../utils/learningPace.js';
@@ -240,11 +242,22 @@ export default function LanternLagoonGame(props) {
   function switchMode() {
     if (pauseRef.current || stateRef.current.phase === 'correct' || stateRef.current.phase === 'model' || stateRef.current.phase === 'complete') return;
     stopRound();
+    const active = stateRef.current;
+    // The adult deck is a separate outing. Keep the child's exact original
+    // question and first answer, including through pause and local reload.
+    if (active.deck.mode === 'together' && active.returnTo &&
+        active.returnTo.deck?.mode !== 'together' &&
+        isLanternSavedSessionValid(active.returnTo, { difficulty, taughtCycle, sessionSeed, journey, startLevel: active.returnTo.round })) {
+      roundAudioStarted.current = ''; resultReceipt.current = null;
+      callbacks.current.onSessionStart?.();
+      update(() => active.returnTo);
+      return;
+    }
     const nextMode = stateRef.current.deck.mode === 'together' ? mode : 'together';
     const deck = buildLanternLagoonDeck({ difficulty, taughtCycle, mode: nextMode, sessionSeed, journey });
     roundAudioStarted.current = ''; resultReceipt.current = null;
     callbacks.current.onSessionStart?.();
-    update({ deck, seed: sessionSeed, journeyIndex: journey?.index || 0, round: 0, phase: 'active', attempts: 0, selectedId: null, modelled: false, support: [], audioDelivery: 'not_requested',
+    update({ deck, returnTo: nextMode === 'together' ? active : null, seed: sessionSeed, journeyIndex: journey?.index || 0, round: 0, phase: 'active', attempts: 0, selectedId: null, modelled: false, support: [], audioDelivery: 'not_requested',
       evidence: appendLanternSupport(newLanternEvidence(deck, sessionSeed), { kind: 'mode_change', previousMode: stateRef.current.deck.mode, mode: deck.mode }), score: 0 });
   }
   function aim(id) { if (!pauseRef.current) update({ aimedId: id }); }
@@ -258,21 +271,24 @@ export default function LanternLagoonGame(props) {
   const selected = current.choices.find(choice => choice.id === state.selectedId);
   const feedback = state.phase === 'complete' ? 'Your lagoon trail is lit!' : state.phase === 'correct' ? `Yes. ${current.sentence}` : state.phase === 'model' ? `Watch this friend. ${current.sentence} Then try it yourself.`
     : selected ? lanternErrorFeedback(selected) : current.choices.some(choice => choice.companion) ? 'Tap the scene the message describes.' : 'Tap the friend the message describes.';
-  const unavailable = ['unavailable', 'sound_off'].includes(state.audioDelivery) && state.deck.mode === 'listening';
+  const unavailable = (!isSoundEnabled || ['unavailable', 'sound_off'].includes(state.audioDelivery)) && state.deck.mode === 'listening';
   const actorProps = (choice, index) => ({ choice, selected: state.selectedId === choice.id, result: state.phase === 'correct' && state.selectedId === choice.id ? 'correct' : null,
     modelled: state.modelled && state.phase === 'model' && choice.id === current.answerId, onChoose: choose, onAim: aim,
     disabled: paused || ['correct', 'model', 'complete'].includes(state.phase), actorRef: node => { actorRefs.current[index] = node; }, onKeyDown: event => arrowAim(event, index) });
-  return <div className="lantern-lagoon-frame"><section className={`lantern-lagoon${current.clauses ? ' has-compound-message' : ''}${reducedMotion ? ' has-reduced-motion' : ''}${paused ? ' is-paused' : ''}${state.phase === 'correct' ? ' route-open' : ''}`}
+  const director=state.phase==='complete' && <SceneDirector seed={sessionSeed}/>;
+  return <div className="lantern-lagoon-frame">
+    {props.practiceReviewHost && director && createPortal(director,props.practiceReviewHost)}
+    <section className={`lantern-lagoon${current.clauses ? ' has-compound-message' : ''}${reducedMotion ? ' has-reduced-motion' : ''}${paused ? ' is-paused' : ''}${state.phase === 'correct' ? ' route-open' : ''}`}
     aria-label="Lantern Lagoon" data-mode={state.deck.mode} data-phase={state.phase} data-round={state.round}>
     <div className="lantern-message">
-      <span className="lantern-mode">{state.deck.mode === 'reading' ? 'Read' : state.deck.mode === 'listening' ? 'Listen' : 'Read together'}</span>
+      <span className="lantern-mode">{state.deck.mode === 'reading' ? 'Read' : state.deck.mode === 'listening' && !unavailable ? 'Listen' : 'Read together'}</span>
       <p className="lantern-sentence">{current.clauses ? current.clauses.map((clause, index) => <span key={clause}>{index ? ' ' : ''}{clause}</span>) : current.sentence}</p>
       <div className="lantern-message-actions">
         {current.audioPath && <button type="button" className="lantern-hear" disabled={paused || !isSoundEnabled || state.phase === 'complete'} onClick={() => readSentence()} aria-label="Hear the whole sentence again">◖))<span>Hear</span></button>}
         <button type="button" className="lantern-together" disabled={paused || ['correct', 'model', 'complete'].includes(state.phase)} onClick={switchMode}
-          aria-label={state.deck.mode === 'together' ? 'Back to my messages' : 'Read richer messages with a grown-up'}>▤<span>{state.deck.mode === 'together' ? 'Back' : 'Together'}</span></button>
+          aria-label={state.deck.mode === 'together' ? 'Back to my messages' : 'New story with a grown-up'}>▤<span>{state.deck.mode === 'together' ? 'Back' : 'New story with a grown-up'}</span></button>
       </div>
-      {unavailable && <p className="lantern-audio-notice" role="status">{state.audioDelivery === 'sound_off' ? 'Sound is off.' : 'The sentence could not play.'} Try Hear, or read together with a grown-up.</p>}
+      {unavailable && <p className="lantern-audio-notice" role="status">{!isSoundEnabled ? 'Sound is off. Read together or turn sound on.' : 'The sentence could not play. Try Hear or read together.'}</p>}
     </div>
     <div className={`lantern-world${current.layout === 'bridge' ? ' is-bridge-scene' : ''}`}>
       <div className="lantern-horizon" aria-hidden="true" />
@@ -290,10 +306,14 @@ export default function LanternLagoonGame(props) {
         </div>)}
       </div>}
       <div className="lantern-traveller" aria-hidden="true"><LanternArt /></div>
-      <div className="lantern-stepping-route" aria-hidden="true">{Array.from({ length: state.deck.rounds.length }, (_, index) => <i key={index} className={index <= state.round && state.phase === 'correct' || index < state.round ? 'is-open' : ''} />)}</div>
+      <div className="lantern-stepping-route" aria-hidden="true">{state.deck.rounds.map((step,index) => {
+        const lit = index < state.round || index === state.round && ['correct','complete'].includes(state.phase);
+        return <i key={step.id} className={lit ? 'is-open' : ''}>{lit && <AnimalArt choice={step.choices.find(c=>c.id===step.answerId)}/>}</i>;
+      })}</div>
       {paused && <div className="lantern-pause-state" role="status">Paused</div>}
       {state.phase === 'complete' && <div className="lantern-completion">
         <LanternArt /><h2>Your lagoon trail is lit!</h2><p>You helped {state.deck.rounds.length} friends.</p>
+        {!completionPresentedByPlayer && director}
         {!completionPresentedByPlayer && <div className="lantern-completion-actions">{onRequestNextLevel && <button type="button" onClick={onRequestNextLevel}>Another trail</button>}{onRequestReplay && <button type="button" onClick={onRequestReplay}>Play again</button>}{onExit && <button type="button" onClick={onExit}>Games</button>}</div>}
       </div>}
     </div>

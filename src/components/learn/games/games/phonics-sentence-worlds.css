@@ -1,3 +1,4 @@
+@import "./valley-sentences.css";
 /* These three games own their playfield geometry; shared chrome is untouched. */
 .psw-game .psw-learning-clearing { padding: 12px; display: flex; align-items: stretch; justify-content: center; }
 .psw-learning-world { width: 100%; min-height: 0; position: relative; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 4px 48px 12px; }
@@ -50,7 +51,9 @@
 .psw-sentence-model { max-width: min(950px, 100%); border: 3px solid #9b784e; border-radius: 20px; padding: 8px 22px; background: var(--psw-paper); box-shadow: 0 5px 0 #725431, 0 10px 18px #18263e20; text-align: center; z-index: 2; }
 .psw-sentence-model small { display: block; font-size: 13px; font-weight: 700; }
 .psw-sentence-model p { margin: 3px 0; font-size: clamp(20px, 2.4vw, 32px); font-weight: 800; line-height: 1.25; }
-.psw-hop-trail { width: min(850px, 100%); min-height: 120px; position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 12px; padding: 70px 8px 4px; margin-top: auto; }
+/* Fit the character between the sentence and the reached stone, including
+   tablets where a full-height sprite would sit behind the text. */
+.psw-hop-trail { width: min(850px, 100%); flex: 1; min-height: 78px; max-height: 225px; container-type: size; position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 12px; padding: 0 8px 4px; margin-top: auto; }
 .psw-trail-line { position: absolute; left: 5%; right: 5%; bottom: 25px; height: 28px; border: 3px solid #725431; border-radius: 8px; background: repeating-linear-gradient(90deg, #b7a37f 0 28px, #8e7655 28px 31px); box-shadow: 0 8px 0 #725431; }
 .psw-trail-line::before, .psw-trail-line::after { content: ""; position: absolute; top: 22px; width: 16px; height: 105px; border: 3px solid #725431; background: #8e7655; z-index: 0; }
 .psw-trail-line::before { left: 12%; }
@@ -60,8 +63,13 @@
 .psw-reached-stone small { position: absolute; top: -10px; left: -6px; display: grid; place-items: center; width: 24px; height: 24px; background: var(--psw-blue); color: #fff; border: 2px solid #fff; border-radius: 50%; font-size: 12px; }
 .psw-stone-tick { font-size: 12px; color: var(--psw-blue); }
 .psw-next-stone { min-width: 76px; border-style: dashed; font-size: 30px; }
-.psw-hop-trail .psw-hop-hero { left: 50%; bottom: calc(100% - 3px); transform: translateX(-50%); right: auto; width: 100px; height: 125px; object-fit: contain; z-index: 2; filter: drop-shadow(0 5px 2px #18263e30); }
-.psw-hop-hero.is-hopping { animation: psw-hop .35s ease-out; }
+.psw-hop-trail .psw-hop-hero { display: block; max-height: max(0px, 100cqh - 89px); left: 50%; bottom: calc(100% - 3px); transform: translateX(-50%); right: auto; width: 100px; height: 125px; object-fit: contain; z-index: 2; filter: drop-shadow(0 5px 2px #18263e30); }
+@container (min-height: 132px) {
+  .psw-hop-hero.is-hopping { animation: psw-hop .35s ease-out; }
+}
+@container (max-height: 131px) {
+  .psw-hop-trail .psw-hop-hero { display: none; }
+}
 .psw-hop-choice-group { width: min(760px, 100%); z-index: 2; margin-top: 22px; }
 .psw-hop-choice-group > p { width: fit-content; margin: 0 auto 10px; padding: 6px 14px; border: 2px solid #9b784e; border-radius: 12px; background: var(--psw-paper); font-size: 17px; font-weight: 800; text-align: center; }
 .psw-hop-choices { display: flex; justify-content: center; align-items: center; gap: 18px; }
@@ -92,6 +100,7 @@
 .psw-factory-parcel .pp-word-picture { grid-row: 1 / 3; width: 70px; height: 84px; max-width: 100%; object-fit: contain; }
 .psw-factory-parcel strong { font-size: clamp(27px, 3vw, 42px); }
 .psw-factory-parcel small { font-size: 13px; font-weight: 700; }
+.psw-factory-parcel:has(.pp-picture-fallback) small { display: none; }
 .psw-factory-parcel:not(:has(img)) { grid-template-columns: 1fr; text-align: center; }
 .psw-factory-parcel.is-sorted { animation: psw-deliver .65s ease-in-out forwards; }
 .psw-chute-bank { grid-row: 2; z-index: 2; width: min(760px, 78%); display: flex; justify-content: space-between; align-items: end; gap: 40px; }
@@ -208,3 +217,53 @@
   .psw-hop-choice-group > p { display: none; }
   .psw-repair-rack { border-width: 2px; padding: 3px 8px 7px; }
 }
+
+/* Keep the parcel aligned to its delivery anchor while magnifying the clue. */
+.psw-factory-parcel:not(.is-sorted):has(img) { grid-template-columns: var(--picture-side) auto; --picture-side: clamp(78px, 14vh, 135px); }
+.psw-factory-parcel:not(.is-sorted) .pp-word-picture {
+  width: var(--picture-side); height: var(--picture-side); background: white; border-radius: 8px;
+}
+.psw-factory-parcel.is-rejected .pp-word-picture { outline: 3px solid var(--psw-blue); transform: scale(1.12); }
+@media (max-height: 540px) {
+  .psw-factory-parcel:not(.is-sorted) { --picture-side: clamp(46px, 15vh, 65px); }
+}
+
+.psw-show-sentence { min-width: 56px; min-height: 56px; border: 2px solid #3454c8; color: #173f96; background: white; border-radius: 15px; font: inherit; font-weight: 700; }
+.psw-sentence-model:has(.psw-show-sentence) { display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+/* A phone in landscape should open a retry on the sentence AND the word
+   controls, so the learner can recover without searching below the panel. */
+@media(max-height:400px) and (min-width:500px) {
+  .psw-hop:has(.psw-learning-world) {grid-template-rows:minmax(0,1fr) auto}
+  .psw-hop:has(.psw-learning-world) .psw-hud {display:none}
+  .psw-hop .psw-learning-clearing {padding:4px 6px}
+  .psw-hop .psw-learning-world .learning-teaching-card {
+    display:grid;grid-template-columns:minmax(0,1fr) 60px;column-gap:8px;
+    align-items:center;row-gap:2px;margin:0 auto;padding:5px 8px;
+  }
+  .psw-hop .psw-learning-world .learning-teaching-kicker.is-first-turn {display:none}
+  .psw-hop .psw-learning-world .learning-teaching-card > * {grid-column:1/-1}
+  .psw-hop .psw-learning-world .learning-teaching-card > h2,
+  .psw-hop .psw-learning-world .learning-teaching-card > .learning-practice-stimulus {grid-column:1;margin:0}
+  .psw-hop .psw-learning-world .learning-teaching-card > .learning-teaching-replay {grid-column:2;grid-row:1/3;width:56px;height:56px;padding:0;font-size:12px}
+  .psw-hop .psw-learning-world .learning-teaching-card p {padding:3px;margin:0;line-height:1.15}
+  .psw-hop .psw-learning-world .learning-guided-parts {display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .psw-hop .psw-learning-world .learning-guided-parts .learning-guided-action {width:auto;padding:4px 8px;margin:0}
+}
+
+.psw-hop .psw-learning-world[data-muted="true"] .learning-teaching-replay {display:none}
+@media(max-width:400px) and (max-height:650px) {
+  .psw-hop:has(.psw-learning-world) .psw-hud {display:none}
+  .psw-hop .psw-learning-clearing {padding:4px}
+  .psw-hop .psw-learning-world[data-muted="true"] .learning-teaching-card h2 {padding:0;min-height:0}
+}
+
+.psw-phrase { text-decoration: underline solid #2c58ac .12em; text-underline-offset: .16em; }
+.psw-phrase + .psw-phrase { text-decoration-color: #405f9f; text-decoration-style: double; }
+.psw-repair-gap.is-filled, .psw-example mark {
+  color: var(--psw-ink);
+  background: #fff1a4;
+  box-shadow: 0 0 0 3px #dca636;
+}
+.psw-example { text-align: center; background: var(--psw-paper); font-size: clamp(20px, 2.4vw, 30px); line-height: 1.5; font-weight: 750; }
+.psw-example mark { margin-inline: 4px; border-radius: 6px; }

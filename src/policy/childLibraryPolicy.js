@@ -30,11 +30,15 @@ export const BOOK_COLLECTIONS = Object.freeze([
   Object.freeze({ id: "aiden-and-betty", label: "Aiden & Betty" }),
   Object.freeze({ id: "willow-street-readers", label: "Willow Street Readers" }),
   Object.freeze({ id: "moonwood-tales", label: "Moonwood Tales" }),
+  Object.freeze({ id: "look-closely", label: "Look Closely" }),
+  Object.freeze({ id: "bell-quay", label: "Bell Quay" }),
+  Object.freeze({ id: "daisybank-garden", label: "Daisybank Garden" }),
   Object.freeze({ id: "science-and-facts", label: "Science & Facts" }),
   Object.freeze({ id: "other-stories", label: "Other Stories" })
 ]);
 
 export function bookCollectionId(book = {}) {
+  if (book.collectionId && BOOK_COLLECTIONS.some(row => row.id === book.collectionId)) return book.collectionId;
   const id = String(book?.id || "").toLowerCase();
   const title = String(book?.title || "").toLowerCase();
   if (id.startsWith("small-steps-")) return "small-steps";

@@ -4,7 +4,12 @@ import { passageById } from './passages.js';
 import { passagePicture } from './pictures.js';
 import { WORKSHEET_PRINT_FONT } from '../../utils/worksheets/worksheetPrintFont.js';
 export const esc = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const printQuestions=p=>p.questions.map(q=>({...q,options:shuffleAnswerPositions(q.options,`comprehension-print-v1:${q.id}`)}));
+// Keep existing paper copies, teacher keys and projected questions in sync.
+export function worksheetQuestion(question){
+ const options=shuffleAnswerPositions(question.options,`comprehension-print-v1:${question.id}`);
+ return {...question,options,answerLabel:`${'ABCD'[options.indexOf(question.answer)]}. ${question.answer}`};
+}
+const printQuestions=p=>p.questions.map(worksheetQuestion);
 const name = p => p.character[0].toUpperCase()+p.character.slice(1);
 const lines = (count=2) => `<div class="writing-lines" role="img" aria-label="${count} handwriting lines">${'<div></div>'.repeat(count)}</div>`;
 const task = (p,kind,body,answer='',variant='') => `<div class="task" data-task-kind="${kind}" data-task-id="${p.id}-${variant?`${variant}-`:''}${kind}"${answer?` data-answer="${esc(answer)}"`:''}>${body}</div>`;
@@ -46,7 +51,7 @@ export function teachingPrompts(p) {
   after: `Take turns. One partner shows what changed. The other uses the story to explain it. ${p.draw}`,
  };
 }
-function teacherGuide(p){p={...p,questions:printQuestions(p)};const t=teachingPrompts(p);return `<p><strong>${p.wordCount} words · ${esc(p.readingMode)}</strong></p><p>Prerequisites: ${p.prerequisites.map(esc).join('; ')}.</p><p>Target words: ${p.targetWords.map(esc).join(', ')}.</p><p><strong>Before:</strong> ${esc(t.before)}</p><p><strong>During:</strong> ${esc(t.during)}</p><p>Answer letters match the printed choice sheets. Check the answer words on screen.</p><section class="teacher-answers">${p.questions.map((q,i)=>`<div class="teacher-answer" data-question-id="${q.id}"><p><strong>${i+1}. ${esc(q.prompt)}</strong></p><p>Answer: ${'ABCD'[q.options.indexOf(q.answer)]}. ${esc(q.answer)}.</p><p>Evidence: ${q.evidence.map(esc).join(' ')}</p></div>`).join('')}</section><p><strong>After:</strong> ${esc(t.after)}</p><p>Drawing/retelling: varied responses. Look for the named objects and events in the story. Rereading ticks record practice, not measured fluency. Teacher-read or Leda narration is supported comprehension, not evidence of independent decoding.</p>`;}
+function teacherGuide(p){p={...p,questions:printQuestions(p)};const t=teachingPrompts(p);return `<p><strong>${p.wordCount} words · ${esc(p.readingMode)}</strong></p><p>Prerequisites: ${p.prerequisites.map(esc).join('; ')}.</p><p>Target words: ${p.targetWords.map(esc).join(', ')}.</p><p><strong>Before:</strong> ${esc(t.before)}</p><p><strong>During:</strong> ${esc(t.during)}</p><p>Letters match the choice sheet and Whole group. In other modes, check the words.</p><section class="teacher-answers">${p.questions.map((q,i)=>`<div class="teacher-answer" data-question-id="${q.id}"><p><strong>${i+1}. ${esc(q.prompt)}</strong></p><p>Answer: ${esc(q.answerLabel)}.</p><p>Evidence: ${q.evidence.map(esc).join(' ')}</p></div>`).join('')}</section><p><strong>After:</strong> ${esc(t.after)}</p><p>Drawing/retelling: varied responses. Look for the named objects and events in the story. Rereading ticks record practice, not measured fluency. Teacher-read or Leda narration is supported comprehension, not evidence of independent decoding.</p>`;}
 export const COMPREHENSION_PRINT_CSS=`
 @font-face{font-family:"Worksheet Andika";src:url(data:font/woff2;base64,${WORKSHEET_PRINT_FONT}) format('woff2');font-style:normal;font-weight:400;font-display:block}
 @page{size:A4 portrait;margin:13mm}

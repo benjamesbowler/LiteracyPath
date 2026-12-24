@@ -51,3 +51,15 @@ test('cancelled net intent stops at the current physical rim without a catch or 
   assert.ok(state.net.x > current.x);
   assert.equal(releaseSoundSafariNetInput({ net: { x: NaN, y: 10 } }), false);
 });
+
+test('Safari lets the net move during the handoff while every new perch stays still', () => {
+  const state = fixture(), points = () => state.critters.map(({ x, y }) => [x, y]), start = points();
+  state.perchT = .38;
+  const tick = () => advanceSoundSafariWorld(state, 1 / 60, { height: 600 });
+  for (let frame = 0; frame < 23; frame++) tick();
+  assert.deepEqual(points(), start);
+  assert.ok(state.net.x > 500);
+  assert.equal(state.time, 0);
+  tick();
+  assert.notDeepEqual(points(), start);
+});

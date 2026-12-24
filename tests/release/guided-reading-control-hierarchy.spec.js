@@ -95,9 +95,9 @@ test("teacher discussion support is collapsed, book-specific, and navigates to i
 
   await discussion.getByText("Discuss this book", { exact: true }).click();
   await expect(discussion).toContainText("How can one honeybee visit help both its hive and a garden plant?");
-  await expect(discussion).toContainText("Dusty grains cling to the bee's fuzzy body or legs");
-  await discussion.getByRole("button", { name: "Look again at page 5" }).click();
-  await expect(reader.getByRole("status", { name: "Reading progress" })).toHaveText(/Page 5 of \d+/);
+  await expect(discussion).toContainText("A yellow clump stands out on the bee’s back leg beside the purple flowers.");
+  await discussion.getByRole("button", { name: "Look again at page 3" }).click();
+  await expect(reader.getByRole("status", { name: "Reading progress" })).toHaveText(/Page 3 of 9/);
 });
 
 test("student Guided Reading does not mount or serialize private discussion text", async ({ page }) => {
@@ -107,7 +107,7 @@ test("student Guided Reading does not mount or serialize private discussion text
   await expect(page.locator("body")).not.toContainText(
     "How can one honeybee visit help both its hive and a garden plant?"
   );
-  await expect(page.locator("body")).not.toContainText("Dusty grains cling to the bee's fuzzy body or legs");
+  await expect(page.locator("body")).not.toContainText("A yellow clump stands out on the bee’s back leg beside the purple flowers.");
 });
 
 test("child Guided Reading exposes meaningful art, one primary, and 56px targets at supported sizes", async ({ page }) => {
@@ -129,7 +129,7 @@ test("child Guided Reading exposes meaningful art, one primary, and 56px targets
     const pageImage = reader.locator(".guided-page-image");
     await expect(pageImage).toHaveAttribute(
       "alt",
-      "Illustration for page 1 of Big and Little, matching the reading text: Big dog. Little bug."
+      "A tiny ladybug sits on a leaf near the dog's front paw."
     );
     await expect(reader.getByRole("button", { name: "Hear this page", exact: true }))
       .toHaveClass(/lp-button-secondary/);

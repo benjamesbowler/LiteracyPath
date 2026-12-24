@@ -1,3 +1,5 @@
+import {courseFor,tripStamp,tripProgress} from './campaignTrips.js';
+import { isSongNote } from './campaignSong.js';
 import { prepareCampaignLearningRecovery } from "./campaignLearningResponse.js";
 import { CAMPAIGN_VERSION, CAMPAIGN_STAGES, CAMPAIGN_MISSIONS, getCampaignMission } from '../v3/content/campaign.js';
 import { buildCampaignMission, createCampaignBeatState, resolveCampaignAction } from '../v3/engine/campaignChallenges.js';
@@ -5,7 +7,7 @@ import { beginCampaignMission, restartCampaignMission, updateCampaignCheckpoint,
 import { recordTaught } from '../v3/engine/progress.js';
 import { MECHANICS } from '../v3/engine/challenges.js';
 import { getCampaignWorldLayout } from './campaignWorldLayouts.js';
-import { CAMPAIGN_TRAIL_ID, getCampaignTrail } from './campaignWorldTrails.js';
+import { CAMPAIGN_TRAIL_ID, getCampaignTrail, campaignTrailProgress } from './campaignWorldTrails.js';
 
 export const ROUND_CAMPAIGN = Object.freeze({ version: CAMPAIGN_VERSION, stages: CAMPAIGN_STAGES, missions: CAMPAIGN_MISSIONS });
 export function currentCampaignCheckpoint(progress) {
@@ -27,10 +29,17 @@ export function enterCampaignStage(progress, stageId, now) {
 export function recordRoundedDiscovery(progress, event, now) {
   if (!progress || !isCampaignStageUnlocked(progress, event?.stageId, ROUND_CAMPAIGN)) return progress;
   const layout = getCampaignWorldLayout(event.stageId);
+  const trail = getCampaignTrail(layout);
+  const ids = Object.values(progress.campaign.gameDiscoveries || {}).filter(item=>item.stageId===event.stageId).map(item=>item.id);
+  const nextMark = trail && campaignTrailProgress(trail,ids)+1;
   const authored = event.kind === CAMPAIGN_TRAIL_ID
-    ? getCampaignTrail(layout)?.id === event.id
+    ? trail && (trail.id === event.id || (nextMark < trail.checkpoints.length && event.id === trail.id+'-'+nextMark))
     : layout?.discoveries.some(item => item.id === event.id && item.kind === event.kind);
-  if (!authored) return progress;
+  if (event.kind === 'outing') {
+    const course=courseFor(CAMPAIGN_STAGES.find(item=>item.id===event.stageId));
+    const count=tripProgress(course,ids);
+    if(event.id==='hideaway' ? count<1 : count>=course.stations.length || event.id!==tripStamp(count))return progress;
+  } else if (!authored && !(event.kind === 'song' && isSongNote(event.id))) return progress;
   const id = `${event.stageId}:${event.id}`;
   if (progress.campaign.gameDiscoveries?.[id]) return progress;
   return { ...progress, updatedAt: now, campaign: { ...progress.campaign, gameDiscoveries: {

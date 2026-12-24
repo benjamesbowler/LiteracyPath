@@ -2,11 +2,13 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import { measureSkateTravel } from '../../src/components/learn/games/games/spellSkatePark.js';
 import { grammarGrindLadder } from '../../src/utils/grammarGrindLevels.js';
+// Run the real WebGL backend on macOS, as in the Sound Seekers suites.
+if (process.platform === 'darwin') test.use({ channel: 'chromium' });
 test.use({
   screenshot: 'only-on-failure',
   trace: 'off'
 });
-const out = '.artifacts/spell-skate-upgrade';
+const out = process.env.LP_SKATE_TEST_OUTPUT || '.artifacts/spell-skate-upgrade';
 fs.mkdirSync(out,{recursive:true});
 const snapshot=page=>page.evaluate(()=>window.__arcadePreviewSnapshot());
 async function openGuide(page){await page.getByRole('button',{name:'Open game controls',exact:true}).click();await page.getByRole('button',{name:'Open Spell & Skate mission guide',exact:true}).click();}
@@ -39,6 +41,7 @@ async function open(page, difficulty = 'easy', sound = false) {
   });
   await page.waitForFunction(()=>window.__arcadePreviewSnapshot?.()?.assetsLoading===false,null,{timeout:45000});
   await page.waitForFunction(()=>{const state=window.__arcadePreviewSnapshot?.();return state&&!state.graphicsLoading&&state.phase==='playing';},null,{timeout:45000,polling:250});
+  await expect(world.locator('.gg-game-hud')).toHaveAttribute('data-presented', 'true', {timeout: 20000});
   return world;
 }
 async function skate(page, value, kind = 'part') {
@@ -46,7 +49,13 @@ async function skate(page, value, kind = 'part') {
   await expect(button).toBeVisible();
   // Projected labels follow their physical destination, so dispatch a real pointer
   // at their current centre without waiting for the moving label to become still.
-  const box = await button.boundingBox();
+  // A renderer transition can briefly hide the projected button after its
+  // first visible frame. Only send one real pointer action at a live centre.
+  let box;
+  await expect.poll(async () => {
+    box = await button.boundingBox();
+    return Boolean(box && box.width && box.height);
+  }, {timeout: 15000}).toBe(true);
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await expect(page.locator('[data-skater-asset]')).toHaveAttribute('data-skate-destination',value);
 }
@@ -184,7 +193,11 @@ test('wrong spelling contact penalises once, preserves work and guide pauses tra
   await expect(world).toHaveAttribute('data-spelling-step', '1', {
     timeout: 25000
   });
-  const wrong = await page.locator('[data-skate-choice=part]').evaluateAll(ns => ns.find(n => n.dataset.value !== 'a').dataset.value);
+  const flags = page.locator('[data-skate-choice=part]');
+  expect(await flags.evaluateAll(nodes => nodes.every(node => node.textContent.trim() === node.dataset.value))).toBe(true);
+  const lit = (await snapshot(page)).surfaces.rails.map(rail => rail.charge);
+  expect(lit.some(charge => charge > 0)).toBe(true);
+  const wrong = await flags.evaluateAll(ns => ns.find(n => n.dataset.value !== 'a').dataset.value);
   await skate(page, wrong);
   await expect(world).toHaveAttribute('data-language-mistakes', '1', {
     timeout: 25000
@@ -192,6 +205,7 @@ test('wrong spelling contact penalises once, preserves work and guide pauses tra
   await page.waitForTimeout(1700);
   await expect(world).toHaveAttribute('data-language-mistakes', '1');
   await expect(world).toHaveAttribute('data-spelling-step', '1');
+  expect((await snapshot(page)).surfaces.rails.map(rail => rail.charge)).toEqual(lit);
   await skate(page, 'a');
   await page.waitForTimeout(300);
   await openGuide(page);
@@ -272,6 +286,20 @@ async function poseFixture(page, x, z, yaw = Math.PI) {
     await route.fulfill({response,body:patched});
   });
 }
+test('holding a second steering key keeps moving until release or focus loss', async ({page}) => {
+  await open(page);
+  const flag = page.locator('[data-skate-choice=part]').first();
+  await flag.focus();
+  await page.keyboard.down('ArrowUp');
+  await page.keyboard.down('w');
+  await page.keyboard.up('ArrowUp');
+  await expect.poll(async () => (await snapshot(page)).heldActions).toEqual(['push']);
+  await expect.poll(async () => (await snapshot(page)).speed, {timeout: 10000}).toBeGreaterThan(5);
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  expect((await snapshot(page)).heldActions).toEqual([]);
+  await page.keyboard.up('w');
+});
+
 test('native steering rides the authored bowl entrance and remains on its solid surface', async ({
   page
 }) => {
@@ -279,7 +307,12 @@ test('native steering rides the authored bowl entrance and remains on its solid 
   await poseFixture(page, -51, -3);
   const world = await open(page);
   await page.keyboard.down('ArrowUp');
-  await expect.poll(async()=>Number(await world.getAttribute('data-skater-height')),{timeout:10000}).toBeGreaterThan(2);
+  // The skater crosses the lip between slow polling intervals. Check height
+  // and contact on the same rendered frame, before the descent into the bowl.
+  await page.waitForFunction(() => {
+    const skater = document.querySelector('[data-skater-asset]');
+    return Number(skater?.dataset.skaterHeight) > 2 && skater.dataset.skaterGrounded === 'true';
+  }, null, { polling: 'raf', timeout: 10000 });
   await page.keyboard.up('ArrowUp');
   await expect(world).toHaveAttribute('data-skater-grounded', 'true');
   await page.screenshot({
@@ -492,4 +525,27 @@ test('recorded word response and two wrong intents survive the held-zero checkpo
  await page.reload();await page.getByRole('button',{name:'Continue',exact:true}).click();await expect(world).toHaveAttribute('data-skater-asset','ready',{timeout:45000});await page.waitForFunction(()=>window.__arcadePreviewSnapshot?.()?.assetsLoading===false);
  const restored=await snapshot(page);expect(restored.evidence).toEqual(saved.evidence);expect(restored.mistakes).toBe(2);expect(restored.levelIndex).toBe(0);expect(restored.lineStep).toBe(0);expect(restored.supportReasons).toContain('resumed-word-cue');expect(await page.locator('[data-skate-choice=part]').allTextContents()).toEqual(labels);
  await skate(page,target.segments[0]);await expect(world).toHaveAttribute('data-spelling-step','1',{timeout:25000});expect((await snapshot(page)).mistakes).toBe(2);
+});
+
+test('the first active Spell & Skate frame and rotated park keep the skater inside the visible canvas',async ({page},info)=>{
+  await page.setViewportSize({width:1024,height:768});
+  const world=await open(page);
+  await expect(page.locator('.gg-game-hud')).toHaveAttribute('data-presented','true');
+  for (const [width,height] of [[1024,768],[568,320],[320,568]]) {
+    await page.setViewportSize({width,height});
+    await expect.poll(()=>world.evaluate(node=>{
+      const canvas=node.querySelector('canvas');
+      return [canvas.clientWidth,canvas.clientHeight];
+    })).toEqual([width,height]);
+    await expect.poll(async()=>{
+      const state=await snapshot(page),{matrix,projection}=state.camera;
+      const point = [state.position.x,state.height+2,state.position.z];
+      const vector = [0,4,8].map(k=>point.reduce((total,value,index)=>total+(value-matrix[12+index])*matrix[k+index],0));
+      const x=(1-projection[0]*vector[0]/vector[2])*width/2;
+      const y=(1+projection[5]*vector[1]/vector[2])*height/2;
+      return vector[2]<0 && x>0 && x<width && y>0 && y<height &&
+        await page.evaluate(([x,y])=>document.elementFromPoint(x,y)?.tagName==='CANVAS',[x,y]);
+    }).toBe(true);
+    await page.screenshot({path:info.outputPath(`rider-${width}x${height}.png`)});
+  }
 });

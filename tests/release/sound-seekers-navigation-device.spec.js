@@ -3,16 +3,23 @@ import { STUDENT_DEVICE_PROFILES } from '../../src/policy/studentDeviceMatrix.js
 import { createCampaignPreviewProgress } from '../../src/features/soundSeekers/preview/campaignPreview.js';
 import { campaignStorageKey } from '../../src/features/soundSeekers/v3/campaignStorage.js';
 
+// Use the same WebGL-capable Mac browser as the world and diorama suites.
+if (process.platform === 'darwin') test.use({ channel: 'chromium' });
+
 test.use({ hasTouch: true });
 
 const profiles = STUDENT_DEVICE_PROFILES.filter(profile => ['small-phone-portrait', 'small-phone-landscape', 'tablet-portrait'].includes(profile.id));
 const GAME = '[data-sound-seekers-game="rounded-campaign"]';
 const CANVAS = '.rc-landscape canvas';
 
-async function walkToSeed(page) {
+async function walkToSeed(page, holdTravel = false) {
   await page.getByRole('button', { name: 'Places', exact: true }).click();
   await page.getByText('Explore objects', { exact: true }).click();
+  // Stop belongs to travel only. Hold the short route in progress during
+  // geometry checks, including when the browser renders the 3D world in software.
+  if (holdTravel) await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 300));
   await page.locator('.rc-discovery-list button').filter({ hasText: 'Find the oak seed' }).click();
+  if (holdTravel) await page.clock.runFor(100);
   await expect(page.locator(CANVAS)).toHaveAttribute('data-navigation-target', 'carry');
   await expect(page.locator('.rc-route-status')).toBeVisible();
 }
@@ -71,13 +78,15 @@ async function checkNavigationGeometry(page, profile, state, includeObjectiveCon
 for (const profile of profiles) test(`navigation travel and arrival preserve controls on ${profile.id}`, async ({ page }, info) => {
   test.setTimeout(180000);
   await page.setViewportSize({ width: profile.width, height: profile.height });
+  await page.clock.install();
   await page.goto(`/preview/rounded-campaign.html?stage=meadow-01&scope=navigation-${profile.id}&simple=1`);
   await page.getByRole('button', { name: 'Start exploring', exact: true }).click();
   await expect(page.locator(GAME)).toHaveAttribute('data-scene-ready', 'true');
-  await walkToSeed(page);
+  await walkToSeed(page, true);
   const { stop } = await checkNavigationGeometry(page, profile, `${profile.id} travel`);
   expect(stop, 'an active journey offers the stop control').toBeTruthy();
   await page.touchscreen.tap(stop.x + stop.width / 2, stop.y + stop.height / 2);
+  await page.clock.resume();
   await expect(page.locator(CANVAS)).toHaveAttribute('data-navigation', '');
   await expect(page.locator(CANVAS)).toHaveAttribute('data-route-breadcrumbs', '0');
   await expect(page.locator('.rc-route-status')).toHaveCount(0);
@@ -95,10 +104,11 @@ test('missing object artwork keeps the small landscape destination and stop cont
   const profile = profiles.find(candidate => candidate.id === 'small-phone-landscape');
   await page.setViewportSize({ width: profile.width, height: profile.height });
   await page.route(url => /^\/images\/sound-seekers\/questions\/seed-[^/]+\.webp$/.test(url.pathname), route => route.abort());
+  await page.clock.install();
   await page.goto('/preview/rounded-campaign.html?stage=meadow-01&scope=navigation-missing-art&simple=1');
   await page.getByRole('button', { name: 'Start exploring', exact: true }).click();
   await expect(page.locator(GAME)).toHaveAttribute('data-scene-ready', 'true');
-  await walkToSeed(page);
+  await walkToSeed(page, true);
   await expect(page.locator('.rc-route-status > img')).toHaveJSProperty('naturalWidth', 0);
   await expect(page.locator('.rc-route-status > img')).toHaveCSS('visibility', 'hidden');
   const destination = await page.locator('.rc-route-status > span').boundingBox();
@@ -106,13 +116,15 @@ test('missing object artwork keeps the small landscape destination and stop cont
   const { stop } = await checkNavigationGeometry(page, profile, 'missing artwork travel');
   expect(stop, 'navigation remains cancelable without destination artwork').toBeTruthy();
   await page.touchscreen.tap(stop.x + stop.width / 2, stop.y + stop.height / 2);
+  await page.clock.resume();
   await expect(page.locator(CANVAS)).toHaveAttribute('data-navigation', '');
   await expect(page.locator(CANVAS)).toHaveAttribute('data-route-breadcrumbs', '0');
   await expect(page.locator('.rc-route-status')).toHaveCount(0);
-  await walkToSeed(page);
+  await walkToSeed(page, true);
   await expect(page.locator('.rc-route-status > img')).toHaveCSS('visibility', 'hidden');
   await page.screenshot({ path: info.outputPath('missing-object-art-travel.png') });
   await page.getByRole('button', { name: 'Walk to Muddy', exact: true }).click();
+  await page.clock.resume();
   await expect(page.locator('.rc-route-status > img')).toHaveAttribute('src', /\/muddy\.webp(?:\?|$)/);
   await expect.poll(() => page.locator('.rc-route-status > img').evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator('.rc-route-status > img')).toHaveCSS('visibility', 'visible');
@@ -130,7 +142,7 @@ test('a repaired place keeps its extra adventure and next-place actions clear of
   await page.addInitScript(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), { key: campaignStorageKey(scope), value: progress });
   await page.setViewportSize({ width: profile.width, height: profile.height });
   await page.goto('/preview/rounded-campaign.html?stage=meadow-01&scope=navigation-repaired-place&resume=1&simple=1');
-  await page.getByRole('button', { name: 'Start exploring', exact: true }).click();
+  await page.getByRole('button', { name: 'Back to Hollow Tree', exact: true }).click();
   await expect(page.locator(GAME)).toHaveAttribute('data-scene-ready', 'true');
   await walkToSeed(page);
   await expect(page.locator('.rc-objective').getByRole('button', { name: /^Walk to / })).toBeVisible();
@@ -153,7 +165,7 @@ test('long repaired-place text and its actions stay reachable without covering n
   await page.addInitScript(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), { key: campaignStorageKey(scope), value: progress });
   await page.setViewportSize({ width: profile.width, height: profile.height });
   await page.goto('/preview/rounded-campaign.html?stage=moonwood-28&scope=navigation-long-repaired-place&resume=1&simple=1');
-  await page.getByRole('button', { name: 'Start exploring', exact: true }).click();
+  await page.getByRole('button', { name: 'Back to Sleeping Observatory', exact: true }).click();
   await expect(page.locator(GAME)).toHaveAttribute('data-scene-ready', 'true');
   await page.getByRole('button', { name: 'Places', exact: true }).click();
   await page.getByText('Explore objects', { exact: true }).click();

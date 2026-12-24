@@ -1,5 +1,35 @@
 # Adaptive Literacy Test: actual task demand
 
+## V18 follow-up
+
+V18 retains the V17 pacing and adds a stop before a fourth consecutive
+independent miss on one operation at the same step above the floor.
+The report keeps the actual observations and describes teacher follow-up.
+It awards no lower-step success, placement or mastery. The writing edits
+test the boundary from the other side by locating the first word of the
+second thought. The child must keep any dependent clause with its main clause.
+
+Within vocabulary band 2, the V17 and V18 selectors prefer a level 1
+comparison or picture sort before a three-pair reading match until the
+learner independently relates word meanings correctly. The offline pool
+retains a starter comparison where available. This preference breaks ties
+within the requested band and leaves the anchor and stop rules unchanged.
+
+## Area returns in V17
+
+The V16 estimate still guides the whole sitting. Two independent misses
+in the same area cap the next task there at the last anchor where reachable.
+Two successes set a preferred minimum. A later return to a difficult area
+can require an easier intervening task. The router works back from upcoming
+slots on the current schedule, preserving the two-point movement limit.
+The first task in a pair must be able to lead into the next area on its
+own because a stop decision can remove the second task. At the five-letter
+limit, evaluate the demand for Print before applying the cross-area movement
+limit. A harder neighbouring task alone cannot unlock navigation.
+A new independent answer can change this plan. Help, familiar tasks and
+skips never count toward a streak. The estimate and transition tasks do
+not assign a level to any other area. Reports still need direct evidence.
+
 ## Pace across the sitting — V16
 
 The test starts at Starter and uses the eight-area schedule below, with paired

@@ -1,3 +1,4 @@
+import { publishedAssessmentAudioPath } from "./literacyMockAudioDelivery.js";
 import {
   LEDA_PRODUCTION_AUDIO_BY_ROLE,
   LEDA_PRODUCTION_AUDIO_ROLES
@@ -49,6 +50,12 @@ export function getLedaWordAudioPath(text = "") {
   const override = CHILD_WORD_AUDIO_OVERRIDES[normalizeLedaAudioText(text)];
   if (override) return override;
   return getLedaProductionAudioPath(text, ["supplemental", "isolated_word", "letter_name"]);
+}
+
+// Reconstruct a published question with its original cue identity. Playback
+// resolves that path to the current recording without changing the question.
+export function getPublishedAssessmentWordPath(text = "") {
+  return publishedAssessmentAudioPath(getLedaWordAudioPath(text));
 }
 
 export function getLedaInstructionAudioPath(text = "") {

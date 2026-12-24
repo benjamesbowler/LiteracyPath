@@ -41,5 +41,33 @@ export function readPractice(storage,scope,p) {
  const fresh=initialPractice(p);savePractice(storage,scope,p,fresh);return fresh;
 }
 export function savePractice(storage,scope,p,state) {
- try{if(!scope||!valid(p,state)||!storage)return false;storage.setItem(key(scope,p),JSON.stringify(state));return true;}catch{return false;}
+ try{if(!scope||!valid(p,state)||!storage)return false;storage.setItem(key(scope,p),JSON.stringify(state));
+  try { rememberReading(storage,scope,p,state); } catch { /* Responses were saved even if this device lacks room for the visit count. */ }
+  return true;}catch{return false;}
+}
+
+// A shared story gets a common local reading record. Preserve separate
+// choices, question IDs and run seeds for each mode and learner.
+function encounterKey(scope, p) {
+ const owner = p.sourcePassageId ? scope.replace(/:cycle-shorts(?=:teacher-preview$|$)/, '') : scope;
+ return 'lp-reading-encounter:v1:' + encodeURIComponent(owner) + ':' + (p.sourcePassageId || p.id);
+}
+function encounter(storage, scope, p) {
+ const value = JSON.parse(storage.getItem(encounterKey(scope,p)) || 'null');
+ return value?.text === p.text && Number.isSafeInteger(value.visits) && value.visits > 0 ? value : null;
+}
+export function priorReadingCount(storage, scope, p, state) {
+ try {
+  if (!scope || !storage || !p.text) return 0;
+  const record = encounter(storage,scope,p);
+  if (!record) return 0;
+  // Resuming an unfinished run is still the same visit.
+  return record.visits - Number(record.seed === state.runSeed && !state.completed);
+ } catch { return 0; }
+}
+function rememberReading(storage,scope,p,state) {
+ if (!p.text || !(state.reads.some(Boolean) || Object.keys(state.responses).length)) return;
+ const last = encounter(storage,scope,p);
+ if (last?.seed === state.runSeed) return;
+ storage.setItem(encounterKey(scope,p), JSON.stringify({text:p.text,seed:state.runSeed,visits:(last?.visits || 0)+1}));
 }

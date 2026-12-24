@@ -1,0 +1,42 @@
+{
+  "bookId": "next-steps-18",
+  "reviewedAt": "2026-12-12",
+  "reviewer": "Codex reading reviewer independent of the replacement artist. Full-size source inspection for pages 1 and 2 and ordered comparison of the installed cover and all six pages.",
+  "review": "The open box is empty at first. We see only a thin red edge under the lid on page 2, before Dad points at it. The fin appears on page 4, and the whole fish on page 5. The last switch into the cap works because the same blue cap stays within reach on the table.",
+  "assets": [
+    {
+      "path": "/guided-reading/next-steps/book-18/cover.webp",
+      "imageSha256": "f3af6c5e5bb72e63d5a1f1c3c493bf7d32eddf71a98cc3c3bcf4744ba5d79932"
+    },
+    {
+      "path": "/guided-reading/next-steps/book-18/page-01.webp",
+      "imageSha256": "eaf96714673aeddf77efbe3b1661ecde526bd77daca422d8054e48b8348c562b",
+      "sourceImageGenOutput": "exec-9094f29a-a0bf-4929-b07f-733c6a907757.png",
+      "sourceSha256": "47a5e7a326372d8ca17c9dd6c69639a3039d427f753eaa6b368d49da67ac6b52",
+      "notes": "Sam holds the loose lid over an empty cream box. Dad watches from the other side of the table. No fish is visible."
+    },
+    {
+      "path": "/guided-reading/next-steps/book-18/page-02.webp",
+      "imageSha256": "a4820ed047b8e291619d58b8e4f416cf2373691005e72bb59b4bf12566ea6f6b",
+      "sourceImageGenOutput": "exec-77bec005-d059-46e2-b8a0-4b457681e06b.png",
+      "sourceSha256": "b1e9811e37008a5b14ceca80c876d64cdef4b0ff033b335010a504060e721dd7",
+      "notes": "Sam lowers the lid with both hands. Just a strip of red shows at the right. The pointed fin is still hidden."
+    },
+    {
+      "path": "/guided-reading/next-steps/book-18/page-03.webp",
+      "imageSha256": "6901c8808a8c2e703a61f4e31cb023c6171ecf8159cee35b1cf74884e92b183d"
+    },
+    {
+      "path": "/guided-reading/next-steps/book-18/page-04.webp",
+      "imageSha256": "789ffaf99c8eb9bc03f879b3136ab55c2207785897d265ae04e7911bd7101641"
+    },
+    {
+      "path": "/guided-reading/next-steps/book-18/page-05.webp",
+      "imageSha256": "a095edd4a18050817d04c4c1dfbeee21fa34fee2a46a52a50a4fe66915ca82c8"
+    },
+    {
+      "path": "/guided-reading/next-steps/book-18/page-06.webp",
+      "imageSha256": "bf310a1c0bc22baf374dc192bf69d132f448bce66021fe4b99775a9003e91f8f"
+    }
+  ]
+}

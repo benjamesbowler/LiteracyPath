@@ -19,7 +19,22 @@ export function storyQuestEndingIds(progress = {}) {
   ].filter(id => typeof id === "string" && id.length > 0))];
 }
 
-export function storyQuestReplayFork(route, endingPageIds, exploredPageIds, pages) {
+// Tags may describe a concept, prop or sound. Only count target words a
+// child actually encountered in the story, never a choice or an unseen route.
+export function storyQuestPrintedTargets(quest, visitedPageIds, previousWords = []) {
+  const targets = new Set((quest?.targetWords || []).map(word => word.toLowerCase()));
+  const found = new Set(previousWords.map(word => String(word).trim().toLowerCase()).filter(word => targets.has(word)));
+  for (const page of quest?.pages || []) {
+    if (!visitedPageIds.has(page.id)) continue;
+    const words = (page.text || []).join(" ").toLowerCase().match(/[a-z]+(?:['’][a-z]+)*/g) || [];
+    for (const word of words) {
+      if (targets.has(word)) found.add(word);
+    }
+  }
+  return [...found];
+}
+
+export function storyQuestReplayOption(route, endingPageIds, exploredPageIds, pages) {
   const found = new Set(endingPageIds);
   const explored = new Set([...exploredPageIds, ...route]);
 
@@ -38,13 +53,18 @@ export function storyQuestReplayFork(route, endingPageIds, exploredPageIds, page
 
     for (let index = route.length - 2; index >= 0; index -= 1) {
       const choices = pages.get(route[index])?.choices || [];
-      if (choices.some(choice => choice.nextPageId !== route[index + 1] && leadsTo(choice.nextPageId))) return index;
+      const alternative = choices.find(choice => choice.nextPageId !== route[index + 1] && leadsTo(choice.nextPageId));
+      if (alternative) return { index, label: alternative.label };
     }
-    return -1;
+    return null;
   }
 
   const endingFork = nearestFork(page => isStoryQuestEnding(page) && !found.has(page.id));
-  return endingFork >= 0 ? endingFork : nearestFork(page => !explored.has(page.id));
+  return endingFork || nearestFork(page => !explored.has(page.id));
+}
+
+export function storyQuestReplayFork(route, endingPageIds, exploredPageIds, pages) {
+  return storyQuestReplayOption(route, endingPageIds, exploredPageIds, pages)?.index ?? -1;
 }
 
 // The server unions progress arrays and ORs booleans. Keep the ordered route,

@@ -2,33 +2,31 @@
   "bookId": "world-discovery-a-06",
   "slot": "page-07",
   "tool": "built-in image_gen",
-  "generatedAt": "2026-11-07T04:25:22.167Z",
-  "source": "/Users/benjaminbowler/.codex/generated_images/01a1b3f2-8a37-7903-ae68-4d9a4d952c0b/exec-18897dc5-f76d-42cd-b578-410ccd27c876.png",
-  "sourceSha256": "6d66988097508db70f0078fe6f41c9dc7c01b32e0ff293995ea5d6717ee3d59b",
+  "generatedAt": "2026-12-12T07:16:32.590569Z",
+  "source": "/Users/benjaminbowler/.codex/generated_images/01a267e5-3fb9-7bd1-bf13-c7a4b4ad0438/exec-22a83d64-14f0-4df7-b5ba-feeeeb68c671.png",
+  "sourceSha256": "5cc958a3ef9ead4a61cfdd587f4a1c4667718e63af6b91119bd1711bd958dd2e",
   "output": "public/guided-reading/world-discovery/a-06/page-07.webp",
-  "outputSha256": "f0293a283be2f6ef2a933827235a448aa35c4d50db6d181ddbe4e4c99604517c",
+  "outputSha256": "a13c532887214e893737b7d967a816b2ea9853c3eb10c9887b76557bd7fc430e",
   "width": 1536,
   "height": 1024,
-  "prompt": "Use case: precise-object-edit. Shrink ONLY the right-lit half-Moon to HALF its current height, about 30–35 pixels tall. Keep its exact sky position and phase, straight left edge/curved right edge. Keep the cloud entirely to its RIGHT and separate. Preserve everything else.",
+  "prompt": "Match 2 bench/camera and Moon shape, cloud now past and Moon visible in same spot.",
   "references": [
-    {
-      "path": "/Users/benjaminbowler/.codex/generated_images/01a1b3f2-8a37-7903-ae68-4d9a4d952c0b/exec-d3f8703f-e3ef-4614-9d74-247c542767dd.png",
-      "sha256": "ab2bfe03d992a72f062d164a9218fce3b8c4013aefc0ed69dc6489c0953e702b"
-    }
+    "public/guided-reading/world-discovery/a-06/page-02.webp",
+    "public/guided-reading/world-discovery/a-06/page-04.webp",
+    "public/guided-reading/world-discovery/a-06/page-05.webp",
+    "public/guided-reading/world-discovery/a-06/page-06.webp"
   ],
   "visualReview": {
     "method": "codex-direct-image-inspection",
-    "reviewedAt": "2026-11-09",
-    "sha256": "f0293a283be2f6ef2a933827235a448aa35c4d50db6d181ddbe4e4c99604517c",
-    "note": "Small right-lit half-Moon fully clear, cloud entirely right; hands lowered.",
-    "sequenceEvidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-    "limits": "Direct agent image/sequence inspection; not physical classroom observation."
+    "sha256": "a13c532887214e893737b7d967a816b2ea9853c3eb10c9887b76557bd7fc430e",
+    "note": "Zoe points at the same right-lit half Moon. The cloud has passed the Moon.",
+    "reviewedAt": "2026-12-12"
   },
   "reviewedManuscriptSource": {
     "path": "src/content/world-discovery/level-a.json",
     "bookId": "world-discovery-a-06",
     "sha256": "8f76b4fe70bff497c20945ef276fc9dc2075132e87a60f62134e4610987f4ac6",
-    "reviewedAt": "2026-11-09",
-    "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json"
+    "reviewedAt": "2026-12-12",
+    "evidence": "source-art/world-discovery/remediation/2026-12-12/complete-book-review.json"
   }
 }

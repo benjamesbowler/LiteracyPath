@@ -1,3 +1,5 @@
+.burrow-builders__audio .burrow-mill-shortcut{background:#ffda70;color:#46301d;border-color:#854b25;box-shadow:0 3px 0 #854b25}
+@media(max-width:649px),(max-height:460px){.burrow-builders__audio .burrow-mill-shortcut{display:none}}
 /* The island is the workspace. A small tool belt stays at its edges. */
 .burrow-builders{--build-ink:#18263e;--build-cream:#f7f8fa;--build-line:#929daf;--build-action:#3454c8;--build-shadow:#929daf;position:relative;width:100%;height:100%;min-height:0;overflow:hidden;background:#c3e4ff;color:var(--build-ink);font-family:var(--font-display,'Nunito',sans-serif);outline:none;touch-action:auto;user-select:none}
 .burrow-builders__play,.burrow-builders__scene,.burrow-builders__world{position:absolute;inset:0;overflow:hidden;touch-action:auto}
@@ -12,6 +14,7 @@
 .burrow-builders--creative .burrow-builders__hud{min-height:68px;width:max-content;max-width:calc(100% - 450px);padding:12px 20px;border-radius:18px}
 .burrow-builders__picture{width:74px;height:74px;flex:none;display:grid;place-items:center;border:2px solid #dfe3eb;border-radius:13px;background:#fff}
 .burrow-builders__picture img{width:100%;height:100%;object-fit:contain;border-radius:11px}
+.burrow-builders__picture:has(> span){min-width:min-content;padding-inline:4px}
 .burrow-builders__picture span{font-size:12px;text-align:center;line-height:1.3}
 .burrow-builders__cue{min-width:0;flex:1}.burrow-builders__cue strong{display:block;font-size:19px;line-height:1.2}.burrow-builders__cue small{display:block;font-size:12px;margin-top:5px;color:#5c677a}
 .burrow-builders__cue .burrow-builders__keyboard-guide{display:none}
@@ -80,7 +83,7 @@
  .burrow-builders__compass{display:none}
 }
 @media(max-height:460px) and (min-width:500px){
- .burrow-builders__hud{left:8px;top:74px;transform:none;width:calc(100% - 152px);height:61px;min-height:61px;padding:3px 6px}.burrow-builders--creative .burrow-builders__hud{width:max-content;max-width:calc(100% - 160px);min-height:56px;height:auto;padding:6px 12px}
+ .burrow-builders__hud{left:8px;top:74px;transform:none;width:calc(100% - 152px);height:61px;min-height:61px;padding:3px 6px}.burrow-builders--creative .burrow-builders__hud{width:max-content;max-width:31%;min-height:56px;height:auto;padding:6px 7px}
  .burrow-builders__picture{width:55px;height:55px}.burrow-builders__cue strong{font-size:12px}.burrow-builders__slots{margin-top:2px}.burrow-builders__slots span{height:20px;min-width:24px;font-size:15px}.burrow-builders__cue small{font-size:10px;margin-top:1px}.burrow-builders__audio button{min-width:56px;width:56px;height:56px}
  .burrow-builders__utility{top:74px;right:8px;flex-direction:row}.burrow-builders__utility button{width:56px;height:56px;font-size:10px}
  .burrow-builders__controls{left:8px;right:8px;bottom:8px}.burrow-builders__move{display:flex;gap:8px}.burrow-builders__move button,.burrow-builders__actions button{width:56px;height:56px}.burrow-builders__actions{display:flex;gap:8px}.burrow-builders__actions button{font-size:10px}
@@ -113,6 +116,12 @@
 .burrow-builders[data-build-view=true] .burrow-builders__message{display:none}
 .burrow-builders__map .burrow-builders__map-feedback{margin:0 0 8px;padding:6px 8px;background:var(--build-cream);border-radius:8px;max-width:100%}
 
+/* Wider landscape phones have the full-height title and pause strip. */
+@media(max-height:460px) and (min-width:701px) {
+ .burrow-builders__hud,.burrow-builders__utility{top:88px}
+ .burrow-builders__rack,.burrow-builders__message,.burrow-builders__hint{top:156px}
+}
+
 /* These lists scroll from a touch on their buttons. Override GamePlayer's
    touch-action for held game controls without changing any movement button. */
 .burrow-builders .burrow-builders__rack button{touch-action:pan-x}
@@ -125,4 +134,17 @@
 }
 @media(max-height:460px) and (min-width:500px) and (max-width:519px){
  .burrow-builders--creative .burrow-builders__move{display:grid;grid-template-columns:repeat(3,56px);grid-template-areas:". up ." "left down right"}
+}
+
+/* Show a full row at rest. The swipe cue belongs to the instructions,
+   outside the scrolling tray so it never takes up a grapheme's place. */
+@media (max-width:520px) and (min-height:461px) {
+  .burrow-builders__rack {max-width:256px;scroll-snap-type:x proximity}
+  .burrow-builders__rack button {scroll-snap-align:start}
+  .burrow-builders:has(.burrow-builders__rack > :nth-child(5)) .burrow-builders__cue small::after {content:" · Slide →";font-weight:700}
+}
+@media (max-height:460px) and (min-width:500px) {
+  .burrow-builders__rack {max-height:68px;scroll-snap-type:y proximity}
+  .burrow-builders__rack button {scroll-snap-align:start}
+  .burrow-builders:has(.burrow-builders__rack > :nth-child(3)) .burrow-builders__cue small::after {content:" · Slide ↓";font-weight:700}
 }

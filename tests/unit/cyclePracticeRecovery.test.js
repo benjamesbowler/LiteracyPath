@@ -187,10 +187,30 @@ test("revising long A preserves Cycle 16 checks already in progress and scopes t
   assert.equal(replacement.clock, clock);
   assert.equal(replacement.earnedCount, 7);
   assert.equal(replacement.paused, true);
-  assert.equal(cycleCheckRevision(replacement, 16), 4);
+  assert.equal(cycleCheckRevision(replacement, 16), 5);
   assert.equal(cycleCheckRevision({ ...replacement, mode: "assessment", checkRevision: 3 }, 16), 3);
-  assert.equal(cycleCheckRevision(replacement, 17), 4);
-  assert.equal(cycleCheckRevision(replacement, 22), 2);
+  assert.equal(cycleCheckRevision(replacement, 17), 5);
+  assert.equal(cycleCheckRevision(replacement, 22), 5);
   const pendingAttempt = { attemptId: "frozen-before-all" };
   assert.equal(restoreCyclePracticeSession({ ...earlierCheck, pendingAttempt }, freshSession(), revision).pendingAttempt, pendingAttempt);
+});
+
+test("an unrecognized Check sample cannot silently replace the saved question on resume", () => {
+  const sample = { version: 1, seed: "scope:assessment", keys: ["s"], words: ["sat"], mappings: ["initial:s"] };
+  const saved = { ...freshSession(), mode: "assessment", activityRevision: CYCLE_ACTIVITY_REVISION, checkRevision: 2, assessmentIndex: 4, checkSample: sample };
+  const restore = session => restoreCyclePracticeSession(session, freshSession(), CYCLE_ACTIVITY_REVISION, 3);
+  assert.deepEqual(restore(saved), saved);
+  const current = { ...saved, checkSample: { ...sample, version: 2 } };
+  assert.deepEqual(restore(current), current);
+  const fresh = { ...saved, checkSample: { ...sample, version: 3 } };
+  assert.deepEqual(restore(fresh), fresh);
+  for (const checkSample of [null, {...sample, version: 4}, {...sample, seed: ""}, {...sample, words: null}, {...sample, keys: [42]}]) {
+    const held = restore({...saved, checkSample});
+    assert.equal(held.responseRecoveryIssue, "unsupported_version");
+    assert.equal(held.assessmentIndex, 4);
+    assert.equal(held.checkSample, checkSample);
+  }
+  assert.equal(restore({...saved, checkRevision: undefined}).responseRecoveryIssue, "unsupported_version");
+  assert.equal(restore({...saved, checkRevision: 99}).responseRecoveryIssue, "unsupported_version");
+  assert.equal(restore({...saved, checkSample: undefined}).responseRecoveryIssue, undefined);
 });

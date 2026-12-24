@@ -1321,11 +1321,11 @@ test("selected student EL reports download together as separate workbooks in one
       benchmarkWindow: "MOY",
       label: "Grade 1 · Middle of year"
     },
-    now: new Date("2026-08-24T00:00:00.000Z")
+    now: new Date(2026, 7, 24, 9, 0)
   });
 
   assert.equal(result.reports.length, 2);
-  assert.match(result.fileName, /^class-one-student-letter-reports-\d{4}-\d{2}-\d{2}\.zip$/);
+  assert.equal(result.fileName, "class-one-student-letter-reports-2026-08-24.zip");
   const zip = await JSZip.loadAsync(await result.blob.arrayBuffer());
   const files = Object.keys(zip.files).sort();
   assert.equal(files.length, 2);

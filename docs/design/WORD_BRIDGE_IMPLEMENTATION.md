@@ -1,5 +1,13 @@
 # Word Bridge authored construction
 
+## Suspension bridge, 14 December 2026
+
+Each fitted plank raises a pennant and moves the counterweights. Both
+towers light when the crossing is safe. A frame follows the selected plank
+or socket while the camera pans. Cancelling a tap uses the finger's screen
+travel, so following the builder with the camera no longer cancels a
+stationary finger.
+
 Status: all three current-v3 ten-crossing outings and their actual Next/Replay
 paths have passed. The final authored wrapper also has six affected responsive
 layout bodies, nine artwork recovery bodies and four audio/save/input lifecycle
@@ -15,7 +23,11 @@ banks, pick up a real tile, carry it to an open matching socket, place it and
 watch the waiting pals cross. Ten stages remain per difficulty. The supported
 construct is `model-supported-grapheme-matching-ordered-reconstruction`.
 Empty sockets display neutral dots; the target comes from its picture and
-recorded cue. The conservative construction-practice classification is retained:
+recorded cue. When neither is usable, a short meaning clue replaces the
+instruction, including on older saved courses. For sentence crossings the
+clue describes the situation without supplying the word order. The result
+stays visible for the word or sentence duration in LEARNING_PACE after the
+last friend crosses. The conservative construction-practice classification is retained:
 every response is
 `modelUsed:true`, `practiceOnly:true` and
 `independentEncodingPractice:false`. Movement, pickup, loose drop, cosmetic

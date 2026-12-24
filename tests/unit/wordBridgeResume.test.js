@@ -9,7 +9,7 @@ import { getLedaWordAudioPath } from '../../src/data/ledaProductionAudio.js';
 const source = fs.readFileSync('src/components/learn/games/games/WordBridgeGame.jsx', 'utf8');
 const ast = parse(source, { sourceType: 'module', plugins: ['jsx'] });
 const engine = ast.program.body.find(node => node.type === 'FunctionDeclaration' && node.id.name === 'startGame');
-const productionFunctions = ['pause', 'resume', 'resumeInterruptedTarget', 'persistPractice'].map(name => {
+const productionFunctions = ['pause', 'resume', 'resumeInterruptedTarget', 'persistPractice', 'stopBlend'].map(name => {
   const node = engine.body.body.find(node => node.type === 'FunctionDeclaration' && node.id.name === name);
   assert(node, 'Exercise the actual production lifecycle function');
   return source.slice(node.start, node.end);
@@ -19,7 +19,7 @@ function lifecycle() {
   const calls = [], round = { target: 'pen', audio: getLedaWordAudioPath('pen'), isSentence: false };
   const cue = createWordBridgeCue({ getSound: () => enabled, duckMusic() {}, restoreMusic() {},
     speakWord(target, options) { return new Promise(resolve => calls.push({ target, options, resolve })); } });
-  const state = vm.createContext({ cue, opts: { getSound: () => enabled }, paused: false, onboarding: false,
+  const state = vm.createContext({ cue, blendVoice:null, repairVoice:null, sounding:-1, opts: { getSound: () => enabled }, paused: false, onboarding: false,
     phase: 'PLAYING', saveHeld: false, document: { hidden: false }, stepRemainder: .009, resultDwell: null,
     performance: { now: () => 100 }, last: 0, persisted: 0, cleared: 0, loops: 0, renderResets: 0,
     presentation: { reset() { state.renderResets++; } },
@@ -83,4 +83,11 @@ test('actual failed-save callback restarts an interrupted current cue only after
   assert.equal(owner.cue.snapshot().delivery, 'pending'); const current = owner.calls[1];
   current.options.onEnd(owner.round.audio); current.resolve(); await Promise.resolve();
   assert.equal(owner.cue.snapshot().delivery, 'delivered'); owner.cue.dispose();
+});
+
+test('pausing aborts the active sound of a finished span',()=>{
+  const {state}=lifecycle(),voice=new AbortController();
+  state.blendVoice=voice;state.sounding=1;state.pause();
+  assert.equal(voice.signal.aborted,true);
+  assert.equal(state.sounding,-1);
 });

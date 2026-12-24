@@ -244,3 +244,75 @@ test.describe("Rocket Run high-DPR performance fallback", () => {
     await expect(canvas).toHaveAttribute("data-arcade-post-effects", "smaa-ssao-bloom");
   });
 });
+
+test("WebGL denied from launch keeps the same flight, requires fresh aim and finishes a planet",async({page},info)=>{
+  test.setTimeout(150000);
+  await page.setViewportSize({width:844,height:390});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const errors=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.addInitScript(()=>{
+    localStorage.setItem('literacy-guide-learn-games:fullscreen-overlay-preview',JSON.stringify({games:{'rocket-run':{checkpoints:{easy:{level:0,totalLevels:10,sessionSeed:0,chapter:0}}}}}));
+    const get=HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext=function(type,...args){return /webgl/i.test(type)?null:get.call(this,type,...args);};
+  });
+  await page.goto('/preview/game-overlay.html?game=rocket-run&sound=0&music=0');
+  await page.getByRole('button',{name:'Continue',exact:true}).click();
+  const inspect=()=>page.evaluate(()=>window.__arcadePreviewSnapshot());
+  const tap=async word=>{
+    const b=await page.getByRole('button',{name:'Steer to '+word,exact:true}).boundingBox();
+    expect(b.height).toBeGreaterThanOrEqual(56);
+    await page.mouse.click(b.x+b.width/2,b.y+b.height/2);
+  };
+  await page.waitForFunction(()=>window.__arcadePreviewSnapshot?.()?.readableWord);
+  const first=await inspect();
+  expect(first.renderer).toBe('canvas');
+  await tap(first.readableWord);
+  expect((await inspect(page)).selectedWord).toBe(first.readableWord);
+  await page.getByRole('button',{name:/^Pause/}).click();
+  const paused=await inspect();
+  expect(paused.selectedWord).toBeNull();
+  await page.waitForTimeout(350);
+  expect((await inspect()).elapsedSeconds).toBe(paused.elapsedSeconds);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(word=>{const s=window.__arcadePreviewSnapshot();return s.readableWord&&s.readableWord!==word;},first.readableWord);
+  const coasted=await inspect();
+  expect(coasted.caught+coasted.wrongHits).toBe(0);
+  await page.screenshot({path:info.outputPath('launchpad.png')});
+  for(let i=0;i<650;i++){
+    const s=await inspect();
+    if(s.round===1)break;
+    if(!s.selectedWord&&s.carriers.find(c=>c.word===s.readableWord&&c.correct)){
+      if (s.caught%2===0) await tap(s.readableWord);
+      else await page.keyboard.press('ArrowUp');
+    }
+    await page.waitForTimeout(144);
+  }
+  const result=await inspect();
+  expect(result.round).toBe(1);
+  expect(result.caught).toBe(result.needed);
+  expect(result.wrongHits).toBe(0);
+  await expect(page.getByRole('dialog',{name:'Rocket Run round complete'})).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("Rocket Run cancels a held arrow on focus loss before another steering input", async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => localStorage.setItem("lp-arcade-onboarded-v1:rocket-run", "1"));
+  await page.goto("/preview/game-overlay.html?game=rocket-run&sound=0&music=0");
+  const hud = page.locator('[data-rr="hud"]');
+  const right = page.getByRole("button", { name: "Steer right", exact: true });
+  await expect(hud).toHaveAttribute("data-rocket-lane", "1");
+  await right.hover();
+  await page.mouse.down();
+  await expect(right).toHaveAttribute("data-pressed", "true");
+  await expect(hud).toHaveAttribute("data-rocket-lane", "2");
+  await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+  await expect(right).toHaveAttribute("data-pressed", "false");
+  await page.keyboard.press("ArrowLeft");
+  await expect(hud).toHaveAttribute("data-rocket-lane", "1");
+  // A lost pointer must not take the ship back to lane two on a delayed repeat.
+  await page.waitForTimeout(800);
+  await expect(hud).toHaveAttribute("data-rocket-lane", "1");
+  await page.mouse.up();
+});

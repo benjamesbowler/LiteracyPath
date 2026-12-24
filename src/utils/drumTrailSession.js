@@ -1,4 +1,5 @@
 import { loadLearnGamesProgress, saveLearnGamesProgress } from './learnGamesProgress.js';
+import { drumTrailRound } from './drumTrailRules.js';
 import { DRUM_TRAIL_CONTENT_VERSION } from '../data/drumTrailContent.js';
 
 // Bounded practice state lives inside the EXISTING scoped learn_games record,
@@ -18,7 +19,16 @@ export function saveDrumTrailSession(scope, difficulty, state) {
 
 export function loadDrumTrailSession(scope, difficulty, seed, cursor, rounds) {
   const value = loadLearnGamesProgress(scope).games['drum-trail']?.practiceSession?.[difficulty];
-  if (!value || value.version !== DRUM_TRAIL_CONTENT_VERSION || value.checkpointSemantics !== 'active-question-index'
+  if (value?.replacements !== undefined) {
+    const replacements = value.replacements;
+    if (!replacements || typeof replacements !== 'object' || Array.isArray(replacements) ||
+      Object.keys(replacements).some(index => !/^(0|[1-9]\d*)$/.test(index) || !rounds[index] ||
+        (Number(index) > value.index && !rounds.slice(0,value.index+1).some(row=>row.id===replacements[index]))) ||
+      new Set(Object.values(replacements)).size !== Object.keys(replacements).length) return null;
+    rounds = rounds.map((_,index) => drumTrailRound(rounds,index,replacements));
+    if (rounds.some(item => !item) || new Set(rounds.map(item=>item.id)).size!==rounds.length) return null;
+  }
+  if (!value || (value.parade!==undefined&&!['band','rain'].includes(value.parade)) || value.version !== DRUM_TRAIL_CONTENT_VERSION || value.checkpointSemantics !== 'active-question-index'
     || value.seed !== seed || value.cursor !== cursor || value.index !== value.cursor
     || !Number.isInteger(value.index) || value.index < 0 || value.index >= rounds.length
     || value.roundId !== rounds[value.index].roundId || !['ready', 'retry', 'correct'].includes(value.phase)

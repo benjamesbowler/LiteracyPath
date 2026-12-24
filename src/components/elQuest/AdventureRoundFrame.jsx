@@ -3,10 +3,17 @@ import "../../styles/adventure-woodland.css";
 import { WoodlandIcon, WoodlandProgress } from "../activities/WoodlandActivity.jsx";
 import ActivityButton from '../ActivityButton.jsx';
 import { useEffect, useRef } from "react";
+import { LetterNameReplay } from "../learning/letterNameReplay.js";
 import { triggerTactileFeedback } from "../../utils/tactileFeedback.js";
 
 export function SpeakerIcon() {
   return <WoodlandIcon name="sound" size={22} />;
+}
+
+function DirectionsIcon() {
+  return <svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" fill="none" aria-hidden="true">
+    <path d="M7 17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4zM7 9h10M7 13h6" />
+  </svg>;
 }
 
 export function AdventureRoundFrame({
@@ -42,6 +49,16 @@ export function AdventureRoundFrame({
   const current = Math.max(1, Number(roundNumber) || 1);
   const total = Math.max(current, Number(roundTotal) || current);
   const correctionModelRef = useRef(null);
+  const letterPair = mechanicId === "letterPair";
+  // Keep the same target action when the signs give way to the teaching card.
+  const targetControl = hasTargetAudio && (
+    <ActivityButton type="button" className={letterPair ? "wa-audio am-name-button" : "wa-audio"}
+      aria-label={targetReplayLabel} data-audio-state={audioStatus} disabled={disabled}
+      onClick={() => { triggerTactileFeedback(); onReplayTarget?.(); }}>
+      <SpeakerIcon />
+      <span>{letterPair ? "Name" : targetReplayLabel}</span>
+    </ActivityButton>
+  );
   const genericCorrectionActive = Boolean(correctionModel && correctionModel.mode !== "native-formation");
   const correctionReplayKey = correctionModel?.replayKey || "ready";
 
@@ -118,22 +135,10 @@ export function AdventureRoundFrame({
               disabled={disabled}
               onClick={() => { triggerTactileFeedback(); onReplayInstruction?.(); }}
             >
-              <SpeakerIcon />
+              {hasTargetAudio ? <DirectionsIcon /> : <SpeakerIcon />}
               <span>Listen</span>
             </ActivityButton>
-            {hasTargetAudio && (
-              <ActivityButton
-                type="button"
-                className="wa-audio"
-                aria-label={targetReplayLabel}
-                data-audio-state={audioStatus}
-                disabled={disabled}
-                onClick={() => { triggerTactileFeedback(); onReplayTarget?.(); }}
-              >
-                <SpeakerIcon />
-                <span>{targetReplayLabel}</span>
-              </ActivityButton>
-            )}
+            {!letterPair && targetControl}
             {hasContentAudio && (
               <ActivityButton
                 type="button"
@@ -164,11 +169,17 @@ export function AdventureRoundFrame({
           data-child-choices=""
           data-child-primary=""
           data-stage-state={feedbackTone}
-          onClickCapture={onStageInteraction}
+          onClickCapture={event => {
+            if (letterPair && event.target.closest(".am-name-replay, .learning-teaching-replay")) return;
+            onStageInteraction?.(event);
+          }}
           onAnimationEnd={onShakeEnd}
         >
           {sparkle && <span className="sbq-sparkle" aria-hidden="true">✨</span>}
-          {children}
+          <LetterNameReplay.Provider value={letterPair && targetControl && !compact
+            ? <div className="am-name-replay">{targetControl}</div> : null}>
+            {children}
+          </LetterNameReplay.Provider>
           {correctionModel && correctionModel.mode !== "native-formation" && (
             <aside
               ref={correctionModelRef}

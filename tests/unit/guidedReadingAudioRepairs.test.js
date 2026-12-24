@@ -118,3 +118,18 @@ test("repair aliases reject changed role, lookup, voice, spoken text, file bytes
     rmSync(directory, { recursive: true, force: true });
   }
 });
+
+test("page retakes preserve the printed words and use the reviewed pronunciation", () => {
+  for (const [key, phrase, ipa] of [
+    ["the big dino shadow takes a bow", "bow", "baʊ"],
+    ["sneezy blows a leaf past every flag. one more bow", "bow", "boʊ"],
+    ["a sun hat shades my face", "A", "eɪ"]
+  ]) {
+    const repair = GUIDED_READING_AUDIO_REPAIRS["guided_page:" + key];
+    assert.equal(repair.phrase, phrase);
+    assert.equal(repair.pronunciation, ipa);
+    const pageRecord = { role: "guided_page", lookupText: repair.spokenText };
+    assert.equal(resolveReviewedGuidedReadingAudioRepair(pageRecord, voice, process.cwd()), repair.audioPath);
+    assert.equal(getGuidedReadingPageAudioPath({ text: repair.spokenText }), repair.audioPath);
+  }
+});

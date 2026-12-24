@@ -42,6 +42,9 @@ test("real runner keeps Initial Sounds phase-specific and learner summaries isol
   await expect(page.getByText("Assessment complete", { exact: true })).toBeVisible();
   result = await snapshot(page);
   expect(result.state.checkpointDecision.skillStatus.nextSkillUnlocked).toBe(false);
+  await expect(page.getByText("This phase needs at least 7 of 10 correct without help.")).toBeVisible();
+  await expect(page.getByText("Try this together before the next check")).toBeVisible();
+  await expect(page.getByText(/Stretch the first sound in sun/)).toBeVisible();
   const writes = await page.evaluate(() => JSON.parse(localStorage.getItem("runtime-test-writes") || "[]"));
   expect(writes.filter(row => row.table === "mastery" && row.rows.student_id === "B").at(-1).rows.mastered).toBe(false);
   await page.screenshot({ path: info.outputPath("learner-isolation.png") });
@@ -147,13 +150,15 @@ test("real retention route waits three days and eight reserved answers produce S
     for (const level of [1,2]) for (const phase of [1,2]) window.assessmentIntegration.seed({studentId:"A",skillId,skillName:"Nouns",skillLevel:level,skillPhase:phase,attemptId:`seed-${level}-${phase}`,assessmentType:"skill_checkpoint",administrationStatus:"completed",totalQuestions:size,completedAt:timestamp,questionRecords:Array.from({length:size},(_,i)=>({questionId:`seed-${level}-${phase}-${i}`,skillId,level,phase,itemKey:getSkillBlueprint(skillId).unitsByLevel[level][0],isCorrect:true,responseStatus:"correct",timestamp}))});
   });
   await page.getByRole("button", { name: "Start Nouns", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Retention check · Nouns" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Retention assessment · Nouns" })).toBeVisible();
   let result = await snapshot(page);
   expect(result.plan.mode).toBe("retention");
   expect(result.plan.questionIds).toHaveLength(8);
   await finish(page, 8);
   result = await snapshot(page);
   expect(result.state.checkpointDecision.skillStatus.status).toBe("secure");
+  await expect(page.getByText("Retention assessment needs at least 7 of 8 correct without help.")).toBeVisible();
+  await expect(page.getByText("Try this together before the next check")).toHaveCount(0);
   await expect(page.getByText("Practice needed", { exact: true })).toHaveCount(0);
   await expect(page.getByText("More coverage needed", { exact: true })).toHaveCount(0);
   expect(result.state.checkpointDecision.coverage.total).toBe(7);

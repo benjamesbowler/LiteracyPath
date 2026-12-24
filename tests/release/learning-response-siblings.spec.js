@@ -76,17 +76,17 @@ test('CVC preserves a correctly built prefix through wrong input and saved guide
   await expect(page.locator('[data-learning-phase=answer]').first()).toBeVisible();
 });
 
-test('live rounded campaign locks the original and restores the same teaching stage', async ({ page }) => {
+for (const missionId of ['meadow-01-1', 'meadow-02-1']) test(`live rounded campaign locks the original and restores the same teaching stage in ${missionId}`, async ({ page }) => {
   test.setTimeout(60000); await page.route('**/*.mp3', route => route.abort());
-  const mission = CAMPAIGN_MISSIONS.find(item => item.id === 'meadow-01-1');
+  const mission = CAMPAIGN_MISSIONS.find(item => item.id === missionId);
   let progress = startRoundedMission(createCampaignPreviewProgress(mission.stageId), mission.id, { attemptId: 'browser-learning', now: 1 });
-  const cp = currentCampaignCheckpoint(progress), index = cp.challenges.findIndex(beat => beat.mechanic === 'echo_hunt'), beat = cp.challenges[index];
+  const cp = currentCampaignCheckpoint(progress), index = cp.challenges.findIndex(beat => beat.mechanic === (missionId === 'meadow-01-1' ? 'echo_hunt' : 'story_bridge')), beat = cp.challenges[index];
   progress = updateCampaignCheckpoint(progress, mission.id, { attemptId: cp.attemptId, beatIndex: index, beatState: createCampaignBeatState(beat) }, 2);
   const campaignScope = 'sound-seekers-preview:rounded:learning-siblings', key = localProgressStorageKeyForRow('phonics_quest', 'sound_seekers_v3', campaignScope);
   await page.addInitScript(({ key,progress }) => { if (!sessionStorage.getItem('seed-campaign')) { localStorage.setItem(key, JSON.stringify(progress)); sessionStorage.setItem('seed-campaign','1'); } }, { key,progress });
-  await page.goto('/preview/rounded-campaign.html?stage=meadow-01&scope=learning-siblings&resume=1');
+  await page.goto(`/preview/rounded-campaign.html?stage=${mission.stageId}&scope=learning-siblings&resume=1`);
   await page.getByRole('button', { name: 'Carry on', exact: true }).click();
-  const wrong = beat.view.options.find(option => option.id !== beat.key.optionId);
+  const wrong = (beat.view.options || beat.view.choices).find(option => option.id !== (beat.key.optionId || beat.key.choiceId));
   await page.locator(`[data-choice-id="${wrong.id}"]`).click();
   await expect(page.locator('[data-sibling-learning-task=sound_seekers_campaign]')).toBeVisible();
   await expect(page.locator('[data-learning-phase=teaching]').first()).toBeVisible();
@@ -94,10 +94,40 @@ test('live rounded campaign locks the original and restores the same teaching st
   await expect(page.locator('[data-learning-phase=teaching]').first()).toBeVisible();
   const recovered = (await campaignBeatState(page,key)).learningRecovery.task.episode;
   expect(recovered.firstResponse.selected).toBe(wrong.id); expect(recovered.firstResponse.observedCorrect).toBe(false);
-  await matchAll(page);
-  const next = await campaignBeatState(page,key);
-  if (next.learningRecovery) expect(next.learningRecovery.task.episode.role).toBe('transfer');
-  else expect(next.learningResponses[0].completion.supported).toBe(true);
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  const model = page.locator('.rounded-physical-choice.is-modelled');
+  await expect(model).toHaveAttribute('data-choice-id', recovered.expected);
+  await model.click();
+  if (missionId === 'meadow-01-1') {
+    // Only a and m have been taught. Swapping them is not a fresh transfer.
+    expect(recovered.transfer).toBeNull();
+    const closed = (await campaignBeatState(page,key)).learningResponses[0];
+    expect(closed.firstResponse).toEqual(recovered.firstResponse);
+    expect(closed.responses).toHaveLength(1);
+    expect(closed.guidedActions).toHaveLength(1);
+    expect(closed.completion).toMatchObject({ supported: true, transferUnavailable: true });
+    await expect(page.locator('[data-learning-phase=teaching]')).toBeVisible();
+    const following = (await campaignBeatState(page,key)).learningRecovery.task.episode;
+    expect(following.modelFirst).toBe(true);
+    expect(following.firstResponse).toBeNull();
+    expect(following.question.word).not.toBe(recovered.firstQuestion.word);
+    return;
+  }
+  await expect(page.locator('[data-learning-phase=answer]')).toBeVisible();
+  const next = (await campaignBeatState(page,key)).learningRecovery.task.episode;
+  expect(next.id).toBe(recovered.id);
+  expect(next.role).toBe('transfer');
+  expect(next.question.word).not.toBe(recovered.firstQuestion.word);
+  expect(next.firstResponse).toEqual(recovered.firstResponse);
+  expect(next.guidedActions).toHaveLength(1);
+  await page.locator(`[data-choice-id="${next.expected}"]`).click();
+  await expect(page.locator('[data-learning-phase=receipt]')).toBeVisible();
+  await expect.poll(async () => (await campaignBeatState(page,key)).learningResponses?.[0]?.completion?.supported).toBe(true);
+  const closed = (await campaignBeatState(page,key)).learningResponses[0];
+  expect(closed.firstResponse).toEqual(recovered.firstResponse);
+  expect(closed.responses).toHaveLength(2);
+  expect(closed.responses[1].presentationRole).toBe('transfer');
+  await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
 for (const [game,mode] of [['pop-the-word','target'],['word-hopscotch','sentence'],['reading-race','quiz']]) test(`${game} saves one wrong native choice, restores the model and bounds the next step`, async ({page}) => {
@@ -115,14 +145,16 @@ for (const [game,mode] of [['pop-the-word','target'],['word-hopscotch','sentence
   await page.reload(); await page.getByRole('button',{name:'Continue',exact:true}).click(); await expect(page.locator('[data-learning-phase=teaching]').first()).toBeVisible();
   const restored=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).stage.data.recovery.task.episode,key);
   expect(restored.firstResponse).toEqual(first.firstResponse);
-  if (mode === 'target') await page.getByRole('button', { name: `Choose ${restored.expected}`, exact: true }).click(); else await matchAll(page);
+  if (mode === 'target') await page.getByRole('button', { name: `Match ${restored.expected}`, exact: true }).click(); else await matchAll(page);
   if(await page.locator('[data-learning-phase=answer]').count()) {
     const transfer=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).stage.data.recovery.task.episode,key);
+    expect(transfer.role).toBe('transfer');
+    if (mode === 'target') expect(transfer.question.word).not.toBe(restored.firstQuestion.word);
     const expected=Array.isArray(transfer.expected)?transfer.expected[0]:transfer.expected;
     const other=transfer.question.answerOptions.find(option=>option.id!==expected);
     await page.getByRole('button',{name:`Choose ${other.label}`,exact:true}).first().click();
     await expect(page.locator('[data-learning-phase=finish_teaching]').first()).toBeVisible();
-    if (mode === 'target') await page.getByRole('button', { name: `Choose ${transfer.expected}`, exact: true }).click(); else await matchAll(page);
+    if (mode === 'target') await page.getByRole('button', { name: `Match ${transfer.expected}`, exact: true }).click(); else await matchAll(page);
   }
   await expect.poll(()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)).round,key),{timeout:mode === 'target' ? 10000 : 30000}).toBe(1);
   const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);

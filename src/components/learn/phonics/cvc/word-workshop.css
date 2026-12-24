@@ -7,7 +7,7 @@
 .kg-stage .student-surface-phonics .cvc-picker-hero .cvc-blendy { width: 56px; }
 .student-mode-app .kg-stage .student-surface-phonics .cvc-picker .cvc-picker-hero h1 { margin: 0; color: #18263E; font: 750 28px/1.15 var(--lp-font-letter, 'Fredoka', sans-serif); }
 .kg-stage .student-surface-phonics .cvc-picker-hero p { color: #5C677A; }
-.kg-stage .student-surface-phonics .cvc-family-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kg-stage .student-surface-phonics .cvc-family-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .kg-stage .student-surface-phonics .cvc-family-card { min-height: 170px; border-radius: 16px; padding: 10px; color: #18263E; box-shadow: none; }
 .kg-stage .student-surface-phonics .cvc-family-card:is(.completed, .inprogress) { background: #E9EDF9; border-color: #3454C8; }
 .kg-stage .student-surface-phonics .cvc-family-rime { font-family: var(--lp-font-letter, 'Fredoka', sans-serif); font-size: 34px; }

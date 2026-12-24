@@ -74,8 +74,8 @@ test("Sound Racer uses compact visible steering controls without blocking lane k
   await expect(rightControl).toBeVisible();
   for (const control of [leftControl, rightControl]) {
     const box = await control.boundingBox();
-    expect(box?.width).toBe(68);
-    expect(box?.height).toBe(68);
+    expect(box?.width).toBe(72);
+    expect(box?.height).toBe(72);
   }
   for (const zone of [leftZone, rightZone]) {
     await expect(zone).toHaveAttribute("aria-hidden", "true");
@@ -86,15 +86,15 @@ test("Sound Racer uses compact visible steering controls without blocking lane k
     const state = document.querySelector('.sound-racer')?.racerInspection;
     return state?.running && !state.assetsLoading && !state.graphicsLoading;
   }, null, { timeout: 45_000 });
-  const before = JSON.parse(await hud.getAttribute('data-sound-racer-position'));
+  // Software rendering can present only one frame during a fixed wall-clock wait.
+  // Check the physical turn in each direction as soon as the kart has moved.
+  const lateral = async () => JSON.parse(await hud.getAttribute('data-sound-racer-position')).lateral;
+  const before = await lateral();
   await rightControl.click();
-  await page.waitForTimeout(650);
-  const right = JSON.parse(await hud.getAttribute('data-sound-racer-position'));
-  expect(right.lateral).toBeGreaterThan(before.lateral + .3);
+  await expect.poll(lateral, { timeout: 5000 }).toBeGreaterThan(before + .3);
+  const right = await lateral();
   await rightControl.focus();
   await expect(rightControl).toBeFocused();
   await page.keyboard.press("ArrowLeft");
-  await page.waitForTimeout(650);
-  const left = JSON.parse(await hud.getAttribute('data-sound-racer-position'));
-  expect(left.lateral).toBeLessThan(right.lateral - .3);
+  await expect.poll(lateral, { timeout: 5000 }).toBeLessThan(right - .3);
 });

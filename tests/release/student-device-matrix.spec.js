@@ -2191,8 +2191,19 @@ for (const profileId of STUDENT_FULLSCREEN_DEVICE_IDS) {
     await page.goto("/preview/game-overlay.html?game=cvc-word-builder");
     const game = page.getByRole("dialog", { name: "CVC Word Builder", exact: true });
     await expect(game).toBeVisible();
-    await expect(game.locator('[data-building-game="workshop"] header')
-      .getByText("Tap the sound tiles in order.", { exact: true })).toBeVisible();
+    const workshop = game.locator('[data-building-game="workshop"]');
+    await expect(workshop).toHaveAttribute("data-target", "box");
+    await expect(workshop.locator("header").getByText("Where can we put our toys?", { exact: true })).toBeVisible();
+    await expect(workshop.getByRole("button", { name: /^Change helper, now / })).toBeVisible();
+    await expect(workshop.locator("header").getByText("Pick just the first sound.", { exact: true })).toBeVisible();
+    const answer = await workshop.getAttribute("data-target");
+    expect(answer).toMatch(/^[a-z]+$/);
+    const picture = workshop.locator(".pb-picture-card img");
+    await expect(picture).toHaveAccessibleName(/\S/);
+    const printedAnswer = new RegExp("\\b" + answer + "\\b", "i");
+    await expect(picture).not.toHaveAccessibleName(printedAnswer);
+    await expect(workshop).not.toContainText(printedAnswer);
+    await expect(workshop.getByRole("button", { name: "Hear target word" })).toBeVisible();
     const titleFit = await game.locator(".lg-game-title-chip strong").evaluate(element => ({
       width: element.clientWidth, textWidth: element.scrollWidth,
       height: element.clientHeight, textHeight: element.scrollHeight

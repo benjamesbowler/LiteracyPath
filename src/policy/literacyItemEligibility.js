@@ -89,3 +89,37 @@ export function literacyItemQualityIssue(value = {}) {
 }
 
 export const isLiteracyItemEligible = value => !literacyItemQualityIssue(value);
+
+// Free spelling allows responses that the original tile bank could not form.
+// Keep this check separate from catalogue generation and historical SQL replay.
+const ambiguousDictations = new Map([
+  ['mock.v4.phonics.construct_short_vowel_phoneme_sequence-short_i.audio+image+print.l2.disk',
+    'The picture allows both “disk” and “disc”.'],
+  ['mock.v9.phonics.build.b4.grade', 'The isolated word could be “grade”, “grayed” or “greyed”.'],
+  ['mock.v9.phonics.build.b4.crude', 'The isolated word could be “crude” or “crewed”.'],
+]);
+
+// Match the actual distractor as earlier versions can share an item ID.
+// “Which word matches the picture?” doesn't restrict the answer to verbs.
+const competingPictures = new Map([
+  ['mock.v8.vocabulary.1.pillow.v11', ['sofa', 'The sofa also shows two pillows.']],
+  ['mock.v8.vocabulary.1.blanket.v11', ['bed', 'The bed also shows a blanket.']],
+  ['mock.v11.language.action-capacity.0.fold', ['towel', 'The child is folding a towel. Both “fold” and “towel” fit the picture.']],
+  ['mock.v11.language.action-capacity.0.spill', ['mug', 'The picture shows both the spill and a mug.']],
+  ['mock.v9.language.action.0.bend.v11', ['shoe', 'The child bends down to a shoe. Both words fit the picture.']],
+  ['mock.v8.language.action.0.walk.v11', ['shoe', 'The picture of walking also shows shoes.']],
+  ['mock.v8.language.action.0.throw.v11', ['shoe', 'The picture of throwing also shows shoes.']],
+  ['mock.v9.language.action.0.yawn.v11', ['pillow', 'The picture of yawning also shows pillows.']],
+  ['mock.v8.language.action.0.draw.v11', ['cup', 'The drawing scene includes a cup of crayons.']],
+  ['mock.v9.language.action.0.cook.v11', ['lid', 'The cooking scene includes jars with lids.']],
+]);
+
+export function literacyMockReviewIssue(value) {
+  const item = value?.itemSnapshot || value;
+  const conflict = competingPictures.get(item?.id);
+  if (conflict && item.choices?.some(choice => choice.label === conflict[0])) {
+    return { code: 'ambiguous_picture', reason: conflict[1] };
+  }
+  const reason = item?.alphabetSpelling && ambiguousDictations.get(item.id);
+  return reason ? { code: 'ambiguous_spelling', reason } : null;
+}

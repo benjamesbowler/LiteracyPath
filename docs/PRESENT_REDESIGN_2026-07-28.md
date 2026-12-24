@@ -102,11 +102,29 @@ sound sorting, six picture readings (two fresh and four labelled rereads from
 Monday–Thursday), and four language choices. Short early spelling banks may
 reuse their few taught words; pictures and oral language still vary.
 
-The chooser estimates time from the selected deck's planned response turns and
-transitions. On Friday, Slides marks extra blend, spelling and matching rounds
-and some stand-alone picture rereads. The full lesson plays in order, and the
-teacher can jump to priority activities when time is short. The story, its
-three questions, and each linked picture-language activity are priority slides.
+The chooser opens with **Leave time to talk and try again** selected.
+Next and Back follow the priority route. Slides opens any optional activity.
+For discussion, plan 16 seconds per response plus 2 seconds to think, 20
+seconds per slide and at least one minute left for a repair or explanation.
+The displayed time includes thinking time. The remaining minute is spare.
+Teachers can turn this option off for more practice at 12 seconds plus 2
+seconds to think and the same transition allowance. These are planning
+estimates. No timer advances the class.
+
+For discussion, move familiar rereads and repeated practice into Slides as
+needed. Keep at least one fresh sentence and its own language task together,
+alternating punctuation and grammar through the week. Where necessary, move
+familiar capital traces or uppercase spelling strings into Slides while
+retaining lowercase modelling. Keep new teaching, cumulative review, a blend,
+the first oral round, the round-up and the story with all three questions.
+
+Keep the first round of each oral activity and the individual round-up.
+Where time is tight, save a second same-week example for optional practice
+before deferring the older oral review. The full writing block in Cycle 23
+on Tuesday also makes the earlier sound sort optional. Friday still offers
+the extra blend, spelling, matching and picture rereads through Slides.
+All days finish with the story and its three questions. The complete lesson,
+including all optional activities, remains available for PowerPoint.
 Estimate actual classroom time through observation. Everyone thinks, responds,
 explains and repairs before the teacher advances. Participation is unscored.
 
@@ -144,9 +162,10 @@ explains and repairs before the teacher advances. Participation is unscored.
   Neither the answer position nor every round's outcome is fixed. Everyone gives
   thumbs up for true or down for false before the teacher selects.
   A wrong choice is retained for discussion with red retry feedback; a correct choice has green confirmation. Read and compare explicitly reveals
-  the true sentence. False printed drafts never replay a correct
-  sentence recording; Hear is offered only for the exact visible true/repaired
-  sentence. Next round is deliberate; the final control becomes Play again and
+  the true sentence. Teachers read the initial draft aloud. Keep Hear hidden
+  before an answer and during a retry so the controls never reveal the answer.
+  Offer Hear after a correct True choice or Read and compare, using the exact
+  visible sentence recording. Next round is deliberate; the final control becomes Play again and
   resets the three-round set. From cycle two, every session includes an actual
   earlier practice sentence; the week includes last-week and rotating older
   retrieval. Review points to the source practice cycle, never a future lesson
@@ -198,8 +217,9 @@ explains and repairs before the teacher advances. Participation is unscored.
   Before a CVC is available, use a taught VC or sight word; the first Monday
   cannot use an untaught `m` merely to make `am`.
 - Uppercase and lowercase tracing use separate slides. Each has its own Start
-  and Clear. The teacher pauses between cases and deliberately starts the next
-  animation; the runtime never plays both consecutively. Existing numbered
+  and Clear. Start becomes Stop writing during the readiness cue and formation.
+  Stopping leaves the partial stroke visible. Watch again restarts from the
+  first stroke. The teacher chooses when to start the next case. Existing numbered
   formation paths for a multi-letter spelling also show and play one letter
   at a time. Next letter changes the model and waits for a fresh Start press;
   finishing a letter never selects or plays the next. The writing board flexes

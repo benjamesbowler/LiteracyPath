@@ -13,6 +13,79 @@ The [Reporting Bible](../reporting/REPORTING_BIBLE.md),
 surface. [The former literacy practice guide](MAP_PREPARATION.md) retains the
 source and evidence contracts for historical learning and rehearsal records.
 
+## V18 follow-up after repeated misses
+
+New sittings use V18 only when its complete catalogue is available. The client
+then tries V17, V16 and V15 in order. A retry keeps its original edition.
+Apply the schema before the catalogue. Generate both with
+`tools/generateLiteracyMockV18Schema.mjs` and
+`tools/generateLiteracyMockV18Catalogue.mjs`. Use `--check` to compare
+the committed SQL. Use `tools/generateLiteracyMockRuntime.mjs` for delivery.
+
+The same three independent misses must occur at the same above-floor step
+on the same operation in one area. Different areas may intervene. Pause
+that area and suggest teaching the task, then checking a fresh example.
+Keep any existing floor, ceiling, boundary or sampling stop. A pause supplies
+no evidence for a prerequisite. Do not turn difficulty with final sounds
+into a claim about initial sounds. A skipped or assisted response in the
+area interrupts the sequence. A failed recording consumes no answer.
+
+Sixty lesson passages have four story-specific choices each. The print and
+listening versions share their exposure family. Only listening plays the
+choices. The 46 unpunctuated editing tasks now ask which word should begin
+the second sentence with a capital. Print questions can still ask where
+the first sentence ends in punctuated text. The narration ledger in
+`source-art/assessment/literacy-mock-v18-audio.json` binds the changed
+scripts to Leda recordings. Verify with `node tools/recordLiteracyMockV18.mjs`.
+Recording uses the separate billed `--record` option and requires authorisation.
+
+The individual report groups first independent answers by task format.
+It keeps print-only passage reading apart from spoken, mixed and picture
+tasks. For exact V18 choices with an intact seed and answer record, it
+replays the child's option order and shows selection counts alongside
+correct-option counts for each choice set size. This does not infer intent,
+alter a score or change placement. Confirm the same operation with fresh
+material on another day under the same access conditions.
+
+### Question and evidence review, 13 December 2026
+
+New mixed plans and replacement pools in V15–V18 exclude ten pictures with competing
+answers and three open dictations with more than one reasonable spelling.
+`literacyMockReviewIssue` in `src/policy/literacyItemEligibility.js` identifies
+the affected versions by their actual choices or spelling control. Reports
+retain the original answers and mark those observations unscored. The
+paper-kite story also leaves new pools because one option never happens.
+Its first-event key remains valid. The published catalogue and recorded
+answers stay intact. Older editions retain the original offline retake pools.
+
+Scored ordering tasks reshuffle a fully solved layout before display and
+narration. Print-navigation passages preserve authored line breaks at every
+screen width. Teacher reports identify the position of a selected word and
+keep different operations and response formats separate when grouping
+evidence, even when the skill and demand band match.
+
+## Returning to an area in V17
+
+V17 sessions require a complete publication. The
+client checks V16 and then V15 when V17 is unavailable. Retries retain the
+version saved at preparation. Apply the schema and catalogue in that order
+only on an authorised database. The two generators are
+`tools/generateLiteracyMockV17Schema.mjs` and `tools/generateLiteracyMockV17Catalogue.mjs`.
+Both support `--check`. The runtime pack comes from `tools/generateLiteracyMockRuntime.mjs`.
+
+Twelve original passages offer alternate cause, sequence and inference
+tasks in the two highest reading and listening bands. The same story shares
+one exposure identity across modes. After two theme items, prefer a fresh
+alternative at the requested band. A theme item remains possible if an
+alternative would leave the route without enough independent tasks.
+The final-sound question about a tail keeps its original snapshot through V16.
+The Skills source history preserves the exact published record. V17 explicitly
+selects the clearer picture. Compare the complete earlier catalogue hashes in
+`literacyMockAreaPacedSql.test.js` before accepting a new inheritance delta.
+
+The clips use the local Kokoro af_heart voice. The authoring source is
+`src/data/literacyMockV17.js` and the renderer uses `--stories`.
+
 ## Evidence-paced mixed assessments — V16
 
 New mixed tests can use V16 after the complete publication and teacher
@@ -328,6 +401,9 @@ HTTP 5xx navigation restores the retained app shell; it cannot replace an ongoin
 offline assessment with a gateway error page. Access denials remain visible.
 Both the cold-start shell and assessment executable include the lazy auth and
 RPC validation modules required to resume a real signed-in child while offline.
+Each assessment pack retains the pupil route and its styles even when the
+build splits them from the question screen. The book catalogue refresh waits
+until the pupil leaves the mock.
 Independent-assessment bank warmups wait until the child's assignment is known
 and stay off during a mock. Optional warmup import failures cannot reload the
 active test or show a new-version screen; independent checks still load their
@@ -694,7 +770,9 @@ but practices only mechanics required by that check that the same learner has
 not successfully used in an unscored tutorial within the last 24 hours on that
 browser session. The record is learner-scoped, expires, and clears with learner
 drafts. A fresh browser or expired record requires the relevant practice again. The examples demonstrate multiple selection,
-matching, ordering, selectable text and spelling tiles. A modeled answer and
+matching, ordering, selectable text and spelling. Current spelling examples
+use the alphabet keyboard. Older tile practice has its own readiness record.
+A modeled answer and
 a child's practice attempt teach the interaction; neither becomes assessment
 evidence. Tutorial IDs are exported as `LITERACY_MOCK_TUTORIAL_IDS` and carry
 `tutorialOnly` in canonical metadata. An optional “Practice the buttons”

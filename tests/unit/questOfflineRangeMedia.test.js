@@ -1,3 +1,4 @@
+import { CAMPAIGN_VISTAS } from '../../src/features/soundSeekers/rounded/campaignVista.js';
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -140,8 +141,10 @@ test('hashed shell chunks use their exact retained bytes when only the Origin re
 });
 
 test("loaded rounded GLB bytes under Vite's hashed asset root survive an offline scene reload", async () => {
-  const modelPaths = ['characters/bouncy.glb', 'forest/tree.glb', 'forest/rock.glb', 'forest/mushrooms.glb',
+  const modelPaths = ['characters/bouncy.glb', 'forest/tree.glb', 'forest/rock.glb', 'forest/mushrooms.glb', 'forest/cottage.glb',
     'characters/woolly.glb', 'characters/splashy.glb', 'characters/clucky.glb'];
+  const cast = JSON.parse(readFileSync(new URL('../../demos/sound-seekers/assets/pals/manifest.json', import.meta.url)));
+  for (const id of Object.keys(cast.models)) modelPaths.push('pals/'+id+'.glb');
   const models = new Map(modelPaths.map(path => {
     const bytes = readFileSync(new URL(`../../demos/sound-seekers/assets/${path}`, import.meta.url));
     assert.equal(bytes.readUInt32LE(0), 0x46546c67, `${path} is an actual binary glTF model`);
@@ -149,6 +152,10 @@ test("loaded rounded GLB bytes under Vite's hashed asset root survive an offline
     const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 8);
     return [`https://literacy.guide/assets/${stem}-${hash}.glb`, bytes];
   }));
+  for (const path of Object.values(CAMPAIGN_VISTAS).flat()) {
+    const bytes = readFileSync(new URL('../../public'+path, import.meta.url));
+    models.set('https://literacy.guide'+path,bytes);
+  }
   let online = true, networkCalls = 0;
   const harness = createWorkerHarness({ networkResponse: request => {
     networkCalls++;
@@ -167,7 +174,8 @@ test("loaded rounded GLB bytes under Vite's hashed asset root survive an offline
     const restored = await harness.fetch(new Request(url));
     assert.deepEqual(new Uint8Array(await restored.arrayBuffer()), new Uint8Array(bytes));
   }
-  assert.equal(networkCalls, models.size, 'the offline reload uses saved full model bytes without a network request');
+  assert.equal(networkCalls, models.size + Object.values(CAMPAIGN_VISTAS).flat().length,
+    'only public scenery attempts a background refresh while cached model bytes are served');
   assert.equal(harness.cacheWrites.length, models.size);
   const resolver = readFileSync(new URL('../../demos/sound-seekers/src/assetUrls.js', import.meta.url), 'utf8');
   assert.match(resolver, /import\.meta\.glob\('[^']*\.\{glb,mp3,png,webp\}'/);
@@ -213,6 +221,32 @@ test("a same-origin recovery action can activate a corrected waiting worker", as
   await harness.message({ type: "LP_ACTIVATE_UPDATE" });
 
   assert.equal(harness.skipWaitingCalls, 1);
+});
+
+test("the worker can warm and replay only the approved landscape files, including the three new Blender kits", async () => {
+  const models = new Map(Object.values(CAMPAIGN_VISTAS).flat().map(path => [
+    path, readFileSync(new URL('../../public'+path, import.meta.url))
+  ]));
+  let online = true;
+  const harness = createWorkerHarness({ networkResponse: request => {
+    if (!online) throw new Error("offline");
+    const data = models.get(new URL(request.url).pathname);
+    assert.ok(data);
+    return new Response(data, { headers: { "Content-Type":"model/gltf-binary" } });
+  } });
+  const kit = CAMPAIGN_VISTAS.meadow[2];
+  await harness.message({
+    type: "LP_WARM_QUEST_ASSETS", requestId: "vista-check",
+    urls: [...models.keys(), kit+".backup", kit+"/extra", "https://elsewhere.example"+kit]
+  });
+  assert.equal(harness.messages[0].requested, models.size);
+  assert.equal(harness.messages[0].completed, models.size);
+  assert.equal(harness.cacheWrites.length, models.size);
+  online = false;
+  for (const [path, bytes] of models) {
+    const response = await harness.fetch(new Request("https://literacy.guide"+path));
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes);
+  }
 });
 
 test("the offline worker warms canonical book-character art without accepting generic game assets", async () => {
@@ -346,6 +380,23 @@ test("failed route warmups never report offline readiness", async () => {
   assert.equal(harness.messages.at(-1).failed, 1);
 });
 
+test("every offline assessment pack includes the pupil route even when its code and CSS split from the questions", () => {
+  const emitted = [];
+  questOfflinePlugin().generateBundle.handler.call({ emitFile: row => emitted.push(row) }, {}, {
+    "assets/main.js": { type: "chunk", isEntry: true, fileName: "assets/main.js", imports: [], modules: {}, code: "shell" },
+    "assets/route.js": { type: "chunk", fileName: "assets/route.js", imports: ["assets/mock.js"],
+      modules: { "/src/components/progress/ProgressCheckPage.jsx": {} },
+      viteMetadata: { importedCss: new Set(["assets/route.css"]) }, code: "route" },
+    "assets/route.css": { type: "asset", fileName: "assets/route.css", source: "styles" },
+    "assets/mock.js": { type: "chunk", fileName: "assets/mock.js", imports: [],
+      modules: { "/src/components/progress/LiteracyMockPage.jsx": {} }, code: "questions" }
+  });
+  const { mockExecutable } = JSON.parse(emitted.find(row => row.fileName === "offline-build.json").source);
+  for (const pack of [mockExecutable.assets, ...Object.values(mockExecutable.byVersion), ...Object.values(mockExecutable.mixedByVersion)]) {
+    for (const path of ["/assets/route.js", "/assets/route.css", "/assets/mock.js"]) assert.ok(pack.includes(path), path);
+  }
+});
+
 test('assessment offline packs retain current assessment code, bank and styles without eagerly downloading older banks',()=>{
  const emitted=[];
  questOfflinePlugin().generateBundle.handler.call({emitFile:row=>emitted.push(row)}, {}, {
@@ -356,6 +407,14 @@ test('assessment offline packs retain current assessment code, bank and styles w
   'assets/v11-mixed.js':{type:'chunk',fileName:'assets/v11-mixed.js',imports:[],modules:{'/src/data/generated/literacyMockRuntimeV11.generated.js':{}},code:'retained v11'},
   'assets/v10-mixed.js':{type:'chunk',fileName:'assets/v10-mixed.js',imports:[],modules:{'/src/data/generated/literacyMockRuntimeV10.generated.js':{}},code:'retained v10'},
   'assets/full-bank.js':{type:'chunk',fileName:'assets/full-bank.js',imports:[],modules:{'/src/data/literacyMockBank.js':{}},code:'full publications'},
+  ...Object.fromEntries([
+   ['skill','v3/banks/digraphs.v3.generated'],['games','learnGamesData'],['beats','drumTrailContent'],
+   ['cycle','generated/cyclePracticeInstructionAudio.generated'],['map','generated/adventureMapInstructionAudio.generated'],
+   ...[15,16,17,18].map(version=>['edition-'+version, 'literacyMockV'+version])
+  ].map(([name,source])=>{
+   const fileName='assets/'+name+'.js';
+   return [fileName,{type:'chunk',fileName,imports:[],modules:{['/src/data/'+source+'.js']:{}},code:source}];
+  })),
   'assets/v3-bank.js':{type:'chunk',fileName:'assets/v3-bank.js',imports:[],modules:{'/src/data/generated/literacyMockV3.generated.js':{}},code:'v3'},
   'assets/old-bank.js':{type:'chunk',fileName:'assets/old-bank.js',imports:[],modules:{'/src/data/generated/literacyMockV1.generated.js':{}},code:'old'},
   'assets/mock.css':{type:'asset',fileName:'assets/mock.css',source:'styles'}
@@ -372,8 +431,20 @@ test('assessment offline packs retain current assessment code, bank and styles w
   assert.ok(!assets.includes('/assets/current-bank.js'));
   assert.ok(!assets.includes('/assets/full-bank.js'));
  }
- const worker=emitted.find(row=>row.fileName==='sw.js').source;
- assert.deepEqual(JSON.parse(/const MOCK_EXECUTABLE_ASSETS = (\[[^\n]+\]);/.exec(worker)[1]),manifest.mockExecutable.assets);
+ const activities=emitted.find(row=>row.fileName.startsWith('assets/offline-activities-'));
+ assert.ok(manifest.precache.includes('/'+activities.fileName));
+ assert.deepEqual(JSON.parse(activities.source).mockAssets,manifest.mockExecutable.assets);
+ for(const version of LITERACY_MOCK_VERSIONS){
+  const edition=Number(version.split('-v')[1]);
+  const full=mockExecutableAssets(manifest,{contentVersion:version,mixed:false});
+  for(const name of ['skill','games','beats','cycle','map']){
+   const path='/assets/'+name+'.js';
+   assert.equal(full.includes(path),edition>=4,version+' '+name);
+   assert.ok(!manifest.precache.includes(path));
+   for(const pack of Object.values(manifest.mockExecutable.mixedByVersion))assert.ok(!pack.includes(path));
+  }
+  for(const v of [15,16,17,18])assert.equal(full.includes('/assets/edition-'+v+'.js'),v<=edition,version+' '+v);
+ }
  assert.ok(manifest.mockExecutable.byVersion['literacy-mock-v3'].includes('/assets/v3-bank.js'));
  assert.ok(!manifest.mockExecutable.byVersion['literacy-mock-v3'].includes('/assets/old-bank.js'));
  assert.ok(manifest.mockExecutable.byVersion['literacy-mock-v1'].includes('/assets/old-bank.js'));
@@ -387,11 +458,12 @@ test('assessment and cold-start caches retain the lazy auth and RPC validators n
   'assets/mock.js':{type:'chunk',fileName:'assets/mock.js',imports:[],modules:{'/src/components/progress/LiteracyMockPage.jsx':{}},code:'mock'},
   'assets/client.js':{type:'chunk',fileName:'assets/client.js',imports:['assets/schema.js'],modules:{'/src/data/boundaries/client.js':{}},code:'rpc validators'},
   'assets/auth.js':{type:'chunk',fileName:'assets/auth.js',imports:['assets/schema.js'],modules:{'/src/data/boundaries/auth.js':{}},code:'auth validator'},
+  'assets/auth-entry.js':{type:'chunk',fileName:'assets/auth-entry.js',imports:['assets/auth.js'],modules:{},facadeModuleId:'/src/data/boundaries/auth.js',code:'auth re-export'},
   'assets/schema.js':{type:'chunk',fileName:'assets/schema.js',imports:[],modules:{},code:'schema'},
   'assets/old-bank.js':{type:'chunk',fileName:'assets/old-bank.js',imports:[],modules:{'/src/data/generated/literacyMockV1.generated.js':{}},code:'historical bank'}
  });
  const manifest=JSON.parse(emitted.find(row=>row.fileName==='offline-build.json').source);
- for(const path of ['/assets/client.js','/assets/auth.js','/assets/schema.js']) {
+ for(const path of ['/assets/client.js','/assets/auth.js','/assets/auth-entry.js','/assets/schema.js']) {
   assert.ok(manifest.precache.includes(path),`Cold-start validator absent: ${path}`);
   assert.ok(manifest.mockExecutable.assets.includes(path),`Assessment validator absent: ${path}`);
  }
@@ -400,8 +472,10 @@ test('assessment and cold-start caches retain the lazy auth and RPC validators n
 
 test('the English assessment pack retains its actual Latin font faces without downloading every script and fallback format',()=>{
  const emitted=[];
- const fonts=['reader-latin-400-normal.woff2','reader-latin-400-normal.woff','reader-devanagari-400-normal.woff2','unrelated-latin-700-normal.woff2'];
+ const fonts=['reader-latin-400-normal.woff2','reader-latin-400-normal.woff','reader-devanagari-400-normal.woff2','unrelated-latin-700-normal.woff2','andika-latin-400-normal-hash.woff2'];
  const bundle={
+  'assets/app.js':{type:'chunk',isEntry:true,fileName:'assets/app.js',imports:[],modules:{},viteMetadata:{importedCss:new Set(['assets/app.css'])},code:'app'},
+  'assets/app.css':{type:'asset',fileName:'assets/app.css',source:'@font-face{font-family:Andika;src:url(/assets/andika-latin-400-normal-hash.woff2)}@font-face{font-family:other;src:url(/assets/unrelated-latin-700-normal.woff2)}'},
   'assets/mock.js':{type:'chunk',fileName:'assets/mock.js',imports:[],modules:{'/src/components/progress/LiteracyMockPage.jsx':{}},viteMetadata:{importedCss:new Set(['assets/mock.css'])},code:'mock'},
   'assets/mock.css':{type:'asset',fileName:'assets/mock.css',source:'@font-face{font-family:reader;src:url(/assets/reader-latin-400-normal.woff2) format("woff2"),url(/assets/reader-latin-400-normal.woff) format("woff");unicode-range:U+0000-00FF,U+0131;}@font-face{font-family:reader;src:url(/assets/reader-devanagari-400-normal.woff2);unicode-range:U+0900-097F;}'}
  };
@@ -409,5 +483,112 @@ test('the English assessment pack retains its actual Latin font faces without do
  questOfflinePlugin().generateBundle.handler.call({emitFile:row=>emitted.push(row)},{},bundle);
  const pack=JSON.parse(emitted.find(row=>row.fileName==='offline-build.json').source).mockExecutable.assets;
  assert.ok(pack.includes('/assets/reader-latin-400-normal.woff2'));
+ assert.ok(pack.includes('/assets/andika-latin-400-normal-hash.woff2'));
  assert.ok(!pack.some(path=>/devanagari|unrelated|\.woff$/.test(path)),pack.join('\n'));
+});
+
+test("the installed worker reads pinned image and activity tables on a cold offline restart", async () => {
+  const emitted = [];
+  const roots = Array.from({ length: 400 }, (_, index) => 'assets/deferred-game-module-' + index + '.js');
+  const entry = 'assets/SoundSeekersRoute-test.js';
+  const chunk = fileName => ({ fileName, type: 'chunk', imports: [], dynamicImports: [], code: '' });
+  questOfflinePlugin().generateBundle.handler.call({ emitFile: item => emitted.push(item) }, {}, {
+    [entry]: { ...chunk(entry), dynamicImports: roots },
+    ...Object.fromEntries(roots.map(file => [file, chunk(file)]))
+  });
+  const shell = emitted.find(item => item.fileName === 'sw.js').source;
+  const build = JSON.parse(emitted.find(item => item.fileName === 'offline-build.json').source);
+  assert.ok(Buffer.byteLength(shell) <= 16_000);
+  const files = new Map();
+  for (const item of emitted.filter(asset => asset.fileName.startsWith('assets/offline-'))) {
+    const path = '/' + item.fileName;
+    const digest = createHash('sha256').update(item.source).digest();
+    assert.ok(build.precache.includes(path));
+    assert.ok(path.endsWith('-' + digest.toString('hex').slice(0, 16) + '.json'));
+    assert.ok(shell.includes('sha256-' + digest.toString('base64')));
+    files.set(path, item.source);
+  }
+  assert.equal(files.size, 2);
+  const table = name => JSON.parse([...files].find(([path]) => path.startsWith('/assets/offline-' + name + '-'))[1]);
+  assert.deepEqual(table('activities').questAssets, build.questExecutable.assets);
+  const [image, revision] = Object.entries(table('pictures').repaired)[0];
+  const origin = 'https://literacy.guide';
+  const messages = [], listeners = new Map(), lookups = [];
+  const cache = {
+    async match(value) {
+      const url = typeof value === 'string' ? value : value.url;
+      lookups.push(url);
+      if (files.has(url)) return new Response(files.get(url));
+      if (url === origin + image + '?v=' + revision) return new Response('reviewed');
+      if (build.questExecutable.assets.includes(url)) return new Response('retained');
+      throw Error('unexpected cache lookup ' + url);
+    }
+  };
+  runInNewContext(shell, {
+    Request, URL, caches: { async open() { return cache; } },
+    fetch: () => { throw Error('offline'); },
+    self: { location: { origin }, addEventListener: (type, handler) => listeners.set(type, handler) }
+  });
+  const receive = new Promise((resolve, reject) => listeners.get('message')({
+    data: { type: 'LP_WARM_QUEST_EXECUTABLE' },
+    source: { postMessage: message => messages.push(message) },
+    waitUntil: p => p.then(resolve, reject)
+  }));
+  await receive;
+  assert.equal(messages[0].failed, 0);
+  assert.deepEqual(lookups.filter(url => url.endsWith('.js')), build.questExecutable.assets);
+  for (const suffix of ['', '?v=old']) {
+    const response = await new Promise(resolve => listeners.get('fetch')({
+      request: new Request(origin + image + suffix), respondWith: resolve
+    }));
+    assert.equal(await response.text(), 'reviewed');
+  }
+  assert.equal(lookups.filter(path => files.has(path)).length, 2, 'each table loaded once');
+});
+
+test('a full offline preview installs the exact campaign once within the worker size budget', async () => {
+  const emitted = [];
+  const files = Array.from({ length: 500 }, (_, i) => 'assets/scene-companion-' + i + '-a1b2c3d4.js');
+  const entry = 'assets/SoundSeekersRoute-a1b2c3d4.js';
+  const chunk = fileName => ({ fileName, type: 'chunk', imports: [], dynamicImports: [], code: '' });
+  questOfflinePlugin({ includeQuestPreview: true }).generateBundle.handler.call(
+    { emitFile: item => emitted.push(item) }, {}, {
+      [entry]: { ...chunk(entry), dynamicImports: files },
+      ...Object.fromEntries(files.map(file => [file, chunk(file)]))
+    }
+  );
+  const content = path => emitted.find(item => '/' + item.fileName === path)?.source;
+  const shell = content('/sw.js');
+  const build = JSON.parse(content('/offline-build.json'));
+  assert.equal(build.questExecutable.assets.length, files.length + 1);
+  assert.ok(Buffer.byteLength(shell) <= 16_000, 'full campaign exceeded 16 KB');
+  const listeners = new Map(), writes = [], messages = [], fetched = [];
+  const origin = 'https://literacy.guide';
+  const cache = {
+    async match() { return undefined; },
+    async put(url) { writes.push(url); }
+  };
+  runInNewContext(shell, {
+    URL, caches: { async open() { return cache; } },
+    Request: class extends Request {
+      constructor(url, options) { super(new URL(url, origin), options); }
+    },
+    async fetch(request) {
+      const path = new URL(request.url).pathname;
+      fetched.push(path);
+      const body = content(path);
+      if (path.startsWith('/assets/offline-')) {
+        assert.equal(request.integrity, 'sha256-' + createHash('sha256').update(body).digest('base64'));
+      }
+      return new Response(body || 'executable');
+    },
+    self: { location: { origin }, addEventListener: (type, handler) => listeners.set(type, handler) }
+  });
+  let installing;
+  listeners.get('install')({ waitUntil: work => { installing = work; } });
+  await installing;
+  assert.deepEqual(fetched.sort(), build.precache);
+  assert.deepEqual(writes.sort(), build.precache);
+  listeners.get('message')({ data: { type: 'LP_OFFLINE_STATUS' }, source: { postMessage: m => messages.push(m) } });
+  assert.equal(messages[0].precached, build.precache.length);
 });

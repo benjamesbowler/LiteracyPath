@@ -149,7 +149,7 @@ export function adventureQuestionEvidence(round = {}, outcome = {}) {
     questionId: round.roundKey || round.id || "",
     semanticKey: round.semanticKey || round.roundKey || round.id || "",
     itemKey: round.targetGrapheme || round.targetWord || round.word || label(round.targetLetters) || "",
-    targetWord: round.targetWord || round.word || "",
+    targetWord: round.targetWord || round.word || (round.mechanicId === "sceneHunt" && typeof round.answer === "string" ? round.answer : ""),
     targetSound: round.targetGrapheme || "",
     mechanicId: round.mechanicId || "",
     construct: round.construct || "",

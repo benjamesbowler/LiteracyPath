@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { GateEncore } from "./ValleyEncore.jsx";
 import { ArcadePracticeGame } from "./ArcadePracticeGame.jsx";
 import LearningPracticeTask from "../../phonics/LearningPracticeTask.jsx";
 import { CAST } from "../../../../features/soundSeekers/v3/content/cast.js";
@@ -8,11 +9,14 @@ import { hasRecordedSpeech, speak } from "../../../../utils/learnGamesAudio.js";
 import { completeRepairDisplay } from "../../../../utils/repairSentence.js";
 import { practiceEvidence } from "./phonicsPlayModel.js";
 import { useResumeTransition, useStageSnapshot } from "./phonicsSession.js";
+import { authenticRepairOptions, repairExample } from "./sentencePhrasing.js";
 import { REPAIR_MARK_NAMES, needsLegacySentenceCredit, repairFeedback, repairLearningTask, repairMeaningClue, repairPieces, repairReplayText } from "./sentenceWorkshopModel.js";
 import "./phonics-sentence-worlds.css";
 
-function SentenceRepairStage({ state, round, setRound, correct, miss, finish, isSoundEnabled, schedule, recordFirstResponse, paused, discovered = [], resume, onSnapshot, onAcceptStage, modelFirst = false }) {
+function SentenceRepairStage({ scene, state, round, setRound, correct, miss, finish, isSoundEnabled, schedule, recordFirstResponse, paused, discovered = [], resume, onSnapshot, onAcceptStage, modelFirst = false }) {
   const fix = state.fixes[round];
+  const speaker = scene.helper ? CAST.splashy : CAST.luna;
+  const listener = scene.helper ? CAST.luna : CAST.splashy;
   const [missingClosure] = useState(() => needsLegacySentenceCredit(resume?.answer, round, correct, discovered, `repair-${round}`));
   const [resumedApplied] = useState(() => Boolean(resume?.answer) && !missingClosure && !resume?.pendingAcceptance);
   const restoredEpisode = missingClosure && resume?.learningEpisode?.phase === "complete" ? resume.learningEpisode : null;
@@ -67,16 +71,18 @@ function SentenceRepairStage({ state, round, setRound, correct, miss, finish, is
   });
   useEffect(() => { if (learningWorld.current) learningWorld.current.scrollTop = 0; }, [recovery?.task?.episode.question.id, recovery?.task?.episode.phase]);
   const parts = fix.display.split("___");
+  const contrast = fix.kind === "capital" && answer ? repairExample(answer) : null;
   const replayText = repairReplayText(fix, answer);
   const recordedReplay = hasRecordedSpeech(replayText);
   const canReplay = isSoundEnabled && !paused && recordedReplay;
   const task = recovery ? repairLearningTask(state, round, options) : null;
   return <section className={`psw-game psw-repair${answer ? " is-repaired" : ""}${paused ? " is-paused" : ""}`} data-phonics-mode="quiz" data-repair-index={round} aria-label="Sentence Fix-It sign workshop">
-    <header className="psw-hud"><div><strong>Fix the forest sign</strong><span>{recovery ? "Learn the repair, then try a new sign." : fix.prompt}</span></div><span className="psw-progress">Sign {round + 1}/{state.fixes.length}</span>{!recovery && <button type="button" className="psw-replay" aria-label={recordedReplay ? answer ? "Hear the fixed sentence" : "Hear the repair instruction" : answer ? "Read the fixed sentence" : "Read the sign"} disabled={!canReplay} onClick={() => ownReplay(speak(replayText))}>{recordedReplay ? "♪" : "▤"}<span>{recordedReplay ? "Hear" : "Read text"}</span></button>}</header>
+    <header className="psw-hud"><div><strong>Fix the forest sign</strong><span>{recovery ? "Learn the repair, then try a new sign." : fix.prompt}</span></div>{!recovery && <button type="button" className="psw-speaker" aria-label={`Change speaker, now ${speaker.name}`} disabled={paused || Boolean(answer)}
+      onClick={() => scene.setHelper(1 - scene.helper)}><img key={speaker.name} onError={event => { event.currentTarget.style.display = "none"; }} src={speaker.sprite} alt="" /> ↻</button>}<span className="psw-progress">Sign {round + 1}/{state.fixes.length}</span>{!recovery && <button type="button" className="psw-replay" aria-label={recordedReplay ? answer ? "Hear the fixed sentence" : "Hear the repair instruction" : answer ? "Read the fixed sentence" : "Read the sign"} disabled={!canReplay} onClick={() => ownReplay(speak(replayText))}>{recordedReplay ? "♪" : "▤"}<span>{recordedReplay ? "Hear" : "Read text"}</span></button>}</header>
     <div className={`psw-repair-clearing${recovery ? " psw-learning-clearing" : ""}`}>
       {pending && <div className="psw-save-alert" role="alert"><p>Your answer is kept here. Retry saving before continuing.</p><button type="button" disabled={paused} onClick={retryAcceptance}>Retry save</button></div>}
       {recovery ? <div className="psw-learning-world" ref={learningWorld}>
-        <img className="psw-learning-pal" src={CAST.luna.sprite} alt="Luna the owl" draggable="false" />
+        <img className="psw-learning-pal" onError={event => { event.currentTarget.hidden = true; }} src={CAST.luna.sprite} alt="Luna the owl" draggable="false" />
         <LearningPracticeTask id={recovery.id || recovery.task?.episode.id || task.question.id} instrument="recognition_repair" {...task}
           checkpoint={recovery.task} modelFirst={recovery.modelFirst} initialResponse={recovery.modelFirst ? null : { selected: recovery.selected, correct: false }} supportUsed={["repair_context"]} paused={paused}
           explanation={question => `${question.prompt} ${repairFeedback({ ...question, kind: question.construct }, question.answer, true)} ${completeRepairDisplay(question.display, question.answer)}`}
@@ -96,13 +102,19 @@ function SentenceRepairStage({ state, round, setRound, correct, miss, finish, is
             acceptPiece(fix.answer);
           }} />
       </div> : <>
-      <img className="psw-repair-guide" src={CAST.luna.sprite} alt="Luna the owl" draggable="false" />
+      <img className="psw-repair-guide" key={speaker.name} onError={event => { event.currentTarget.hidden = true; }} src={speaker.sprite} alt={speaker === CAST.luna ? "Luna the owl" : speaker.name} draggable="false" />
+      <div className={`psw-listener${answer ? completeRepairDisplay(fix.display, answer).endsWith("?") ? " is-replying" : " is-going" : ""}`}>
+        <img key={listener.name} onError={event => { event.currentTarget.hidden = true; }} src={listener.sprite} alt={listener.name} draggable="false" />
+        {answer && completeRepairDisplay(fix.display, answer).endsWith("?") && <span>Let’s see!</span>}
+      </div>
       <div className="psw-sign-post" aria-hidden="true" />
       <div className="psw-repair-sign" aria-label={answer ? completeRepairDisplay(fix.display, answer) : fix.display.replace("___", "gap")}>
         <span className="psw-sign-tag">{answer ? "✓ Repaired" : "Read the sign · One piece is missing"}</span>
         <p>{parts.map((part, index) => <span key={index}>{part}{index < parts.length - 1 && <span className={`psw-repair-gap${answer ? " is-filled" : ""}`} aria-label={answer || "Missing piece"}>{answer || "…"}</span>}</span>)}</p>
       </div>
-      <div className="psw-repair-rack" role="group" aria-label="Choose the missing piece"><p className={repairMeaningClue(fix) ? "psw-story-clue" : ""}>{repairMeaningClue(fix) || "Tap a piece to repair the sign."}</p><div>{options.map(piece => <button type="button" className={`psw-repair-piece${wrong === piece ? " is-wrong" : ""}`} key={piece} aria-label={`Use ${REPAIR_MARK_NAMES[piece] || piece}`} disabled={paused || Boolean(pending) || Boolean(answer)} onClick={() => apply(piece)}>{piece}</button>)}</div></div>
+      {contrast ? <div className="psw-repair-rack psw-example" aria-label="Another sentence">
+        {contrast.before && contrast.before + " "}<mark>{contrast.word}</mark> {contrast.after}
+      </div> : <div className="psw-repair-rack" role="group" aria-label="Choose the missing piece"><p className={repairMeaningClue(fix) ? "psw-story-clue" : ""}>{repairMeaningClue(fix) || "Tap a piece to repair the sign."}</p><div>{options.map(piece => <button type="button" className={`psw-repair-piece${wrong === piece ? " is-wrong" : ""}`} key={piece} aria-label={`Use ${REPAIR_MARK_NAMES[piece] || piece}`} disabled={paused || Boolean(pending) || Boolean(answer)} onClick={() => apply(piece)}>{piece}</button>)}</div></div>}
       </>}
     </div>
     <footer className="psw-feedback" role="status" data-feedback-kind={wrong ? "retry" : answer ? "success" : "guide"}>{recovery?.task?.episode.role === "transfer"
@@ -112,5 +124,5 @@ function SentenceRepairStage({ state, round, setRound, correct, miss, finish, is
 }
 
 export default function ReadingRace(props) {
-  return <ArcadePracticeGame {...props} title="Sentence Fix-It" mode="quiz" stageComponents={{ quiz: SentenceRepairStage }} />;
+  return <ArcadePracticeGame Review={GateEncore} {...props} title="Sentence Fix-It" mode="quiz" stageComponents={{ quiz: SentenceRepairStage }} roundBuilders={{ quiz: authenticRepairOptions }} />;
 }

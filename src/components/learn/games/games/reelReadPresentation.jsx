@@ -1,3 +1,4 @@
+import ActionTools from './ActionTools.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { createReelReadEngine } from './reelReadEngine.js';
 import './ReelReadGame.css';
@@ -28,9 +29,10 @@ function FishingLineMeter({hud,inline=false}) {
   </div>;
 }
 
-export default function ReelReadPresentation({ difficulty='easy', sessionSeed=0, journey=null, startLevel=0, progressScopeKey,
+export default function ReelReadPresentation({ gameToolsHost, difficulty='easy', sessionSeed=0, journey=null, startLevel=0, progressScopeKey,
   isSoundEnabled=true,onScoreUpdate,onProgressUpdate,onCheckpoint,onComplete,onEngineReady,onSessionStart }) {
   const mount=useRef(null),engine=useRef(null),sound=useRef(isSoundEnabled),choices=useRef(new Map());
+  const [showList,setShowList]=useState(false);
   const [hud,setHud]=useState(null),[delivery,setDelivery]=useState(null);
   const callbacks=useRef({onScoreUpdate,onProgressUpdate,onCheckpoint,onComplete,onEngineReady,onSessionStart});
   useEffect(()=>{callbacks.current={onScoreUpdate,onProgressUpdate,onCheckpoint,onComplete,onEngineReady,onSessionStart};},
@@ -39,10 +41,14 @@ export default function ReelReadPresentation({ difficulty='easy', sessionSeed=0,
   useEffect(()=>{
     const map=choices.current;
     const current=createReelReadEngine(mount.current,{difficulty,sessionSeed,journey,startLevel,progressScopeKey,
-      getSound:()=>sound.current,onHud:setHud,onDelivery:setDelivery,onChoicePositions:rows=>{
+      getSound:()=>sound.current,onHud:setHud,onDelivery:setDelivery,onChoicePositions:(rows,width)=>{
         for(const row of rows){const button=map.get(row.id);if(!button)continue;
+          // Keep a fully visible target centred on the word while it swims
+          // through the channel. The stationary rail stays available throughout.
+          const faceWidth = Math.min(112, 2*row.labelX, 2*(width-row.labelX));
+          button.style.width=`${Math.max(56,faceWidth)}px`;
           button.style.transform=`translate(${row.labelX}px,${row.labelY}px) translate(-50%, -50%)`;
-          button.style.visibility=row.visible?'visible':'hidden';}
+          button.style.visibility=row.visible&&faceWidth>=56?'visible':'hidden';}
       },onScoreUpdate:score=>callbacks.current.onScoreUpdate?.(score),
       onProgressUpdate:(done,total)=>callbacks.current.onProgressUpdate?.(done,total),
       onCheckpoint:(index,total)=>callbacks.current.onCheckpoint?.(index,total),
@@ -55,15 +61,16 @@ export default function ReelReadPresentation({ difficulty='easy', sessionSeed=0,
   const onHold=(...args)=>engine.current?.hold(...args),onTap=action=>engine.current?.tap(action);
   const unavailable=delivery&&[...Object.values(delivery.assets||{}),...Object.values(delivery.actions||{})].includes('unavailable');
   return <section ref={mount} className={`rr-stage${unavailable?' is-art-unavailable':''}`} aria-label="Reel and Read fishing trip" data-child-real-play>
+    <ActionTools host={gameToolsHost} engine={engine} />
     {hud&&<>
       <div className="rr-cue" data-child-instruction>
         <button type="button" className="rr-hear"
           aria-label={isSoundEnabled ? 'Hear fishing clue again' : 'Fishing clue unavailable while sound is off'} disabled={!isSoundEnabled}
           onClick={()=>{engine.current?.replay();focusPlay();}}>
-          {hud.picture.image&&<img src={hud.picture.image} alt={hud.picture.kind==='meaning-context'?'Meaning scene. Hear the clue.':'Clue picture. Hear its name.'}/>}
+          {hud.picture.image&&<img src={hud.picture.image} alt={hud.silentClue}/>}
           <span>{isSoundEnabled?'Hear':'Sound off'}</span>
         </button>
-        <div className="rr-cue-copy"><div className="rr-progress" data-child-progress><b>{hud.stage+1} / {hud.totalStages}</b><span>{hud.landedWords.length} / {hud.totalParts} caught</span></div>
+        <div className="rr-cue-copy"><div className="rr-progress" data-child-progress><b>{hud.stage+1} / {hud.totalStages}</b><span>{!isSoundEnabled && !hud.celebrating ? hud.silentClue : `${hud.landedWords.length} / ${hud.totalParts} caught`}</span></div>
           <h2>{hud.celebrating?hud.target:<><span className="rr-full-instruction">{hud.instruction}</span><span className="rr-compact-instruction">{hud.compactInstruction}</span></>}</h2>
           <div className={`rr-catch-slots${hud.taskMode==='meaning'?' is-meaning':''}`} aria-label={`${hud.acceptedWords.length} parts accepted; ${hud.landedWords.length} landed`}>
             {Array.from({length:hud.totalParts},(_,index)=><span key={index}
@@ -79,7 +86,16 @@ export default function ReelReadPresentation({ difficulty='easy', sessionSeed=0,
         ref={element=>{if(element)choices.current.set(row.id,element);else choices.current.delete(row.id);}}
         className="rr-fish-control" data-reel-fish={row.id} aria-label={`Steer and cast toward ${row.word}`}
         onClick={event=>{engine.current?.aimFish(row.id,event.detail?'pointer':'assistive');focusPlay();}}/>)}</div>
-      <div className="rr-feedback" role="status">{hud.coach||'Steer. Cast. Hold Reel; let go to ease.'}</div>
+      {!hud.fighting && !hud.celebrating && <>
+        <button type="button" className="rr-list-toggle" aria-expanded={showList}
+          onClick={()=>setShowList(open=>!open)}>Fish list</button>
+        {showList && <div className="rr-fish-list" role="group" aria-label="Choose from still word cards">
+          {hud.choices.map(row=><button key={row.id} type="button" onClick={()=>{
+            engine.current?.aimFish(row.id,'assistive'); setShowList(false); focusPlay();
+          }}>{row.word}</button>)}
+        </div>}
+      </>}
+      <div className="rr-feedback" role="status" data-active={Boolean(hud.coach)}>{hud.coach||'Steer. Cast. Hold Reel; let go to ease.'}</div>
       <div className="rr-steer" role="group" aria-label="Boat steering">
         <FishingControl action="left" label="Steer boat left" onHold={onHold} onTap={onTap} onRelease={focusPlay}>‹</FishingControl>
         <FishingControl action="right" label="Steer boat right" onHold={onHold} onTap={onTap} onRelease={focusPlay}>›</FishingControl>

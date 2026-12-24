@@ -102,8 +102,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
   }),
   "meadow-pals-10-giggly-has-the-hiccups": Object.freeze({
     oral: Object.freeze({
-      prompt: "What does Giggly try? What helps her hiccups stop in this story?",
-      listenFor: "She tries a sip of water and a hop. Then she takes a slow breath, and her hiccups stop."
+      prompt: "What does Giggly try again after that last hiccup?",
+      listenFor: "A sip and a hop did not work. A slow breath gave her a quiet moment, so she tries another."
     }),
     visual: Object.freeze({
       page: 6,
@@ -151,19 +151,19 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
     }),
     visual: Object.freeze({
       page: 8,
-      prompt: "What has Speedy stopped doing so he can hear where home is?",
-      lookFor: "Look for Speedy standing still rather than racing past another landmark."
+      prompt: "What tells you Speedy has heard Tiny?",
+      lookFor: "Speedy turns toward Tiny with one white paw in the air. Little lines run from Tiny’s mouth and beside Speedy’s ear."
     })
   }),
   "meadow-pals-15-cuddly-wants-a-hug": Object.freeze({
     oral: Object.freeze({
-      prompt: "What does Cuddly do when the first friends cannot give her a hug?",
-      listenFor: "Listen for Cuddly waiting, asking Woolly, and receiving a willing hug."
+      prompt: "What does Cuddly do when her friends are busy or don’t want a hug?",
+      listenFor: "Cuddly waits and then asks Woolly for a hug."
     }),
     visual: Object.freeze({
       page: 8,
       prompt: "How do Woolly and Cuddly show that this hug is welcome?",
-      lookFor: "See Woolly embracing Cuddly after she asks him directly."
+      lookFor: "Woolly leans down and Cuddly leans in. Both friends close their eyes and smile as they hug."
     })
   }),
   "meadow-pals-16-muddy-and-splashy-make-a-mess": Object.freeze({
@@ -213,12 +213,12 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
   "meadow-pals-20-shy-and-cuddly-find-each-other": Object.freeze({
     oral: Object.freeze({
       prompt: "How does Shy let Cuddly know where to find her?",
-      listenFor: "The clue is Shy's soft hum from the branch, which makes Cuddly look up."
+      listenFor: "Shy hums softly from the branch. Cuddly spots her there."
     }),
     visual: Object.freeze({
       page: 6,
-      prompt: "Where does Cuddly look after hearing Shy's quiet hum?",
-      lookFor: "Follow Cuddly's gaze upward toward Shy waiting on the tree branch."
+      prompt: "How does Cuddly show Shy that she’s found her?",
+      lookFor: "Cuddly looks up at Shy on the branch and raises a paw."
     })
   }),
   "meadow-pals-21-woolly-and-grumpy-are-stuck": Object.freeze({
@@ -245,13 +245,13 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
   }),
   "meadow-pals-23-giggly-and-clucky-bake-a-cake": Object.freeze({
     oral: Object.freeze({
-      prompt: "What do Giggly and Clucky change after the first cake comes out flat?",
-      listenFor: "A clear explanation includes measuring the ingredients before baking the tall cake."
+      prompt: "What did the friends change before they baked the second cake?",
+      listenFor: "They had spilled flour. This time they measured the flour before baking."
     }),
     visual: Object.freeze({
       page: 10,
-      prompt: "Which careful step are Giggly and Clucky adding before their second bake?",
-      lookFor: "Locate the friends measuring the cake ingredients instead of guessing the amounts."
+      prompt: "What is Giggly holding above the mixing bowl?",
+      lookFor: "Giggly holds a measuring cup over the bowl while Clucky watches."
     })
   }),
   "meadow-pals-24-grumpys-secret": Object.freeze({
@@ -272,8 +272,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
     }),
     visual: Object.freeze({
       page: 10,
-      prompt: "What are the friends changing after they notice Grumpy sitting far away?",
-      lookFor: "Look for quieter instruments and calmer party actions around the barn."
+      prompt: "What has Noisy done to make the party quieter?",
+      lookFor: "Noisy holds the drumstick low. The big white sound lines have disappeared."
     })
   }),
   "meadow-pals-26-muddys-cool-wall": Object.freeze({
@@ -349,8 +349,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
     }),
     visual: Object.freeze({
       page: 7,
-      prompt: "How has Tiny turned the berry to get it past the root?",
-      lookFor: "The oval berry is turned with its narrower end toward the gap."
+      prompt: "Which way up is the berry now? Where is the root?",
+      lookFor: "The oval berry stands on end. It has made it past the root."
     })
   }),
   "meadow-pals-33-braves-beetle-bridge": Object.freeze({
@@ -382,19 +382,19 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
     }),
     visual: Object.freeze({
       page: 6,
-      prompt: "Where is Giggly placing the round slice of wood on the cart?",
-      lookFor: "Locate the smooth circular slice lined up with the empty axle."
+      prompt: "How is the new wheel on the cart different from the one on the ground?",
+      lookFor: "The wheel Giggly fits has a smooth, round edge. A piece is missing from the old wheel."
     })
   }),
   "moonwood-tales-c-01": Object.freeze({
     oral: Object.freeze({
-      prompt: "What did Pip do to keep climbing even when he felt afraid?",
-      listenFor: "Listen for his slow breathing, checked grips, careful steps, and use of marsh markers."
+      prompt: "What did Pip do when his legs wobbled?",
+      listenFor: "He slowed his breathing, checked his grip or took one careful step at a time."
     }),
     visual: Object.freeze({
       page: 6,
-      prompt: "Which careful actions help Pip climb even while his legs wobble?",
-      lookFor: "Find Pip breathing slowly, checking a handhold, and taking one step at a time."
+      prompt: "Where are Pip’s hands? What is holding up his boot?",
+      lookFor: "He grips two blue holds. One boot rests on the lowest blue hold, just above the mat."
     })
   }),
   "moonwood-tales-c-02": Object.freeze({
@@ -482,7 +482,7 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
     visual: Object.freeze({
       page: 12,
       prompt: "How do Wren and Spark share the work of making the leaf wash?",
-      lookFor: "Wren pours water into a bowl. Spark carries a bowl of water and leaves with both hands."
+      lookFor: "Wren pours water from a pitcher into one bowl. Spark carries another bowl in both hands."
     })
   }),
   "moonwood-tales-c-10": Object.freeze({
@@ -569,8 +569,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
     }),
     visual: Object.freeze({
       page: 9,
-      prompt: "How do the marching plants respond when Fern begins the slow root-song?",
-      lookFor: "Notices the bare-root plants stop walking and turn toward Fern as she sings."
+      prompt: "Where are the plants as Fern sings? Can you spot their roots?",
+      lookFor: "The plants stand around Fern in the clearing, with their roots above the ground."
     })
   }),
   "moonwood-tales-c-18": Object.freeze({
@@ -625,7 +625,7 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
     visual: Object.freeze({
       page: 10,
       prompt: "Who is Dewdrop bringing back along the marked trail to Hollow Oak?",
-      lookFor: "Identify Flint, Spark, Stone, and dripping Pip following Dewdrop's guidance."
+      lookFor: "Flint, Spark, Stone and Pip follow Dewdrop along the path marked with leaves."
     })
   }),
   "moonwood-tales-c-23": Object.freeze({
@@ -691,7 +691,7 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
     visual: Object.freeze({
       page: 9,
       prompt: "Where has the silver root moved after Fern's third measured tap?",
-      lookFor: "Follow the root around the wooden frame, leaving the front step open."
+      lookFor: "Follow the root around the wooden frame, leaving the side steps clear."
     })
   }),
   "moonwood-tales-c-29": Object.freeze({
@@ -712,8 +712,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
     }),
     visual: Object.freeze({
       page: 8,
-      prompt: "Which shape do the seven reflected lights form after Luna checks the real sky?",
-      lookFor: "Trace the owl outline made from exactly seven reflected lights."
+      prompt: "How do the seven lights compare with the stars Luna sees in the sky?",
+      lookFor: "Trace the same pattern in both places. Luna calls this shape an owl."
     })
   }),
   "moonwood-tales-c-31": Object.freeze({
@@ -729,8 +729,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
   }),
   "moonwood-tales-c-32": Object.freeze({
     oral: Object.freeze({
-      prompt: "What evidence proves the loose crystal is creating Flint's two shadows?",
-      listenFor: "Light splits through its angled faces, and dropping it through the beam recreates both shadows."
+      prompt: "What made the two shadows jump back for a moment?",
+      listenFor: "The crystal fell through the light and split the beam again. With the crystal in Flint’s pouch, the root had only one shadow."
     }),
     visual: Object.freeze({
       page: 6,
@@ -766,9 +766,9 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_WORLD = Object.freeze({
       listenFor: "Connects the heavy pebble's harsh strikes with the gentler acorn, leaf stem, smooth stone and fingertip making separate notes."
     }),
     visual: Object.freeze({
-      page: 6,
-      prompt: "Which four touches make clean sounds from the four differently sized chimes?",
-      lookFor: "Matches the acorn to the largest chime, leaf stem and stone to the middle pair, and Pip's finger to the smallest."
+      page: 8,
+      prompt: "What has Pip lined up below the chimes? What will he use for the smallest one?",
+      lookFor: "An acorn, a leaf stem and a smooth stone sit in a row. Pip holds up one finger beside the smallest chime."
     })
   }),
 });

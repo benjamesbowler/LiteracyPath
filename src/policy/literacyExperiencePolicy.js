@@ -115,6 +115,7 @@ export function classifyBookReadingPurpose(book = {}, studentProgress = {}, book
   if (book.readingMode === "decodable") {
     const audit = auditDecodableBook(book);
     const teachingWords = decodableTeachingWords(book);
+    const { anchorCycle } = placementFromProgress(studentProgress);
     // Existing placement records identify a teaching anchor, not the child's
     // command of every particular sound and exception in this manuscript.
     // Keep the book available without turning a curricular match into a new
@@ -126,7 +127,7 @@ export function classifyBookReadingPurpose(book = {}, studentProgress = {}, book
       reason: audit.valid
         ? `Practice after Cycle ${audit.afterCycle}. Check the taught sounds${teachingWords ? ` and these words first: ${teachingWords}` : " first"}. A cycle placement alone does not confirm independent reading.`
         : "The book's phonics scope needs review; use reading help.",
-      anchorCycle: null,
+      anchorCycle,
       decodablePractice: audit.valid,
       prerequisiteCycle: audit.valid ? audit.afterCycle : null,
       notYetIndependentWords: audit.valid ? [] : audit.unsupportedWords

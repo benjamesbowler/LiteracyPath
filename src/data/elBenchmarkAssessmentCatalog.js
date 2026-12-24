@@ -946,7 +946,14 @@ function parallelEncodingItems(routeKey, formId) {
   }), routeKey, formId);
 }
 
-function decodingItems(microphases, formId) {
+// Rotate whole records, never words independently of their feature tags.
+// Old snapshots and pre-snapshot drafts retain the original ordered probes.
+const entryOrder = {
+  a: [0,1,2,3,4,5,6,7],
+  b: [2,3,4,5,0,1,7,6],
+  c: [4,5,0,1,2,3,6,7],
+};
+function decodingItems(microphases, formId, rotateEntry) {
   if (EL_LEGACY_BENCHMARK_CONTENT[formId]) return microphases.flatMap(microphase => EL_LEGACY_BENCHMARK_CONTENT[formId].decoding[microphase.id]);
   const definition = formDefinition(formId);
   return microphases.flatMap(microphase => {
@@ -957,7 +964,7 @@ function decodingItems(microphases, formId) {
     if (!Array.isArray(replacementWords) || replacementWords.length !== blueprint.length) {
       throw new RangeError(`Incomplete ${definition.label} Decoding blueprint for ${microphase.id}.`);
     }
-    return blueprint.map(([, featureTags], index) => {
+    const probes = blueprint.map(([, featureTags], index) => {
       const targetWord = replacementWords[index];
       return {
         id: definition.key === "a"
@@ -982,6 +989,16 @@ function decodingItems(microphases, formId) {
         featureTags
       };
     });
+    if (!rotateEntry || microphase.id !== "middle_pre") return probes;
+    // Use another short-a VC. The common voiced final s in "as" needs explicit scoring guidance.
+    if (definition.key === "c") Object.assign(probes[0], {
+      id: "dec-middle_pre-c-as-v3", targetWord: "as", displayWord: "as",
+      scoringGuidance: { ...probes[0].scoringGuidance, listenFor: "Listen for the short vowel and the voiced s in as. Accept the child’s ordinary accent." },
+      contentVersion: "2026.12.12-entry-v3",
+    });
+    return entryOrder[definition.key].map((index, position) => ({
+      ...probes[index], position: position + 1, sharedAnchor: index >= 1 && index <= 5,
+    }));
   });
 }
 
@@ -1018,7 +1035,8 @@ export function getElBenchmarkPlan({
   grade,
   window,
   startMicrophase,
-  formId
+  formId,
+  rotateEntry = true
 } = {}) {
   const currentCatalog = getCatalogEntry(assessmentId);
   const normalizedGrade = normalizeGrade(grade);
@@ -1048,7 +1066,7 @@ export function getElBenchmarkPlan({
   } else if (assessmentId === EL_BENCHMARK_IDS.ENCODING) {
     items = parallelEncodingItems(routeKey, normalizedFormId);
   } else if (assessmentId === EL_BENCHMARK_IDS.DECODING) {
-    items = decodingItems(decodingRoute.planned, normalizedFormId);
+    items = decodingItems(decodingRoute.planned, normalizedFormId, rotateEntry);
   } else if (assessmentId === EL_BENCHMARK_IDS.ORAL_READING_FLUENCY) {
     items = fluencyPassageSequence;
     passage = items[0];
@@ -1092,7 +1110,8 @@ export function getElBenchmarkPlan({
       normalizedFormId,
       [EL_BENCHMARK_IDS.DECODING, EL_BENCHMARK_IDS.ORAL_READING_FLUENCY].includes(assessmentId)
         ? `start-${selectedStart.id}`
-        : "fixed"
+        : "fixed",
+      ...(items.some(item => item.sharedAnchor !== undefined) ? ["entry-order-2"] : [])
     ].join(":"),
     assessmentId,
     title: catalog.title,
@@ -1208,6 +1227,7 @@ export function getElBenchmarkSessionPlan(session = {}) {
     grade: session.grade,
     window: session.window,
     startMicrophase: session.startMicrophase,
-    formId: session.formId
+    formId: session.formId,
+    rotateEntry: Boolean(session.planId?.endsWith(":entry-order-2"))
   });
 }

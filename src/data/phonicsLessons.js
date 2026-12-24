@@ -1,3 +1,4 @@
+import { getLedaProductionAudioPath } from "./ledaProductionAudio.js";
 import { getApprovedAudioPath } from "./audioPreferenceManifest.js";
 import { getChildWordAsset } from "./childAssets.js";
 import { getPreferredPhonemeAudioPath } from "./phonemeAudioBank.js";
@@ -28,7 +29,7 @@ function letter(l, sound, words, distractors, traceSVG, options = {}) {
     letter: l,
     phonicSound: sound,
     phonicAudio: getPreferredPhonemeAudioPath(lowerLetter),
-    letterNameAudio: `/phonics/audio/letters/${lowerLetter}-name.mp3`,
+    letterNameAudio: getLedaProductionAudioPath(lowerLetter, ["letter_name"]),
     words,
     distractors,
     traceSVG,

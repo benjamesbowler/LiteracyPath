@@ -17,7 +17,8 @@ export const CANONICAL_REFERENCE_CONSUMERS = [
   'src/features/soundSeekers/v3/render/explorationScene.js',
   'src/features/soundSeekers/v3/render/heroMotion.js',
   'src/features/soundSeekers/v3/render/mazeAdventureScene.js',
-  'src/utils/repairedImageVersion.js'
+  'src/utils/repairedImageVersion.js',
+  'src/utils/imageVersion.js'
 ];
 const REVIEWS = 'src/content/appVisualAssetReviews.generated.js';
 const REVISIONS = 'src/data/generated/repairedImageRevisions.generated.js';

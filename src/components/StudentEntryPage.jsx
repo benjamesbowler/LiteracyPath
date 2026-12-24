@@ -1,4 +1,5 @@
-import { withRepairedImageVersion } from '../utils/repairedImageVersion.js';
+import { withShellImageVersion } from '../utils/shellArtwork.js';
+import { LANDING_IMAGE_WIDTHS } from "../data/landingImageWidths.js";
 import { CHILD_BRAND } from "../data/childBrand.js";
 import { PRODUCT_CATALOG_FACTS } from "../data/productCatalogFacts.js";
 import { TEACHER_BRAND } from "../data/teacherBrand.js";
@@ -10,6 +11,23 @@ import "../styles/landing.css";
 // session logic upstream is untouched. Every catalogue number comes from the
 // lightweight verified public-facts module, whose unit contract compares it
 // with the authoritative book, game and cycle datasets.
+
+// Let the browser choose the source at its current pixel density. Even tiny
+// emblems stay separate files, so their bytes load with the relevant card.
+const landingAssets = import.meta.glob("../assets/landing/*.webp", {
+  eager: true, import: "default", query: "?no-inline"
+});
+
+function landingImage(source, role, sizes) {
+  const src = withShellImageVersion(source);
+  const name = source.slice(source.lastIndexOf("/") + 1, -".webp".length);
+  const candidates = LANDING_IMAGE_WIDTHS[role].map(width => {
+    const url = landingAssets[`../assets/landing/${name}-${width}.webp`];
+    return `${url} ${width}w`;
+  });
+  if (role === "panorama") candidates.push(`${src} 2400w`);
+  return { src, srcSet: candidates.join(", "), sizes };
+}
 
 const FEATURE_TILES = [
   {
@@ -135,7 +153,7 @@ export function StudentEntryPage({ onStudent, onTeacher, onTry }) {
             className="student-entry-card student-primary-entry"
             onClick={onStudent}
             type="button"
-            aria-labelledby="student-entry-title"
+            aria-labelledby="student-entry-action student-entry-title"
             aria-describedby="student-entry-description"
           >
             <span className="entry-card-accessible-title" id="student-entry-title">
@@ -143,7 +161,7 @@ export function StudentEntryPage({ onStudent, onTeacher, onTry }) {
             </span>
             <span className="entry-card-brand entry-student-brand" aria-hidden="true">
               <img
-                src={CHILD_BRAND.logoPath}
+                {...landingImage(CHILD_BRAND.logoPath, "logo", "240px")}
                 alt=""
                 className="entry-brand-logo entry-student-logo"
               />
@@ -152,7 +170,9 @@ export function StudentEntryPage({ onStudent, onTeacher, onTry }) {
               Books, games and guided adventures made for young readers. Sign in by
               tapping three pictures.
             </span>
-            <span className="student-entry-card-cta pals-cta">Start playing</span>
+            <span className="student-entry-card-cta pals-cta">
+              <span id="student-entry-action">Start playing</span>
+            </span>
           </button>
 
 
@@ -160,7 +180,7 @@ export function StudentEntryPage({ onStudent, onTeacher, onTry }) {
             className="student-entry-card teacher-entry"
             onClick={onTeacher}
             type="button"
-            aria-labelledby="teacher-entry-title"
+            aria-labelledby="teacher-entry-action teacher-entry-title"
             aria-describedby="teacher-entry-description"
           >
             <span className="entry-card-accessible-title" id="teacher-entry-title">
@@ -181,7 +201,9 @@ export function StudentEntryPage({ onStudent, onTeacher, onTry }) {
               Checks, planning, teaching resources and progress in one place — no
               spreadsheets to keep.
             </span>
-            <span className="student-entry-card-cta pals-cta">Open Teacher Tools</span>
+            <span className="student-entry-card-cta pals-cta">
+              <span id="teacher-entry-action">Open Teacher Tools</span>
+            </span>
           </button>
         </div>
 
@@ -204,14 +226,14 @@ export function StudentEntryPage({ onStudent, onTeacher, onTry }) {
           </p>
         </div>
         <img
-          src={withRepairedImageVersion("/images/pals/poses/meadow-wave.webp")}
+          src={withShellImageVersion("/images/pals/poses/meadow-wave.webp")}
           alt=""
           className="lp-landing-pal lp-landing-pal-wave"
         />
         <ul className="lp-landing-tiles">
           {FEATURE_TILES.map(tile => (
             <li key={tile.id} className="lp-landing-tile">
-              <img src={withRepairedImageVersion(tile.image)} alt="" className="lp-landing-tile-art" loading="lazy" decoding="async" />
+              <img {...landingImage(tile.image, "tile", "150px")} alt="" className="lp-landing-tile-art" loading="lazy" decoding="async" />
               <h3>{tile.title}</h3>
               <p>{tile.text}</p>
             </li>
@@ -229,12 +251,13 @@ export function StudentEntryPage({ onStudent, onTeacher, onTry }) {
             up means the next world opens.
           </p>
         </div>
+        {/* Covering a 280px-tall card uses 840px of its 3:1 panorama before cropping. */}
         <ul className="lp-landing-world-grid">
           {WORLD_CARDS.map(world => (
             <li key={world.id} className="lp-landing-world">
-              <img className="lp-landing-panorama" src={withRepairedImageVersion(world.panorama)} alt="" loading="lazy" decoding="async" />
+              <img className="lp-landing-panorama" {...landingImage(world.panorama, "panorama", "840px")} alt="" loading="lazy" decoding="async" />
               <span className="lp-landing-world-band">
-                <img src={withRepairedImageVersion(world.emblem)} alt="" loading="lazy" decoding="async" />
+                <img {...landingImage(world.emblem, "emblem", "18px")} alt="" loading="lazy" decoding="async" />
                 {world.band}
               </span>
               <h3>{world.name}</h3>
@@ -297,14 +320,14 @@ export function StudentEntryPage({ onStudent, onTeacher, onTry }) {
           </ul>
         </div>
         <div className="lp-landing-safe-art" aria-hidden="true">
-          <img src={withRepairedImageVersion("/images/pals/poses/dino-read.webp")} alt="" loading="lazy" decoding="async" />
-          <img src={withRepairedImageVersion("/images/pals/poses/moonwood-celebrate.webp")} alt="" loading="lazy" decoding="async" />
+          <img src={withShellImageVersion("/images/pals/poses/dino-read.webp")} alt="" loading="lazy" decoding="async" />
+          <img src={withShellImageVersion("/images/pals/poses/moonwood-celebrate.webp")} alt="" loading="lazy" decoding="async" />
         </div>
       </section>
 
       {/* ── Final call to action ──────────────────────────────────────── */}
       <section className="lp-landing-final" aria-labelledby="landing-final-title">
-        <img className="lp-landing-panorama" src={withRepairedImageVersion("/images/pals/moonwood-panorama.webp")} alt="" loading="lazy" decoding="async" />
+        <img className="lp-landing-panorama" {...landingImage("/images/pals/moonwood-panorama.webp", "panorama", "(min-width: 720px) max(100vw, 840px), 1080px")} alt="" loading="lazy" decoding="async" />
         <h2 id="landing-final-title">Choose your space and start today.</h2>
         <p>One platform, with the right experience for every reader and teacher.</p>
         <div className="lp-landing-final-actions">

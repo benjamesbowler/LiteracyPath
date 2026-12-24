@@ -12,8 +12,21 @@ import { ASSESSMENT_REJECTED_IMAGE_HASHES } from "./assessmentImageReviewPolicy.
 import { OBJECTIVE_ASSESSMENT_IMAGE_STYLE_DECISIONS }
   from "./objectiveAssessmentImageStyleDecisions.generated.js";
 
+// This existing Mock illustration is also used for the spoken final-sound
+// task. Keep its own review because the objective-word set excludes pointers.
+const tailPath = "/images/assessment/literacy-mock/clarity/tail-v1.webp";
+const sharedSoundPicture = {
+  path: tailPath,
+  sha256: "cb0fd7ad5ecf3c0ef81dc89ed68d8e3b8fa68736a8b71c3c74c786cde2bba9d7",
+  reviewedAt: "2026-12-12", visualReview: "approved",
+  brightness: "bright", saturation: "bold", medium: "classic-flat-2d-cartoon",
+  contours: "crisp", surfaces: "smooth-solid", grain: false, paperOrCanvasTexture: false,
+  embossed: false, bevelled: false, faux3d: false, photoreal: false, painterly: false,
+  reviewNotes: "Checked at full and card size. The pointer singles out the dog’s tail. No book, letters or competing target remain."
+};
+
 const BASE_ASSESSMENT_IMAGE_STYLE_DECISIONS = Object.freeze(
-  Object.fromEntries(Object.entries(RAW_BASE_ASSESSMENT_IMAGE_STYLE_DECISIONS)
+  Object.fromEntries(Object.entries({ ...RAW_BASE_ASSESSMENT_IMAGE_STYLE_DECISIONS, [tailPath]: sharedSoundPicture })
     .filter(([, decision]) => !ASSESSMENT_REJECTED_IMAGE_HASHES[decision.sha256]))
 );
 

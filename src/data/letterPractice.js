@@ -31,7 +31,7 @@ export function getLetterPracticeTraceLesson(lesson, round) {
 // a heard-sound question. Printed-letter matching has a different contract.
 export const letterPracticeSoundKey = letter => ["C", "K"].includes(letter.toUpperCase()) ? "k" : letter.toLowerCase();
 
-export function buildLetterPracticeQuestions({ letter, round, step, seed, reviewLetters = [] }) {
+export function buildLetterPracticeQuestions({ letter, round, step, seed, reviewLetters = [], reviewSchedule = 2 }) {
   const lesson = getLessonByLetter(letter);
   const activity = LETTER_PRACTICE_ROUNDS[round - 1]?.activities[step - 2];
   if (!lesson || !activity || ["listen", "match"].includes(activity)) return [];
@@ -41,12 +41,20 @@ export function buildLetterPracticeQuestions({ letter, round, step, seed, review
     .filter(value => value !== lesson.letter && allLetters.includes(value)), random);
   const words = shuffled(lesson.words, random);
   const modes = ["picture-word", "letter-pair", "letter-sound", "word-letter"];
+  const pictured = new Map();
   const questions = Array.from({ length: letterPracticeQuestionCount(round) }, (_, index) => {
-    const mode = activity === "mixed" ? modes[index % modes.length] : activity;
-    const isReview = mode !== "picture-word" && review.length && index % 2 === 1;
+    // Swap the neighbours in alternate sets so each mixed skill is taught
+    // and revisited once. Existing saved decks keep their original order.
+    const mixed = activity === "mixed";
+    const slot = index % modes.length;
+    const mode = mixed ? modes[reviewSchedule === 2 && index % 8 >= 4 ? slot ^ 1 : slot] : activity;
+    const isReview = (mode !== "picture-word" || mixed && reviewSchedule === 2) && review.length && index % 2 === 1;
     const targetLesson = isReview ? getLessonByLetter(review[Math.floor(index / 2) % review.length]) : lesson;
     const targetLetter = targetLesson.letter;
-    const targetWord = targetLesson === lesson ? words[index % words.length] : targetLesson.words[index % targetLesson.words.length];
+    const choices = targetLesson === lesson ? words : targetLesson.words;
+    const wordIndex = reviewSchedule === 2 && mixed && mode === "picture-word" ? pictured.get(targetLetter) || 0 : index;
+    if (mode === "picture-word") pictured.set(targetLetter, wordIndex + 1);
+    const targetWord = choices[wordIndex % choices.length];
     const upper = (index + step) % 2 === 0;
     const displayLetter = upper ? targetLetter : targetLetter.toLowerCase();
     const letterDistractors = shuffled(allLetters.filter(value => value !== targetLetter

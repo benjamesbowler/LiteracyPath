@@ -192,7 +192,7 @@ test("Words keeps family choice open and the letter-only assignment still works"
   await page.goto(`${PREVIEW}?surface=phonics&island=words`, { waitUntil: "domcontentloaded" });
   const surface = page.locator("[data-child-surface=phonics]");
   const families = surface.locator(".cvc-family-card");
-  await expectPagedChoices(surface, families, { pagerLabel: "Word family pages", expectedCount: 8 });
+  await expectPagedChoices(surface, families, { pagerLabel: "Word family pages", expectedCount: 10 });
   await families.first().click();
   await expect(surface.locator(".cvc-learning-flow")).toBeVisible();
   await page.goto(`${PREVIEW}?surface=phonics&island=words&lockedLetters=1`, { waitUntil: "domcontentloaded" });

@@ -35,7 +35,7 @@ test("scaffolded and modeled steps never mint independent evidence", () => {
     { attempts: 3, audioDelivery: "unavailable", supportUsed: ["correction"] }
   ]);
   assert.deepEqual(evidence, { step: "build", completionKind: "supported", audioDelivery: "unavailable",
-    firstResponse, attempts: 5, supportUsed: ["authored_ghost", "correction"], independent: false });
+    firstResponse, attempts: 5, supportUsed: ["authored_ghost", "correction", "media_unavailable"], independent: false });
   assert.equal(cvcStepEvidence("magic", [{ audioDelivery: "delivered" }]).independent, false);
   assert.equal(cvcStepEvidence("hear", [{ audioDelivery: "delivered" }]).completionKind, "exposure");
 });

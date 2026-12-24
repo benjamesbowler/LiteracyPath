@@ -1,3 +1,4 @@
+import { reelReadClues, reelReadStationaryChoices } from './reelReadClues.js';
 import { createReelReadRenderMotion } from './reelReadRenderMotion.js';
 import { getArcadeCuePicture } from '../../../../data/arcadeCuePictures.js';
 import { speakWord } from '../../../../utils/learnGamesAudio.js';
@@ -38,6 +39,9 @@ export function createReelReadEngine(mount, options) {
   const aimCosts = [];
   let lastAimAt = -Infinity, aimSteering = 0, aimForecastCount = 0, lastAim = null;
   let pendingInput = null, artReadyAt = null;
+  const grounds = ['Willow cove','Sunset bay','Crystal reach'];
+  let ground = journeyIndex%3;
+  for (const level of ladder) level.ground=ground;
   const state = { stage, originStage: restored?.originStage ?? stage, level: ladder[stage],
     evidence: restored?.evidence || newReelReadEvidence(), elapsed: restored?.elapsed || 0,
     boatPosition: restored?.boatPosition ?? .34, boatVelocity: 0, facing: restored?.facing || 'right',
@@ -97,7 +101,7 @@ export function createReelReadEngine(mount, options) {
   function notify() {
     const task = reelReadTaskDescription(state.level);
     options.onHud({ stage: state.stage, totalStages: ladder.length, pond: state.fight?.pond.name, compact:height<=420,
-      score: state.score, picture: getArcadeCuePicture(state.level.target), instruction: task.instruction,taskMode:task.mode,
+      score: state.score, silentClue: reelReadClues[state.level.target], picture: getArcadeCuePicture(state.level.target), instruction: task.instruction,taskMode:task.mode,
       compactInstruction:task.mode==='meaning'?task.operation==='opposite-meaning'?'Opposite words.':'Same meaning.':'Parts in order.',
       acceptedWords: [...state.acceptedWords], landedWords: [...state.landedWords], totalParts: state.level.correctWords.length,
       hintMistakes: state.hintMistakes, hint: task.mode === 'meaning'
@@ -107,7 +111,7 @@ export function createReelReadEngine(mount, options) {
       celebrating: state.celebrating, target: state.celebrating ? state.level.target : '',
       coach: state.coach, saveError: state.saveError, fighting: Boolean(state.fight), reeling: state.reeling,
       tension: state.fight?.tension || 0, lineProgress: state.fight ? 1-state.fight.remaining/state.fight.initialLength : 0,
-      choices: state.fish.map(({id,word})=>({id,word})) }); lastHudAt = state.elapsed;
+      choices: reelReadStationaryChoices(state.fish) }); lastHudAt = state.elapsed;
   }
   function finishTrip() {
     state.celebrating = true; state.celebrationAt = state.elapsed; state.coach = 'Your catch is complete!'; releaseInputs();
@@ -149,8 +153,8 @@ export function createReelReadEngine(mount, options) {
       speakHit(fish.word,!result.row.correct);
       if (!result.row.correct) {
         state.mistakes++; state.hintMistakes++; state.errorAt = state.elapsed; markSupported('word-parts-retry');
-        state.coach = state.level.mode === 'meaning' ? 'That word does not match the clue. Listen and try again.'
-          : 'That part does not fit here. Listen and try again.'; sfx(playSoftBuzz);
+        state.coach = state.level.mode === 'meaning' ? `${fish.word} does not match the clue. Try again.`
+          : `${fish.word} does not fit here. Try another part.`; sfx(playSoftBuzz);
       } else { state.coach = state.level.mode==='meaning' ? 'Good match! Hold Reel. Let go to ease the line.'
         : 'Good part! Hold Reel. Let go to ease the line.'; sfx(playPopSound); }
       state.score = reelReadEvidenceScore(state.evidence); options.onScoreUpdate?.(state.score);
@@ -257,7 +261,7 @@ export function createReelReadEngine(mount, options) {
       if (rod) state.hook = { x: rod.tip.x+(fight.anchorX-rod.tip.x)*ratio,
         y: layout.waterTop+24+(fight.anchorY-layout.waterTop-24)*ratio, phase:'fight',source:'assistive' };
     } else if (state.hook) { state.hook.x *= width/oldWidth; state.hook.column *= width/oldWidth; }
-    placeSchool(); world.draw(state,performance.now()); options.onChoicePositions?.(state.fish); notify();
+    placeSchool(); world.draw(state,performance.now()); options.onChoicePositions?.(state.fish,width); notify();
   }
   function makeWorld() { return createReelReadWorld(canvas,{ difficulty,onDelivery: delivery => {
     options.onDelivery?.(delivery);
@@ -286,7 +290,7 @@ export function createReelReadEngine(mount, options) {
         accumulator -= 1/120;
       }
       const renderState = renderMotion.sample(accumulator * 120);
-      world.draw(renderState,at); options.onChoicePositions?.(renderState.fish);
+      world.draw(renderState,at); options.onChoicePositions?.(renderState.fish,width);
       if (pendingInput != null) { inputIntervals.push(performance.now()-pendingInput); if (inputIntervals.length > 500) inputIntervals.shift(); pendingInput = null; }
       if (state.elapsed-lastHudAt > .12) notify(); if (state.elapsed-lastSaveAt > 1) persist(false);
     }
@@ -296,6 +300,14 @@ export function createReelReadEngine(mount, options) {
   options.onProgressUpdate?.(stage,ladder.length); options.onScoreUpdate?.(state.score);
   speakTarget(); if (state.celebrating) finishTrip(); persist();
   return { pause,resume,hold,aimFish,retrySave:persist,
+    actionTools:()=>[{
+      title:'Fishing ground', options:grounds.map((label,i)=>({label,selected:i===ground,
+        disabled:Boolean(state.fight),choose:()=>{ground=i;for(const level of ladder)level.ground=i;placeSchool();}})),
+      note:'Fish slow down by the jetty and the swirling water.'
+    },{
+      title:'Casting distance',options:[{label:'Long cast',selected:Boolean(state.longCast),choose:()=>{state.longCast=!state.longCast;}}],
+      note:'The list steers the boat and casts the same hook.'
+    }],
     tap(action) { if(action==='cast'&&state.fight) {
       const owner='assistive:toggle'; if(held.has(owner))held.delete(owner);else held.set(owner,'cast');controlsChanged();
       state.coach=state.reeling?'Reeling. Tap again to ease.':'Easing the line. Tap to reel.';notify();

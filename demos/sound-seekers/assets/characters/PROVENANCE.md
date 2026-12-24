@@ -35,7 +35,7 @@ linear values during authoring. No special shader or texture loader is needed.
 
 | Model | Design | Height | Bytes | Triangles | Joints |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `bouncy.glb` | Sculpted honey-gold fleece, broad red scarf, two satin-silver five-turn coils, two hand hooves and two attached foot hooves | 2.2474 | 1,789,712 | 59,310 | 13 |
+| `bouncy.glb` | Sculpted honey-gold fleece, broad red scarf, two satin-silver five-turn coils, two hand hooves and two attached foot hooves | 2.2474 | 2,040,592 | 59,310 | 13 |
 | `woolly.glb` | Cream fleece, blue eyes, peach nose, four natural lamb legs, no springs | 2.2600 | 1,446,020 | 46,190 | 11 |
 | `clucky.glb` | Red-orange hen, red comb and paired wattles, tapered yellow beak, two wings and two three-toed feet | 1.6915 | 809,008 | 25,773 | 11 |
 | `splashy.glb` | Yellow duckling, small feather crest, orange bill, two wings and two webbed feet | 1.7534 | 841,404 | 26,999 | 11 |
@@ -44,7 +44,7 @@ Each GLB includes clips with the same names:
 
 | Character | `Idle` | `Walk` | `Celebrate` |
 | --- | --- | --- | --- |
-| Bouncy | 4-second breathing, ear motion and blink loop | 0.8333-second in-place spring step loop | 2.6667-second anticipation, jump, landing and settle |
+| Bouncy | 4-second breathing, ear motion and blink loop | 0.8333-second in-place two-spring bound | 2.6667-second anticipation, jump, landing and settle |
 | Woolly | 5-second breathing, head motion and blink loop | 1.3333-second in-place four-legged walk loop | 3-second gentle happy nod |
 | Clucky | 4-second breathing, head motion and blink loop | 1-second in-place two-legged walk loop | 2.5-second happy wing flutter |
 | Splashy | 4-second breathing, head motion and blink loop | 1-second in-place two-legged waddle loop | 2.5-second happy wing flutter |
@@ -57,7 +57,7 @@ during compression, walking and celebration.
 
 SHA-256:
 
-- `bouncy.glb`: `6acf121bd66a9246bacba05e72d2d0f50fa876628d04d0c3ecfd66b4fa01e819`
+- `bouncy.glb`: `f9b24e29eb6e982119bcbe05360743c8f25448119df7134a79a948f183b524ff`
 - `woolly.glb`: `f38f00ff7315c8ed5457b11bda06a03e9aaae65f2841ff332026be55f89ece44`
 - `clucky.glb`: `db7dc75ffd7d8768ac12489d32d78f68131eb47edbe6fe0d191a09a9e7181d81`
 - `splashy.glb`: `d8a63e9686e763f3ad24bc8f44c897ac0483abc5645c28959ec2207d410bd5eb`
@@ -81,6 +81,27 @@ clip durations are retained. Headless Chromium verified movement and recovery
 in the campaign, including desktop and emulated tablet jumping, and walking
 in Woodland Homecoming. Final asset and browser evidence is under
 `.artifacts/bouncy-refresh/` and `.artifacts/bouncy-visual-upgrade/final/`.
+
+The December revision bakes local occlusion into Bouncy's vertex colours.
+The paired spring bound travels 2.36 source metres per cycle. Both hooves
+stay planted from frames 0 to 4 of 20 at 24 fps, allowing the renderer to
+match stride length to speed in both games. Blender reopened the assembled
+four-character source. A fresh import of the runtime GLB retained the three
+clips, one skinned mesh, 13 bones and the colour attribute. The lowest vertex
+was at ground height on frames 0, 4 and 20 and 0.239 m up on frame 11.
+
+The other 30 hosts are repository-authored in
+`../../source/build_campaign_pals.py`. Their GLBs, counts and checksums live
+in `../pals/`. The recipe generates weighted leg joints, individual faces,
+walk cycles, local shading and per-vertex roughness and rim response. The
+camera-facing eye and ear actions in `campaignActing.js` also work with the
+original Blender cast.
+
+The wardrobe and furnishings are hand-built in `campaignOutfits.js` and
+`campaignTreehouse.js`. The small transparent wardrobe atlas is rendered
+from those exact models. With the local Vite server running, use
+`node demos/sound-seekers/source/render_wardrobe.mjs http://127.0.0.1:5173`
+from repository root, substituting the active port.
 
 Review evidence is kept in the ignored
 `.artifacts/sound-seekers-lantern-demo/characters/` folder at repository root.

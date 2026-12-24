@@ -12,6 +12,23 @@ This document separates **research-backed requirements** from **LiteracyPath pro
 
 The product owner restored the continuous Arcade engines on 2026-09-10. Preserve each game's movement, aiming, catching, steering and real-time play. Fix learning validity and accessibility inside that gameplay; do not replace it with staged select/confirm rounds or a shared practice shell without an explicit request to change the game.
 
+## My trip and free choice
+
+The optional picnic connects Letter Garden, Burrow Builders, Sentence Express and Lantern Lagoon. It reads existing progress and the current island. A player-built crossing must span flowing water with open landings. Undoing it restores the story state too. Free building, picnic placement, sound practice and card recall grant no extra stars, learning evidence or placement. Keep the complete catalogue available and respect teacher-selected games. Show a card again only after its Word Match board is completed.
+
+Mill Valley is another optional route through Burrow Builders, Letter Leap
+and Word Rescue. Its map reads existing game saves. The mill gate closes one
+edge of the water network, so the wheel, seedlings and map must agree after
+digging, turning, undoing and returning. A trip never unlocks a restricted game.
+
+Use a deliberate language decision to choose return practice. A missed jump,
+dropped catch, racing line, rally or rhythm result cannot make a word harder
+or change a child's literacy record. Keep the Sound Racer ghost local. Staging
+a Lagoon scene, reading a finished Grove story and trying a bonus repair are
+rehearsals. Keep them separate from scored turns and listening evidence.
+Preserve existing decks when resuming a journey created before the story or
+station sequence was introduced.
+
 ## Automatic completion and input continuity
 
 Completing the literacy task completes its game task. After a short readable feedback beat, advance automatically: no bell, whistle, GO tap, duplicate built-word gate, or finish-flag walk may be required after the answer is settled. Replay, next outing and exit remain explicit choices at natural stopping points. Preserve the existing save/recovery transaction before changing outings.
@@ -372,6 +389,15 @@ Letter Leap 2.0 is the reference brief. It records the real 0.12-second coyote w
 - **Automated checks:** `rocketRunRounds.test.js`, `premiumGameStandard.test.js`, `gameCheckpoints.test.js`, and the all-games iPad activity viewport browser check.
 - **Physical-device result:** unknown until the changed build is exercised on a real supported iPad; browser emulation is not recorded as a physical-device pass.
 
+### Arcade examples and physical feedback
+
+Open Mission guide and press Show me to follow a three-step example. Pause, replay or move one step at a time with the arrow buttons. The illustrations use separate examples and show touch and keyboard actions. They do not consume a prompt, edit a save or award evidence. The 16 Arcade titles and two Phonics journeys share this control. See `arcadeGuideExamples.js`, `ArcadeGuideDemo.jsx` and `tests/release/arcade-guide-demo.spec.js`.
+
+- Rocket Run, Letter Leap, Word Climb and Word Bridge show changes along the route through orbital landmarks, canopy movement, lanterns and fitted planks.
+- Sound Racer and Spell & Skate add optional steering challenges. Tower Tumble carries barrels through drops. Rally Pals marks the ball’s landing. Burrow Builders shows how placing or undoing a dam changes the river.
+- Sound Beat and SoundKeys show contact at the timing rail and keys. Rhyme Pop shows the path of the shot. Sound Safari responds to the player in each habitat.
+- Sentence Grove keeps the rover outside intact trunks. Sentence Express separates platform and train. Reel & Read shows where the line touches the water.
+
 ### Flagship arcade records
 
 The thirteen records below document intended version 2.0 contracts and mechanic
@@ -437,7 +463,7 @@ unknown until each changed build is exercised on a real supported iPad.
 
 #### Sound Beat 2.0
 
-- Sound Beat is a rhythm performance: tap the arriving authored sound notes; completing the sound sequence blends automatically. Space, Enter, Up and a full-stage touch tap share the action.
+- In Sound Beat, tap one of the four pads or press D, F, J or K when the corresponding note reaches the timing rail. Space, Enter or Arrow Up provides assistance. Tapping scenery does nothing. Completing the sequence blends automatically.
 - Missed words return with slower timing and wider hit windows. No extra blend confirmation is required after the sound sequence. Pause shifts the note schedule so hidden time cannot create misses.
 - Rhythm scores and completed performances describe supported practice, not independent literacy mastery. Preserve the rhythm mechanic rather than substituting untimed multiple-choice pads.
 - The word picture, recorded cues, replay, music preference and ten-track curriculum remain part of the game. Browser coverage is `arcade-gameplay-restoration.spec.js` and `sound-beat-replay.spec.js`.

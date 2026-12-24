@@ -1,7 +1,10 @@
-import { useRef, useState } from "react";
+import { LanternEncore } from "./ValleyEncore.jsx";
+import { wordMatchExample, wordMatchRecording } from "./wordMatchExamples.js";
+import { useEffect, useRef, useState } from "react";
 import { ArcadePracticeGame } from "./ArcadePracticeGame.jsx";
 import { CAST } from "../../../../features/soundSeekers/v3/content/cast.js";
-import { speakWord } from "../../../../utils/learnGamesAudio.js";
+import { stopCueAudio } from "../../../../utils/audio/cuePlayer.js";
+import { cancelSpeech, hasRecordedSpeech, speak, speakWord } from "../../../../utils/learnGamesAudio.js";
 import { useLearningResult } from "../../../../hooks/useLearningResult.js";
 import { LEARNING_PACE } from "../../../../utils/learningPace.js";
 import { practiceEvidence } from "./phonicsPlayModel.js";
@@ -16,12 +19,14 @@ export function WoodlandMemoryStage({ state, round = 0, setRound, isSoundEnabled
   const [boardIndex, setBoardIndex] = useState(() => resume?.boardIndex ?? Math.min(round, state.boards.length - 1));
   const [selected, setSelected] = useState(resume?.selected || []);
   const [matchedIds, setMatchedIds] = useState(() => resume?.matchedIds || state.boards.slice(0, round).flat().map(card => card.id));
-  const [message, setMessage] = useState("Turn over two cards. Find the same word.");
+  const [message, setMessage] = useState(resume?.message || "Turn over two cards. Find the same word.");
   const [lastWord, setLastWord] = useState(resume?.lastWord || "");
   const selectedRef = useRef(resume?.selected || []);
   const matchedRef = useRef(new Set(matchedIds));
   const attemptsRef = useRef(new Map(resume?.attempts || []));
   const lockedRef = useRef(false);
+  const exampleVoice = useRef(null);
+  useEffect(() => () => exampleVoice.current?.abort(), [paused, isSoundEnabled]);
   const cards = state.boards[boardIndex];
   const pairsOnBoard = cards.filter(card => matchedIds.includes(card.id)).length / 2;
   const total = state.cards.length / 2;
@@ -44,12 +49,14 @@ export function WoodlandMemoryStage({ state, round = 0, setRound, isSoundEnabled
   function choose(card) {
     if (paused || lockedRef.current || selectedRef.current.length >= 2 || matchedRef.current.has(card.id)
       || selectedRef.current.some(item => item.id === card.id)) return;
+    exampleVoice.current?.abort();
+    stopCueAudio();
     setLastWord(card.word);
-    if (isSoundEnabled) ownReplay(speakWord(card.word));
     const next = [...selectedRef.current, card];
     selectedRef.current = next;
     setSelected(next);
     if (next.length === 1) {
+      if (isSoundEnabled) ownReplay(speakWord(card.word));
       setMessage(`This says ${card.word}. Find its matching word.`);
       return;
     }
@@ -79,15 +86,34 @@ export function WoodlandMemoryStage({ state, round = 0, setRound, isSoundEnabled
     addScore(12);
     const nextCorrect = matchedRef.current.size / 2;
     setCorrect(nextCorrect);
-    setMessage(`${card.word} and ${card.word} match! A lantern is lit.`);
+    const board = (state.startBoard || 0) + boardIndex;
+    const phrase = wordMatchRecording(card.word, board) || wordMatchExample(card.word, board, hasRecordedSpeech);
+    const recorded = phrase && hasRecordedSpeech(phrase);
+    const parts = phrase ? phrase.split(" ") : [];
+    const canSoundOut = parts.length && parts.every(hasRecordedSpeech);
+    const playExample = async () => {
+      if (!isSoundEnabled) return;
+      if (recorded) return speak(phrase);
+      if (!canSoundOut) return speakWord(card.word);
+      // Older examples have a printed phrase and separate word clips. Use
+      // both in order or leave the phrase printed. Never voice a fragment.
+      cancelSpeech();
+      exampleVoice.current?.abort();
+      const controller = new AbortController();
+      exampleVoice.current = controller;
+      for (const part of parts) {
+        if (controller.signal.aborted) return;
+        await speak(part, { signal: controller.signal });
+      }
+    };
+    setMessage(phrase ? `A match! Read “${phrase}” together.` : `${card.word} and ${card.word} match! A lantern is lit.`);
     if (cards.every(item => matchedRef.current.has(item.id))) {
       lockedRef.current = true;
-      holdResult(() => advanceBoard(nextCorrect), LEARNING_PACE.word,
-        () => isSoundEnabled ? speakWord(card.word) : undefined);
-    }
+      holdResult(() => advanceBoard(nextCorrect), (recorded || canSoundOut) && isSoundEnabled ? LEARNING_PACE.sentence : LEARNING_PACE.word, playExample);
+    } else ownReplay(playExample());
   }
 
-  useStageSnapshot(() => ({ boardIndex, selected, matchedIds, lastWord, attempts: [...attemptsRef.current] }), onSnapshot);
+  useStageSnapshot(() => ({ boardIndex, selected, matchedIds, lastWord, message, attempts: [...attemptsRef.current] }), onSnapshot);
   const restoredComplete = resume?.matchedIds && cards.every(card => resume.matchedIds.includes(card.id));
   useResumeTransition(restoredComplete || resume?.selected?.length === 2, () => {
     if (restoredComplete) advanceBoard(correct);
@@ -104,10 +130,10 @@ export function WoodlandMemoryStage({ state, round = 0, setRound, isSoundEnabled
       <div><strong>Light Luna’s lanterns</strong><span>Turn over two cards with the same word.</span></div>
       <span className="pr-count">Board {boardIndex + 1}/{state.boards.length}<small>{correct}/{total} pairs</small></span>
       <button type="button" className="pr-replay" disabled={!canReplayWord}
-        aria-label="Hear last revealed word" onClick={() => ownReplay(replayWord())}>♪<small>Hear</small></button>
+        aria-label="Hear last revealed word" onClick={() => { exampleVoice.current?.abort(); ownReplay(replayWord()); }}>♪<small>Hear</small></button>
     </header>
     <div className="pr-memory-clearing">
-      <div className="pr-luna-perch" aria-hidden="true"><img src={CAST.luna.sprite} alt="" onError={event => { event.currentTarget.hidden = true; }} /><span /></div>
+      <div className="pr-luna-perch" style={{ "--pairs": pairsOnBoard }} aria-hidden="true"><img src={CAST.luna.sprite} alt="" onError={event => { event.currentTarget.hidden = true; }} /><span /></div>
       <div className="pr-lantern-line" aria-label={`${pairsOnBoard} of 4 lanterns lit`}>
         {[0, 1, 2, 3].map(index => <span key={index} className={`pr-lantern${index < pairsOnBoard ? " is-lit" : ""}`} aria-hidden="true"><i />{index < pairsOnBoard ? "✓" : ""}</span>)}
       </div>
@@ -120,7 +146,7 @@ export function WoodlandMemoryStage({ state, round = 0, setRound, isSoundEnabled
             className={`pp-memory-card pr-memory-card${visible ? " is-revealed" : ""}${matched ? " is-matched" : ""}`}
             aria-label={`${matched ? "Matched" : visible ? "Revealed" : "Hidden"} card ${index + 1} of ${cards.length}${visible ? `: ${card.word}` : ""}`}
             onClick={() => choose(card)}>
-            <span className="pr-card-corner" aria-hidden="true">{matched ? "✓" : index + 1}</span>
+            <span className="pr-card-corner" aria-hidden="true">{matched ? "✓" : ""}</span>
             <span className="pp-card-front pr-card-word" aria-hidden={!visible}
               style={{ "--word-fit-units": Math.max(1, card.word.length * .55) }}>{visible ? card.word : ""}</span>
             {!visible && <span className="pr-card-leaf" aria-hidden="true">❧</span>}
@@ -134,5 +160,5 @@ export function WoodlandMemoryStage({ state, round = 0, setRound, isSoundEnabled
 
 const stages = { memory: WoodlandMemoryStage };
 export default function SightWordMemory(props) {
-  return <ArcadePracticeGame {...props} title="Sight Word Memory" mode="memory" stageComponents={stages} />;
+  return <ArcadePracticeGame Review={LanternEncore} {...props} title="Sight Word Memory" mode="memory" stageComponents={stages} />;
 }

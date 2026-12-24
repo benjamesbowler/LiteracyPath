@@ -5143,8 +5143,11 @@ class QuestPixelScene extends Phaser.Scene {
       const dx = this.pointerTarget.x - this.player.x;
       const dy = this.pointerTarget.y - this.player.y;
       const distance = Math.hypot(dx, dy);
-      if (distance <= 4) this.pointerTarget = null;
-      else {
+      if (distance <= 4) {
+        // Stop at the tap instead of coasting past it during input release.
+        this.pointerTarget = null;
+        body.setVelocity(0, 0);
+      } else {
         const steering = questPointerObstacleVector({
           playerX: this.player.x,
           playerY: this.player.y,

@@ -13,7 +13,7 @@ function previewUrl(scope, resume = false) {
 async function explore(page, scope, resume = false) {
   await page.goto(previewUrl(scope, resume));
   const game = page.locator(GAME);
-  await game.getByRole("button", { name: "Start exploring", exact: true }).click();
+  await game.getByRole("button", { name: resume ? "Back to Hollow Tree" : "Start exploring", exact: true }).click();
   await expect(game).toHaveAttribute("data-mode", "explore");
   await expect(game).toHaveAttribute("data-scene-ready", "true", { timeout: 30_000 });
   await expect(page.locator(CANVAS)).toHaveAttribute("data-phase", "explore");
@@ -131,6 +131,11 @@ test("guided trail walks to each real marker and saves a narrative discovery wit
     }
     await expect(canvas).toHaveAttribute("data-trail-index", String(marker), { timeout: 75_000 });
     expect(await canvas.evaluate(element => [element.dataset.playerX, element.dataset.playerZ])).not.toEqual(position);
+    if (marker === 1) {
+      await expect.poll(async ()=>(await snapshot(page,scope)).campaign.gameDiscoveries['meadow-01:trail-1']).toMatchObject({narrativeOnly:true});
+      await explore(page,scope,true);
+      await expect(canvas).toHaveAttribute('data-trail-index','1');
+    }
     await expect(game).toHaveAttribute("data-mode", "explore");
   }
 

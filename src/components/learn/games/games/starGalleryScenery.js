@@ -13,6 +13,48 @@ export function groveSceneryPlan(world) {
     ])) };
 }
 
+// The same soil tile feeds both the Canvas recovery and the WebGL road.
+function wornGravel(image,world) {
+  if(typeof document==='undefined')return image;
+  const c=document.createElement('canvas');c.width=c.height=512;
+  const ctx=c.getContext('2d');
+  if(!ctx)return image;
+  ctx.drawImage(image,0,0,512,512);
+  ctx.fillStyle={meadow:'#eec2778c',dino:'#c479407a',moonwood:'#9589b694'}[world]||'#edc28880';
+  ctx.fillRect(0,0,512,512);
+  const tyre=ctx.createLinearGradient(0,0,512,0);
+  for(const [x,a] of [[0,0],[.19,.02],[.3,.19],[.39,.025],[.5,.01],[.61,.025],[.7,.19],[.81,.02],[1,0]])tyre.addColorStop(x,'rgba(90,49,34,'+a+')');
+  ctx.fillStyle=tyre;ctx.fillRect(0,0,512,512);
+  ctx.globalCompositeOperation='destination-in';
+  const edge=ctx.createLinearGradient(0,0,512,0);
+  for(const [x,a] of [[0,0],[.04,0],[.14,.7],[.22,1],[.78,1],[.86,.7],[.96,0],[1,0]])edge.addColorStop(x,'rgba(0,0,0,'+a+')');
+  ctx.fillStyle=edge;ctx.fillRect(0,0,512,512);
+  ctx.globalCompositeOperation='source-over';
+  let seed=121;
+  const random=()=>((seed=Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
+  for(let i=0;i<470;i++){
+    const x=25+random()*66,y=random()*512;
+    ctx.fillStyle=i%3?'#ffecb44d':'#392c2740';
+    ctx.beginPath();ctx.ellipse(i%2?x:512-x,y,1+random()*5,1+random()*2,random()*2,0,Math.PI*2);ctx.fill();
+  }
+  return c;
+}
+
+// Soften the high-frequency blades once per world. Canvas and Three use
+// the same reduced-contrast tile, including at the seam between paths.
+function groveGrass(image,world) {
+  if (typeof document === 'undefined') return image;
+  const tile = document.createElement('canvas');
+  tile.width = image.width; tile.height = image.height;
+  const ctx = tile.getContext('2d');
+  if (!ctx) return image;
+  ctx.fillStyle = world === 'moonwood' ? '#64709a' : world === 'dino' ? '#92aa63' : '#88bd75';
+  ctx.fillRect(0,0,tile.width,tile.height);
+  ctx.globalAlpha = .14;
+  ctx.drawImage(image,0,0);
+  return tile;
+}
+
 // One engine owns its texture instances and decoded-image references. These
 // surfaces decorate the existing world; answer placement/collision are external.
 export function createGroveSceneryDetails(THREE, { world, root, ground, paths, atlases }) {
@@ -37,12 +79,19 @@ export function createGroveSceneryDetails(THREE, { world, root, ground, paths, a
   const ready = bank.preload().then(decoded => {
     if (disposed) return false;
     ['grass','soil','horizon','kit'].forEach((name,index) => { if(decoded[index]) images[name] = decoded[index]; });
-    if (images.grass) { const map=texture(images.grass,[(236 + 20) / plan.groundTileWorldSize,(176 + 20) / plan.groundTileWorldSize]);map.offset.y=(1-map.repeat.y%1)%1;replaceMap(ground,map); }
-    if (images.soil) { const map=texture(images.soil,[1,24]); paths.traverse(mesh => { if(mesh.isMesh)replaceMap(mesh,map); }); }
+    if (images.grass) { images.grass=groveGrass(images.grass,world); const map=texture(images.grass,[(236 + 20) / plan.groundTileWorldSize,(176 + 20) / plan.groundTileWorldSize]);map.offset.y=(1-map.repeat.y%1)%1;replaceMap(ground,map); }
+    if (images.soil) {
+      const map=texture(wornGravel(images.soil,world),[1,24]);
+      paths.traverse(mesh=>{
+        if(!mesh.isMesh)return;
+        mesh.material.transparent=true;mesh.material.depthWrite=false;mesh.renderOrder=-2;
+        replaceMap(mesh,map);
+      });
+    }
     if (images.horizon) {
       const map=texture(images.horizon),material=new THREE.MeshBasicMaterial({map,transparent:true,alphaTest:.025,depthWrite:false,side:THREE.FrontSide,toneMapped:false,fog:false});materials.add(material);
       const geometry=new THREE.PlaneGeometry(128 * images.horizon.width / images.horizon.height,128);geometries.add(geometry);
-      for(const place of plan.horizons){const mesh=new THREE.Mesh(geometry,material);mesh.position.set(place.x,place.y,place.z);mesh.rotation.y=place.yaw;mesh.renderOrder=-4;mesh.userData.groveAuthoredHorizon=true;group.add(mesh);}
+      for(const place of plan.horizons){const mesh=new THREE.Mesh(geometry,material);mesh.position.set(place.x,place.y + 11,place.z);mesh.rotation.y=place.yaw;mesh.renderOrder=-4;mesh.userData.groveAuthoredHorizon=true;group.add(mesh);}
     }
     if (images.kit) {
       const map=texture(images.kit),material=new THREE.MeshBasicMaterial({map,transparent:true,alphaTest:.04,depthWrite:true,side:THREE.DoubleSide,toneMapped:false});materials.add(material);

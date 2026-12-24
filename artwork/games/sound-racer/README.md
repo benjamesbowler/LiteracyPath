@@ -15,3 +15,7 @@ Runtime coordinates are +Y up and -Z forward. Four roll bones use local Y along 
 `asset-record.json` records the driver export. `scenery-provenance.json` records the retained CC0 KayKit files, licenses, exact library source revisions and local hashes. No additional model bank was copied. Roadside placement checks the complete route, including neighbouring hairpin arms. Joined kerbs and barriers use the same sampled physical route as the kart and gates.
 
 Focused regression: `tests/unit/soundRacerProduction.test.js` checks exported skinned contacts and runtime mixer behaviour, not only glTF metadata. Browser checks are in `tests/release/sound-racer-production.spec.js` and the existing circuit suite. Mechanical and desktop browser evidence does not establish physical-device performance, listening approval or child-play validation.
+
+## Local gameplay update, 14 December 2026
+
+Near trees use one instanced grove of fruit trees, palms or mushroom clusters. The painted tree atlas remains available at distance and in Canvas. The sun, haze and key light change with lap distance. Optional bend lines add two, three and four hoops on successive laps and keep the existing merge and reading windows. Hoop counts are transient motor feedback. The active driver, words, evidence and saves retain their original ownership.

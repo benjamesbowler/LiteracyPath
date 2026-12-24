@@ -113,14 +113,15 @@ test("the daily mission excludes a quarantined book", () => {
     new URL("../../src/utils/dailyMission.js", import.meta.url),
     "utf8"
   );
-  assert.match(dailyMissionSource, /filterPublishedGuidedReadingBooks\(\s*\[\.\.\.GUIDED_READING_BOOK_INDEX\]/);
-  assert.match(dailyMissionSource, /buildDailyMission\(scope, quarantinedBookIds\)/);
+  assert.match(dailyMissionSource, /filterPublishedGuidedReadingBooks\(\s*filterSample\("books",\s*\[\.\.\.GUIDED_READING_BOOK_INDEX\]\),\s*quarantinedBookIds/);
+  assert.match(dailyMissionSource, /buildDailyMission\(scope, quarantinedBookIds, readingAnchorCycle\)/);
 
   const studentHomeSource = readFileSync(
     new URL("../../src/components/StudentHomePage.jsx", import.meta.url),
     "utf8"
   );
-  assert.match(studentHomeSource, /buildDailyMission\(progressScopeKey, quarantinedBookIds\)/);
+  assert.match(dailyMissionSource, /nextBook\(scope, quarantinedBookIds, quest, saved\.bookId, readingAnchorCycle\)/);
+  assert.match(studentHomeSource, /buildDailyMission\(progressScopeKey, quarantinedBookIds, readingAnchorCycle\)/);
   assert.match(appSurfaceSource, /<StudentHomePage[\s\S]*?quarantinedBookIds=\{quarantinedReadingBookIds\}/);
 });
 

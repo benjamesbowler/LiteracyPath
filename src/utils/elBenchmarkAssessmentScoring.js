@@ -217,6 +217,9 @@ function baseQuestionRecord(item, response, result = {}) {
     questionId: item.id,
     prompt: item.prompt || item.teacherSay || "",
     targetWord: item.targetWord || "",
+    ...(typeof item.previouslyOffered === "boolean" && {
+      previouslyOffered: item.previouslyOffered, sharedAnchor: item.sharedAnchor === true
+    }),
     targetPattern: item.strand || item.microphase || "",
     itemKey: item.targetWord || item.strand || item.bandId || item.id,
     itemType: item.kind,
@@ -1522,7 +1525,17 @@ export function scoreElBenchmarkSession(session = {}) {
     accuracy: scoringSuppressed ? null : domain.accuracy,
     questionRecords: domain.questionRecords,
     subtestScores: domain.subtestScores,
-    metrics: { ...domain.metrics, scoringSuppressed },
+    metrics: { ...domain.metrics, scoringSuppressed,
+      ...(plan.assessmentId === EL_BENCHMARK_IDS.DECODING && {
+        wordExposure: domain.questionRecords.reduce((counts, row) => {
+          if (row.administrationStatus === "administered") {
+            const key = row.previouslyOffered === true ? "repeated" : row.previouslyOffered === false ? "noRecordedExposure" : "unknown";
+            counts[key]++;
+          }
+          return counts;
+        }, { repeated: 0, noRecordedExposure: 0, unknown: 0 }),
+      }),
+    },
     validationIssues,
     candidatePlacement: scoringSuppressed ? suppressedPlacement : domain.candidatePlacement,
     confirmedPlacement: routingProvenance.confirmedPlacement,

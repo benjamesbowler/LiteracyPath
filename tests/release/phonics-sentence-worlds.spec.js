@@ -13,6 +13,16 @@ async function open(page, game, difficulty = "easy", sound = 0) {
   await page.goto(`/preview/game-overlay.html?game=${game}&difficulty=${difficulty}&sound=${sound}`);
   await expect(page.locator(".psw-game")).toBeVisible();
 }
+test("tablet Hopscotch character clears the sentence even with a short playfield", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 668 });
+  await open(page, "word-hopscotch");
+  const hero = page.locator(".psw-hop-hero");
+  await expect(hero).toBeVisible();
+  const text = await page.locator(".psw-sentence-model").boundingBox();
+  const character = await hero.boundingBox();
+  expect(character.y).toBeGreaterThanOrEqual(text.y + text.height);
+});
+
 async function pausedRetry(page, title, action) {
   await page.getByRole("button", { name: `Pause ${title}`, exact: true }).click();
   await expect(page.getByRole("dialog", { name: `${title} paused`, exact: true })).toBeVisible();
@@ -122,7 +132,12 @@ for (const difficulty of ["easy", "medium", "hard"]) {
     const wrong = bins.find(bin => bin !== target);
     await expect(page.getByRole("button", { name: `Sort into ${wrong} chute`, exact: true })).toBeEnabled();
     await page.getByRole("button", { name: `Sort into ${wrong} chute`, exact: true }).click();
-    await expect(page.locator(".psw-feedback")).toHaveText("Listen again. Which starting sound do you hear?");
+    const cue = word.startsWith(wrong) ? "Both fit. Pick the longer group."
+      : wrong.startsWith(target) ? "Only the first letter fits. Try again."
+        : "Say the word slowly. Check the first letter.";
+    await expect(page.locator(".psw-feedback")).toHaveText(`You chose ${wrong}. ${cue}`);
+    await expect(page.locator(".psw-feedback")).not.toContainText(new RegExp(`\\b${word}\\b`, "i"));
+    await expect(page.locator(".psw-letters")).toHaveCount(0);
     await expect(page.locator(".psw-factory-parcel")).not.toContainText(word);
     const choice = page.getByRole("button", { name: `Sort into ${target} chute`, exact: true });
     await expect(choice).toBeEnabled();
@@ -319,19 +334,24 @@ test("repair voice reads only the instruction before an answer, then the actual 
   await expect.poll(() => requested.some(url => url.endsWith(getLedaInstructionAudioPath(fix.say)))).toBe(true);
 });
 
-test("missing punctuation instructions expose Read text without voicing the completed answer early", async ({ page }) => {
-  const requested = [];
+test("recorded punctuation instructions play before the answer and the repaired sentence follows it", async ({ page }) => {
+  const requested = [], delivered = [];
   page.on("request", request => { if (request.url().endsWith(".mp3")) requested.push(request.url()); });
-  await page.route("**/*.mp3", route => route.abort());
+  page.on("response", response => { if (response.ok() && response.url().endsWith(".mp3")) delivered.push(response.url()); });
   const fix = SENTENCE_FIX.easy[1];
+  const instruction = getLedaInstructionAudioPath(fix.prompt);
+  const completed = getLedaInstructionAudioPath(fix.say);
+  expect(instruction).toMatch(/\/finish-this-calm-telling-sentence-[a-z0-9]+\.mp3$/);
+  expect(completed).toBeTruthy();
   await openRepairFixture(page, fix);
   await expect(page.locator(".psw-hud")).toContainText(fix.prompt);
-  await expect(page.getByRole("button", { name: "Read the sign", exact: true })).toBeDisabled();
-  await expect(page.locator(".psw-replay")).toContainText("Read text");
-  expect(requested.some(url => url.endsWith(getLedaInstructionAudioPath(fix.say)))).toBe(false);
+  await page.getByRole("button", { name: "Hear the repair instruction", exact: true }).click();
+  await expect.poll(() => delivered.some(url => url.endsWith(instruction))).toBe(true);
+  expect(requested.some(url => url.endsWith(completed))).toBe(false);
   await page.getByRole("button", { name: "Use full stop", exact: true }).press("Enter");
   await expect(page.locator(".psw-repair-sign p")).toHaveText(fix.say);
   await expect(page.getByRole("button", { name: "Hear the fixed sentence", exact: true })).toBeEnabled();
+  await expect.poll(() => delivered.some(url => url.endsWith(completed))).toBe(true);
 });
 
 test("accepted pronoun her retains Read text and never plays the canonical his sentence", async ({ page }) => {

@@ -1,0 +1,157 @@
+{
+  "source": "../../source/build_campaign_pals.py",
+  "creator": "LiteracyPath",
+  "rights": "First-party Sound Seekers game assets",
+  "models": {
+    "muddy": {
+      "bytes": 219860,
+      "triangles": 7304,
+      "sha256": "3cc89124bedcc88ccf576a68063fb698316d8ee829f8155e66a885429d37342e"
+    },
+    "tiny": {
+      "bytes": 191172,
+      "triangles": 6224,
+      "sha256": "d58edf9d343f50043ee282c2fc0eda645db9d54d15a289506254dd8cfe9b85bb"
+    },
+    "shy": {
+      "bytes": 191176,
+      "triangles": 6224,
+      "sha256": "4a55d8b4ae461091db1f79a8ebc886197058c93f1433114d929350423cbfad2a"
+    },
+    "sleepy": {
+      "bytes": 179180,
+      "triangles": 5920,
+      "sha256": "0cb049c64146b8eda87ab75ca16544ff0f60b35c8ce0b5a07518dd1285828c91"
+    },
+    "brave": {
+      "bytes": 169292,
+      "triangles": 5644,
+      "sha256": "f732c3944d946ab1249066c4356efd05e823db97e1d708ec7661eb45b3175287"
+    },
+    "giggly": {
+      "bytes": 169304,
+      "triangles": 5644,
+      "sha256": "9f2afdebdd1f1d42195a2d94b81a77310a0f8b126ee5dc4a53749c428254a612"
+    },
+    "hungry": {
+      "bytes": 222196,
+      "triangles": 7476,
+      "sha256": "f6bd569e1a0fd1a3c1b7161fe9b8dad6ad363541b57b23d2a19127118d367a70"
+    },
+    "cuddly": {
+      "bytes": 208428,
+      "triangles": 6792,
+      "sha256": "006976eaa0284e14f9491fbc7a55908b4cce8715ea7e76728240fc0ba1676dc1"
+    },
+    "noisy": {
+      "bytes": 185572,
+      "triangles": 6144,
+      "sha256": "f479f918d750c091c548f5850b92665ecd4fd4d2a361e4472f2324060a028be7"
+    },
+    "speedy": {
+      "bytes": 194920,
+      "triangles": 6348,
+      "sha256": "72abdd6a4fd7b9fefd9cfd8befb77c67a2a07f2f497e3cfc36a9f61b23997141"
+    },
+    "sunny": {
+      "bytes": 304632,
+      "triangles": 10352,
+      "sha256": "4d1dc9c0dc31d17a68bf0acf8caa234db2795da932427cc37fe6339b48760509"
+    },
+    "clumsy": {
+      "bytes": 224148,
+      "triangles": 7508,
+      "sha256": "e2deed1b3958b34c72efc80685c3ef75b65f05ac4fbd53f2a557639f44f3cf17"
+    },
+    "dozy": {
+      "bytes": 243772,
+      "triangles": 8220,
+      "sha256": "d8784d5dcfce614a5983075c3fbda2b2d52dc6ee2915e3b6d7ad5aecdacba91f"
+    },
+    "zippy": {
+      "bytes": 260304,
+      "triangles": 8788,
+      "sha256": "9863963f2c3b3ba8c2891c0983e202888be5284f5afcc8572a1f4b53393630c9"
+    },
+    "wiggly": {
+      "bytes": 224160,
+      "triangles": 7508,
+      "sha256": "f81293648533e26dcdcc7848404c9afaf09f15a0b627b1c9925365cd1ad9fab2"
+    },
+    "honky": {
+      "bytes": 231016,
+      "triangles": 7708,
+      "sha256": "87a0fc90a11fd0ae1e0edfde05ffc1f3b89dc63eecb97efcc0cb62e24f232ae1"
+    },
+    "fancy": {
+      "bytes": 258164,
+      "triangles": 8720,
+      "sha256": "c99ba06f10239a62dba72b95146d65e8383c8becb886c734dc2c96c3bf9d4202"
+    },
+    "bossy": {
+      "bytes": 240480,
+      "triangles": 8028,
+      "sha256": "21733c498fff2c195ca10b486263bd2ada1d7ec086fe594f6da39945021fd1fd"
+    },
+    "dino-grumpy": {
+      "bytes": 284472,
+      "triangles": 9612,
+      "sha256": "05e1734a03f897e3108b069eb3b4406d0dae756ee6c0de6d03fcc1f6ba90aa0d"
+    },
+    "cheeky": {
+      "bytes": 236792,
+      "triangles": 7908,
+      "sha256": "6d69274240107a31af56de03e71c8235969144bbc461c6eea3a69e2334d835ee"
+    },
+    "dino-shy": {
+      "bytes": 224108,
+      "triangles": 7508,
+      "sha256": "26c6dcd672f568e4b1ecefb1de887f1759123616db3a4cb5888d93cd11dbda96"
+    },
+    "chompy": {
+      "bytes": 240500,
+      "triangles": 8060,
+      "sha256": "4befcf6f580e55b9e4ed8095d74af37cd2285276d6be36b2cc4cf039ea28b140"
+    },
+    "wren": {
+      "bytes": 257156,
+      "triangles": 8672,
+      "sha256": "59545d21075fe589efd9ef2a79b1c4ca26fe9fcf1dfaf865ec534f6d3d9f14b3"
+    },
+    "burrow": {
+      "bytes": 186952,
+      "triangles": 6304,
+      "sha256": "40d43fec3ea9db442329d49dd6be2163f2f89a5f1da1798e26739869d239c2e2"
+    },
+    "flint": {
+      "bytes": 204296,
+      "triangles": 6864,
+      "sha256": "44a13b11308032082ffb56ded2b0d4b9c6f6df4fc9f9409afa600c7df4c37740"
+    },
+    "luna": {
+      "bytes": 196140,
+      "triangles": 6560,
+      "sha256": "c264fa4516fac0502df376936eb6570f08f543d3dae27d611d31285fde9347a4"
+    },
+    "glimmer": {
+      "bytes": 226868,
+      "triangles": 7496,
+      "sha256": "daf3482b8f5cb4227118aa7fcfb59e57b73f2fbbf8f212b3873b8cceda94fa9c"
+    },
+    "fern": {
+      "bytes": 212268,
+      "triangles": 7036,
+      "sha256": "d3efbcb6ba0f50ea062c0076efd3df7fc5dcd59968a697330a3cd13ae29ac0e9"
+    },
+    "spark": {
+      "bytes": 229048,
+      "triangles": 7632,
+      "sha256": "798c4f4453bb8d7812625840e0d30b64ce866aa3132c58290fed20a02207ce4c"
+    },
+    "stone": {
+      "bytes": 159336,
+      "triangles": 5272,
+      "sha256": "4234bf20d6ca0b7f7db26a7377920cb55dda40645b052fb9225f2c2846f3af5b"
+    }
+  }
+}

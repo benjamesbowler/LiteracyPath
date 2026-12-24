@@ -1,4 +1,6 @@
+import { declaredNextStepsLessons } from "../../data/nextStepsPhonicsLessons.js";
 import { getCurrentGuidedReadingRecord } from "./editions.js";
+import { tokenizeReadingText } from "./textMetrics.js";
 import { guidedReadingCompletion } from "./completionPolicy.js";
 import { summarizeGuidedReadingBookPhonics } from "./phonicsPageAnalyzer.js";
 import { getGuidedReadingBookMetadata } from "../../data/guidedReadingBookMetadata.js";
@@ -14,6 +16,7 @@ function normalizeNeed(value = "") {
 
 function canonicalNeed(value = "") {
   const need = normalizeNeed(value);
+  if (/^short-[aeiou]$/u.test(need)) return "cvc-short-vowels";
   if (!need || need === "other") return "";
   if (need.includes("initial-sound")) return "initial-sounds";
   if (need.includes("final-sound") || need.includes("ending-sound")) return "final-sounds";
@@ -38,47 +41,62 @@ function collectStudentNeeds(studentProgress = {}) {
     studentProgress.currentSkillId,
     studentProgress.currentMicrophase,
     studentProgress.microphase
-  ].map(canonicalNeed).filter(Boolean);
+  ].map(normalizeNeed);
 
   const masteryEntries = Object.entries(studentProgress.mastery || {});
   const weakMastery = masteryEntries
     .filter(([, value]) => value && value.mastered === false)
-    .map(([key]) => canonicalNeed(key))
+    .map(([key]) => normalizeNeed(key))
     .filter(Boolean);
 
-  return [...new Set([...explicit, ...weakMastery])];
+  return [...new Set([...explicit, ...weakMastery])].flatMap(raw => {
+    const need = canonicalNeed(raw);
+    if (!need) return [];
+    const target = raw.match(/^(?:digraph|(?:initial-|final-)?blend|short(?:-vowel)?|vowel-team|r-controlled|hfw|sight-word|high-frequency-word)-([a-z]+)$/u)?.[1] || "";
+    return [{ need, target }];
+  });
 }
 
-function needMatchesBook(need, book) {
-  const haystack = [
-    book.recommendedMicrophase,
-    ...(book.recommendedSkillsToReinforce || []),
-    ...(book.dominantPhonicsPatterns || []),
-    ...(book.targetSkills || []),
-    ...(book.decodableFocus || [])
-  ].map(normalizeNeed);
-
-  if (need === "initial-sounds" || need === "final-sounds" || need === "rhyming") {
-    // A short text is not evidence that it teaches a particular oral skill.
-    return [...(book.targetSkills || []), ...(book.decodableFocus || [])].some(value => canonicalNeed(value) === need);
+// A general analyser tag (for example, "digraphs-and-blends") describes
+// many books. Match the actual print against reviewed word records instead.
+function practiceMatch({ need, target }, record) {
+  const { graphemes, word, type } = record;
+  if (need === "high-frequency-words") return type === "exception" && (!target || target === word);
+  if (type !== "regular") return false;
+  if (need === "digraphs") {
+    return graphemes.some(g => /^(?:sh|ch|th|wh|ng)$/u.test(g) && (!target || g === target));
   }
+  const vowel = graphemes.findIndex(g => /^[aeiou]$/u.test(g));
+  if (vowel === -1) return false;
   if (need === "cvc-short-vowels") {
-    return haystack.some(item => item === "cvc" || item.includes("short-vowel") || /^short-[aeiou]$/u.test(item));
+    return vowel === 1 && graphemes.length === 3 && (!target || graphemes[1] === target);
   }
-  if (need === "high-frequency-words") {
-    return book.recommendedMicrophase === "high-frequency-fluency"
-      || (book.highFrequencyWords || []).length >= (book.decodableWords || []).length;
-  }
-  if (need === "digraphs") return haystack.some(item => item.includes("digraph"));
-  if (need === "blends") return haystack.some(item => item.includes("blend"));
-  if (need === "long-vowels") {
-    return haystack.some(item => item.includes("silent-e") || item.includes("long-vowel"));
-  }
-  if (need === "vowel-teams") return haystack.some(item => item.includes("vowel-team"));
-  if (need === "r-controlled-vowels") {
-    return haystack.some(item => item.includes("r-controlled") || item.includes("bossy-r"));
+  if (need === "blends") {
+    const clusters = [graphemes.slice(0, vowel), graphemes.slice(vowel + 1)];
+    return clusters.some(group => group.length === 2 && (!target || group.join("") === target));
   }
   return false;
+}
+
+function practiceEvidence(book, details, needs) {
+  const printed = new Set(details.map(detail => detail.word));
+  const records = book.decodableScope.wordRecords.filter(row => printed.has(row.word));
+  const matchedNeeds = new Set();
+  const examples = new Set();
+  for (const item of needs) {
+    for (const row of records) {
+      if (practiceMatch(item, row)) {
+        matchedNeeds.add(item.need);
+        examples.add(row.word);
+      }
+    }
+  }
+  if (!examples.size) {
+    for (const word of book.decodableScope.practiceWords || []) {
+      if (printed.has(word)) examples.add(word);
+    }
+  }
+  return { matchedNeeds: [...matchedNeeds], examples: [...examples].slice(0, 2) };
 }
 
 function recordIsComplete(book, record = {}) {
@@ -98,15 +116,30 @@ function recordHasStarted(record = {}) {
   );
 }
 
-function recordDateValue(record = {}) {
-  const value = Date.parse(
-    record.lastReadAt
-    || record.completedAt
-    || record.updatedAt
-    || record.firstReadAt
-    || ""
-  );
-  return Number.isFinite(value) ? value : 0;
+// Bookmarks, listening and Finish are useful history. A finished text
+// with a complete page of teacher-observed reading can guide suggestions.
+// Use the observation date so a later visit cannot reorder old observations.
+function observedReadingTime(book, record) {
+  if (!record.pages || book.readingMode === "supported-read-together"
+      || book.readingBandProfile === "extended" || book.readingBandProfile === "read-aloud"
+      || book.level === "READ_ALOUD" || !book.pages?.length
+      || guidedReadingCompletion(record, book.pages.length).completionEvidence !== "confirmed"
+      || record.readPageButtonUses || record.readWholeBookButtonUses || record.lastReadWholeBookAt
+      || Object.values(record.pageStats || {}).some(page => page?.readPageButtonUses || page?.lastReadPageAt)) return 0;
+
+  let observedAt = 0;
+  for (const [index, page] of book.pages.entries()) {
+    const observed = record.pages[index];
+    const words = observed?.wordTexts || observed?.words;
+    if (observed?.supportUseEvents?.length || Object.values(observed?.wordMarks || {}).includes("support")) return 0;
+    if (!Array.isArray(words) || !words.length) continue;
+    const printed = tokenizeReadingText(page.text);
+    if (words.length !== printed.length || printed.some((word, i) => words[i] !== word)) return 0;
+    if (printed.every((_, i) => observed.wordMarks?.[i] === "correct")) {
+      observedAt = Math.max(observedAt, Date.parse(observed.updatedAt) || Date.parse(record.completedAt) || 0);
+    }
+  }
+  return observedAt;
 }
 
 function resolveReadingLevel(enrichedBooks, studentProgress, readingHistory) {
@@ -117,17 +150,9 @@ function resolveReadingLevel(enrichedBooks, studentProgress, readingHistory) {
   }
 
   const savedReading = enrichedBooks
-    // Listening to a supported read-aloud must not replace the graded book
-    // that anchors these suggestions. Its App text band remains available
-    // when the teacher explicitly chooses that band for browsing.
-    .filter(book => APP_READING_LEVELS.includes(book.appReadingLevel)
-      && book.level !== "READ_ALOUD" && book.readingBandProfile !== "read-aloud")
-    .map(book => ({ book, record: getCurrentGuidedReadingRecord(book, readingHistory) }))
-    .filter(({ record }) => recordHasStarted(record))
-    .sort((a, b) => (
-      recordDateValue(b.record) - recordDateValue(a.record)
-      || Number(recordIsComplete(b.book, b.record)) - Number(recordIsComplete(a.book, a.record))
-    ))[0];
+    .map(book => ({ book, observedAt: observedReadingTime(book, getCurrentGuidedReadingRecord(book, readingHistory)) }))
+    .filter(row => row.observedAt > 0)
+    .sort((a, b) => b.observedAt - a.observedAt)[0];
 
   if (savedReading?.book?.appReadingLevel) {
     return { level: savedReading.book.appReadingLevel, source: "saved-reading", bookTitle: savedReading.book.title };
@@ -167,31 +192,57 @@ export function recommendBooksForStudent({
   // Do not fill a five-card quota with other bands while claiming a same-band match.
   const candidates = eligibleBooks.filter(book => book.appReadingLevel === readingLevel.level);
 
-  return candidates
+  const ranked = candidates
     .map(candidate => {
       const phonics = summarizeGuidedReadingBookPhonics(candidate, candidate.textFingerprint);
       const { wordDetails, ...summary } = phonics;
       const book = { ...candidate, ...summary };
       const history = getCurrentGuidedReadingRecord(book, readingHistory);
-      const needMatches = needs.filter(need => needMatchesBook(need, book));
       const readingPurpose = classifyBookReadingPurpose(book, studentProgress, { wordCount: phonics.wordCount, wordDetails });
-      const unreadBonus = recordIsComplete(book, history) ? 0 : recordHasStarted(history) ? 16 : 12;
-      const patternScore = needMatches.length * 20;
+      const { prerequisiteCycle, anchorCycle, decodablePractice } = readingPurpose;
+      const withinCycle = decodablePractice && anchorCycle && prerequisiteCycle <= anchorCycle;
+      const lessons = declaredNextStepsLessons(book);
+      const { matchedNeeds, examples } = withinCycle
+        ? practiceEvidence(book, wordDetails, needs)
+        : { matchedNeeds: [], examples: [] };
+      // Continue already promotes an open book. A visit is not a practice signal.
+      const unreadBonus = recordIsComplete(book, history) ? 0 : 12;
+      const patternScore = matchedNeeds.length * 20;
       const independentPracticeBonus = readingPurpose.id === READING_PURPOSES.INDEPENDENT ? 24 : 0;
       const score = patternScore + independentPracticeBonus + unreadBonus;
       return {
         book,
         score,
-        matchedNeeds: needMatches,
+        matchedNeeds,
+        practiceWords: examples,
+        // A cycle is a curriculum reference. A separate blending lesson
+        // still needs to be checked in the teacher's reading routine.
+        cyclePractice: Boolean(withinCycle && !lessons.length),
         readingPurpose,
         readingLevel: book.appReadingLevel,
         readingLevelSource: readingLevel.source,
         referenceBookTitle: readingLevel.bookTitle || "",
         reasons: [
           historyReason(book, history),
-          readingPurpose.reason
+          readingPurpose.reason,
+          ...(lessons.length ? [`Check these lessons first. ${lessons.map(lesson => lesson.title).join(", ")}.`] : [])
         ]
       };
-    })
-    .sort((a, b) => b.score - a.score || a.book.title.localeCompare(b.book.title));
+    });
+  // Keep every title available to browse. A broad need, a prior start or a
+  // title sorted early in the alphabet must never promote a later lesson.
+  const practice = [];
+  const supported = [];
+  const checkLessons = [];
+  const laterLessons = [];
+  for (const item of ranked) {
+    if (item.cyclePractice) practice.push(item);
+    else if (item.practiceWords.length) checkLessons.push(item);
+    else if (item.book.readingMode === "decodable") laterLessons.push(item);
+    else supported.push(item);
+  }
+  const compare = (a, b) => b.score - a.score
+    || (b.readingPurpose.prerequisiteCycle || 0) - (a.readingPurpose.prerequisiteCycle || 0)
+    || a.book.title.localeCompare(b.book.title);
+  return [...practice.sort(compare), ...checkLessons.sort(compare), ...supported.sort(compare), ...laterLessons.sort(compare)];
 }

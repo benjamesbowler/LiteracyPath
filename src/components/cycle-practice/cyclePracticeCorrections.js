@@ -69,5 +69,13 @@ export function cyclePracticeCorrection(round = {}, outcome = {}, mode = 'practi
       ? [getCyclePracticeInstructionAudio(CYCLE_PRACTICE_INSTRUCTIONS.copyWord), wordAudio]
       : [phrase('wordBuild'), wordAudio, getPreferredPhonemeAudioPath(expected[index])];
   }
+  // A model-first turn has no wrong selection to narrate.
+  if (outcome.selected == null) {
+    if (round.variant === 'letterCase') text = `Match ${round.model} with ${round.answer}.`;
+    else if (round.variant === 'wordListen' || round.variant === 'wordMeaning') text = `Find ${word}.`;
+    else if (round.mechanicId === 'rhymeMatch') text = `${wordName(word)} rhymes with ${round.answer}.`;
+    else if (round.mechanicId === 'pictureSound') text = `Find the ${round.soundPosition === 'ending' ? 'ending' : 'first'} sound ${soundName(target)}.`;
+    sequence = sequence.filter(clip => clip !== phrase('differentWord') && clip !== phrase('differentSound'));
+  }
   return { text, sequence: sequence.filter(Boolean) };
 }

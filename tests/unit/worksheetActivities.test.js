@@ -98,6 +98,51 @@ test('teacher answers stay separate and distinguish open writing from exact answ
   }
 });
 
+test('printed keys follow the prompts, including repeated letters and shuffled matching columns', () => {
+  const repeated = new Set();
+  const checked = new Set();
+  for (const cycle of cycles) {
+    for (const type of availableWorksheetTypes(cycle).filter(type => ['pictureMatching', 'wordBuilding', 'letterFormation', 'letterColouring'].includes(type))) {
+      const recipe = { cycleId: cycle.id, type, pages: 6 };
+      const tasks = buildWorksheetDocument(recipe).html.split(/<div class="ws-block[^>]*data-task-kind="/).slice(1);
+      const values = [...buildWorksheetAnswerKeyDocument(recipe).html.matchAll(/<p class="ws-answer-values">([^<]*)<\/p>/g)];
+      assert.equal(values.length, tasks.length);
+      for (const [index, task] of tasks.entries()) {
+        const kind = task.split('"', 1)[0];
+        let expected;
+        if (kind === 'picture-word-match') expected = [...task.matchAll(/<img [^>]*alt="([^"]+)"/g)].map(m => m[1]);
+        else if (kind === 'capital-lowercase-match') expected = [...task.matchAll(/<span[^>]*>([A-Z])<\/span>/g)].map(m => m[1].toLowerCase());
+        else if (kind === 'missing-letter' || kind === 'opening-letter-picture') expected = [...task.matchAll(/class="ws-fill" data-answer="([^"]+)"/g)].map(m => m[1]);
+        else continue;
+        assert.ok(expected.length, `${cycle.id} ${type} ${kind} has prompts`);
+        assert.equal(values[index][1], expected.join(' · '), `${cycle.id} ${type} ${kind}`);
+        checked.add(kind);
+        if (new Set(expected).size < expected.length) repeated.add(kind);
+      }
+    }
+  }
+  assert.deepEqual(checked, new Set(['picture-word-match', 'capital-lowercase-match', 'missing-letter', 'opening-letter-picture']));
+  assert.deepEqual(repeated, new Set(['missing-letter', 'opening-letter-picture']));
+});
+
+test('word-building tiles retain every letter and never give away the answer', () => {
+  let checked = 0;
+  for (const cycle of cycles) {
+    for (const type of availableWorksheetTypes(cycle).filter(type => ['pictureMatching', 'wordBuilding', 'soundSpelling'].includes(type))) {
+      const recipe = { cycleId: cycle.id, type, pages: 6 };
+      const { html } = buildWorksheetDocument(recipe);
+      assert.equal(html, buildWorksheetDocument(recipe).html);
+      for (const [, word, tiles] of html.matchAll(/class="ws-build-row" data-answer="([^"]+)"><img[^>]+><span class="ws-tiles"[^>]*>((?:<span>[^<]+<\/span>)+)<\/span>/g)) {
+        const letters = [...tiles.matchAll(/<span>([^<]+)<\/span>/g)].map(m => m[1]);
+        assert.notEqual(letters.join(''), word, `${cycle.id} ${type} ${word}`);
+        assert.deepEqual(letters.sort(), [...word].sort());
+        checked += 1;
+      }
+    }
+  }
+  assert.ok(checked > 200, 'exercise the full catalogue of letter tiles');
+});
+
 test('print typography is embedded and has no network font dependency', () => {
   const {html}=buildWorksheetDocument({cycleId:'cycle-1',type:'wordTracing',pages:1});
   assert.match(html,/data:font\/woff2;base64,/);
@@ -145,10 +190,38 @@ test('sentence models and teacher answers demonstrate capital letters at the sta
     const recipe={cycleId:cycle.id,type:'sentenceBuilder',pages:6};
     for (const record of worksheetAnswerRecords(recipe)) {
       for (const task of record.tasks) {
-        for (const answer of task.answers) assert.match(answer, /^["“]?[A-Z]/, `${cycle.id}: ${answer}`);
+        if (task.kind === 'sentence-construction') for (const answer of task.answers) assert.match(answer, /^["“]?[A-Z]/, `${cycle.id}: ${answer}`);
       }
     }
     const {html}=buildWorksheetDocument(recipe);
     assert.doesNotMatch(html, /class="ws-sentence-model">(?:<b>)?(?:he|she|this|they|each|look|put|what|when|who|does|which|why)\b/);
   }
+});
+
+
+test('page six dictates two taught words and hides all printed copies above one fold', () => {
+  const known = new Set();
+  let prompts = 0;
+  for (const cycle of cycles.filter(c => c.cycleNumber).sort((a,b) => a.cycleNumber - b.cycleNumber)) {
+    for (const word of cycle.highFrequencyWords) known.add(word.toLowerCase());
+    const recipe = {cycleId:cycle.id, type:'sentenceBuilder', pages:6};
+    const last = buildWorksheetDocument(recipe).html.split('<section class="page"').at(-1);
+    const [models, response] = last.split('<div class="ws-fold">');
+    assert.equal(worksheetAnswerRecords(recipe)[5].tasks.length, 2);
+    for (const {kind, answers} of worksheetAnswerRecords(recipe)[5].tasks) {
+      assert.equal(kind, 'sight-word-recall');
+      assert.ok(known.has(answers[0].toLowerCase()), cycle.id + ' ' + answers[0]);
+      assert.ok(models.includes('<b>' + answers[0] + '</b>'));
+      assert.ok(response.includes('data-independent-word="' + answers[0] + '"'));
+      prompts++;
+    }
+    assert.doesNotMatch(response, /ws-sentence-model|ws-chip/);
+    if (longVowelCycle(cycle.cycleNumber)) {
+      const sheet = buildWorksheetDocument({...recipe,type:'patternFluency'}).html.split('<section class="page"').at(-1);
+      const [, lines] = sheet.split('<div class="ws-fold">');
+      assert.ok(lines.includes('spelling-review'));
+      assert.doesNotMatch(lines, /ws-chip|ws-model|ws-wordstrip/);
+    }
+  }
+  assert.equal(prompts,54);
 });

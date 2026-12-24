@@ -1933,7 +1933,7 @@ export const guidedReadingRegenBooks = [
         "pageNumber": 3,
         "text": "A wrench turns bolts.",
         "image": "/guided-reading/regen/pages/gr-b-33-page-03.webp",
-        "imageAlt": "A wrench turning a metal bolt tightly.",
+        "imageAlt": "A hand holds a wrench around a nut on a bolt.",
         "pageDescription": "A metal wrench turns a shiny bolt tightly into place.",
         "embeddedImageText": "",
         "targetWords": [
@@ -3540,8 +3540,8 @@ export const guidedReadingRegenBooks = [
         "pageNumber": 3,
         "text": "A roof is a triangle.",
         "image": "/guided-reading/regen/pages/gr-c-39-page-03.webp",
-        "imageAlt": "A house roof shaped like a triangle pointing up.",
-        "pageDescription": "A house roof is shaped like a triangle with three sides pointing up.",
+        "imageAlt": "Two sloping edges meet above the front door. The bottom edge of the red roof runs straight across.",
+        "pageDescription": "Two sloping edges meet above the front door. The bottom edge of the red roof runs straight across.",
         "embeddedImageText": "",
         "targetWords": [
           "A",
@@ -6337,8 +6337,8 @@ export const guidedReadingRegenBooks = [
         "pageNumber": 6,
         "text": "Clothes keep us safe and warm!",
         "image": "/guided-reading/regen/pages/gr-e-49-page-06.webp",
-        "imageAlt": "A happy child in weather-appropriate clothes playing outside.",
-        "pageDescription": "A happy child wears weather-appropriate clothes while playing safely outside.",
+        "imageAlt": "A child in a blue jacket runs after a soccer ball among fallen leaves.",
+        "pageDescription": "A child in a blue jacket runs after a soccer ball among fallen leaves.",
         "embeddedImageText": "",
         "targetWords": [
           "Clothes",

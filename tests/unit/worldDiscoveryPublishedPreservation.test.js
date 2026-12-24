@@ -7,6 +7,8 @@ import repairedFixture from "../fixtures/world-discovery/published-first-50-reme
 import groundingFixture from "../fixtures/world-discovery/published-first-50-grounding-2026-11-11.json" with { type: "json" };
 import wardrobeFixture from "../fixtures/world-discovery/published-first-50-wardrobe-2026-11-22.json" with { type: "json" };
 import readingQualityFixture from "../fixtures/world-discovery/published-first-50-reading-quality-2026-11-22.json" with { type: "json" };
+import decemberFixture from "../fixtures/world-discovery/published-first-50-reading-repairs-2026-12-12.json" with { type: "json" };
+import pageFixture from "../fixtures/world-discovery/published-first-50-page-review-2026-12-13.json" with { type: "json" };
 import cohorts from "../../src/content/world-discovery/cohorts.json" with { type: "json" };
 import { collectPublishedWorldDiscoverySnapshot, PUBLISHED_WORLD_DISCOVERY_IDS } from "../helpers/worldDiscoveryPublishedSnapshot.js";
 
@@ -29,9 +31,21 @@ test("the original first-fifty release fixture remains immutable after the autho
   const readingEvidence = fs.readFileSync(new URL(`../../${readingQualityFixture.completeBookReview}`, import.meta.url));
   assert.equal(createHash("sha256").update(readingEvidence).digest("hex"), readingQualityFixture.completeBookReviewSha256);
   const currentRegistration = cohorts.cohorts.find(cohort => cohort.id === "01-10").registration;
-  assert.equal(readingQualityFixture.registration, currentRegistration);
-  const registrationBytes = fs.readFileSync(new URL(`../../${currentRegistration}`, import.meta.url));
-  assert.equal(createHash("sha256").update(registrationBytes).digest("hex"), readingQualityFixture.registrationSha256);
+  const novemberBytes = fs.readFileSync(new URL("../fixtures/world-discovery/published-first-50-reading-quality-2026-11-22.json", import.meta.url));
+  assert.equal(createHash("sha256").update(novemberBytes).digest("hex"), decemberFixture.priorFixtureSha256);
+  const priorRegistration = fs.readFileSync(new URL(`../../${readingQualityFixture.registration}`, import.meta.url));
+  assert.equal(createHash("sha256").update(priorRegistration).digest("hex"), readingQualityFixture.registrationSha256);
+  const decemberRegistration = fs.readFileSync(new URL(`../../${decemberFixture.registration}`, import.meta.url));
+  assert.equal(createHash("sha256").update(decemberRegistration).digest("hex"), decemberFixture.registrationSha256);
+  const decemberBytes = fs.readFileSync(new URL("../fixtures/world-discovery/published-first-50-reading-repairs-2026-12-12.json", import.meta.url));
+  assert.equal(createHash("sha256").update(decemberBytes).digest("hex"), pageFixture.priorFixtureSha256);
+  const pageEvidence = fs.readFileSync(new URL(`../../${pageFixture.completeBookReview}`, import.meta.url));
+  assert.equal(createHash("sha256").update(pageEvidence).digest("hex"), pageFixture.completeBookReviewSha256);
+  assert.equal(currentRegistration, "src/content/world-discovery/registrations/2026-12-13/01-10-word-clarity.json");
+  const wordEvidence = fs.readFileSync(new URL(`../../${currentRegistration}`, import.meta.url));
+  assert.equal(createHash("sha256").update(wordEvidence).digest("hex"), "ceaf8c6aa97494f0ecec5025da669bb8094bec785a30a373378708b0960a4526");
+  const registrationBytes = fs.readFileSync(new URL(`../../${pageFixture.registration}`, import.meta.url));
+  assert.equal(createHash("sha256").update(registrationBytes).digest("hex"), pageFixture.registrationSha256);
   for (const row of wardrobeFixture.archivedDeliveries) {
     const archivedBytes = fs.readFileSync(new URL(`../../${row.path}`, import.meta.url));
     assert.equal(createHash("sha256").update(archivedBytes).digest("hex"), row.sha256);
@@ -44,7 +58,30 @@ test("the original first-fifty release fixture remains immutable after the autho
 });
 
 test("the current first-fifty review binds the D04 art and exact approved prose and audio changes", () => {
-  const current = collectPublishedWorldDiscoverySnapshot();
+  // Check both sides of the word-only repair. Reconstruct the previous
+  // first-fifty snapshot only after checking each live file and digest.
+  const changedWords = new Map([
+    ["head", ["head-13ceeb862f.mp3", "head-38a7334566.mp3", "b0179f4d94f4ac86f3d1e00ac0c854d5585c88deb6a5500adcf2e489b5f3152a"]],
+    ["me", ["me-54f7634f80.mp3", "me-423ee6465b.mp3", "6d28d6f163f5b49a040a7fa1fc5ac4f5dd7d5afe1320a4d62892af85e8b77aaf"]],
+    ["too", ["too-70df696dd3.mp3", "too-a04c4dfc1f.mp3", "753290539964c085d56437c9df7a88f3e80618cee6518317013e5d6dfbda084a"]],
+    ["hill", ["hill-16bddeb667.mp3", "hill-a1f16f4dd0.mp3", "31004a2a92249c3acd52e544066d7da185e0a45f0abb1b78d09dd7f0dd30ce2a"]],
+  ]);
+  const checked = new Set();
+  const current = collectPublishedWorldDiscoverySnapshot({
+    mapWordPath(word, path) {
+      const key = word.toLowerCase();
+      if (!changedWords.has(key)) return path;
+      const [previous, replacement, sha256] = changedWords.get(key);
+      assert.equal(path, `/audio/production/en-US/isolated_word/${replacement}`);
+      if (!checked.has(key)) {
+        const bytes = fs.readFileSync(new URL(`../../public${path}`, import.meta.url));
+        assert.equal(createHash("sha256").update(bytes).digest("hex"), sha256);
+        checked.add(key);
+      }
+      return `/audio/production/en-US/isolated_word/${previous}`;
+    }
+  });
+  assert.deepEqual(checked, new Set(changedWords.keys()));
   assert.deepEqual(current.runtimeOrder, PUBLISHED_WORLD_DISCOVERY_IDS);
   const { delta } = groundingFixture;
   assert.deepEqual(Object.keys(delta).sort(), ["assets", "runtimeBindings", "sharedReviewRows", "sourceFiles"]);
@@ -76,5 +113,38 @@ test("the current first-fifty review binds the D04 art and exact approved prose 
   assert.deepEqual(readingQualityFixture.changedBooks, reviewedPages);
   assert.deepEqual(Object.keys(readingDelta.runtimeBindings).sort(), Object.keys(reviewedPages).sort());
   for (const [group, values] of Object.entries(readingDelta)) Object.assign(expected[group], values);
+  const revision = decemberFixture.delta;
+  const reviewIds = decemberFixture.evidence.flatMap(({ path, sha256 }) => {
+    const bytes = fs.readFileSync(new URL(`../../${path}`, import.meta.url));
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), sha256);
+    return JSON.parse(bytes).books.map(book => book.bookId).filter(id => PUBLISHED_WORLD_DISCOVERY_IDS.includes(id));
+  });
+  assert.deepEqual(reviewIds.sort(), ["world-discovery-a-06", "world-discovery-b-05"]);
+  assert.deepEqual(Object.keys(revision).sort(), ["assets", "runtimeBindings", "sharedReviewRows", "sourceFiles"]);
+  assert.deepEqual(Object.keys(revision.sourceFiles).sort(), ["src/content/world-discovery/level-b.json", "src/content/world-discovery/reviews.json"]);
+  assert.deepEqual(Object.keys(revision.assets).sort(), ["illustrations", "pageAudio", "receipts", "wordAudio"]);
+  assert.deepEqual(Object.keys(revision.sharedReviewRows).sort(), ["appVisual", "narrationClearance", "pageAlignment"]);
+  const updated = ["a-06", "b-02", "b-03", "b-05", "c-01", "c-02", "c-04", "c-07", "d-01", "d-02", "d-04", "d-05", "d-09", "e-01", "e-02", "e-04"];
+  assert.deepEqual(Object.keys(revision.runtimeBindings).sort(), updated.map(id => `world-discovery-${id}`));
+  assert.deepEqual(Object.keys(decemberFixture.pages).sort(), Object.keys(revision.runtimeBindings).sort());
+  assert.equal(Object.values(decemberFixture.pages).flat().length, 57);
+  assert.deepEqual(decemberFixture.pages["world-discovery-a-06"], [2, 4, 7]);
+  assert.deepEqual(decemberFixture.pages["world-discovery-c-07"], [8]);
+  for (const [group, values] of Object.entries(revision)) Object.assign(expected[group], values);
+  const pageDelta = pageFixture.delta;
+  const reviewed = JSON.parse(fs.readFileSync(new URL(`../../${pageFixture.completeBookReview}`, import.meta.url)));
+  assert.deepEqual(reviewed.books.map(book => [book.bookId, book.changes.map(row => row.pageNumber), book.narrationTextChanged]), [
+    ["world-discovery-d-10", [9], true],
+    ["world-discovery-e-06", [10], false],
+    ["world-discovery-e-10", [10], true]
+  ]);
+  assert.deepEqual(Object.keys(pageDelta).sort(), ["assets", "runtimeBindings", "sharedReviewRows", "sourceFiles"]);
+  assert.deepEqual(Object.keys(pageDelta.sourceFiles).sort(), [
+    "src/content/world-discovery/level-d.json", "src/content/world-discovery/level-e.json", "src/content/world-discovery/reviews.json"
+  ]);
+  assert.deepEqual(Object.keys(pageDelta.runtimeBindings).sort(), reviewed.books.map(book => book.bookId));
+  assert.deepEqual(Object.keys(pageDelta.assets).sort(), ["pageAudio", "receipts", "wordAudio"]);
+  assert.deepEqual(Object.keys(pageDelta.sharedReviewRows).sort(), ["narrationClearance", "pageAlignment"]);
+  for (const [group, values] of Object.entries(pageDelta)) Object.assign(expected[group], values);
   assert.deepEqual(current, expected, "Exact reviewed source, runtime, audio, media and review bindings must remain stable outside the pinned repair");
 });

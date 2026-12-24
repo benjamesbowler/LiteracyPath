@@ -73,7 +73,7 @@ const StepHearWord = memo(function StepHearWord({ family, onComplete }) {
   const audioFailed = delivery === "unavailable" || delivery === "interrupted";
 
   return (
-    <motion.div className="phonics-step cvc-step cvc-hear-step kg-child-flow__content" data-learning-object="cvc-hear" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, x: -80 }}>
+    <motion.div className="phonics-step cvc-step cvc-hear-step kg-child-flow__content" data-learning-object="cvc-hear" data-audio-delivery={delivery} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, x: -80 }}>
       <div className="cvc-step-heading">
         <h2>Listen to the Word</h2>
         <p role={audioFailed ? "status" : undefined}>

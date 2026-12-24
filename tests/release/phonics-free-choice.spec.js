@@ -1,9 +1,44 @@
 import { test, expect } from '@playwright/test';
 import { WORKSHOP_OBJECTS } from '../../src/utils/workshopObjects.js';
 import { phonicsTargetHint } from '../../src/utils/phonicsTargetPresentation.js';
+import { phonicsPictureClue } from '../../src/utils/phonicsPicturePrompts.js';
 import { expectPagedChoices } from './helpers/childPagedChoices.js';
 
 const noTarget = async (stage,target) => expect(await stage.innerText()).not.toMatch(new RegExp(`\\b${target}\\b`,'i'));
+for (const game of ['cvc-word-builder', 'blend-and-build', 'letter-garden', 'sound-sort-factory']) {
+  test(`${game}: a missing picture with sound off provides a meaning clue without spelling the answer`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.route('**/*', route => route.request().resourceType() === 'image' ? route.abort() : route.continue());
+    await page.goto(`/preview/game-overlay.html?game=${game}&difficulty=easy&sound=0`);
+    const stage = page.locator(game === 'sound-sort-factory' ? '.psw-factory-parcel' : '.pb-stage');
+    const fallback = stage.locator('.pp-picture-fallback').first();
+    await expect(fallback).toBeVisible();
+    await expect.poll(() => page.locator('.psw-game img:visible, .pb-stage img:visible').evaluateAll(images =>
+      images.filter(image => image.complete && !image.naturalWidth).length
+    )).toBe(0);
+    const word = await stage.getAttribute(game === 'sound-sort-factory' ? 'data-word' : 'data-target');
+    await expect(fallback).toHaveText(phonicsPictureClue(word));
+    await expect(page.locator('.psw-game, .pb-stage')).not.toContainText(/the picture/i);
+    await noTarget(stage, word);
+    await expect(fallback).toBeInViewport({ ratio: 0.99 });
+    expect(await fallback.evaluate(node => {
+      const { x, y, width, height } = node.getBoundingClientRect();
+      return node.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+    })).toBe(true);
+  });
+}
+
+test('CVC picture uses the available phone card before a spelling hint appears', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/preview/game-overlay.html?game=cvc-word-builder&difficulty=hard&sound=0');
+  const card = page.locator('.pb-picture-card');
+  const image = card.locator('img');
+  await expect(image).toBeVisible();
+  await expect.poll(() => image.evaluate(node => node.naturalWidth)).toBeGreaterThan(0);
+  expect((await image.boundingBox()).height).toBeGreaterThan((await card.boundingBox()).height * 0.65);
+  await page.screenshot({ path: testInfo.outputPath('cvc-phone-card.png') });
+});
+
 for(const game of ['cvc-word-builder','blend-and-build','letter-garden']) {
   test(`${game}: picture/audio prompt, two mistakes earn partial help and survive reload`,async({page})=>{
     await page.emulateMedia({reducedMotion:'reduce'});
@@ -50,7 +85,7 @@ for(const [name,width,height] of [['desktop',1366,900],['tablet',1024,768],['pho
     await letters.last().click();await expect(page.locator('.phonics-learning-flow')).toBeVisible();
     await page.goto('/preview/child-surfaces.html?surface=phonics&island=words');
     const families=page.locator('.cvc-family-card');
-    await expectPagedChoices(phonics, families, { pagerLabel: "Word family pages", expectedCount: 8, returnToFirst: false });
+    await expectPagedChoices(phonics, families, { pagerLabel: "Word family pages", expectedCount: 10, returnToFirst: false });
     await families.last().click();await expect(page.locator('.cvc-learning-flow')).toBeVisible();
     await page.goto('/preview/child-surfaces.html?surface=arcade');
     const arcade = page.locator('[data-child-surface=arcade]');

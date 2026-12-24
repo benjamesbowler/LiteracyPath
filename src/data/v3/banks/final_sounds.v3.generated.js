@@ -7685,7 +7685,7 @@ export const questions = [
    "itemId": "lp3.final_sounds.l1.C.l.v6",
    "role": "target-or-scene",
    "paths": [
-    "/images/assessment/language/variants/homophones-homonyms/tail-tale-01.webp"
+    "/images/assessment/literacy-mock/clarity/tail-v1.webp"
    ],
    "constructReview": "approved",
    "answerNeutral": "approved",
@@ -7703,10 +7703,10 @@ export const questions = [
    "standardVersion": "v3"
   },
   "notes": "",
-  "imagePath": "/images/assessment/language/variants/homophones-homonyms/tail-tale-01.webp",
-  "imageUrl": "/images/assessment/language/variants/homophones-homonyms/tail-tale-01.webp",
-  "targetImage": "/images/assessment/language/variants/homophones-homonyms/tail-tale-01.webp",
-  "targetImagePath": "/images/assessment/language/variants/homophones-homonyms/tail-tale-01.webp",
+  "imagePath": "/images/assessment/literacy-mock/clarity/tail-v1.webp",
+  "imageUrl": "/images/assessment/literacy-mock/clarity/tail-v1.webp",
+  "targetImage": "/images/assessment/literacy-mock/clarity/tail-v1.webp",
+  "targetImagePath": "/images/assessment/literacy-mock/clarity/tail-v1.webp",
   "resolvedImageAssetKey": "tail",
   "imageAlt": "tail"
  },

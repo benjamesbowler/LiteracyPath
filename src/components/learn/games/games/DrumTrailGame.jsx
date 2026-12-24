@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { playTapSound } from '../../../../utils/audio/gameSfx.js';
 import { Howler } from 'howler';
-import { SpeakerHigh, HandPalm, ArrowClockwise } from '@phosphor-icons/react';
-import { getLedaWordAudioPath, getLedaInstructionAudioPath } from '../../../../data/ledaProductionAudio.js';
+import { SpeakerHigh, HandPalm, ArrowClockwise, MusicNotes, CloudRain } from '@phosphor-icons/react';
+import { getLedaWordAudioPath } from '../../../../data/ledaProductionAudio.js';
 import { DRUM_TRAIL_CONTENT_VERSION } from '../../../../data/arcadeContentVersions.js';
-import { buildDrumTrailRounds, commitDrumTrailAnswer, drumTrailActor, drumTrailFeedback, newDrumTrailEvidence } from '../../../../utils/drumTrailRules.js';
+import { DRUM_TRAIL_PRESENTATION_VERSION, drumTrailAlternatives, drumTrailRound, buildDrumTrailRounds, commitDrumTrailAnswer, drumTrailActor, drumStones, drumTrailReview, drumTrailFeedback, newDrumTrailEvidence } from '../../../../utils/drumTrailRules.js';
 import { loadDrumTrailSession, saveDrumTrailSession } from '../../../../utils/drumTrailSession.js';
 import { createDrumTrailVoice } from '../../../../utils/drumTrailVoice.js';
 import { createLearningDwell, LEARNING_PACE } from '../../../../utils/learningPace.js';
@@ -13,6 +14,16 @@ const ART = '/images/arcade/drum-trail/';
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four'];
 const DRUM_TAP_AUDIO = '/audio/ui/tap.mp3';
 const IDLE = { x: 10, y: 85, frame: 0, facing: 1 };
+
+// A private rehearsal pad. Only a route choice can submit an answer.
+function BeatPad({ready,sound}) {
+  const [taps, setTaps] = useState(0);
+  return <button type="button" className="drum-trail__hear" disabled={!ready}
+    aria-label={`Tap a beat. ${taps} ${taps === 1 ? 'tap' : 'taps'}. After four, start again.`}
+    onClick={() => {if(sound) playTapSound();setTaps(value => value % 4 + 1);}}>
+    <HandPalm size={22}/><b aria-live="polite">{taps || 'Tap'}</b>
+  </button>;
+}
 
 function initialState(rounds, difficulty, seed, startLevel, scope, resumedCheckpoint) {
   const restored = loadDrumTrailSession(scope, difficulty, seed, startLevel, rounds);
@@ -36,8 +47,8 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
   const [imageFailed, setImageFailed] = useState(false);
   const [propsReady, setPropsReady] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false);
-  const controllerRef = useRef(null), actorRef = useRef(null), routeRefs = useRef([]);
-  const pictureDeliveryRef = useRef({ itemId: rounds[game.index].id, status: 'pending' });
+  const controllerRef = useRef(null), actorRef = useRef(null), routeRefs = useRef([]), duckRef=useRef(null);
+  const pictureDeliveryRef = useRef({ itemId: drumTrailRound(rounds,game.index,game.replacements).id, status: 'pending' });
   const handlers = useRef(null);
   useEffect(() => { handlers.current = { onScoreUpdate, onProgressUpdate, onCheckpoint, onComplete, onSessionStart, onEngineReady, onRequestReplay }; },
     [onScoreUpdate, onProgressUpdate, onCheckpoint, onComplete, onSessionStart, onEngineReady, onRequestReplay]);
@@ -53,7 +64,7 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
     let sound = isSoundEnabled, generation = 0, dwell = null, raf = null, animation = null, completed = false;
     let reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
     const voice = createDrumTrailVoice({ enabled: () => sound });
-    const round = () => rounds[state.index];
+    const round = () => drumTrailRound(rounds,state.index,state.replacements);
     const publish = next => { state = next; if (!disposed) setGame({ ...next }); };
     const drawActor = pose => {
       const element = actorRef.current;
@@ -64,10 +75,10 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
     };
     const persist = (next = state, checkpoint = false) => {
       const saved = saveDrumTrailSession(progressScopeKey, difficulty, {
-        seed: sessionSeed, index: next.index, cursor: next.cursor, roundId: rounds[next.index].roundId,
+        seed: sessionSeed, index: next.index, cursor: next.cursor, roundId: next.roundId, replacements: next.replacements,
         phase: next.phase === 'correct' ? 'correct' : next.phase === 'retry' ? 'retry' : 'ready',
         delivery: next.delivery, supportReasons: next.supportReasons, modelUsed: next.modelUsed,
-        selected: next.selected, score: next.score, evidence: next.evidence,
+        parade:next.parade,selected: next.selected, score: next.score, evidence: next.evidence,
       });
       if (!saved.localSaved) { publish({ ...next, saveError: true }); return false; }
       if (checkpoint) {
@@ -81,22 +92,44 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
       const next = { ...state, supportReasons: [...new Set([...state.supportReasons, reason])] };
       publish(next); persist(next);
     };
-    const stopAnimation = () => { cancelAnimationFrame(raf); raf = null; animation?.resolve?.(); animation = null; };
+    const stopAnimation = () => {
+      cancelAnimationFrame(raf); raf = null;
+      animation?.onFirstBeat?.(); animation?.resolve?.(); animation = null;
+    };
     const animateFrame = at => {
       if (!animation || disposed || enginePaused) return;
       const dt = Math.min(100, Math.max(0, at - animation.last)); animation.last = at;
       animation.elapsed = Math.min(animation.duration, animation.elapsed + dt);
-      const t = animation.elapsed / animation.duration;
-      drawActor(drumTrailActor(animation.route, t, animation.correct, reduce));
+      // Start the count at the first contact. The short leading step and the
+      // final hop onto the bank do not add beats to the selected count.
+      const t = (animation.elapsed + 300) / (animation.duration + 300);
+      const pose=drumTrailActor(animation.route,t,animation.correct,reduce);
+      drawActor(pose);
+      if (duckRef.current) {
+        const duck=drumTrailActor(animation.route,Math.max(0,t-.3*t*(1-t)),animation.correct,reduce);
+        const tilt=state.parade==='rain'?Math.sin(t*Math.PI*animation.route.drums*2)*19:0;
+        duckRef.current.style.rotate=reduce?'0deg':tilt+'deg';
+        duckRef.current.style.left=(duck.x-5)+'%';
+        duckRef.current.style.top=(duck.y+2)+'%';
+      }
+      if (pose.stone!==animation.contact) {
+        if (pose.stone===0 && animation.onFirstBeat) {
+          animation.onFirstBeat();animation.onFirstBeat=null;
+        }
+        animation.contact=pose.stone;
+        publish({...state,contact:pose.stone});
+      }
       if (t >= 1) { const done = animation.resolve; animation = null; raf = null; done(); }
       else raf = requestAnimationFrame(animateFrame);
     };
-    const travel = (route, correct, elapsed = 0) => {
+    const durationFor = route => route.drums*480+180;
+    const travel = (route, correct, elapsed = 0, onFirstBeat) => {
       stopAnimation();
       return new Promise(resolve => {
-        const duration = correct ? 1400 : 1100;
+        const duration = durationFor(route);
+        if (elapsed>=180) {onFirstBeat();onFirstBeat=null;}
         if (elapsed >= duration) { drawActor(drumTrailActor(route, 1, correct, reduce)); resolve(); return; }
-        animation = { route, correct, resolve, duration, elapsed, last: performance.now() };
+        animation = { route, correct, resolve, duration, elapsed, onFirstBeat, last: performance.now() };
         if (!enginePaused) raf = requestAnimationFrame(animateFrame);
       });
     };
@@ -125,13 +158,12 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
       // do not make each feedback retry a broken network request. Hear is the
       // child's explicit retry. This branch makes no audio-delivery claim.
       if (!sound || state.delivery === 'unavailable') return;
-      if (state.phase === 'retry') await voice.play(getLedaInstructionAudioPath('Try again'));
       if (ticket !== generation || disposed) return;
       const result = await voice.play(item.audio);
       if (ticket !== generation || disposed) return;
       if (result.status === 'delivered') { publish({ ...state, delivery: 'delivered' }); persist(); }
       else if (result.status === 'unavailable') { publish({ ...state, delivery: 'unavailable', supportReasons: [...new Set([...state.supportReasons, sound ? 'audio-unavailable' : 'sound-disabled'])] }); persist(); }
-      if (reveal && result.status === 'delivered') await voice.play(getLedaWordAudioPath(NUMBER_WORDS[item.syllables]));
+      if (reveal && state.phase==='correct' && result.status === 'delivered') await voice.play(getLedaWordAudioPath(NUMBER_WORDS[item.syllables]));
       if (ticket === generation && !disposed && state.phase === 'retry' && state.modelUsed) await playBeats(item.syllables, ticket);
     };
     const complete = () => {
@@ -139,7 +171,7 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
       publish({ ...state, phase: 'complete' });
       const evidence = { ...state.evidence, contentVersion: DRUM_TRAIL_CONTENT_VERSION,
         sessionSeed, journeyIndex: journey?.index || 0,
-        construct: 'multimodal-whole-word-syllable-count', presentationVersion: 3, practiceOnly: true,
+        construct: rounds[0].construct, presentationVersion: DRUM_TRAIL_PRESENTATION_VERSION, practiceOnly: true,
         independentFirstCorrect: state.evidence.firstResponses.filter(row => row.correct && row.independentOralPractice).length };
       handlers.current.onComplete?.(3, state.score, state.evidence.completions.length, evidence);
     };
@@ -157,15 +189,18 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
       if (disposed || enginePaused || state.saveError) return;
       if (state.index + 1 >= rounds.length) { complete(); return; }
       const index = state.index + 1;
-      publish({ ...state, index, cursor: index, roundId: rounds[index].roundId, phase: 'ready',
+      const replacements=drumTrailReview(rounds,index,state)||state.replacements;
+      const next=drumTrailRound(rounds,index,replacements);
+      if(duckRef.current){duckRef.current.style.left='5%';duckRef.current.style.top='87%';}
+      publish({ ...state, replacements, index, cursor: index, roundId: next.roundId, phase: 'ready',
         delivery: 'pending', modelUsed: false, supportReasons: [], selected: null, beatIndex: null, beatCount: null });
       setImageFailed(false); drawActor(IDLE); const saved = persist(state, true);
-      pictureDeliveryRef.current = { itemId: rounds[index].id, status: 'pending' };
+      pictureDeliveryRef.current = { itemId: next.id, status: 'pending' };
       handlers.current.onProgressUpdate?.(state.evidence.completions.length, rounds.length);
       if (saved) prompt();
     };
     const hold = ({ correct, route, replay = false }) => {
-      const elapsed = replay ? (animation?.elapsed ?? (correct ? 1400 : 1100)) : 0;
+      const elapsed = replay ? (animation?.elapsed ?? durationFor(route)) : 0;
       cancelTimeline();
       publish({ ...state, beatIndex: null, beatCount: null });
       const item = round(), ticket = generation;
@@ -181,8 +216,10 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
         if (ticket !== generation || disposed) return;
         await feedbackVoice(item, correct || state.modelUsed, ticket);
       };
-      dwell.waitFor(Promise.all([feedback(),
-        travel(route, correct, elapsed)]));
+      let startBeats;
+      const firstContact=new Promise(resolve=>{startBeats=resolve;});
+      dwell.waitFor(Promise.all([firstContact.then(feedback),
+        travel(route,correct,elapsed,startBeats)]));
     };
     const choose = route => {
       if (enginePaused || disposed || state.phase !== 'ready' || state.saveError) return;
@@ -233,6 +270,28 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
     const api = {
       pause() { playerPaused = true; updatePause(); }, resume() { playerPaused = false; updatePause(); },
       markSupported, choose, replay, showModel,
+      switchParade() {
+        if (enginePaused || state.phase!=='ready' || state.saveError) return;
+        publish({...state,parade:state.parade==='rain'?'band':'rain'});persist();
+      },
+      anotherWord() {
+        if (enginePaused || disposed || state.phase !== 'ready' || state.saveError ||
+          state.delivery === 'delivered' || pictureDeliveryRef.current.status !== 'unavailable' ||
+          state.evidence.firstResponses.some(row => row.roundId === round().roundId)) return;
+        const alternate = drumTrailAlternatives(rounds,state.index,state.replacements)
+          .find(item => !state.unavailable?.includes(item.id));
+        if (!alternate) return;
+        const replacements = { ...state.replacements, [state.index]:alternate.id };
+        const item = drumTrailRound(rounds,state.index,replacements);
+        const unavailable = [...(state.unavailable || []),round().id];
+        generation++; voice.cancel();
+        pictureDeliveryRef.current = {itemId:item.id,status:'pending'};
+        setImageFailed(false);
+        publish({...state, replacements, unavailable, roundId:item.roundId,
+          delivery:sound?'pending':'unavailable',supportReasons:['replacement-cue',...(!sound?['sound-disabled']:[])]});
+        if (!persist(state,true)) publish({...state,saveError:true});
+        if(sound) prompt();
+      },
       soundEnabled(value) {
         if (disposed) return;
         if (sound === value) return;
@@ -250,7 +309,7 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
       },
       ...(import.meta.env.DEV ? { debugSnapshot: () => ({ game: 'drum-trail', index: state.index, cursor: state.cursor,
         phase: state.phase, word: round().word, syllables: round().syllables, routes: round().routes,
-        score: state.score, delivery: state.delivery, modelUsed: state.modelUsed, supportReasons: state.supportReasons, beatIndex: state.beatIndex ?? null, beatCount: state.beatCount ?? null,
+        contact:state.contact, parade:state.parade||'band', score: state.score, delivery: state.delivery, modelUsed: state.modelUsed, supportReasons: state.supportReasons, beatIndex: state.beatIndex ?? null, beatCount: state.beatCount ?? null,
         evidence: structuredClone(state.evidence), paused: enginePaused, sceneElapsed: animation?.elapsed ?? null,
       }) } : {}),
     };
@@ -281,14 +340,17 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
   }, [rounds, difficulty, sessionSeed, startLevel, progressScopeKey, resumedCheckpoint]);
 
   useEffect(() => { controllerRef.current?.soundEnabled(isSoundEnabled); }, [isSoundEnabled]);
-  const item = rounds[game.index];
+  const item = drumTrailRound(rounds,game.index,game.replacements);
   const supported = game.delivery === 'unavailable' || !isSoundEnabled;
-  const ready = game.phase === 'ready' && !paused && !game.saveError;
+  const missing = imageFailed && game.delivery !== 'delivered';
+  const canReplace = missing && supported && !game.evidence.firstResponses.some(row => row.roundId === item.roundId) &&
+    drumTrailAlternatives(rounds,game.index,game.replacements).some(row => !game.unavailable?.includes(row.id));
+  const ready = game.phase === 'ready' && !paused && !game.saveError && !missing;
   const correctShown = game.phase === 'correct' || game.phase === 'complete';
   const model = game.modelUsed || correctShown;
   const hintAvailable = game.evidence.firstResponses.some(row => row.roundId === item.roundId && !row.correct) && game.evidence.assistedRetries.some(row => row.roundId === item.roundId && !row.correct);
-  const feedback = game.selected == null ? (game.modelUsed ? drumTrailFeedback(item, 0, { modelUsed: true }) : 'Hear the word. Choose its drum path.')
-    : drumTrailFeedback(item, game.selected, { correct: correctShown, modelUsed: game.modelUsed });
+  const feedback = game.selected == null ? (game.modelUsed ? drumTrailFeedback(item, 0, { modelUsed: true, supported }) : supported ? 'Say it together. Tap each part.' : 'Hear the word. Choose its drum path.')
+    : drumTrailFeedback(item, game.selected, { correct: correctShown, modelUsed: game.modelUsed, supported });
   const keyboard = (event, index) => {
     if (event.repeat && ['Enter',' '].includes(event.key)) { event.preventDefault(); return; }
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'a', 'd'].includes(event.key)) return;
@@ -297,23 +359,44 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
     routeRefs.current[(index + delta + item.routes.length) % item.routes.length]?.focus();
   };
   return <section className={`drum-trail ${reducedMotion ? 'drum-trail--reduced' : ''}`}
-    aria-label="Drum Trail syllable crossing" data-phase={game.phase} data-paused={paused} data-props-ready={propsReady}>
+    data-parade={game.parade||"band"} aria-label="Drum Trail syllable crossing" data-phase={game.phase} data-paused={paused} data-props-ready={propsReady}>
     <div className="drum-trail__instruction">
-      <div className="drum-trail__picture">{!imageFailed ? <img key={item.id} src={item.image} alt="Word picture. Tap Hear for its name."
+      <div className="drum-trail__picture">{!imageFailed ? <img key={item.id} src={item.image} alt={isSoundEnabled ? "Word picture. Tap Hear for its name." : "Word picture. Say its name together."}
         onLoad={() => { pictureDeliveryRef.current = { itemId: item.id, status: 'delivered' }; }}
         onError={() => { pictureDeliveryRef.current = { itemId: item.id, status: 'unavailable' }; setImageFailed(true); }} />
         : <span className="drum-trail__picture-missing">Picture unavailable</span>}</div>
-      <div className="drum-trail__prompt"><strong className="drum-trail__supported-word">{correctShown ? item.word : "Hear the word"}</strong>
+      <div className="drum-trail__prompt"><strong className="drum-trail__supported-word">{correctShown ? item.word : !isSoundEnabled ? "Say it together" : "Hear the word"}</strong>
         <span>Count the word’s parts. Choose a drum path.</span>
-        {supported && <small>Tap Hear to try the voice again.</small>}</div>
-      <button type="button" className="drum-trail__hear" aria-label="Hear the whole word again" disabled={paused || game.phase === 'complete'} onClick={() => controllerRef.current?.replay()}><SpeakerHigh size={26} /><span>Hear</span></button>
+        {supported && !correctShown && <small>{canReplace ? 'No picture or sound. Try a new word.' : isSoundEnabled ? 'Tap Hear to try the voice again.' : 'Ask a grown-up to name it, or turn sound on.'}</small>}</div>
+      {canReplace ? <button type="button" className="drum-trail__hear" disabled={paused || game.phase!=='ready' || game.saveError}
+        onClick={() => controllerRef.current?.anotherWord()}>New word</button> :
+        !isSoundEnabled ? null :
+        <button type="button" className="drum-trail__hear" aria-label="Hear the whole word again" disabled={paused || game.phase === 'complete'} onClick={() => controllerRef.current?.replay()}><SpeakerHigh size={26} /><span>Hear</span></button>}
+      {!canReplace && <BeatPad key={item.roundId} ready={ready} sound={isSoundEnabled}/>}
       <button type="button" className="drum-trail__landscape-model" aria-label="Show the word parts — supported practice" disabled={!ready || !hintAvailable} onClick={() => controllerRef.current?.showModel()}><HandPalm size={24} /><span>Show parts</span></button>
     </div>
     <div className="drum-trail__scene">
       <div className="drum-trail__world" style={{ backgroundImage: `url(${ART}world.webp)` }}>
         <svg className="drum-trail__bridges" viewBox="0 0 1000 563" aria-hidden="true">
-          <defs><pattern id="drum-trail-wood" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#d7ae72" /><path d="M0 1H16M1 0V16" stroke="#8e6844" strokeWidth="1.2" /><path d="M4 5H12M6 9H14" stroke="#bc905b" strokeWidth=".7" /></pattern></defs>
-          {item.routes.map(route => <path key={route.id} d={`M 100 478.55 Q ${route.x * 7} 460 ${route.x * 10} ${route.y * 5.63 + 24}`} className={game.selected === route.drums ? 'is-chosen' : ''} />)}
+          <defs>
+            <linearGradient id="drum-rock" x1="0" y1="0" x2=".25" y2="1">
+              <stop stopColor="#fff4cf"/><stop offset=".55" stopColor="#e3c38a"/><stop offset="1" stopColor="#bf9161"/>
+            </linearGradient>
+          </defs>
+          {item.routes.map(route => <g key={route.id} data-stones={route.drums}>
+            <path d={['M100 478.55',...drumStones(route).map(stone=>'L'+stone.x*10+' '+stone.y*5.63),'L'+route.x*10+' '+(route.y*5.63+24)].join(' ')}
+              fill="none" stroke="#4a696d" strokeWidth="4" strokeDasharray="3 9" strokeLinecap="round" />
+            {drumStones(route).map((stone,i)=>{
+              const active=game.selected===route.drums&&game.contact===i;
+              return <g key={i} transform={'translate('+stone.x*10+' '+stone.y*5.63+')'}>
+                {active&&<ellipse className="drum-trail__ripple" cx="0" cy="3" rx="32" ry="14" stroke="#fff" strokeWidth="4" fill="none"/>}
+                <ellipse cy="12" rx="32" ry="11" fill="#113d60" opacity=".29"/>
+                <ellipse cy="6" rx="26" ry="13" fill="#77583f"/>
+                <ellipse rx="26" ry="12" fill={active?'#ffdb62':'url(#drum-rock)'} stroke="#71523d" strokeWidth="2"/>
+                <path d="M-15 -4 Q-8 -9 6 -7" stroke="white" strokeWidth="3" fill="none" strokeLinecap="round"/>
+              </g>;
+            })}
+          </g>)}
         </svg>
         {item.routes.map((route, index) => <button key={route.id} type="button" ref={element => { routeRefs.current[index] = element; }}
           className={`drum-trail__route ${game.selected === route.drums ? 'is-selected' : ''} ${model && route.drums === item.syllables ? 'is-model' : ''}`}
@@ -324,6 +407,24 @@ export default function DrumTrailGame({ difficulty = 'easy', sessionSeed = 0, jo
             <span className="drum-trail__drum-art" />
           </span>)}</span>
         </button>)}
+        <button type="button" className="drum-trail__parade" disabled={!ready}
+          aria-label={game.parade==='rain'?'Choose marching band':'Choose rain dance'}
+          onClick={()=>controllerRef.current?.switchParade()}>
+          {game.parade==='rain'?<><CloudRain size={24}/>Rain dance</>:<><MusicNotes size={24}/>Band</>}
+        </button>
+        {game.parade==='rain' && <div className="drum-trail__rain" aria-hidden="true"/>}
+        <svg ref={duckRef} className="drum-trail__duck" viewBox="0 0 60 56" aria-hidden="true">
+          <path d="M19 40v9h9M35 38v12h9" stroke="#ec8728" fill="none" strokeWidth="5" strokeLinecap="round"/>
+          <path d="M5 22Q15 30 27 25Q18 2 38 5Q58 8 47 29Q52 51 19 43Q7 41 5 22" fill="#ffeb79" stroke="#74471c" strokeWidth="2"/>
+          <path d="M45 17l14 4-15 5" fill="#ed8121"/><circle cx="39" cy="16" r="3"/>
+          {game.parade==='rain'?<path d="M17 14Q24 -9 48 6L55 10Z" fill="#32b8ae"/>:<path d="M20 11L18 3H48L50 10H56V13H20Z" fill="#ce4053"/>}
+          <path d="M11 29Q23 28 28 34Q19 43 11 29" fill="#f6ad28"/>
+          {game.parade!=='rain'&&<g transform="translate(38 31)">
+            <path d="M0 0H20V13Q10 18 0 13Z" fill="#b64446" stroke="#793837" strokeWidth="2"/>
+            <path d="M1 1L6 14 10 2 15 14 19 1" stroke="#ffd16b" strokeWidth="2" fill="none"/>
+            <ellipse rx="10" ry="3" cx="10" fill="#fff1d2" stroke="#874631" strokeWidth="2"/>
+          </g>}
+        </svg>
         <div ref={actorRef} className="drum-trail__bouncy" role="img" aria-label="Bouncy, the spring-legged lamb" />
         <span className="drum-trail__place" aria-hidden="true">{game.index + 1} / {rounds.length}</span>
         {paused && <div className="drum-trail__paused"><HandPalm size={32} /><strong>Paused</strong></div>}

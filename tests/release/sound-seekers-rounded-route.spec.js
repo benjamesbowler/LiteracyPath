@@ -2,6 +2,10 @@ import { expect, test } from "@playwright/test";
 import { writeFile } from "node:fs/promises";
 import { CAMPAIGN_MISSIONS } from "../../src/features/soundSeekers/v3/content/campaign.js";
 
+// Run real WebGL in headless Chromium on macOS. The shell's CPU rasterizer
+// can take longer than a whole walk to present the first landscape frame.
+if (process.platform === 'darwin') test.use({ channel: 'chromium' });
+
 test.use({ screenshot: "only-on-failure" });
 
 const remoteMutations = new WeakMap();

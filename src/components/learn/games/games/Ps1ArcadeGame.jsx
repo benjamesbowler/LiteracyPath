@@ -19,6 +19,7 @@ import {
   getGameAudioTime
 } from "../../../../utils/audio/gameSfx.js";
 import { hasRecordedSpeech, speak, speakPhoneme, speakWord, wordAudioDuration, preloadWordAudio } from "../../../../utils/learnGamesAudio.js";
+import { newSoundBeatAssembly, chooseSoundBeatPart } from '../../../../utils/soundBeatAssembly.js';
 import { soundBeatLadder, soundBeatMercyPolicy, soundBeatStars } from "../../../../utils/soundBeatTracks.js";
 import { SOUND_BEAT_CONTENT_VERSION, loadSoundBeatSession, saveSoundBeatSession, newSoundBeatEvidence, soundBeatResponse, soundBeatPhraseId } from '../../../../utils/soundBeatSession.js';
 import {
@@ -33,7 +34,6 @@ import {
   drawFallback,
   createGameCanvas,
   sizeCanvasToMount,
-  prefersReducedMotion,
   canvasPoint,
   createSoundGate,
   createScoreReporter,
@@ -162,7 +162,7 @@ function beatLanePoint(lane, progress, w, h) {
   };
 }
 
-function drawSoundBeatRunway(ctx, state, config, w, h) {
+function drawSoundBeatRunway(ctx, state, config, w, h, reduceMotion) {
   const pulse = state.beatPulse || 0;
   const { stageY: topY, padY: bottomY } = soundBeatLayout(w, h);
   const leftTop = w * 0.33;
@@ -226,7 +226,7 @@ function drawSoundBeatRunway(ctx, state, config, w, h) {
   }
 
   for (let i = 0; i < 7; i += 1) {
-    const p = ((state.time * 0.42 + i / 7) % 1);
+    const p = reduceMotion ? i / 7 : (state.time * 0.42 + i / 7) % 1;
     const y = topY + (bottomY - topY) * p;
     const left = leftTop + (leftBottom - leftTop) * p;
     const right = rightTop + (rightBottom - rightTop) * p;
@@ -273,54 +273,60 @@ function drawSoundBeatRunway(ctx, state, config, w, h) {
   ctx.restore();
 }
 
-function drawBeatTarget(ctx, lane, state, w, h, active) {
-  const point = { ...beatLanePoint(lane, 1, w, h), y: soundBeatLayout(w, h).padY };
-  const laneStyle = BEAT_LANES[lane];
-  const pulse = state.padPress?.[lane] || 0;
+// A note meets this rail at exactly the instant used by tapBeat. The real
+// touch pads remain below it, so a finger never covers the approaching sound.
+function drawBeatTarget(ctx, lane, state, w, h, active, remaining, reduceMotion) {
+  const { x, y } = beatLanePoint(lane, 1, w, h);
+  const { padY } = soundBeatLayout(w, h);
+  const { color, dark } = BEAT_LANES[lane];
+  const pressure = state.padPress[lane];
+  const radius = Math.min(31, Math.max(24, (w - 88) / 7.8));
+  const near = active ? 1 - clamp(remaining / .55, 0, 1) : 0;
   ctx.save();
-  ctx.translate(0, pulse * 5);
-  ctx.globalCompositeOperation = "screen";
-  const glow = ctx.createRadialGradient(point.x, point.y, 8, point.x, point.y, 64 + pulse * 30);
-  glow.addColorStop(0, `${laneStyle.color}78`);
-  glow.addColorStop(0.55, `${laneStyle.color}22`);
-  glow.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.fillStyle = glow;
-  ctx.fillRect(point.x - 90, point.y - 90, 180, 180);
-  ctx.restore();
 
-  ctx.save();
-  const padGrad = ctx.createLinearGradient(point.x - 44, point.y - 24, point.x + 44, point.y + 34);
-  padGrad.addColorStop(0, "rgba(255,255,255,.28)");
-  padGrad.addColorStop(0.36, active ? `${laneStyle.color}8a` : "rgba(255,255,255,.18)");
-  padGrad.addColorStop(1, "rgba(2,5,14,.76)");
-  ctx.fillStyle = padGrad;
-  cutRect(ctx, point.x - 44, point.y - 22, 88, 44, 13);
-  ctx.fill();
-  ctx.strokeStyle = "rgba(255,255,255,.34)";
-  ctx.lineWidth = 2;
-  cutRect(ctx, point.x - 44, point.y - 22, 88, 44, 13);
-  ctx.stroke();
-  ctx.lineWidth = 5 + pulse * 5;
-  ctx.strokeStyle = laneStyle.color;
-  ctx.beginPath();
-  ctx.arc(point.x, point.y, 34 + pulse * 10, 0, TWO_PI);
-  ctx.stroke();
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = "rgba(255,255,255,.88)";
-  ctx.beginPath();
-  ctx.arc(point.x, point.y, 21 + pulse * 6, 0, TWO_PI);
-  ctx.stroke();
-  ctx.fillStyle = active ? `${laneStyle.color}cc` : "rgba(255,255,255,.14)";
-  ctx.beginPath();
-  ctx.arc(point.x, point.y, 8 + pulse * 5, 0, TWO_PI);
-  ctx.fill();
-  text(ctx, ["D", "F", "J", "K"][lane], point.x, point.y, 17, "#fff", "center", 900);
+  // A lit path connects the expected pad to its landing line.
+  ctx.fillStyle = active ? color + '6a' : color + '22';
+  ctx.beginPath(); ctx.moveTo(x-radius, y); ctx.lineTo(x+radius, y);
+  ctx.lineTo(x+radius*.56, padY); ctx.lineTo(x-radius*.56, padY); ctx.fill();
+  ctx.fillStyle = active ? '#fff' : color;
+  ctx.beginPath(); ctx.roundRect(x-radius-3, y-3, radius*2+6, 6, 3); ctx.fill();
+
+  ctx.translate(x, padY);
+  const depth = reduceMotion ? 0 : pressure * 4;
+  const rim = ctx.createLinearGradient(0, -radius, 0, radius);
+  rim.addColorStop(0, '#fffaec'); rim.addColorStop(.4, color); rim.addColorStop(1, dark);
+  ctx.fillStyle = '#111832'; ctx.beginPath(); ctx.arc(0, 4, radius+2, 0, TWO_PI); ctx.fill();
+  ctx.translate(0, depth);
+  ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(0, 0, radius, 0, TWO_PI); ctx.fill();
+  ctx.fillStyle = active || pressure ? color : dark;
+  ctx.beginPath(); ctx.arc(0, 0, radius-5, 0, TWO_PI); ctx.fill();
+  if (active) {
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, radius+3, -Math.PI/2, -Math.PI/2 + TWO_PI * near); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(-8, -radius-12); ctx.lineTo(8,-radius-12);
+    ctx.lineTo(0,-radius-4); ctx.fill();
+  }
+  drawBeatLabel(ctx, 'DFJK'[lane], 0, 1, radius*.72, active || pressure ? '#15182c' : '#fff', 900);
   ctx.restore();
 }
 
 function drawBeatPad(ctx, label, lane, progress, active, config, state, w, h) {
   const point = beatLanePoint(lane, progress, w, h);
   const laneStyle = BEAT_LANES[lane];
+  if (!label) {
+    // Upcoming beats carry timing and lane information only. Give them a
+    // smaller silhouette so they never cover the active sound on short tracks.
+    ctx.save(); ctx.translate(point.x, point.y);
+    const r = Math.max(8, 15 * point.scale);
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, TWO_PI); ctx.fillStyle = laneStyle.dark; ctx.fill();
+    ctx.strokeStyle = laneStyle.color; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.beginPath();
+    ctx.ellipse(-.18*r, .25*r, .4*r, .27*r, -.4, 0, TWO_PI); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(.12*r, .23*r); ctx.lineTo(.12*r,-.5*r);
+    ctx.lineTo(.54*r,-.27*r); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.restore();
+    return;
+  }
   const labelSize = Math.max(13, Math.min(clamp(28 * point.scale, 16, 36), 24));
   const width = Math.max(clamp(label.length * 18 + 24, 82, 118) * point.scale, label.length * labelSize * 0.62 + 16);
   const height = 54 * point.scale;
@@ -377,7 +383,7 @@ function drawBeatBurst(ctx, burst) {
   const p = clamp(burst.t / burst.life, 0, 1);
   const r = 18 + p * 72;
   ctx.save();
-  ctx.globalAlpha = (1 - p) * 0.36;
+  ctx.globalAlpha = (1 - p) * 0.88;
   ctx.strokeStyle = burst.color;
   ctx.lineWidth = 1.4 * (1 - p) + 0.6;
   ctx.beginPath();
@@ -438,20 +444,26 @@ function drawBeat(ctx, state, config, w, h, now, musicalWorld, reduceMotion) {
   ctx.save();
   if (showRhythmCaption) panel(ctx, w / 2 - 68, layout.wordY - 48, 136, 22, '#f5f8ff', '#9dacc8');
   panel(ctx, layout.cueX, layout.wordY - 25, layout.cueWidth, 48, '#f5f8ff', '#9dacc8');
-  const title = state.wordCompleteAt !== null ? (item.unit === 'words' && w < 740 ? 'Well played' : item.say)
-    : (item.unit === 'words' ? null : phonicsTargetHint(item.word, task.attempts)) || (w < 420 ? 'Listen' : 'Listen and tap');
+  const prompt = state.soundEnabled ? (w < 420 ? 'Listen' : 'Listen and tap') : (w < 420 ? 'Tap' : 'Tap the notes');
+  const hideModel = state.assembly && task.picture?.complete && task.picture.naturalWidth;
+  const title = hideModel ? "Your turn" : state.wordCompleteAt !== null ? (item.unit === 'words' && w < 740 ? 'Well played' : item.say)
+    : (item.unit === 'words' ? null : phonicsTargetHint(item.word, task.attempts)) || prompt;
   if (task.picture?.complete && task.picture.naturalWidth) ctx.drawImage(task.picture, layout.cueX + 7, layout.wordY - 22, 44, 44);
   drawBeatLabel(ctx, title, w / 2 + 20, layout.wordY, Math.max(13, Math.min(clamp(w * 0.05, 30, 44), (layout.cueWidth - 62) / Math.max(1, title.length * 0.62))));
   ctx.restore();
 
-  drawSoundBeatRunway(ctx, state, config, w, h);
+  drawSoundBeatRunway(ctx, state, config, w, h, reduceMotion);
   musicalWorld?.draw(ctx, state, w, h, now, reduceMotion);
 
+  const left = beatLanePoint(0, 1, w, h), right = beatLanePoint(3, 1, w, h);
+  const remaining = state.noteStart + state.beatIndex * spacing - now;
+  ctx.fillStyle = '#0d203e'; ctx.fillRect(left.x - 34, left.y - 5, right.x - left.x + 68, 10);
+  ctx.fillStyle = '#f0f5ff'; ctx.fillRect(left.x - 34, left.y - 1, right.x - left.x + 68, 2);
   for (let lane = 0; lane < BEAT_LANES.length; lane += 1) {
-    drawBeatTarget(ctx, lane, state, w, h, lane === item.lanes[state.beatIndex]);
+    drawBeatTarget(ctx, lane, state, w, h, lane === item.lanes[state.beatIndex], remaining, reduceMotion);
   }
 
-  for (let i = state.beatIndex; i < notes.length; i += 1) {
+  for (let i = notes.length - 1; !state.assembly && i >= state.beatIndex; i -= 1) {
     const noteTime = state.noteStart + i * spacing;
     const progress = 1 - (noteTime - now) / approachSeconds;
     if (progress < -0.04 || progress > 1.18) continue;
@@ -461,23 +473,33 @@ function drawBeat(ctx, state, config, w, h, now, musicalWorld, reduceMotion) {
     drawBeatPad(ctx, active ? notes[i] : '', item.lanes[i], progress, active && nearHit > 0.2, config, state, w, h);
   }
 
-  for (const slot of soundBeatCollectedRail(notes, state.beatIndex, w)) {
+  for (const slot of state.assembly ? [] : soundBeatCollectedRail(notes, state.beatIndex, w)) {
     const i = slot.index;
     const filled = i < state.beatIndex;
     panel(ctx, slot.x, layout.slotsY, slot.width, 28, filled ? '#d8e5ff' : 'rgba(245,248,255,.9)', '#9dacc8');
     drawBeatLabel(ctx, filled ? notes[i] : '', slot.x + slot.width / 2, layout.slotsY + 14, slot.fontSize, '#18263E');
   }
 
-  for (const burst of state.hitBursts) drawBeatBurst(ctx, burst);
-  if (state.judgementT > 0) {
+  if (!reduceMotion) for (const burst of state.hitBursts) drawBeatBurst(ctx, burst);
+  if (!state.assembly && state.judgementT > 0) {
     const p = clamp(state.judgementT / 0.72, 0, 1);
-    const lanePoint = beatLanePoint(item.lanes[Math.max(0, state.beatIndex - 1)], 1, w, h);
+    const accepted = ['PERFECT', 'GREAT', 'GOOD'].includes(state.judgement);
+    const index = accepted ? Math.max(0, state.beatIndex - 1) : state.beatIndex;
+    const lanePoint = beatLanePoint(item.lanes[index] ?? 1, 1, w, h);
     const size = Math.min(28, w / Math.max(1, state.judgement.length * 0.72));
     const halfWidth = state.judgement.length * size * 0.35;
-    text(ctx, state.judgement, clamp(lanePoint.x, halfWidth + 8, w - halfWidth - 8), lanePoint.y - 78 - (1 - p) * 12, size, state.judgement === "MISS" ? "#ff8d8d" : config.accent, "center", 900);
+    const x = clamp(lanePoint.x, halfWidth + 8, w - halfWidth - 8);
+    const y = lanePoint.y - 65 - (reduceMotion ? 0 : (1 - p) * 12);
+    if (h < 380) {
+      panel(ctx, w / 2 - 74, layout.wordY - 48, 148, 22, "#f5f8ff", "#9dacc8");
+      drawBeatLabel(ctx, state.judgement, w / 2, layout.wordY - 36, 13, "#253951");
+    } else {
+      ctx.fillStyle = '#152842ed'; ctx.beginPath(); ctx.roundRect(x-halfWidth-6, y-size*.7, halfWidth*2+12, size*1.4, 12); ctx.fill();
+      drawBeatLabel(ctx, state.judgement, x, y, size, accepted ? '#ffdf79' : '#fff');
+    }
   }
 
-  if (showRhythmCaption) text(ctx, item.unit === "syllables" ? "SYLLABLE RHYTHM" : item.unit === "words" ? "WORD RHYTHM" : "SOUND RHYTHM", w / 2, layout.wordY - 34, 13, '#253951', 'center', 900);
+  if (showRhythmCaption && !(h < 380 && !state.assembly && state.judgementT > 0)) text(ctx, item.unit === "syllables" ? "SYLLABLE RHYTHM" : item.unit === "words" ? "WORD RHYTHM" : "SOUND RHYTHM", w / 2, layout.wordY - 34, 13, '#253951', 'center', 900);
   ctx.restore();
 }
 
@@ -494,7 +516,7 @@ function startPs1ArcadeGame(mount, options) {
   })]));
 
   const { canvas, ctx } = createGameCanvas(mount);
-  const reduceMotion = prefersReducedMotion();
+  const motion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
   const { soundAllowed, sfx } = createSoundGate(options);
   const musicAllowed = () => options.getMusic ? options.getMusic() : options.isMusicEnabled === true;
 
@@ -518,7 +540,7 @@ function startPs1ArcadeGame(mount, options) {
     if (!bpm) return;
     if (music && musicBpm === bpm) { music.setArrangement(state.stage, state.level.world); music.setDucked(voicePending); return; }
     stopMusic();
-    music = startSoundBeatMusic({ bpm, arrangement: state.stage, world: state.level.world,
+    music = startSoundBeatMusic({ bpm, leader: state.leader, arrangement: state.stage, world: state.level.world,
       beatAt: performance.now() / 1000 + state.roundStartAt - rhythmClock.now() });
     music?.setDucked(voicePending);
     musicBpm = bpm;
@@ -534,6 +556,7 @@ function startPs1ArcadeGame(mount, options) {
   }
 
   const state = {
+    leader: "together",
     stage: clamp(Number(options.startLevel) || 0, 0, 9),
     level: null,
     tasks: [],
@@ -641,12 +664,121 @@ function startPs1ArcadeGame(mount, options) {
   }
 
   const setScore = createScoreReporter(state, options);
+  const buildPanel = document.createElement('section');
+  buildPanel.className='lg-sound-beat-build';
+  buildPanel.setAttribute('aria-label', 'Build without a beat');
+  buildPanel.hidden=true;
+  mount.appendChild(buildPanel);
+
+  function echoAssembly(item, built) {
+    if (!soundAllowed()) return;
+    // The accepted parts, in the child's order, produce the performed phrase.
+    // Reserve the next downbeat before the asynchronous voice queue starts.
+    const word = built.prefix.join(item.unit === 'words' ? ' ' : '');
+    const duration = word.split(/\s+/).reduce((sum, part) => sum + wordAudioDuration(part), 0);
+    voiceUntil = rhythmClock.now() + duration + LEARNING_PACE.settle / 1000;
+    cueQueue.request({
+      stage: state.stage, task: state.taskIndex, beat: state.beatIndex, kind: 'blend', note: 'blend',
+      item: { ...item, word, beats: [...built.prefix] }
+    }, { manual: true });
+  }
+
+  function showAssembly(retry = "") {
+    const build = state.assembly, { item, picture } = state.currentTask;
+    const word = item.unit === 'words' ? 'sentence' : 'word';
+    buildPanel.hidden=false;
+    padGroup.inert=true;
+    replayButton.hidden=true;
+    buildPanel.replaceChildren();
+    const title = document.createElement('strong');
+    const lastMiss = retry || build.first[build.prefix.length]?.selected;
+    title.textContent = lastMiss
+      ? `“${lastMiss}” does not fit part ${build.prefix.length + 1}. Try another.`
+      : `Build the ${word}. Take your time.`;
+    const chosen = document.createElement('div');
+    chosen.setAttribute('role','status');
+    chosen.className = 'lg-sound-beat-assembly';
+    chosen.setAttribute('aria-label', `Part ${build.prefix.length + 1} of ${item.beats.length}`);
+    item.beats.forEach((_, index) => {
+      const slot = document.createElement('span');
+      if (index === build.prefix.length) slot.setAttribute('aria-current', 'step');
+      slot.textContent = build.prefix[index] || (index === build.prefix.length ? '?' : '·');
+      if (index + 1 === build.prefix.length && !retry) slot.className = "is-played";
+      chosen.append(slot);
+    });
+    const parts=document.createElement('div');
+    parts.className='lg-sound-beat-parts';
+    const choices = build.order.slice();
+    for(const part of build.prefix) choices.splice(choices.indexOf(part),1);
+    for(const part of choices) {
+      const button=document.createElement('button');
+      button.type='button'; button.textContent=part;
+      button.setAttribute('aria-label',`Add ${part}`);
+      button.onclick=()=>{
+        if(state.paused || state.ended || state.assembly !== build) return;
+        const next=chooseSoundBeatPart(item,build,part);
+        const wrong=next.prefix.length === build.prefix.length;
+        state.assembly=next;
+        if(next.prefix.length === item.beats.length) {
+          (state.evidence.assemblies ||= []).push(next);
+          state.assembly=null; state.wordCompleteAt=null;
+          buildPanel.hidden=true; buildPanel.replaceChildren(); padGroup.inert=false;
+          echoAssembly(item, next);
+          endCurrentWord(state.currentWordClean ? 180 : 0);
+          padButtons[0]?.focus({preventScroll:true});
+          return;
+        }
+        persist(); showAssembly(wrong ? part : "");
+        if (!wrong && soundAllowed() && item.unit !== "syllables") {
+          cueQueue.request({ stage: state.stage, task: state.taskIndex, beat: next.prefix.length - 1,
+            kind: "stand", item, note: part }, { manual: true });
+        }
+        if(wrong && soundAllowed()) speakActiveNote({ manual:true, blendAction:true });
+      };
+      parts.appendChild(button);
+    }
+    const help=document.createElement('button');
+    help.type='button'; help.textContent='Hear again'; help.disabled=!soundAllowed();
+    help.onclick=()=>{ if(!state.paused) speakActiveNote({manual:true, blendAction:true}); };
+    const heading=document.createElement('div');
+    heading.setAttribute('aria-live', 'polite');
+    if(picture?.naturalWidth) { picture.alt='Picture clue'; heading.appendChild(picture); }
+    heading.append(title,help);
+    const players = document.createElement("div");
+    players.className = "lg-sound-beat-players";
+    players.setAttribute("role", "group");
+    players.setAttribute("aria-label", "Choose who leads the next phrase");
+    const roles = ["drums", "bass"];
+    const lead = state.leader === "bass" ? 1 : 0;
+    const lastPlayer = (build.prefix.length - 1 + lead) % 2;
+    for (const [i, role] of roles.entries()) {
+      const player = document.createElement("button");
+      player.type = "button";
+      player.dataset.role = role;
+      player.setAttribute("aria-pressed", String(state.leader === role));
+      player.setAttribute("aria-label", role === "drums" ? "Drummer leads" : "Bass leads");
+      const pal = state.performers[i].cloneNode();
+      pal.alt = "";
+      player.append(pal, role === "drums" ? "Drums" : "Bass");
+      if (build.prefix.length && lastPlayer === i && !retry) player.className = "is-playing";
+      player.onclick = () => {
+        if (state.paused || state.ended || state.assembly !== build) return;
+        state.leader = role;
+        for (const button of players.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button === player));
+        persist();
+      };
+      players.append(player);
+    }
+    buildPanel.append(heading,players,chosen,parts);
+    parts.firstElementChild?.focus({preventScroll:true});
+  }
 
   function persist() {
     if (!state.currentTask || state.ended) return;
     const now = rhythmClock.now();
     state.saveError = !saveSoundBeatSession(options.progressScopeKey, options.difficulty, {
       seed: options.sessionSeed, journeyIndex: options.journey?.index || 0, stage: state.stage, taskIndex: state.taskIndex,
+      assembly: state.assembly || null, leader: state.leader,
       word: state.currentTask.item.word, beatIndex: state.beatIndex, phase: state.wordCompleteAt === null ? 'playing' : 'blend',
       attempts: state.currentTask.attempts, score: state.score, correct: state.correct, mistakes: state.mistakes, wordsEnded: state.wordsEnded,
       combo: state.combo, currentWordClean: state.currentWordClean, roundElapsed: now - state.roundStartAt,
@@ -736,7 +868,11 @@ function startPs1ArcadeGame(mount, options) {
     preloadWordAudio(state.currentTask.item.word, { enabled: soundAllowed() });
     // Mid-round the next word starts right away, so sound out its first note;
     // after a countdown the tick's countdown-end branch does it instead.
-    if (state.countdown <= 0) speakActiveNote({ manual: Boolean(restored) });
+    if (restored?.assembly) {
+      state.assembly=restored.assembly;
+      showAssembly();
+      speakActiveNote({ blendAction:true });
+    } else if (state.countdown <= 0) speakActiveNote({ manual: Boolean(restored) });
     persist();
   }
 
@@ -787,6 +923,17 @@ function startPs1ArcadeGame(mount, options) {
   // A word only counts as "correct" if every beat in it was hit cleanly;
   // otherwise it still advances (no requeue, no repeat) but earns no credit.
   function endCurrentWord(points = 120) {
+    if(state.taskIndex === state.tasks.length-1 && !state.evidence.assemblies?.some(row=>row.stage===state.stage)) {
+      state.assembly=newSoundBeatAssembly(state.currentTask.item,state.stage,options.sessionSeed);
+      // A mercy advance has an unfinished rhythm row. Keep its exact beat,
+      // rather than inventing a successful final strike.
+      state.wordCompleteAt=state.beatIndex===state.currentTask.item.beats.length ? rhythmClock.now() : null;
+      stopMusic();
+      showAssembly();
+      persist();
+      speakActiveNote({ blendAction:true });
+      return;
+    }
     const awarded = state.currentWordClean ? points + Math.min(6, state.combo + 1) * 20 : 0;
     state.evidence.completions.push({ id: soundBeatPhraseId(state.stage, state.taskIndex), stage: state.stage, task: state.taskIndex,
       word: state.currentTask.item.word, clean: state.currentWordClean, attempts: state.currentTask.attempts, points: awarded });
@@ -842,6 +989,7 @@ function startPs1ArcadeGame(mount, options) {
     const receipt = { stage: request.stage, task: request.task, beat, kind: note === 'blend' || item.unit === 'syllables' ? 'phrase' : 'unit' };
     const playbackOptions = { signal, onEnd: src => {
       if (signal.aborted) return;
+      if (request.kind === "stand") return;
       state.evidence.audioReceipts.push({ ...receipt, src, at: rhythmClock.now() });
       persist();
     } };
@@ -856,7 +1004,7 @@ function startPs1ArcadeGame(mount, options) {
 
   function tapBeat(lane = state.currentTask?.item.lanes[state.beatIndex], { assisted = false } = {}) {
     const task = state.currentTask;
-    if (!task || state.countdown > 0 || state.wordCompleteAt !== null) return;
+    if (!task || state.assembly || state.countdown > 0 || state.wordCompleteAt !== null) return;
     if (lane != null) state.padPress[lane] = 1;
     if (lane != null) state.lastPadEvent = { lane, at: rhythmClock.now() };
     if (lane !== task.item.lanes[state.beatIndex]) {
@@ -963,9 +1111,16 @@ function startPs1ArcadeGame(mount, options) {
     }
     canvas.dataset.soundBeatReady = String(state.countdown <= 0);
     canvas.dataset.soundBeatIndex = String(state.beatIndex);
-    replayButton.hidden = !soundAllowed();
     const artFailed = musicalWorld?.needsRecovery();
     recovery.hidden = !artFailed && !state.saveError; artRetry.hidden = !artFailed; saveRetry.hidden = !state.saveError;
+    replayButton.hidden = !soundAllowed() || Boolean(state.assembly);
+    if(state.assembly) {
+      const hear = buildPanel.querySelector('button');
+      if(hear) hear.disabled = !soundAllowed();
+      if(!soundAllowed()) { cueQueue.cancel(); voiceUntil=0; }
+      else if(!state.paused) cueQueue.pump();
+      return;
+    }
     if (!state.paused && !state.ended) {
       state.soundEnabled = soundAllowed();
       if (!state.soundEnabled) {
@@ -974,7 +1129,7 @@ function startPs1ArcadeGame(mount, options) {
       }
       else cueQueue.pump();
       state.musicEnabled = musicAllowed();
-      state.time += reduceMotion ? dt * 0.35 : dt;
+      if (!motion?.matches) state.time += dt;
       state.beatPulse = Math.max(0, state.beatPulse - dt * 2.8);
       state.padPress = state.padPress.map(value => Math.max(0, value - dt * 6));
       state.judgementT = Math.max(0, state.judgementT - dt);
@@ -1015,7 +1170,7 @@ function startPs1ArcadeGame(mount, options) {
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (!musicalWorld?.drawBackground(ctx, w, h) && !drawCover(ctx, image, w, h)) drawFallback(ctx, w, h, config, state.time);
-    drawBeat(ctx, state, config, w, h, now, musicalWorld, reduceMotion);
+    drawBeat(ctx, state, config, w, h, now, musicalWorld, motion?.matches);
     drawSoundBeatHud(ctx, state, config, w, h);
     drawCountdown(ctx, state, config, w, h);
     ctx.restore();
@@ -1037,6 +1192,7 @@ function startPs1ArcadeGame(mount, options) {
     state.roundWindow = restored.roundWindow;
   } else if (state.stage || options.resumedCheckpoint) state.supportReasons = ['resume-without-support-record'];
   options.onSessionStart?.();
+  if (["bass", "drums"].includes(restored?.leader)) state.leader = restored.leader;
   startLevel(restored);
   if (!restored && (state.stage || options.resumedCheckpoint)) markSupported('resume-without-support-record');
   options.onScoreUpdate?.(state.score);
@@ -1048,6 +1204,7 @@ function startPs1ArcadeGame(mount, options) {
     pause() {
       if (state.paused) return;
       state.paused = true;
+      buildPanel.classList.add("is-paused");
       persist();
       rhythmClock.pause();
       cueQueue.cancel(); voiceUntil = 0;
@@ -1057,9 +1214,10 @@ function startPs1ArcadeGame(mount, options) {
       if (!state.paused) return;
       rhythmClock.resume();
       state.paused = false;
+      buildPanel.classList.remove("is-paused");
       loop.reset(performance.now() / 1000);
-      speakActiveNote();
-      ensureMusic();
+      speakActiveNote({blendAction:Boolean(state.assembly)});
+      if(!state.assembly) ensureMusic();
     },
     destroy() {
       musicalWorld?.dispose();
@@ -1071,6 +1229,7 @@ function startPs1ArcadeGame(mount, options) {
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("keydown", onKeyDown);
+      buildPanel.remove();
       padGroup.remove();
       replayButton.onclick = replayButton.onpointerdown = replayButton.onkeydown = null;
       replayButton.remove();
@@ -1080,6 +1239,8 @@ function startPs1ArcadeGame(mount, options) {
     debugSnapshot() {
       return {
         kind: options.kind,
+        assembly: state.assembly ? structuredClone(state.assembly) : null,
+        leader: state.leader,
         beatIndex: state.beatIndex,
         wordCompleteAt: state.wordCompleteAt,
         correct: state.correct,

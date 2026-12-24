@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { literacyMockResponseProfile } from "../../utils/literacyMockResponseProfile.js";
 import { hasLiteracySupport, literacyEvidenceConditions } from "../../utils/literacyEvidence.js";
 import { LiteracyMockFreshAction } from "./LiteracyMockFreshAction.jsx";
 import { LiteracyMockImage } from "./LiteracyMockImage.jsx";
@@ -11,6 +12,45 @@ import { LITERACY_MOCK_BAND_NAMES } from '../../policy/literacyMockAdaptivePolic
 const dateText = value => Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "Date not recorded";
 const EVIDENCE_LABELS = { independent: "Independent first response", supported: "Help recorded — separate evidence", familiar: "Familiar or repeated question", content_invalid: "Question withdrawn — unscored", media_failed: "Media unavailable — unscored", skipped: "Skipped — unscored", incomplete: "Incomplete evidence — excluded", unscored: "Unscored response" };
 
+// The same skill and band sometimes cover different tasks. Keep the
+// distinction visible before the teacher opens the individual answers.
+const taskLabels = {
+  integrate_printed_topic_against_details: 'Choose the main idea',
+  'select-relevant-details': 'Choose two supporting details',
+  interpret_one_context: 'Choose the meaning in a sentence',
+  meaning_at_named_occurrence: 'Infer the meaning from an action or result',
+  resolve_competing_contexts: 'Distinguish two meanings of a word',
+  match_competing_contextual_meanings: 'Match meanings using two sets of clues',
+};
+const formatLabels = {
+  choice: 'Choose one answer', multi_select: 'Choose several answers', select_text: 'Select a word in the text',
+  match: 'Match pairs', order: 'Put in order', build_word: 'Spell a word',
+};
+
+function comparisonHeading({ label, adaptiveAreaBand, level, conditions }) {
+  const demand = Number.isInteger(adaptiveAreaBand) ? LITERACY_MOCK_BAND_NAMES[adaptiveAreaBand] : `Level ${level}`;
+  const task = taskLabels[conditions.operation] || formatLabels[conditions.format];
+  return [label, demand, task].filter(Boolean).join(' · ');
+}
+
+function ResponseProfile({ pupil }) {
+  const { tasks, orders } = literacyMockResponseProfile(pupil);
+  if (!tasks.length) return null;
+  return <details className="literacy-mock-response-profile">
+    <summary>What did the child read, hear or see?</summary>
+    <p>These counts describe independent first answers in this sitting. A spoken direction alone does not count as listening practice.</p>
+    <ul>{tasks.map(({label, count}) => <li key={label}>{label} · {count}</li>)}</ul>
+    {orders.length > 0 && <>
+      <strong>Choice order</strong>
+      <p>For single choices with a saved order, compare how often each option was picked with how often it was correct. Counts run from the first option to the last.</p>
+      {orders.map(order => <p key={order.size}><strong>{order.size} options · {order.total} {order.total === 1 ? "question" : "questions"}</strong><br/>
+        Picked &nbsp; {order.selected.join(" / ")}<br/>Correct option &nbsp; {order.keys.join(" / ")}</p>)}
+      <p>Choosing the same position can happen by chance. It does not tell us why the child chose it.</p>
+    </>}
+    <p>On another day, check the same skill with a new example and the same kind of support. For a choice task, move the correct option. For reading, let the child try the print before you read it aloud.</p>
+  </details>;
+}
+
 function QuestionEvidence({ response, compact = false }) {
   const snapshot = response.itemSnapshot || {};
   const conditions = literacyMockReportConditions(response);
@@ -22,7 +62,7 @@ function QuestionEvidence({ response, compact = false }) {
   return <div className="literacy-mock-evidence">
     <p>{snapshot.prompt || snapshot.question || "Question wording not recorded"}</p>
     {!compact && snapshot.targetWord && <p>Target: {snapshot.targetWord}</p>}
-    {!compact && (snapshot.passage || snapshot.sentence) && <blockquote>{literacyMockAnswerText(snapshot.passage || snapshot.sentence)}</blockquote>}
+    {(!compact || snapshot.format === 'select_text') && (snapshot.passage || snapshot.sentence) && <blockquote>{literacyMockAnswerText(snapshot.passage || snapshot.sentence)}</blockquote>}
     {!compact && (snapshot.image || snapshot.choices?.some(choice => choice.image)) && <div className="literacy-mock-evidence-pictures">{snapshot.image && <LiteracyMockImage src={snapshot.image} alt={snapshot.imageAlt || "Question picture"} />}{snapshot.choices?.filter(choice => choice.image).map(choice => <figure key={choice.id}><LiteracyMockImage src={choice.image} alt={choice.imageAlt || choice.label} role="choice" /><figcaption>{choice.label}</figcaption></figure>)}</div>}
     <p><strong>Response:</strong> {literacyMockResponseText(response.selected, snapshot)} · <strong>{response.contentIssue ? 'Original key:' : 'Expected:'}</strong> {literacyMockResponseText(snapshot.expected ?? snapshot.answer ?? response.expected, snapshot)}</p>
     {response.contentIssue && <p><strong>Question withdrawn:</strong> {response.contentIssue.reason} The original record is preserved. This question does not count as a success or an error.</p>}
@@ -149,6 +189,7 @@ export function LiteracyMockReport({ report, receiptStates, initialStudentId = "
         <div><dt>Next teaching step</dt><dd>{summary.nextStep}</dd></div>
       </dl>
       <p>{summary.stage.detail} </p>
+      <ResponseProfile pupil={pupil} />
       <details><summary>How to read the evidence</summary><p>Each area shows the actual demand and independent observations. Helped answers, known-familiar or repeated questions, skipped work, withdrawn questions and technical failures stay separate.</p>{report.areaAdaptive ? <p>First steps, Starter and later bands describe local task demands. Use comparable samples within an area for teaching decisions.</p> : <p>Working levels use the app’s shared evidence rules separately for Foundation and Challenge tasks. Only sampled skills contribute to the observations.</p>}<p>Helped answers: {literacyMockAccuracyText(summary.helped)}. Familiar or repeated answers: {literacyMockAccuracyText(summary.familiar)}.</p>{summary.priorExposureUnknown > 0 && <p>Earlier familiarity is unknown for {summary.priorExposureUnknown} of these independent answers. A question may be familiar even when its history has no exposure record.</p>}</details>
       {pupil.mediaFailureCount > 0 && <p className="literacy-mock-notice">{pupil.mediaFailureCount} {pupil.mediaFailureCount === 1 ? "question presentation was" : "question presentations were"} affected by unavailable media. These events did not use an answer slot or create a skill result.</p>}
       {pupil.withdrawnQuestionCount > 0 && <p className="literacy-mock-notice">{pupil.withdrawnQuestionCount} {pupil.withdrawnQuestionCount === 1 ? 'question was' : 'questions were'} withdrawn after a content check. Saved responses remain visible and are excluded from successes, errors and teaching suggestions.</p>}
@@ -176,10 +217,10 @@ export function LiteracyMockReport({ report, receiptStates, initialStudentId = "
       </div>
       </details>
       <details className="literacy-mock-longitudinal"><summary>Comparable evidence across sessions</summary>
-        <p>These patterns combine this session with earlier completed sessions of the same content version. Only recent independent responses with the same skill, construct, level, access conditions and recorded window behavior count together. Familiar, helped and unanswered work stays separate. Current suggestions use the latest comparable sample that meets the shared evidence minimum, keeping equally dated responses together. All dated observations remain visible. This is evidence for teacher review, not a proficiency or growth score.</p>
+        <p>These patterns combine this session with earlier completed sessions of the same content version. We group recent independent answers only when the skill, task, demand, answer format, access and timing conditions match. Familiar, helped and unanswered work stays separate. Current suggestions use the latest comparable sample that meets the shared evidence minimum, keeping equally dated responses together. All dated observations remain visible. Use these observations to plan teaching.</p>
         {pupil.longitudinal?.available ? <p>Earlier history covers up to {pupil.longitudinal.historyCoverage?.limit ?? 20} completed sessions in the {pupil.longitudinal.windowDays}-day window before this session.{pupil.longitudinal.historyCoverage?.truncated && ' More earlier sessions exist than this view includes.'}</p> : <p>Earlier sessions were not supplied by this report service. Only this session is included.</p>}
         {pupil.longitudinal?.patterns.length ? pupil.longitudinal.patterns.map(pattern => <section key={pattern.id} className="literacy-mock-group-member">
-          <h4>{pattern.label} · {Number.isInteger(pattern.adaptiveAreaBand) ? LITERACY_MOCK_BAND_NAMES[pattern.adaptiveAreaBand] : `Level ${pattern.level}`}</h4><p>{pattern.conditions.construct} · {pattern.conditions.modality} · {pattern.conditions.administration}</p>
+          <h4>{comparisonHeading(pattern)}</h4><p>{pattern.conditions.construct} · {pattern.conditions.modality} · {pattern.conditions.administration}</p>
           <p>All dated observations: {pattern.correct} correct · {pattern.incorrect} to revisit · {pattern.responses.length} independent responses across {pattern.sessionCount} {pattern.sessionCount === 1 ? 'session' : 'sessions'}, from {dateText(pattern.firstObservedAt)} to {dateText(pattern.lastObservedAt)}.</p>
           <p>Latest comparable sample: {pattern.currentSample.correct} correct · {pattern.currentSample.incorrect} to revisit · {pattern.currentSample.responses.length} responses, from {dateText(pattern.currentSample.firstObservedAt)} to {dateText(pattern.currentSample.lastObservedAt)}. {pattern.teachingReviewEligible ? 'Enough current comparable evidence to consider a teaching group after reviewing these responses.' : pattern.conclusion.ready ? 'This latest sample does not suggest a teaching group. No proficiency judgment is made.' : pattern.conclusion.confidence.detail + '. More independent evidence is needed. Use a fresh example if one remains, or collect comparable evidence outside this finite practice bank.'}</p>
           <details><summary>Inspect the dated evidence</summary>{pattern.responses.map(response => <div key={`${response.sourceSessionId}:${response.questionId}:${response.index}`}><QuestionEvidence response={response} /><EvidenceActions response={response} studentId={pupil.studentId} skill={skillFor(response)} onFreshCheck={onFreshCheck} loadFreshCapacity={loadFreshCapacity} onRecordAssistance={onRecordAssistance} disabled={actionDisabled} /></div>)}</details>
@@ -222,7 +263,7 @@ export function LiteracyMockReport({ report, receiptStates, initialStudentId = "
       {report.reviewCandidates?.length ? <div className="literacy-mock-groups">{report.reviewCandidates.map(group => {
         const included = group.members.filter(member => selected[`${group.id}:${member.studentId}`]);
         const demand = Number.isInteger(group.adaptiveAreaBand) ? LITERACY_MOCK_BAND_NAMES[group.adaptiveAreaBand] : `Level ${group.level}`;
-        return <details key={group.id}><summary>{group.label} · {demand} <span>{included.length} selected for teacher review</span></summary><p>{group.suggestion}</p><p>{group.conditions.administration}</p>
+        return <details key={group.id}><summary>{comparisonHeading(group)} <span>{included.length} selected for teacher review</span></summary><p>{group.suggestion}</p><p>{group.conditions.administration}</p>
           {group.members.map(member => <section key={member.studentId} className="literacy-mock-group-member"><label><input type="checkbox" checked={Boolean(selected[`${group.id}:${member.studentId}`])} onChange={event => setSelected(previous => ({ ...previous, [`${group.id}:${member.studentId}`]: event.target.checked }))} /><strong>{member.name}</strong></label><p>All dated observations: {member.incorrectCount} recent {member.incorrectCount === 1 ? "error" : "errors"} · {member.independentCount} independent {member.independentCount === 1 ? "response" : "responses"} on this skill at {demand}. Latest comparable sample: {member.currentSample.correct} correct · {member.currentSample.incorrect} to revisit. {member.conclusion.ready ? "Enough comparable responses for a teacher to review the current pattern." : "Not enough comparable evidence for a teaching-group suggestion."}</p>{member.examples.map(response => <QuestionEvidence key={`${response.sourceSessionId}:${response.questionId}:${response.index}`} response={response} compact />)}</section>)}
           {included.length > 0 && <div className="literacy-mock-review-actions"><h4>Selected next checks</h4>{included.map(member => {
             const source = member.examples.at(-1);

@@ -46,9 +46,9 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Bob runs alone.",
       "Nan wants a running pal.",
       "Nan runs alone.",
-      "Now Bob runs with Nan.",
-      "They rest side by side.",
-      "Bob and Nan are pals!"
+      "Run with me?",
+      "Rest with me?",
+      "Run again?"
     ]
   }),
   "bob-and-nan-02-park": fictionReview({
@@ -167,10 +167,10 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     pages: [
       "Nan has a red book.",
       "Bob cannot read it yet.",
-      "Nan helps Bob.",
+      "Nan points to the first letter.",
       "Bob sounds out cat.",
-      "Bob reads one sentence.",
-      "Bob reads the cat page!",
+      "The cat naps.",
+      "Bob jumps up with the book!",
       "They practice each day.",
       "Fluff naps as they read."
     ]
@@ -348,7 +348,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     canonIds: ["MEADOW-GIGGLY"],
     storySpine: "Giggly wants the hiccups to stop before quiet time.",
     failedAttempt: "Drinking and jumping make the hiccups funnier, not better.",
-    resolution: "Slow breathing stops them.",
+    resolution: "After a quiet pause and one last hiccup, Giggly chooses another slow breath.",
     pages: [
       "Giggly has the hiccups.",
       "Hiccup! Hiccup! Hiccup!",
@@ -356,9 +356,9 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "A sip does not help.",
       "A hop does not help.",
       "Giggly takes one slow breath.",
-      "The hiccups stop.",
-      "Hic! One pops back out.",
-      "One breath. The hiccups stop again!"
+      "All quiet.",
+      "Hic!",
+      "Giggly takes one more slow breath."
     ]
   }),
   "meadow-pals-11-brave-climbs-the-hay-bale": fictionReview({
@@ -443,7 +443,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Cuddly waits.",
       "She asks Woolly.",
       "Woolly hugs her.",
-      "She asks for one more.",
+      "Cuddly asks for one more.",
       "Woolly nods. They hug. Cuddly smiles!"
     ]
   }),
@@ -496,7 +496,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Noisy calls once more.",
       "Sleepy peeks with one eye.",
       "The sky is still dark.",
-      "They frown. Noisy waits for dawn."
+      "Four frowns. Noisy waits for dawn."
     ]
   }),
   "meadow-pals-19-tiny-and-brave-go-on-an-adventure": fictionReview({
@@ -571,18 +571,18 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     canonIds: ["MEADOW-GIGGLY", "MEADOW-CLUCKY"],
     sourcePageNumbers: [1, 2, 3, 4, 5, 7, 8, 10, 11],
     storySpine: "Giggly and Clucky want to bake a tall cake for tea.",
-    failedAttempt: "Giggly's flour play leaves the first cake flat.",
+    failedAttempt: "After flour spills, the first cake comes out flat.",
     resolution: "They laugh, measure again and share the next cake.",
     pages: [
       "Clucky plans a tall cake.",
       "Clucky brings the eggs.",
       "Clucky brings the flour.",
-      "Giggly spills the flour.",
-      "Giggly stops and cleans the mess.",
-      "The cake goes in the oven.",
-      "A flat cake comes out.",
-      "They measure and bake again.",
-      "They share the tall cake."
+      "Oops! Giggly spills the flour.",
+      "Giggly wipes it up.",
+      "They mix and bake the cake.",
+      "Flat! Too little flour?",
+      "This time they measure the flour.",
+      "A tall cake to share!"
     ]
   }),
   "meadow-pals-24-grumpys-secret": fictionReview({
@@ -593,14 +593,14 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     resolution: "Tiny finds Grumpy's garden and beams when Grumpy shares it.",
     pages: [
       "Grumpy goes out at dawn.",
-      "Tiny looks for him.",
+      "Tiny asks where he went.",
       "Woolly does not know.",
       "Clucky does not know.",
       "Bouncy does not know.",
       "Tiny takes the path.",
       "Grumpy grows green plants.",
       "He wets the soil.",
-      "Grumpy shows his friends weeks later.",
+      "Weeks pass. His friends see flowers!",
       "Tiny smiles in Grumpy's garden."
     ]
   }),
@@ -629,12 +629,12 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     progression: "Each page connects one familiar pet to the food, space, exercise or rest it needs.",
     synthesis: "Dogs, cats, fish, birds and rabbits need care that fits the animal.",
     pages: [
-      "A dog needs food, walks, and rest.",
-      "A cat needs food, play, and quiet.",
-      "A fish needs clean water and the right food.",
+      "A dog needs food and a walk. Then it needs a rest.",
+      "A cat needs food, time to play and a quiet bed.",
+      "A fish needs clean water. It needs fish food, too.",
       "A pet bird needs room to fly.",
-      "A rabbit needs hay and space to hop.",
-      "Different pets need different kinds of care."
+      "A rabbit needs hay to eat and room to hop.",
+      "A dog needs a walk. Does a fish?"
     ]
   }),
   "gr-a-27": nonfictionReview({
@@ -666,14 +666,14 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
   "gr-a-29": nonfictionReview({
     topicQuestion: "What can these parts of my body help me do?",
     progression: "The pages move from seeing, hearing and smelling to eating, speaking, holding and making.",
-    synthesis: "The useful parts belong to one whole body, and that body belongs to the child.",
+    synthesis: "The child uses both hands to build a tower, then washes them at the sink.",
     pages: [
       "My eyes help me see.",
       "My ears help me hear.",
       "My nose helps me smell.",
       "My mouth helps me eat and speak.",
-      "My hands help me hold and make things.",
-      "I wash my hands with soap and water."
+      "I use both hands to stack the blocks.",
+      "Now I wash my hands with soap and water."
     ]
   }),
   "gr-b-31": nonfictionReview({
@@ -716,16 +716,16 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     ]
   }),
   "gr-b-34": nonfictionReview({
-    topicQuestion: "Why do day and night take turns?",
-    progression: "The sequence shows sunlight, Earth's rotation, sunset, darkness and the next sunrise.",
-    synthesis: "Earth's turning creates the repeating day-night cycle.",
+    topicQuestion: "Why does the same town have day and night?",
+    progression: "A red dot marks the town. A playground in daylight and a beach at sunset show the change on the ground.",
+    synthesis: "As Earth turns, the town moves out of sunlight and back into it.",
     pages: [
-      "Sunlight reaches one side of Earth.",
-      "That side has daytime.",
-      "Earth keeps turning.",
-      "Our place turns away from the Sun.",
-      "Now our sky grows dark.",
-      "Earth turns. Our home moves into sunlight again."
+      "See the red dot? It marks our town.",
+      "Our playground is in the sunlight. It’s day!",
+      "Watch the dot as Earth turns.",
+      "Earth turns our town away from the Sun.",
+      "At the beach, the Sun sets. Night begins.",
+      "Where is the dot now? Back in the sunlight!"
     ]
   }),
   "gr-b-35": nonfictionReview({
@@ -777,7 +777,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     pages: [
       "Look at the wheel. Its face is a circle.",
       "This sign has a square face.",
-      "This roof edge makes a triangle.",
+      "Trace the edges of this roof. Can you see a triangle?",
       "This book cover is a rectangle.",
       "This egg has an oval outline.",
       "Look for flat shapes on things."
@@ -894,7 +894,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Rain boots keep my feet dry.",
       "Mittens keep my hands warm.",
       "Pajamas are clothes for sleeping.",
-      "I wear my jacket to play outside."
+      "We wear jackets to play outside."
     ]
   }),
   "gr-e-50": nonfictionReview({
@@ -1180,17 +1180,17 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     ]
   }),
   "first-facts-a-19-day-and-night": nonfictionReview({
-    topicQuestion: "How does Earth's rotation create day and night?",
-    progression: "Every observational page remains tied to Earth's sunlit and dark sides.",
-    synthesis: "The ending returns to the repeating rotation cycle.",
+    topicQuestion: "Can I tell it’s night just by looking for the Moon?",
+    progression: "A child wakes, plays and sees the house grow dark. The Moon appears in two skies over the same tree.",
+    synthesis: "Sunlight reaches the house again in the morning. The Moon can be visible by day or by night.",
     pages: [
       "The Sun lights one half of Earth.",
-      "The side toward the Sun has day.",
-      "Earth turns all day and all night.",
-      "The side turned from the Sun has night.",
-      "The Moon can appear by day or night.",
-      "Earth turns. Day changes to night.",
-      "Earth keeps turning. Day comes back."
+      "Sunlight fills my room. I stretch and get up.",
+      "Earth turns while I play.",
+      "Earth turns my house away from the Sun. Now it’s night.",
+      "I see the Moon at night. Sometimes I see it by day, too!",
+      "While it’s night here, it’s daytime somewhere else.",
+      "My window fills with light again. Good morning!"
     ]
   }),
   "first-facts-a-20-my-five-senses": nonfictionReview({
@@ -1241,7 +1241,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
   "first-facts-a-23-my-body": nonfictionReview({
     topicQuestion: "Which body parts help one child act and sense?",
     progression: "Notice the jobs of brain, hands, stomach, feet and senses, use arms for balance, then protect skin and head for outdoor play.",
-    synthesis: "Different parts help the child act, sense and think; concrete care protects this body that belongs to the child.",
+    synthesis: "The child uses her senses, balances and gets ready for a ride with sunscreen and a helmet.",
     pages: [
       "My brain is inside my head. It helps me think.",
       "My arms and hands reach, clap, and hold.",
@@ -1250,7 +1250,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "My eyes see. My ears hear. My nose smells.",
       "I spread my arms to help me balance.",
       "I rub sunscreen on my skin.",
-      "My helmet protects my head. This body belongs to me."
+      "I fasten my helmet. I’m ready to ride."
     ]
   }),
   "first-facts-a-24-rocks-and-pebbles": nonfictionReview({
@@ -1298,7 +1298,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "The bee carries pollen to the next flower. Later, fruit can grow.",
       "Worker bees gather nectar from thousands of flowers to make honey.",
       "More blooming plants give hungry bees more places to feed.",
-      "Honeybees make food for other bees. They also carry pollen between flowers."
+      "Which bees made the honey? The honeybees did. They carried pollen from flower to flower, too."
     ]
   }),
   "level-c-nonfiction-02-volcanoes": nonfictionReview({
@@ -1348,7 +1348,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Look closely through a telescope. Space rocks made these bowl-shaped holes, called craters.",
       "In 1969, Apollo 11 astronauts walked across that rocky ground. They brought samples home.",
       "Scientists study those Moon rocks to learn how the Moon formed and changed.",
-      "Telescopes show the Moon’s surface. Astronauts brought back Moon rocks. Scientists study the rocks to learn more about the Moon."
+      "Look up tonight. Can you spot a dark patch on the Moon? What would you look for with a telescope?"
     ]
   }),
   "level-c-nonfiction-05-how-seeds-grow": nonfictionReview({
@@ -1437,24 +1437,24 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     title: "The Common Frog Life Cycle",
     topicQuestion: "How does a common frog develop and live on land and in water?",
     progression: "The pages follow frogspawn, tadpole, metamorphosis, froglet, diet, breathing, color and breeding calls.",
-    synthesis: "The ending returns calls to their specific spring breeding purpose.",
+    synthesis: "The frogs return to the pond and the next clutch of eggs can begin the cycle again.",
     pages: [
       "A common frog lives in ponds and on damp land.",
       "In spring, a female lays a clump of eggs. Soft jelly covers the eggs.",
       "Tadpoles hatch with tails and gills, but no legs.",
       "Back legs grow first. Front legs follow as the tail shrinks.",
       "Now it is a froglet. It climbs out but stays near water.",
-      "An adult frog flicks out its sticky tongue to catch a small insect.",
-      "A frog breathes with its lungs and through its moist skin.",
-      "Frogs have many skin colors. Some colors help frogs hide among leaves and plants.",
-      "In spring, males call to females beside the pond. The life cycle can begin again."
+      "The little frog grows. Soon it can flick out its sticky tongue and catch an insect.",
+      "A frog can breathe through its moist skin as well as its lungs.",
+      "Among the damp leaves, can you find the grown frogs?",
+      "In spring the males call beside the pond. Soon there may be eggs in the water again."
     ]
   }),
 
   "first-facts-level-a-01-colors": nonfictionReview({
     topicQuestion: "What colors can we see on familiar things?",
     progression: "Each page pairs one color with visible everyday objects.",
-    synthesis: "The final page gathers the named colors.",
+    synthesis: "The reader finds a pair of things that share a color.",
     pages: [
       "The ball and hat are red.",
       "The cup and bag are blue.",
@@ -1462,7 +1462,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "The frog is green.",
       "The cat and bat are black.",
       "The pig and flower are pink.",
-      "We can see many colors!"
+      "Find two things the same color."
     ]
   }),
   "first-facts-level-a-02-farm-animals": nonfictionReview({
@@ -1595,16 +1595,16 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
   }),
   "first-facts-level-a-11-at-the-farm": nonfictionReview({
     topicQuestion: "What can we notice on a farm?",
-    progression: "The sequence tours a barn, animals, plants and a working dog.",
+    progression: "A call and response introduces the pig, chick and cow. The child sees hay before the dog runs up.",
     synthesis: "The animals, their food and their places to live are found together on this farm.",
     pages: [
-      "A red barn stands tall.",
-      "A pig says oink.",
-      "A chick says peep.",
-      "A cow says moo.",
-      "This hay is food for animals.",
-      "A farm dog runs fast.",
-      "These animals live on the farm."
+      "Who lives by the red barn?",
+      "Oink! A pig.",
+      "Peep! A chick.",
+      "Moo! A cow.",
+      "The cow eats hay.",
+      "Here comes the farm dog!",
+      "Can you find four farm animals?"
     ]
   }),
   "first-facts-level-a-12-in-the-sea": nonfictionReview({

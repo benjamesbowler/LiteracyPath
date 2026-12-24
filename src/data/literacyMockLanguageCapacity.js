@@ -1,5 +1,5 @@
 import { buildLiteracyMockSpatialCapacityItems } from './literacyMockSpatialCapacity.js';
-import { getLedaInstructionAudioPath, getLedaWordAudioPath } from './ledaProductionAudio.js';
+import { getLedaInstructionAudioPath, getPublishedAssessmentWordPath } from './ledaProductionAudio.js';
 import { normalizeSpokenCloze } from '../utils/assessmentSpokenText.js';
 
 // Each row changes the evidence, lexical decision or grammatical relationship.
@@ -671,7 +671,7 @@ export function buildLiteracyMockLanguageCapacityItems(bank) {
       const requiredAudioCues = [{ role: 'instruction', text: instruction, path: getLedaInstructionAudioPath(instruction) }];
       if (template.requiredAudioCues.some(cue => cue.role === 'choice')) requiredAudioCues.push(...choices.map(choice => ({
         role: 'choice', choiceId: choice.id, value: choice.label, text: choice.label,
-        path: getLedaWordAudioPath(choice.label) || getLedaInstructionAudioPath(choice.label),
+        path: getPublishedAssessmentWordPath(choice.label) || getLedaInstructionAudioPath(choice.label),
       })));
       return { ...template, id, sourceItemId: id, canonicalItemId: id, prompt, passage,
         targetWord: '', image: '', imageAlt: '', choices, answer: 'c0', requiredAudioCues,

@@ -1,3 +1,5 @@
+import { discoveryTitle } from "../../utils/guidedReading/discoveryTitle.js";
+import ReadingSoundButton from "./ReadingSoundButton.jsx";
 import { currentGuidedReadingRecord, getCurrentGuidedReadingRecord, guidedReadingProgressKey, guidedReadingContentId, GUIDED_READING_TOPIC_EDITIONS } from "../../utils/guidedReading/editions.js";
 import {lazy,Suspense} from "react";
 const CycleShortsLibrary = lazy(()=>import("./CycleShortsLibrary.jsx"));
@@ -9,7 +11,7 @@ import { useHopAndStopPublished } from "../action-songs/useHopAndStopPublished.j
 /* eslint-disable no-unused-vars, react-hooks/set-state-in-effect -- LEGACY-LINT: pre-strict-rules file; new code must not add violations. */
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { APP_READING_LEVELS, getBookTextAnalysis, appReadingLevelLabel } from "../../utils/guidedReading/bookTextAnalysis.js";
-import { normalizeReadingApostrophes } from "../../utils/guidedReading/textMetrics.js";
+import { normalizeReadingApostrophes, tokenizeReadingText as printedPageWords } from "../../utils/guidedReading/textMetrics.js";
 import BookLevelGuide from "./BookLevelGuide.jsx";
 import BookPdfDownload from "./BookPdfDownload.jsx";
 import { ImmersiveReader } from "./ImmersiveReader.jsx";
@@ -49,7 +51,8 @@ import {
 import { GUIDED_READING_SENTENCE_TIMINGS } from "../../data/guidedReadingSentenceTimings.js";
 import {
   guidedReadingSentenceAtTime,
-  matchingGuidedReadingSentenceIntervals
+  matchingGuidedReadingSentenceIntervals,
+  observeGuidedReadingClock
 } from "../../utils/guidedReading/followAlong.js";
 import {
   DECODING_SUPPORT_STAGES,
@@ -68,6 +71,7 @@ import { CHILD_COPY } from "../../copy/childCopy.js";
 import { progressPhrase, TEACHER_COPY } from "../../copy/teacherCopy.js";
 import {
   GUIDED_READING_NARRATION_RATE,
+  guidedReadingPageRate,
   GUIDED_READING_PAGE_LEAD_IN_MS,
   GUIDED_READING_PAGE_LEAD_OUT_MS,
   waitForGuidedReadingPause
@@ -100,6 +104,7 @@ import { STOP_CHILD_AUDIO_EVENT } from "../../utils/audio/childAudioLifecycle.js
 import { AUDIO_GUIDED_READING_PATHS } from "../../data/generated/audioGuidedReadingPaths.generated.js";
 import { BuddyReaderBar } from "./BuddyReaderBar.jsx";
 import GuidedReadingTransport from "./GuidedReadingTransport.jsx";
+import { guidedReadingPageNoteDate } from "../../utils/guidedReading/teacherNotes.js";
 import { guidedReadingBookmark } from "../../utils/guidedReading/bookmark.js";
 import BookDiscussionPanel from "./BookDiscussionPanel.jsx";
 import { appendBuddyTurn, buildBuddyReaderPlan, summarizeBuddyReader } from "../../utils/guidedReading/buddyReader.js";
@@ -109,13 +114,17 @@ import "../../styles/buddy-reader.css";
 const GUIDED_READING_MEDIA_VERSION = "20260603-continuity-1";
 const GUIDED_READING_WORD_RATE = 0.9;
 
+function savedReadingResult({ attempted, correct, accuracy }) {
+  return attempted ? `${progressPhrase(correct, attempted)} correct · ${accuracy}% accuracy` : "No marked words";
+}
+
 function readingPageParagraphs(book, page) {
   const text = page?.text || "";
   return book?.readingBandProfile === "read-aloud" ? splitGuidedReadingParagraphs(text) : [sentenceParts(text)];
 }
 
 function getFollowAlongIntervals(book, page, audioPath) {
-  const timing = GUIDED_READING_SENTENCE_TIMINGS[book?.id]?.[page?.pageNumber];
+  const timing = GUIDED_READING_SENTENCE_TIMINGS[book?.id]?.[page?.storyPageNumber ?? page?.pageNumber];
   if (!timing) return null;
   return matchingGuidedReadingSentenceIntervals(timing, page.text, audioPath, readingPageParagraphs(book, page).flat().length);
 }
@@ -184,10 +193,22 @@ function GuidedReadingImage({
 
 const DEBUG_AUTOFIT = false;
 
+function revealNarratedSentence(content) {
+  if (content.scrollHeight <= content.clientHeight + 1) return;
+  const sentence = content.querySelector(".guided-sentence--narrating");
+  if (!sentence) return;
+  // Move only the text pane, without scrolling the book or moving keyboard focus.
+  const pane = content.getBoundingClientRect();
+  const cue = sentence.getBoundingClientRect();
+  if (cue.top < pane.top || cue.height > pane.height) content.scrollTop += cue.top - pane.top;
+  else if (cue.bottom > pane.bottom) content.scrollTop += cue.bottom - pane.bottom;
+}
+
 function AutoFitReadingText({
   children,
   className = "",
   text = "",
+  narratingSentence,
   layoutVersion = 0,
   maxFontSize = 30,
   minFontSize = 16,
@@ -200,6 +221,10 @@ function AutoFitReadingText({
   const [fitReady, setFitReady] = useState(false);
 
   useLayoutEffect(() => {
+    if (narratingSentence != null) revealNarratedSentence(contentRef.current);
+  }, [narratingSentence]);
+
+  useLayoutEffect(() => {
     const frame = frameRef.current;
     const content = contentRef.current;
     if (!frame || !content) return undefined;
@@ -210,34 +235,69 @@ function AutoFitReadingText({
     const timerIds = [];
     setFitReady(false);
 
+    const showScrollCues = () => {
+      frame.toggleAttribute("data-more-above", content.scrollTop > 1);
+      frame.toggleAttribute("data-more-below", content.scrollHeight - content.clientHeight - content.scrollTop > 1);
+    };
+    // A font or viewport refit can interrupt the browser's animated Home/End
+    // scroll. Snap the focused text pane to the requested edge before refitting.
+    const jumpToEdge = event => {
+      if (event.target !== content || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== "Home" && event.key !== "End") return;
+      if (content.scrollHeight <= content.clientHeight) return;
+      event.preventDefault();
+      content.scrollTo({ top: event.key === "Home" ? 0 : content.scrollHeight, behavior: "instant" });
+      showScrollCues();
+    };
+    content.addEventListener("keydown", jumpToEdge);
+    content.addEventListener("scroll", showScrollCues, { passive: true });
+
     const fitText = (trigger = "layout") => {
       if (cancelled) return false;
       if (!frame.clientWidth || !frame.clientHeight) return false;
+      const previousTop = content.scrollTop;
+      const wasAtEnd = previousTop > 0
+        && content.scrollHeight - content.clientHeight - previousTop <= 1;
 
       content.style.fontSize = `${maxFontSize}px`;
       content.style.lineHeight = String(lineHeight);
       content.style.overflowY = "hidden";
 
-      let fittedSize = maxFontSize;
-      for (let size = maxFontSize; size >= minFontSize; size -= 1) {
-        content.style.fontSize = `${size}px`;
-        fittedSize = size;
-        if (
-          content.scrollHeight <= frame.clientHeight + 1 &&
-          content.scrollWidth <= frame.clientWidth + 1
-        ) {
-          break;
+      const overflows = () => content.scrollHeight > frame.clientHeight + 1
+        || content.scrollWidth > frame.clientWidth + 1;
+      const fitWords = () => {
+        for (let size = maxFontSize; size >= minFontSize; size -= 1) {
+          content.style.fontSize = `${size}px`;
+          if (!overflows()) return;
         }
+      };
+      // Keep normal beginner targets whenever the whole page fits. On a
+      // cramped spread, reclaim spare padding before allowing any scrolling.
+      // A previous scroll cue must not reserve space after a rotation.
+      frame.removeAttribute("data-more-above");
+      frame.removeAttribute("data-more-below");
+      content.removeAttribute("data-compact-word-targets");
+      fitWords();
+      if (overflows() && content.closest('[data-reading-flow="word-targets"]')) {
+        content.setAttribute("data-compact-word-targets", "");
+        fitWords();
       }
+      const stillOverflowing = overflows();
 
-      const stillOverflowing =
-        content.scrollHeight > frame.clientHeight + 1 ||
-        content.scrollWidth > frame.clientWidth + 1;
-
-      content.style.fontSize = `${fittedSize}px`;
       // A late font or Safari layout adjustment must never make the last
       // words unreachable. Auto adds no scrollbar while the page fits.
       content.style.overflowY = "auto";
+      // Restore the child's reading position after refitting. If Follow along
+      // is active, bring the spoken line into view before updating the arrows.
+      if (stillOverflowing) {
+        // The arrow margin can add a line. Restore it before positioning
+        // the text so the browser doesn't clamp the child's place to the
+        // shorter, uncued layout during a font or orientation change.
+        frame.setAttribute("data-more-below", "");
+        content.scrollTop = wasAtEnd ? content.scrollHeight : previousTop;
+        revealNarratedSentence(content);
+      }
+      showScrollCues();
       setIsOverflowing(stillOverflowing);
       fitCompleted = true;
       setFitReady(true);
@@ -248,7 +308,7 @@ function AutoFitReadingText({
           textLength: String(text || "").length,
           frameWidth: frame.clientWidth,
           frameHeight: frame.clientHeight,
-          fontSize: fittedSize,
+          fontSize: Number.parseFloat(content.style.fontSize),
           scrollHeight: content.scrollHeight,
           clientHeight: frame.clientHeight,
           overflow: stillOverflowing
@@ -309,6 +369,8 @@ function AutoFitReadingText({
       cancelled = true;
       rafIds.forEach(id => window.cancelAnimationFrame(id));
       timerIds.forEach(id => window.clearTimeout(id));
+      content.removeEventListener("keydown", jumpToEdge);
+      content.removeEventListener("scroll", showScrollCues);
       if (frameObserver) frameObserver.disconnect();
       if (parentObserver) parentObserver.disconnect();
       if (!frameObserver) window.removeEventListener("resize", scheduleFit);
@@ -320,6 +382,9 @@ function AutoFitReadingText({
     <div className={isOverflowing ? "guided-page-text-frame overflowing" : "guided-page-text-frame"} ref={frameRef}>
       <div
         {...props}
+        role={isOverflowing ? "region" : undefined}
+        aria-description={isOverflowing ? "Scroll to read the rest of the page." : undefined}
+        tabIndex={isOverflowing ? 0 : undefined}
         className={[
           className,
           "auto-fit-reading-text",
@@ -339,9 +404,9 @@ function GuidedBookCover({ book, showLevel = true }) {
 
   if (!src) {
     return (
-      <div className="guided-book-generated-cover" role="img" aria-label={`${book.title} generated cover`}>
+      <div className="guided-book-generated-cover" role="img" aria-label={`${discoveryTitle(book)} generated cover`}>
         <span>{formatGuidedReadingType(book.type)}</span>
-        <strong>{book.title}</strong>
+        <strong>{discoveryTitle(book)}</strong>
         {showLevel && <small>{appReadingLevelLabel(getBookTextAnalysis(book).appReadingLevel)}</small>}
       </div>
     );
@@ -349,7 +414,7 @@ function GuidedBookCover({ book, showLevel = true }) {
 
   return (
     <GuidedReadingImage
-      alt={`${book.title} cover`}
+      alt={`${discoveryTitle(book)} cover`}
       className="guided-book-cover"
       loading="lazy"
       src={src}
@@ -635,6 +700,7 @@ export function GuidedReadingPage({
   const guidedReaderShellRef = useRef(null);
   const missionReturnPendingRef = useRef(false);
   const pageAudioRef = useRef(null);
+  const pictureSoundRef = useRef(null);
   const wordSupportAudioRef = useRef(null);
   const wordSupportElementRef = useRef(null);
   const highlightTimerRef = useRef(null);
@@ -674,20 +740,24 @@ export function GuidedReadingPage({
       }
     : runtimeSelectedBook, [activeGroupSession, runtimeSelectedBook]);
   const page = selectedBook?.pages?.[pageIndex];
-  const selectedDiscussion = !isStudentMode && selectedBook
+  const sourceDiscussion = !isStudentMode && selectedBook
     ? selectedBook.discussion || getGuidedReadingDiscussion(selectedBook.id)
     : null;
+  // Source page numbers survive retirements and excerpts. Only the displayed
+  // position changes. Keep the original key for navigation and audio.
+  const selectedDiscussion = sourceDiscussion && {
+    ...sourceDiscussion,
+    displayPage: selectedBook.pages.findIndex(item => item.pageNumber === sourceDiscussion.visual.page) + 1
+  };
   const isPictureBookReader = !activeGroupSession && (
     isReaderFullscreen || isClassMode || (isStudentMode && selectedBook?.readingBandProfile === "read-aloud")
   );
-  // Longer pages need connected sentence flow. Fixed square word targets are
-  // useful for short beginner texts, but would force a story to scroll or
-  // shrink on a phone. Choose once per book so its pages stay consistent.
+  // Class reading, extended stories and read-alouds retain inline prose.
+  // A longer page in a standard graded book must not turn off the larger
+  // word-help targets across the entire book.
   const usesProseReadingFlow = (isClassMode && !activeGroupSession)
     || selectedBook?.readingBandProfile === "read-aloud"
-    || (isPictureBookReader && selectedBook?.pages?.some(readingPage => (
-      String(readingPage.text || "").trim().split(/\s+/).filter(Boolean).length > 14
-    )));
+    || (isPictureBookReader && selectedBook?.readingBandProfile === "extended");
   const readingMeasure = getGuidedReadingMeasure(
     selectedBook?.level, selectedBook?.readingBandProfile, isPictureBookReader ? "picture-book" : "standard"
   );
@@ -702,10 +772,11 @@ export function GuidedReadingPage({
   };
   const currentPageRecord = record.pages?.[pageIndex] || {
     wordMarks: {},
-    wordTexts: page?.words?.map(word => word.text) || [],
+    wordTexts: printedPageWords(page?.text),
     note: ""
   };
   const summary = summarizeGuidedReadingRecord(record);
+  const accuracyLabel = summary.attempted ? `${summary.accuracy}%` : "Not marked";
   const readingProgress = selectedBook ? getGuidedReadingProgress(selectedBook, record) : null;
   const selectedReview = selectedBook
     ? reviewByBookId[selectedBook.id] || { status: "pending", reviewNote: "" }
@@ -890,6 +961,20 @@ export function GuidedReadingPage({
   const currentNarrationCue = followAlongEnabled && isPageAudioPlaying && narrationCue?.intervals === followAlongIntervals
     ? narrationCue
     : null;
+  useLayoutEffect(() => {
+    const audio = pageAudioRef.current;
+    if (!followAlongEnabled || !isPageAudioPlaying || !followAlongIntervals || !audio) return undefined;
+    const expectedUrl = new URL(currentPageAudioPath, document.baseURI).href;
+    let lastSentence;
+    return observeGuidedReadingClock(audio, time => {
+      if (pageAudioRef.current !== audio || (audio.currentSrc || audio.src) !== expectedUrl) return;
+      const sentenceIndex = guidedReadingSentenceAtTime(followAlongIntervals, time);
+      if (sentenceIndex === lastSentence) return;
+      lastSentence = sentenceIndex;
+      setNarrationCue({ intervals: followAlongIntervals, sentenceIndex });
+    });
+  }, [currentPageAudioPath, followAlongEnabled, followAlongIntervals, isPageAudioPlaying]);
+
   const followAlongControl = followAlongIntervals ? (
     <button
       aria-pressed={followAlongEnabled}
@@ -1182,14 +1267,20 @@ export function GuidedReadingPage({
     if (!page) return;
     const previous = getWorkingRecord();
     const previousPageRecord = previous.pages?.[pageIndex] || currentPageRecord;
+    const now = new Date().toISOString();
+    // A later word mark must not move a saved note to the marking date.
+    const noteUpdatedAt = Object.hasOwn(nextPageRecord, "note")
+      ? now
+      : guidedReadingPageNoteDate(previousPageRecord);
     updateRecord({
       pages: {
         ...previous.pages,
         [pageIndex]: {
           ...previousPageRecord,
-          wordTexts: (page.words || []).map(word => word.text),
-          updatedAt: new Date().toISOString(),
-          ...nextPageRecord
+          wordTexts: printedPageWords(page.text),
+          updatedAt: now,
+          ...nextPageRecord,
+          ...((previousPageRecord.note || nextPageRecord.note) && { noteUpdatedAt })
         }
       }
     });
@@ -1226,7 +1317,7 @@ export function GuidedReadingPage({
   }
 
   function updateWholeBookNote(wholeBookNote) {
-    updateRecord({ wholeBookNote });
+    updateRecord({ wholeBookNote, wholeBookNoteUpdatedAt: new Date().toISOString() });
   }
 
   function completeBook() {
@@ -1345,8 +1436,9 @@ export function GuidedReadingPage({
   }
 
   useEffect(() => {
-    if (readerOpen && isStudentMode && isReaderFullscreen) {
-      void requestBrowserFullscreen(guidedReaderShellRef.current);
+    const shell = guidedReaderShellRef.current;
+    if (readerOpen && isStudentMode && isReaderFullscreen && shell && getBrowserFullscreenElement(document) !== shell) {
+      void requestBrowserFullscreen(shell);
     }
   }, [readerOpen, isStudentMode, isReaderFullscreen]);
 
@@ -1386,10 +1478,15 @@ export function GuidedReadingPage({
     if (nextIndex !== pageIndex) activeSessionHost?.onTurn?.(nextIndex);
   }
 
+  function cancelPageSwipe() {
+    touchStartRef.current = null;
+  }
+
   function handlePageTouchStart(event) {
-    const touch = event.touches?.[0];
-    if (!touch) return;
+    if (event.touches.length !== 1) return;
+    const touch = event.touches[0];
     touchStartRef.current = {
+      identifier: touch.identifier,
       x: touch.clientX,
       y: touch.clientY
     };
@@ -1397,9 +1494,10 @@ export function GuidedReadingPage({
 
   function handlePageTouchEnd(event) {
     const start = touchStartRef.current;
-    const touch = event.changedTouches?.[0];
-    touchStartRef.current = null;
-    if (!start || !touch) return;
+    cancelPageSwipe();
+    if (!start || event.touches.length || event.changedTouches.length !== 1) return;
+    const touch = event.changedTouches[0];
+    if (touch.identifier !== start.identifier) return;
 
     const deltaX = touch.clientX - start.x;
     const deltaY = touch.clientY - start.y;
@@ -1407,22 +1505,6 @@ export function GuidedReadingPage({
 
     if (deltaX < 0) goToNextPage();
     else goToPreviousPage();
-  }
-
-  function trackPageNarrationCues(audio, readingPage, audioPath, ownsPlayback) {
-    const intervals = getFollowAlongIntervals(selectedBook, readingPage, audioPath);
-    const expectedUrl = intervals && new URL(audioPath, document.baseURI).href;
-    // Keep the position available when Follow along is enabled during playback or a pause.
-    const syncSentence = intervals ? () => {
-      if (!ownsPlayback() || (audio.currentSrc || audio.src) !== expectedUrl) return;
-      const sentenceIndex = guidedReadingSentenceAtTime(intervals, audio.currentTime);
-      setNarrationCue(previous => previous?.intervals === intervals && previous.sentenceIndex === sentenceIndex
-        ? previous
-        : { intervals, sentenceIndex });
-    } : null;
-    audio.ontimeupdate = syncSentence;
-    audio.onseeked = syncSentence;
-    return syncSentence;
   }
 
   function setAudioNotice(message) {
@@ -1441,6 +1523,7 @@ export function GuidedReadingPage({
   }
 
   function stopPageAudio() {
+    pictureSoundRef.current?.stop();
     wholeBookAbortRef.current?.abort();
     wholeBookAbortRef.current = null;
     wholeBookSequenceAudioRef.current = null;
@@ -1504,16 +1587,13 @@ export function GuidedReadingPage({
     setIsReadAloudLoading(true);
     const audio = new Audio(currentPageAudioPath);
     try {
-      audio.playbackRate = GUIDED_READING_NARRATION_RATE;
+      audio.playbackRate = guidedReadingPageRate(currentPageAudioPath);
       audio.volume = applyLearnerAudioIntensity(1);
       pageAudioRef.current = audio;
       setIsReadAloudPaused(false);
       const ownsPlayback = () => pageAudioRef.current === audio;
-      const syncSentence = trackPageNarrationCues(audio, page, currentPageAudioPath, ownsPlayback);
       audio.onplaying = () => {
-        if (!ownsPlayback()) return;
-        markNarrationPlaying();
-        syncSentence?.();
+        if (ownsPlayback()) markNarrationPlaying();
       };
       audio.onended = () => {
         if (pageAudioRef.current !== audio) return;
@@ -1637,25 +1717,24 @@ export function GuidedReadingPage({
         audio.src = audioPath;
         audio.load();
       }
-      audio.playbackRate = GUIDED_READING_NARRATION_RATE;
+      audio.playbackRate = guidedReadingPageRate(audioPath);
       audio.volume = applyLearnerAudioIntensity(1);
       wholeBookSequenceAudioRef.current = audio;
       pageAudioRef.current = audio;
       const ownsPlayback = () => pageAudioRef.current === audio && wholeBookAbortRef.current === controller;
-      const syncSentence = trackPageNarrationCues(audio, readingPage, audioPath, ownsPlayback);
       audio.onplaying = () => {
-        if (!ownsPlayback()) return;
-        markNarrationPlaying();
-        syncSentence?.();
+        if (ownsPlayback()) markNarrationPlaying();
       };
       audio.onended = async () => {
         if (!ownsPlayback()) return;
+        // Reuse the authorized element via wholeBookSequenceAudioRef, but
+        // never resume the finished page during the pause between pages.
+        pageAudioRef.current = null;
         setNarrationCue(null);
         setIsPageAudioPlaying(false);
         setIsReadAloudPaused(false);
         const hasNextPage = autoAdvanceReadAloudRef.current
           && startIndex < selectedBook.pages.length - 1;
-        if (!hasNextPage && pageAudioRef.current === audio) pageAudioRef.current = null;
         setIsReadAloudLoading(hasNextPage);
 
         const readyToAdvance = await waitForGuidedReadingPause(
@@ -1719,7 +1798,7 @@ export function GuidedReadingPage({
       }
       const sequenceAudio = new Audio(firstAudioPath);
       sequenceAudio.preload = "auto";
-      sequenceAudio.playbackRate = GUIDED_READING_NARRATION_RATE;
+      sequenceAudio.playbackRate = guidedReadingPageRate(firstAudioPath);
       sequenceAudio.volume = applyLearnerAudioIntensity(1);
       wholeBookSequenceAudioRef.current = sequenceAudio;
       pageAudioRef.current = sequenceAudio;
@@ -1856,6 +1935,7 @@ export function GuidedReadingPage({
   }
 
   function stopWordSupportAudio() {
+    pictureSoundRef.current?.stop();
     const activeAudio = wordSupportAudioRef.current;
     if (!activeAudio) return;
     wordSupportAudioRef.current = null;
@@ -2100,7 +2180,7 @@ export function GuidedReadingPage({
               {recordSummaries.map(item => (
                 <article key={item.bookId}>
                   <strong>{item.title}</strong>
-                  <span>{progressPhrase(item.correct, item.attempted)} correct · {item.accuracy}% accuracy</span>
+                  <span>{savedReadingResult(item)}</span>
                   <span>{item.supportWords.length ? `Support: ${item.supportWords.join(", ")}` : "No support words marked"}</span>
                 </article>
               ))}
@@ -2214,7 +2294,7 @@ export function GuidedReadingPage({
           <span>Already read</span>
           <div>
             {completedLibraryBooks.map(book => (
-              <button key={book.id} onClick={() => changeBook(book.id)} type="button" title={`${book.title} · ${appReadingLevelLabel(bookAnalyses.get(book.id).appReadingLevel)}`}>
+              <button key={book.id} onClick={() => changeBook(book.id)} type="button" title={`${discoveryTitle(book)} · ${appReadingLevelLabel(bookAnalyses.get(book.id).appReadingLevel)}`}>
                 <GuidedBookCover book={book} />
               </button>
             ))}
@@ -2369,7 +2449,7 @@ export function GuidedReadingPage({
                         >
                           {progress.completed && <span className="guided-child-read-tick" aria-label="Already read">✓</span>}
                           <span className="guided-shelf-card-cover"><GuidedBookCover book={book} showLevel={false} /></span>
-                          <strong>{book.title}</strong>
+                          <strong>{discoveryTitle(book)}</strong>
                           <small>{progress.completedPages > 0 && !progress.completed ? `Page ${guidedReadingBookmark(book, getCurrentGuidedReadingRecord(book, guidedReadingRecords)) + 1} of ${book.pages.length}` : `${book.pages.length} pages`}</small>
                         </button>
                       );
@@ -2413,7 +2493,7 @@ export function GuidedReadingPage({
                         <GuidedBookCover book={book} />
                       </div>
                       <div className="guided-book-info">
-                        <h3 className="guided-book-title">{book.title}</h3>
+                        <h3 className="guided-book-title">{discoveryTitle(book)}</h3>
                         <p className="guided-book-meta">{book.seriesTitle ? `${book.seriesTitle} \u00b7 ` : ""}{formatGuidedReadingType(book.type)} · {appReadingLevelLabel(bookAnalyses.get(book.id).appReadingLevel)} · {book.pages.length} pages</p>
                         <BookReadingGuide book={book} />
                         <details className="guided-book-analysis-detail"><summary>About this level</summary><p>{bookAnalyses.get(book.id).rationale}</p><p>{bookAnalyses.get(book.id).lexile.label}</p><p>App reading levels describe text complexity. They are editorial estimates, independent of a child’s placement and official Lexile measurement.</p></details>
@@ -2504,7 +2584,7 @@ export function GuidedReadingPage({
                     <GuidedBookCover book={book} />
                   </div>
                   <div className="guided-book-info">
-                    <h3 className="guided-book-title">{book.title}</h3>
+                    <h3 className="guided-book-title">{discoveryTitle(book)}</h3>
                     <p className="guided-book-meta">{book.collection || book.seriesTitle ? `${book.collection || book.seriesTitle} · ` : ""}{formatGuidedReadingType(book.type)} · {guidedReadingBookModeLabel(book)} · {book.pages.length} pages</p>
                     <BookReadingGuide book={book} />
                     <p className="guided-book-text-analysis">{appReadingLevelLabel(bookAnalyses.get(book.id).appReadingLevel)}</p>
@@ -2548,7 +2628,7 @@ export function GuidedReadingPage({
               return (
                 <article key={item.book.id} data-teacher-recommendation="guided-reading">
                   <button onClick={() => changeBook(item.book.id)} type="button">
-                    <strong>{item.book.title}</strong>
+                    <strong>{discoveryTitle(item.book)}</strong>
                     <span>
                       {appReadingLevelLabel(item.readingLevel)} · {formatGuidedReadingType(item.book.type)}
                     </span>
@@ -2582,6 +2662,9 @@ export function GuidedReadingPage({
             isReaderFullscreen ? "fullscreen" : ""
           ].filter(Boolean).join(" ")}
           ref={guidedReaderShellRef}
+          // A second finger anywhere in the reader cancels the page swipe, even on the toolbar.
+          onTouchStartCapture={cancelPageSwipe}
+          onTouchCancel={cancelPageSwipe}
           aria-label={`${selectedBook.title} full-screen reader`}
           data-learning-lane="language_and_meaning"
           data-reading-purpose={selectedReadingPurpose?.id || "supported"}
@@ -2590,7 +2673,7 @@ export function GuidedReadingPage({
         >
           {isClassMode && !activeGroupSession && !isReaderFullscreen && (onReadWithStudent || onReadTogether || onAssignStudentBook) && (
             <section className="guided-teacher-book-actions" aria-label="Use this book">
-              <p><strong>Preview: {selectedBook.title}</strong><span>Choose who will read this book.</span></p>
+              <p><strong>Preview: {discoveryTitle(selectedBook)}</strong><span>Choose who will read this book.</span></p>
               <div role="group" aria-label="Book actions">
                 {typeof onReadWithStudent === "function" && <button className="lp-button lp-button-secondary" type="button" onClick={() => { stopReaderAudio(); onReadWithStudent(selectedBook.id); }}>Read with a student</button>}
                 {typeof onReadTogether === "function" && <button className="lp-button lp-button-secondary" type="button" onClick={() => { stopReaderAudio(); onReadTogether(selectedBook.id); }}>Read together</button>}
@@ -2639,6 +2722,7 @@ export function GuidedReadingPage({
                   setLineFocusEnabled(value => !value);
                   setFocusedSentenceIndex(0);
                 }}
+                bookId={activeGroupSession ? undefined : selectedBook.id}
                 discussion={selectedDiscussion}
                 onGoToPage={pageNumber => {
                   const nextPageIndex = selectedBook.pages.findIndex(item => item.pageNumber === pageNumber);
@@ -2720,7 +2804,7 @@ export function GuidedReadingPage({
                         : readerCopy.readWholeBook}
                   </button>
                   {!isReaderFullscreen && (isPageAudioPlaying || isWholeBookReading) && (
-                    <button className="lp-button lp-button-secondary" onClick={toggleReadAloudPause} type="button">
+                    <button className="lp-button lp-button-secondary" disabled={isReadAloudLoading || !isPageAudioPlaying} onClick={toggleReadAloudPause} type="button">
                       {isReadAloudPaused ? "Resume" : "Pause"}
                     </button>
                   )}
@@ -2914,6 +2998,7 @@ export function GuidedReadingPage({
 
             {!isStudentMode && !isPictureBookReader && (
               <BookDiscussionPanel
+                bookId={activeGroupSession ? undefined : selectedBook.id}
                 discussion={selectedDiscussion}
                 onGoToPage={pageNumber => {
                   const nextPageIndex = selectedBook.pages.findIndex(item => item.pageNumber === pageNumber);
@@ -2927,7 +3012,8 @@ export function GuidedReadingPage({
                 animate={{ opacity: 1, x: 0 }}
                 className="guided-page-layout"
                 data-page-number={pageIndex + 1}
-                data-text-layout={String(page.text || "").trim().split(/\s+/).filter(Boolean).length <= 35 ? "short" : "long"}
+                data-text-layout={selectedBook.readingBandProfile === "read-aloud"
+                  || String(page.text || "").trim().split(/\s+/).filter(Boolean).length > 35 ? "long" : "short"}
                 data-reading-level={isStudentMode ? undefined : readingMeasure.level}
                 data-reading-template={readingMeasure.templateId}
                 exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -18 }}
@@ -2954,6 +3040,20 @@ export function GuidedReadingPage({
                     onLoad={() => setReaderLayoutVersion(version => version + 1)}
                     src={page.image}
                   />
+                  {readAloudControlsEnabled && (isStudentMode || isClassMode) && (
+                    <ReadingSoundButton
+                      ref={pictureSoundRef}
+                      bookId={selectedBook.id}
+                      pageNumber={page.pageNumber}
+                      narrating={isPageAudioPlaying || isWholeBookReading || isReadAloudLoading || isReadAloudPaused}
+                      beforePlay={() => {
+                        if (pageAudioRef.current || wholeBookAbortRef.current) return false;
+                        wordSupportPlaybackTokenRef.current += 1;
+                        stopWordSupportAudio();
+                        return true;
+                      }}
+                    />
+                  )}
                 </div>
 
                 <div className={`guided-page-reading${isPageAudioPlaying ? " guided-page-listening" : ""}`}>
@@ -2961,6 +3061,7 @@ export function GuidedReadingPage({
                     aria-label="Page text"
                     className={`guided-page-text ${readerInteractionMode} ${lineFocusEnabled ? "line-focus-enabled" : ""}${currentNarrationCue ? " follow-along-active" : ""}`}
                     layoutVersion={readerLayoutVersion}
+                    narratingSentence={currentNarrationCue?.sentenceIndex}
                     lineHeight={readingMeasure.lineHeight}
                     maxFontSize={readingMeasure.maxFontSizePx}
                     minFontSize={isPictureBookReader ? Math.max(18, readingMeasure.minFontSizePx) : readingMeasure.minFontSizePx}
@@ -2993,7 +3094,6 @@ export function GuidedReadingPage({
 
                           return (
                             <span className="guided-word-run" key={`word-${group.sentenceIndex}-${item.index}-${item.wordIndex}`}>
-                            <span aria-hidden="true">{leading}</span>
                             <button
                               aria-label={isWordAudioLoading ? `Loading support for ${item.token}` : `${readerInteractionMode === "marking" ? `Mark ${item.token}, ${({ correct: "read correctly", support: "needs support" })[mark] || "unmarked"}` : `Get reading help for ${item.token}`}`}
                               aria-pressed={readerInteractionMode === "marking" ? selectedMarkWord?.index === item.wordIndex : undefined}
@@ -3012,9 +3112,10 @@ export function GuidedReadingPage({
                                   : "Tap again for the next reading-help step."}
                               type="button"
                             >
-                              {item.token}
+                              {/* Keep punctuation next to the print inside the minimum tap area.
+                                  Word help and teacher marks still use the bare token. */}
+                              <span>{leading}{item.token}{trailing}</span>
                             </button>
-                            <span aria-hidden="true">{trailing}</span>
                             </span>
                           );
                         })}
@@ -3174,7 +3275,7 @@ export function GuidedReadingPage({
               <span>Attempted: {summary.attempted}</span>
               <span>Correct: {summary.correct}</span>
               <span>Support: {summary.support}</span>
-              <span>Accuracy: {summary.accuracy}%</span>
+              <span>Accuracy: {accuracyLabel}</span>
             </div>
           </aside>}
         </section>
@@ -3208,7 +3309,7 @@ export function GuidedReadingPage({
             </div>
             <div>
               <span>Accuracy</span>
-              <strong>{summary.accuracy}%</strong>
+              <strong>{accuracyLabel}</strong>
             </div>
           </div>
 
@@ -3256,7 +3357,7 @@ export function GuidedReadingPage({
             {recordSummaries.map(item => (
               <article key={item.bookId}>
                 <strong>{item.title}</strong>
-                <span>{progressPhrase(item.correct, item.attempted)} correct · {item.accuracy}% accuracy</span>
+                <span>{savedReadingResult(item)}</span>
                 <span>{item.supportWords.length ? `Support: ${item.supportWords.join(", ")}` : "No support words marked"}</span>
               </article>
             ))}

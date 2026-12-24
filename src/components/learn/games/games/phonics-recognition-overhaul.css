@@ -1,4 +1,5 @@
 /* Dedicated word worlds. The shared engines still own scoring and saves. */
+@import "./valley-recognition.css";
 .pr-game { position:relative; isolation:isolate; width:100%; height:100%; min-height:0; display:flex; flex-direction:column; overflow:hidden; container-type:size; font-family:var(--kid-font-display,Fredoka,sans-serif); color:#18263e; background:#e9edf9; }
 .pr-game button { font:inherit; touch-action:manipulation; cursor:pointer; }
 .pr-game button:focus-visible { outline:4px solid #3454c8; outline-offset:4px; }
@@ -199,4 +200,23 @@
     grid-template-columns:repeat(3,minmax(0,1fr));
     gap:8px;
   }
+}
+
+/* Bring the planks onto a sandy bank. Keep the two optional movement
+   controls quiet while retaining their full native touch targets. */
+.pr-riverside::after {
+  content: "";
+  position: absolute;
+  inset: auto -4% -30% -4%;
+  height: 54%;
+  border-radius: 50% 50% 0 0;
+  border-top: 5px solid #ffe4a1;
+  background: linear-gradient(#deb276, #a87044);
+  box-shadow: 0 -5px 0 #563a3050;
+  pointer-events: none;
+}
+.pr-rescue .pr-answer-plank { border-color: #61452e; box-shadow: 0 6px 0 #74472b, inset 0 0 0 3px #fff9e6; }
+.pr-rescue .pr-walk { border-color: #758295; background: #f7f8fa; box-shadow: none; color: #384965; }
+@media (max-height: 460px) {
+  .pr-riverside::after { height: 64%; }
 }

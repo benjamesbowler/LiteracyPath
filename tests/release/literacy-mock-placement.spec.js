@@ -32,7 +32,7 @@ test('the letter case comparison shows a large reference letter and clear altern
 
 test('pupil setup sends each selected question maximum to the session service', async ({ page }) => {
   for (const count of [15,25,40]) {
-    await page.goto(`${root}?case=${encodeURIComponent(test.info().testId)}-${count}&mode=teacher&version=literacy-mock-v14`);
+    await page.goto(`${root}?case=${encodeURIComponent(test.info().testId)}-${count}&mode=teacher&version=literacy-mock-v18`);
     await page.getByRole('button', { name:'Prepare', exact:true }).click();
     const setup = page.locator('.literacy-mock-setup');
     if (!await setup.evaluate(node => node.open)) await setup.locator(':scope > summary').click();
@@ -41,8 +41,9 @@ test('pupil setup sends each selected question maximum to the session service', 
     await selector.selectOption(String(count));
     await page.getByRole('button', { name:'Prepare for 2 students', exact:true }).click();
     await expect.poll(() => page.evaluate(() => window.__literacyMock.state().session.mock.item_count)).toBe(count);
-    const args = await page.evaluate(() => window.__literacyMock.state().calls.find(call => call.name === 'teacher_prepare_literacy_mock_continuous_session').args);
-    expect(args.p_item_count).toBe(count);
+    await expect.poll(() => page.evaluate(() => window.__literacyMock.state().calls
+      .filter(call => call.name.startsWith('teacher_prepare_literacy_mock'))
+      .map(call => [call.name, call.args.p_item_count]))).toEqual([['teacher_prepare_literacy_mock_session_v18', count]]);
   }
 });
 

@@ -74,10 +74,14 @@ test("Moonwood's unavailable character sources use the actual compressed Pip and
   page.on('request',request=>{if(/word-climb|physical-arcade\/pals/.test(request.url()))assets.push({type:'request',url:request.url()});});
   page.on('requestfailed',request=>{if(/word-climb|physical-arcade\/pals/.test(request.url()))assets.push({type:'failed',url:request.url(),error:request.failure()?.errorText});});
   page.on('response',response=>{if(/word-climb|physical-arcade\/pals/.test(response.url()))assets.push({type:'response',url:response.url(),status:response.status()});});
-  for(const pattern of ["**/game-assets/physical-arcade/word-climb/characters/*.webp","**/game-assets/physical-arcade/pals/*.webp","**/game-assets/word-climb/pip-climber.glb"]){
-    await page.route(pattern,route=>{failed.push(route.request().url());return route.abort();});
-  }
-  const compressed=page.waitForResponse(response=>/pip-climber\.glb\.gz(?:\?|$)/.test(response.url())&&response.ok()).catch(()=>null);
+  // Revision query strings must not turn a recovery test into a normal load.
+  await page.route(url => /^\/game-assets\/physical-arcade\/(?:word-climb\/characters|pals)\/[^/]+\.webp$/.test(url.pathname)
+    || url.pathname === '/game-assets/word-climb/pip-climber.glb', route => {
+    failed.push(new URL(route.request().url()).pathname);
+    return route.abort();
+  });
+  const compressed = page.waitForResponse(response =>
+    /\/pip-climber\.glb(?:-[\w-]+)?\.gz$/.test(new URL(response.url()).pathname) && response.ok()).catch(() => null);
   try{
   const game=await openClimb(page,"hard",1);
   const response=await compressed;expect(response).not.toBeNull();expect((await response.body()).length).toBeGreaterThan(0);
@@ -85,7 +89,9 @@ test("Moonwood's unavailable character sources use the actual compressed Pip and
   await expect.poll(()=>scene.evaluate(node=>node.__wordClimbVisual?.()?.representation)).toBe("legacy-compressed-pip");
   const delivered=await scene.evaluate(node=>node.__wordClimbVisual());
   expect(delivered.legacyDelivery).toBe("delivered");expect(delivered.originalDelivery).toBe("unavailable");expect(delivered.recoveryDelivery).toBe("unavailable");
-  expect(failed.some(url=>url.endsWith("/pip-climber.glb"))).toBe(true);
+  expect(failed.some(path => path.includes('/word-climb/characters/'))).toBe(true);
+  expect(failed.some(path => path.includes('/physical-arcade/pals/'))).toBe(true);
+  expect(failed).toContain('/game-assets/word-climb/pip-climber.glb');
   await climbToStation(page);await page.locator('[data-wc="replay"]').click();
   await page.waitForFunction(()=>window.__arcadePreviewSnapshot?.()?.cue.delivery==='delivered');
   const choice=await destination(page),id=await choice.getAttribute("data-ledge-id");
@@ -112,7 +118,13 @@ test("pausing freezes the physical ascent and the authored character pose togeth
 
 test("leaving during active climbing restores the same physical route and held input is released",async({page})=>{
  await openClimb(page);const game=page.locator('.word-climb');await game.focus();await page.keyboard.down('ArrowUp');await page.waitForTimeout(900);await page.keyboard.up('ArrowUp');
- const height=Number(await game.getAttribute('data-world-height'));expect(height).toBeGreaterThan(25);
+ // Key release can precede the React commit for the last physics step.
+ // Check both the visible position and the checkpoint against that same step.
+ const released = await page.evaluate(() => window.__arcadePreviewSnapshot({ motionOnly: true }));
+ expect(released.held).toEqual({ left: false, right: false, up: false });
+ const height = released.world.y;
+ expect(height).toBeGreaterThan(25);
+ await expect(game).toHaveAttribute('data-world-height', height.toFixed(2));
  await expect.poll(async()=>(await readClimbSnapshot(page))?.world.y).toBeCloseTo(height,1);
  const before=await readClimbSnapshot(page);
  await page.reload();await awaitClimbReady(page);
@@ -138,6 +150,11 @@ test("auto climb follows the tree, waits at both boughs, and leaves the word cho
   await expect(game).toHaveAttribute("data-world-x",forkX);
   await page.getByRole("button",{name:"Cross right bough",exact:true}).click();
   await expect(game).toHaveAttribute("data-crossing","back",{timeout:40_000});
+  const perch = game.locator(".wc-ledge-preview strong");
+  await expect(perch).toHaveCount(3);
+  const comparison = await perch.allTextContents();
+  await page.waitForTimeout(250);
+  expect(await perch.allTextContents()).toEqual(comparison);
   await page.getByRole("button",{name:"Cross to the canopy",exact:true}).click();
   await expect(game).toHaveAttribute("data-journey-phase","word",{timeout:30_000});
   await expect(game).toHaveAttribute("data-wc-progress","0");

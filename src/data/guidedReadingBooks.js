@@ -1,6 +1,9 @@
+import { tokenizeReadingText } from "../utils/guidedReading/textMetrics.js";
+import { analyzeGuidedReadingPage } from "../utils/guidedReading/phonicsPageAnalyzer.js";
 import { currentGuidedReadingRecord, guidedReadingContentId, guidedReadingHistoryBook } from "../utils/guidedReading/editions.js";
 import { guidedReadingCompletion } from "../utils/guidedReading/completionPolicy.js";
 import { guidedReadingBookmark } from "../utils/guidedReading/bookmark.js";
+import { guidedReadingPageNotes, guidedReadingWholeBookNoteDate } from "../utils/guidedReading/teacherNotes.js";
 /* eslint-disable no-unused-vars -- LEGACY-LINT: pre-strict-rules file; new code must not add violations. */
 import { guidedReadingRegenBooks } from "./guidedReadingRegenBooks.js";
 import { guidedReadingSeriesBooks } from "./guidedReadingSeriesBooks.js";
@@ -14,6 +17,8 @@ import { GUIDED_READING_SMALL_STEPS_BOOKS } from "./guidedReadingSmallStepsBooks
 import { GUIDED_READING_NEXT_STEPS_BOOKS } from "./guidedReadingNextStepsBooks.js";
 import { GUIDED_READING_BRIGHT_IDEAS_BOOKS } from "./guidedReadingBrightIdeasBooks.js";
 import { GUIDED_READING_WORLD_DISCOVERY_BOOKS } from "./guidedReadingWorldDiscoveryBooks.js";
+import { readingRoomNarration } from "./readingRoomNarration.js";
+import { READING_ROOM_BOOKS } from "./readingRoomBooks.js";
 import { MEADOW_PALS_SCIENCE_BOOKS } from "./meadowPalsScienceBooks.js";
 import { getMeadowPalsSciencePageNarration } from "./meadowPalsScienceNarration.js";
 import { GUIDED_READING_STORY_BIBLE_REWRITES as GUIDED_READING_CORE_REWRITES } from "../content/guidedReadingStoryBibleRewrites.js";
@@ -45,16 +50,10 @@ const canonicalNarrationText = text =>
     .replace(/[“”]/g, "\"")
     .replace(/[–—]/g, "-");
 
-const words = text =>
-  normalizeReadingText(text)
-    .replace(/[–—]/g, " ")
-    .replace(/[.,!?;:()"]/g, "")
-    .split(/\s+/)
-    .filter(Boolean)
-    .map(word => ({
-      text: word,
-      audioPath: wordAudio(word)
-    }));
+const words = text => tokenizeReadingText(text).map(word => ({
+  text: word,
+  audioPath: wordAudio(word)
+}));
 
 const countReadingWords = text =>
   normalizeReadingText(text)
@@ -203,6 +202,10 @@ function applyStoryBibleRewrite(book = {}) {
         };
       }
       const text = normalizeReadingText(rewrite.pages[rewriteIndexByPage.get(pageNumber)]);
+      // The original gr- manuscripts store literal word lists against
+      // earlier lines. Rebuild them together when applying the final print.
+      // Other collections use categorical focus labels, not word lists.
+      const print = book.id.startsWith("gr-") ? analyzeGuidedReadingPage({ text }) : null;
       const clearance = GUIDED_READING_NARRATION_CLEARANCE[`${book.id}::${pageNumber}`];
       const narrationCleared = clearance?.displayedText === canonicalNarrationText(text)
         && clearance?.voice === LEDA_PRODUCTION_VOICE;
@@ -212,6 +215,11 @@ function applyStoryBibleRewrite(book = {}) {
         text,
         pageAudioText: text,
         words: words(text),
+        ...(print ? {
+          targetWords: [...new Set(tokenizeReadingText(text))],
+          decodableFocus: print.decodableWords,
+          highFrequencyWords: print.highFrequencyWords
+        } : {}),
         narrationNeedsRebuild: !narrationCleared,
         qaNotes: narrationCleared
           ? "Story Bible manuscript and hash-verified exact-text Leda narration locked."
@@ -228,6 +236,7 @@ function applyStoryBibleRewrite(book = {}) {
 }
 
 function applyGuidedReadingNarrationTruth(book = {}) {
+  if (book.narrationProfile === "reading-room") return readingRoomNarration(book);
   return {
     ...book,
     pages: (book.pages || []).map((page, index) => {
@@ -3345,7 +3354,8 @@ const activeGuidedReadingBaseBooks = [
   ...GUIDED_READING_NEXT_STEPS_BOOKS,
   ...GUIDED_READING_BRIGHT_IDEAS_BOOKS,
   ...GUIDED_READING_WORLD_DISCOVERY_BOOKS,
-  ...MEADOW_PALS_SCIENCE_BOOKS
+  ...MEADOW_PALS_SCIENCE_BOOKS,
+  ...READING_ROOM_BOOKS
 ];
 
 export const guidedReadingRelevelAudit = activeGuidedReadingBaseBooks.map(book => {
@@ -3485,10 +3495,9 @@ export function summarizeGuidedReadingRecord(record) {
     accuracy,
     correctWords: [...new Set(correctWords.map(word => String(word).toLowerCase()))],
     supportWords: [...new Set(supportWords.map(word => String(word).toLowerCase()))],
-    pageNotes: pages
-      .map((page, index) => ({ page: index + 1, note: page.note || "" }))
-      .filter(item => item.note.trim()),
+    pageNotes: guidedReadingPageNotes(record?.pages),
     wholeBookNote: record?.wholeBookNote || "",
+    wholeBookNoteDate: guidedReadingWholeBookNoteDate(record),
     completedAt: record?.completedAt || ""
   };
 }

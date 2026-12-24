@@ -532,7 +532,7 @@ button.sx-carbox:active { transform: translateY(2px); }
 .sx-karaoke { margin: 8px auto; padding: 8px 16px; font-size: 21px; }
 .sx-stage[data-phase="depart"] { grid-template-rows: auto 1fr 0; }
 .sx-stage[data-phase="depart"] .sx-mainline { align-self: center; }
-.sx-stamp { top: 45px; right: 12px; font-size: 17px; border-width: 2px; padding: 4px 8px; }
+.sx-stamp { top: 105px; right: 14px; font-size: 17px; border-width: 2px; padding: 4px 8px; }
 .sx-combotoast { display: none; }
 .sx-banner { top: 44px; padding: 4px 12px; font-size: 13px; pointer-events: none; }
 @container (max-height: 430px) {
@@ -844,4 +844,83 @@ button.sx-carbox:active { transform: translateY(2px); }
   .sx-spurcars:has(> :nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sx-spurcars .sx-carbox { width: 100%; min-width: 0; height: 64px; }
   .sx-spurcars .sx-carword { font-size: clamp(16px, 5.5cqw, 22px); }
+}
+
+/* Keep the printed choice on the carriage body, clear of both wheelsets. */
+.sx-stage .sx-spurcars .sx-carbox:not(.sx-ghostbox) .sx-carword {
+  top:24%; left:8%; right:8%; line-height:1.1; padding:2px;
+  border-radius:6px; background:#fff9e6; color:#172f38; text-shadow:none;
+}
+.sx-stage .sx-model-switch {
+  min-width:56px; min-height:56px; padding:4px; font:inherit; font-size:14px; font-weight:800;
+  background:#fff9e6; color:#172f38; border:2px solid #8b7443; border-radius:9px;
+}
+@container(max-height:430px) {
+  .lg-game-player[data-authored-art] .sx-stage[data-phase="shunt"][data-task="build"] {
+    grid-template-rows:68px minmax(66px,1fr) auto;
+  }
+  .lg-game-player[data-authored-art] .sx-stage[data-task="build"] .sx-yard {
+    gap:4px 8px; grid-template-rows:auto 56px auto;
+  }
+  .lg-game-player[data-authored-art] .sx-instruction:has(.sx-hint) .sx-objective { font-size:14px; margin:0; }
+  .lg-game-player[data-authored-art] .sx-instruction .sx-hint { font-size:14px; margin:0; }
+  .lg-game-player[data-authored-art] .sx-stage[data-task="build"] .sx-sentence-cue .sx-target {
+    font-size:16px; line-height:1.12; margin:0; min-width:0; white-space:normal;
+  }
+  .sx-stage .sx-spurcars .sx-carbox:not(.sx-ghostbox) .sx-carword { top:18%; font-size:18px; }
+}
+
+@container (max-width:450px) and (min-height:431px) {
+  .lg-game-player[data-authored-art] .sx-stage[data-task="build"] {
+    grid-template-rows:104px minmax(80px,1fr) minmax(min(320px,calc(100cqh - 184px)),1fr);
+  }
+  .lg-game-player[data-authored-art] .sx-stage[data-task="build"] .sx-yard { gap:6px; padding:6px 8px; }
+  .sx-stage[data-task="build"] .sx-instruction:has(.sx-hint) .sx-step {display:none}
+  .lg-game-player[data-authored-art] .sx-stage[data-task="build"] .sx-objective {font-size:16px;margin:0}
+  .sx-stage[data-task="build"] .sx-workbench {padding-block:0}
+}
+.sx-karaoke > span + span { margin-inline-start:.22em; }
+@container(max-height:490px){.sx-stamp{display:none}}
+.sx-map {position:absolute;bottom:84%;left:28%;width:42%;border:3px solid #966032;border-radius:6px;background:#fff4cf;transform:rotate(-7deg);box-shadow:0 3px 0 #674121;}
+.sx-meaning-picture { width:52px;height:48px;object-fit:contain;flex:none; }
+.lg-game-player[data-authored-art] .lg-physical-tools button.sx-timetable { grid-column:1/-1;width:100%;min-height:56px;font-size:15px; }
+.lg-game-player[data-authored-art] .lg-physical-tools button.sx-timetable[aria-pressed=true] { background:#e1efff; }
+@container (max-width:680px) { .sx-meaning-picture {display:none} }
+
+/* Drawbars only span physically coupled stock. Empty slots keep a gap. */
+.sx-train > .sx-carbox:not(.sx-ghostbox) + .sx-carbox:not(.sx-ghostbox)::before {
+  content:''; position:absolute; top:calc(72% - 4px); left:calc(-8px - 12%);
+  width:calc(8px + 23%); height:8px; z-index:0; pointer-events:none;
+  background:linear-gradient(90deg,transparent 39%,#674021 39% 43%,#ffce71 43% 57%,#674021 57% 61%,transparent 61%),
+    linear-gradient(#292f33 15%,#bfcacc 15% 33%,#657276 33% 67%,#233039 67%);
+  border-radius:3px; box-shadow:0 2px 2px #13252a68;
+}
+.sx-train > .sx-carbox:not(.sx-ghostbox) + .sx-kind-caboose:not(.sx-ghostbox)::before {width:calc(8px + 25%);}
+.sx-train > .sx-carbox:not(.sx-ghostbox)::after {
+  content:''; position:absolute; width:8px; height:8px; top:32%; right:14%;
+  border:2px solid #462920; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle at 35% 32%,white,#ffe99b 36%,#d87b16 72%);
+  box-shadow:0 0 7px 2px #ffdf788a;
+}
+.sx-train > .sx-carbox.sx-lit::after { background:white; box-shadow:0 0 12px 6px #ffe174; }
+.sx-train > .sx-carbox:not(.sx-ghostbox):not(.sx-kind-engine) .sx-carword {
+  top:38%; left:15%; right:15%; line-height:1.14; color:#142d35; background:#fff7db;
+  border:1px solid #6b4a2d; border-radius:5px; box-shadow:0 2px #44241177; padding:2px 0;
+  font-size:clamp(18px,2.3cqw,24px); text-shadow:none;
+}
+.sx-train > .sx-carbox.sx-lit:not(.sx-ghostbox) .sx-carword {
+  color:#17293a; background:#fff4a6; outline:3px solid #cc871f;
+}
+.sx-stage .sx-train .sx-ghostbox:not(.sx-nextslot) {opacity:.82}
+.sx-stage .sx-train .sx-ghostbox svg :is(rect,circle) {stroke:#31475e;fill:#ecf7f8aa}
+.sx-stage .sx-train .sx-nextslot svg :is(rect,circle) {stroke:#83511b;fill:#ffefb2e0}
+.sx-stage .sx-trackbed {
+  background:linear-gradient(#edebd6,#a09c89 12%,#4c4942 16%,transparent 17%),
+    repeating-linear-gradient(96deg,#603e24 0 3px,#997154 4px 24px,#65442c 25px 31px,#362b25 32px 35px,#867362 36px 60px);
+  border-top:3px solid #3d3535;
+}
+.sx-stage .sx-stock.is-ready img {filter:contrast(1.12) saturate(1.25)}
+@container (max-height: 520px) {
+  .sx-train > .sx-carbox:not(.sx-ghostbox):not(.sx-kind-engine) .sx-carword {top:34%;font-size:18px}
+  .sx-train > .sx-carbox:not(.sx-ghostbox)::after {height:5px;width:5px;top:25%;right:11%}
 }

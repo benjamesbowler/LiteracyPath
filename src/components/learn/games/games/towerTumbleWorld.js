@@ -1,12 +1,25 @@
+import { drawPhysicalPalFallback } from '../shared/physicalPalFallback.js';
 import { warmArcadeScene } from '../shared/arcadeSceneWarmup.js';
 import { waitPhysicalGameAssets, physicalGameActionTextures } from './physicalGameWarmup.js';
 import { arcadeDampingFactor } from '../shared/arcadeFramePolicy.js';
 import { arcadePixelRatio } from '../shared/arcadeRenderBudget.js';
 import { createRenderer, disposeObject, disposeRenderer, attachContextLossGuard, detectQualityTier } from '../shared/threeShell.js';
 import { createPalFigure, animatePalFigure, createWorldTree, createWoodMaterial, createGraphemeTexture } from '../shared/physicalArcadeWorld.js';
-import { physicalPalFrame, preloadPhysicalPalArt } from '../shared/physicalPalArt.js';
+import { physicalPalCanvasFrame, preloadPhysicalPalArt } from '../shared/physicalPalArt.js';
 import { towerTumbleHammerAngle, TOWER_TUMBLE_STRIKE_SECONDS, TOWER_TUMBLE_CONTACT_SECONDS } from '../../../../utils/towerTumbleRules.js';
+import {barrelSquash} from './towerTumbleBarrels.js';
 import { TOWER_TUMBLE_SCENE_KIT, cropTowerArt, towerArtTexture, towerBrickCanvas, drawTowerPal } from './towerTumbleSceneKit.js';
+
+function moveLift(world,lift,data) {
+  const x=data.platformX??data.geometry.movingPlatform.x;
+  lift.position.x=x;lift.position.y=data.lift;
+  for(const side of [-.65,.65]){
+    const rope=world.getObjectByName('lift-cable-'+side);
+    if(!rope)continue;
+    rope.position.x=x+side;rope.position.y=(10+data.lift)*.5;
+    rope.scale.y=(10-data.lift)*.1;
+  }
+}
 
 const cameraTargetY=(actorY,rescueProgress,rescuing,halfHeight)=>{
   const base=Math.min(3.8,Math.max(.9,halfHeight-2.4));
@@ -14,7 +27,10 @@ const cameraTargetY=(actorY,rescueProgress,rescuing,halfHeight)=>{
   // Keep the highest playable ledge below the floating cue as the camera
   // follows it. Capping at 7.5 concealed the level-9 actor on short screens.
   const ceiling=9+lead;
-  return rescuing?Math.min(ceiling,3.8+rescueProgress*6):Math.max(base,Math.min(ceiling,actorY+lead));
+  // Track the player during active climbing. Only the final hit may take
+  // the camera away from the player to show the rescued Pal.
+  const climb = Math.max(base,Math.min(ceiling,actorY+lead));
+  return rescuing ? Math.min(ceiling,Math.max(climb, 3.8+rescueProgress*6)) : climb;
 };
 // The fallback draws the SAME platforms, ladders, collisions and choices. It
 // changes the renderer only; it cannot turn a spelling choice into a model.
@@ -37,14 +53,15 @@ function drawCanvasPal(ctx,world,x,y,scale,facing=1,smash=0,moving=false,time=0)
     for(const side of[-1,1]){ctx.fillStyle='#f2cb99';ctx.beginPath();ctx.moveTo(side*.22*scale,-1.73*scale);ctx.lineTo(side*.58*scale,-1.93*scale);ctx.lineTo(side*.31*scale,-1.52*scale);ctx.fill();}
     ellipse('#82512e',-.02,-1.87,.35,.20);ctx.fillStyle='#82512e';ctx.beginPath();ctx.moveTo(-.28*scale,-1.95*scale);ctx.lineTo(.32*scale,-1.9*scale);ctx.lineTo(.17*scale,-1.63*scale);ctx.lineTo(.08*scale,-1.8*scale);ctx.lineTo(-.14*scale,-1.58*scale);ctx.fill();
     ellipse('#f2cb99',.18,-1.59,.08,.09);ellipse('#f2cb99',-.34,-.96,.095,.12);
-  } else {
-    ctx.strokeStyle='#c3d1d8';ctx.lineWidth=scale*.07;for(const xx of[-.2,.2]){ctx.beginPath();for(let i=0;i<9;i++){const yy=(-.2-i*.065+gait*(xx<0?1:-1))*scale;ctx.lineTo((xx+(i%2?.08:-.08))*scale,yy);}ctx.stroke();}
-    ctx.fillStyle='#684631';ctx.fillRect(-.32*scale,-.15*scale,.24*scale,.14*scale);ctx.fillRect(.08*scale,-.15*scale,.24*scale,.14*scale);
-    ellipse('#ffd35b',0,-.95,.36,.45);ellipse('#ffd35b',.16,-1.53,.35,.32);ellipse('#ffc648',-.2,-1.6,.18,.10);
-    ctx.fillStyle='#df493b';ctx.fillRect(-.25*scale,-1.26*scale,.63*scale,.13*scale);
   }
-  ellipse('white',.25,-1.67,.075,.10);ellipse('#30281f',.28,-1.67,.035,.05);
-  if(smash!==null){ctx.save();ctx.translate(.38*scale,-1.0*scale);ctx.rotate(smash>0?-1.3+smash*2: -.3);ctx.fillStyle='#835637';ctx.fillRect(0,-.05*scale,.75*scale,.1*scale);ctx.fillStyle='#b98750';ctx.fillRect(.52*scale,-.27*scale,.46*scale,.45*scale);ctx.restore();}
+  let grip = { x: .38 * scale, y: -scale };
+  if (world === 'meadow') {
+    const pose = drawPhysicalPalFallback(ctx, { world, height: 2.2 * scale, moving, time: time * 9, action: smash > 0 ? 'celebrate' : 'idle' });
+    grip = pose.handSockets.rightHand;
+  } else {
+    ellipse('white',.25,-1.67,.075,.10);ellipse('#30281f',.28,-1.67,.035,.05);
+  }
+  if(smash!==null){ctx.save();ctx.translate(grip.x,grip.y);ctx.rotate(smash>0?-1.3+smash*2: -.3);ctx.fillStyle='#835637';ctx.fillRect(0,-.05*scale,.75*scale,.1*scale);ctx.fillStyle='#b98750';ctx.fillRect(.52*scale,-.27*scale,.46*scale,.45*scale);ctx.restore();}
   ctx.restore();
 }
 
@@ -74,8 +91,8 @@ function createTowerSourceCanvasWorld(mount,theme) {
     for(const ladder of geometry.ladders){const[x,y]=p(ladder.x,ladder.top+.35);ctx.strokeStyle=theme.wood;ctx.lineWidth=Math.max(3,scale*.08);for(const side of[-.38,.38]){ctx.beginPath();ctx.moveTo(x+side*scale,y);ctx.lineTo(x+side*scale,p(ladder.x,ladder.bottom)[1]);ctx.stroke();}for(let yy=ladder.bottom+.2;yy<ladder.top+.2;yy+=.36){const sy=p(ladder.x,yy)[1];ctx.beginPath();ctx.moveTo(x-.38*scale,sy);ctx.lineTo(x+.38*scale,sy);ctx.stroke();}}
     for(const wall of geometry.shortcuts.filter(w=>!state.broken.includes(w.id))){const[x,y]=p(wall.x,wall.y+1.4);ctx.fillStyle=theme.stone;ctx.fillRect(x-.5*scale,y,scale,1.4*scale);ctx.strokeStyle='#654430';ctx.beginPath();ctx.moveTo(x+.2*scale,y);ctx.lineTo(x-.1*scale,y+.6*scale);ctx.lineTo(x+.3*scale,y+1.1*scale);ctx.stroke();}
     for(const brick of round.bricks){const[x,y]=p(brick.x,brick.y+1.15);ctx.fillStyle=theme.id==='moonwood'?'#ddd1ee':'#e5b3a0';ctx.fillRect(x-.52*scale,y,1.04*scale,scale);ctx.strokeStyle=theme.wood;ctx.lineWidth=3;ctx.strokeRect(x-.52*scale,y,1.04*scale,scale);ctx.fillStyle='#30281f';ctx.font=`600 ${Math.max(18,scale*.65)}px Fredoka,sans-serif`;ctx.textAlign='center';ctx.fillText(brick.chunk,x,y+.75*scale);}
-    const[lx,ly]=p(geometry.movingPlatform.x-.8,lift);ctx.fillStyle=theme.wood;ctx.fillRect(lx,ly,1.6*scale,.25*scale);
-    const[cx,cy]=p(7,state.phase==='rescue'?3+scene.rescueProgress*6:3);ctx.strokeStyle=theme.accent;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx,p(7,11.5)[1]);ctx.stroke();ctx.fillStyle=theme.wood;ctx.fillRect(cx-.65*scale,cy-1.2*scale,1.3*scale,1.2*scale);drawCanvasPal(ctx,theme.id,cx,cy-.10*scale,scale*.48,1,null);
+    const[lx,ly]=p((scene.platformX??geometry.movingPlatform.x)-.8,lift);ctx.fillStyle=theme.wood;ctx.fillRect(lx,ly,1.6*scale,.25*scale);
+    const[cx,cy]=p(7,3+scene.rescueProgress*6);ctx.strokeStyle=theme.accent;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx,p(7,11.5)[1]);ctx.stroke();ctx.fillStyle=theme.wood;ctx.fillRect(cx-.65*scale,cy-1.2*scale,1.3*scale,1.2*scale);drawCanvasPal(ctx,theme.id,cx,cy-.10*scale,scale*.48,1,null);
     if(theme.id==='moonwood'){for(const yy of[2,5,8]){const[x,y]=p(-7.6,yy);ctx.fillStyle='#f7c97b';ctx.fillRect(x-.16*scale,y-.32*scale,.32*scale,.45*scale);ctx.strokeStyle='#75658b';ctx.strokeRect(x-.2*scale,y-.36*scale,.4*scale,.54*scale);}}
     for(const barrel of barrels){const[x,y]=p(barrel.x,barrel.y+.43);ctx.save();ctx.translate(x,y);ctx.rotate(barrel.spin);ctx.fillStyle=theme.wood;ctx.beginPath();ctx.arc(0,0,.43*scale,0,Math.PI*2);ctx.fill();ctx.strokeStyle=theme.id==='moonwood'?'#c6b9dd':'#394853';ctx.lineWidth=scale*.07;ctx.stroke();ctx.beginPath();ctx.moveTo(-.4*scale,0);ctx.lineTo(.4*scale,0);ctx.stroke();ctx.restore();}
     for(const token of geometry.collectibles.filter(a=>!state.collected.includes(a.id))){const[x,y]=p(token.x,token.y);ctx.fillStyle=theme.accent;ctx.beginPath();ctx.arc(x,y,.23*scale,0,Math.PI*2);ctx.fill();}
@@ -145,30 +162,43 @@ export function createTowerCanvasWorld(mount,theme,kit) {
     for(const wall of geometry.shortcuts)if(!state.broken.includes(wall.id)){plank('stone',wall.x-.60,wall.y+1.35,1.2,1.35,theme.stone);const[x,y]=point(wall.x+.1,wall.y+1.15);context.strokeStyle='#655346';context.lineWidth=3;context.beginPath();context.moveTo(x,y);context.lineTo(x-.18*scale,y+.5*scale);context.lineTo(x+.11*scale,y+.9*scale);context.stroke();}
     if(cachedRound!==round.roundId){brickFaces.clear();cachedRound=round.roundId;for(const brick of round.bricks)brickFaces.set(brick.chunk,towerBrickCanvas(kit,brick.chunk));}
     for(let n=0;n<round.bricks.length;n++){const brick=round.bricks[n],size=data.struck===n?Math.max(.02,1-Math.max(0,data.impactAge-TOWER_TUMBLE_CONTACT_SECONDS)*3):1,[x,y]=point(brick.x,brick.y+.66);
-      context.save();context.translate(x,y);context.rotate(data.shaken===n&&!reduced?Math.sin(elapsed*28)*.07:0);context.scale(size,size);
+      context.save();context.translate(x,y);if(data.shaken===n&&!reduced)context.translate(Math.sin(smash*34)*scale*.06,0);context.scale(size,size);
       const stone=materials.get('stone');if(stone)stone.setTransform(new DOMMatrix().scale(scale/145));context.fillStyle=stone||theme.stone;context.fillRect(-.68*scale,-.48*scale,1.36*scale,1.10*scale);
       context.fillStyle='#8c624f';context.beginPath();context.moveTo(.51*scale,-.51*scale);context.lineTo(.68*scale,-.64*scale);context.lineTo(.68*scale,.38*scale);context.lineTo(.51*scale,.51*scale);context.closePath();context.fill();
       context.fillStyle='#d8ab87';context.beginPath();context.moveTo(-.51*scale,-.51*scale);context.lineTo(-.34*scale,-.64*scale);context.lineTo(.68*scale,-.64*scale);context.lineTo(.51*scale,-.51*scale);context.closePath();context.fill();
       const face=brickFaces.get(brick.chunk);if(face)context.drawImage(face,-.51*scale,-.51*scale,1.02*scale,1.02*scale);context.restore();
     }
-    const rescueY=state.phase==='rescue'?3+rescueProgress*6:3,[cx,cy]=point(6.85,rescueY+.15);
+    const rescueY=3+rescueProgress*6,[cx,cy]=point(6.85,rescueY+.15);
     const[ropeX,ropeY]=point(6.85,11);context.strokeStyle='#b9a17b';context.lineWidth=Math.max(2,scale*.06);context.beginPath();context.moveTo(ropeX,ropeY);context.lineTo(cx,cy);context.stroke();
     if(!prop('cage',6.85,rescueY+.72,1.58,1.70))plank('timber',6.2,rescueY+1.3,1.3,1.3);
     if(!drawTowerPal(context,kit,cx,cy-.19*scale,scale*2.2*.46,{direction:'front',time:elapsed,action:state.phase==='rescue'?'celebrate':'idle'}))drawCanvasPal(context,theme.id,cx,cy-.19*scale,scale*.46,1,null);
     for(const dx of[-.61,.61])plank('timber',6.85+dx-.045,rescueY+1.46,.09,1.27);plank('timber',6.2,rescueY+.24,1.31,.09);
-    prop('pulley',6.85,10.35,.76,1.55,rescueProgress*.2);
-    const lx=geometry.movingPlatform.x;plank('timber',lx-.9,data.lift,1.8,.23);prop('beam',lx,data.lift-.60,1.85,1.15);
+    prop('pulley',6.85,10.35,.76,1.55);
+    const [ax,ay]=point(6.85,10.65);
+    context.save();context.translate(ax,ay);context.rotate(reduced?0:-rescueProgress*6/.36);
+    context.strokeStyle='#693e23';context.lineWidth=.08*scale;
+    context.beginPath();context.arc(0,0,.36*scale,0,Math.PI*2);context.stroke();
+    context.strokeStyle='#eeb649';context.lineWidth=.06*scale;
+    for(let n=0;n<3;n++){context.rotate(Math.PI/3);context.beginPath();context.moveTo(-.33*scale,0);context.lineTo(.33*scale,0);context.stroke();}
+    context.restore();
+    const lx=data.platformX??geometry.movingPlatform.x;plank('timber',lx-.9,data.lift,1.8,.23);prop('beam',lx,data.lift-.60,1.85,1.15);
     for(const dx of[-.65,.65]){const[x,y]=point(lx+dx,10);context.beginPath();context.moveTo(x,y);context.lineTo(x,point(lx+dx,data.lift)[1]);context.stroke();}
     if(round.tower===0){const[x,y]=point(-.3,11.8);context.save();context.translate(x,y);context.rotate(reduced?0:elapsed*.13);for(let n=0;n<4;n++){context.save();context.rotate(n*Math.PI/2);context.fillStyle=theme.wood;context.fillRect(-.08*scale,-3.3*scale,.16*scale,3.3*scale);context.fillStyle='#e6d4b1';context.fillRect(.05*scale,-3*scale,.65*scale,2.1*scale);context.restore();}context.restore();}
     const foreground=theme.id==='moonwood'?'mushrooms':theme.id==='dino'?'fern':'flowers';for(const[x,y,size]of[[-8.1,-.76,3],[8,-.8,2.8],[-6.8,5.9,1.5],[5.8,9,1.4]])prop(foreground,x,y,size,size*.94);
     if(theme.id==='moonwood')for(const y of[1.7,4.7,7.7])for(const x of[-7.5,7.2])prop('lantern',x,y,.6,1.15);
-    for(const barrel of barrels)if(!prop('barrel',barrel.x,barrel.y+.50,.95,.96,barrel.spin)){const[x,y]=point(barrel.x,barrel.y+.5);context.fillStyle=theme.wood;context.beginPath();context.arc(x,y,.46*scale,0,Math.PI*2);context.fill();}
+    for(const barrel of barrels){
+      const [x,y]=point(barrel.x,barrel.y),s=barrelSquash(barrel,reduced);
+      if(!barrel.fall){context.fillStyle='rgba(45,31,20,.34)';context.beginPath();context.ellipse(x,y,.5*scale,.076*scale,0,0,Math.PI*2);context.fill();}
+      context.save();context.translate(x,y);context.scale(1+s,1-s);context.translate(-x,-y);
+      if(!prop('barrel',barrel.x,barrel.y+.50,.95,.96,-barrel.spin)){context.fillStyle=theme.wood;context.beginPath();context.arc(x,y-.5*scale,.46*scale,0,Math.PI*2);context.fill();}
+      context.restore();
+    }
     for(const token of geometry.collectibles)if(!state.collected.includes(token.id)){const[x,y]=point(token.x,token.y);context.fillStyle=theme.accent;context.beginPath();context.arc(x,y,.23*scale,0,Math.PI*2);context.fill();}
     const[x,y]=point(state.actor.x,state.actor.y+.08),moving=Math.abs(data.velocity)>.05||state.actor.climbing,direction=state.actor.climbing?'back':state.actor.facing<0?'left':'right';
     context.fillStyle='rgba(58,43,31,.24)';context.beginPath();context.ellipse(x,y+.05*scale,.48*scale,.10*scale,0,0,Math.PI*2);context.fill();
     context.save();context.globalAlpha=state.immunity>0?(reduced?.65:.65+Math.sin(elapsed*Math.PI*2)*.15):1;
     if(!drawTowerPal(context,kit,x,y,scale*2.2*.84,{direction,moving,time:elapsed,action:smash>0?'smash':state.actor.climbing?'climb':state.actor.grounded?(moving?'walk':'idle'):'jump',phase:1-smash/TOWER_TUMBLE_STRIKE_SECONDS}))drawCanvasPal(context,theme.id,x,y,scale*.84,state.actor.facing,smash,moving,elapsed);
-    if(kit.pal){const selection=physicalPalFrame(theme.id,elapsed,moving,{direction,action:smash>0?'smash':state.actor.climbing?'climb':state.actor.grounded?(moving?'walk':'idle'):'jump',phase:1-smash/TOWER_TUMBLE_STRIKE_SECONDS});
+    if(kit.pal){const selection=physicalPalCanvasFrame(theme.id,elapsed,moving,{direction,action:smash>0?'smash':state.actor.climbing?'climb':state.actor.grounded?(moving?'walk':'idle'):'jump',phase:1-smash/TOWER_TUMBLE_STRIKE_SECONDS});
       const grip=selection.kind==='tools'?selection.rightHand:state.actor.facing<0?selection.leftHand:selection.rightHand;
       context.save();context.translate(x+grip[0]*scale*.84,y-grip[1]*scale*.84);context.rotate(-towerTumbleHammerAngle(smash,state.actor.facing));
       const toolScale=scale*.84;context.fillStyle=materials.get('timber')||theme.wood;
@@ -299,7 +329,7 @@ function createTowerSourceWorld(THREE,mount,onLoss,theme) {
     rebuildBricks(round);
     // A real side elevator connects alternate traversal routes.
     liftMesh=new THREE.Group();liftMesh.position.x=geometry.movingPlatform.x;world.add(liftMesh);box(liftMesh,1.8,.22,2,0,0,0,wood);for(const x of[-.75,.75])box(liftMesh,.11,1.5,.11,x,.75,-.7,wood);
-    for(const x of[-.65,.65]){const cable=box(world,.045,10,.045,geometry.movingPlatform.x+x,5,-.7,rope);cable.name='lift-cable';}
+    for(const x of[-.65,.65]){const cable=box(world,.045,10,.045,geometry.movingPlatform.x+x,5,-.7,rope);cable.name='lift-cable-'+x;}
     cargo=new THREE.Group();cargo.position.set(6.9,3,0);world.add(cargo);box(cargo,1.6,.15,1.5,0,.1,0,wood);for(const x of[-.7,.7])for(const z of[-.6,.6])box(cargo,.11,1.3,.11,x,.8,z,wood);box(cargo,1.65,.13,1.55,0,1.5,0,wood);const pal=createPalFigure(THREE,{world:theme.id,artActions:['tools'],scale:.46});pal.position.y=.2;cargo.add(pal);
     box(world,.055,11,.055,6.9,5.5,-.7,rope);wheel=new THREE.Mesh(new THREE.TorusGeometry(.37,.07,6,14),metal);wheel.position.set(6.9,10.8,-.5);world.add(wheel);box(world,3.5,.19,.3,5.8,11,-.6,darkwood);box(world,.18,2.5,.3,4.2,9.8,-.6,darkwood);
     windmill=new THREE.Group();windmill.position.set(-.8,11,-.1);world.add(windmill);for(let index=0;index<4;index++){const vane=new THREE.Group();vane.rotation.z=index*Math.PI/2;windmill.add(vane);box(vane,.15,3,.16,0,1.2,0,wood);if(theme.id==='moonwood')lantern(vane,0,2.2,.1,1.15);else box(vane,theme.id==='dino'?.28:.7,theme.id==='dino'?.60:1.8,.06,.23,1.8,.1,material(theme.id==='dino'?'#ead4ad':'#f2e9ce'));}
@@ -320,15 +350,15 @@ function createTowerSourceWorld(THREE,mount,onLoss,theme) {
     profile:()=>({warmup,quality:currentTier,software:Boolean(software),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,pixelRatio:renderer.getPixelRatio()}),
     lowerQuality(next){currentTier=next==='rich'?'high':next==='balanced'?'medium':'low';renderer.shadowMap.enabled=false;if(currentTier==='low')for(const item of decorations)item.object.visible=item.retain;resize();},
     dispose(){disposed=true;detach();disposeObject(scene);disposeRenderer(renderer,{forceContextLoss:true});},draw(data){
-    const {state,geometry,lift,barrels,elapsed,smash,reduced,rescueProgress}=data;
+    const {state,geometry,barrels,elapsed,smash,reduced,rescueProgress}=data;
     const sourceOpacity=state.immunity>0?(reduced?.65:.65+Math.sin(elapsed*Math.PI*2)*.15):1;figure.traverse(node=>{if(node.isMesh)for(const mat of(Array.isArray(node.material)?node.material:[node.material])){mat.transparent=true;mat.opacity=sourceOpacity;}});
     figure.position.set(state.actor.x,state.actor.y+.09,1);figure.rotation.y=figure.userData.authoredPal?.delivery==='delivered'?0:state.actor.facing*.95;animatePalFigure(figure,elapsed,Math.abs(data.velocity)>.05 || state.actor.climbing,{direction:state.actor.climbing?'back':state.actor.facing<0?'left':'right'});
     actorShadow.position.set(state.actor.x,state.actor.grounded?state.actor.y+.10:Math.max(0,Math.floor(state.actor.y/3)*3)+.10,1);actorShadow.visible=!state.actor.climbing;actorShadow.material.opacity=state.actor.grounded?.25:.13;
     mallet.rotation.z=towerTumbleHammerAngle(smash,state.actor.facing);
-    for(let index=0;index<bricks.length;index++){bricks[index].rotation.z=data.shaken===index&&!reduced?Math.sin(elapsed*28)*.08:0;bricks[index].scale.setScalar(data.struck===index? Math.max(.02,1-data.impactAge*2):1);}
+    for(let index=0;index<bricks.length;index++){bricks[index].rotation.z=0;bricks[index].scale.setScalar(data.struck===index? Math.max(.02,1-data.impactAge*2):1);}
     for(const wall of geometry.shortcuts)world.getObjectByName(wall.id).visible=!state.broken.includes(wall.id);
     for(const collectible of geometry.collectibles){const mesh=world.getObjectByName(collectible.id);mesh.visible=!state.collected.includes(collectible.id);mesh.rotation.y=reduced?0:elapsed;}
-    liftMesh.position.y=lift;cargo.position.y=state.phase==='rescue'?3+rescueProgress*6:3;wheel.rotation.z=rescueProgress*8;
+    moveLift(world,liftMesh,data);cargo.position.y=3+rescueProgress*6;wheel.rotation.z=rescueProgress*8;
     windmill.rotation.z=reduced?0:elapsed*.18;
     for(let n=0;n<barrelMeshes.length;n++){const mesh=barrelMeshes[n],barrel=barrels[n];mesh.visible=!!barrel;if(barrel){mesh.position.set(barrel.x,barrel.y+.49,.12);mesh.rotation.z=barrel.spin;}}
     const desired=cameraTargetY(state.actor.y,rescueProgress,state.phase==='rescue',viewHalfHeight);viewY+=(desired-viewY)*(reduced?1:arcadeDampingFactor(data.dt??1/60,.085));camera.position.set(1.2,viewY+2.6,24);camera.lookAt(0,viewY,0);renderer.render(scene,camera);
@@ -351,6 +381,8 @@ export function createTowerThreeWorld(THREE,mount,onLoss,theme,kit) {
   sun.position.set(-9,17,14);sun.castShadow=renderer.shadowMap.enabled;sun.shadow.mapSize.set(512,512);
   Object.assign(sun.shadow.camera,{left:-14,right:14,top:15,bottom:-4});scene.add(sky,sun);
   let world=null,builtTower=null,viewY=3.8,viewX=0,halfHeight=5,halfWidth=10,background=null;
+  let cable,weight,returnCable,contacts,windows=[];
+  const footPose=new THREE.Object3D();
   let hero,resident,hammer,cargo,lift,wheel,mill,shadow,fragments,dust,bricks=[],barrelMeshes=[],decorations=[],propMaterials=new Map(),materials;
   const simple=(color)=>new THREE.MeshStandardMaterial({color,roughness:.88});
   const textured=(key,fallback,repeat=[1,1],color='#ffffff')=>{
@@ -409,7 +441,7 @@ export function createTowerThreeWorld(THREE,mount,onLoss,theme,kit) {
   const rebuild=(round,geometry,state)=>{
     if(world&&builtTower===(geometry.layoutId||round.tower)){rebuildBricks(round);return;}
     if(world){scene.remove(world);disposeObject(world);}world=new THREE.Group();scene.add(world);builtTower=geometry.layoutId||round.tower;
-    bricks=[];barrelMeshes=[];decorations=[];propMaterials=new Map();
+    bricks=[];barrelMeshes=[];windows=[];decorations=[];propMaterials=new Map();
     materials={routeEdge:new THREE.MeshBasicMaterial({color:'#fff0d9',toneMapped:false}),frontWood:textured('timber',theme.wood,[4,.6]),wood:textured('timber',theme.wood,[1,.6]),darkWood:textured('timber',theme.wood,[.65,1.6],'#9d846a'),stone:textured('stone',theme.stone,[3.5,7]),trim:textured('stone',theme.stone,[1,1]),bark:textured('bark',theme.wood,[3,6]),metal:simple('#52505a'),rope:textured('timber','#b29b70',[.15,3],'#cfb792')};
     viewY=cameraTargetY(state.actor.y,0,state.phase==='rescue',halfHeight);viewX=0;
     if(round.tower===1){
@@ -418,13 +450,16 @@ export function createTowerThreeWorld(THREE,mount,onLoss,theme,kit) {
         if(kit.props)for(const[x,y,size]of[[-4,12,5.5],[1,14,6],[5,11.9,5.5],[-1,11.8,5]])dress('fern',x,y,-3.6,size,size*.92,true);
         else for(let n=0;n<4;n++){const tree=createWorldTree(THREE,{world:theme.id,height:5,variant:n});tree.position.set(n*3-5,9,-5);world.add(tree);}}
     }else{
-      const height=round.tower===2?8:15,centre=round.tower===2?2.8:5.5;
+      // Carry the masonry below the lowest view on tall portrait screens.
+      const height=round.tower===2?25:31,centre=(round.tower===2?6.8:13)-height/2;
       cylinder(world,3.55,height,0,centre,-3.25,materials.stone,36);
       // Thick stone courses, window returns and timber shutters give the
       // round mill a tangible surface rather than flat repeated grey blocks.
-      for(const y of[1.75,4.8,7.8])if(y<height-1){
+      for(const y of[1.75,4.8,7.8])if(y<centre+height/2-1){
         box(world,.90,1.37,.14,.4,y,.36,materials.darkWood);
-        box(world,.70,1.12,.11,.4,y,.46,simple(theme.id==='moonwood'?'#e5ae5f':'#314b56'));
+        const pane=simple(theme.id==='moonwood'?'#aa7461':'#30405a');
+        pane.emissive.setHex(0xffa42f);windows.push(pane);
+        box(world,.70,1.12,.11,.4,y,.46,pane);
         for(const x of[-.18,.98])box(world,.27,1.72,.27,x,y,.49,materials.trim);
         box(world,1.45,.3,.38,.4,y+.82,.47,materials.trim);box(world,1.40,.23,.40,.4,y-.82,.48,materials.trim);
         box(world,.085,1.14,.12,.4,y,.54,materials.wood);box(world,.77,.085,.12,.4,y,.54,materials.wood);
@@ -481,16 +516,27 @@ export function createTowerThreeWorld(THREE,mount,onLoss,theme,kit) {
     lift=new THREE.Group();lift.position.x=geometry.movingPlatform.x;world.add(lift);
     box(lift,1.8,.23,1.8,0,0,0,materials.wood);for(const x of[-.74,.74])box(lift,.12,1.4,.15,x,.70,-.45,materials.darkWood);
     prop(lift,'beam',0,-.60,.9,1.85,1.15);
-    for(const dx of[-.65,.65])box(world,.045,10,.045,geometry.movingPlatform.x+dx,5,-.8,materials.rope);
+    for(const dx of[-.65,.65])box(world,.045,10,.045,geometry.movingPlatform.x+dx,5,-.8,materials.rope).name='lift-cable-'+dx;
     cargo=new THREE.Group();cargo.position.set(6.85,3,.05);world.add(cargo);
     resident=createPalFigure(THREE,{world:theme.id,artActions:['tools'],scale:.46});resident.position.set(.02,.34,.72);resident.userData.artDirection='front';cargo.add(resident);
     if(!prop(cargo,'cage',0,.72,.50,1.58,1.70)){
       box(cargo,1.6,.15,1.5,0,.1,0,materials.wood);for(const x of[-.7,.7])for(const z of[-.6,.6])box(cargo,.11,1.3,.11,x,.8,z,materials.wood);box(cargo,1.65,.13,1.55,0,1.5,0,materials.wood);
     }
     for(const x of[-.61,.61])box(cargo,.09,1.27,.10,x,.82,.91,materials.darkWood);box(cargo,1.31,.09,.10,0,.20,.91,materials.wood);
-    box(world,.060,11,.055,6.85,5.5,-.65,materials.rope);
+    cable=box(world,.065,1,.065,6.49,5.5,.38,materials.rope);cable.name='rescue-line';
+    returnCable=box(world,.065,1,.065,7.21,5.5,.38,materials.rope);returnCable.name='return-line';
+    weight=new THREE.Group();world.add(weight);
+    box(weight,.38,.76,.33,0,0,0,materials.metal);
+    for(const side of [-1,1])box(weight,.44,.1,.38,0,.23*side,0,materials.trim);
     wheel=new THREE.Group();wheel.position.set(6.85,10.6,.3);world.add(wheel);
-    if(!prop(wheel,'pulley',0,-.25,0,.76,1.55)){const ring=new THREE.Mesh(new THREE.TorusGeometry(.37,.07,6,14),materials.metal);wheel.add(ring);}
+    prop(world,'pulley',6.85,10.35,.12,.76,1.55);
+    const brass=simple('#ffb635');
+    wheel.add(new THREE.Mesh(new THREE.TorusGeometry(.36,.068,7,24),materials.metal));
+    for(let n=0;n<3;n++)box(wheel,.69,.063,.055,0,0,.07,brass).rotation.z=n*Math.PI/3;
+    cylinder(wheel,.093,.17,0,0,.08,brass,10).rotation.x=Math.PI/2;
+    batchStatic(wheel);
+    contacts=new THREE.InstancedMesh(new THREE.CircleGeometry(1,16),new THREE.MeshBasicMaterial({color:'#351d16',opacity:.35,transparent:true,depthWrite:false}),6+bricks.length);
+    contacts.frustumCulled=false;contacts.count=0;world.add(contacts);
     box(world,3.5,.24,.35,5.6,11,-.55,materials.darkWood);box(world,.22,2.5,.35,4.1,9.8,-.55,materials.darkWood);
     mill=new THREE.Group();mill.position.set(-.3,11.8,.15);world.add(mill);mill.visible=round.tower===0;
     for(let n=0;n<4;n++){const vane=new THREE.Group();vane.rotation.z=n*Math.PI/2;mill.add(vane);box(vane,.16,3.4,.20,0,1.4,0,materials.wood);box(vane,.75,2.2,.08,.30,1.9,.08,simple(theme.id==='moonwood'?'#d9c2de':theme.id==='dino'?'#dcb889':'#eee1bd'));for(const y of[1.0,1.7,2.4])box(vane,.9,.08,.13,.27,y,.15,materials.darkWood);}
@@ -542,7 +588,19 @@ export function createTowerThreeWorld(THREE,mount,onLoss,theme,kit) {
       if(hand&&hammer.parent!==hand)hand.add(hammer);
       hammer.rotation.z=towerTumbleHammerAngle(smash,state.actor.facing);
       shadow.position.set(state.actor.x,state.actor.grounded?state.actor.y+.10:Math.max(0,Math.floor(state.actor.y/3)*3)+.10,1.6);shadow.visible=!state.actor.climbing;shadow.material.opacity=state.actor.grounded?.22:.12;
-      for(let n=0;n<bricks.length;n++){bricks[n].rotation.z=data.shaken===n&&!reduced?Math.sin(elapsed*28)*.07:0;bricks[n].scale.setScalar(data.struck===n?Math.max(.02,1-Math.max(0,data.impactAge-TOWER_TUMBLE_CONTACT_SECONDS)*3):1);}
+      contacts.count=0;
+      footPose.rotation.x=-Math.PI*.38;
+      const foot=(x,y,w)=>{
+        footPose.position.set(x,y+.072,1.21);
+        footPose.scale.set(w,.18,1);footPose.updateMatrix();
+        contacts.setMatrixAt(contacts.count++,footPose.matrix);
+      };
+      for(let n=0;n<bricks.length;n++){
+        bricks[n].rotation.z=data.shaken===n&&!reduced?.09*Math.sin(smash*34):0;
+        const shrink=data.struck===n?Math.max(.02,1-Math.max(0,data.impactAge-TOWER_TUMBLE_CONTACT_SECONDS)*3):1;
+        bricks[n].scale.setScalar(shrink);
+        foot(data.round.bricks[n].x,data.round.bricks[n].y,.74*shrink);
+      }
       const age=Math.max(0,data.impactAge-TOWER_TUMBLE_CONTACT_SECONDS),impact=data.round.bricks[data.struck],showImpact=Boolean(impact)&&data.impactAge>=TOWER_TUMBLE_CONTACT_SECONDS&&age<.58&&!reduced;
       fragments.visible=dust.visible=showImpact;
       if(showImpact){const pose=new THREE.Object3D();for(let n=0;n<16;n++){
@@ -554,9 +612,24 @@ export function createTowerThreeWorld(THREE,mount,onLoss,theme,kit) {
       }
       for(const wall of geometry.shortcuts)world.getObjectByName(wall.id).visible=!state.broken.includes(wall.id);
       for(const token of geometry.collectibles){const group=world.getObjectByName(token.id);group.visible=!state.collected.includes(token.id);group.rotation.y=reduced?0:elapsed;}
-      lift.position.y=data.lift;cargo.position.y=state.phase==='rescue'?3+rescueProgress*6:3;wheel.rotation.z=rescueProgress*.20;
+      moveLift(world,lift,data);
+      const travel=rescueProgress*6;
+      cargo.position.y=3+travel;
+      wheel.rotation.z=reduced?0:-travel/.36;
+      weight.position.set(7.21,9.83-travel,-.08);
+      cable.scale.y=6.19-travel;
+      cable.position.y=10.6-cable.scale.y/2;
+      returnCable.scale.y=.41+travel;
+      returnCable.position.y=10.6-returnCable.scale.y/2;
+      for(let n=0;n<windows.length;n++)windows[n].emissiveIntensity=Math.max(.025,Math.min(1,rescueProgress*windows.length-n));
       mill.rotation.z=reduced?0:elapsed*.13;
-      for(let n=0;n<barrelMeshes.length;n++){const mesh=barrelMeshes[n],barrel=barrels[n];mesh.visible=Boolean(barrel);if(barrel){mesh.position.set(barrel.x,barrel.y+.50,1.6);mesh.rotation.z=barrel.spin;}}
+      for(let n=0;n<barrelMeshes.length;n++){const mesh=barrelMeshes[n],barrel=barrels[n];mesh.visible=Boolean(barrel);if(barrel){
+        const s=barrelSquash(barrel,reduced);
+        mesh.position.set(barrel.x,barrel.y+.5*(1-s),1.6);
+        mesh.scale.set(1+s,1-s,1);mesh.rotation.z=barrel.spin;
+        if(!barrel.fall)foot(barrel.x,barrel.y,.54);
+      }}
+      contacts.instanceMatrix.needsUpdate=true;
       const desired=cameraTargetY(state.actor.y,rescueProgress,state.phase==='rescue',halfHeight);viewY+=(desired-viewY)*(reduced?1:arcadeDampingFactor(data.dt??1/60,.085));
       camera.position.set(viewX+4.3,viewY+3.0,26);camera.lookAt(viewX,viewY,0);
       if(background)background.position.set(viewX*.45,viewY*.76-1.6,-28);

@@ -130,3 +130,17 @@ test('V9 question and letter limits are visibly uncertain and do not turn suppor
  assert.equal(letters.accuracy.answered,3);
  assert.equal(letters.helped.answered,2);
 });
+
+test('a V17 Print report agrees with the whole sitting on why it stopped and counts only Print answers',()=>{
+ const observations=Array.from({length:11},(_,i)=>{
+  const domainId=i<5?'print':'reading';
+  return row(i,1,i>=5||i%2===0,{domainId,responseStatus:'answered',evidenceType:'independent',
+    itemSnapshot:{domainId,adaptiveAreaBand:i<5?1:2,adaptiveAreaVersion:'areas-v6'}});
+ });
+ const student={...pupil(observations),contentVersion:'literacy-mock-v17'};
+ const all=literacyMockWorkingSummary(student).boundaryAreas.find(area=>area.domainId==='print');
+ const print=literacyMockWorkingSummary(student,{domains:['print']});
+ assert.equal(all.stopReason,null);
+ assert.deepEqual(print.boundaryObservation,all);
+ assert.deepEqual(print.accuracy,{correct:3,answered:5,percent:60});
+});

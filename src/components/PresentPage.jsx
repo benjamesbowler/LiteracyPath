@@ -16,7 +16,8 @@ function DailyPresentPage({ classId, currentCycleId, onBack, onStartStudentSessi
   const [initial] = useState(() => readPresentWorkspaceState({ classId, currentCycleId, cycleOptions: cycles }));
   const [cycleId, setCycleId] = useState(initial.cycleId);
   const [day, setDay] = useState(initial.day);
-  const timing = useMemo(() => cycleId ? presentationLessonTiming(cycleId, day) : null, [cycleId, day]);
+  const [discussion, setDiscussion] = useState(true);
+  const timing = useMemo(() => cycleId ? presentationLessonTiming(cycleId, day, { discussion }) : null, [cycleId, day, discussion]);
   const [savedLesson, setSavedLesson] = useState(() => readSavedPresentWorkspaceState({ classId, cycleOptions: cycles }));
   const [notice, setNotice] = useState("");
   const [presentedCycleId, setPresentedCycleId] = useState("");
@@ -54,7 +55,7 @@ function DailyPresentPage({ classId, currentCycleId, onBack, onStartStudentSessi
     try {
       const teachHash = teacherIntentHash({ appView: APP_VIEWS.TEACHER_RESOURCES, classId });
       const returnHash = classId ? `${teachHash}&presentedCycle=${encodeURIComponent(cycleId)}` : teachHash;
-      const result = openCyclePresentation(cycleId, { day, startIndex: 0, returnHash });
+      const result = openCyclePresentation(cycleId, { day, discussion, startIndex: 0, returnHash });
       const lesson = { cycleId, day, format: "core", preview: 0 };
       if (rememberPresentWorkspaceState(classId, lesson)) setSavedLesson(lesson);
       if (!result.ok) {
@@ -86,9 +87,13 @@ function DailyPresentPage({ classId, currentCycleId, onBack, onStartStudentSessi
       <button className="ws-ghost" type="button" onClick={downloadPowerPoint} disabled={!cycleId || exporting}>{exporting ? "Preparing PowerPoint…" : "Download PowerPoint"}</button>
       {initial.cycleId && cycleId !== currentCycleId && <button className="ws-ghost" type="button" disabled={exporting} onClick={() => { setCycleId(initial.cycleId); setDay(initial.day); setNotice(""); }}>Use current class lesson</button>}
     </TeacherFilterBar>
-    {timing && <p className="ws-note" aria-live="polite">Estimated teaching time is <strong>about {Math.round(timing.estimatedMinutes)} minutes for the full lesson</strong>
-      {timing.extraSlideCount > 0 && <> or <strong>about {Math.round(timing.priorityEstimatedMinutes)} minutes for priority rounds</strong>. Extra practice is marked in Slides.</>}
-      {!timing.extraSlideCount && "."}
+    <label className="pr-discussion">
+      <input type="checkbox" checked={discussion} disabled={exporting} onChange={event => setDiscussion(event.target.checked)} />
+      Leave time to talk and try again
+    </label>
+    {timing && <p className="ws-note" aria-live="polite">Estimated teaching time is <strong>about {Math.ceil(timing.priorityWithWaitSeconds / 60)} minutes for priority rounds</strong> with {timing.extraThinkingSeconds} extra seconds to think ({timing.responseSeconds + timing.extraThinkingSeconds} seconds per turn).
+      {timing.extraSlideCount > 0 && <> Next skips {timing.extraSlideCount} optional {timing.extraSlideCount === 1 ? "slide" : "slides"}. Open Slides for extra practice.</>}
+      {" "}Finish after the third story question.
     </p>}
     <p className="ws-note">Download a complete lesson with pictures, sound and clickable activities for offline PowerPoint Slide Show. Reading time and card comparisons are teacher-paced. Writing practice includes stroke direction arrows.</p>
     {classId && presentedCycleId && onStartStudentSession && (

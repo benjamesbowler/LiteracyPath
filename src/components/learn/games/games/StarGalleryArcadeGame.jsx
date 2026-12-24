@@ -9,9 +9,11 @@ import { createSentenceGroveCanvasSurface } from './starGalleryCanvasSurface.js'
 import { createGardenWorld } from '../shared/arcadeGardenWorlds.js';
 import { arcadeSurfaceTexture, createGrovePaths } from '../shared/arcadeWorldSurfaces.js';
 import { createBlenderLandmarks } from '../shared/arcadeBlenderLandmarks.js';
-import { groveVehicleYaw, nearestCuttableTree } from "./sentenceGroveContact.js";
+import { groveVehicleYaw, nearestCuttableTree, moveGroveRover } from "./sentenceGroveContact.js";
 import "../shared/arcadeMissionHud.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { GroveReader } from "./GroveReader.jsx";
 import * as THREE from "three";
 import {
   playCelebrationFanfare,
@@ -41,7 +43,7 @@ import { buildSentenceGroveRounds, commitSentenceGroveRepair, newSentenceGroveEv
 import { createSentenceGroveCue } from "./starGalleryCue.js";
 import { createSentenceGroveStepper } from "./starGalleryStepper.js";
 import { SENTENCE_GROVE_CONTENT_VERSION } from "../../../../data/arcadeContentVersions.js";
-import { createSentenceGrovePracticeSession, loadSentenceGrovePracticeSession, restoreSentenceGrovePracticeSession,
+import { groveStoryChapter, createSentenceGrovePracticeSession, loadSentenceGrovePracticeSession, restoreSentenceGrovePracticeSession,
   saveSentenceGrovePracticeSession, sentenceGroveWorldFitsChapter } from "./starGalleryPracticeSession.js";
 import { createSentenceGroveAuthoredWorld } from "./starGalleryAuthoredWorld.js";
 import { createGroveRecoveryRollFrame } from "./starGalleryRoverRegistration.js";
@@ -248,15 +250,16 @@ function makeCollectibleTexture(label, theme) {
   let size = 230;
   const font = () => { ctx.font = `800 ${size}px Nunito, Trebuchet MS, sans-serif`; };
   font(); let metrics = ctx.measureText(text);
-  // Printed punctuation gets the same actual symbol height as letters. A
-  // period should remain visible as a mark, without a giant empty paper card.
-  if (/^[.,!?;:'"-]$/.test(text)) {
-    const inkHeight = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent;
-    if (inkHeight > 0) size *= 190 / inkHeight;
-    font(); metrics = ctx.measureText(text);
+  // Size a sentence mark against the same question-mark baseline. Scaling
+  // a full stop to cap height turns the punctuation into a large disc.
+  const punctuation = /^[.!?]$/.test(text);
+  if (punctuation) {
+    const cap=ctx.measureText('?').actualBoundingBoxAscent;
+    if(cap>0) size*=202/cap;
+    font(); metrics=ctx.measureText(text);
   }
   const left = metrics.actualBoundingBoxLeft, right = metrics.actualBoundingBoxRight;
-  canvas.width = Math.ceil(Math.max(256, left + right + 140));
+  canvas.width = punctuation ? 384 : Math.ceil(Math.max(256, left + right + 140));
   font(); metrics = ctx.measureText(text);
   const paper = ctx.createLinearGradient(0, 20, 0, 360);
   paper.addColorStop(0, "#fffcee"); paper.addColorStop(1, "#e8d7a5");
@@ -267,13 +270,13 @@ function makeCollectibleTexture(label, theme) {
   for (const x of [36, canvas.width - 36]) for (const y of [50, 310]) {
     ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
   }
-  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = "#223a2d";
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = "#18263e";
   ctx.fillText(text, (canvas.width - left - right) / 2 + left,
-    192 + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2);
+    punctuation ? 278 : 192 + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace; texture.needsUpdate = true;
   texture.userData.plaque = { aspect: canvas.width / canvas.height,
-    glyphFraction: (metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent) / canvas.height };
+    glyphFraction: (punctuation ? 202 : metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent) / canvas.height };
   return texture;
 }
 
@@ -874,6 +877,19 @@ function makeVehicle(theme, world) {
   return group;
 }
 
+function groveGroundContact() {
+  const c=document.createElement('canvas');c.width=c.height=128;
+  const ctx=c.getContext('2d');
+  const grad=ctx.createRadialGradient(64,64,0,64,64,64);
+  grad.addColorStop(0,'#151021b8');grad.addColorStop(.48,'#15102188');grad.addColorStop(1,'#15102100');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,128,128);
+  const mat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,toneMapped:false});
+  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(5,6.1),mat);
+  mesh.rotation.x=-Math.PI/2;
+  mesh.renderOrder=1;
+  return mesh;
+}
+
 function makeToken(label, isCorrect, answer, theme, position) {
   const group = new THREE.Group();
   const labelString = String(label);
@@ -1013,6 +1029,8 @@ function makeTrailParticle(theme) {
   return mesh;
 }
 
+const CLEARINGS = ['Apple Hill','Birch Bend','Bee Meadow','Fern Glen','Rock Pool','Palm Walk','Moss Hill','Star Pond','Moon Field','Owl Wood'];
+
 function createHud() {
   const overlay = document.createElement("div");
   overlay.style.cssText = [
@@ -1046,7 +1064,17 @@ function createHud() {
       <div style="position:absolute;left:0;bottom:0;width:40%;height:10px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:99px;overflow:hidden;">
         <div data-role="progress" style="height:100%;width:0%;background:#CCD5F4;"></div>
       </div>
-      <div data-role="status" style="position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font-size:14px;font-weight:900;"></div>
+      <div class="sg-clearing">
+        <svg viewBox="0 0 100 46" aria-hidden="true">
+          <path d="M15 18H85L99 44H1Z" fill="#fff3d5" stroke="#a53646" stroke-width="2"/>
+          <path d="M12 23H87M9 31H91M5 39H95M31 18L25 44M50 18V44M70 18L75 44" stroke="#e65e60" stroke-width="4" opacity=".68"/>
+          <g data-role="basket"><path d="M9 22Q24-12 39 22" fill="none" stroke="#ffdb84" stroke-width="4"/><path d="M5 19H42L37 35H10Z" fill="#d6963c" stroke="#80411c" stroke-width="2"/><path d="M10 23H38M12 29H36" stroke="#ffd291" stroke-width="3"/></g>
+          <g data-role="apple"><path d="M51 20Q48 12 58 11" stroke="#76bd45" stroke-width="5"/><circle cx="51" cy="26" r="8" fill="#bd243d"/><circle cx="48" cy="23" r="2" fill="white"/></g>
+          <g data-role="jug"><path d="M79 17Q97 13 83 27H79" fill="none" stroke="#f0fcff" stroke-width="4"/><path d="M63 9H82L79 14Q92 38 65 31Q59 27 67 14Z" fill="#3387bc" stroke="#e8fbff" stroke-width="2"/></g>
+          <g data-role="flowers"><path d="M70 11L64 4M73 11L81 3" stroke="#72ba46" stroke-width="4"/><circle cx="63" cy="5" r="5" fill="#ffe55e"/><circle cx="81" cy="5" r="5" fill="#ff8195"/></g>
+        </svg>
+        <span data-role="status"></span>
+      </div>
       <div style="position:absolute;right:0;bottom:0;width:24%;height:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);border-radius:99px;overflow:hidden;">
         <div data-role="focus" style="height:100%;width:0%;background:#ffffff;"></div>
       </div>
@@ -1061,6 +1089,7 @@ function createHud() {
       <button data-role="cut" type="button" aria-label="Cut the nearby answer tree" style="min-width:116px;height:64px;padding:0 20px;font-family:inherit;font-size:23px;font-weight:900;color:#18263E;background:#CCD5F4;border:3px solid rgba(255,255,255,.88);border-radius:18px;box-shadow:0 4px 0 rgba(0,0,0,.45);cursor:pointer;touch-action:none;">CUT</button>
     </div>
     <div data-role="feedback" style="position:absolute;left:50%;top:166px;transform:translateX(-50%);min-width:min(360px,78vw);max-width:680px;padding:14px 22px;background:rgba(3,7,18,.84);border:2px solid rgba(255,226,92,.68);clip-path:polygon(4% 0,97% 0,100% 24%,96% 100%,4% 100%,0 76%,0 18%);text-align:center;opacity:0;transition:opacity .12s linear;">
+      <div data-role="story-strip" class="sg-story-strip" hidden></div>
       <div data-role="feedback-main" style="font-size:27px;font-weight:900;color:#ffe45c;"></div>
       <div data-role="feedback-sub" style="font-size:15px;font-weight:800;margin-top:4px;"></div>
     </div>
@@ -1087,8 +1116,9 @@ function createHud() {
 function createStarGalleryEngine(mount, options) {
   const renderGate = createArcadeRenderGate();
   const config = CONFIG[options.kind] || CONFIG["star-gallery"];
-  const ladder = config.ladder(options.difficulty, options.sessionSeed);
   const journeyIndex=Number.isInteger(options.journey?.index)?options.journey.index:0;
+  const storyChapter=groveStoryChapter(options.progressScopeKey,options.difficulty,options.sessionSeed,journeyIndex,options.startLevel);
+  const ladder = config.ladder(options.difficulty,options.sessionSeed,storyChapter);
   const learningRounds=buildSentenceGroveRounds(ladder,options.difficulty,options.sessionSeed,journeyIndex);
   let heldSession=loadSentenceGrovePracticeSession(options.progressScopeKey,options.difficulty,options.sessionSeed,journeyIndex,learningRounds,options.journey?.route||0);
   if(heldSession){
@@ -1236,7 +1266,7 @@ function createStarGalleryEngine(mount, options) {
 
   function practiceSnapshot(){
     return createSentenceGrovePracticeSession(state,{difficulty:options.difficulty,seed:options.sessionSeed,journeyIndex,
-      originStage,legacyResume,evidence,supportReasons,sceneTime:elapsedTime,route:options.journey?.route||0});
+      storyChapter,originStage,legacyResume,evidence,supportReasons,sceneTime:elapsedTime,route:options.journey?.route||0});
   }
   function persistPractice(snapshot=pendingPracticeSnapshot||practiceSnapshot()){
     if(!initialized||disposed)return true;
@@ -1304,7 +1334,13 @@ function createStarGalleryEngine(mount, options) {
   }
 
   function currentPrompt() {
+    if (state.gateLocked) return state.level.story && state.itemIndex===3 ? 'Your last repair' : 'Read the line';
     const repair = repairForState(state);
+    if (repair?.category === 'punctuation' && !state.gateLocked) {
+      // Keep the authored intent. "Stop" can take several marks without
+      // knowing whether the writer means a calm command or an exclamation.
+      return `${repair.prompt}. Pick a mark before you drive.`;
+    }
     return repair ? `${repair.prompt}` : "Hit the word that completes it";
   }
 
@@ -1352,6 +1388,7 @@ function createStarGalleryEngine(mount, options) {
     state.sceneryActors = [];
     state.tokens = [];
     state.hazards = [];
+    state.roverShade = null;
     state.trailRoot = null;
     state.trailParticles = [];
     state.trailCursor = 0;
@@ -1442,7 +1479,8 @@ function createStarGalleryEngine(mount, options) {
     if (startCamp.userData.actor) state.sceneryActors.push(startCamp.userData.actor);
 
     state.vehicle = makeVehicle(theme, world);
-    worldRoot.add(state.vehicle);
+    state.roverShade=groveGroundContact();
+    worldRoot.add(state.vehicle,state.roverShade);
     // The drawn recovery rover has its own real cushion. Attach there first;
     // a decoded retained rover later replaces this registration through the
     // existing onReady callback without changing the physical controller.
@@ -1494,6 +1532,11 @@ function createStarGalleryEngine(mount, options) {
       const position = positions[index];
       const token = makeToken(String(entry.choice), entry.isCorrect, String(entry.choice), theme, position);
       token.choice = entry.choice;
+      token.reachRing=new THREE.Mesh(new THREE.RingGeometry(1.84,1.97,44),new THREE.MeshBasicMaterial({color:'#ffe787',transparent:true,opacity:.95,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));
+      token.reachRing.rotation.x=-Math.PI/2;
+      token.reachRing.position.y=.12;
+      token.reachRing.visible=false;token.reachRing.renderOrder=2;
+      token.group.add(token.reachRing);
       state.tokenRoot.add(token.group);
       gardenWorld?.attachTree(token);
       authoredWorld?.attachTree(token);
@@ -1568,6 +1611,7 @@ function createStarGalleryEngine(mount, options) {
     completionReported=true;
     options.onProgressUpdate?.(total, total);
     playSfx(options, playCelebrationFanfare);
+    options.onBooks?.(ladder.slice(originStage).filter(level=>level.story));
     options.onComplete?.(config.stars({ correct: state.correct, total:total-originRepairSlot, mistakes: state.mistakes }), state.score, state.correct, structuredClone({
       ...evidence,contentVersion:SENTENCE_GROVE_CONTENT_VERSION,construct:SENTENCE_GROVE_CONSTRUCT,practiceOnly:true,sessionSeed:options.sessionSeed,journeyIndex,
       originStage,originRepairSlot,legacyResume,nativeV2RepairCount:evidence.firstResponses.length+evidence.assistedRetries.length}));
@@ -1595,7 +1639,7 @@ function createStarGalleryEngine(mount, options) {
     state.stage += 1;
     state.level = ladder[state.stage];
     state.itemIndex = 0;
-    setFeedback("NEXT GROVE", `${state.level.focusSkill} trees hidden`, "good", 1.05);
+    setFeedback(CLEARINGS[state.stage], `${state.level.focusSkill} trees hidden`, "good", 1.05);
     beginSceneWarmup();
     options.onCheckpoint?.(state.stage, ladder.length);
     buildItemTokens({ feedback: true });
@@ -1699,7 +1743,8 @@ function createStarGalleryEngine(mount, options) {
 
   function beginResultDwell(){
     resultDwell?.cancel();
-    resultDwell=createLearningDwell({minimumMs:LEARNING_PACE.sentence,onAdvance:nextItemOrLevel});
+    const retell=state.level.story && state.itemIndex===3;
+    resultDwell=createLearningDwell({minimumMs:retell?7600:LEARNING_PACE.sentence,onAdvance:nextItemOrLevel});
     const completedSentence=completedSentenceForRepair(repairForState(state),state.selectedAnswer);
     replayResult=()=>soundAllowed(options)&&completedSentence?cue.playReadback(completedSentence):undefined;
     resultDwell.waitFor(replayResult());
@@ -1751,8 +1796,7 @@ function createStarGalleryEngine(mount, options) {
     state.player.speed = clamp(state.player.speed, -maxSpeed * 0.42, maxSpeed);
     const turnPower = settings.turn * (0.28 + Math.min(1, Math.abs(state.player.speed) / Math.max(1, settings.maxSpeed)) * 0.92);
     state.player.yaw += steerInput * turnPower * dt * (state.player.speed >= 0 ? 1 : -1);
-    state.player.x += Math.sin(state.player.yaw) * state.player.speed * dt;
-    state.player.z += Math.cos(state.player.yaw) * state.player.speed * dt;
+    moveGroveRover(state.player,state.tokens,dt);
     gardenWorld?.resolvePosition(state.player);
     const clamped = clampPointToBounds(state.player, state.mapBounds, 3.4);
     const clampedX = clamped.x;
@@ -1772,6 +1816,10 @@ function createStarGalleryEngine(mount, options) {
     const roll = -visualSteer * 0.22 * speedNorm;
     const pitch = -Math.sign(visualPlayer.speed) * speedNorm * 0.035;
     state.vehicle.position.set(visualPlayer.x, 0.04 + bounce, visualPlayer.z);
+    if(state.roverShade){
+      state.roverShade.position.set(visualPlayer.x,.075,visualPlayer.z);
+      state.roverShade.rotation.z=visualPlayer.yaw;
+    }
     state.vehicle.rotation.set(pitch, groveVehicleYaw(visualPlayer.yaw), roll, "YXZ");
     for (const wheel of state.vehicle.userData.wheels || []) {
       wheel.rotation.x += visualPlayer.speed * dt * 2.2;
@@ -1886,7 +1934,9 @@ function createStarGalleryEngine(mount, options) {
     }
     // Cutting is always deliberate: Space/Enter/E, or the on-screen CUT button
     // (see tryCutNearestTree) — never a proximity accident.
-    state.nearTreeLabel = state.gateLocked ? "" : (nearestCuttableTree(state.player, state.tokens)?.label || "");
+    const inReach=state.gateLocked?null:nearestCuttableTree(state.player,state.tokens);
+    for(const token of state.tokens)token.reachRing.visible=token===inReach;
+    state.nearTreeLabel = inReach?.label || "";
   }
 
   function updateHazards(dt) {
@@ -2008,7 +2058,7 @@ function createStarGalleryEngine(mount, options) {
       renderer.domElement.dataset.frameX = state.frameGroup.position.x.toFixed(2);
       renderer.domElement.dataset.frameZ = state.frameGroup.position.z.toFixed(2);
     }
-    nodes.room.textContent = `${theme.name} ${state.stage + 1} of 10`;
+    nodes.room.textContent = `${theme.name} · ${CLEARINGS[state.stage]}`;
     nodes.prompt.textContent = currentPrompt();
     const picture = starGalleryPicture(repair);
     nodes.picture.hidden = !picture;
@@ -2033,16 +2083,39 @@ function createStarGalleryEngine(mount, options) {
     nodes.replay.setAttribute("aria-label", canReplay ? state.gateLocked?"Hear your repaired sentence":"Hear the sentence again" : "Sentence shown; sound is off");
     nodes.score.textContent = `${state.score} pts`;
     nodes.streak.textContent = `Streak x${Math.max(1, state.combo)}`;
-    nodes.progress.style.width = `${Math.round(state.progress * 100)}%`;
+    const localCount = Math.min(state.level.items.length, state.itemIndex + Number(state.gateLocked));
+    if (nodes.status.dataset.progress !== String(localCount)) {
+      nodes.status.dataset.progress = String(localCount);
+      [nodes.basket,nodes.apple,nodes.jug,nodes.flowers].forEach((node,i)=>{node.style.visibility = i < localCount ? "visible" : "hidden";});
+    }
+    nodes.progress.style.width = `${Math.round(localCount / state.level.items.length * 100)}%`;
     nodes.progress.style.background = "#3454C8";
     nodes.focus.style.width = `${Math.round((state.rush > 0 ? 1 : state.focus / 100) * 100)}%`;
     nodes.focus.style.background = state.rush > 0 ? theme.accent2 : "#ffffff";
-    nodes.status.textContent = state.nearTreeLabel ? `Cut ${state.nearTreeLabel}?` : `Fixed ${originRepairSlot+state.correct}/${total}`;
+    nodes.status.textContent = state.nearTreeLabel ? `Cut ${state.nearTreeLabel}?` : `${CLEARINGS[state.stage]} · ${localCount}/${state.level.items.length}`;
     nodes.cut.style.opacity = state.nearTreeLabel ? "1" : "0.55";
 
     nodes.feedback.style.opacity = resultDwell?.active ? "1" : state.feedback.life > 0 ? String(easeOut(state.feedback.life / state.feedback.maxLife)) : "0";
     nodes.feedbackMain.textContent = state.feedback.text;
     nodes.feedbackSub.textContent = state.feedback.sub;
+    const showingStory=state.level.story && state.gateLocked && resultDwell?.active;
+    const panel=nodes.storyStrip;
+    panel.hidden=!showingStory;
+    if(showingStory) {
+      const lines=state.level.items.map(item=>item.repairs[0]);
+      const step=state.itemIndex===3 ? Math.min(3,Math.max(0,Math.floor((7600-resultDwell.remainingMs)/1900))) : state.itemIndex;
+      if(panel.dataset.key!==lines[state.itemIndex].id){
+        panel.dataset.key=lines[state.itemIndex].id;
+        panel.replaceChildren(...lines.slice(0,state.itemIndex+1).map(line=>{
+          const img=document.createElement('img');
+          img.src=starGalleryPicture(line).src;img.alt=line.cue;
+          return img;
+        }));
+      }
+      Array.from(panel.children).forEach((img,i)=>{img.classList.toggle('sg-current',i===step);});
+      nodes.feedbackMain.textContent=lines[step].completedSentence;
+      nodes.feedbackSub.textContent=CLEARINGS[state.stage]+' · '+(step+1)+' of 4';
+    }
     nodes.feedbackMain.style.color = state.feedback.tone === "bad" ? "#ffabb6" : theme.accent2;
 
     if (state.countdown > 0) {
@@ -2480,6 +2553,7 @@ function createStarGalleryEngine(mount, options) {
 }
 
 export default function StarGalleryArcadeGame({
+  practiceReviewHost,
   kind,
   difficulty = "easy",
   sessionSeed = 0, journey = null,
@@ -2495,6 +2569,7 @@ export default function StarGalleryArcadeGame({
   groveAtlases = null,
   isSoundEnabled = true
 }) {
+  const [books,setBooks]=useState([]);
   const mountRef = useRef(null);
   const soundRef = useRef(isSoundEnabled);
   const engineRef=useRef(null);
@@ -2532,6 +2607,7 @@ export default function StarGalleryArcadeGame({
       progressScopeKey,
       debugGlobalName,
       groveAtlases,
+      onBooks:setBooks,
       getSound: () => soundRef.current,
       onScoreUpdate: score => handlersRef.current.onScoreUpdate?.(score),
       onProgressUpdate: (current, totalValue) => handlersRef.current.onProgressUpdate?.(current, totalValue),
@@ -2543,7 +2619,8 @@ export default function StarGalleryArcadeGame({
     engineRef.current=engine;return () => {if(engineRef.current===engine)engineRef.current=null;engine.destroy();};
   }, [kind, difficulty, sessionSeed, startLevel, debugGlobalName, journey,progressScopeKey,groveAtlases]);
 
-  return (
+  return <>
+    {practiceReviewHost && books.length>0 && createPortal(<GroveReader levels={books} names={CLEARINGS}/>,practiceReviewHost)}
     <div
       ref={mountRef}
       tabIndex={-1}
@@ -2555,5 +2632,5 @@ export default function StarGalleryArcadeGame({
         overflow: "hidden"
       }}
     />
-  );
+  </>;
 }

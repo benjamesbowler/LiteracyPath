@@ -1,3 +1,4 @@
+import { loadLearnGamesProgress } from '../../../../utils/learnGamesProgress.js';
 import { buildLine } from '../../../../utils/sentenceExpressLevels.js';
 import { SENTENCE_EXPRESS_CONTENT_VERSION } from '../../../../data/arcadeContentVersions.js';
 import { expressSessionKey, loadExpressSnapshot } from './sentenceExpressSession.js';
@@ -16,7 +17,10 @@ const assemblyOf = state => ({ coupled: Array.isArray(state.coupled) ? [...state
 // actual choice input, explicit Send and settled travel/readback observations.
 export function createSentenceExpressPracticeController({ difficulty, seed, journeyIndex = 0,
   startLevel = 0, scope = 'default', resumeEligible = false, now = () => Date.now() }) {
-  const line = buildLine(difficulty, seed), rounds = buildSentenceExpressRounds(line, difficulty, seed, journeyIndex);
+  const saved=loadLearnGamesProgress(scope).games['sentence-express']?.practiceSession?.[difficulty];
+  const stationChapter=saved?.seed===seed && saved?.journeyIndex===journeyIndex ?
+    (saved.stationChapter===journeyIndex ? journeyIndex : null) : seed && !resumeEligible ? journeyIndex : null;
+  const line = buildLine(difficulty, seed, stationChapter), rounds = buildSentenceExpressRounds(line, difficulty, seed, journeyIndex);
   const held = loadSentenceExpressPracticeSession(scope, difficulty, seed, journeyIndex, rounds);
   const start = clamp(Number(startLevel) || 0, 0, 9), oldKey = expressSessionKey(scope, difficulty);
   let old = !held && resumeEligible ? loadExpressSnapshot(oldKey, start) : null;
@@ -60,7 +64,7 @@ export function createSentenceExpressPracticeController({ difficulty, seed, jour
   };
   let pending = null, disposed = false;
   const current = () => rounds.find(round => round.roundId === view.currentRoundId);
-  const snapshot = () => createSentenceExpressPracticeSession({ ...view, evidence, supportReasons, savedAt: now() }, origin);
+  const snapshot = () => createSentenceExpressPracticeSession({ ...view, stationChapter, evidence, supportReasons, savedAt: now() }, origin);
   const runTotals = () => (view.stageAwards || []).reduce((total, row) => ({ ...total,
     score: total.score + row.score, starSum: total.starSum + row.stars,
     levelsDone: total.levelsDone + 1, words: total.words + row.words }), structuredClone(origin.legacyRunTotals));

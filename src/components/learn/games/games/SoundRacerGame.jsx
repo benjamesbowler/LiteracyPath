@@ -1,3 +1,7 @@
+import {createRacerBendArt} from './racerBendArt.js';
+import {readMotorMemento,saveMotorMemento} from '../../../../utils/arcadeMotorMementos.js';
+import {circuitSky} from './soundRacerLeague.js';
+import {racerBends,chooseRacerLine,checkRacerExit,racerLineOffset,cleanRacerGhost,RACER_COOL_DOWN} from '../../../../utils/soundRacerLines.js';
 import { warmArcadeScene } from '../shared/arcadeSceneWarmup.js';
 import { arcadePixelRatio } from '../shared/arcadeRenderBudget.js';
 import { useEffect, useRef, useState } from "react";
@@ -28,14 +32,17 @@ import { createArcadePremiumRenderPipeline } from "../shared/arcadePremiumRender
 
 import { createRacerKart } from "./soundRacerKartAsset.js";
 import { createRacerScenery, racerTerrainHeight } from "./soundRacerScenery.js";
-import { createRacerSurfaceTexture, racerSurfaceTextureReady } from "./soundRacerAuthoredWorld.js";
+import { createRacerSurfaceTexture, racerSurfaceTextureReady, racerContactShadows } from "./soundRacerAuthoredWorld.js";
 import { newSoundRacerPractice, recordRacerWordChoice } from "../../../../utils/soundRacerPractice.js";
 import { loadSoundRacerSession, saveSoundRacerSession, soundRacerSignature } from "../../../../utils/soundRacerSession.js";
 import {createSportsFrameTelemetry} from "../../../../utils/sportsArcadePerformance.js";
 import {createSportsRendererHost,createCanvasPremiumBridge,createRacerCanvasPresentation} from './sportsCanvasRenderer.js';
 import {RACER_SURFACE_METRES} from './racerCanvasWorldArt.js';
 import {disposeOwnedSportsPrimaryGroup,disposeOwnedSportsTexture,disposeOwnedSportsWordGates} from './sportsOwnedGltfResources.js';
-import { SOUND_RACER_CONTENT_VERSION } from "../../../../data/arcadeContentVersions.js";
+import { createRacerSigns } from "./soundRacerSigns.js";
+import "./SoundRacerSigns.css";
+import { armRacerIntent, ownsRacerGate, racerSignForWheel } from "../../../../utils/soundRacerIntent.js";
+import { SOUND_RACER_CONTENT_VERSION, SOUND_RACER_LEGACY_CONTENT_VERSION } from "../../../../data/arcadeContentVersions.js";
 import { sizeRacerWordLabel, racerWordLabelFrame } from "../../../../utils/soundRacerReadability.js";
 import {createMoonFogPrimaryOwner} from './moonFogAsset.js';
 
@@ -268,9 +275,16 @@ function startGame(THREE, mount, opts) {
   const ladder = soundRacerLadder(difficulty);
   const levelCount = LEVELS_PER_DIFFICULTY;
   const startLevelIdx = Math.max(0, Math.min(Number(opts.startLevel) || 0, levelCount - 1));
-  const sessionRaces=ladder.map((target,index)=>buildSoundRacerRace(target,{difficulty,seed:opts.sessionSeed?`${opts.sessionSeed}:${index}`:index}));
-  let restoredState=opts.resumedCheckpoint?loadSoundRacerSession(opts.progressScopeKey||"default",{
-    difficulty,index:startLevelIdx,sessionSeed:opts.sessionSeed||0,journeyIndex:opts.journey?.index||0,races:sessionRaces}):null;
+  const racesFor = version => ladder.map((target,index)=>buildSoundRacerRace(target,{version,difficulty,seed:opts.sessionSeed?`${opts.sessionSeed}:${index}`:index}));
+  const restore = races => loadSoundRacerSession(opts.progressScopeKey||"default",{
+    difficulty,index:startLevelIdx,sessionSeed:opts.sessionSeed||0,journeyIndex:opts.journey?.index||0,races});
+  let sessionRaces = racesFor(SOUND_RACER_CONTENT_VERSION);
+  let restoredState = opts.resumedCheckpoint ? restore(sessionRaces) : null;
+  if (opts.resumedCheckpoint && !restoredState) {
+    const legacy = racesFor(SOUND_RACER_LEGACY_CONTENT_VERSION);
+    restoredState = restore(legacy);
+    if (restoredState) sessionRaces = legacy;
+  }
   let restoredSession=false;
   const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)") || null;
   let reduceMotion = motionQuery?.matches ?? prefersReducedMotion();
@@ -441,15 +455,19 @@ function startGame(THREE, mount, opts) {
     const targetPanel = hud.querySelector('[data-sr-panel="target"]');
     const statusPanel = hud.querySelector('[data-sr-panel="status"]');
     const compact = width() < 640 || height() < 420;
+    const short = height() <= 420 && width() >= 520;
+    hud.dataset.short = String(short);
     if (targetPanel) {
       // The broad held-steering regions start below shared chrome. Teaching
       // replay is above them so a Hear press cannot become a lane response.
       targetPanel.style.zIndex = "3";
-      targetPanel.style.top = "88px";
-      targetPanel.style.left = compact ? "10px" : "16px";
-      targetPanel.style.right = compact ? "10px" : "";
-      targetPanel.style.gap = compact ? "9px" : "12px";
-      targetPanel.style.padding = compact ? "7px 12px 7px 7px" : "8px 14px 8px 8px";
+      targetPanel.style.top = short ? "6px" : "88px";
+      targetPanel.style.left = short ? "124px" : compact ? "10px" : "16px";
+      targetPanel.style.right = short ? "198px" : compact ? "10px" : "";
+      el("map").style.display = short ? "none" : "";
+      el("mission").style.fontSize = short ? ".68rem" : ".72rem";
+      targetPanel.style.gap = short ? "4px" : compact ? "9px" : "12px";
+      targetPanel.style.padding = short ? "2px 9px 2px 2px" : compact ? "7px 12px 7px 7px" : "8px 14px 8px 8px";
     }
     if (statusPanel) {
       statusPanel.style.zIndex = "3";
@@ -462,7 +480,13 @@ function startGame(THREE, mount, opts) {
       statusPanel.style.textAlign = compact ? "center" : "right";
       for(const key of ["timer","shield","speed"]) el(key).style.display=compact?"none":"";
       el("checkpoint").style.fontSize=compact?".6rem":".72rem";
-      el("banner").style.bottom=compact?"94px":"20px";
+      // Keep feedback on the dashboard. No text across approaching gates.
+      Object.assign(el("banner").style, {
+        bottom: compact ? "16px" : "20px",
+        zIndex: "4", fontSize:compact ? ".9rem" : "",
+        left:compact ? "96px" : "100px", right:compact ? "96px" : "100px",
+        minHeight:compact ? "54px" : "", alignContent:"center"
+      });
     }
   }
   layoutHud();
@@ -481,6 +505,14 @@ function startGame(THREE, mount, opts) {
 
 
   let gateObjects = [];
+  let sky=null;
+  let bends=[],bendArt=null,line=null,lastExit=null,mergeUntil=0;
+  let ghost=null,ghostKey="",ghostOn=false,ghostSamples=[];
+  function steerBend(direction) {
+    if (!running || visibleSigns.length || intent || playerZ>=track.raceLength) return;
+    mergeUntil=0;
+    line=chooseRacerLine(bends,playerZ,direction,obstaclesHit);
+  }
   let burstParticles = [];
   let pulseObjects = [];
   let roadTexture = null;
@@ -518,7 +550,13 @@ function startGame(THREE, mount, opts) {
   let loadGeneration = 0;
   let warmupReceipt = null;
   let pendingOpeningCue = false;
-  let hasLaneIntent = false;
+  let intent = null, visibleSigns = [], readingPace = false;
+  const signs = createRacerSigns(hud, chooseSign);
+  function clearSigns() {
+    intent = null;
+    visibleSigns = [];
+    signs.clear();
+  }
   let targetDelivery = "pending";
   let targetReceipt = null;
   let targetVoice = null;
@@ -550,6 +588,7 @@ function startGame(THREE, mount, opts) {
     const model=racerKart.releasePrimary();
     racerScenery.dispose();
     const scenery=structuredClone(racerScenery.root.userData.primaryRelease);
+    sky=null;
     const groups=[trackGroup,railGroup,sceneryGroup,burstGroup,ship].map(root=>disposeOwnedSportsPrimaryGroup(root));
     if(ship?.userData.engines)ship.userData.engines.length=0;
     burstParticles=[];pulseObjects=[];roadTexture=null;
@@ -566,24 +605,25 @@ function startGame(THREE, mount, opts) {
     // blend group over its independently rendered, already coloured artwork.
     el('color-grade').style.mixBlendMode='normal';
     detachSwipeSteer=attachSwipeSteer(renderer.domElement,{threshold:40,onSteer:dir=>moveLane(dir)});
-    canvasPresentation=createRacerCanvasPresentation({world,renderer,camera,sceneData:racerScenery.canvasScene(),track});
+    canvasPresentation=createRacerCanvasPresentation({world,renderer,camera,sceneData:racerScenery.canvasScene(),track,isSuspended:()=>paused||document.hidden});
     graphicsNotice.hidden=false;graphicsNotice.textContent='Getting your kart ready…';
     canvasReady=canvasPresentation.ready.then(ready=>{
       if(generation!==loadGeneration)return false;
-      physicsClock.reset();previousKart=kart;visualKart=kart;last=performance.now();pausedFrameRendered=false;
+      physicsClock.reset();previousKart=kart;visualKart=kart;last=performance.now();
+      if(!paused)pausedFrameRendered=false;
       if(ready){releasePrimaryOwners();graphicsLoading=false;graphicsNotice.hidden=true;graphicsNotice.textContent='';}
       else{graphicsNotice.textContent='Your kart is not ready yet. ';const retry=document.createElement('button');retry.type='button';retry.textContent='Try again';retry.style.cssText='min-width:56px;min-height:56px;margin-top:8px;background:#f3f5ff;color:#18263e;border:2px solid #3454c8;border-radius:12px;touch-action:manipulation';retry.onclick=()=>{canvasPresentation.dispose();canvasPresentation=null;canvasReady=null;switchToCanvas(reason);};graphicsNotice.appendChild(retry);}return ready;
     });return canvasReady;
   }
   function renderPresentation(dt){
     if(presentationHost.mode!=='canvas')return premiumRender.render(dt);
-    if(canvasPresentation&&kart)canvasPresentation.draw({kart:visualKart || kart,pose:racerKart.presentationPose(),dt,gates:gateObjects});return 'canvas';
+    if(canvasPresentation&&kart)canvasPresentation.draw({kart:visualKart || kart,pose:racerKart.presentationPose(),dt,gates:gateObjects.concat(bendArt?.objects||[])});return 'canvas';
   }
   const textureCanvasCache = new Map();
   // Bests are per-student (scoped by the signed-in session), not per-device:
   // two siblings on one iPad must not share ghost times.
   const bestScope = opts.progressScopeKey || "default";
-  const bestRaceKey = `${difficulty}:three-lap-v1`;
+  const bestRaceKey = `${difficulty}:${sessionRaces[0].version}`;
   const legacyBestKey = index => `lp:sound-racer-best:${bestScope}:${bestRaceKey}:${index}`;
 
   function material(color, opts = {}) {
@@ -673,97 +713,30 @@ function startGame(THREE, mount, opts) {
     });
   }
 
-  function labelTexture(text, accent, isWrong) {
-    const canvas = document.createElement("canvas");
-    canvas.width = 512;
-    canvas.height = 256;
-    const ctx = canvas.getContext("2d");
-    const cutPanel = (x, y, w, h, cut) => {
-      ctx.beginPath();
-      ctx.moveTo(x + cut, y);
-      ctx.lineTo(x + w - cut, y);
-      ctx.lineTo(x + w, y + cut);
-      ctx.lineTo(x + w - cut, y + h);
-      ctx.lineTo(x + cut, y + h);
-      ctx.lineTo(x, y + h - cut);
-      ctx.lineTo(x, y + cut);
-      ctx.closePath();
-    };
-    const accentHex = "#" + accent.toString(16).padStart(6, "0");
-    const bg = ctx.createLinearGradient(42, 56, 470, 196);
-    bg.addColorStop(0, isWrong ? "rgba(24,18,20,.94)" : "rgba(5,16,32,.96)");
-    bg.addColorStop(0.58, isWrong ? "rgba(50,32,36,.88)" : "rgba(16,38,70,.92)");
-    bg.addColorStop(1, isWrong ? "rgba(14,12,16,.9)" : "rgba(3,10,22,.94)");
-    ctx.fillStyle = "rgba(0,0,0,.34)";
-    ctx.beginPath();
-    cutPanel(50, 78, 428, 118, 20);
-    ctx.fill();
-    ctx.fillStyle = bg;
-    cutPanel(42, 66, 428, 118, 20);
-    ctx.fill();
-    ctx.strokeStyle = accentHex;
-    ctx.lineWidth = 10;
-    ctx.stroke();
-    ctx.globalAlpha = isWrong ? 0.16 : 0.24;
-    ctx.fillStyle = accentHex;
-    for (let x = 72; x < 448; x += 34) ctx.fillRect(x, 76, 16, 96);
-    ctx.globalAlpha = 1;
-    ctx.font = "900 112px Fredoka, Arial, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.lineWidth = 15;
-    ctx.strokeStyle = "rgba(0,0,0,.86)";
-    ctx.strokeText(String(text || "").toLowerCase(), 256, 128);
-    ctx.fillStyle = "#ffffff";
-    ctx.fillText(String(text || "").toLowerCase(), 256, 128);
-    ctx.fillStyle = "rgba(255,255,255,.6)";
-    ctx.fillRect(76, 82, 126, 4);
-    const tex = new THREE.CanvasTexture(canvas);
-    tex.needsUpdate = true;
-    setTextureSrgb(THREE, tex);
-    return tex;
-  }
-
-  function makeWordGate(gate) {
+  function makeWordGate() {
     const group = new THREE.Group();
-    // Correct and wrong gates look identical until passed through: the lesson
-    // is reading the word on the gate, not spotting which ring glows.
-    const accent = 0xccd5f4;
-    const torus = new THREE.Mesh(
-      new THREE.TorusGeometry(0.92, 0.075, 8, 24),
-      basic(accent, {
-        transparent: true,
-        opacity: 0.9,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-      })
-    );
-    torus.rotation.y = 0;
-    group.add(torus);
-
-    const core = new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.42, 0),
-      material(accent, {
-        metalness: 0.15,
-        roughness: 0.36,
-        emissive: accent,
-        emissiveIntensity: 0.45
-      })
-    );
-    core.position.y = -0.02;
-    core.castShadow = true;
-    group.add(core);
-
-    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: labelTexture(gate.word, accent, false),
-      transparent: true,
-      depthTest: false,
-      depthWrite: false
-    }));
-    sprite.renderOrder = 10;
+    // Both alternatives share an identical wooden portal. The clickable
+    // lettering follows the projected sign anchor on WebGL and Canvas.
+    const timber = material(0x8a4926,{roughness:.78});
+    const paint = basic(0xffe8a6);
+    for (const side of [-1,1]) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(.19,2.38,.22),timber);
+      post.position.set(side*1.46,.14,0);
+      const band = new THREE.Mesh(new THREE.BoxGeometry(.22,.34,.25),paint);
+      band.position.set(side*1.46,-.24,0);
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(.23,.3,4),basic(0xf39546));
+      cap.position.set(side*1.46,1.45,0);
+      group.add(post,band,cap);
+    }
+    const crossbar = new THREE.Mesh(new THREE.BoxGeometry(3.14,.23,.26),timber);
+    crossbar.position.y=1.15;
+    group.add(crossbar);
+    // Projection only. Native buttons avoid a separate half-megabyte
+    // canvas allocation for every approach in all three laps.
+    const sprite = new THREE.Sprite();
     sizeRacerWordLabel(sprite, 1);
     group.add(sprite);
-    group.userData.spin = 1.15;
+    sprite.visible = false;
     group.userData.sprite = sprite;
     return setModelShadows(group, true, false);
   }
@@ -800,10 +773,21 @@ function startGame(THREE, mount, opts) {
     return setModelShadows(group, true, true);
   }
 
+  function makeBoostRibbon() {
+    const group = new THREE.Group();
+    for (const z of [-.61,.06,.73]) for (const side of [-1,1]) {
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(1.18,.052,.28),basic(0xffd54a));
+      strip.position.set(side*.49,0,z);
+      strip.rotation.y = -side*.46;
+      group.add(strip);
+    }
+    return group;
+  }
+
   function makeGateObject(gate) {
     const mesh = gate.kind === "obstacle"
       ? makeHazard(worldObstacles(world))
-      : makeWordGate(gate);
+      : gate.kind === "boost" ? makeBoostRibbon() : makeWordGate();
     mesh.position.set(LANES[gate.lane], 0.98, -100);
     mesh.visible = false;
     gateGroup.add(mesh);
@@ -826,6 +810,16 @@ function startGame(THREE, mount, opts) {
   function makeShip() {
     racerKart = createRacerKart({ world });
     const group = racerKart.root;
+    const contact=racerContactShadows(5);
+    const shade=(x,z,w,d)=>{
+      const matrix=new THREE.Matrix4().makeScale(w,1,d);
+      matrix.setPosition(x,.065,z);
+      contact.setMatrixAt(contact.count++,matrix);
+    };
+    shade(0,0,3.25,4.2);
+    for(const x of [-.97,.97])for(const z of [-.96,.96])shade(x,z,.7,.95);
+    contact.instanceMatrix.needsUpdate=true;
+    group.add(contact);
     const engines = [makeBoostCone(-0.56, 0.34, 1.43, 0.08, 0.38), makeBoostCone(0.56, 0.34, 1.43, 0.08, 0.38)];
     engines.forEach(engine => group.add(engine));
     group.userData.engines = engines;
@@ -833,7 +827,7 @@ function startGame(THREE, mount, opts) {
     current.ready.then(ready => {
       if (!ready || racerKart !== current) return;
       if(presentationHost.mode!=='canvas')premiumRender.prepareObject(group);
-      pausedFrameRendered = false;
+      if(!paused)pausedFrameRendered = false;
     });
     return group;
   }
@@ -955,12 +949,16 @@ function startGame(THREE, mount, opts) {
         map: groundTexture
       })
     );
+    sky=circuitSky(sceneryGroup,scene,world,keyLight,fillLight);
+    const turf=world==='dino'?'.56,.28,.084':world==='moonwood'?'.058,.112,.245':'.219,.45,.112';
     ground.material.onBeforeCompile=shader=>{
       shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
         float lawnLight=dot(diffuseColor.rgb,vec3(.299,.587,.114));
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(lawnLight),.28)*.84+vec3(.09,.065,.025);`);
+        vec3 lawn=mix(diffuseColor.rgb,vec3(lawnLight),.22)*.84+vec3(.09,.065,.025);
+        diffuseColor.rgb=mix(lawn,vec3(${turf}),.78);`);
     };
-    ground.material.customProgramCacheKey=()=>"sound-racer-sunlit-lawn-v1";
+    ground.material.customProgramCacheKey=()=>"sound-racer-lawn-"+world;
+    ground.receiveShadow=true;
     ground.rotation.x = -Math.PI / 2;
     ground.position.set(40, -0.22, -60);
     sceneryGroup.add(ground);
@@ -1005,7 +1003,12 @@ function startGame(THREE, mount, opts) {
     const finish=new THREE.Group();
     const flagTexture=canvasTexture(512,96,(ctx,w,h)=>{
       ctx.fillStyle="#f6edc8";ctx.fillRect(0,0,w,h);
-      ctx.fillStyle="#182d3d";ctx.font="900 48px sans-serif";ctx.textAlign="center";ctx.fillText("START / FINISH",w/2,66);
+      ctx.fillStyle="#182d3d";
+      for(let row=0;row<6;row++)for(let col=0;col<4;col++)if((row+col)%2){
+        ctx.fillRect(col*16,row*16,16,16);
+        ctx.fillRect(w-(col+1)*16,row*16,16,16);
+      }
+      ctx.font="900 43px sans-serif";ctx.textAlign="center";ctx.fillText("START / FINISH",w/2,66);
     });
     const finishSign=new THREE.Mesh(new THREE.PlaneGeometry(TRACK_WIDTH,1.1),basic(0xffffff,{map:flagTexture,side:THREE.DoubleSide}));
     finishSign.position.y=4.4;finish.add(finishSign);
@@ -1057,7 +1060,7 @@ function startGame(THREE, mount, opts) {
     currentScenery.ready.then(ready => {
       if (!ready || racerScenery !== currentScenery) return;
       if(presentationHost.mode!=='canvas')premiumRender.prepareObject(currentScenery.root);
-      pausedFrameRendered = false;
+      if(!paused)pausedFrameRendered = false;
     });
     ship = makeShip();
     scene.add(ship);
@@ -1112,10 +1115,10 @@ function startGame(THREE, mount, opts) {
   function saveCurrentRace() {
     if(!track||!kart||assetsLoading||completionSent)return;
     const receipt=saveSoundRacerSession(bestScope,difficulty,{
-      version:SOUND_RACER_CONTENT_VERSION,checkpointSemantics:"active-track-index",
+      version:track.version,checkpointSemantics:"active-track-index",
       sessionSeed:opts.sessionSeed||0,journeyIndex:opts.journey?.index||0,difficulty,index:levelIdx,signature:soundRacerSignature(track),
       kart:{...kart,aimLateral:kart.aimLateral??kart.lateral,bank:kart.bank||0},timeMs,score,levelStartScore,
-      shield,wordsCorrect,wordsWrong,missedCorrect,obstaclesHit,caughtCorrectWords:[...caughtCorrectWords],
+      readingPace,shield,wordsCorrect,wordsWrong,missedCorrect,obstaclesHit,caughtCorrectWords:[...caughtCorrectWords],
       supportReasons:[...supportReasons],evidence,levelResults:Array.from(levelResults,result=>result||null),
       gates:gateObjects.filter((gate,index)=>index<track.gates.length||!gate.resolved).map(gate=>({
         kind:gate.kind,word:gate.word,correct:gate.correct,lane:gate.lane,z:gate.z,resolved:gate.resolved,
@@ -1140,7 +1143,9 @@ function startGame(THREE, mount, opts) {
     saved.levelResults.forEach((result,index)=>{levelResults[index]=result;});
     saved.caughtCorrectWords.forEach(word=>caughtCorrectWords.add(word));
     saved.supportReasons.forEach(reason=>supportReasons.add(reason));supportReasons.add("resumed-target-cue");
-    hasLaneIntent=false;lastSavedTime=timeMs;opts.onScoreUpdate?.(score);
+    readingPace=saved.readingPace===true;
+    paceControl.setAttribute("aria-pressed",String(readingPace));
+    clearSigns();lastSavedTime=timeMs;opts.onScoreUpdate?.(score);
     const pose=chasePose(kart);camera.position.set(pose.x,pose.y,pose.z);camera.lookAt(pose.lookX,pose.lookY,pose.lookZ);
   }
 
@@ -1152,7 +1157,7 @@ function startGame(THREE, mount, opts) {
     physicsClock.reset();previousKart=kart;visualKart=kart;
     assetsLoading = true;
     const generation = ++loadGeneration;
-    hasLaneIntent = false;
+    clearSigns();
     targetDelivery = "pending";
     targetReceipt = null;
     targetVoice?.abort();
@@ -1163,6 +1168,15 @@ function startGame(THREE, mount, opts) {
     track = sessionRaces[levelIdx];
     resetSceneForMap();
     gateObjects = track.gates.map(makeGateObject);
+    bendArt?.dispose();
+    bends=racerBends(track);
+    bendArt=createRacerBendArt(THREE,scene,track,bends);
+    line=lastExit=null;
+    mergeUntil=0;
+    ghostKey=[difficulty,levelIdx,track.raceLength.toFixed(1)].join('-');
+    ghost=cleanRacerGhost(readMotorMemento(bestScope,'sound-racer',ghostKey),track.raceLength);
+    ghostSamples=[];
+    ghostControl.hidden=!ghost;
     playerZ = 0;
     kart = createKart(track.path);
     previousKart = visualKart = kart;
@@ -1211,7 +1225,9 @@ function startGame(THREE, mount, opts) {
         warmupReceipt = { status: 'pending' };
         warmupReceipt = await warmArcadeScene({ renderer, scene, camera,
           isCurrent: () => !disposed && generation === loadGeneration && presentationHost.mode !== 'canvas',
-          renderFrame: () => renderPresentation(0) });
+          // Compilation may finish behind Pause. Only the ordinary loop
+          // may present a delayed first frame on resize or resume.
+          renderFrame: () => { if(!paused && !document.hidden)renderPresentation(0); } });
         if (disposed || generation !== loadGeneration) return;
         if (['failed', 'timeout', 'partial'].includes(warmupReceipt.status)) await switchToCanvas('scene-warmup-failed');
       }
@@ -1222,8 +1238,13 @@ function startGame(THREE, mount, opts) {
       savedRunning = true;
       running = !paused;
       if(!sessionStarted){sessionStarted=true;opts.onSessionStart?.();}
-      pausedFrameRendered = false;
-      showBanner(`Track ${levelIdx + 1} — steer to choose a word`);
+      if(!paused)pausedFrameRendered = false;
+      if (hud.dataset.short !== "true") showBanner(`Track ${levelIdx + 1} — tap a sign or steer to choose`);
+      else {
+        bannerT = 0;
+        el("banner").textContent = "";
+        el("banner").style.opacity = "0";
+      }
       saveCurrentRace();
     });
 
@@ -1256,6 +1277,7 @@ function startGame(THREE, mount, opts) {
   function showOverlay(html, accessibleName) {
     const overlay = el("overlay");
     overlayActive = true;
+    clearSigns();
     pausedFrameRendered = false;
     overlay.innerHTML = html;
     overlay.style.display = "grid";
@@ -1334,14 +1356,22 @@ function startGame(THREE, mount, opts) {
   function queueCatchUp(word, tries = 0) {
     if (!track || !word) return;
     const lastPending = Math.max(playerZ, ...gateObjects.filter(gate => !gate.resolved).map(gate => gate.z));
-    const z = Math.max(lastPending + 18, playerZ + 28);
-    // Always a random lane: placing repeat words in the player's current lane
-    // after two misses made the game catch the word by itself.
-    const lane = Math.floor(Math.random() * LANES.length);
-    const gate = { kind: "word", word, correct: true, lane, z, catchup: true, tries };
-    preloadWordAudio(word, { enabled: opts.getSound ? opts.getSound() : opts.isSoundEnabled !== false });
-    // Catch-up gates wrap onto the same circuit; the road length never changes.
-    gateObjects.push(makeGateObject(gate));
+    const original = track.gates.find(gate=>gate.word===word && gate.correct);
+    if (!original) return;
+    const paired = track.version===SOUND_RACER_CONTENT_VERSION;
+    const loop = track.totalLength;
+    const earliest = Math.max(lastPending + 34,playerZ + 34);
+    const z = Math.min(...track.gates.filter(gate=>gate.correct).map(gate=>{
+      const offset = gate.z % loop;
+      return offset + loop * Math.ceil((earliest - offset)/loop);
+    }));
+    // Replay the pair on another clear approach with two new carriers.
+    for (const source of track.gates.filter(gate=>gate.z===original.z)) {
+      const gate = {...source, z, catchup:true, tries};
+      if (!paired) gate.lane = (original.lane + tries) % 3;
+      preloadWordAudio(gate.word, {enabled:opts.getSound?.()!==false});
+      gateObjects.push(makeGateObject(gate));
+    }
   }
 
   function hurtShip(kind) {
@@ -1356,18 +1386,24 @@ function startGame(THREE, mount, opts) {
     }
   }
 
-  function resolveGate(obj) {
+  function resolveGate(obj, wrongAt) {
+    const choice = ownsRacerGate(intent,obj) ? intent : null;
+    const hasLaneIntent = Boolean(choice);
+    if (choice) intent = null;
     obj.resolved = true;
     const hit = Math.abs(lateralOffset - LANES[obj.lane]) <= 1.18;
     const point = sampleCircuitPath(track?.path, obj.z);
     const impact = offsetCircuitPoint(point, LANES[obj.lane]);
     const response = classifyRacerContact({ hit, correct: obj.correct, kind: obj.kind, hasLaneIntent });
-    if(response==="correct"||response==="wrong")evidence=recordRacerWordChoice(evidence,obj,{
-      hasLaneIntent,levelIndex:levelIdx,target:track.target,targetDelivery,targetReceipt,supportReasons:[...supportReasons],motorAssist:true,
-      soundEnabled:opts.getSound?.()!==false,
+    if(response==="correct"||response==="wrong")evidence=recordRacerWordChoice(evidence,{...obj,audioDelivery:choice.gateDelivery},{
+      ...choice,hasLaneIntent,levelIndex:levelIdx,target:track.target,motorAssist:true,
+      supportReasons:[...choice.supportReasons,...(obj.catchup ? ["repeated-approach"] : [])],
       graphicsRecovery:presentationHost.mode==="canvas"?"authored-driving-art":ship.userData.assetRecovery?"gzip-recovery":"primary",
     });
-    if (response === "correct") {
+    if (obj.kind==="boost" && hit) {
+      boostT = 1.2;
+      sfx(playWhoosh);
+    } else if (response === "correct") {
       if (!caughtCorrectWords.has(obj.word)) {
         caughtCorrectWords.add(obj.word);
         wordsCorrect += 1;
@@ -1388,21 +1424,19 @@ function startGame(THREE, mount, opts) {
       addBurst(impact.x, impact.y + 0.9, impact.z, 0xff7a66, 14);
     } else if (response === "wrong") {
       wordsWrong += 1;
-      hurtShip("wrong");
+      sfx(playSoftBuzz);
       // Name the word's real onset so a wrong catch teaches something.
       const onset = onsetGrapheme(obj.word);
-      if (onset) showBanner(`${obj.word} starts with ${String(onset).toUpperCase()}`);
+      if (onset) showBanner(`${obj.word} starts with ${String(onset).toUpperCase()} · Find ${String(track.target).toUpperCase()}`);
       addBurst(impact.x, impact.y + 1.1, impact.z, 0xff7a66, 12);
     } else if (response === "missed") {
-      missedCorrect += 1;
+      if (obj.z!==wrongAt) missedCorrect += 1;
       queueCatchUp(obj.word, (obj.tries || 0) + 1);
       sfx(playWhoosh);
     }
 
-    if (obj.mesh.userData.sprite) obj.mesh.userData.sprite.material.opacity = 0;
     obj.mesh.visible = false;
     updateHud();
-    saveCurrentRace();
   }
 
   function levelResult() {
@@ -1419,6 +1453,9 @@ function startGame(THREE, mount, opts) {
   function completeLevel() {
     celebrationT = 1.2;
     running = false;
+    if (!obstaclesHit && !kart.recoveries && cleanRacerGhost(ghostSamples,track.raceLength)) {
+      saveMotorMemento(bestScope,'sound-racer',ghostKey,ghostSamples);
+    }
     const result = levelResult();
     levelResults[levelIdx] = result;
     const best = getBest(levelIdx);
@@ -1448,6 +1485,7 @@ function startGame(THREE, mount, opts) {
       '<div style="display:grid;gap:14px;justify-items:center;padding:24px">' +
         '<div aria-hidden="true" style="width:68px;height:68px;display:grid;place-items:center;border-radius:50%;background:#CCD5F4;color:#071033;font-size:2.6rem;font-weight:950">✓</div>' +
         `<div style="font-size:2rem;font-weight:900">Track cleared</div>` +
+        '<div style="font-size:1.3rem;font-weight:800">' + [...caughtCorrectWords].slice(-3).join(" · ") + '</div>' +
         (isNewBest ? '<div style="font-size:1rem;font-weight:900;color:#071033;background:#ffd34e;padding:6px 18px">New best split</div>' : "") +
         `<div style="font-size:1.08rem;line-height:1.9;text-align:left;min-width:230px">Time <b>${formatTime(result.timeMs)}</b><br>Words <b>${result.correct} / ${track.needed}</b><br>Sound accuracy <b>${result.accuracy}%</b><br>Stars <b>${"★".repeat(result.stars)}${"✩".repeat(3 - result.stars)}</b></div>` +
         '<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">' +
@@ -1503,10 +1541,20 @@ function startGame(THREE, mount, opts) {
     );
   }
 
-  function moveLane(dir) {
+  function chooseSign(gate) {
+    if (!running || document.hidden || paused || overlayActive || assetsLoading || graphicsLoading) return;
+    const selection = armRacerIntent(visibleSigns,gate,{
+      targetDelivery, targetReceipt, supportReasons, soundEnabled:opts.getSound?.()!==false
+    });
+    if (!selection) return;
+    frameTelemetry.markInput();
+    intent = selection;
+  }
+  function moveLane(dir, select = true) {
     if (paused || overlayActive || assetsLoading||graphicsLoading) return;
     frameTelemetry.markInput();
-    hasLaneIntent = true;
+    if (select) steerBend(dir);
+    if (select) chooseSign(racerSignForWheel(visibleSigns,dir,lateralOffset));
     steeringPulse = dir;
     steeringPulseT = 0.24;
   }
@@ -1519,7 +1567,8 @@ function startGame(THREE, mount, opts) {
       event.preventDefault();
       if (paused || overlayActive || assetsLoading||graphicsLoading) return;
       frameTelemetry.markInput();
-      hasLaneIntent = true;
+      steerBend(direction);
+      chooseSign(racerSignForWheel(visibleSigns,direction,lateralOffset));
       pressedAt = performance.now();
       control.setPointerCapture?.(event.pointerId);
       heldSteering.set(`pointer-${event.pointerId}`, direction);
@@ -1527,7 +1576,8 @@ function startGame(THREE, mount, opts) {
     };
     const up = event => {
       frameTelemetry.markInput();
-      if (event.type === "pointerup" && heldSteering.has(`pointer-${event.pointerId}`) && performance.now() - pressedAt < 180) moveLane(direction);
+      if (event.type === "pointerup" && heldSteering.has(`pointer-${event.pointerId}`) && performance.now() - pressedAt < 180) moveLane(direction,false);
+      if (event.type !== "pointerup" && heldSteering.has("pointer-"+event.pointerId)) intent = null;
       heldSteering.delete(`pointer-${event.pointerId}`);
       control.dataset.pressed = "false";
     };
@@ -1582,6 +1632,32 @@ function startGame(THREE, mount, opts) {
   brakeControl.dataset.sr = "brake-control";
   brakeControl.style.cssText = "position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(96px,calc(env(safe-area-inset-bottom) + 80px));width:68px;min-height:56px;border:2px solid #CCD5F4;border-radius:16px;background:#18263Eed;color:#fff;font:700 .86rem var(--kid-font-display,Fredoka,sans-serif);pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer";
   hud.appendChild(brakeControl);
+  const paceControl = document.createElement("button");
+  paceControl.type = "button";
+  paceControl.textContent = "Wait for me";
+  paceControl.dataset.sr = "reading-pace";
+  paceControl.setAttribute("aria-pressed","false");
+  paceControl.onclick = () => {
+    if (paused || overlayActive || assetsLoading || graphicsLoading) return;
+    readingPace = !readingPace;
+    paceControl.setAttribute("aria-pressed",String(readingPace));
+    showBanner(readingPace ? "Tap a sign or steer to go" : "Keep racing!");
+  };
+  hud.appendChild(paceControl);
+  const ghostControl=document.createElement("button");
+  ghostControl.type="button";
+  ghostControl.dataset.sr="ghost";
+  ghostControl.setAttribute("aria-pressed","false");
+  ghostControl.textContent="Ghost";
+  ghostControl.hidden=true;
+  ghostControl.onclick=()=>{
+    ghostOn=!ghostOn;
+    ghostControl.setAttribute("aria-pressed",String(ghostOn));
+  };
+  const lineHint=document.createElement("div");
+  lineHint.dataset.sr="line";
+  lineHint.hidden=true;
+  hud.append(ghostControl,lineHint);
   const pressBrake = event => {
     if (paused || overlayActive || assetsLoading||graphicsLoading) return;
     frameTelemetry.markInput();
@@ -1594,9 +1670,14 @@ function startGame(THREE, mount, opts) {
   for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) brakeControl.addEventListener(type, releaseBrake);
   const onKey = event => {
     if (paused || overlayActive || assetsLoading||graphicsLoading) return;
+    if(event.repeat && ["Enter"," "].includes(event.key) && event.target?.matches?.("[data-sr-steer-control]")) {
+      event.preventDefault();
+      return;
+    }
     const steeringControlOwnsFocus = event.target?.matches?.('[data-sr="left-control"],[data-sr="right-control"],[data-sr="brake-control"]')
       || (event.target?.matches?.('[data-sr="hear-target"]') && Boolean(laneDirectionForKey(event.key)));
     if (isInteractiveKeyTarget(event.target, event.key) && !steeringControlOwnsFocus) return;
+    if (event.code === "Space" && event.target?.matches?.("[data-sr-steer-control]")) return;
     if (event.code === "Space" || event.key === "ArrowDown") { event.preventDefault();frameTelemetry.markInput();brakeHolds.add(`key-${event.code}`); return; }
     const direction = laneDirectionForKey(event.key);
     if (!direction) return;
@@ -1606,6 +1687,7 @@ function startGame(THREE, mount, opts) {
   };
   const keyUp = event => {if(heldSteering.has(`key-${event.code}`)||brakeHolds.has(`key-${event.code}`))frameTelemetry.markInput();heldSteering.delete(`key-${event.code}`); brakeHolds.delete(`key-${event.code}`); };
   const clearControls = () => {
+    clearSigns();
     heldSteering.clear(); brakeHolds.clear(); steeringPulseT = 0; gateVoice?.abort();
     if(targetDelivery==="pending")pendingOpeningCue=true;
     targetVoice?.abort();
@@ -1618,6 +1700,8 @@ function startGame(THREE, mount, opts) {
   window.addEventListener("keydown", onKey);
   window.addEventListener("keyup", keyUp);
   window.addEventListener("blur", clearControls);
+  document.addEventListener("visibilitychange", clearControls);
+  opts.registerCleanup?.(()=>document.removeEventListener("visibilitychange",clearControls));
   opts.registerCleanup?.(() => {
     window.removeEventListener("keydown", onKey);
     window.removeEventListener("keyup", keyUp);
@@ -1661,6 +1745,9 @@ function startGame(THREE, mount, opts) {
 
   function updateGates(dt) {
     if (!track) return;
+    let resolved = false;
+    const wrongAt = intent && !intent.gate.correct && Math.abs(lateralOffset-LANES[intent.lane])<=1.18
+      ? intent.distance : null;
     for (const obj of gateObjects) {
       if (obj.resolved) continue;
       const distance = obj.z - playerZ;
@@ -1675,23 +1762,24 @@ function startGame(THREE, mount, opts) {
         const offset = offsetCircuitPoint(point, LANES[obj.lane]);
         const t = Math.max(0, 1 - distance / VIEW_DISTANCE);
         obj.mesh.visible = true;
-        obj.mesh.position.set(offset.x, offset.y + 0.78 + t * 0.34, offset.z);
-        const scale = 0.55 + t * 0.72;
+        const rise = obj.kind === "boost" ? .11 : obj.word ? 1.02 : .78 + t*.34;
+        obj.mesh.position.set(offset.x, offset.y + rise, offset.z);
+        const scale = obj.word ? 1 : 0.55 + t * 0.72;
         obj.mesh.scale.setScalar(scale);
         if (obj.mesh.userData.sprite) sizeRacerWordLabel(obj.mesh.userData.sprite, scale);
         obj.mesh.rotation.y = -point.heading;
         if (obj.kind === "obstacle") obj.mesh.rotation.x += dt * 0.8;
       }
-      if (obj.catchup && obj.tries >= 2 && !obj.hintShown && distance > 0 && distance <= VIEW_DISTANCE) {
-        // After two misses the word stays in a random lane, but the player
-        // gets a lane callout instead of the word landing in their lap.
+      if (obj.correct && obj.catchup && obj.tries >= 2 && !obj.hintShown && distance > 0 && distance <= 26) {
         obj.hintShown = true;
         showBanner(`${obj.word} — ${LANE_NAMES[obj.lane]} lane!`);
-        sfx(() => hasRecordedSpeech(obj.word)
-          ? speakWord(obj.word)
-          : speakPhoneme(track.target));
       }
-      if (obj.kind === "word" && !obj.spoken && distance > 0 && distance < Math.max(9, kart.speed * 1.25)) {
+      // Read left to right regardless of correctness. Give the second
+      // recording its own turn even when the driver chooses to wait.
+      const paired = track.version===SOUND_RACER_CONTENT_VERSION;
+      const cueReady = !paired ? distance < Math.max(9,kart.speed * 1.25)
+        : obj.lane===0 || (!gateVoiceCarrier && (readingPace || distance < 14));
+      if (obj.kind === "word" && !obj.spoken && distance > 0 && distance <= 26 && cueReady) {
         obj.spoken = true;
         obj.audioDelivery="pending";
         gateVoice?.abort();
@@ -1701,15 +1789,26 @@ function startGame(THREE, mount, opts) {
         const signal = controller.signal;
         if (hasRecordedSpeech(obj.word)) sfx(() => {
           gateVoiceCarrier = obj;
-          void speakWord(obj.word, { signal,onEnd:()=>{obj.audioDelivery="delivered";} }).finally(() => {
+          void speakWord(obj.word, { signal,onStart:()=>{obj.wordModelStarted=true;},onEnd:()=>{obj.audioDelivery="delivered";} }).finally(() => {
             if (gateVoice === controller) { gateVoice = null; gateVoiceCarrier = null; }
           });
         });
       }
       if (distance <= CATCH_WINDOW) {
-        if (obj.spoken) gateVoice?.abort();
-        resolveGate(obj);
+        if (gateVoiceCarrier === obj) gateVoice?.abort();
+        resolveGate(obj,wrongAt);
+        resolved = true;
       }
+    }
+    if (resolved) {
+      // Save an entire fork atomically and release old retry meshes.
+      gateObjects = gateObjects.filter(gate=>{
+        if (!gate.catchup || !gate.resolved) return true;
+        gateGroup.remove(gate.mesh);
+        disposeOwnedSportsPrimaryGroup(gate.mesh);
+        return false;
+      });
+      saveCurrentRace();
     }
     const hasPendingCorrect = gateObjects.some(obj => obj.correct && !obj.resolved);
     if (playerZ >= track.raceLength - 2 && wordsCorrect < track.needed && !hasPendingCorrect) {
@@ -1733,7 +1832,9 @@ function startGame(THREE, mount, opts) {
     const ahead = sampleCircuitPath(track.path, pose.progress + 1);
     const behind = sampleCircuitPath(track.path, pose.progress - 1);
     ship.rotation.x = Math.atan2(ahead.y - behind.y, 2);
-    racerKart?.update(dt, { steering: pose.steering, speed: running ? kart.speed : 0, recovered: kart.recovered, reducedMotion: reduceMotion, braking: brakeHolds.size > 0, complete: !running && overlayActive });
+    const bendSteer=Math.sin(ahead.heading-behind.heading)*4;
+    const steering=Math.max(-1,Math.min(1,pose.steering+bendSteer));
+    racerKart?.update(dt, { steering, grade:ship.rotation.x, speed: running ? kart.speed : 0, recovered: kart.recovered, reducedMotion: reduceMotion, braking: brakeHolds.size > 0, complete: !running && overlayActive });
     hud.dataset.soundRacerAsset = ship.userData.assetState;
     hud.dataset.soundRacerDriver = ship.userData.driverState;
     brakeControl.dataset.pressed = brakeHolds.size ? "true" : "false";
@@ -1801,7 +1902,7 @@ function startGame(THREE, mount, opts) {
         renderPresentation(dt);
         return;
       }
-      if (!pausedFrameRendered) {
+      if (!pausedFrameRendered && !document.hidden) {
         const renderedTier = renderPresentation(0);
         if (renderedTier !== 'canvas'&&renderedTier !== qualityTier) {
           qualityTier = renderedTier;
@@ -1839,21 +1940,46 @@ function startGame(THREE, mount, opts) {
     }
 
     for (const dt of frameSteps) if (running && track) {
-      timeMs += dt * 1000;
+      // In Wait for me, parked reading time never costs a personal best.
+      if (!readingPace || !visibleSigns.length || intent || kart.speed>.1) timeMs += dt * 1000;
       const nextWord = gateObjects.filter(gate => gate.kind === "word" && !gate.resolved && gate.z >= playerZ).reduce((nearest, gate) => Math.min(nearest, gate.z - playerZ), Infinity);
+      if (nextWord<=RACER_COOL_DOWN) {
+        boostT=0;
+        line=null;
+        kart.speed=Math.min(kart.speed,racerDriveSpeed({difficulty}));
+      }
       speed = racerDriveSpeed({ difficulty, wordDistance: nextWord, boosted: boostT > 0, slowed: dragT > 0 });
+      if (readingPace && visibleSigns.length && !intent && nextWord <= 26)
+        speed = Math.min(speed, Math.max(0,(nextWord - 18)*1.6));
       boostT = Math.max(0, boostT - dt);
       dragT = Math.max(0, dragT - dt);
       shakeT = Math.max(0, shakeT - dt);
       steeringPulseT = Math.max(0, steeringPulseT - dt);
-      const steer = heldSteering.size ? [...heldSteering.values()].at(-1) : steeringPulseT > 0 ? steeringPulse : 0;
+      // Merge both exits onto the centre line. Keeping the outside offset
+      // through the next curve would buy extra reading time on one route.
+      const merging=playerZ<mergeUntil && !heldSteering.size;
+      const aim = intent ? LANES[intent.lane] : line ? racerLineOffset(line.bend,line.direction,playerZ+5) : merging ? 0 : null;
+      const steer = aim !== null ? Math.max(-1,Math.min(1,(aim - kart.lateral) * .8))
+        : heldSteering.size ? [...heldSteering.values()].at(-1) : steeringPulseT > 0 ? steeringPulse : 0;
       previousKart = kart;
-      kart = stepKart(track.path, kart, { steer, speed, brake: brakeHolds.size > 0, roadAssist: true }, dt);
+      kart = stepKart(track.path, kart, { steer, aim, speed, brake: brakeHolds.size > 0, roadAssist: true }, dt);
       playerZ = kart.progress;
       lateralOffset = kart.lateral;
+      if (playerZ>=0 && playerZ<track.raceLength) ghostSamples[Math.floor(playerZ/2)]=Math.round(lateralOffset*10);
+      const exit=checkRacerExit(line,kart,obstaclesHit);
+      if (exit) {
+        mergeUntil=line.bend.next-26;
+        line=null;
+        lastExit=exit;
+        if (exit.clean) {
+          boostT=Math.max(boostT,1.1);
+          sfx(playWhoosh);
+          showBanner(exit.kind+(exit.rings===exit.total?" · All rings! Boost!":" boost!"));
+        }
+      }
       laneIx = lateralOffset < -1.5 ? 0 : lateralOffset > 1.5 ? 2 : 1;
       if (kart.recovered) {
-        hasLaneIntent = false;
+        clearSigns();
         obstaclesHit += 1;
         hurtShip("off-road");
         gateVoice?.abort();
@@ -1879,17 +2005,27 @@ function startGame(THREE, mount, opts) {
       updateAtmosphere(now);
       updateShip(dt);
       updateBursts(dt);
+      const freeRoad=running && !visibleSigns.length && playerZ<track.raceLength &&
+        !gateObjects.some(g=>g.word && g.z-playerZ>-5 && g.z-playerZ<RACER_COOL_DOWN);
+      const bend=freeRoad && bends.find(b=>playerZ>=b.start && playerZ<=(line?b.end:b.start+(b.end-b.start)*.48));
+      lineHint.hidden=!bend;
+      if (bend) {
+        const hint=line ? `${line.kind} · ${line.rings} / ${line.targets.length} rings` : (bend.outside<0 ? "← Smooth · Switchback →":"← Switchback · Smooth →");
+        if (lineHint.textContent!==hint) lineHint.textContent=hint;
+      }
+      bendArt?.update(dt,playerZ,line,ghostOn?ghost:null,freeRoad,reduceMotion);
       if (kart) {
         // An overhead sign between the kart and its chase camera must not
         // become a full-screen billboard immediately after crossing the line.
         const lapPosition = ((playerZ % track.totalLength) + track.totalLength) % track.totalLength;
         sceneryGroup.userData.finishSign.visible = lapPosition > 12;
         const pose = chasePose(visualKart);
-        const follow = 1 - Math.exp(-dt * 8);
+        const follow = 1 - Math.exp(-dt * (line && !reduceMotion ? 6 : 8));
         camera.position.x += (pose.x - camera.position.x) * follow;
         camera.position.y += (pose.y - camera.position.y) * follow;
         camera.position.z += (pose.z - camera.position.z) * follow;
         camera.lookAt(pose.lookX, pose.lookY, pose.lookZ);
+        sky?.(camera,playerZ/track.totalLength);
       }
 
     const wantedFov = roadFov() + (boostT > 0 && !reduceMotion ? 9 : 0);
@@ -1903,6 +2039,13 @@ function startGame(THREE, mount, opts) {
       camera.position.y += Math.cos(now * 0.06) * shakeT * 0.24;
     } else {
       // Centreline following above owns the base camera position.
+    }
+    if (running && !overlayActive) {
+      camera.updateMatrixWorld();
+      const leading = gateObjects.find(gate=>gate.word && !gate.resolved && gate.z-playerZ<=26);
+      const gates = leading ? gateObjects.filter(gate=>gate.word && !gate.resolved && gate.z===leading.z) : [];
+      visibleSigns = signs.update(gates,intent,camera,width(),height());
+      if (intent && !visibleSigns.includes(intent.gate)) intent = null;
     }
     const renderedTier = renderPresentation(dt);
     if (renderedTier !== 'canvas'&&renderedTier !== qualityTier) {
@@ -1920,14 +2063,16 @@ function startGame(THREE, mount, opts) {
     frames: frameCount, tier: qualityTier, renderCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles,
     performance:{...frameTelemetry.snapshot(),requestedRendererFallback:requestedRendererFallback?{...requestedRendererFallback}:null},
     presentation:{...presentationHost.snapshot(),canvas:canvasPresentation?.snapshot()||null,primaryOwnersReleased,primaryReleaseReceipt:primaryReleaseReceipt?structuredClone(primaryReleaseReceipt):null,
-      gateLabelCount:gateObjects.filter(gate=>gate.mesh.userData.sprite?.material.map?.image).length,
-      gateLabelBytes:gateObjects.reduce((sum,gate)=>{const image=gate.mesh.userData.sprite?.material.map?.image;return sum+(image?image.width*image.height*4:0);},0)},graphicsLoading,
+      gateLabelCount:visibleSigns.length,
+      gateLabelBytes:0},graphicsLoading,
     geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures,
     kart: racerKart?.snapshot(), scenery: structuredClone(racerScenery?.root.userData || null),moonFog:moonFog?.snapshot()||null,
     camera:{position:camera.position.toArray(),matrix:camera.matrixWorld.toArray(),projection:camera.projectionMatrix.toArray()},
     motion:{previous:previousKart?{...previousKart}:null,visual:visualKart?{...visualKart}:null,shipQuaternion:ship?.quaternion.toArray()},
     progress: kart?.progress, aimLateral: kart?.aimLateral, speed: kart?.speed, steering: kart?.steering, running, paused,
-    timeMs, raceLength: track?.raceLength, laps: track?.laps, checkpointIndex, assetsLoading, hasLaneIntent,shield,obstaclesHit,
+    timeMs, raceLength: track?.raceLength, laps: track?.laps, checkpointIndex, assetsLoading,
+    racingLine:line?.kind||null,lastExit:lastExit?{...lastExit}:null,boosting:boostT>0,ghostAvailable:Boolean(ghost),ghostOn,
+    hasLaneIntent:Boolean(intent),armedWord:intent?.word||null,readableWords:visibleSigns.map(sign=>sign.word),readingPace,shield,obstaclesHit,
     targetDelivery,targetReceipt:structuredClone(targetReceipt),evidence:structuredClone(evidence),supportReasons:[...supportReasons],restoredSession,
     nextGates: gateObjects.filter(gate => !gate.resolved && gate.z >= playerZ - 2).sort((a, b) => a.z - b.z).slice(0, 4).map(({ kind, z, lane, word, correct, catchup, mesh }) => ({ kind, z, lane, word, correct, catchup,
       label: mesh.visible ? racerWordLabelFrame(mesh.userData.sprite, camera, width(), height()) : null }))
@@ -1976,7 +2121,9 @@ function startGame(THREE, mount, opts) {
     physicsClock.reset();previousKart=kart;visualKart=kart;
     if (paused) return;
     paused = true;
-    pausedFrameRendered = false;
+    // Keep the last submitted frame. A real resize explicitly invalidates
+    // it, even if assets are still loading when the viewport changes.
+    pausedFrameRendered = true;
     savedRunning = running;
     running = false;
   }
@@ -2031,6 +2178,7 @@ function startGame(THREE, mount, opts) {
     moonFog?.detach(gateGroup);
     moonFog?.dispose();
     disposeOwnedSportsWordGates(gateGroup,gateObjects);
+    bendArt?.dispose();
     disposeOwnedSportsPrimaryGroup(trackGroup);
     disposeOwnedSportsPrimaryGroup(railGroup);
     racerScenery?.dispose();

@@ -1,3 +1,4 @@
+import { isValidFirstSoundChoice } from "../../data/cycleSoundWords.js";
 import ActivityButton from "../ActivityButton.jsx";
 import { withRepairedImageVersion } from "../../utils/repairedImageVersion.js";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
@@ -14,6 +15,8 @@ export function CycleIcon({ name, ...props }) {
     arrow: "M4 12h16m-6-6 6 6-6 6",
     retry: "M4 10a8 8 0 1 1 1 8M4 4v6h6",
     tick: "m5 12 4 4L19 6",
+    sentence: "M8 5 3 10H1v4h2l5 5ZM12 6h4m4 0h2M12 12h10M12 18h2m4 0h4",
+    word: "M8 5 3 10H1v4h2l5 5ZM12 12h10",
   };
   return <svg viewBox="0 0 24 24" fill={name === "star" || name === "play" ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}><path d={paths[name] || paths.star} /></svg>;
 }
@@ -29,7 +32,19 @@ function HearPicture({ choice, disabled, onHear }) {
   return <ActivityButton type="button" className="cycle-picture-hear wa-audio" aria-label={`Hear ${choice.label || choice.value}`} disabled={disabled} data-audio-action="replay" onClick={() => onHear?.(choice.audio, choice.label || choice.value)}><SpeakerIcon /></ActivityButton>;
 }
 
-function ChoiceActivity({ round, disabled, onCommit, onHear, onMediaFailure, supportLevel, assessment, audioUnavailable, onInteraction }) {
+function ContextReplays({ disabled, onReplayPart }) {
+  return <div className="cycle-context-replays" role="group" aria-label="Listen again">
+    {["sentence", "word"].map(part => (
+      <ActivityButton key={part} type="button" className="cycle-picture-hear wa-audio" data-audio-action="replay"
+        data-context-part={part} aria-label={`Hear the ${part}`} disabled={disabled} onClick={() => onReplayPart(part)}>
+        <CycleIcon name={part} />
+        <span>{part === "sentence" ? "Sentence" : "Word"}</span>
+      </ActivityButton>
+    ))}
+  </div>;
+}
+
+function ChoiceActivity({ round, disabled, onCommit, onHear, onReplayPart, onMediaFailure, supportLevel, assessment, audioUnavailable, onInteraction }) {
   const [selected, setSelected] = useState(null);
   const [showWord, setShowWord] = useState(false);
   const lock = useRef(false);
@@ -38,13 +53,14 @@ function ChoiceActivity({ round, disabled, onCommit, onHear, onMediaFailure, sup
   const rhyme = round.mechanicId === "rhymeMatch";
   const spellingTransfer = round.variant === "spellingTransfer";
   const spelling = spellingTransfer || round.variant === "longVowelSpelling" || round.variant === "supplementalSpelling";
+  const isCorrect = choice => String(choice.value) === String(round.answer) || isValidFirstSoundChoice(round, choice.value);
   const select = choice => {
     if (disabled || lock.current) return;
     lock.current = true;
     setSelected(choice.value);
     const supportUsed = spellingTransfer ? [showWord ? "word_model" : "partial_word_model"]
       : pictureNamesUsed.current ? ["picture_name_replay"] : [];
-    if (onCommit({ correct: String(choice.value) === String(round.answer), selected: choice.value, evidence: { supportLevel, ...(supportUsed.length ? { independent: false, supportUsed } : {}) } }) === false) {
+    if (onCommit({ correct: isCorrect(choice), selected: choice.value, evidence: { supportLevel, ...(supportUsed.length ? { independent: false, supportUsed } : {}) } }) === false) {
       lock.current = false; setSelected(null);
     }
   };
@@ -60,14 +76,15 @@ function ChoiceActivity({ round, disabled, onCommit, onHear, onMediaFailure, sup
       <div className={`cycle-picture-model${rhyme ? " cycle-picture-model--rhyme" : ""}`}>
         <Picture src={round.image} word={round.imageWord || round.targetWord} onFailure={onMediaFailure} />
         {round.mechanicId === "letterMatch" && round.variant !== "wordListen" && <span className="cycle-model-letter" aria-hidden="true">{round.variant === "letterCase" ? round.model : "?"}</span>}
-        <ActivityButton type="button" className="cycle-picture-hear wa-audio" aria-label={`Hear ${round.targetWord}`} disabled={disabled} data-audio-action="replay" onClick={() => onHear?.(round.audio, round.targetWord)}><SpeakerIcon /></ActivityButton>
+        {round.contextText ? <ContextReplays disabled={disabled} onReplayPart={onReplayPart} />
+          : <ActivityButton type="button" className="cycle-picture-hear wa-audio" aria-label={`Hear ${round.targetWord}`} disabled={disabled} data-audio-action="replay" onClick={() => onHear?.(round.audio, round.targetWord)}><SpeakerIcon /></ActivityButton>}
         {rhyme && <div className="cycle-rhyme-link" aria-hidden="true">↔</div>}
       </div>}
     <div className={`cycle-play-choices${spelling ? " cycle-vowel-choices" : ""}`} role="group" aria-label={pictureChoice ? "Choose a picture" : round.variant === "wordListen" ? "Choose a word" : spelling ? (round.variant === "longVowelSpelling" ? "Choose a vowel spelling" : "Choose a spelling") : "Choose a letter"}>
       {round.choices.map(choice => <div className="cycle-choice-wrap" key={choice.id || choice.value}>
-        <ActivityButton type="button" className={`cycle-answer wa-choice ${pictureChoice ? "cycle-answer--picture" : round.variant === "wordListen" ? "cycle-answer--word" : "cycle-answer--letter"}${supportLevel >= 2 && String(choice.value) === String(round.answer) ? " cycle-answer--hint" : ""}`} aria-label={choice.label || String(choice.value)} aria-pressed={selected === choice.value} disabled={disabled || selected !== null} onClick={() => select(choice)}>
+        <ActivityButton type="button" className={`cycle-answer wa-choice ${pictureChoice ? "cycle-answer--picture" : round.variant === "wordListen" ? "cycle-answer--word" : "cycle-answer--letter"}${supportLevel >= 2 && isCorrect(choice) ? " cycle-answer--hint" : ""}`} aria-label={choice.label || String(choice.value)} aria-pressed={selected === choice.value} disabled={disabled || selected !== null} onClick={() => select(choice)}>
           {pictureChoice ? <Picture src={choice.image} word={choice.label} onFailure={onMediaFailure} /> : <span>{choice.label || choice.value}</span>}
-          <span className="cycle-choice-marker" aria-hidden="true">{selected === choice.value && <CycleIcon name={String(choice.value) === String(round.answer) ? "tick" : "retry"} />}</span>
+          <span className="cycle-choice-marker" aria-hidden="true">{selected === choice.value && <CycleIcon name={isCorrect(choice) ? "tick" : "retry"} />}</span>
         </ActivityButton>
         {pictureChoice && <HearPicture choice={choice} disabled={disabled} onHear={(...args) => { if (round.variant === 'wordMeaning') pictureNamesUsed.current = true; onHear?.(...args); }} />}
       </div>)}
@@ -75,7 +92,7 @@ function ChoiceActivity({ round, disabled, onCommit, onHear, onMediaFailure, sup
   </div>;
 }
 
-function WordBuild({ round, disabled, feedbackPending, onCommit, onHear, onMediaFailure, supportLevel, onStep }) {
+function WordBuild({ round, disabled, feedbackPending, onCommit, onHear, onReplayPart, onMediaFailure, supportLevel, onStep }) {
   const expected = Array.isArray(round.answer) ? round.answer : (round.letters || round.graphemes || [...String(round.answer || round.targetWord)]);
   const changing = round.variant === "wordChange";
   const completing = round.variant === "wordComplete";
@@ -116,7 +133,8 @@ function WordBuild({ round, disabled, feedbackPending, onCommit, onHear, onMedia
       {changing && <CycleIcon name="arrow" className="cycle-change-arrow" />}
       <Picture src={round.image} word={round.imageWord || round.targetWord} onFailure={onMediaFailure} />
       {model && <strong className="cycle-copy-model" aria-label={`Word model ${model}`}>{model}</strong>}
-      <ActivityButton type="button" className="cycle-picture-hear wa-audio" aria-label={`Hear ${round.targetWord}`} disabled={disabled} data-audio-action="replay" onClick={() => onHear?.(round.audio, round.targetWord)}><SpeakerIcon /></ActivityButton>
+      {round.contextText ? <ContextReplays disabled={disabled} onReplayPart={onReplayPart} />
+        : <ActivityButton type="button" className="cycle-picture-hear wa-audio" aria-label={`Hear ${round.targetWord}`} disabled={disabled} data-audio-action="replay" onClick={() => onHear?.(round.audio, round.targetWord)}><SpeakerIcon /></ActivityButton>}
     </div>
     <div className="cycle-word-train wa-slots" role="group" aria-label="Word you are building">
       {expected.map((_, index) => <div key={index} className={`cycle-word-car${index === nextIndex ? " cycle-word-car--next" : ""}${built[index] ? " cycle-word-car--filled" : ""}`} aria-label={`Letter ${index + 1}: ${built[index] || "empty"}`}><span>{changing ? <ActivityButton type="button" className={`cycle-change-letter${supportLevel >= 2 && index === round.changeIndex ? " cycle-answer--hint" : ""}`} aria-label={`Change letter ${index + 1}: ${built[index]}`} aria-pressed={changeSlot === index} disabled={disabled || miss !== null} onClick={() => { setChangeSlot(index); onStep?.(); }}>{built[index]}</ActivityButton> : built[index] || ""}</span></div>)}

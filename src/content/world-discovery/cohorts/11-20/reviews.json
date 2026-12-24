@@ -1621,13 +1621,13 @@
   },
   "world-discovery-c-11": {
     "appReadingLevel": "C",
-    "rationale": "Candidate C: Paired sentences, brief dialogue and a small inference about an omitted object add demand beyond B. The story makes no fixed learning-style or memory-performance claim; it depicts one child choosing a method for one task.",
-    "reviewedAt": "2026-11-09",
+    "rationale": "Short exchanges and the three-beat list support recall. The reader uses what is outside and what remains on the shelf to identify one missing item, then follows Kit’s check.",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:6a7198df92c8a439",
-    "reviewer": "root, independent of author_b_c",
+    "reviewedTextFingerprint": "fnv1a64:a74bdb6eaf0a991c",
+    "reviewer": "Codex complete manuscript review with a second independent reading-level check",
     "dimensionObservations": {
-      "syntax": "8 pages; 16–20 words per page, 142 page words overall. Complete manuscript checked against current C limits.",
+      "syntax": "8 pages with 136 words in all and 12–20 words per page.",
       "vocabulary": "Current oral preparation covers remember, check. All prose and glosses reread for literal, contemporary ESL language and picture support.",
       "knowledge": "One child tries a strategy for one task; no fixed visual/auditory learning-type claim is made.",
       "progression": "Pages 2–4 show the incomplete collection; pages 5–7 turn a three-item chant into a check; page 8 supplies the intended play space.",
@@ -1635,9 +1635,9 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-13",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:6a7198df92c8a439",
+      "reviewedTextFingerprint": "fnv1a64:a74bdb6eaf0a991c",
       "categories": {
         "character": {
           "score": 4,
@@ -1665,11 +1665,11 @@
         },
         "language": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-c-11: complete manuscript, preparation and discussion reread; 5 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "Short exchanges and the three-beat list support recall. The reader uses what is outside and what remains on the shelf to identify one missing item, then follows Kit’s check."
         },
         "voice": {
           "score": 3,
-          "evidence": "world-discovery-c-11: Full printed manuscript read for speakable phrasing, clear pronouns and meaningful recurrence. This is editorial text review, not human listening or generated-audio approval."
+          "evidence": "Kit looks toward Zoe with his hand at his chin. His words express uncertainty without assigning an eye movement."
         },
         "delight": {
           "score": 3,
@@ -1681,11 +1681,11 @@
         },
         "illustration": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-c-11: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/11-20-page-review-books.json#world-discovery-c-11. Reference, cover and 8 pages compared with the complete manuscript in sequence."
         },
         "audio": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/11-20-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/11-20-page-review-narration-review.json. Automated transcript and signal evidence, with earlier screening reused only for an exact match of clip, role, words and voice."
         }
       },
       "manuscriptSubtotal": 36,
@@ -1693,8 +1693,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/11-20-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-13/11-20-page-review-books.json",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-13/11-20-page-review-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -2101,23 +2101,23 @@
   },
   "world-discovery-c-17": {
     "appReadingLevel": "C",
-    "rationale": "Candidate C: Action and consequence stay concrete while the ending connects a particular action to the category tool. Short paired sentences and a supported contrast earn more demand than a simple feeding list.",
-    "reviewedAt": "2026-11-22",
+    "rationale": "Eight short scenes follow an otter using a stone to open a clam. Repeated nouns and the contrast between two strikes prepare the final link from an action to the word tool.",
+    "reviewedAt": "2026-12-12",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:6a2122e7a966b9c7",
+    "reviewedTextFingerprint": "fnv1a64:f5eba4e67982d0f6",
     "reviewer": "root, independent of author_b_c",
     "dimensionObservations": {
-      "syntax": "8 pages, 119 words. Pages contain 11–18 words. The revised sentences preserve the book’s C reading demands.",
+      "syntax": "8 pages with 115 words, ranging from 11 to 17 per page. A repeated noun pair leads to one past-tense explanation.",
       "vocabulary": "Current oral preparation covers clam, tool, seabed. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
       "knowledge": "Aquarium and USGS accounts support sea otter prey processing on the chest with stone tools; this is one example, not every otter’s every meal.",
       "progression": "Pages 1–4 establish prey and anvil; pages 5–6 distinguish unsuccessful and successful strikes; pages 7–8 connect access to food with tool use.",
-      "inference": "The first unbroken shell gives the crack on the next strike page-turn meaning."
+      "inference": "The child compares the intact clam with the two shell halves, then connects the stone to the idea of a tool."
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-12",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:6a2122e7a966b9c7",
+      "reviewedTextFingerprint": "fnv1a64:f5eba4e67982d0f6",
       "categories": {
         "character": {
           "score": 4,
@@ -2141,15 +2141,15 @@
         },
         "ending": {
           "score": 4,
-          "evidence": "world-discovery-c-17: The stone is a tool: an object outside the body used to help obtain food."
+          "evidence": "One stone and a shell now in two halves show how an ordinary object helped the otter reach its food."
         },
         "language": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-complete-book-review.json#world-discovery-c-17. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "The closing pair of fragments repeats flat and the two familiar nouns. Tool is prepared in discussion and attached to an action the child has just seen."
         },
         "voice": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-complete-book-review.json#world-discovery-c-17. The revised lines were read in page order against the complete manuscript and written in ordinary U.S. English."
+          "evidence": "Two short observations invite a pause after the clam opens. The last sentence looks back at the otter’s own action."
         },
         "delight": {
           "score": 3,
@@ -2161,11 +2161,11 @@
         },
         "illustration": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-complete-book-review.json#world-discovery-c-17. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-12/reading-complete-book-review.json#world-discovery-c-17. The otter takes a ridged clam and a flat gray stone up through the kelp. The stone stays on its chest when it strikes. The closed shell on page 5 cracks on page 6. The last two pages show the empty halves and the same stone. Naming those two objects prepares the meaning of tool."
         },
         "audio": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-12/11-20-reading-narration-review.json. Changed text is bound to its Leda request, file digest, decoded signal and offline recognition report. No human listening claim."
         }
       },
       "manuscriptSubtotal": 36,
@@ -2173,8 +2173,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-12/reading-complete-book-review.json#world-discovery-c-17",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-12/11-20-reading-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -2341,23 +2341,23 @@
   },
   "world-discovery-c-20": {
     "appReadingLevel": "C",
-    "rationale": "Candidate C: A visible discovery leads to a changed practical choice. The short connected explanation adds a clear cause—woodlice’s moisture needs—without a generic conservation slogan.",
-    "reviewedAt": "2026-11-09",
+    "rationale": "A discovery beside a path changes Kit’s plan. The child uses what woodlice need to connect Zoe’s remark about the damp ground with Kit’s decision to lower the log. The direct speech and short logical sequence fit C.",
+    "reviewedAt": "2026-12-12",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:1e611adf3098629a",
+    "reviewedTextFingerprint": "fnv1a64:6535190ede2fca4a",
     "reviewer": "root, independent of author_b_c",
     "dimensionObservations": {
-      "syntax": "8 pages; 11–17 words per page, 116 page words overall. Complete manuscript checked against current C limits.",
+      "syntax": "8 pages with 116 words, ranging from 11 to 17 per page. Brief quoted speech on page 5 uses they for the woodlice on page 4.",
       "vocabulary": "Current oral preparation covers damp, shelter, woodlouse. All prose and glosses reread for literal, contemporary ESL language and picture support.",
       "knowledge": "Woodland Trust evidence supports damp shelter and dead-plant feeding; the small log sits beside an open path, and no standing hazard is retained.",
-      "progression": "Pages 1–4 expose damp cover and feeding; pages 5–6 restore the log; pages 7–8 remove a wrapper while preserving the habitat.",
+      "progression": "The woodlice seek shade and eat dead plants. Zoe calls attention to where they went. Kit lowers the log and both children collect the wrapper.",
       "inference": "The blue wrapper is removed while the moss-up log stays, making the changed judgment visible."
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-12",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:1e611adf3098629a",
+      "reviewedTextFingerprint": "fnv1a64:6535190ede2fca4a",
       "categories": {
         "character": {
           "score": 4,
@@ -2369,7 +2369,7 @@
         },
         "causality": {
           "score": 4,
-          "evidence": "world-discovery-c-20: Pages 1–4 expose damp cover and feeding; pages 5–6 restore the log; pages 7–8 remove a wrapper while preserving the habitat."
+          "evidence": "The woodlice seek shade and eat dead plants. Zoe calls attention to where they went. Kit lowers the log and both children collect the wrapper."
         },
         "obstacle": {
           "score": 3,
@@ -2377,7 +2377,7 @@
         },
         "agency": {
           "score": 4,
-          "evidence": "world-discovery-c-20: Pages 1–4 expose damp cover and feeding; pages 5–6 restore the log; pages 7–8 remove a wrapper while preserving the habitat."
+          "evidence": "Kit protects the feeding site by lowering the log. The children still clear the path by picking up the wrapper."
         },
         "ending": {
           "score": 4,
@@ -2385,11 +2385,11 @@
         },
         "language": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-c-20: complete manuscript, preparation and discussion reread; 5 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "Zoe’s short sentences repeat cool and damp from page 3. The pronoun they refers to the woodlice feeding on page 4."
         },
         "voice": {
           "score": 3,
-          "evidence": "world-discovery-c-20: Full printed manuscript read for speakable phrasing, clear pronouns and meaningful recurrence. This is editorial text review, not human listening or generated-audio approval."
+          "evidence": "On page 5 Zoe invites Kit to look under the log. A second model reviewer read pages 1–8 and confirmed that the spoken turn links damp shade to Kit’s action on page 6."
         },
         "delight": {
           "score": 3,
@@ -2401,11 +2401,11 @@
         },
         "illustration": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-c-20: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-12/close-reading-complete-book-review.json#world-discovery-c-20. The woodlice hurry under the raised end on page 2, then feed on page 4. Zoe points into that gap on page 5. Kit lowers the mossy log and both children remove the blue wrapper. The final view keeps the log beside the path."
         },
         "audio": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/11-20-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-12/11-20-close-reading-narration-review.json. Exact prior role, voice, words and bytes retained where unchanged. Fresh Leda on page 5. Two offline recognizers and direct model listening checked Zoe’s words."
         }
       },
       "manuscriptSubtotal": 36,
@@ -2413,8 +2413,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/11-20-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-12/close-reading-complete-book-review.json#world-discovery-c-20",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-12/11-20-close-reading-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -3221,13 +3221,13 @@
   },
   "world-discovery-e-11": {
     "appReadingLevel": "E",
-    "rationale": "Candidate E: the reader follows two simultaneous wishes, a failed concealment, a pause that exposes the conflict, and a deliberate solution. Earlier fear, present pride and ownership of personal detail remain connected through concrete sheets and folds. Independent placement remains pending.",
-    "reviewedAt": "2026-11-22",
+    "rationale": "Tracking a drawing of an earlier fear alongside a present wish to share requires inference across two time frames. The open fold, second sheet and closed folder give concrete cues to Zoe’s choice.",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:548dd26fac4e049f",
-    "reviewer": "root, independent of author_d_e",
+    "reviewedTextFingerprint": "fnv1a64:fc4176821bd83c4b",
+    "reviewer": "Codex complete manuscript review with a second independent reading-level check",
     "dimensionObservations": {
-      "syntax": "10 pages, 191 words. Pages contain 17–21 words. The revised sentences preserve the book’s E reading demands.",
+      "syntax": "10 pages with 185 words in all and 11–21 words per page.",
       "vocabulary": "Current oral preparation covers private, fold, choose. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
       "knowledge": "The swimmer exists only in a drawing; current Kit/Zoe clothing stays fixed. Kit waits for the offered picture and does not open Zoe’s folder.",
       "progression": "Pages 1–4 establish two memories and failed concealment; pages 5–7 distinguish withholding everything from choosing one part; pages 8–10 preserve the original while sharing the new drawing.",
@@ -3235,9 +3235,9 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-13",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:548dd26fac4e049f",
+      "reviewedTextFingerprint": "fnv1a64:fc4176821bd83c4b",
       "categories": {
         "character": {
           "score": 4,
@@ -3265,11 +3265,11 @@
         },
         "language": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-complete-book-review.json#world-discovery-e-11. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "Tracking a drawing of an earlier fear alongside a present wish to share requires inference across two time frames. The open fold, second sheet and closed folder give concrete cues to Zoe’s choice."
         },
         "voice": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-complete-book-review.json#world-discovery-e-11. The revised lines were read in page order against the complete manuscript and written in ordinary U.S. English."
+          "evidence": "Zoe draws the smile above the bubbles on the sheet she started on page 7. The first drawing stays face down."
         },
         "delight": {
           "score": 3,
@@ -3281,11 +3281,11 @@
         },
         "illustration": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-complete-book-review.json#world-discovery-e-11. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/11-20-page-review-books.json#world-discovery-e-11. Reference, cover and 10 pages compared with the complete manuscript in sequence."
         },
         "audio": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/11-20-page-review-narration-review.json. Automated transcript and signal evidence, with earlier screening reused only for an exact match of clip, role, words and voice."
         }
       },
       "manuscriptSubtotal": 36,
@@ -3293,8 +3293,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/11-20-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-13/11-20-page-review-books.json",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-13/11-20-page-review-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -3631,13 +3631,13 @@
   },
   "world-discovery-e-16": {
     "appReadingLevel": "E",
-    "rationale": "Candidate E: readers transfer a viewpoint-and-depth relationship from a concrete model to the sky, then use an explicit limit to avoid overgeneralizing it. Contrast clauses and cross-page reference sustain a spatial inference, not a constellation list. Independent placement remains pending.",
-    "reviewedAt": "2026-11-09",
+    "rationale": "The reader compares two views of the same model and then judges the limits of the comparison. The shift to the real sky requires holding distance and apparent position in mind together.",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:098cb1766bd01541",
-    "reviewer": "root, independent of author_d_e",
+    "reviewedTextFingerprint": "fnv1a64:9a335abcd3d05112",
+    "reviewer": "Codex complete manuscript review with a second independent reading-level check",
     "dimensionObservations": {
-      "syntax": "10 pages; 15–22 words per page, 193 page words overall. Complete manuscript checked against current E limits.",
+      "syntax": "10 pages with 195 words in all and 15–22 words per page.",
       "vocabulary": "Current oral preparation covers model, depth, constellation. All prose and glosses reread for literal, contemporary ESL language and picture support.",
       "knowledge": "NASA and LPI sources support different stellar distances within apparent patterns. Equal model cards remain fixed; ordinary movement across a yard cannot produce the model’s side-view change for distant stars.",
       "progression": "Pages 1–2 pose and model the problem; pages 3–6 change observers while holding cards fixed; pages 7–8 limit the analogy; pages 9–10 interpret apparent grouping.",
@@ -3645,9 +3645,9 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-13",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:098cb1766bd01541",
+      "reviewedTextFingerprint": "fnv1a64:9a335abcd3d05112",
       "categories": {
         "character": {
           "score": 4,
@@ -3675,11 +3675,11 @@
         },
         "language": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-e-16: complete manuscript, preparation and discussion reread; 3 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "The reader compares two views of the same model and then judges the limits of the comparison. The shift to the real sky requires holding distance and apparent position in mind together."
         },
         "voice": {
           "score": 3,
-          "evidence": "world-discovery-e-16: Full printed manuscript read for speakable phrasing, clear pronouns and meaningful recurrence. This is editorial text review, not human listening or generated-audio approval."
+          "evidence": "The return outdoors names the model stars from page 6. The change in scale explains why the children cannot get a second view by walking across the yard."
         },
         "delight": {
           "score": 3,
@@ -3691,11 +3691,11 @@
         },
         "illustration": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-e-16: reference, cover and all 10 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/11-20-page-review-books.json#world-discovery-e-16. Reference, cover and 10 pages compared with the complete manuscript in sequence."
         },
         "audio": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/11-20-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/11-20-page-review-narration-review.json. Automated transcript and signal evidence, with earlier screening reused only for an exact match of clip, role, words and voice."
         }
       },
       "manuscriptSubtotal": 36,
@@ -3703,8 +3703,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/11-20-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-13/11-20-page-review-books.json",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-13/11-20-page-review-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -3871,13 +3871,13 @@
   },
   "world-discovery-e-19": {
     "appReadingLevel": "E",
-    "rationale": "Candidate E: the reader coordinates two properties, tracks negation and interprets both/neither, then transfers the rule to new examples without adding a size rule. The closing inference distinguishes matching criteria from being identical. Independent placement remains pending.",
-    "reviewedAt": "2026-11-09",
+    "rationale": "The child must hold two rules at once, interpret neither and transfer the rules to a new shape. The stable row and column labels support the negation and the final comparison.",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
     "reviewedTextFingerprint": "fnv1a64:edc79687c94016c9",
-    "reviewer": "root, independent of author_d_e",
+    "reviewer": "Codex complete manuscript review",
     "dimensionObservations": {
-      "syntax": "10 pages; 16–22 words per page, 196 page words overall. Complete manuscript checked against current E limits.",
+      "syntax": "10 pages with 196 words in all and 16–22 words per page.",
       "vocabulary": "Current oral preparation covers sort, neither, column. All prose and glosses reread for literal, contemporary ESL language and picture support.",
       "knowledge": "NRICH’s Carroll-diagram structure supports the exact red/not-red by round/not-round grid. Headers and fixed orientation are required on interior diagrams; six pieces stay accounted for.",
       "progression": "Pages 1–3 expose the limits of one-property sorting; pages 4–7 fill all four cells; pages 8–9 test new examples; page 10 separates matching criteria from being identical.",
@@ -3885,7 +3885,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-13",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:edc79687c94016c9",
       "categories": {
@@ -3915,11 +3915,11 @@
         },
         "language": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-e-19: complete manuscript, preparation and discussion reread; 2 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "The child must hold two rules at once, interpret neither and transfer the rules to a new shape. The stable row and column labels support the negation and the final comparison."
         },
         "voice": {
           "score": 3,
-          "evidence": "world-discovery-e-19: Full printed manuscript read for speakable phrasing, clear pronouns and meaningful recurrence. This is editorial text review, not human listening or generated-audio approval."
+          "evidence": "The teacher key now locates the square using the two labels printed on the grid."
         },
         "delight": {
           "score": 3,
@@ -3931,11 +3931,11 @@
         },
         "illustration": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-e-19: reference, cover and all 10 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/11-20-page-review-books.json#world-discovery-e-19. Reference, cover and 10 pages compared with the complete manuscript in sequence."
         },
         "audio": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/11-20-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/11-20-page-review-narration-review.json. Automated transcript and signal evidence, with earlier screening reused only for an exact match of clip, role, words and voice."
         }
       },
       "manuscriptSubtotal": 36,
@@ -3943,8 +3943,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/11-20-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-13/11-20-page-review-books.json",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-13/11-20-page-review-narration-review.json",
         "humanListeningObserved": false
       }
     }

@@ -203,8 +203,9 @@ test.describe('laptop keyboard', () => {
     expect((await snapshot(page)).animation.strikeSecondsRemaining).toBeGreaterThan(0);
     await page.keyboard.up('d');
     await page.clock.runFor(1000);
-    const hear = page.getByRole('button', { name: 'Hear the whole word again', exact: true });
-    await hear.focus();
+    await expect(page.locator('.tower-tumble__cue').getByRole('button', { name: 'Sound off', exact: true })).toBeDisabled();
+    const movement = page.getByRole('button', { name: /^(Gentle|Free) moves$/ });
+    await movement.focus();
     await page.keyboard.press('Enter');
     expect((await snapshot(page)).animation.strikeSecondsRemaining).toBe(0);
     await page.locator('.tower-tumble').focus();

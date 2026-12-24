@@ -255,3 +255,117 @@
 .campaign-playfield .is-modelled { outline:4px solid var(--rounded-ui-ink); outline-offset:3px; }
 
 .rc-activity .rounded-activity[data-mechanic='sentence_build'] .campaign-playfield { display:flex; }
+
+/* The measured playfield stays in the middle of the screen. Only the
+   landscape extends beneath the HUD. All controls remain native and in flow. */
+.rc-game[data-mode=activity] .rounded-activity {
+  padding: calc(var(--rc-safe-top) + var(--rc-hud-height) + 13px) var(--rc-safe-right) var(--rc-safe-bottom) var(--rc-safe-left);
+  gap: 6px;
+}
+.rc-game .rounded-activity-header {
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+  max-width: min(720px, 100%);
+  min-height: 0;
+  margin-inline: auto;
+  padding: 6px;
+  border-radius: 25px;
+  background: var(--rc-soft-glass);
+  box-shadow: var(--rc-lift);
+}
+.rc-game .rounded-activity-heading { gap: 9px; }
+.rc-game .rounded-resident-portrait { width: 54px; height: 56px; flex-basis: 54px; }
+.rc-game .rounded-activity-header h2 { font: 650 clamp(15px, 1.65vw, 19px)/1.1 var(--rc-display); color: var(--rounded-ui-cobalt); }
+.rc-game .rounded-activity-header p { font-weight: 850; font-size: clamp(17px, 2.05vw, 25px); line-height: 1.17; text-wrap: pretty; }
+.rc-game .rounded-activity-header .rounded-written-support { padding: 0; font-size: clamp(14px, 1.66vw, 19px); }
+.rc-game .rounded-activity.rounded-activity .rounded-replay {
+  border: 0;
+  border-radius: 50%;
+  background: var(--rounded-ui-cobalt);
+  color: var(--rounded-ui-paper);
+  box-shadow: 0 2px 0 var(--rounded-234b73);
+}
+.rc-game .rounded-activity-feedback,
+.rc-game .rounded-activity-support { z-index: 1; position: relative; }
+.rc-game .rounded-activity-feedback {
+  width: fit-content;
+  min-height: 25px;
+  border-radius: 15px;
+  align-self: center;
+}
+.rc-game .rounded-activity-feedback:not(:empty) {
+  padding: 2px 15px;
+  background: var(--rc-soft-glass);
+  box-shadow: var(--rc-ui-shadow);
+  line-height: 1.3;
+}
+.rc-game .rounded-activity-feedback[data-result=incorrect]::before { color: var(--rounded-ui-cobalt); }
+.rc-game .rounded-activity-support:empty { display: none; }
+/* A held mistake replaces the support actions. Keep the same positions
+   while the response and the teacher’s recorded feedback are shown. */
+.rc-game .rounded-activity-feedback[data-result=incorrect] + .rounded-activity-support:empty {
+  display: block; min-height: 59px;
+}
+.rc-game .rounded-activity.rounded-activity .rounded-activity-support button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 22px;
+  font: 650 clamp(15px, 1.7vw, 18px)/1 var(--rc-display);
+  background: var(--rc-soft-glass);
+  box-shadow: var(--rc-lift);
+}
+.rc-game .rounded-activity-support svg { width: 23px; height: 23px; flex-shrink: 0; color: var(--rounded-ui-cobalt); }
+.rc-game .rounded-activity-support button:disabled { opacity: .85; color: var(--rounded-ui-muted); }
+.rc-game .rounded-activity-support button:disabled svg { color: inherit; }
+.rc-game .rounded-activity.rounded-activity .rounded-activity-support .rounded-undo { font-size: 30px; }
+.rc-game .rounded-activity-support:has(> button:only-child) { grid-template-columns: 1fr; max-width: 200px; }
+.rc-game .rounded-activity-feedback:empty:has(+ .rounded-activity-support:empty) { display: none; }
+
+@media (min-width: 950px) and (min-height: 501px) {
+  .rc-game[data-mode=activity] .rounded-activity { padding-top: var(--rc-safe-top); }
+  .rc-game[data-mode=activity] .rounded-activity-header {
+    max-width: min(760px, calc(100% - var(--rc-hud-width) - 164px));
+    left: min(58px, calc((100% - 850px) * .22));
+  }
+}
+@media (max-width: 600px) {
+  .rc-game .rounded-activity-header { border-radius: 18px; }
+  .rc-game .rounded-activity-heading { padding-left: 3px; }
+  .rc-game .rounded-resident-portrait { width: 38px; height: 46px; flex-basis: 38px; }
+  .rc-game .rounded-activity-header h2 { font-size: 14px; }
+  .rc-game .rounded-activity-header p { font-size: 15px; }
+  .rc-game .rounded-activity.rounded-activity .rounded-activity-support button { font-size: 14px; gap: 4px; padding: 3px; }
+  .rc-game .rounded-activity-support svg { width: 19px; height: 19px; }
+  .rc-game .rounded-activity-feedback { font-size: 13px; }
+}
+@media (max-height: 500px) and (min-width: 500px) {
+  .rc-game[data-mode=activity] .rounded-activity { padding-top: var(--rc-safe-top); gap: 4px; }
+  .rc-game[data-mode=activity] .rc-header > .rc-brand { display: flex; flex-direction: column; justify-content: center; font-size: 13px; flex-basis: 94px; padding: 4px 6px; }
+  .rc-game[data-mode=activity] .rounded-activity-header {
+    margin: 0 132px 0 102px;
+    padding: 2px;
+    max-width: calc(100% - 234px);
+    align-self: center;
+    border-radius: 18px;
+    min-height: 56px;
+  }
+  .rc-game .rounded-activity-heading { padding: 0 0 0 8px !important; }
+  .rc-game .rounded-resident-portrait { display: none; }
+  .rc-game .rounded-activity-header h2 { font-size: 13px; }
+  .rc-game .rounded-activity-header p, .rc-game .rounded-activity-header .rounded-written-support { font-size: 13px; }
+  .rc-game .rounded-activity-support {
+    inset: auto;
+    grid-template-columns: 1fr 1fr;
+    width: min(270px, 100%);
+    padding-bottom: 0;
+  }
+  .rc-game .rounded-activity-support[data-has-undo=true] { width: min(318px,100%); grid-template-columns: 1fr 1fr 56px; }
+  .rc-game .rounded-activity.rounded-activity .rounded-activity-support button { font-size: 13px; padding: 2px; }
+  .rc-game .rounded-activity-support svg { width: 18px; height: 18px; }
+  .rc-game .rounded-activity-feedback { min-height: 18px; font-size: 12px; }
+  .rc-game .rounded-activity-feedback:not(:empty) { padding: 1px 6px; }
+  .rc-game .rounded-activity:has(.rounded-activity-feedback:not(:empty)) .campaign-motor-hint { display: none; }
+}

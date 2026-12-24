@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { PGlite } from '@electric-sql/pglite';
 import { fixtureV10 } from '../helpers/literacyMockV10Database.js';
+import { assertHistoricalMockEvidence } from '../helpers/literacyMockHistoricalEvidence.js';
 import { query, teacher, other, classId, studentId, secondStudent, foreignStudent, read } from '../helpers/literacyMockDatabase.js';
 import { createLiteracyMockManifest } from '../../tools/generateLiteracyMockManifest.mjs';
 import { V13_CATALOGUE_MIGRATION } from '../../tools/generateLiteracyMockV13Catalogue.mjs';
@@ -130,7 +131,12 @@ test('V13 availability, balanced offline delivery, teacher receipts and immutabl
       // History remains isolated from production and from the other cap samples.
       await db.query('delete from literacy_mock_events where student_id=$1',[studentId]);
       await db.query('delete from literacy_mock_runs where student_id=$1',[studentId]);
+      // The 15-item failure drill needs an opening task with an exact media
+      // replacement (wide -> like). A random session can open on a unique
+      // Writing item. Pin only this fixture and restore real session IDs.
+      if (itemCount === 15) await db.exec("alter table student_focus_sessions alter column id set default '44000000-0000-4000-8000-000000000010'::uuid");
       const prepared = await prepare(db,13,itemCount,`cap-${itemCount}`);
+      if (itemCount === 15) await db.exec("alter table student_focus_sessions alter column id set default gen_random_uuid()");
       assert.equal(prepared.ok,true,prepared.error);
       const id = prepared.session.id;
       assert.equal(prepared.session.mock.capabilities.preRenderMediaFailure,true);
@@ -242,7 +248,7 @@ test('V13 availability, balanced offline delivery, teacher receipts and immutabl
       const pupil = buildLiteracyMockReport(fullReport,{ students:[{ id:studentId,name:'Synthetic learner' }] }).pupils[0];
       assert.equal(pupil.run.status,'completed');
       assert.equal(pupil.maximumPlanned,itemCount);
-      assert.equal(pupil.totals.independent,itemCount);
+      assertHistoricalMockEvidence(pupil, box.serverRun.responses);
       assert.deepEqual(pupil.responses.map(row => [row.questionId,row.selected]),plannedAnswers);
       t.diagnostic(`${itemCount} answers verified after ${chunk} offline batches and exact duplicate receipts`);
     }

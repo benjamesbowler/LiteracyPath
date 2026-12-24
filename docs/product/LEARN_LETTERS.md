@@ -26,6 +26,13 @@ practised. X word tasks match its authored ending contract. C and K cannot
 oppose each other in a heard /k/ question. Printed-word activities are named
 as printed matching rather than independent sound identification.
 
+New mixed sets alternate which letter is under review across the four
+skills. Each eight-question set includes each skill on the chosen letter
+and a previously practised letter when one is available. A saved deck keeps
+its seed, review list and original schedule. A newer unsupported schedule
+must stay untouched. The two recorded Q examples, queen and quilt, provide
+supported practice only.
+
 Directions start automatically, can be replayed, and never lock answer input.
 After an error, the first answer stays saved. A visible worked example leads
 to a fresh practice question, then returns to the original round. **Back to
@@ -57,8 +64,29 @@ between rounds; partial tracing restarts its current stroke activity. Local
 checkpoints participate in learner reset and privacy cleanup. Completing a
 round provides the next round and a return to the letter picker.
 
-Verification: `tests/unit/letterPractice.test.js` covers all letters, media,
+## Word Workshop
+
+The ten freely selectable families cover all five short vowels. The initial
+29 words include net, wet and jet, then hen, pen and ten. On a return to a
+completed family, children also hear and build run, vet or den in their
+respective families. Pin and pen use the other vowel as a choice only after
+both families have been completed. Existing checkpoints keep their original
+words and tiles when the learner returns.
+
+During construction, a missed sound leaves the correct prefix in place.
+The first response stays in the record after a successful correction.
+A failed recording can be replayed or the learner can continue with support.
+Word Magic changes one sound at a time. Listening, building and changing
+words all count as practice.
+
+## Verification
+
+`tests/unit/letterPractice.test.js` covers all letters, media,
 volume, choice validity, replay and progress compatibility.
 `tests/release/learn-letters-depth.spec.js` exercises the complete journey,
 resume, errors, audio failure, pointer tracing, and tablet/phone rendering.
 Run these alongside the applicable task gates and existing phonics regression.
+
+`tests/unit/cvcWordFamilies.test.js` checks the authored units, return words
+and vowel contrasts. `tests/release/cvc-progression-recovery.spec.js` checks
+the short-e journey, recording playback, recovery and supported evidence.

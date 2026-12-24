@@ -14,9 +14,14 @@ import { reelReadLadder } from "../../src/utils/reelReadLevels.js";
 import { buildLine } from "../../src/utils/sentenceExpressLevels.js";
 import { buildSoundRacerRace } from "../../src/utils/soundRacerRace.js";
 import { buildSoundKeySession } from "../../src/features/soundkeys/content.js";
-import { buildCvcWorkshopRounds, cvcWorkshopRoundCount, buildBlendMissions } from "../../src/utils/buildingGrowingRounds.js";
+import { buildCvcWorkshopRounds, cvcWorkshopRoundCount } from "../../src/utils/buildingGrowingRounds.js";
 import { buildAdventureRoundSet } from "../../src/utils/adventureRounds.js";
-import { memoryBoards, sentencePractice, sightWordPool } from "../../src/utils/recognitionPractice.js";
+import { buildPhonicsBlendMissions, buildPhonicsGardenRounds, buildWorkshopTiles } from "../../src/components/learn/games/games/phonicsBuildingRounds.js";
+import { buildFactoryOuting, buildRecordedHopOuting } from "../../src/components/learn/games/games/sentenceWorkshopModel.js";
+import { workshopVisits } from "../../src/components/learn/games/games/valleyPractice.js";
+import { authenticRepairOptions } from "../../src/components/learn/games/games/sentencePhrasing.js";
+import { sharesSound } from "../../src/utils/questRounds.js";
+import { memoryBoards, sightWordPool } from "../../src/utils/recognitionPractice.js";
 import { buildRocketRunRound, rocketRunLadder } from "../../src/utils/rocketRunRounds.js";
 import { createWordClimbSession } from "../../src/utils/wordClimbLevels.js";
 import { buildDrumTrailRounds } from "../../src/utils/drumTrailRules.js";
@@ -34,15 +39,15 @@ function withRandom(seed, build) {
 // Every current catalogue game maps to its real content generator. This checks
 // learning words/options, not decorative particles or a changing run counter.
 const GENERATORS = {
-  "cvc-word-builder": (d, seed) => buildCvcWorkshopRounds(d, cvcWorkshopRoundCount(d), gameRandom(seed)),
+  "cvc-word-builder": (d, seed) => workshopVisits(buildCvcWorkshopRounds(d, cvcWorkshopRoundCount(d), gameRandom(`${seed}:0`))),
   "sight-word-memory": (d, seed) => memoryBoards(d, gameRandom(seed)),
-  "blend-and-build": d => buildBlendMissions(d),
-  "pop-the-word": (d, seed) => replayShuffle(sightWordPool(d), seed).slice(0, 48),
-  "word-hopscotch": (d, seed) => sentencePractice(d, 10, gameRandom(seed)),
-  "reading-race": (d, seed) => replayShuffle(SENTENCE_FIX[d], seed),
+  "blend-and-build": (d, seed) => buildPhonicsBlendMissions(d, gameRandom(seed)),
+  "pop-the-word": (d, seed) => replayShuffle(sightWordPool(d), seed).slice(0, { easy: 16, medium: 20, hard: 24 }[d]),
+  "word-hopscotch": (d, seed) => buildRecordedHopOuting(d, 10, gameRandom(seed)),
+  "reading-race": (d, seed) => replayShuffle(authenticRepairOptions(SENTENCE_FIX[d]), seed),
   "word-rescue": d => buildAdventureRoundSet("rescue", d),
-  "sound-sort-factory": d => buildAdventureRoundSet("sort", d),
-  "letter-garden": d => buildAdventureRoundSet("garden", d),
+  "sound-sort-factory": (d, seed) => buildFactoryOuting(d, gameRandom(seed)),
+  "letter-garden": (d, seed) => buildPhonicsGardenRounds(d, gameRandom(seed)),
   "rocket-run": d => buildRocketRunRound(rocketRunLadder(d)[0], { difficulty: d, count: 8 }),
   "letter-leap": (d, seed) => difficultyLadder("letter-leap", d, seed),
   "word-climb": (d, seed) => createWordClimbSession(d, gameRandom(seed)),
@@ -79,6 +84,33 @@ for (const [id, generate] of Object.entries(GENERATORS)) {
   }
 }
 
+test("custom adventures draw their first deck directly from the outing seed", () => {
+  for (const [mode, build] of [["garden", buildPhonicsGardenRounds], ["sort", buildFactoryOuting]]) {
+    const outing = buildAdventureRoundSet(mode, "medium", 0, gameRandom("231:0"), { [mode]: build });
+    assert.deepEqual(outing[mode], build("medium", gameRandom("231:0")));
+  }
+});
+
+test("workshop banks have three distinct sounds, even for c/k/ck, e/ea and s/ss", () => {
+  for (const difficulty of ["easy", "medium", "hard"]) {
+    const rounds = buildCvcWorkshopRounds(difficulty, 100, gameRandom(54));
+    const units = rounds.flatMap(item => item.units);
+    const sounds = new Map(units.map(unit => [unit.grapheme, unit.phoneme]));
+    const positions = new Set();
+    for (let seed = 1; seed <= 12; seed++) for (const target of units) {
+      const choices = buildWorkshopTiles(rounds, target, gameRandom(seed));
+      assert.deepEqual(buildWorkshopTiles(rounds, target, gameRandom(seed)), choices);
+      assert.equal(choices.length, 3);
+      assert.ok(choices.includes(target.grapheme));
+      for (const [index, tile] of choices.entries()) for (const other of choices.slice(index + 1)) {
+        assert.ok(!sharesSound(sounds.get(tile), sounds.get(other)), choices.join(", "));
+      }
+      positions.add(choices.indexOf(target.grapheme));
+    }
+    assert.equal(positions.size, 3);
+  }
+});
+
 test("CVC outings are longer, unique within a run, and leave new pictured words for replay", () => {
   assert.equal(cvcWorkshopRoundCount("easy"), 24);
   for (const difficulty of ["easy", "medium", "hard"]) {
@@ -88,7 +120,7 @@ test("CVC outings are longer, unique within a run, and leave new pictured words 
     const seen = new Set();
     const orders = new Set();
     for (let seed = 1; seed <= 12; seed++) {
-      const rounds = buildCvcWorkshopRounds(difficulty, count, gameRandom(seed));
+      const rounds = workshopVisits(buildCvcWorkshopRounds(difficulty, count, gameRandom(`${seed}:0`)));
       assert.equal(rounds.length, count);
       assert.equal(new Set(rounds.map(round => round.word)).size, count);
       rounds.forEach(round => seen.add(round.word));

@@ -98,6 +98,7 @@ immediately. Missing review metadata is not a publication queue.
 - [Rocket Run implementation](design/ROCKET_RUN_IMPLEMENTATION.md) — restored three-lane rocket game, onset selection, iPad rendering and retained courier production provenance
 - [Sound Safari production upgrade](design/SOUND_SAFARI_IMPLEMENTATION.md) — authored habitats, moving sound catches, picture and recorded-word cues
 - [Sentence Grove production upgrade](design/SENTENCE_GROVE_IMPLEMENTATION.md) — authored rover worlds, mixed printed language repairs and tool contact
+- [Arcade examples and physical feedback](design/GAME_DESIGN_BIBLE.md#arcade-examples-and-physical-feedback) — the Mission guide, controls and contact across 16 games
 - [Arcade saved journeys](design/GAME_DESIGN_BIBLE.md#arcade-saved-journeys) — twelve saved outings per Arcade game, replay variation and scoped continuity data
 - [Word Match progression](design/GAME_DESIGN_BIBLE.md#word-match-progression) — cycle-ordered matching, four-pair boards and frequency-ordered continuation
 - [Game visual and playability production guide](design/GAME_VISUAL_PLAYABILITY_PRODUCTION_GUIDE.md) — agent workflow for authored visual, asset, audio, performance and evidence quality
@@ -122,7 +123,7 @@ immediately. Missing review metadata is not a publication queue.
 
 ## Current product bibles
 
-- [Sound Seekers release bible](SOUND_SEEKERS_RELEASE_BIBLE.md) — current rounded 3D campaign: 30 places, 150 main and 60 optional missions covering 40 curriculum anchors; approved character assets, scoped saves, formative evidence and verification boundaries
+- [Sound Seekers release bible](SOUND_SEEKERS_RELEASE_BIBLE.md) — rounded 3D campaign with 30 places, 150 main missions, 60 optional missions, 30 side trips and a personal treehouse. Covers 40 curriculum anchors, approved character assets, physical play, scoped saves and verification
 - [Current Sound Seekers V2 background deliveries](../source-art/sound-seekers/v2-current-delivery.json) — current clean replacements joined to immutable historical source/generation receipts.
 - [Sound Seekers question-art sources](../tools/soundSeekersQuestionArt/sources.json) — clean cartoon source atlas registration and generation prompts; rebuild with `node tools/soundSeekersQuestionArt/build.mjs`.
 - [Sound Seekers curriculum matrix](SOUND_SEEKERS_CURRICULUM_MECHANIC_MATRIX.md)
@@ -135,7 +136,7 @@ immediately. Missing review metadata is not a publication queue.
 ## Product plans
 
 - [MAP preparation sources and historical evidence](product/MAP_PREPARATION.md) — retired standalone practice/rehearsal entry; preserves authored content provenance and historical exposure/reporting contracts. New MAP work uses the full teacher-launched Mock MAP below.
-- [Teacher-controlled Adaptive Literacy Test](product/LITERACY_MOCK_SESSIONS.md) — current 15/25/40-question K–2 Mock MAP, versioned catalogue, audio and locally paced adaptation for projected and pupil tests.
+- [Teacher-controlled Adaptive Literacy Test](product/LITERACY_MOCK_SESSIONS.md) — current 15/25/40-question K–2 Mock MAP, V18 catalogue, audio, area-specific pacing and follow-up for projected and pupil tests.
 - [Actual task-demand ladder](product/LITERACY_MOCK_DEMAND_LADDER.md) — authored demand and evidence-based pacing across all eight literacy areas.
 - [MAP Growth fidelity review](product/LITERACY_MOCK_MAP_GROWTH_RESEARCH.md) — primary NWEA sources, public question types, V15 bank audit and the rationale for V16.
 - [Literacy mock illustration provenance](../source-art/assessment/literacy-mock/provenance.json) — exact original prompt, preserved source identity, WebP delivery hash and 23-object cell mapping.

@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-13",
+  "books": [
+    {
+      "bookId": "world-discovery-a-28",
+      "reviewedAt": "2026-12-13",
+      "method": "codex-full-manuscript-and-complete-image-sequence-inspection",
+      "textFingerprint": "fnv1a64:b9f1cc7a983be393",
+      "sourceBookSha256": "81ae3f71dbb53a2f7ac77ed2a551b1cb7b4b0720ce383e390bf92fcd200b46d6",
+      "fullTextPrepAndDiscussionReviewed": true,
+      "allReferencesCoversAndPagesReviewed": true,
+      "changes": [
+        {
+          "pageNumber": 6,
+          "reason": "The question singles out the three ants facing the leaf. The fourth is beside the nest and faces the other way."
+        }
+      ],
+      "narrationTextChanged": false,
+      "discussionChanged": true,
+      "descriptionPages": [
+        6
+      ],
+      "appReadingLevel": "A",
+      "levelEvidence": "Each short clause follows one ant action or observation. Repeated nouns and the explicit statement on page 5 support the scent diagram without requiring prior knowledge.",
+      "assets": [
+        {
+          "slot": "reference",
+          "path": "source-art/world-discovery/a-28-reference.webp",
+          "sha256": "3aedc01ba3843c9e6a6b9bf302c4efb503ebdf2a8a78b9d7aec5ca388c2e0f31"
+        },
+        {
+          "slot": "cover",
+          "path": "public/guided-reading/world-discovery/a-28/cover.webp",
+          "sha256": "2c483cb9d98d82eaf46285a82d8fffd9d4082922f8012dfe7f55ce6cc24d0bec"
+        },
+        {
+          "slot": "page-01",
+          "path": "public/guided-reading/world-discovery/a-28/page-01.webp",
+          "sha256": "58a6f49ac8b629c53214ebcc7f3c71df0bf236b89cacec25e842d1aa17d9ec81"
+        },
+        {
+          "slot": "page-02",
+          "path": "public/guided-reading/world-discovery/a-28/page-02.webp",
+          "sha256": "a0e5809b55bdd8464b6d02f71106e5ebaf6788a5380dce195c90a790db6d1553"
+        },
+        {
+          "slot": "page-03",
+          "path": "public/guided-reading/world-discovery/a-28/page-03.webp",
+          "sha256": "b7123a14225817dee95df1eedcab7a556c6bd6d211b744b1a73f6bf7bd1911b4"
+        },
+        {
+          "slot": "page-04",
+          "path": "public/guided-reading/world-discovery/a-28/page-04.webp",
+          "sha256": "34ae2b8b21d0915caff0342de836ec314c40a1ac420a3fae5aa0dc9be692cd8e"
+        },
+        {
+          "slot": "page-05",
+          "path": "public/guided-reading/world-discovery/a-28/page-05.webp",
+          "sha256": "94e092c7b7bc0f41f7796441e2250dfc7a4f421c1dec8fa4fecd398163949850"
+        },
+        {
+          "slot": "page-06",
+          "path": "public/guided-reading/world-discovery/a-28/page-06.webp",
+          "sha256": "5e14b8b39863a213ee461c149f1613cdb1825ccdfa683c6785e7661aa7c39387"
+        },
+        {
+          "slot": "page-07",
+          "path": "public/guided-reading/world-discovery/a-28/page-07.webp",
+          "sha256": "04af29acb501e72496fafafca7ac1cbe7173325cdef85e510e1e8e45f521c0c2"
+        },
+        {
+          "slot": "page-08",
+          "path": "public/guided-reading/world-discovery/a-28/page-08.webp",
+          "sha256": "0502ed8d68baff901c21d3036a00fc505441bb6456798c7056cecfcb4441e184"
+        }
+      ],
+      "openFindings": []
+    },
+    {
+      "bookId": "world-discovery-b-25",
+      "reviewedAt": "2026-12-13",
+      "method": "codex-full-manuscript-and-complete-image-sequence-inspection",
+      "textFingerprint": "fnv1a64:0cb574f6616166f5",
+      "sourceBookSha256": "f189138563b0ad67dc7597a64e524a2176db7a2802bd0c6b892cfeab1f86c859",
+      "fullTextPrepAndDiscussionReviewed": true,
+      "allReferencesCoversAndPagesReviewed": true,
+      "changes": [
+        {
+          "pageNumber": 5,
+          "reason": "The question points to the missing spot on the white screen. The spot is visible on the card."
+        }
+      ],
+      "narrationTextChanged": false,
+      "discussionChanged": true,
+      "descriptionPages": [
+        5
+      ],
+      "appReadingLevel": "B",
+      "levelEvidence": "Short sentence pairs state each action and result. The same three objects and the return of the spot help a reader follow a change in the path of light.",
+      "assets": [
+        {
+          "slot": "reference",
+          "path": "source-art/world-discovery/b-25-reference.webp",
+          "sha256": "c2aa9b5f8086c03afdae199f71ac78cf946d57b924d145e9d6f49643cb4eceb2"
+        },
+        {
+          "slot": "cover",
+          "path": "public/guided-reading/world-discovery/b-25/cover.webp",
+          "sha256": "86557632f62f8bc8a3979f780191b60d9432e5a6302f29b9c5080c8a35c3c74c"
+        },
+        {
+          "slot": "page-01",
+          "path": "public/guided-reading/world-discovery/b-25/page-01.webp",
+          "sha256": "1ce2d007fb001c5f25884b8d4a8339d5c175b61d2919de61e9202ad121959391"
+        },
+        {
+          "slot": "page-02",
+          "path": "public/guided-reading/world-discovery/b-25/page-02.webp",
+          "sha256": "aacd26ecaaa148b449c1037cca6e19f0cbc385955f8b19b0de3390ad504adc77"
+        },
+        {
+          "slot": "page-03",
+          "path": "public/guided-reading/world-discovery/b-25/page-03.webp",
+          "sha256": "e8478f1febeb198a99e7e92a56336209132c9445722fdd248c25b4aaeb35995e"
+        },
+        {
+          "slot": "page-04",
+          "path": "public/guided-reading/world-discovery/b-25/page-04.webp",
+          "sha256": "23ecd6e94efdda21eb681e0d0ddc050faf84275e7c6668afb0bc7b319392d833"
+        },
+        {
+          "slot": "page-05",
+          "path": "public/guided-reading/world-discovery/b-25/page-05.webp",
+          "sha256": "129506549400335f912f7b724f5e689bbccd3b301295e5bcfcd7a0567c7c88b0"
+        },
+        {
+          "slot": "page-06",
+          "path": "public/guided-reading/world-discovery/b-25/page-06.webp",
+          "sha256": "c28bdf445b4c732b1698c1b320631b95c97ea69c57f28c279d776a6aaf6d7ede"
+        },
+        {
+          "slot": "page-07",
+          "path": "public/guided-reading/world-discovery/b-25/page-07.webp",
+          "sha256": "5117a8e40211f7b7562c46aaad48f2cd210c1450c3e50b73203807b22cc922af"
+        },
+        {
+          "slot": "page-08",
+          "path": "public/guided-reading/world-discovery/b-25/page-08.webp",
+          "sha256": "db5ce2a2100eea1b38da64604f946cf304f398acd963d948fb96f2ce1ac133fa"
+        }
+      ],
+      "openFindings": []
+    },
+    {
+      "bookId": "world-discovery-e-27",
+      "reviewedAt": "2026-12-13",
+      "method": "codex-full-manuscript-and-complete-image-sequence-inspection",
+      "textFingerprint": "fnv1a64:9ff6e6e5774bdaa5",
+      "sourceBookSha256": "5d5938dde27aa5d939d933a622bef122774081dc21299f4295dfc714b34855b7",
+      "fullTextPrepAndDiscussionReviewed": true,
+      "allReferencesCoversAndPagesReviewed": true,
+      "changes": [
+        {
+          "pageNumber": 6,
+          "reason": "The roll of dyed cloth joins weaving to the cutting on page 7. Each stage now advances the process."
+        }
+      ],
+      "narrationTextChanged": true,
+      "discussionChanged": false,
+      "descriptionPages": [
+        6
+      ],
+      "appReadingLevel": "E",
+      "levelEvidence": "A sustained account follows fibers through spinning, weaving, dyeing and sewing. The final magnification asks readers to recognize the starting material after several changes of scale.",
+      "assets": [
+        {
+          "slot": "reference",
+          "path": "source-art/world-discovery/e-27-reference.webp",
+          "sha256": "8cd1a11f44eda848b393e488ab282f44eced143a264167e2bd5341eca8ec1fbe"
+        },
+        {
+          "slot": "cover",
+          "path": "public/guided-reading/world-discovery/e-27/cover.webp",
+          "sha256": "ad654b24aa9866d48353753cef9a29d589474e854d0d51b03784c4f5d5552086"
+        },
+        {
+          "slot": "page-01",
+          "path": "public/guided-reading/world-discovery/e-27/page-01.webp",
+          "sha256": "0106a3fe8a908d75267504570529cb869beb07dd3d75c26e33f7fd526e78d8e6"
+        },
+        {
+          "slot": "page-02",
+          "path": "public/guided-reading/world-discovery/e-27/page-02.webp",
+          "sha256": "63a82f208c17de89f7caafb6ff8fecf7e109eed7dbffb2f94d1efdbafc49d467"
+        },
+        {
+          "slot": "page-03",
+          "path": "public/guided-reading/world-discovery/e-27/page-03.webp",
+          "sha256": "9743e415b24cf41d98f20e8f9c5f9c3a4b7e1ae375b12b11d4c847c2cadfeb65"
+        },
+        {
+          "slot": "page-04",
+          "path": "public/guided-reading/world-discovery/e-27/page-04.webp",
+          "sha256": "37a9c005feff52b58668c185e5a29f0dab74e95f3b03397da7ee529e2192d2c5"
+        },
+        {
+          "slot": "page-05",
+          "path": "public/guided-reading/world-discovery/e-27/page-05.webp",
+          "sha256": "63d6b7506d64d48fc85c1674088f15f1777df75215d5df9976aaa6b4b619cc78"
+        },
+        {
+          "slot": "page-06",
+          "path": "public/guided-reading/world-discovery/e-27/page-06.webp",
+          "sha256": "11dae6b27fc14b3c32c4a7c75d9d4cb8fd0140a60898de655457e3e8d0c472d1"
+        },
+        {
+          "slot": "page-07",
+          "path": "public/guided-reading/world-discovery/e-27/page-07.webp",
+          "sha256": "55fac8cbedca5cfd725a7282b8cca1c4ec07751887fb525f885e005453da8fef"
+        },
+        {
+          "slot": "page-08",
+          "path": "public/guided-reading/world-discovery/e-27/page-08.webp",
+          "sha256": "667974cac28de29ff464d47d4b0369b4c04469039e75d618a001d59efc479771"
+        },
+        {
+          "slot": "page-09",
+          "path": "public/guided-reading/world-discovery/e-27/page-09.webp",
+          "sha256": "e98e1ccfd70acfec92ca51a19bcb300f6ae77753ab27a24981ddfc8381760b1c"
+        },
+        {
+          "slot": "page-10",
+          "path": "public/guided-reading/world-discovery/e-27/page-10.webp",
+          "sha256": "52809fea95e11aa5ff624b3baea302b5b98cd9927537485dbed9e067a2f0b5fa"
+        }
+      ],
+      "openFindings": []
+    },
+    {
+      "bookId": "world-discovery-e-29",
+      "reviewedAt": "2026-12-13",
+      "method": "codex-full-manuscript-and-complete-image-sequence-inspection",
+      "textFingerprint": "fnv1a64:c56d5f7949ce9bef",
+      "sourceBookSha256": "960dd2997307bbbc71f5fc432762cf8dfc89275c664b59683736879be5bbc443",
+      "fullTextPrepAndDiscussionReviewed": true,
+      "allReferencesCoversAndPagesReviewed": true,
+      "changes": [
+        {
+          "pageNumber": 10,
+          "reason": "The final comparison pairs turning the handle with spinning the shirt. Page 9 has already explained drying."
+        }
+      ],
+      "narrationTextChanged": true,
+      "discussionChanged": false,
+      "descriptionPages": [
+        10
+      ],
+      "appReadingLevel": "E",
+      "levelEvidence": "The reader returns to the first washday to match each action to a machine function. The damp shirt in both sequences supports the distinction between removing excess water and drying.",
+      "assets": [
+        {
+          "slot": "reference",
+          "path": "source-art/world-discovery/e-29-reference.webp",
+          "sha256": "a47d0b1fd66a388b98592ce74465886601a97912d00f8c1fee4b631efc456b18"
+        },
+        {
+          "slot": "cover",
+          "path": "public/guided-reading/world-discovery/e-29/cover.webp",
+          "sha256": "2c70fe9e350a0cbc0aa90197eb36078c61b90a34719db70db7038d8ce0630c4b"
+        },
+        {
+          "slot": "page-01",
+          "path": "public/guided-reading/world-discovery/e-29/page-01.webp",
+          "sha256": "d2a958f43c72199ce751a3757dc985ef2c0b777fd2fd8aa7e1e88aaef2f0fa84"
+        },
+        {
+          "slot": "page-02",
+          "path": "public/guided-reading/world-discovery/e-29/page-02.webp",
+          "sha256": "6a04f1d547de8e183144c526e4303d47f869051653456df01340ee51dc1f21d5"
+        },
+        {
+          "slot": "page-03",
+          "path": "public/guided-reading/world-discovery/e-29/page-03.webp",
+          "sha256": "b29904543871b22adb9e93b0973b6f4158b30a6f66e5a354e2c3d932029fbaff"
+        },
+        {
+          "slot": "page-04",
+          "path": "public/guided-reading/world-discovery/e-29/page-04.webp",
+          "sha256": "a54b87f4272cdfbce73f5845f4a6667317fab2b6bcf1fdaa71942a959557fb86"
+        },
+        {
+          "slot": "page-05",
+          "path": "public/guided-reading/world-discovery/e-29/page-05.webp",
+          "sha256": "2a2f6c0f919066af1abde44e678f790c0a48e92aace561e91b02cbb3deae07c8"
+        },
+        {
+          "slot": "page-06",
+          "path": "public/guided-reading/world-discovery/e-29/page-06.webp",
+          "sha256": "be5af8abe2b7544fe0134405520c27d9a35472dae679cd53b37a47b3aac380f6"
+        },
+        {
+          "slot": "page-07",
+          "path": "public/guided-reading/world-discovery/e-29/page-07.webp",
+          "sha256": "3bd975605133cae14c8f5160077b60db075cc2b4951532b73b394d763a2f6bcf"
+        },
+        {
+          "slot": "page-08",
+          "path": "public/guided-reading/world-discovery/e-29/page-08.webp",
+          "sha256": "a978ec16fbe8b9733c623aa704713a8f665ed7b411a7f2ec3d00d30599a292fa"
+        },
+        {
+          "slot": "page-09",
+          "path": "public/guided-reading/world-discovery/e-29/page-09.webp",
+          "sha256": "865db95a454c4a1c31c147bb983376260d2be68cfb9cd5b69bddc7b2b8b3ec80"
+        },
+        {
+          "slot": "page-10",
+          "path": "public/guided-reading/world-discovery/e-29/page-10.webp",
+          "sha256": "1aa0aa5b0e37e14d25b6dc1b49af376b2f58e1dbed2414ee81968fb2d3b60459"
+        }
+      ],
+      "openFindings": []
+    }
+  ]
+}

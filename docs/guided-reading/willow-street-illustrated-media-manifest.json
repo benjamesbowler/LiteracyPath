@@ -45,7 +45,7 @@
       "sha256": "a304ffd9b7a79698d7912f5edcc2b6f7797f47d9f7adc5300bcb7da8a49c0d9d",
       "width": 1365,
       "height": 768,
-      "textSha256": "8618411eca22728c2fde9243fe4be83e5f842fbfd1e91b1262b66e441e9a89a0",
+      "textSha256": "34acee4ce4f98dc7967814fd48a54edd09868864c4e38dc943426a3ffd416f8c",
       "briefSha256": "fe093a64c570601356b03c62b7077d68ad697e788accf1bf0d0c6e2d34520632",
       "visualTreatment": "willow-street-illustrated",
       "generatorProvenance": "self-created",
@@ -53,13 +53,43 @@
       "directReview": {
         "state": "approved-original-detail",
         "reviewedSha256": "a304ffd9b7a79698d7912f5edcc2b6f7797f47d9f7adc5300bcb7da8a49c0d9d",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained."
+        "reviewedAt": "2026-12-12",
+        "notes": "Maya finds a blue cup in the yellow box. Samir’s green box contains a green apple."
       },
       "sourceImageGenOutput": "exec-80e7112e-31b7-48b6-b801-d54c98418562.png",
       "cacheVersion": "a304ffd9b7a7",
       "sourceNativeSha256": "d9e613e9020062ea9f8d10fc7aab9298025997681195aabc9322910e49c1906b",
-      "productionPrompt": "Edit second reference scene FRAMING ONLY, preserve exact clue positions/exchange/objects/faceexpressions. First reference is clean consistent school/children. Zoom camera out30percent so people and objects occupy only CENTRAL60PERCENT width/height. Highest Maya puff point must be y18percent, Samirhairtop y22percent orlower, BOTH whole shoes if visible must be ABOVE y68percent. Keep lower22percent quiet CREAM band. Include full shoes with plainfloor above cream; don't slice feet at cream edge. Maya TEAL pants PLUM shoes, Samir CHARCOAL pants WHITEBLUE shoes. No extra foods or duplicatedclues. Allfaceshandsboxesapplecupspoonnapkin safelyinset>=12percent, samecharacters. MAYA small upperfrontTOOTHGAP visible ifsmiling. Style solidflatfills, ONE hardedgecelshadow, crispdarkoutlines, no grain/brush/fuzz/gradients. Childcharacters remain same size relativeeachother. Landscape16:9."
+      "productionPrompt": "Edit second reference scene FRAMING ONLY, preserve exact clue positions/exchange/objects/faceexpressions. First reference is clean consistent school/children. Zoom camera out30percent so people and objects occupy only CENTRAL60PERCENT width/height. Highest Maya puff point must be y18percent, Samirhairtop y22percent orlower, BOTH whole shoes if visible must be ABOVE y68percent. Keep lower22percent quiet CREAM band. Include full shoes with plainfloor above cream; don't slice feet at cream edge. Maya TEAL pants PLUM shoes, Samir CHARCOAL pants WHITEBLUE shoes. No extra foods or duplicatedclues. Allfaceshandsboxesapplecupspoonnapkin safelyinset>=12percent, samecharacters. MAYA small upperfrontTOOTHGAP visible ifsmiling. Style solidflatfills, ONE hardedgecelshadow, crispdarkoutlines, no grain/brush/fuzz/gradients. Childcharacters remain same size relativeeachother. Landscape16:9.",
+      "previousVersions": [
+        {
+          "supersededAt": "2026-12-12",
+          "reason": "retained-image-current-manuscript-review",
+          "recordSha256": "c0fc5a6b7a5a9d0745ec62c6bde0ba838b6cd68619c73f9c9b02876e644005d0",
+          "record": {
+            "bookId": "willow-street-the-lunchbox-mix-up",
+            "pageNumber": 1,
+            "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-01.webp",
+            "sha256": "a304ffd9b7a79698d7912f5edcc2b6f7797f47d9f7adc5300bcb7da8a49c0d9d",
+            "width": 1365,
+            "height": 768,
+            "textSha256": "8618411eca22728c2fde9243fe4be83e5f842fbfd1e91b1262b66e441e9a89a0",
+            "briefSha256": "fe093a64c570601356b03c62b7077d68ad697e788accf1bf0d0c6e2d34520632",
+            "visualTreatment": "willow-street-illustrated",
+            "generatorProvenance": "self-created",
+            "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
+            "directReview": {
+              "state": "approved-original-detail",
+              "reviewedSha256": "a304ffd9b7a79698d7912f5edcc2b6f7797f47d9f7adc5300bcb7da8a49c0d9d",
+              "reviewedAt": "2026-10-30T05:11:12Z",
+              "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained."
+            },
+            "sourceImageGenOutput": "exec-80e7112e-31b7-48b6-b801-d54c98418562.png",
+            "cacheVersion": "a304ffd9b7a7",
+            "sourceNativeSha256": "d9e613e9020062ea9f8d10fc7aab9298025997681195aabc9322910e49c1906b",
+            "productionPrompt": "Edit second reference scene FRAMING ONLY, preserve exact clue positions/exchange/objects/faceexpressions. First reference is clean consistent school/children. Zoom camera out30percent so people and objects occupy only CENTRAL60PERCENT width/height. Highest Maya puff point must be y18percent, Samirhairtop y22percent orlower, BOTH whole shoes if visible must be ABOVE y68percent. Keep lower22percent quiet CREAM band. Include full shoes with plainfloor above cream; don't slice feet at cream edge. Maya TEAL pants PLUM shoes, Samir CHARCOAL pants WHITEBLUE shoes. No extra foods or duplicatedclues. Allfaceshandsboxesapplecupspoonnapkin safelyinset>=12percent, samecharacters. MAYA small upperfrontTOOTHGAP visible ifsmiling. Style solidflatfills, ONE hardedgecelshadow, crispdarkoutlines, no grain/brush/fuzz/gradients. Childcharacters remain same size relativeeachother. Landscape16:9."
+          }
+        }
+      ]
     },
     {
       "bookId": "willow-street-the-lunchbox-mix-up",
@@ -68,7 +98,7 @@
       "sha256": "26583032686b8491e41ce566f3338e48941b097f916499d019fe52ebadfc5add",
       "width": 1365,
       "height": 768,
-      "textSha256": "c2ffddea1575626b39baa7f651d9d1a6ac89bfda8f8ae39a0ef59610ca256823",
+      "textSha256": "09fe200d4c8a801a97c7fa2ee21b3d2285364db77db7d24409471cfa9316caf8",
       "briefSha256": "b522a8847afa87ab548155a522bcdd039ff6699e2d2878d0a2405777387b9270",
       "visualTreatment": "willow-street-illustrated",
       "generatorProvenance": "self-created",
@@ -76,8 +106,8 @@
       "directReview": {
         "state": "approved-original-detail",
         "reviewedSha256": "26583032686b8491e41ce566f3338e48941b097f916499d019fe52ebadfc5add",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained."
+        "reviewedAt": "2026-12-12",
+        "notes": "The two children hold up their own boxes. The spoon rests on the napkin between the boxes."
       },
       "sourceImageGenOutput": "exec-65df2841-2438-4a32-893b-b8dbffedc696.png",
       "cacheVersion": "26583032686b",
@@ -114,7 +144,69 @@
           "Gives visible color cues for each owner before the contents are exchanged."
         ],
         "priorTextSha256": "9dd7738bf6474d977c683ea3fa279b5afd29d7b4dd00f2ade784ebaaa88925ff"
-      }
+      },
+      "previousVersions": [
+        {
+          "supersededAt": "2026-12-12",
+          "reason": "retained-image-current-manuscript-review",
+          "recordSha256": "fcbba8a8ca90b66071c89e45abc4ee761a4b55586700b7368e1a16807f7824fc",
+          "record": {
+            "bookId": "willow-street-the-lunchbox-mix-up",
+            "pageNumber": 2,
+            "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-02.webp",
+            "sha256": "26583032686b8491e41ce566f3338e48941b097f916499d019fe52ebadfc5add",
+            "width": 1365,
+            "height": 768,
+            "textSha256": "c2ffddea1575626b39baa7f651d9d1a6ac89bfda8f8ae39a0ef59610ca256823",
+            "briefSha256": "b522a8847afa87ab548155a522bcdd039ff6699e2d2878d0a2405777387b9270",
+            "visualTreatment": "willow-street-illustrated",
+            "generatorProvenance": "self-created",
+            "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
+            "directReview": {
+              "state": "approved-original-detail",
+              "reviewedSha256": "26583032686b8491e41ce566f3338e48941b097f916499d019fe52ebadfc5add",
+              "reviewedAt": "2026-10-30T05:11:12Z",
+              "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained."
+            },
+            "sourceImageGenOutput": "exec-65df2841-2438-4a32-893b-b8dbffedc696.png",
+            "cacheVersion": "26583032686b",
+            "editorialReview20260922": {
+              "reviewedAt": "2026-09-22",
+              "reviewer": "Independent editorial review lane",
+              "method": "Complete current main three-book Willow sequences inspected by the independent review lane; parent confirmed the text repair against labels visibly on the lunchbox lids.",
+              "notes": [
+                "The retained main picture has cream label patches on both open lids. The final sentence now says on both lunchboxes, replacing beside each lunchbox. Image bytes and current main image review remain unchanged."
+              ],
+              "evidencePaths": [
+                ".artifacts/editorial-repair/integration-review-conflicts.json",
+                "public/guided-reading/willow-street/the-lunchbox-mix-up/page-02.webp"
+              ],
+              "evidenceLimits": "Image inspection was performed by the independent review lane; this refresh binds its confirmed observation to exact runtime text. No new listening or physical-device observation.",
+              "priorFingerprint": {
+                "textSha256": "88d6d15da1063d88b12a9c98a5268d72dd04cf713b4707d94da2dd70fdf40bab"
+              }
+            },
+            "sourceNativeSha256": "32417a10aa115d8a472378e4969c1f3114d6973c1ab7df6d2444f9bec2ef4c03",
+            "productionPrompt": "Edit second reference scene FRAMING ONLY, preserve exact clue positions/exchange/objects/faceexpressions. First reference is clean consistent school/children. Zoom camera out30percent so people and objects occupy only CENTRAL60PERCENT width/height. Highest Maya puff point must be y18percent, Samirhairtop y22percent orlower, BOTH whole shoes if visible must be ABOVE y68percent. Keep lower22percent quiet CREAM band. Include full shoes with plainfloor above cream; don't slice feet at cream edge. Maya TEAL pants PLUM shoes, Samir CHARCOAL pants WHITEBLUE shoes. No extra foods or duplicatedclues. Allfaceshandsboxesapplecupspoonnapkin safelyinset>=12percent, samecharacters. MAYA small upperfrontTOOTHGAP visible ifsmiling. Style solidflatfills, ONE hardedgecelshadow, crispdarkoutlines, no grain/brush/fuzz/gradients. Childcharacters remain same size relativeeachother. Landscape16:9.",
+            "editorialReview20261111": {
+              "reviewedAt": "2026-11-11",
+              "method": "Original-detail review against the current wording and the complete ordered story.",
+              "notes": [
+                "Maya points to the patch on her yellow box; Samir holds his green box. Both patches are blank. The cup and apple remain in the wrong boxes."
+              ],
+              "priorTextSha256": "dd2aa19f4f536afc1330c8321f56e039518a6101fca146094f057489b8ebc870"
+            },
+            "editorialReview20261122": {
+              "reviewedAt": "2026-11-22",
+              "method": "The changed line was compared with the installed artwork in the ordered book sequence.",
+              "notes": [
+                "Gives visible color cues for each owner before the contents are exchanged."
+              ],
+              "priorTextSha256": "9dd7738bf6474d977c683ea3fa279b5afd29d7b4dd00f2ade784ebaaa88925ff"
+            }
+          }
+        }
+      ]
     },
     {
       "bookId": "willow-street-the-lunchbox-mix-up",
@@ -123,7 +215,7 @@
       "sha256": "44380fb230d1c7b22a53a3526b2ee1ef6c1a29511675da9e96e4511f8e9f0b30",
       "width": 1365,
       "height": 768,
-      "textSha256": "8c1110ea7becc4c1690ee922cf68521525f2fd524511482dd56049c93cc2de7d",
+      "textSha256": "d332181e0e655421fc7116fbd16cc3f30ee8f141d2e0de0432be670d65a901f6",
       "briefSha256": "f77c85ac826b963a81deb7d9dc24a552ecac01d1273222f8e4838531314258e9",
       "visualTreatment": "willow-street-illustrated",
       "generatorProvenance": "self-created",
@@ -131,8 +223,8 @@
       "directReview": {
         "state": "approved-original-detail",
         "reviewedSha256": "44380fb230d1c7b22a53a3526b2ee1ef6c1a29511675da9e96e4511f8e9f0b30",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained."
+        "reviewedAt": "2026-12-12",
+        "notes": "Samir points at the apple. The cup is still in Maya’s yellow box."
       },
       "sourceImageGenOutput": "exec-297a55cd-9cab-4817-afc2-f182819a845d.png",
       "cacheVersion": "44380fb230d1",
@@ -145,7 +237,45 @@
           "Samir points to Maya’s apple in his own green lunchbox. Maya holds her yellow box with the blue cup inside. The spoon stays beside the napkin."
         ],
         "priorTextSha256": "bb23a11859a5f293b807425c49571fb8ed5b28d23ec5d70e03ef39f2830abab3"
-      }
+      },
+      "previousVersions": [
+        {
+          "supersededAt": "2026-12-12",
+          "reason": "retained-image-current-manuscript-review",
+          "recordSha256": "d0d5917391c9241f0938951c6ec07d234af486377a0aed15ae73aaf8b587e636",
+          "record": {
+            "bookId": "willow-street-the-lunchbox-mix-up",
+            "pageNumber": 3,
+            "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-03.webp",
+            "sha256": "44380fb230d1c7b22a53a3526b2ee1ef6c1a29511675da9e96e4511f8e9f0b30",
+            "width": 1365,
+            "height": 768,
+            "textSha256": "8c1110ea7becc4c1690ee922cf68521525f2fd524511482dd56049c93cc2de7d",
+            "briefSha256": "f77c85ac826b963a81deb7d9dc24a552ecac01d1273222f8e4838531314258e9",
+            "visualTreatment": "willow-street-illustrated",
+            "generatorProvenance": "self-created",
+            "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
+            "directReview": {
+              "state": "approved-original-detail",
+              "reviewedSha256": "44380fb230d1c7b22a53a3526b2ee1ef6c1a29511675da9e96e4511f8e9f0b30",
+              "reviewedAt": "2026-10-30T05:11:12Z",
+              "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained."
+            },
+            "sourceImageGenOutput": "exec-297a55cd-9cab-4817-afc2-f182819a845d.png",
+            "cacheVersion": "44380fb230d1",
+            "sourceNativeSha256": "770ce93659cec04a2ccaebf26bbb9b62db002d98a67f3d99780cf55843f7ff7b",
+            "productionPrompt": "Edit this exact clean flat outlined cartoon only to correct classroom table geometry. The foreground table must be one RECTANGULAR light oak school table, straight long front edge, straight side edges, FOUR right angle corners, four grey metal legs. It must not be oval, round, octagonal or have clipped corners. Preserve the current safely inset characters, hands, correct lunch props, outfits, positions, proportions and wide framing. Samir points at the green apple inside green lunchbox; blue cup is inside yellow lunchbox. Preserve all these clues. Keep sage chairs and tall windows, crisp bold outlines, uniform solid fills, one simple hard edge cel shadow, plain cream lower 22% footer. No lettering or invented detail.",
+            "editorialReview20261111": {
+              "reviewedAt": "2026-11-11",
+              "method": "Original-detail review against the current wording and the complete ordered story.",
+              "notes": [
+                "Samir points to Maya’s apple in his own green lunchbox. Maya holds her yellow box with the blue cup inside. The spoon stays beside the napkin."
+              ],
+              "priorTextSha256": "bb23a11859a5f293b807425c49571fb8ed5b28d23ec5d70e03ef39f2830abab3"
+            }
+          }
+        }
+      ]
     },
     {
       "bookId": "willow-street-the-lunchbox-mix-up",
@@ -154,7 +284,7 @@
       "sha256": "a07bb1a4aa8b70d926af10779a9e8570b7d788858b605a45669236fe3df3510e",
       "width": 1365,
       "height": 768,
-      "textSha256": "8a82861ed3b5b744613068f82db050df1305a7e2cdd09dc156de542c78b9ce38",
+      "textSha256": "db67fff40863a5c4caf563170037a46efad160af93ada7afc38712e170a7ffcb",
       "briefSha256": "a3eba2f7a2b1b77b48c80502293c9eda1a83fdeb72313525204ac858eababbce",
       "visualTreatment": "willow-street-illustrated",
       "generatorProvenance": "self-created",
@@ -162,8 +292,8 @@
       "directReview": {
         "state": "approved-original-detail",
         "reviewedSha256": "a07bb1a4aa8b70d926af10779a9e8570b7d788858b605a45669236fe3df3510e",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained."
+        "reviewedAt": "2026-12-12",
+        "notes": "The cup and apple cross the table. The spoon remains beside the orange napkin."
       },
       "sourceImageGenOutput": "exec-3d359dda-15e8-4b91-bc76-4f8bd09bc4d9.png",
       "cacheVersion": "a07bb1a4aa8b",
@@ -176,7 +306,45 @@
           "Names exactly what the children exchange and the object they missed."
         ],
         "priorTextSha256": "1ede808e18edc70b42f8241a7f7589687c03871091239eb28b3e27c0060b7936"
-      }
+      },
+      "previousVersions": [
+        {
+          "supersededAt": "2026-12-12",
+          "reason": "retained-image-current-manuscript-review",
+          "recordSha256": "2dc42e4174cc49370d93f6edf85f707377cab0849c2a4d74d9ef5c94489d5780",
+          "record": {
+            "bookId": "willow-street-the-lunchbox-mix-up",
+            "pageNumber": 4,
+            "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-04.webp",
+            "sha256": "a07bb1a4aa8b70d926af10779a9e8570b7d788858b605a45669236fe3df3510e",
+            "width": 1365,
+            "height": 768,
+            "textSha256": "8a82861ed3b5b744613068f82db050df1305a7e2cdd09dc156de542c78b9ce38",
+            "briefSha256": "a3eba2f7a2b1b77b48c80502293c9eda1a83fdeb72313525204ac858eababbce",
+            "visualTreatment": "willow-street-illustrated",
+            "generatorProvenance": "self-created",
+            "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
+            "directReview": {
+              "state": "approved-original-detail",
+              "reviewedSha256": "a07bb1a4aa8b70d926af10779a9e8570b7d788858b605a45669236fe3df3510e",
+              "reviewedAt": "2026-10-30T05:11:12Z",
+              "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained."
+            },
+            "sourceImageGenOutput": "exec-3d359dda-15e8-4b91-bc76-4f8bd09bc4d9.png",
+            "cacheVersion": "a07bb1a4aa8b",
+            "sourceNativeSha256": "43b371acc63e7090cf8366785fa477c077839b31c43928b2bab9dd95abb9267d",
+            "productionPrompt": "Edit this exact clean flat outlined cartoon only to correct classroom table geometry. The foreground table must be one RECTANGULAR light oak school table, straight long front edge, straight side edges, FOUR right angle corners, four grey metal legs. It must not be oval, round, octagonal or have clipped corners. Preserve the current safely inset characters, hands, correct lunch props, outfits, positions, proportions and wide framing. Remove the small wall noticeboard with grey markings at left completely, leave plain cream wall. Preserve the simultaneous exchange: Maya left extends ONE blue cup to Samir right; Samir extends ONE green apple to Maya; empty yellow lunchbox remains left and empty green lunchbox remains right; ONE silver spoon and folded orange napkin stay on Samir side. Keep sage chairs and tall windows, crisp bold outlines, uniform solid fills, one simple hard edge cel shadow, plain cream lower 22% footer. No lettering or invented detail.",
+            "editorialReview20261122": {
+              "reviewedAt": "2026-11-22",
+              "method": "The changed line was compared with the installed artwork in the ordered book sequence.",
+              "notes": [
+                "Names exactly what the children exchange and the object they missed."
+              ],
+              "priorTextSha256": "1ede808e18edc70b42f8241a7f7589687c03871091239eb28b3e27c0060b7936"
+            }
+          }
+        }
+      ]
     },
     {
       "bookId": "willow-street-the-lunchbox-mix-up",
@@ -185,7 +353,7 @@
       "sha256": "8be1b6fb486e7a3702b8d9ab32db0918903b33194fac45177deec1ea7bc8337d",
       "width": 1365,
       "height": 768,
-      "textSha256": "bddae8258fcdf95b0089cec87646f1de32e646b325d68f2db28ffc79af7eec33",
+      "textSha256": "c93cfbcd316a08839ef80b927c035e82a5699314d0b0f0d5d37f290f3e84c449",
       "briefSha256": "fa2d1bb6dd5a28927af734701a01b9bed31c07f8eaf9b4db28cd2628a659f0cf",
       "visualTreatment": "willow-street-illustrated",
       "generatorProvenance": "self-created",
@@ -193,13 +361,43 @@
       "directReview": {
         "state": "approved-original-detail",
         "reviewedSha256": "8be1b6fb486e7a3702b8d9ab32db0918903b33194fac45177deec1ea7bc8337d",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained."
+        "reviewedAt": "2026-12-12",
+        "notes": "Maya points at the missed spoon. She has the apple and Samir holds the cup."
       },
       "sourceImageGenOutput": "exec-3ff37980-4d13-48f1-93ee-72e46f5f441c.png",
       "cacheVersion": "8be1b6fb486e",
       "sourceNativeSha256": "ad17a006bf33fb3544b893a6d701123342636fcc5a1c525edfa46367fcf4e267",
-      "productionPrompt": "Edit second reference scene FRAMING ONLY, preserve exact clue positions/exchange/objects/faceexpressions. First reference is clean consistent school/children. Zoom camera out30percent so people and objects occupy only CENTRAL60PERCENT width/height. Highest Maya puff point must be y18percent, Samirhairtop y22percent orlower, BOTH whole shoes if visible must be ABOVE y68percent. Keep lower22percent quiet CREAM band. Include full shoes with plainfloor above cream; don't slice feet at cream edge. Maya TEAL pants PLUM shoes, Samir CHARCOAL pants WHITEBLUE shoes. No extra foods or duplicatedclues. Allfaceshandsboxesapplecupspoonnapkin safelyinset>=12percent, samecharacters. MAYA small upperfrontTOOTHGAP visible ifsmiling. Style solidflatfills, ONE hardedgecelshadow, crispdarkoutlines, no grain/brush/fuzz/gradients. Childcharacters remain same size relativeeachother. Landscape16:9."
+      "productionPrompt": "Edit second reference scene FRAMING ONLY, preserve exact clue positions/exchange/objects/faceexpressions. First reference is clean consistent school/children. Zoom camera out30percent so people and objects occupy only CENTRAL60PERCENT width/height. Highest Maya puff point must be y18percent, Samirhairtop y22percent orlower, BOTH whole shoes if visible must be ABOVE y68percent. Keep lower22percent quiet CREAM band. Include full shoes with plainfloor above cream; don't slice feet at cream edge. Maya TEAL pants PLUM shoes, Samir CHARCOAL pants WHITEBLUE shoes. No extra foods or duplicatedclues. Allfaceshandsboxesapplecupspoonnapkin safelyinset>=12percent, samecharacters. MAYA small upperfrontTOOTHGAP visible ifsmiling. Style solidflatfills, ONE hardedgecelshadow, crispdarkoutlines, no grain/brush/fuzz/gradients. Childcharacters remain same size relativeeachother. Landscape16:9.",
+      "previousVersions": [
+        {
+          "supersededAt": "2026-12-12",
+          "reason": "retained-image-current-manuscript-review",
+          "recordSha256": "5ddf05114e39fe931e27a18ebde83449e6e8d6445bdd31285849f25b748b537e",
+          "record": {
+            "bookId": "willow-street-the-lunchbox-mix-up",
+            "pageNumber": 5,
+            "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-05.webp",
+            "sha256": "8be1b6fb486e7a3702b8d9ab32db0918903b33194fac45177deec1ea7bc8337d",
+            "width": 1365,
+            "height": 768,
+            "textSha256": "bddae8258fcdf95b0089cec87646f1de32e646b325d68f2db28ffc79af7eec33",
+            "briefSha256": "fa2d1bb6dd5a28927af734701a01b9bed31c07f8eaf9b4db28cd2628a659f0cf",
+            "visualTreatment": "willow-street-illustrated",
+            "generatorProvenance": "self-created",
+            "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
+            "directReview": {
+              "state": "approved-original-detail",
+              "reviewedSha256": "8be1b6fb486e7a3702b8d9ab32db0918903b33194fac45177deec1ea7bc8337d",
+              "reviewedAt": "2026-10-30T05:11:12Z",
+              "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained."
+            },
+            "sourceImageGenOutput": "exec-3ff37980-4d13-48f1-93ee-72e46f5f441c.png",
+            "cacheVersion": "8be1b6fb486e",
+            "sourceNativeSha256": "ad17a006bf33fb3544b893a6d701123342636fcc5a1c525edfa46367fcf4e267",
+            "productionPrompt": "Edit second reference scene FRAMING ONLY, preserve exact clue positions/exchange/objects/faceexpressions. First reference is clean consistent school/children. Zoom camera out30percent so people and objects occupy only CENTRAL60PERCENT width/height. Highest Maya puff point must be y18percent, Samirhairtop y22percent orlower, BOTH whole shoes if visible must be ABOVE y68percent. Keep lower22percent quiet CREAM band. Include full shoes with plainfloor above cream; don't slice feet at cream edge. Maya TEAL pants PLUM shoes, Samir CHARCOAL pants WHITEBLUE shoes. No extra foods or duplicatedclues. Allfaceshandsboxesapplecupspoonnapkin safelyinset>=12percent, samecharacters. MAYA small upperfrontTOOTHGAP visible ifsmiling. Style solidflatfills, ONE hardedgecelshadow, crispdarkoutlines, no grain/brush/fuzz/gradients. Childcharacters remain same size relativeeachother. Landscape16:9."
+          }
+        }
+      ]
     },
     {
       "bookId": "willow-street-the-lunchbox-mix-up",
@@ -208,7 +406,7 @@
       "sha256": "56909ea46d5a06ef2a1f3a58f949efb6020b7805988e6753d1827d49d426cfb0",
       "width": 1365,
       "height": 768,
-      "textSha256": "101bf4d78c558644744bee4f52c989dbdeb5e4ef5f3cadf54358eb0df73ca636",
+      "textSha256": "cdb7f979c5b2fd0d970f404848d009b9362eb0875b02eba23b9fdea038c491cb",
       "briefSha256": "1c0688472dfe27487cfa1f586a27d12b98d8f8cbec877020ee940ba8fbd39a65",
       "visualTreatment": "willow-street-illustrated",
       "generatorProvenance": "self-created",
@@ -216,13 +414,43 @@
       "directReview": {
         "state": "approved-original-detail",
         "reviewedSha256": "56909ea46d5a06ef2a1f3a58f949efb6020b7805988e6753d1827d49d426cfb0",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained."
+        "reviewedAt": "2026-12-12",
+        "notes": "Samir offers Maya the spoon. Their boxes are closed and the napkin stays on his side."
       },
       "sourceImageGenOutput": "exec-5facbe43-27b8-4511-893f-f8f8ed781aeb.png",
       "cacheVersion": "56909ea46d5a",
       "sourceNativeSha256": "1f402245e81a89cb1c47d75dcdfc3d82a3c8a109f4fa6bb828542222d8c47dbd",
-      "productionPrompt": "Edit second reference scene FRAMING ONLY, preserve exact clue positions/exchange/objects/faceexpressions. First reference is clean consistent school/children. Zoom camera out30percent so people and objects occupy only CENTRAL60PERCENT width/height. Highest Maya puff point must be y18percent, Samirhairtop y22percent orlower, BOTH whole shoes if visible must be ABOVE y68percent. Keep lower22percent quiet CREAM band. Include full shoes with plainfloor above cream; don't slice feet at cream edge. Maya TEAL pants PLUM shoes, Samir CHARCOAL pants WHITEBLUE shoes. No extra foods or duplicatedclues. Allfaceshandsboxesapplecupspoonnapkin safelyinset>=12percent, samecharacters. MAYA small upperfrontTOOTHGAP visible ifsmiling. Style solidflatfills, ONE hardedgecelshadow, crispdarkoutlines, no grain/brush/fuzz/gradients. Childcharacters remain same size relativeeachother. Landscape16:9."
+      "productionPrompt": "Edit second reference scene FRAMING ONLY, preserve exact clue positions/exchange/objects/faceexpressions. First reference is clean consistent school/children. Zoom camera out30percent so people and objects occupy only CENTRAL60PERCENT width/height. Highest Maya puff point must be y18percent, Samirhairtop y22percent orlower, BOTH whole shoes if visible must be ABOVE y68percent. Keep lower22percent quiet CREAM band. Include full shoes with plainfloor above cream; don't slice feet at cream edge. Maya TEAL pants PLUM shoes, Samir CHARCOAL pants WHITEBLUE shoes. No extra foods or duplicatedclues. Allfaceshandsboxesapplecupspoonnapkin safelyinset>=12percent, samecharacters. MAYA small upperfrontTOOTHGAP visible ifsmiling. Style solidflatfills, ONE hardedgecelshadow, crispdarkoutlines, no grain/brush/fuzz/gradients. Childcharacters remain same size relativeeachother. Landscape16:9.",
+      "previousVersions": [
+        {
+          "supersededAt": "2026-12-12",
+          "reason": "retained-image-current-manuscript-review",
+          "recordSha256": "86d0d62c32a39ad0c059c7d0a8af70463ea1b1bb26211c51f697b67c96425b10",
+          "record": {
+            "bookId": "willow-street-the-lunchbox-mix-up",
+            "pageNumber": 6,
+            "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-06.webp",
+            "sha256": "56909ea46d5a06ef2a1f3a58f949efb6020b7805988e6753d1827d49d426cfb0",
+            "width": 1365,
+            "height": 768,
+            "textSha256": "101bf4d78c558644744bee4f52c989dbdeb5e4ef5f3cadf54358eb0df73ca636",
+            "briefSha256": "1c0688472dfe27487cfa1f586a27d12b98d8f8cbec877020ee940ba8fbd39a65",
+            "visualTreatment": "willow-street-illustrated",
+            "generatorProvenance": "self-created",
+            "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
+            "directReview": {
+              "state": "approved-original-detail",
+              "reviewedSha256": "56909ea46d5a06ef2a1f3a58f949efb6020b7805988e6753d1827d49d426cfb0",
+              "reviewedAt": "2026-10-30T05:11:12Z",
+              "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained."
+            },
+            "sourceImageGenOutput": "exec-5facbe43-27b8-4511-893f-f8f8ed781aeb.png",
+            "cacheVersion": "56909ea46d5a",
+            "sourceNativeSha256": "1f402245e81a89cb1c47d75dcdfc3d82a3c8a109f4fa6bb828542222d8c47dbd",
+            "productionPrompt": "Edit second reference scene FRAMING ONLY, preserve exact clue positions/exchange/objects/faceexpressions. First reference is clean consistent school/children. Zoom camera out30percent so people and objects occupy only CENTRAL60PERCENT width/height. Highest Maya puff point must be y18percent, Samirhairtop y22percent orlower, BOTH whole shoes if visible must be ABOVE y68percent. Keep lower22percent quiet CREAM band. Include full shoes with plainfloor above cream; don't slice feet at cream edge. Maya TEAL pants PLUM shoes, Samir CHARCOAL pants WHITEBLUE shoes. No extra foods or duplicatedclues. Allfaceshandsboxesapplecupspoonnapkin safelyinset>=12percent, samecharacters. MAYA small upperfrontTOOTHGAP visible ifsmiling. Style solidflatfills, ONE hardedgecelshadow, crispdarkoutlines, no grain/brush/fuzz/gradients. Childcharacters remain same size relativeeachother. Landscape16:9."
+          }
+        }
+      ]
     },
     {
       "bookId": "willow-street-the-lunchbox-mix-up",
@@ -231,44 +459,104 @@
       "sha256": "d0904d5b62267a2b8386a6d7d4f75fa8e7bb3d5b34e350a25072d04515c6cfed",
       "width": 1365,
       "height": 768,
-      "textSha256": "16f7b9d71d0bc38f3eac418149aa0c758474d010a297a24925bbdfb2a68a2967",
-      "briefSha256": "72559ddc808f68417b918aa9833a6778b231f8c59f2e3267f0bfdcba25f412c5",
+      "textSha256": "a27eac484f9f6dba55ab46e8e46fa98a0a0eae55dc1bc692d503461880eda6a1",
+      "briefSha256": "3f4d5ea65328b3998e6f2bbe8eb2332c8be8c89fcfac6f54b94c6299847aeb6f",
       "visualTreatment": "willow-street-illustrated",
       "generatorProvenance": "self-created",
       "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
       "directReview": {
         "state": "approved-original-detail",
         "reviewedSha256": "d0904d5b62267a2b8386a6d7d4f75fa8e7bb3d5b34e350a25072d04515c6cfed",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained."
+        "reviewedAt": "2026-12-12",
+        "notes": "The open yellow box contains the apple and spoon. The blue cup and orange napkin are together in the green box."
       },
       "sourceImageGenOutput": "exec-52baf664-aa75-4543-8043-88f70d1bd90a.png",
       "cacheVersion": "d0904d5b6226",
       "sourceNativeSha256": "91cb825ee3c8664908b7599316eba847e7f5565e936e1cd7cd8a4bf205c50e77",
-      "productionPrompt": "Edit second reference scene FRAMING ONLY, preserve exact clue positions/exchange/objects/faceexpressions. First reference is clean consistent school/children. Zoom camera out30percent so people and objects occupy only CENTRAL60PERCENT width/height. Highest Maya puff point must be y18percent, Samirhairtop y22percent orlower, BOTH whole shoes if visible must be ABOVE y68percent. Keep lower22percent quiet CREAM band. Include full shoes with plainfloor above cream; don't slice feet at cream edge. Maya TEAL pants PLUM shoes, Samir CHARCOAL pants WHITEBLUE shoes. No extra foods or duplicatedclues. Allfaceshandsboxesapplecupspoonnapkin safelyinset>=12percent, samecharacters. MAYA small upperfrontTOOTHGAP visible ifsmiling. Style solidflatfills, ONE hardedgecelshadow, crispdarkoutlines, no grain/brush/fuzz/gradients. Childcharacters remain same size relativeeachother. Landscape16:9."
+      "productionPrompt": "Edit second reference scene FRAMING ONLY, preserve exact clue positions/exchange/objects/faceexpressions. First reference is clean consistent school/children. Zoom camera out30percent so people and objects occupy only CENTRAL60PERCENT width/height. Highest Maya puff point must be y18percent, Samirhairtop y22percent orlower, BOTH whole shoes if visible must be ABOVE y68percent. Keep lower22percent quiet CREAM band. Include full shoes with plainfloor above cream; don't slice feet at cream edge. Maya TEAL pants PLUM shoes, Samir CHARCOAL pants WHITEBLUE shoes. No extra foods or duplicatedclues. Allfaceshandsboxesapplecupspoonnapkin safelyinset>=12percent, samecharacters. MAYA small upperfrontTOOTHGAP visible ifsmiling. Style solidflatfills, ONE hardedgecelshadow, crispdarkoutlines, no grain/brush/fuzz/gradients. Childcharacters remain same size relativeeachother. Landscape16:9.",
+      "previousVersions": [
+        {
+          "supersededAt": "2026-12-12",
+          "reason": "retained-image-current-manuscript-review",
+          "recordSha256": "2bb5526055f8e6a610c3d5c8f0ca2edb15cdea9546a6e0cc9ac33c88cd16433e",
+          "record": {
+            "bookId": "willow-street-the-lunchbox-mix-up",
+            "pageNumber": 7,
+            "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-07.webp",
+            "sha256": "d0904d5b62267a2b8386a6d7d4f75fa8e7bb3d5b34e350a25072d04515c6cfed",
+            "width": 1365,
+            "height": 768,
+            "textSha256": "16f7b9d71d0bc38f3eac418149aa0c758474d010a297a24925bbdfb2a68a2967",
+            "briefSha256": "72559ddc808f68417b918aa9833a6778b231f8c59f2e3267f0bfdcba25f412c5",
+            "visualTreatment": "willow-street-illustrated",
+            "generatorProvenance": "self-created",
+            "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
+            "directReview": {
+              "state": "approved-original-detail",
+              "reviewedSha256": "d0904d5b62267a2b8386a6d7d4f75fa8e7bb3d5b34e350a25072d04515c6cfed",
+              "reviewedAt": "2026-10-30T05:11:12Z",
+              "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained."
+            },
+            "sourceImageGenOutput": "exec-52baf664-aa75-4543-8043-88f70d1bd90a.png",
+            "cacheVersion": "d0904d5b6226",
+            "sourceNativeSha256": "91cb825ee3c8664908b7599316eba847e7f5565e936e1cd7cd8a4bf205c50e77",
+            "productionPrompt": "Edit second reference scene FRAMING ONLY, preserve exact clue positions/exchange/objects/faceexpressions. First reference is clean consistent school/children. Zoom camera out30percent so people and objects occupy only CENTRAL60PERCENT width/height. Highest Maya puff point must be y18percent, Samirhairtop y22percent orlower, BOTH whole shoes if visible must be ABOVE y68percent. Keep lower22percent quiet CREAM band. Include full shoes with plainfloor above cream; don't slice feet at cream edge. Maya TEAL pants PLUM shoes, Samir CHARCOAL pants WHITEBLUE shoes. No extra foods or duplicatedclues. Allfaceshandsboxesapplecupspoonnapkin safelyinset>=12percent, samecharacters. MAYA small upperfrontTOOTHGAP visible ifsmiling. Style solidflatfills, ONE hardedgecelshadow, crispdarkoutlines, no grain/brush/fuzz/gradients. Childcharacters remain same size relativeeachother. Landscape16:9."
+          }
+        }
+      ]
     },
     {
       "bookId": "willow-street-the-lunchbox-mix-up",
       "pageNumber": 8,
       "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-08.webp",
-      "sha256": "8e5e3e4b0285768fa99f658642723ac1736176b62a65df94ec06a0cb82513a46",
+      "sha256": "bebbf9cd406e22c8b25471e386aed1e164fbfc8b220030a515b1d7238c0ca705",
       "width": 1365,
       "height": 768,
-      "textSha256": "69565bbcbf9c964281e13840854ea6f364e03f90c6e71e4813419de652bb55cc",
-      "briefSha256": "ace9f12562c1dd10f7d3e162f86fb0977b2500f943a5b8650d5e01fa106a6457",
+      "textSha256": "425332662e585fc675d99182c236ab28551bc96a85e3ab242bc7f5e8394b0f59",
+      "briefSha256": "b48391d3239da3e4ff762b055a9060bf97f8f9ad07eaa2a45c6c32f4125129bc",
       "visualTreatment": "willow-street-illustrated",
       "generatorProvenance": "self-created",
       "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
       "directReview": {
         "state": "approved-original-detail",
-        "reviewedSha256": "8e5e3e4b0285768fa99f658642723ac1736176b62a65df94ec06a0cb82513a46",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained."
+        "reviewedSha256": "bebbf9cd406e22c8b25471e386aed1e164fbfc8b220030a515b1d7238c0ca705",
+        "reviewedAt": "2026-12-12",
+        "notes": "Maya holds the bitten green apple, and only the spoon remains in her yellow box. Samir holds the blue cup. Its lid and the orange napkin rest beside his empty green box. All four objects match page 7. Both children’s shoes are clear above the cream footer. Source PNG and delivered WebP checked at full size."
       },
-      "sourceImageGenOutput": "exec-7443e3b6-3775-42a2-b052-0b1b7a7aaff3.png",
-      "cacheVersion": "8e5e3e4b0285",
-      "sourceNativeSha256": "b2778d8a2c8dd239ce9f1bd08c7fdbc1265467c103f621d3645c731e620fb2ff",
-      "productionPrompt": "Edit second reference scene FRAMING ONLY, preserve exact clue positions/exchange/objects/faceexpressions. First reference is clean consistent school/children. Zoom camera out30percent so people and objects occupy only CENTRAL60PERCENT width/height. Highest Maya puff point must be y18percent, Samirhairtop y22percent orlower, BOTH whole shoes if visible must be ABOVE y68percent. Keep lower22percent quiet CREAM band. Include full shoes with plainfloor above cream; don't slice feet at cream edge. Maya TEAL pants PLUM shoes, Samir CHARCOAL pants WHITEBLUE shoes. No extra foods or duplicatedclues. Allfaceshandsboxesapplecupspoonnapkin safelyinset>=12percent, samecharacters. MAYA small upperfrontTOOTHGAP visible ifsmiling. Style solidflatfills, ONE hardedgecelshadow, crispdarkoutlines, no grain/brush/fuzz/gradients. Childcharacters remain same size relativeeachother. Landscape16:9."
+      "sourceImageGenOutput": "exec-c872ae99-c399-491d-b34e-fdc5ef3529af.png",
+      "cacheVersion": "bebbf9cd406e",
+      "sourceNativeSha256": "b4d41ac8d7a4e2fed4eaec252c537a5056393f8a2b5dba769af4a5c761c18c2e",
+      "productionPrompt": "Edit the FIRST supplied illustration (page eight) with strict fidelity. A children's book wide horizontal 16:9 page. Keep EXACTLY the first composition, character design, warm skin tones, hairstyles, scale, poses, gazes, clear hands, lunchroom with wide windows and tables, shoes fully in frame, bright lines and lighting. Important: keep the blank solid pale cream #fffae7 horizontal footer across the lower 22% of the entire canvas (absolutely no text). Correct just the contents of the two open lunch boxes on the table. Remove ALL unexpected food, compartments, dividers, and vegetables from BOTH boxes. The open YELLOW box should have a plain flat yellow inside, containing ONLY one single silver spoon resting diagonally inside it. The green rectangular lunchbox should have an obviously EMPTY plain green inside with nothing in it. Both boxes have the open attached raised matching lids like the second image. Everything else comes from the FIRST image. Maya at left has brown skin, curly puff ponytail, yellow cardigan, turquoise pants and purple sneakers, holding up a single bitten green apple in her right hand. Samir at right in blue hoodie, dark trousers and blue sneakers holds the open blue cup up in his left hand, grinning at Maya as he asks her a funny question. On the tabletop to the right of the green box leave the blue cup lid and the single folded orange napkin just as in the first image. Keep chairs and children's shoes above that blank cream footer. No lettering, words, watermarks or symbols.",
+      "previousVersions": [
+        {
+          "supersededAt": "2026-12-12",
+          "reason": "accepted-image-repair-and-current-manuscript-review",
+          "recordSha256": "5b1db637356a07faaa5f4c0ab9b3127279866734b4385bd738c4d8da7513087b",
+          "record": {
+            "bookId": "willow-street-the-lunchbox-mix-up",
+            "pageNumber": 8,
+            "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-08.webp",
+            "sha256": "8e5e3e4b0285768fa99f658642723ac1736176b62a65df94ec06a0cb82513a46",
+            "width": 1365,
+            "height": 768,
+            "textSha256": "69565bbcbf9c964281e13840854ea6f364e03f90c6e71e4813419de652bb55cc",
+            "briefSha256": "ace9f12562c1dd10f7d3e162f86fb0977b2500f943a5b8650d5e01fa106a6457",
+            "visualTreatment": "willow-street-illustrated",
+            "generatorProvenance": "self-created",
+            "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
+            "directReview": {
+              "state": "approved-original-detail",
+              "reviewedSha256": "8e5e3e4b0285768fa99f658642723ac1736176b62a65df94ec06a0cb82513a46",
+              "reviewedAt": "2026-10-30T05:11:12Z",
+              "notes": "All nine final WebPs inspected native plus ordered390: Maya one high puff mustard/teal/plum and Samir cobalt/charcoal remain consistent. Rectangular light-oak tables, sage chairs and tall windows persist; yellow/green lunchboxes keep owners; blue cup and green apple exchange once, silver spoon returns while orange napkin stays Samir side. Final lunch is correctly sorted. All essential faces/hands/feet/clues safely inset beyond8percent and clear cream footer retained."
+            },
+            "sourceImageGenOutput": "exec-7443e3b6-3775-42a2-b052-0b1b7a7aaff3.png",
+            "cacheVersion": "8e5e3e4b0285",
+            "sourceNativeSha256": "b2778d8a2c8dd239ce9f1bd08c7fdbc1265467c103f621d3645c731e620fb2ff",
+            "productionPrompt": "Edit second reference scene FRAMING ONLY, preserve exact clue positions/exchange/objects/faceexpressions. First reference is clean consistent school/children. Zoom camera out30percent so people and objects occupy only CENTRAL60PERCENT width/height. Highest Maya puff point must be y18percent, Samirhairtop y22percent orlower, BOTH whole shoes if visible must be ABOVE y68percent. Keep lower22percent quiet CREAM band. Include full shoes with plainfloor above cream; don't slice feet at cream edge. Maya TEAL pants PLUM shoes, Samir CHARCOAL pants WHITEBLUE shoes. No extra foods or duplicatedclues. Allfaceshandsboxesapplecupspoonnapkin safelyinset>=12percent, samecharacters. MAYA small upperfrontTOOTHGAP visible ifsmiling. Style solidflatfills, ONE hardedgecelshadow, crispdarkoutlines, no grain/brush/fuzz/gradients. Childcharacters remain same size relativeeachother. Landscape16:9."
+          }
+        }
+      ]
     },
     {
       "bookId": "willow-street-the-lost-library-book",
@@ -435,9 +723,9 @@
       "bookId": "willow-street-the-lost-library-book",
       "pageNumber": 6,
       "path": "/guided-reading/willow-street/the-lost-library-book/page-06.webp",
-      "sha256": "4a20764b0c141f2a1d53fea7f28761b749cca50b975249c08dbcc754ae40d3f9",
-      "width": 1365,
-      "height": 768,
+      "sha256": "9fbadd0474c04d8192a145eb330e905e4199cd195e3d0624b61eec0d1dde26ad",
+      "width": 1672,
+      "height": 941,
       "textSha256": "bcc4905ea20b4f4459d5491998232818d7a7703ba23bfa61ec0421f471ba0dc0",
       "briefSha256": "6343693641559dbc8aeee9c61fa3caa08d3de885e825f1e9de8d2513954083db",
       "visualTreatment": "willow-street-illustrated",
@@ -445,11 +733,11 @@
       "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
       "directReview": {
         "state": "approved-original-detail",
-        "reviewedSha256": "4a20764b0c141f2a1d53fea7f28761b749cca50b975249c08dbcc754ae40d3f9",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All9saved WebPs inspected native and ordered390: Zoe blue tote remains empty during search; one dry brown leaf cues Leo remembering oak bench, librarian visibly hears request on6 and returns ONE plainGREEN book7, Zoe closes sameBLUE tote with bookINSIDE8. Library keeps roundoak table, singlegreenwindow cushion, archedbluewood doorway/picturemarkers; Zoe2puffs/coral and Leo stripes/navy/red and samegreycurled teal librarian remain coherent. All essential heads/limbs/bag handles/clues exceed8percent margin with quietcream footer."
+        "reviewedSha256": "9fbadd0474c04d8192a145eb330e905e4199cd195e3d0624b61eec0d1dde26ad",
+        "reviewedAt": "2026-12-13",
+        "notes": "The librarian’s short salt-and-pepper curls, cream shirt and teal cardigan match pp7–8. Leo points outside to the bench. Zoe still has the blue bag and the green book has yet to appear."
       },
-      "sourceImageGenOutput": "exec-9fce606b-f8f3-4c8d-8135-501d6e66be2f.png",
+      "sourceImageGenOutput": "exec-17279482-5d1e-4702-88e5-ce42c6456cba.png",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -473,9 +761,9 @@
           }
         }
       },
-      "cacheVersion": "4a20764b0c14",
-      "sourceNativeSha256": "1eda1b9bce1a7d8e2e0bdf7165f99fd05a2c6383169588ad1b3512af5b08f038",
-      "productionPrompt": "Reframe this exact flat cartoon with a camera zoom OUT by 35 percent. All story action becomes smaller and centrally composed. Essential whole hair, heads, hands, feet, blue bag with ALL its handles, table and book clues must have generous 15 to 18 percent breathing room to image edges. Keep plain cream lower22% footer. Extend only simple clean flat library background to fill the new space. Correct the entrance: replace the incorrect pair of rectangular glass blue doors with ONE SINGLE ARCHED solid BLUE WOOD door, open within a red brick arched doorway. Through it, keep the oak bench under the plane tree outside. There is exactly ONE doorway, ONE door leaf, ONE librarian. Preserve the exact current story action, same cast and costumes, object count, colors, reading table shape and poses. Leo rust cream striped shirt navy trousers red sneakers; Zoe dark brown skin exactly TWO puff buns coral ties coral jacket mint shirt denim blue trousers cream trainers. Where present librarian deep brown skin short grey curls teal cardigan cream blouse grey trousers black flats. ONE blue library bag; ONE plain green book appears only where already present. ONE GREEN cushion. Round oak table and shelves with picture icons, plain book spines. No text, letters, texture, brush grain, fuzzy edges or gradients. Bold dark outlines, uniform solid flat fills, one hard edged cel shadow. Do not crop heads or any bag handle. "
+      "cacheVersion": "9fbadd0474c0",
+      "sourceNativeSha256": "0ee0c020ae7ce955cc5cf40b5384fe10fdf041806c411a6b5e3c5f1ed10ed9e3",
+      "productionPrompt": "Use case: precise-object-edit. LiteracyPath guided reader. Image 1 is the edit target. Other images are continuity references only. Return one full bleed wide landscape story illustration in the target aspect ratio. WILLOW STREET library book, page 6. Correct only the librarian on the RIGHT in the first image. She is the EXACT SAME character as the woman handing back the plain green book to Zoe in image 2 and the librarian from image 3. Match her dark charcoal salt-and-pepper tightly curled short hair, small gold stud earrings, deep brown skin, face shape, plain cream collarless shirt with small V notch in the neckline, teal cardigan open in front, gray trousers and dark flats. Keep her stance listening with hands clasped, leaning a little toward Zoe. Preserve all of image 1 otherwise. In particular keep Leo in his rust striped shirt pointing through the arched blue open door at the SINGLE OUTDOOR wooden bench under the tree, dry leaves on the path, Zoe in her coral jacket holding her blue bag. No green book yet. No change to furniture, expressions, hands or skin tones. Preserve the unprinted, plain warm cream rectangle occupying the BOTTOM QUARTER of the original image. The illustrated scene fills only the TOP THREE QUARTERS from edge to edge. Return the whole 16:9 image including the blank cream area. Preserve all other details. No text or letters, panel divisions, captions, watermarks, logos or borders. Bold, clean, clear 2D cartoon illustration with crisp continuous outlines, clear silhouettes, flat clean colors and a small number of smooth cel-shaded shapes. Keep the focal action readable at child-facing display size. Draw material details with simple outlined shapes and restrained flat marks. No painterly rendering, gouache, watercolor, brush daubs, patchy paint, visible brushwork, paper or canvas grain, embossed or impasto relief, pebbled surfaces, fuzzy edges or hyper-textured material rendering. Use neutral everyday settings and clothing with ordinary variation in skin tone and hair. No religious buildings, symbols or clothing, racial or ethnic caricatures or identity-themed costumes, or national, religious or political flags. Plain game-course pennants and checkered racing flags are allowed."
     },
     {
       "bookId": "willow-street-the-lost-library-book",
@@ -1572,9 +1860,9 @@
       "bookId": "willow-street-the-squeaky-wheel",
       "pageNumber": 1,
       "path": "/guided-reading/willow-street/the-squeaky-wheel/page-01.webp",
-      "sha256": "c2c45a4eebc79745f081efdf01142e8ea63ee7bc85d6a95ad52c3f325997ef2d",
-      "width": 1365,
-      "height": 768,
+      "sha256": "43a69f14655d79a0c2af13a3cd75e843e823370804b660329387c9c1fe5f6873",
+      "width": 1672,
+      "height": 941,
       "textSha256": "44775c1c82f5d30264ddb96ce24531b6904a7929092252ef4cabba9706fd1a4a",
       "briefSha256": "84216332ae66f5bea5f0371948d191e7d0ce6fd9bbdfd012975f2d7f95934b56",
       "visualTreatment": "willow-street-illustrated",
@@ -1582,14 +1870,14 @@
       "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
       "directReview": {
         "state": "approved-original-detail",
-        "reviewedSha256": "c2c45a4eebc79745f081efdf01142e8ea63ee7bc85d6a95ad52c3f325997ef2d",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All9savedWebPs native and390sequence checked: same lowGREENflatbed4attachedblackwheels/greyhubs, singleGREENrearhandlepole/TgripLEFT, frontfacesRIGHT. Squeak remains frontLEFTnear-sidewheel1/3; Samir checkswithouttouchingaxle2; childrenvisiblyask SAMEolderteal/charcoalapron/khakigardener4; ADULTaloneoilsmetalaxle5 andturnsOUTERtireofSAMEnearfrontwheel6. Emptyquietcart7 then4seedlingtrays8. Zoe2puffs/coral/mint andSamirwavyhair/cobalt/charcoal,3railgate/greyroofshed/bluecan stay. Wholeessentialcast/cart/props safelyinset8percent andclearcreamreadingstrip."
+        "reviewedSha256": "43a69f14655d79a0c2af13a3cd75e843e823370804b660329387c9c1fe5f6873",
+        "reviewedAt": "2026-12-13",
+        "notes": "Zoe pushes the flat cart. Samir looks at the marked front wheel and the gardener behind Zoe now matches the clean-shaven face and buttoned apron on pp2–3."
       },
-      "sourceImageGenOutput": "exec-956b561d-a058-4ca1-8397-63c72c2c5e23.png",
-      "cacheVersion": "c2c45a4eebc7",
-      "sourceNativeSha256": "38922e5a27e76c611fc01765221f452b16ff8cb17338f83d71135be491bd045f",
-      "productionPrompt": "Edit reference2 only to replace U handle with reference1 cart handle: The cart's handle is ONE straight GREEN POLE ending in a horizontal BLACK T-BAR, attached at LEFT rear. Exactlyonepole, notUshaped, nottwo rails or triangularloop. Fourblackrubberwheels greyhubs, sameLOWGREENflatbed. Zoe'shands safelyholdblackTbar. Sameemptycart rightwardrollandfrontLEFTNEAR-RIGHTwheelsqueak. Camera zoomOUT20% so adult'sentirehairatleast12%belowtop. Preservekids/adultposesandscene. Keep uniform solid flat fills and crisp dark outlines, no fine texture/grain/softshading. Keep lower22%quietcream readingstrip. Preserve all story action, cast colors and counts except the exact correction requested. "
+      "sourceImageGenOutput": "exec-d40ec789-a797-461b-89f6-c39599c0664f.png",
+      "cacheVersion": "43a69f14655d",
+      "sourceNativeSha256": "84ac2a74e5b5bc56c402c38e613e311dbe245a99e57acc025576b075d6c1e683",
+      "productionPrompt": "Use case: precise-object-edit. LiteracyPath guided reader. Image 1 is the edit target. Other images are continuity references only. Return one full bleed wide landscape story illustration in the target aspect ratio. Willow Street readers, THE SQUEAKY WHEEL page 1. Keep the exact scene of image 1 with this continuity correction. Replace the male gardener with exactly the same friendly adult man as images 2 and 3, the same youthful rounded features, closely cropped charcoal-gray curls, medium brown skin, clean-shaven with no moustache, bright teal shirt with sleeves rolled to elbows, dark gray apron with two small brass buttons at the straps, tan trousers and brown shoes. Preserve his exact action, expression and body position from image 1. In this scene Zoe alone pushes the empty green cart to the right, Samir walks alongside looking at its front wheel. The gardener walks behind Zoe on the LEFT. Keep two little white curved sound marks by the near front wheel. Do not show the seedlings yet. No facial hair. Match the connected green T-shaped cart handle in image 2. Keep Zoe and Samir unchanged in coral jacket and cobalt hoodie respectively. Keep the low flat green garden cart with 4 black wheels, NO rim around green deck. Preserve the unprinted, plain warm cream rectangle in the BOTTOM QUARTER of the original image. The scene fills only the TOP THREE QUARTERS from edge to edge. Return one 16:9 image including the cream area. No gradients, wiggles, extra hands or fingers, duplicate garden tools or changes of scenery. Preserve all other details. No text or letters, panel divisions, captions, watermarks, logos or borders. Bold, clean, clear 2D cartoon illustration with crisp continuous outlines, clear silhouettes, flat clean colors and a small number of smooth cel-shaded shapes. Keep the focal action readable at child-facing display size. Draw material details with simple outlined shapes and restrained flat marks. No painterly rendering, gouache, watercolor, brush daubs, patchy paint, visible brushwork, paper or canvas grain, embossed or impasto relief, pebbled surfaces, fuzzy edges or hyper-textured material rendering. Use neutral everyday settings and clothing with ordinary variation in skin tone and hair. No religious buildings, symbols or clothing, racial or ethnic caricatures or identity-themed costumes, or national, religious or political flags. Plain game-course pennants and checkered racing flags are allowed."
     },
     {
       "bookId": "willow-street-the-squeaky-wheel",
@@ -1692,9 +1980,9 @@
       "bookId": "willow-street-the-squeaky-wheel",
       "pageNumber": 4,
       "path": "/guided-reading/willow-street/the-squeaky-wheel/page-04.webp",
-      "sha256": "7736c8a03b1664b700ac8326c299dabc8f0f13ca596edb9eae9d6a286bd5f32d",
-      "width": 1365,
-      "height": 768,
+      "sha256": "ce9bfa254dacf51121c606e94ee1622b046adff962f0420be2df55c6996ec98f",
+      "width": 1672,
+      "height": 941,
       "textSha256": "79734ed4f160881ea777ee8d4f0a84123e88f46b50c097641c7cf8e892ebee28",
       "briefSha256": "c1c70a00a7a410f223a5f0a294d302381422c826bce932a32a33302326fbaa5f",
       "visualTreatment": "willow-street-illustrated",
@@ -1702,22 +1990,22 @@
       "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
       "directReview": {
         "state": "approved-original-detail",
-        "reviewedSha256": "7736c8a03b1664b700ac8326c299dabc8f0f13ca596edb9eae9d6a286bd5f32d",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All9savedWebPs native and390sequence checked: same lowGREENflatbed4attachedblackwheels/greyhubs, singleGREENrearhandlepole/TgripLEFT, frontfacesRIGHT. Squeak remains frontLEFTnear-sidewheel1/3; Samir checkswithouttouchingaxle2; childrenvisiblyask SAMEolderteal/charcoalapron/khakigardener4; ADULTaloneoilsmetalaxle5 andturnsOUTERtireofSAMEnearfrontwheel6. Emptyquietcart7 then4seedlingtrays8. Zoe2puffs/coral/mint andSamirwavyhair/cobalt/charcoal,3railgate/greyroofshed/bluecan stay. Wholeessentialcast/cart/props safelyinset8percent andclearcreamreadingstrip."
+        "reviewedSha256": "ce9bfa254dacf51121c606e94ee1622b046adff962f0420be2df55c6996ec98f",
+        "reviewedAt": "2026-12-13",
+        "notes": "Both friends face the now consistent gardener and ask for help across the same low, flat, four-wheeled cart. No raised box rim or load appears."
       },
-      "sourceImageGenOutput": "exec-b9617e4e-26fb-4b82-ae01-9a5346fb20f9.png",
-      "cacheVersion": "7736c8a03b16",
-      "sourceNativeSha256": "8fe1e2952ad0ec70e4e9a408df20f20344ac520cb5dba93c7010001b1e8ad63f",
-      "productionPrompt": "Camera zoomOUT30% of this exactcartoon. Entireadultheadmustatleast15%belowtop, wholecastallfeet/cartincentral70%. Recolorcart's verticalhandlepole from BLACK to GREEN. HorizontalTbargripsremainBLACK. The cart's handle is ONE straight GREEN POLE ending in a horizontal BLACK T-BAR, attached at LEFT rear. Exactlyonepole, notUshaped, nottwo rails or triangularloop. Fourblackrubberwheels greyhubs, sameLOWGREENflatbed. Keep stoppedemptycart andchildrenaskingVISIBLE gardener, nooilusedyet. Keep uniform solid flat fills and crisp dark outlines, no fine texture/grain/softshading. Keep lower22%quietcream readingstrip. Preserve all story action, cast colors and counts except the exact correction requested. "
+      "sourceImageGenOutput": "exec-82ed040d-fd0f-467f-b315-dcd090eda926.png",
+      "cacheVersion": "ce9bfa254dac",
+      "sourceNativeSha256": "665727c64ccd2b991becff7947af08588aa7a8ed858a8e50fd208b3f7d832971",
+      "productionPrompt": "Use case: precise-object-edit. LiteracyPath guided reader. Image 1 is the edit target. Other images are continuity references only. Return one full bleed wide landscape story illustration in the target aspect ratio. Willow Street readers, THE SQUEAKY WHEEL page 4. Keep the exact scene of image 1 with this continuity correction. Replace the male gardener with exactly the same friendly adult man as images 2 and 3, the same youthful rounded features, closely cropped charcoal-gray curls, medium brown skin, clean-shaven with no moustache, bright teal shirt with sleeves rolled to elbows, dark gray apron with two small brass buttons at the straps, tan trousers and brown shoes. Preserve his exact action, expression and body position from image 1. The empty cart has stopped. The happy children stand to the left gesturing and asking for help. The gardener on the right faces them in answer. His one arm reaches out and the other hangs down by his side. Change the cart in image 1 to match the same plain solid flat platform with no sides as in image 2, same black wheels and green T handle. No seedlings on this cart. Keep Zoe and Samir unchanged in coral jacket and cobalt hoodie respectively. Keep the low flat green garden cart with 4 black wheels, NO rim around green deck. Preserve the unprinted, plain warm cream rectangle in the BOTTOM QUARTER of the original image. The scene fills only the TOP THREE QUARTERS from edge to edge. Return one 16:9 image including the cream area. No gradients, wiggles, extra hands or fingers, duplicate garden tools or changes of scenery. Preserve all other details. No text or letters, panel divisions, captions, watermarks, logos or borders. Bold, clean, clear 2D cartoon illustration with crisp continuous outlines, clear silhouettes, flat clean colors and a small number of smooth cel-shaded shapes. Keep the focal action readable at child-facing display size. Draw material details with simple outlined shapes and restrained flat marks. No painterly rendering, gouache, watercolor, brush daubs, patchy paint, visible brushwork, paper or canvas grain, embossed or impasto relief, pebbled surfaces, fuzzy edges or hyper-textured material rendering. Use neutral everyday settings and clothing with ordinary variation in skin tone and hair. No religious buildings, symbols or clothing, racial or ethnic caricatures or identity-themed costumes, or national, religious or political flags. Plain game-course pennants and checkered racing flags are allowed."
     },
     {
       "bookId": "willow-street-the-squeaky-wheel",
       "pageNumber": 5,
       "path": "/guided-reading/willow-street/the-squeaky-wheel/page-05.webp",
-      "sha256": "b35af54ed15bb6a4568f5f61bcd6c678138111564854daa2fa395c0410e13864",
-      "width": 1365,
-      "height": 768,
+      "sha256": "1dd02298119ed4ac963b5cdc2d79a9ebdf4377296bff1f8fed611d66e4cfcd07",
+      "width": 1672,
+      "height": 941,
       "textSha256": "4ff2954ce55b979384de8f5d2fe092446000a3f80c839f1e511f5ed931428d03",
       "briefSha256": "bcea2445a6ca5d2d8a0b4ad83141b781848f181bd0ba1822298661bf5cd59576",
       "visualTreatment": "willow-street-illustrated",
@@ -1725,11 +2013,11 @@
       "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
       "directReview": {
         "state": "approved-original-detail",
-        "reviewedSha256": "b35af54ed15bb6a4568f5f61bcd6c678138111564854daa2fa395c0410e13864",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All9savedWebPs native and390sequence checked: same lowGREENflatbed4attachedblackwheels/greyhubs, singleGREENrearhandlepole/TgripLEFT, frontfacesRIGHT. Squeak remains frontLEFTnear-sidewheel1/3; Samir checkswithouttouchingaxle2; childrenvisiblyask SAMEolderteal/charcoalapron/khakigardener4; ADULTaloneoilsmetalaxle5 andturnsOUTERtireofSAMEnearfrontwheel6. Emptyquietcart7 then4seedlingtrays8. Zoe2puffs/coral/mint andSamirwavyhair/cobalt/charcoal,3railgate/greyroofshed/bluecan stay. Wholeessentialcast/cart/props safelyinset8percent andclearcreamreadingstrip."
+        "reviewedSha256": "1dd02298119ed4ac963b5cdc2d79a9ebdf4377296bff1f8fed611d66e4cfcd07",
+        "reviewedAt": "2026-12-13",
+        "notes": "The gardener steadies the flat four-wheeled cart while touching the red oil can’s spout to the center of the front wheel. No stray drip. The children stand aside. The T handle remains attached."
       },
-      "sourceImageGenOutput": "exec-a6bb9b80-b586-4f66-a3f6-12555f9519e1.png",
+      "sourceImageGenOutput": "exec-c9a202a3-e86f-466b-8194-f303a141c380.png",
       "editorialReview20260922": {
         "reviewedAt": "2026-09-22",
         "reviewer": "Editorial repair team; agent visual review",
@@ -1782,17 +2070,17 @@
         ]
       },
       "caption": "The gardener kneels beside the green cart and touches the oil can's spout to the metal axle hub at the center of the near front wheel. Samir and Zoe watch.",
-      "cacheVersion": "b35af54ed15b",
-      "sourceNativeSha256": "c389cf3c68485737d8e001ae4d27b18d3a6eb62960b9847dd9dc9567f3ff3be0",
-      "productionPrompt": "NEW clean BOLD classic2D CARTOON illustration. Reference1 clean accepted style/canon; reference2 actiononly, not paintedtexture or closeframing. All foreground and background crisp thick dark outlines, uniform SOLID bright fills, ONE hardedgecelshadow; no grain/woodstreaks/foliagedaubs/fabrictexture/softshading/gradients/fuzz. Simple outlined rounded tree/bush clusters, plain grass fewtufts, simple geometric paving/brick. Landscape16:9 lower22%plainquietcreamstrip. Camera wide, ZOOMOUT35% relative to source, characters and ENTIRE essential props insidecentral60%, x18–82 y15–70; atLEAST12%breathingroom allheads/feet/hands/cart/gate/stone. No lettering/logos. Children6–7, expressive faces, natural proportions. Maya deep BROWN skin, ONE HIGH coiled PUFF, brown eyes/upperfronttoothgap, MUSTARD cardigan creamshirt TEAL trousers PLUM trainers. Samir MEDIUM BROWN skin, thick short BLACK WAVY hair brown eyes, COBALT hoodie CHARCOAL trousers WHITE BLUE trainers. Leo light OLIVE skin freckles straight DARK AUBURN hair sweptLEFT hazel eyes, RUST CREAM STRIPED shirt NAVY trousers RED trainers; outdoor wet/windy scenes YELLOW SLEEVELESS RAIN VEST. Zoe DARK BROWN skin exactlyTWO ROUND PUFF BUNS coralbands CORAL jacket MINT shirt DENIM BLUE trousers CREAM trainers. Show only cast listed in scene. Garden same raisedbeds, GREEN wood gate exactlyTHREE horizontalrails plusONEdiagonal brace, greyroofwoodshed and bluewateringcan; pale stonepath. ONE LOW GREEN flatbed FOUR-WHEEL handcart, rectangular shallowflat platform without highwalls, blackrubberwheels grey hubs, twoaxles, GREEN T handle at IMAGE LEFT/rear and front points IMAGE RIGHT on every page. The defect is ALWAYS FRONTLEFT wheel: NEARSIDE wheel at IMAGE RIGHT, away fromhandle, same wheel throughout. All4wheels stay attached; do not switch to wheelbarrow/wagon or changehandle. Gardener SAME older adult MAN deepbrown skin, short closecurl SALT PEPPER hair, no beard, TEAL collaredrolledsleeve shirt CHARCOAL apron KHAKI trousers BROWN boots. Adult alone handles RED oilcan/axle. Children'shands stayfarfromaxles/hinges. Cast Zoe Samir and gardeneronly. Gardener kneels at FRONTLEFT NEAR-RIGHT wheel and uses ONE RED oilcan with longspout to drip ONE drop ofoil DIRECTLY at metalAXLE junction, while his otherhand steadies cartplatform ABOVEwheel. Zoe/Samir stand back at leastonearmlength,handsontheirownbodies; adultalonehandlesoil. All4wheelsattached. Releasedtext: The gardener drips oil onto the wheel’s axle."
+      "cacheVersion": "1dd02298119e",
+      "sourceNativeSha256": "0a06b8b4841ff0fcf3b713810d25ac80d267cb5f5d8604a25f97a78d44680211",
+      "productionPrompt": "Use case: precise-object-edit. LiteracyPath guided reader. Image 1 is the edit target. Other images are continuity references only. Return one full bleed wide landscape story illustration in the target aspect ratio. Willow Street community garden. Keep every detail from image 1 except these two small repairs. Add a T-shaped push handle to the green cart, as on the cart in image 2. A single upright green stem fixed near the LEFT end of the empty green deck comes diagonally upward to a short horizontal dark green grip between the children and gardener. The gardener still holds the red oil can in the same position with its spout tip touching the front wheel hub. Remove the suspended golden drip underneath the MIDDLE of the spout, leave only the gold bead at the center of the near front wheel. Keep four wheels exactly as in image 1, all three characters and their exact poses, green platform, garden and blank cream rectangle along the bottom quarter unchanged. Retain 16:9 framing. Preserve all other details. No text or letters, panel divisions, captions, watermarks, logos or borders. Bold, clean, clear 2D cartoon illustration with crisp continuous outlines, clear silhouettes, flat clean colors and a small number of smooth cel-shaded shapes. Keep the focal action readable at child-facing display size. Draw material details with simple outlined shapes and restrained flat marks. No painterly rendering, gouache, watercolor, brush daubs, patchy paint, visible brushwork, paper or canvas grain, embossed or impasto relief, pebbled surfaces, fuzzy edges or hyper-textured material rendering. Use neutral everyday settings and clothing with ordinary variation in skin tone and hair. No religious buildings, symbols or clothing, racial or ethnic caricatures or identity-themed costumes, or national, religious or political flags. Plain game-course pennants and checkered racing flags are allowed."
     },
     {
       "bookId": "willow-street-the-squeaky-wheel",
       "pageNumber": 6,
       "path": "/guided-reading/willow-street/the-squeaky-wheel/page-06.webp",
-      "sha256": "89106088cbf201b7604eced444ae3787d1ffed92eba9ccdd70fd96d59343efe2",
-      "width": 1365,
-      "height": 768,
+      "sha256": "6cd8aa6113d0d7c61fd1446dd767b6f8d4d0eb9610961c0ab640885b9f20b9d1",
+      "width": 1672,
+      "height": 941,
       "textSha256": "d5155404c2bbd6d9ab2b5749b6e013407d9a071e6c3e9823c32d13e7724be91f",
       "briefSha256": "ab0a9164c67ef565ecaf9c7319aff2b7b8c109bab358d78fd86b1703effd447b",
       "visualTreatment": "willow-street-illustrated",
@@ -1800,22 +2088,22 @@
       "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
       "directReview": {
         "state": "approved-original-detail",
-        "reviewedSha256": "89106088cbf201b7604eced444ae3787d1ffed92eba9ccdd70fd96d59343efe2",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All9savedWebPs native and390sequence checked: same lowGREENflatbed4attachedblackwheels/greyhubs, singleGREENrearhandlepole/TgripLEFT, frontfacesRIGHT. Squeak remains frontLEFTnear-sidewheel1/3; Samir checkswithouttouchingaxle2; childrenvisiblyask SAMEolderteal/charcoalapron/khakigardener4; ADULTaloneoilsmetalaxle5 andturnsOUTERtireofSAMEnearfrontwheel6. Emptyquietcart7 then4seedlingtrays8. Zoe2puffs/coral/mint andSamirwavyhair/cobalt/charcoal,3railgate/greyroofshed/bluecan stay. Wholeessentialcast/cart/props safelyinset8percent andclearcreamreadingstrip."
+        "reviewedSha256": "6cd8aa6113d0d7c61fd1446dd767b6f8d4d0eb9610961c0ab640885b9f20b9d1",
+        "reviewedAt": "2026-12-13",
+        "notes": "The gardener now lifts the near end of the cart from beneath while turning a front wheel that is clear of the ground. Both children watch from the opposite side and the red oil can sits beside him."
       },
-      "sourceImageGenOutput": "exec-197aba23-2934-4de7-92dc-269f047a32ec.png",
-      "cacheVersion": "89106088cbf2",
-      "sourceNativeSha256": "7e3d3058aa4797d23586412daf530bf09cbb4d7efae8022a4c8bd798fcf02406",
-      "productionPrompt": "Edit ONLY background GREEN GATE at LEFT: replace its FOUR horizontalboards with exactlyTHREE boards TOP MIDDLE BOTTOM. ExactlyTWOlarge rectangularOPEN GAPS betweenboards, ONE diagonalbrace. Remove extrafourthboardcompletely. Preserve all otherpixels: samegardenerhandonOUTERtireoftheNEARSIDEfrontLEFTwheelatimageRIGHT, otherhandonplatform;4attachedwheels,greenpoleblackTbarleft,redcanback,2childrenstandback,3railstayclear. Nootherchange,flatfillsboldoutlines."
+      "sourceImageGenOutput": "exec-b41eb0d3-eb5f-474c-8dd0-9ee5c05ccc55.png",
+      "cacheVersion": "6cd8aa6113d0",
+      "sourceNativeSha256": "556a7969e8df10952fe57dab5bd6076baf7eedf6f433d3f7bf061b9713ffabc2",
+      "productionPrompt": "Use case: precise-object-edit. LiteracyPath guided reader. Image 1 is the edit target. Other images are continuity references only. Return one full bleed wide landscape story illustration in the target aspect ratio. WILLOW STREET The Squeaky Wheel p6. Image 1 is accurate except for ONE small issue with the cart wheel. The gardener needs to be able to turn it freely. Tilt up the RIGHT front end of this very light empty green cart a few inches off the pavement. All FOUR black wheels stay firmly attached, smooth tires and rims like image 2. The TWO wheels on the LEFT still touch the ground, the front pair at RIGHT are slightly raised with visible daylight underneath. The gardener stays kneeling on the right, he lifts the front corner of the platform with one hand gripping from underneath, while he touches the raised near front tire with the fingers of his other hand to turn the wheel, one hand per arm with clear natural fingers. Keep the single red oil can on the ground on the right. Match the garden gate with a single diagonal brace from reference image 2. Keep the children and gardener identical to image 1. Preserve empty deck, single T handle, blue watering can and all other parts. Keep the original plain cream full-width rectangle across bottom quarter, single 16:9 image. Preserve all other details. No text or letters, panel divisions, captions, watermarks, logos or borders. Bold, clean, clear 2D cartoon illustration with crisp continuous outlines, clear silhouettes, flat clean colors and a small number of smooth cel-shaded shapes. Keep the focal action readable at child-facing display size. Draw material details with simple outlined shapes and restrained flat marks. No painterly rendering, gouache, watercolor, brush daubs, patchy paint, visible brushwork, paper or canvas grain, embossed or impasto relief, pebbled surfaces, fuzzy edges or hyper-textured material rendering. Use neutral everyday settings and clothing with ordinary variation in skin tone and hair. No religious buildings, symbols or clothing, racial or ethnic caricatures or identity-themed costumes, or national, religious or political flags. Plain game-course pennants and checkered racing flags are allowed."
     },
     {
       "bookId": "willow-street-the-squeaky-wheel",
       "pageNumber": 7,
       "path": "/guided-reading/willow-street/the-squeaky-wheel/page-07.webp",
-      "sha256": "c1089cb4647a4134abf6136d16505927e03f220180b98769b95915ef399a1e88",
-      "width": 1365,
-      "height": 768,
+      "sha256": "8a98bb05f4b78cb615a715bfd8dfb9bafdc7c10cad8f85ffff32637054f12272",
+      "width": 1672,
+      "height": 941,
       "textSha256": "4f95dcf08999081813c9704c501eb7fe90553a9e7f946acc7958737b3599e226",
       "briefSha256": "c0e0d1c90784983c0ab9b6078c2c1ec43c166025158cd226a08ff10696e197da",
       "visualTreatment": "willow-street-illustrated",
@@ -1823,14 +2111,14 @@
       "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
       "directReview": {
         "state": "approved-original-detail",
-        "reviewedSha256": "c1089cb4647a4134abf6136d16505927e03f220180b98769b95915ef399a1e88",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "All9savedWebPs native and390sequence checked: same lowGREENflatbed4attachedblackwheels/greyhubs, singleGREENrearhandlepole/TgripLEFT, frontfacesRIGHT. Squeak remains frontLEFTnear-sidewheel1/3; Samir checkswithouttouchingaxle2; childrenvisiblyask SAMEolderteal/charcoalapron/khakigardener4; ADULTaloneoilsmetalaxle5 andturnsOUTERtireofSAMEnearfrontwheel6. Emptyquietcart7 then4seedlingtrays8. Zoe2puffs/coral/mint andSamirwavyhair/cobalt/charcoal,3railgate/greyroofshed/bluecan stay. Wholeessentialcast/cart/props safelyinset8percent andclearcreamreadingstrip."
+        "reviewedSha256": "8a98bb05f4b78cb615a715bfd8dfb9bafdc7c10cad8f85ffff32637054f12272",
+        "reviewedAt": "2026-12-13",
+        "notes": "The shared green handle now joins the cart with a visible hinge. Children push the empty four-wheeled cart while the clean-shaven gardener in his buttoned apron watches."
       },
-      "sourceImageGenOutput": "exec-c3db2289-a48b-4a0d-889e-1a01be62168a.png",
-      "cacheVersion": "c1089cb4647a",
-      "sourceNativeSha256": "946d2b1e8949eb30784bc04776c5ee21a6dc6a7a0f7946f2f086de44dc7fb9a2",
-      "productionPrompt": "Edit reference2onlyhandle/door/framing: replaceUbarbyreference1 singleGREENpole BLACKTbar. The cart's handle is ONE straight GREEN POLE ending in a horizontal BLACK T-BAR, attached at LEFT rear. Exactlyonepole, notUshaped, nottwo rails or triangularloop. Fourblackrubberwheels greyhubs, sameLOWGREENflatbed. Bothchildrenhands onleftTbar, emptycartrollsquietlyRIGHT, samegardenerback. BackgroundbricklibraryleftmustONE SINGLEARCHEDBLUEWOODdoor, notrectangular. ZoomcameraOUT20%soadulthairatleast12%fromtop.All4wheelsvisibleandNOsoundlines. Keep uniform solid flat fills and crisp dark outlines, no fine texture/grain/softshading. Keep lower22%quietcream readingstrip. Preserve all story action, cast colors and counts except the exact correction requested. "
+      "sourceImageGenOutput": "exec-f4c79426-cabf-4f7c-b67f-c7ef01c173d4.png",
+      "cacheVersion": "8a98bb05f4b7",
+      "sourceNativeSha256": "816c633038e954ca768655a40fa2c63668c1585570c066584813a5b83a4586a2",
+      "productionPrompt": "Use case: precise-object-edit. LiteracyPath guided reader. Image 1 is the edit target. Other images are continuity references only. Return one full bleed wide landscape story illustration in the target aspect ratio. Willow Street readers, THE SQUEAKY WHEEL page 7. Keep the exact scene of image 1 with this continuity correction. Replace the male gardener with exactly the same friendly adult man as images 2 and 3, the same youthful rounded features, closely cropped charcoal-gray curls, medium brown skin, clean-shaven with no moustache, bright teal shirt with sleeves rolled to elbows, dark gray apron with two small brass buttons at the straps, tan trousers and brown shoes. Preserve his exact action, expression and body position from image 1. The gardener stands at back left, both hands on hips and smiling, as the two children use one single connected green T-shaped cart handle to push the empty cart to the right. Connect this green handle securely to the LEFT end of the cart, as in image 3. It must not end in midair, and must extend from their hands to a single physical joint fixed onto the side of the cart. Preserve the empty cart with no plants on it. Keep Zoe and Samir unchanged in coral jacket and cobalt hoodie respectively. Keep the low flat green garden cart with 4 black wheels, NO rim around green deck. Preserve the unprinted, plain warm cream rectangle in the BOTTOM QUARTER of the original image. The scene fills only the TOP THREE QUARTERS from edge to edge. Return one 16:9 image including the cream area. No gradients, wiggles, extra hands or fingers, duplicate garden tools or changes of scenery. Preserve all other details. No text or letters, panel divisions, captions, watermarks, logos or borders. Bold, clean, clear 2D cartoon illustration with crisp continuous outlines, clear silhouettes, flat clean colors and a small number of smooth cel-shaded shapes. Keep the focal action readable at child-facing display size. Draw material details with simple outlined shapes and restrained flat marks. No painterly rendering, gouache, watercolor, brush daubs, patchy paint, visible brushwork, paper or canvas grain, embossed or impasto relief, pebbled surfaces, fuzzy edges or hyper-textured material rendering. Use neutral everyday settings and clothing with ordinary variation in skin tone and hair. No religious buildings, symbols or clothing, racial or ethnic caricatures or identity-themed costumes, or national, religious or political flags. Plain game-course pennants and checkered racing flags are allowed."
     },
     {
       "bookId": "willow-street-the-squeaky-wheel",
@@ -2069,7 +2357,7 @@
       "sha256": "697fdfcdcf70d9ab582c88429c3c2248227a186748405ac90d4c9f74ebe212ba",
       "width": 1365,
       "height": 768,
-      "textSha256": "7bf75ce99294914321117fcd3b566827abfb6d22c2a2db1dffaa1935ee821ada",
+      "textSha256": "9c3fcfe96940b9790bca898e5dab88ccf84de99347268cb79a6c8f569582dd04",
       "briefSha256": "8b8b57b5f104afc305e0f0cffd36e8d1d56899d7df1ed5ac8fe5df533d87641b",
       "visualTreatment": "willow-street-illustrated",
       "generatorProvenance": "self-created",
@@ -2138,7 +2426,7 @@
       "sha256": "289123a64f2cf5991905e720547dc752eb0cd8b273c8778d020a77b0f8ca0a6b",
       "width": 1365,
       "height": 768,
-      "textSha256": "a0f476ed06f3a6929833913bb7c9103ed70371c8799cf05ce5bd6da2f6d1a107",
+      "textSha256": "3b3ba618daba12f00f385fd192fe864fa949c5166d7db86f86d9bf7fdf99b97d",
       "briefSha256": "738c63890944d0c0f2bc0424c2cce9c452f5b6cd340d1deb56f1394d53c9422f",
       "visualTreatment": "willow-street-illustrated",
       "generatorProvenance": "self-created",
@@ -2276,16 +2564,16 @@
       "sha256": "ce14a34fbc803ae189798ed529d4d5b6e3cbabb1cd6738828389919e7931fda5",
       "width": 1365,
       "height": 768,
-      "textSha256": "45c0b6b4ba13552323b8d6cd02174ada8f14372cec132aedc48917ac734e1fda",
-      "briefSha256": "081b0408cc070a7cca433c8fc72fee2b2e581cb1ddc44fbc4a6b3ec7265883dc",
+      "textSha256": "d877ee68a2e6d8dfb446c6b258c9c771212230b534e19d37c0b39e5ba349a219",
+      "briefSha256": "b58c202d4044251729211adbbfbaafbe7e0c5e6a07641a25e5d61ec2e3fb8d7d",
       "visualTreatment": "willow-street-illustrated",
       "generatorProvenance": "self-created",
       "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
       "directReview": {
         "state": "approved-original-detail",
         "reviewedSha256": "ce14a34fbc803ae189798ed529d4d5b6e3cbabb1cd6738828389919e7931fda5",
-        "reviewedAt": "2026-10-30T05:11:12Z",
-        "notes": "Inspected all nine saved native WebPs and complete ordered 390px sequence. Maya keeps one high puff, mustard/cream/teal/plum outfit; Nani keeps silver-streaked low bun, plum kurta and cream apron. Same round cold table and cream/teal/terracotta kitchen, window left and adult stove right. Adult alone handles flat tawa on cover/page1, stove off thereafter. Flat round bread fills one steel tin on2–3 while lentil pot remains outside; Nani folds one triangle on4, Maya copies5; folded triangles left and small lentil pot inside right on6–8. Maya adds pre-cut cucumber with tongs7 and visibly lifts the same round lid8. Source-to-canon correction on8: ordinary family lunch with established Maya and Nani only, removing unrelated Carnival crowd and sash; no invented relatives. Whole heads, hands, feet and causal props safely inset, reading panel clear. Flat outlined backgrounds without paint/grain."
+        "reviewedAt": "2026-12-12",
+        "notes": "Maya lifts the lid beside Nani. Cucumber slices sit on the folded chapatis with room for the lentil pot. The final exclamation pays off the space gained by folding."
       },
       "sourceImageGenOutput": "exec-6eb56074-a768-436b-bbf2-95457665148f.png",
       "editorialReview20260922": {
@@ -2313,7 +2601,60 @@
       },
       "cacheVersion": "ce14a34fbc80",
       "sourceNativeSha256": "aa8aaa1e56a2a2211abfae501910f666b27b54d2538ff12578a6dbd2c417a406",
-      "productionPrompt": "Precisely redraw SECOND reference scene in clean style of FIRST. Zoom OUT 30 percent with much wider camera. Keep all people, food, hands and action from SECOND reference, preserve their exact identity and outfit, round table, kitchen geography and food state. Show EVERY person from hair to complete soles, all hands, ALL essential pots/tiffin/lid/trays and tongs fully intact within x=15–85% y=15–70%. Minimum 10% empty image margin above every head, outside every essential prop; leave full unbroken lower22% plain cream reading strip. Do not crop feet at cream strip. Essential people and props must be smaller and moved inward, not bigger. Restore missing full legs and shoes naturally where source clipped. Solid flat colours, bold dark outlines on ALL backgrounds, only ONE crisp cel shadow, NO gradients, woodgrain, tiny texture, fuzz or paint. Do not change story action: Produce ONE new clean BOLD outlined classic2D CARTOON storypage. Ref1 is accepted clean namedcast/kitchen/model; ref2 provides action only. Do NOT copy ref2's paintedtexture or closeframing or wrong guestcast. Use uniform SOLID brightcolorfills, thick crisp DARK OUTLINES on ALL forms includingbackground, ONEhardedgecelshadow. No grain/fuzzytexture/woodstreaks/fabricweave/brush/softshading/gradients. Compose MUCHWIDER than ref2, action smallerthanref1 ifneeded; all completeheads/hair/hands/feet/clues within CENTRAL60% x18–82,y15–70, minimum12%inset; noheadsabove15%line, nofeetcutbytable/readingstrip. Lower22%plainquietCREAMreadingstrip. Wholebodiesmaynaturallybeoccludedbyfurniture butnevercroppedatframe/footer. No lettering/logos/pseudotext/captions/panels. ExactlyTWOpeople only Maya andhergrandmotherNani. Maya DEEPBROWNskin ONE HIGH coiledpuff brown eyes upperfronttoothgap MUSTARDcardigan CREAMshirt TEALtrousers PLUMtrainers. Nani DEEPBROWNskin olderwarmlinedface BLACKhairSILVERstreaks LOWBUN smallGOLDstuds PLUMkurta CREAMapron CREAMtrousers BROWNflats. Samekitchen TERRACOTTAfloor CREAMcabinets TEALtilesplashback WINDOWLEFT, stoveRIGHT, ROUNDpaleoakCOLDchildtableLEFT. Allpacking/foldingfoodCOOLED, cucumberPRE-CUT. ONE ROUNDSTEELtiffin lunchTIN plus ONEflatROUNDSTEELlid; SMALLROUNDSTEELlentilpot holdsGOLDENlentils (not anextraoutertiffin). Frompage6 onward lentilpot goes INSIDE tiffin onRIGHT, foldedchapatis INSIDEleft, cucumberontopofLEFTchapatisfrom7. Neverbento/rectangulartins. Releasedsentence: Maya opens the tin. Lunch for everyone fits inside! Requiredexactstoryframe: FinalordinaryFAMILY lunch with EXACTLY Maya andNani ONLY, nootherpeopleornewrelatives. Maya visibly OPENS the SAMEroundSTEELTIFFIN herself: onehandliftsitsONEflatroundlid toherRIGHT whileotherhandsteadies tin, showing foldedTRIANGLEchapatis onLEFT toppedCOOLcucumberrounds andSMALLROUNDlentilpot INSIDERIGHT, everythingfits. Nani smilesbesideher. TWO simple emptysteelplates oneperperson nearby, plainfamilymeal. Omit source's unrelatedCarnivalguestcrowd/sash, AuntMei/friends. StoveOFF. Clearopeningtin isdominantaction, notNaniservinglooseflatbread.\n"
+      "productionPrompt": "Precisely redraw SECOND reference scene in clean style of FIRST. Zoom OUT 30 percent with much wider camera. Keep all people, food, hands and action from SECOND reference, preserve their exact identity and outfit, round table, kitchen geography and food state. Show EVERY person from hair to complete soles, all hands, ALL essential pots/tiffin/lid/trays and tongs fully intact within x=15–85% y=15–70%. Minimum 10% empty image margin above every head, outside every essential prop; leave full unbroken lower22% plain cream reading strip. Do not crop feet at cream strip. Essential people and props must be smaller and moved inward, not bigger. Restore missing full legs and shoes naturally where source clipped. Solid flat colours, bold dark outlines on ALL backgrounds, only ONE crisp cel shadow, NO gradients, woodgrain, tiny texture, fuzz or paint. Do not change story action: Produce ONE new clean BOLD outlined classic2D CARTOON storypage. Ref1 is accepted clean namedcast/kitchen/model; ref2 provides action only. Do NOT copy ref2's paintedtexture or closeframing or wrong guestcast. Use uniform SOLID brightcolorfills, thick crisp DARK OUTLINES on ALL forms includingbackground, ONEhardedgecelshadow. No grain/fuzzytexture/woodstreaks/fabricweave/brush/softshading/gradients. Compose MUCHWIDER than ref2, action smallerthanref1 ifneeded; all completeheads/hair/hands/feet/clues within CENTRAL60% x18–82,y15–70, minimum12%inset; noheadsabove15%line, nofeetcutbytable/readingstrip. Lower22%plainquietCREAMreadingstrip. Wholebodiesmaynaturallybeoccludedbyfurniture butnevercroppedatframe/footer. No lettering/logos/pseudotext/captions/panels. ExactlyTWOpeople only Maya andhergrandmotherNani. Maya DEEPBROWNskin ONE HIGH coiledpuff brown eyes upperfronttoothgap MUSTARDcardigan CREAMshirt TEALtrousers PLUMtrainers. Nani DEEPBROWNskin olderwarmlinedface BLACKhairSILVERstreaks LOWBUN smallGOLDstuds PLUMkurta CREAMapron CREAMtrousers BROWNflats. Samekitchen TERRACOTTAfloor CREAMcabinets TEALtilesplashback WINDOWLEFT, stoveRIGHT, ROUNDpaleoakCOLDchildtableLEFT. Allpacking/foldingfoodCOOLED, cucumberPRE-CUT. ONE ROUNDSTEELtiffin lunchTIN plus ONEflatROUNDSTEELlid; SMALLROUNDSTEELlentilpot holdsGOLDENlentils (not anextraoutertiffin). Frompage6 onward lentilpot goes INSIDE tiffin onRIGHT, foldedchapatis INSIDEleft, cucumberontopofLEFTchapatisfrom7. Neverbento/rectangulartins. Releasedsentence: Maya opens the tin. Lunch for everyone fits inside! Requiredexactstoryframe: FinalordinaryFAMILY lunch with EXACTLY Maya andNani ONLY, nootherpeopleornewrelatives. Maya visibly OPENS the SAMEroundSTEELTIFFIN herself: onehandliftsitsONEflatroundlid toherRIGHT whileotherhandsteadies tin, showing foldedTRIANGLEchapatis onLEFT toppedCOOLcucumberrounds andSMALLROUNDlentilpot INSIDERIGHT, everythingfits. Nani smilesbesideher. TWO simple emptysteelplates oneperperson nearby, plainfamilymeal. Omit source's unrelatedCarnivalguestcrowd/sash, AuntMei/friends. StoveOFF. Clearopeningtin isdominantaction, notNaniservinglooseflatbread.\n",
+      "previousVersions": [
+        {
+          "supersededAt": "2026-12-12",
+          "reason": "retained-image-current-manuscript-review",
+          "recordSha256": "350a6ccbe9090f7084e08f172e2528d3bb75dac422162aab305f889f6c29fe5a",
+          "record": {
+            "bookId": "willow-street-nanis-chapati-lunch",
+            "pageNumber": 8,
+            "path": "/guided-reading/willow-street/nanis-chapati-lunch/page-08.webp",
+            "sha256": "ce14a34fbc803ae189798ed529d4d5b6e3cbabb1cd6738828389919e7931fda5",
+            "width": 1365,
+            "height": 768,
+            "textSha256": "45c0b6b4ba13552323b8d6cd02174ada8f14372cec132aedc48917ac734e1fda",
+            "briefSha256": "081b0408cc070a7cca433c8fc72fee2b2e581cb1ddc44fbc4a6b3ec7265883dc",
+            "visualTreatment": "willow-street-illustrated",
+            "generatorProvenance": "self-created",
+            "castReferenceSha256": "2060fc17cfcde999d0ba349aeb3f680e52be2dedb97fb7816e92049824aedbcb",
+            "directReview": {
+              "state": "approved-original-detail",
+              "reviewedSha256": "ce14a34fbc803ae189798ed529d4d5b6e3cbabb1cd6738828389919e7931fda5",
+              "reviewedAt": "2026-10-30T05:11:12Z",
+              "notes": "Inspected all nine saved native WebPs and complete ordered 390px sequence. Maya keeps one high puff, mustard/cream/teal/plum outfit; Nani keeps silver-streaked low bun, plum kurta and cream apron. Same round cold table and cream/teal/terracotta kitchen, window left and adult stove right. Adult alone handles flat tawa on cover/page1, stove off thereafter. Flat round bread fills one steel tin on2–3 while lentil pot remains outside; Nani folds one triangle on4, Maya copies5; folded triangles left and small lentil pot inside right on6–8. Maya adds pre-cut cucumber with tongs7 and visibly lifts the same round lid8. Source-to-canon correction on8: ordinary family lunch with established Maya and Nani only, removing unrelated Carnival crowd and sash; no invented relatives. Whole heads, hands, feet and causal props safely inset, reading panel clear. Flat outlined backgrounds without paint/grain."
+            },
+            "sourceImageGenOutput": "exec-6eb56074-a768-436b-bbf2-95457665148f.png",
+            "editorialReview20260922": {
+              "reviewedAt": "2026-09-22",
+              "reviewer": "Editorial repair team; agent visual review",
+              "method": "Ordered full-book image sequence reviewed against complete runtime text; ambiguous or replacement originals inspected separately.",
+              "notes": [
+                "Final art shows the shared tiffin meal. New ending answers the opening packing problem with everything fitting rather than a generic sharing summary."
+              ],
+              "evidencePaths": [
+                ".artifacts/editorial-repair/human-manuscript-handoff.json",
+                ".artifacts/editorial-repair/visual-before/books/213-willow-street-nanis-chapati-lunch.jpg"
+              ],
+              "evidenceLimits": "Text/image alignment and continuity review only. Historical reviews remain historical; no new audio, human-listening, classroom or physical-device approval.",
+              "priorFingerprint": {
+                "textSha256": "3ee2be1bfae5b3b0aec0c88beff0021263c4686976131bbd6dd6753f1938460f",
+                "briefSha256": "081b0408cc070a7cca433c8fc72fee2b2e581cb1ddc44fbc4a6b3ec7265883dc",
+                "sha256": "436287f9d00a35cf64476e3b26908e1d8dcee93664bb498d406dbc71d3e0694f",
+                "directReview": {
+                  "state": "approved-original-detail",
+                  "reviewedSha256": "436287f9d00a35cf64476e3b26908e1d8dcee93664bb498d406dbc71d3e0694f",
+                  "notes": "Original-detail review approved against the exact final brief: scene evidence, canon cast and wardrobe, story-state props, anatomy and safety, text-free finish, and calm lower text zone."
+                }
+              }
+            },
+            "cacheVersion": "ce14a34fbc80",
+            "sourceNativeSha256": "aa8aaa1e56a2a2211abfae501910f666b27b54d2538ff12578a6dbd2c417a406",
+            "productionPrompt": "Precisely redraw SECOND reference scene in clean style of FIRST. Zoom OUT 30 percent with much wider camera. Keep all people, food, hands and action from SECOND reference, preserve their exact identity and outfit, round table, kitchen geography and food state. Show EVERY person from hair to complete soles, all hands, ALL essential pots/tiffin/lid/trays and tongs fully intact within x=15–85% y=15–70%. Minimum 10% empty image margin above every head, outside every essential prop; leave full unbroken lower22% plain cream reading strip. Do not crop feet at cream strip. Essential people and props must be smaller and moved inward, not bigger. Restore missing full legs and shoes naturally where source clipped. Solid flat colours, bold dark outlines on ALL backgrounds, only ONE crisp cel shadow, NO gradients, woodgrain, tiny texture, fuzz or paint. Do not change story action: Produce ONE new clean BOLD outlined classic2D CARTOON storypage. Ref1 is accepted clean namedcast/kitchen/model; ref2 provides action only. Do NOT copy ref2's paintedtexture or closeframing or wrong guestcast. Use uniform SOLID brightcolorfills, thick crisp DARK OUTLINES on ALL forms includingbackground, ONEhardedgecelshadow. No grain/fuzzytexture/woodstreaks/fabricweave/brush/softshading/gradients. Compose MUCHWIDER than ref2, action smallerthanref1 ifneeded; all completeheads/hair/hands/feet/clues within CENTRAL60% x18–82,y15–70, minimum12%inset; noheadsabove15%line, nofeetcutbytable/readingstrip. Lower22%plainquietCREAMreadingstrip. Wholebodiesmaynaturallybeoccludedbyfurniture butnevercroppedatframe/footer. No lettering/logos/pseudotext/captions/panels. ExactlyTWOpeople only Maya andhergrandmotherNani. Maya DEEPBROWNskin ONE HIGH coiledpuff brown eyes upperfronttoothgap MUSTARDcardigan CREAMshirt TEALtrousers PLUMtrainers. Nani DEEPBROWNskin olderwarmlinedface BLACKhairSILVERstreaks LOWBUN smallGOLDstuds PLUMkurta CREAMapron CREAMtrousers BROWNflats. Samekitchen TERRACOTTAfloor CREAMcabinets TEALtilesplashback WINDOWLEFT, stoveRIGHT, ROUNDpaleoakCOLDchildtableLEFT. Allpacking/foldingfoodCOOLED, cucumberPRE-CUT. ONE ROUNDSTEELtiffin lunchTIN plus ONEflatROUNDSTEELlid; SMALLROUNDSTEELlentilpot holdsGOLDENlentils (not anextraoutertiffin). Frompage6 onward lentilpot goes INSIDE tiffin onRIGHT, foldedchapatis INSIDEleft, cucumberontopofLEFTchapatisfrom7. Neverbento/rectangulartins. Releasedsentence: Maya opens the tin. Lunch for everyone fits inside! Requiredexactstoryframe: FinalordinaryFAMILY lunch with EXACTLY Maya andNani ONLY, nootherpeopleornewrelatives. Maya visibly OPENS the SAMEroundSTEELTIFFIN herself: onehandliftsitsONEflatroundlid toherRIGHT whileotherhandsteadies tin, showing foldedTRIANGLEchapatis onLEFT toppedCOOLcucumberrounds andSMALLROUNDlentilpot INSIDERIGHT, everythingfits. Nani smilesbesideher. TWO simple emptysteelplates oneperperson nearby, plainfamilymeal. Omit source's unrelatedCarnivalguestcrowd/sash, AuntMei/friends. StoveOFF. Clearopeningtin isdominantaction, notNaniservinglooseflatbread.\n"
+          }
+        }
+      ]
     },
     {
       "bookId": "willow-street-dumplings-for-new-year",
@@ -4448,5 +4789,87 @@
     "changedTextBindings": 5,
     "completeBookEvidence": "source-art/guided-reading-remediation/2026-11-09/complete-book-review.json",
     "imageRepairEvidence": "source-art/guided-reading-remediation/2026-11-09/image-repairs.json"
+  },
+  "editorialRefresh20261212": {
+    "reviewedAt": "2026-12-12",
+    "scope": "Nine revised text bindings checked against the full delivered images and ordered sequences by Codex. Original image generation and image inspection metadata retained.",
+    "changedAssets": 9,
+    "changedImages": 1,
+    "changedTextBindings": 9,
+    "records": [
+      {
+        "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-01.webp",
+        "previousTextSha256": "8618411eca22728c2fde9243fe4be83e5f842fbfd1e91b1262b66e441e9a89a0",
+        "previousBriefSha256": "fe093a64c570601356b03c62b7077d68ad697e788accf1bf0d0c6e2d34520632",
+        "previousReviewedAt": "2026-10-30T05:11:12Z",
+        "imageSha256": "a304ffd9b7a79698d7912f5edcc2b6f7797f47d9f7adc5300bcb7da8a49c0d9d",
+        "note": "Maya finds a blue cup in the yellow box. Samir’s green box contains a green apple."
+      },
+      {
+        "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-02.webp",
+        "previousTextSha256": "c2ffddea1575626b39baa7f651d9d1a6ac89bfda8f8ae39a0ef59610ca256823",
+        "previousBriefSha256": "b522a8847afa87ab548155a522bcdd039ff6699e2d2878d0a2405777387b9270",
+        "previousReviewedAt": "2026-10-30T05:11:12Z",
+        "imageSha256": "26583032686b8491e41ce566f3338e48941b097f916499d019fe52ebadfc5add",
+        "note": "The two children hold up their own boxes. The spoon rests on the napkin between the boxes."
+      },
+      {
+        "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-03.webp",
+        "previousTextSha256": "8c1110ea7becc4c1690ee922cf68521525f2fd524511482dd56049c93cc2de7d",
+        "previousBriefSha256": "f77c85ac826b963a81deb7d9dc24a552ecac01d1273222f8e4838531314258e9",
+        "previousReviewedAt": "2026-10-30T05:11:12Z",
+        "imageSha256": "44380fb230d1c7b22a53a3526b2ee1ef6c1a29511675da9e96e4511f8e9f0b30",
+        "note": "Samir points at the apple. The cup is still in Maya’s yellow box."
+      },
+      {
+        "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-04.webp",
+        "previousTextSha256": "8a82861ed3b5b744613068f82db050df1305a7e2cdd09dc156de542c78b9ce38",
+        "previousBriefSha256": "a3eba2f7a2b1b77b48c80502293c9eda1a83fdeb72313525204ac858eababbce",
+        "previousReviewedAt": "2026-10-30T05:11:12Z",
+        "imageSha256": "a07bb1a4aa8b70d926af10779a9e8570b7d788858b605a45669236fe3df3510e",
+        "note": "The cup and apple cross the table. The spoon remains beside the orange napkin."
+      },
+      {
+        "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-05.webp",
+        "previousTextSha256": "bddae8258fcdf95b0089cec87646f1de32e646b325d68f2db28ffc79af7eec33",
+        "previousBriefSha256": "fa2d1bb6dd5a28927af734701a01b9bed31c07f8eaf9b4db28cd2628a659f0cf",
+        "previousReviewedAt": "2026-10-30T05:11:12Z",
+        "imageSha256": "8be1b6fb486e7a3702b8d9ab32db0918903b33194fac45177deec1ea7bc8337d",
+        "note": "Maya points at the missed spoon. She has the apple and Samir holds the cup."
+      },
+      {
+        "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-06.webp",
+        "previousTextSha256": "101bf4d78c558644744bee4f52c989dbdeb5e4ef5f3cadf54358eb0df73ca636",
+        "previousBriefSha256": "1c0688472dfe27487cfa1f586a27d12b98d8f8cbec877020ee940ba8fbd39a65",
+        "previousReviewedAt": "2026-10-30T05:11:12Z",
+        "imageSha256": "56909ea46d5a06ef2a1f3a58f949efb6020b7805988e6753d1827d49d426cfb0",
+        "note": "Samir offers Maya the spoon. Their boxes are closed and the napkin stays on his side."
+      },
+      {
+        "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-07.webp",
+        "previousTextSha256": "16f7b9d71d0bc38f3eac418149aa0c758474d010a297a24925bbdfb2a68a2967",
+        "previousBriefSha256": "72559ddc808f68417b918aa9833a6778b231f8c59f2e3267f0bfdcba25f412c5",
+        "previousReviewedAt": "2026-10-30T05:11:12Z",
+        "imageSha256": "d0904d5b62267a2b8386a6d7d4f75fa8e7bb3d5b34e350a25072d04515c6cfed",
+        "note": "The open yellow box contains the apple and spoon. The blue cup and orange napkin are together in the green box."
+      },
+      {
+        "path": "/guided-reading/willow-street/the-lunchbox-mix-up/page-08.webp",
+        "previousTextSha256": "69565bbcbf9c964281e13840854ea6f364e03f90c6e71e4813419de652bb55cc",
+        "previousBriefSha256": "ace9f12562c1dd10f7d3e162f86fb0977b2500f943a5b8650d5e01fa106a6457",
+        "previousReviewedAt": "2026-10-30T05:11:12Z",
+        "imageSha256": "bebbf9cd406e22c8b25471e386aed1e164fbfc8b220030a515b1d7238c0ca705",
+        "note": "Maya holds the bitten green apple, and only the spoon remains in her yellow box. Samir holds the blue cup. Its lid and the orange napkin rest beside his empty green box. All four objects match page 7. Both children’s shoes are clear above the cream footer. Source PNG and delivered WebP checked at full size."
+      },
+      {
+        "path": "/guided-reading/willow-street/nanis-chapati-lunch/page-08.webp",
+        "previousTextSha256": "45c0b6b4ba13552323b8d6cd02174ada8f14372cec132aedc48917ac734e1fda",
+        "previousBriefSha256": "081b0408cc070a7cca433c8fc72fee2b2e581cb1ddc44fbc4a6b3ec7265883dc",
+        "previousReviewedAt": "2026-10-30T05:11:12Z",
+        "imageSha256": "ce14a34fbc803ae189798ed529d4d5b6e3cbabb1cd6738828389919e7931fda5",
+        "note": "Maya lifts the lid beside Nani. Cucumber slices sit on the folded chapatis with room for the lentil pot. The final exclamation pays off the space gained by folding."
+      }
+    ],
+    "imageRepairEvidence": "source-art/guided-reading-remediation/2026-12-12/sequence-repairs.json"
   }
 }

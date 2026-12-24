@@ -26,6 +26,8 @@ test("Spell & Skate keeps the exact build goal and replay action child-readable"
   const player = page.getByRole("dialog", { name: "Spell & Skate", exact: true });
   await player.locator(".lg-game-loading").waitFor({ state: "hidden", timeout: 20_000 });
 
+  // The overlay loader ends before the park has drawn its first playable frame.
+  await expect(player.locator('.gg-game-hud')).toHaveAttribute('data-presented', 'true', { timeout: 45_000 });
   const action = player.locator('[data-gg="prompt"]');
   const buildGoal = player.locator('[data-gg="sentence"]');
   const replay = player.locator('[data-gg="hear"]');

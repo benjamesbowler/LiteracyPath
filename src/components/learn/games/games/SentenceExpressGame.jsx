@@ -1,9 +1,13 @@
+import { StationArrival } from './RiverStage.jsx';
+import { useReducedMotion } from '../../../../hooks/useReducedMotion.js';
 import { createLearningDwell, LEARNING_PACE } from "../../../../utils/learningPace.js";
 import BlenderGardenBackdrop from "../shared/BlenderGardenBackdrop.jsx";
 import BlenderWorldVignette from '../shared/BlenderWorldVignette.jsx';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { WORLD_BY_DIFFICULTY, LEVELS_PER_LINE } from "../../../../utils/sentenceExpressLevels.js";
 import { newGameSeed } from '../../../../utils/gameReplay.js';
+import { carriageFeedback } from "./sentenceExpressFeedback.js";
+import { getChildWordAsset } from "../../../../data/childAssets.js";
 import { starRubric } from "../../../../utils/starRubric.js";
 import { sfx } from "../../../../utils/trainSfx.js";
 import { wordAudioPath } from "../../../elQuest/elQuestEngine.js";
@@ -33,12 +37,11 @@ const WORLD_LABELS = { meadow: "MEADOW LINE", dino: "DINO CANYON LINE", moonwood
 // One-line corrective hint per miss kind (the engine shed's
 // "Only a capital can lead the train!" is the model).
 const MISS_HINTS = {
-  order: "Not that car - which word comes next?",
   rusty: "Rusty car! Swap it at the repair shed first.",
   engine: "Only a capital can lead the train!",
   caboose: "That mark does not end this sentence.",
   "early-caboose": "Couple every carriage first!",
-  repair: "That is not the word the master said.",
+  repair: "Compare the rusty word with the sentence.",
   crate: "That is not the missing word."
 };
 const TONES = [["#4a90d9", "#2f5d94"], ["#e9a23b", "#a96f16"], ["#3aa17e", "#256b52"], ["#8d6bd9", "#5a3f93"]];
@@ -75,11 +78,12 @@ function GhostSvg() {
 // Dust kicked up when a carriage slams into place (dx, dy scatter).
 const DUST = [[-34, -8], [-20, -24], [0, -30], [20, -24], [34, -8], [10, -34]];
 
-function TrainCar({ kind = "wagon", tone = 0, word, ghost = false, lit = false, rusty = false, arrived = false, next = false, smoking = false, blasting = false, onClick, label }) {
+function TrainCar({ parcel = false, kind = "wagon", tone = 0, word, ghost = false, lit = false, rusty = false, arrived = false, next = false, smoking = false, blasting = false, onClick, label }) {
   const cls = `sx-carbox sx-kind-${kind} ${ghost ? "sx-ghostbox" : ""} ${lit ? "sx-lit" : ""} ${arrived ? "sx-arrive" : ""} ${next ? "sx-nextslot" : ""}`;
   const body = (
     <>
       {ghost ? <GhostSvg /> : <CarSvg kind={kind} tone={tone} rusty={rusty} />}
+      {parcel && <img className="sx-map" alt="Map for the picnic" src="/images/child-mode/cvc/map.webp" />}
       <span className={`sx-carword ${kind === "caboose" ? "sx-markword" : ""}`}>{ghost ? (next ? "Next" : "") : word}</span>
       {rusty && <span className="sx-rustwisp" aria-hidden="true" />}
       {smoking && (
@@ -197,6 +201,7 @@ export default function SentenceExpressGame({
   difficulty = "easy",
   startLevel = 0,
   sessionKey,
+  timetable = false, picnicTrip = false,
   resumeEligible = false,
   sessionSeed = 0, journey: arcadeJourney = null,
   progressScopeKey = 'default',
@@ -252,6 +257,9 @@ export default function SentenceExpressGame({
   const [motion, setMotion] = useState("enter"); // enter -> idle -> out
   const [blast, setBlast] = useState(false);     // whistle steam burst
   const [comboToast, setComboToast] = useState("");
+  // The child sees the model before choosing to cover it. The record stays
+  // supported even on a successful attempt from memory.
+  const [coveredModel, setCoveredModel] = useState(null);
   const [hint, setHint] = useState(""); // one-line corrective hint after a miss
   const [engineTransfer, setEngineTransfer] = useState(null);
 
@@ -354,6 +362,8 @@ export default function SentenceExpressGame({
 
   const needsEngine = Boolean(train.engine) && engineChoice === null;
   const nextSlot = coupled.length;
+  const pictureWord = solution.find(w => /^(cat|dog|pig|sun|bus|bed|hen|moon|frog|duck|fox|hat|cup|bee|map|star|bug|mat|jam)$/i.test(w));
+  const picture = pictureWord && getChildWordAsset(pictureWord.toLowerCase())?.image;
   const needsRepair = Boolean(train.rusty) && !rustyFixed;
   const needsCrate = Boolean(train.gap) && !gapFilled;
   const trackDone = coupled.length === train.words.length
@@ -573,17 +583,17 @@ export default function SentenceExpressGame({
   useEffect(() => {
     if (!hint) return undefined;
     const registry = timers.current;
-    const t = later(registry, 1700, () => setHint(""));
+    const t = later(registry, 3200, () => setHint(""));
     return () => cancelLater(registry, t);
   }, [hint]);
 
-  function miss(kind) {
+  function miss(kind, choice) {
     if (isSoundEnabled) sfx.buzz();
     setJolt(true);
     setDelay(d => d + 1);
     setMistakes(m => m + 1);
     setCombo(1);
-    setHint(MISS_HINTS[kind] || "Try again!");
+    setHint(kind === "order" ? carriageFeedback(solution, coupled.length, choice) : MISS_HINTS[kind] || "Try again!");
     later(timers.current, 460, () => setJolt(false));
     // Only order-type misses need the sentence again; panel misses just buzz.
     if ((kind === "order" || kind === "rusty") && isSoundEnabled) announce();
@@ -624,7 +634,7 @@ export default function SentenceExpressGame({
       goodBump();
       return;
     }
-    miss("order");
+    miss("order", solution[wordIndex]);
   }
 
   function chooseEngine(option, event) {
@@ -869,6 +879,7 @@ export default function SentenceExpressGame({
     setPhase(PHASES.SHUNT);
   }
 
+  const reducedMotion = useReducedMotion();
   const rolling = phase === PHASES.DEPART;
   const targetSentence = `${solution.join(" ")}${train.endMark}`;
 
@@ -881,8 +892,9 @@ export default function SentenceExpressGame({
       <div className="sx-sky"><Scenery world={world} isPaused={() => paused.current} /></div>
       {authoredAtlases && authoredYards && <SentenceExpressAuthoredView stageRef={stageRef} world={world}
         atlases={authoredAtlases} yards={authoredYards} inspectRef={authoredInspect} onDelivery={setAuthoredDelivery}
-        state={{ phase, journey, stopIndex: levelIndex * 3 + trainIndex, isPaused: () => paused.current,
+        state={{ phase, journey, crossing: picnicTrip==="bridge", stopIndex: levelIndex * 3 + trainIndex, isPaused: () => paused.current,
           recovering: jolt, coupling: bump, needsEngine, canSend: trackDone }} />}
+      {rolling && <StationArrival words={solution} journey={journey} reduced={reducedMotion}/>}
       <div className="sx-flash" aria-hidden="true" />
 
       <header className="sx-hud" aria-label={`${WORLD_LABELS[world]} line progress`}>
@@ -890,11 +902,13 @@ export default function SentenceExpressGame({
         <span className="sx-linechip">Level {levelIndex + 1} · Train {Math.min(trainIndex + 1, level.trains.length)} of {level.trains.length}</span>
         <span className="sx-combochip" key={`combo-${combo}`}>COMBO x{combo}</span>
         <span className="sx-clock" role="status" aria-live="polite">
+          {timetable && <>
           <span className="sx-clockface" aria-hidden="true">
             <i className="sx-hand sx-hhand" />
             <i className="sx-hand sx-mhand" style={{ transform: `rotate(${delay * 30}deg)` }} />
           </span>
-          {delay ? `+${delay} min` : "ON TIME"}
+          {delay ? `+${delay} min` : "ON TIME"}</>}
+          {!timetable && (picnicTrip ? "Picnic line" : delay ? "Keep building" : "ON TIME")}
         </span>
         {showQuit && <button type="button" className="sx-quit" onClick={onQuit} aria-label="Leave the game">X</button>}
       </header>
@@ -919,10 +933,11 @@ export default function SentenceExpressGame({
                 onClick={filled && coupled.length === slot + 1 && phase === PHASES.SHUNT ? uncoupleLastCar : undefined} label="Uncouple last car" lit={litWord === slot} arrived={filled && coupled.length === slot + 1 && phase === PHASES.SHUNT} />
             );
           })}
-          <TrainCar kind="caboose" word={train.caboose ? (cabooseChoice ?? "?") : train.endMark}
+          <TrainCar kind="caboose" parcel={picnicTrip && rolling} word={train.caboose ? (cabooseChoice ?? "?") : train.endMark}
             ghost={Boolean(train.caboose) && !cabooseChoice} next={task === "caboose"} />
         </div>
         <div className="sx-trackbed" />
+        {picnicTrip === "bridge" && rolling && <span className="sx-crossing lg-sr-only" role="img" aria-label="Crossing your bridge" />}
         <div className="sx-fore" aria-hidden="true"><ForeSvg world={world} /><ForeSvg world={world} /></div>
         </div>
         {rolling && (
@@ -986,7 +1001,13 @@ export default function SentenceExpressGame({
             )}
           </div>
           {!needsEngine && <div className="sx-sentence-cue">
-            <p className="sx-target">{targetSentence}</p>
+            {task === "build" && picture && <img className="sx-meaning-picture" src={picture} alt="" key={picture} onError={e=>{e.currentTarget.hidden=true;}} />}
+            <p className="sx-target">{task === "build" && coveredModel === train.id ? "Build it from memory." : targetSentence}</p>
+            {task === "build" && <button type="button" className="sx-model-switch"
+              aria-label={coveredModel === train.id ? "Show sentence" : "Cover sentence"}
+              onClick={() => setCoveredModel(coveredModel === train.id ? null : train.id)}>
+              {coveredModel === train.id ? "Show" : "Cover"}
+            </button>}
             <button type="button" className="sx-replay" onClick={announce} disabled={!isSoundEnabled}
               aria-label={isSoundEnabled ? "Hear the sentence again" : "Sentence replay unavailable while sound is off"}>
               <BellIcon /><span>{isSoundEnabled ? "Hear sentence" : "Sound off"}</span>
@@ -1000,7 +1021,7 @@ export default function SentenceExpressGame({
         "--transfer-sx": engineTransfer.sx, "--transfer-sy": engineTransfer.sy, "--transfer-font": engineTransfer.font
       }}><TrainCar kind="engine" word={engineTransfer.word} /></div>}
 
-      {stamp && <div className="sx-stamp" aria-hidden="true">EXPRESS!<em>ON TIME</em></div>}
+      {stamp && timetable && <div className="sx-stamp" aria-hidden="true">EXPRESS!<em>ON TIME</em></div>}
       {comboToast && <div className="sx-combotoast" aria-hidden="true">{comboToast}</div>}
       {banner && <div className="sx-banner">{banner}</div>}
 
@@ -1014,7 +1035,8 @@ export default function SentenceExpressGame({
           <p className="sx-stars">{[0, 1, 2].map(i => <StarIcon key={i} filled={i < stars} />)}</p>
           <div className="sx-tallyrows">
             <span>Express departures <b>{express} of {level.trains.length}</b></span>
-            <span>Delays <b>{mistakes ? `+${mistakes} min` : "none"}</b></span>
+            {timetable ? <span>Delays <b>{mistakes ? `+${mistakes} min` : "none"}</b></span> :
+              <span>Sentences sent <b>{level.trains.length}</b></span>}
           </div>
           {finished ? <button ref={ticketButton} type="button" className="sx-golden" onClick={onRequestNextLevel || replayLine}>
             {onRequestNextLevel ? (arcadeJourney ? "Next line" : "Next level") : "Play again"}

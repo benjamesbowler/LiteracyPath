@@ -214,7 +214,7 @@ export function cvcAudioDelivery(status) {
 }
 
 export function cvcStepEvidence(step, records = []) {
-  const deliveries = records.map(record => record.audioDelivery);
+  const deliveries = records.flatMap(record => [record.audioDelivery, record.learningEpisode?.feedbackDelivery].filter(Boolean));
   const audioDelivery = deliveries.includes("unavailable") ? "unavailable"
     : deliveries.includes("interrupted") ? "interrupted"
       : deliveries.length && deliveries.every(value => value === "delivered") ? "delivered" : "pending";
@@ -222,7 +222,7 @@ export function cvcStepEvidence(step, records = []) {
     step, completionKind: step === "hear" && audioDelivery === "delivered" ? "exposure" : "supported",
     audioDelivery, firstResponse: records[0]?.firstResponse ?? null,
     attempts: records.reduce((sum, record) => sum + (record.attempts || 0), 0),
-    supportUsed: [...new Set(records.flatMap(record => record.supportUsed || []))], independent: false,
+    supportUsed: [...new Set([...records.flatMap(record => record.supportUsed || []), ...(audioDelivery === "unavailable" ? ["media_unavailable"] : [])])], independent: false,
     ...(records.some(record => record.learningEpisode) ? { learningEpisodes: records.map(record => record.learningEpisode).filter(Boolean) } : {})
   };
 }

@@ -23,7 +23,7 @@ import {
 // Static card (no animated intro) so prefers-reduced-motion is respected;
 // light panel matches the lg-game-complete card these games already use.
 
-function Complete({ title, stars, score, onRestart, onNextLevel }) {
+function Complete({ title, stars, score, onRestart, onNextLevel, onExit, children }) {
   return (
     <div className="lg-game-complete">
       <ConfettiCelebration show={stars > 0} />
@@ -32,15 +32,17 @@ function Complete({ title, stars, score, onRestart, onNextLevel }) {
       <ProgressStars stars={stars} size="lg" />
       <p>{score} points</p>
       {stars > 0 && <p className="kid-coins-earned">+{stars * 7} coins for your Hollow!</p>}
+      {children}
       <div className="lg-completion-actions">
         {onNextLevel && <button type="button" className="lg-game-primary" onClick={onNextLevel}>Next level</button>}
         <button type="button" className="lg-game-primary" onClick={onRestart}>Replay level</button>
+        {onExit && <button type="button" className="lg-game-primary" onClick={onExit}>Back to Arcade</button>}
       </div>
     </div>
   );
 }
 
-export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders = {}, sessionSeed = 0, difficulty = "easy", startLevel = 0, onScoreUpdate, onProgressUpdate, onComplete, onResultReady, onSessionStart, onRequestNextLevel, onRequestReplay, onCheckpoint, onEngineReady, isSoundEnabled = true, progressScopeKey = "default" }) {
+export function AdventureGame({ Review, title, mode, stageComponents = {}, roundBuilders = {}, sessionSeed = 0, difficulty = "easy", startLevel = 0, onScoreUpdate, onProgressUpdate, onComplete, onResultReady, onSessionStart, onRequestNextLevel, onRequestReplay, onExit, onCheckpoint, onEngineReady, isSoundEnabled = true, progressScopeKey = "default" }) {
   const [version, setVersion] = useState(0);
   const sessionKey = adventureSessionKey(progressScopeKey, mode, difficulty);
   const [saved] = useState(() => {
@@ -57,10 +59,10 @@ export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders
     () => {
       if (version === 0 && saved) return saved.roundSet;
       const random = sessionSeed ? gameRandom(`${sessionSeed}:${version}`) : Math.random;
-      const rounds = buildAdventureRoundSet(mode, difficulty, version, random);
-      if (mode === "garden" && gardenRoundBuilder) rounds.garden = gardenRoundBuilder(difficulty, random);
-      if (mode === "sort" && sortRoundBuilder) rounds.sort = sortRoundBuilder(difficulty, random);
-      return rounds;
+      return buildAdventureRoundSet(mode, difficulty, version, random, {
+        garden: gardenRoundBuilder,
+        sort: sortRoundBuilder
+      });
     },
     [mode, difficulty, version, saved, sessionSeed, gardenRoundBuilder, sortRoundBuilder]
   );
@@ -100,15 +102,17 @@ export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders
   const speechTokenRef = useRef(0);
   const responseEvidenceRef = useRef(saved?.evidence || { firstResponses: [], assistedRetries: [] });
   const responseAttemptsRef = useRef(new Map(saved?.attempts || []));
+  const [retryAudio, setRetryAudio] = useState(() => saved?.retryAudio?.delivery === "requested"
+    ? { ...saved.retryAudio, delivery: "interrupted" } : saved?.retryAudio || null);
   const sortMotionRef = useRef(false);
   const resultReadyRef = useRef(false);
   const onResultReadyRef = useRef(onResultReady);
   const onSessionStartRef = useRef(onSessionStart);
 
   useLayoutEffect(() => {
-    saveStateRef.current = { roundSet, index, score, grown, planks, sortMotion, accepted: busyRef.current, wrongs: wrongsRef.current, evidence: responseEvidenceRef.current, attempts: [...responseAttemptsRef.current], worldSnapshot: worldSnapshotRef.current };
+    saveStateRef.current = { roundSet, index, score, grown, planks, sortMotion, accepted: busyRef.current, wrongs: wrongsRef.current, evidence: responseEvidenceRef.current, attempts: [...responseAttemptsRef.current], retryAudio: retryAudio?.index === index ? retryAudio : null, worldSnapshot: worldSnapshotRef.current };
     saveAdventureSession(sessionKey, completed ? null : saveStateRef.current);
-  }, [roundSet, index, score, grown, planks, sortMotion, wrongWord, wrongBin, wrongLetter, completed, sessionKey]);
+  }, [roundSet, index, score, grown, planks, sortMotion, wrongWord, wrongBin, wrongLetter, retryAudio, completed, sessionKey]);
   function saveWorldSnapshot(snapshot) {
     worldSnapshotRef.current = snapshot;
     if (saveStateRef.current && !completionReportedRef.current) saveAdventureSession(sessionKey, { ...saveStateRef.current, wrongs: wrongsRef.current, evidence: responseEvidenceRef.current, attempts: [...responseAttemptsRef.current], worldSnapshot: snapshot });
@@ -228,7 +232,22 @@ export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders
     // eslint-disable-next-line react-hooks/exhaustive-deps -- captured initial acceptance resumes once per mounted run
   }, []);
 
-  function miss(setter, value, replayWord) {
+  function replayTarget(replay) {
+    // A manual replay supersedes any queued coaching for this mistake.
+    speechTokenRef.current += 1;
+    const voice = replay();
+    if (!voice || busyRef.current || !responseAttemptsRef.current.has(index)) return;
+    const request = { index, delivery: "requested" };
+    // Keep any completed help for the round. Only the current request can
+    // settle, even if a second tap interrupted an earlier recording.
+    setRetryAudio(current => current?.index === index && current.delivery === "delivered" ? current : request);
+    voice.then(status => {
+      if (busyRef.current || activeIndexRef.current !== index) return;
+      setRetryAudio(current => current === request ? { index, delivery: status === "completed" ? "delivered" : status } : current);
+    });
+  }
+
+  function miss(setter, value, replayWord, replay) {
     wrongsRef.current += 1;
     setter(value);
     if (isSoundEnabled) {
@@ -238,7 +257,8 @@ export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders
       const replayToken = ++speechTokenRef.current;
       if (replayWord) later(() => {
         if (replayToken !== speechTokenRef.current || replayIndex !== activeIndexRef.current || !soundEnabledRef.current || pausedRef.current || busyRef.current) return;
-        speakWord(replayWord);
+        if (replay) replayTarget(replay);
+        else speakWord(replayWord);
       }, 650);
     }
     later(() => setter(""), 500);
@@ -257,6 +277,7 @@ export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders
     resultReadyRef.current = false;
     responseEvidenceRef.current = { firstResponses: [], assistedRetries: [] };
     responseAttemptsRef.current = new Map();
+    setRetryAudio(null);
     onSessionStartRef.current?.();
   }
 
@@ -267,29 +288,38 @@ export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders
 
   function recordAssistedRetry(retry) {
     if (!retry) return;
-    responseEvidenceRef.current.assistedRetries.push(Object.freeze({ ...retry, practiceOnly: true, independent: false, audioDelivery: "not_measured", supportUsed: Object.freeze([...(retry.supportUsed || [])]) }));
+    responseEvidenceRef.current.assistedRetries.push(Object.freeze({ audioDelivery: "not_measured", ...retry, practiceOnly: true, independent: false, supportUsed: Object.freeze([...(retry.supportUsed || [])]) }));
   }
 
-  if (completed) return <Complete title={title} stars={stars} score={score} onRestart={onRequestReplay || restart} onNextLevel={onRequestNextLevel} />;
+  function recordWordRetry(game, target, canHear, visualSupport) {
+    const attempts = responseAttemptsRef.current.get(index) || 0;
+    if (!attempts) return;
+    const audioDelivery = retryAudio?.index === index ? retryAudio.delivery : canHear ? "not_requested" : "unavailable";
+    const supportUsed = audioDelivery === "delivered" ? ["target_replay", ...visualSupport] : ["retry_same_item", ...visualSupport];
+    recordAssistedRetry({ game, round: index, target, attempts, supportUsed, audioDelivery });
+  }
+
+  if (completed) return <Complete title={title} stars={stars} score={score} onRestart={onRequestReplay || restart} onNextLevel={onRequestNextLevel} onExit={onExit}>
+    {Review && <Review state={roundSet} choiceKey={`${sessionKey}:scenery`} sound={isSoundEnabled} difficulty={difficulty} />}
+  </Complete>;
 
   if (mode === "rescue") {
     const state = {
-      index, planks, resumeSteps, currentSolvedSteps: Math.max(0, planks - resumeSteps), paused: enginePaused, arrivalReady, wrongWord, ownReplay,
-      choose: (word, canReplay) => {
+      index, planks, resumeSteps, currentSolvedSteps: Math.max(0, planks - resumeSteps), paused: enginePaused, arrivalReady, wrongWord, ownReplay, replayTarget,
+      choose: (word, canReplay, delivery, replay) => {
         if (busyRef.current || pausedRef.current) return;
         const round = rescue[index];
         if (!round) return;
         if (!responseEvidenceRef.current.firstResponses.some(item => item.round === index)) {
-          recordFirstResponse({ game: "word-rescue", round: index, target: round.word, response: word, correct: word === round.word, practiceOnly: true, independent: false, supportUsed: [canReplay ? "spoken_target" : "word_cue_unavailable"], audioDelivery: canReplay ? "requested" : "not_available", soundEnabled: isSoundEnabled });
+          recordFirstResponse({ game: "word-rescue", round: index, target: round.word, response: word, correct: word === round.word, practiceOnly: true, independent: false, supportUsed: [delivery === "delivered" ? "spoken_target" : canReplay ? "word_cue_pending" : "printed_target"], audioDelivery: delivery || (canReplay ? "requested" : "not_available"), soundEnabled: isSoundEnabled });
         }
         if (word !== round.word) {
           responseAttemptsRef.current.set(index, (responseAttemptsRef.current.get(index) || 0) + 1);
-          miss(setWrongWord, word, canReplay ? round.word : null);
+          miss(setWrongWord, word, canReplay ? round.word : null, replay);
           return;
         }
         busyRef.current = true;
-        const attempts = responseAttemptsRef.current.get(index) || 0;
-        if (attempts) recordAssistedRetry({ game: "word-rescue", round: index, target: round.word, attempts, supportUsed: [canReplay ? "target_replay" : "word_cue_unavailable"] });
+        recordWordRetry("word-rescue", round.word, canReplay, canReplay ? [] : ["printed_target"]);
         if (isSoundEnabled) playPopSound();
         scoreRef.current += 20;
         setScore(scoreRef.current);
@@ -304,26 +334,26 @@ export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders
   if (mode === "sort") {
     const state = {
       index, wrongBin, motion: sortMotion, paused: enginePaused, arrivalReady, ownReplay,
-      sortItem: bin => {
+      sortItem: (bin, delivery = "not_measured") => {
         if (busyRef.current || sortMotionRef.current || pausedRef.current) return;
         const item = sort.items[index];
         if (!item) return;
         if (!responseEvidenceRef.current.firstResponses.some(entry => entry.round === index)) {
-          recordFirstResponse({ game: "sound-sort-factory", round: index, target: item.word, response: bin, correct: bin === item.bin, practiceOnly: true, independent: false, supportUsed: ["picture_audio_prompt"], audioDelivery: "not_measured", soundEnabled: isSoundEnabled });
+          recordFirstResponse({ game: "sound-sort-factory", round: index, target: item.word, response: bin, correct: bin === item.bin, practiceOnly: true, independent: false, supportUsed: [delivery === "delivered" ? "picture_audio_prompt" : "picture_cue"], audioDelivery: delivery, soundEnabled: isSoundEnabled });
         }
         if (bin !== item.bin) {
           responseAttemptsRef.current.set(index, (responseAttemptsRef.current.get(index) || 0) + 1);
           sortMotionRef.current = true;
           const token = sortMotion.token + 1;
           setSortMotion({ phase: "wrong-out", bin, token });
-          miss(setWrongBin, bin);
+          miss(setWrongBin, bin, item.word);
           later(() => setSortMotion({ phase: "wrong-return", bin, token }), 280);
           later(() => { sortMotionRef.current = false; setSortMotion({ phase: "idle", bin: "", token: 0 }); }, 620);
           return;
         }
         busyRef.current = true;
         const attempts = responseAttemptsRef.current.get(index) || 0;
-        if (attempts) recordAssistedRetry({ game: "sound-sort-factory", round: index, target: item.word, attempts, supportUsed: ["retry_same_item"] });
+        if (attempts) recordAssistedRetry({ game: "sound-sort-factory", round: index, target: item.word, attempts, supportUsed: ["retry_same_item", "worked_starting_letters"] });
         if (isSoundEnabled) playCorrectChime();
         scoreRef.current += 15;
         setScore(scoreRef.current);
@@ -333,11 +363,11 @@ export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders
       }
     };
     const FactoryStage = stageComponents.sort || FactoryWorldStage;
-    return <FactoryStage sort={sort} state={{ ...state, worldSnapshot: version === 0 ? saved?.worldSnapshot : null, onWorldSnapshot: saveWorldSnapshot, finish: () => { notifyResultReady(total); finish(total); } }} isSoundEnabled={isSoundEnabled} />;
+    return <FactoryStage key={`${version}:${index}`} sort={sort} state={{ ...state, worldSnapshot: version === 0 ? saved?.worldSnapshot : null, onWorldSnapshot: saveWorldSnapshot, finish: () => { notifyResultReady(total); finish(total); } }} isSoundEnabled={isSoundEnabled} />;
   }
 
   const state = {
-    index, typed, grown, wrongLetter, paused: enginePaused, ownReplay, worldSnapshot: version === 0 ? saved?.worldSnapshot : null, onWorldSnapshot: saveWorldSnapshot,
+    index, typed, grown, wrongLetter, paused: enginePaused, ownReplay, replayTarget, worldSnapshot: version === 0 ? saved?.worldSnapshot : null, onWorldSnapshot: saveWorldSnapshot,
     hearWord: () => {
       const round = garden[index];
       speechTokenRef.current += 1;
@@ -345,21 +375,20 @@ export function AdventureGame({ title, mode, stageComponents = {}, roundBuilders
       stopCueAudio();
       if (round && soundEnabledRef.current && hasRecordedSpeech(round.word)) ownReplay(speakWord(round.word));
     },
-    pickLetter: letter => {
+    pickLetter: (letter, delivery = "not_measured", replay) => {
       if (busyRef.current || pausedRef.current) return;
       const round = garden[index];
       if (!round) return;
       const expected = round.word[round.changeIndex];
       if (!responseEvidenceRef.current.firstResponses.some(item => item.round === index)) {
-        recordFirstResponse({ game: "letter-garden", round: index, target: round.word, response: letter, correct: letter === expected, practiceOnly: true, independent: false, supportUsed: ["unchanged_source_letters", "picture_audio_prompt"], audioDelivery: "not_measured", soundEnabled: isSoundEnabled });
+        recordFirstResponse({ game: "letter-garden", round: index, target: round.word, response: letter, correct: letter === expected, practiceOnly: true, independent: false, supportUsed: ["unchanged_source_letters", delivery === "delivered" ? "picture_audio_prompt" : "picture_cue"], audioDelivery: delivery, soundEnabled: isSoundEnabled });
       }
       if (letter !== expected) {
         responseAttemptsRef.current.set(index, (responseAttemptsRef.current.get(index) || 0) + 1);
-        miss(setWrongLetter, letter, round.word);
+        miss(setWrongLetter, letter, round.word, replay);
         return;
       }
-      const attempts = responseAttemptsRef.current.get(index) || 0;
-      if (attempts) recordAssistedRetry({ game: "letter-garden", round: index, target: round.word, attempts, supportUsed: ["target_replay", "unchanged_source_letters"] });
+      recordWordRetry("letter-garden", round.word, delivery !== "unavailable", ["unchanged_source_letters"]);
       const nextTyped = typed.length ? [...typed] : [...round.sourceWord];
       nextTyped[round.changeIndex] = letter;
       if (isSoundEnabled) playPopSound();

@@ -1,10 +1,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { CAMPAIGN_MISSIONS } from '../../src/features/soundSeekers/v3/content/campaign.js';
+import { CAST } from '../../src/features/soundSeekers/v3/content/cast.js';
+import { collectCampaignPortraits } from '../../src/features/soundSeekers/rounded/campaignQuestionArtOffline.js';
+import { CAMPAIGN_MISSIONS, CAMPAIGN_STAGES } from '../../src/features/soundSeekers/v3/content/campaign.js';
 import { buildCampaignMission } from '../../src/features/soundSeekers/v3/engine/campaignChallenges.js';
 import { registerCampaignAudio, collectCampaignOfflineAudio, CAMPAIGN_OFFLINE_AUDIO_PREFIXES } from '../../src/features/soundSeekers/rounded/campaignAudioCatalog.js';
 import { campaignActionSound } from '../../src/features/soundSeekers/rounded/campaignPlayfield.js';
+
+test('offline portraits cover Bouncy and just the Pals in the current place', () => {
+  assert.deepEqual(collectCampaignPortraits('unknown'), []);
+  for (const stage of CAMPAIGN_STAGES) {
+    const residents = CAMPAIGN_MISSIONS.filter(mission => mission.stageId === stage.id).map(mission => mission.residentId);
+    const expected = new Set(['bouncy', stage.residentId, ...residents].map(id => CAST[id].sprite));
+    const urls = collectCampaignPortraits(stage.id);
+    assert.equal(urls.length, expected.size);
+    assert.deepEqual(new Set(urls), expected);
+    for (const url of urls) {
+      assert.ok(url.startsWith('/game-assets/sound-seekers/v3/cast/'));
+      assert.ok(existsSync('public' + url), url);
+    }
+  }
+});
 
 test('entering a stage warms only its recorded narration, entering a mission adds its exact immutable pack', () => {
   const stage = collectCampaignOfflineAudio({ stageId: 'meadow-01' });

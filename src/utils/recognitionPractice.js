@@ -32,25 +32,68 @@ const SAME_SPOKEN_WORD = [
   ["whole", "hole"], ["some", "sum"], ["blue", "blew"], ["would", "wood"],
   ["made", "maid"], ["meet", "meat"], ["week", "weak"], ["wear", "where", "ware"],
   ["piece", "peace"], ["plain", "plane"], ["pair", "pear", "pare"],
-  ["break", "brake"], ["flower", "flour"]
+  ["break", "brake"], ["flower", "flour"], ["site", "sight"], ["passed", "past"],
+  ["wait", "weight"], ["weather", "whether"], ["cents", "sense"], ["lead", "led"]
 ];
 
 export function sightWordPool(difficulty = "easy") {
   const level = difficulty === "hard" ? "level3" : difficulty === "medium" ? "level2" : "level1";
-  return [...new Set(SIGHT_WORDS[level])].filter(word => !hasKnownBadWordAudio(word));
+  return [...new Set(SIGHT_WORDS[level])]
+    .filter(word => !hasKnownBadWordAudio(word))
+    .map(word => word === 'i' ? 'I' : word);
 }
 
-export function hfwOptions(target, pool, random = Math.random) {
+function sameSpokenWords(normalized) {
+  return new Set(SAME_SPOKEN_WORD.filter(group => group.includes(normalized)).flat());
+}
+
+// A saved balloon board can predate the spoken-word filter. Keep the old
+// choices in place and switch that turn to a supported printed match.
+export function hasSpokenFoil(target, options) {
   const normalized = target.toLowerCase();
-  const ambiguous = new Set(SAME_SPOKEN_WORD.filter(group => group.includes(normalized)).flat());
+  const ambiguous = sameSpokenWords(normalized);
+  return options.some(word => word.toLowerCase() !== normalized && ambiguous.has(word.toLowerCase()));
+}
+
+function rankedWordFoils(target, pool, random) {
+  const normalized = target.toLowerCase();
+  const ambiguous = sameSpokenWords(normalized);
   const neighbours = new Set(WORD_NEIGHBOURS.filter(group => group.includes(normalized)).flat());
   const candidates = shuffled([...new Set(pool)], random)
-    .filter(word => word !== target && !ambiguous.has(word.toLowerCase()));
+    .filter(word => word.toLowerCase() !== normalized && !ambiguous.has(word.toLowerCase()));
   candidates.sort((a, b) => {
     const rank = word => neighbours.has(word.toLowerCase()) ? 0 : word[0] === target[0] ? 1 : Math.abs(word.length - target.length) <= 1 ? 2 : 3;
     return rank(a) - rank(b);
   });
-  return shuffled([target, ...candidates.slice(0, 5)], random);
+  return candidates;
+}
+
+export function hfwOptions(target, pool, random = Math.random, foilCount = 5) {
+  return shuffled([target, ...rankedWordFoils(target, pool, random).slice(0, foilCount)], random);
+}
+
+// These standalone spellings have capital initials. Audio, scoring and
+// checkpoints still use the original curriculum keys.
+const POP_CAPITALS = new Map([
+  'I', "I'll", 'America', 'Indian', 'English', 'Europe', 'Africa', 'French',
+  'England', 'Japanese', 'British', 'France', 'Greek', 'Washington'
+].map(label => [label.toLowerCase(), label]));
+
+export function popWordLabel(word) {
+  return POP_CAPITALS.get(word.toLowerCase()) ?? word;
+}
+
+export function popWordOptions(target, pool, random = Math.random) {
+  const candidates = rankedWordFoils(target, pool, random);
+  const foils = candidates.slice(0, 5);
+  const capital = word => POP_CAPITALS.has(word.toLowerCase());
+  // Pair capitals even when they are distractors. Keep the strongest contrasts
+  // and never reach outside the tier (Easy has only the pronoun I).
+  if ([target, ...foils].filter(capital).length === 1) {
+    const partner = candidates.find(word => capital(word) && !foils.includes(word));
+    if (partner) foils[foils.findLastIndex(word => !capital(word))] = partner;
+  }
+  return shuffled([target, ...foils], random);
 }
 
 const COLLECTION_OBJECTS = ["cat", "bat", "fan", "hat", "tree", "flag", "frog", "lamp", "fish", "train"];

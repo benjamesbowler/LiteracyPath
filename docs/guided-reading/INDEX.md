@@ -15,11 +15,28 @@ The live book modules are the authority:
 - `src/data/guidedReadingDiscussionPrompts.js`
 - `src/data/meadowPalsScienceBooks.js`
 - `src/data/meadowPalsScienceNarration.js`
+- `src/data/readingRoomBooks.js`
+- `src/data/readingRoomEditorial.js`
+- `src/data/readingRoomNarration.js`
 
-The locally registered catalogue contains 447 books and 3,941 pages: 53 A, 116 B,
-92 C, 88 D, 44 E, 36 F, 16 G and 2 H. This includes 217 nonfiction books.
-These local counts do not establish production deployment or completion of
-release verification.
+The registered catalogue contains 1,000 books and 8,365 pages, with 125 books
+at each App level A–H. There are 500 fiction and 500 nonfiction titles.
+Local registration does not establish deployment, entitlement or availability
+to a particular learner.
+
+The 553 additions in [the reading room manuscripts](../../src/content/reading-room/books.json)
+keep their Home IDs, page order, text and illustration descriptions.
+[Look Closely](reading-room/look-closely.md) adds 283 nonfiction books.
+The 270 stories follow the existing series and two new settings,
+[Bell Quay](reading-room/BELL_QUAY.md) and [Daisybank Garden](reading-room/daisybank-garden.md).
+World Discovery stories share a shelf with the numbered nonfiction cohorts
+while preserving the membership of each published cohort.
+
+For a revision, review the full manuscript against its series guide, update
+the matching level, discussion, audio and illustration evidence and rebuild
+the catalogue and cover index. The web reader uses lossless WebP pages
+and shares existing matching recordings. The separate offline Home package
+has its own build, signature and device checks.
 
 Every book uses one public **App level A–H**, assigned by full-manuscript
 editorial review. The [reading-level authority](READING_LEVELS_AND_TEXT_MEASURES.md)
@@ -74,6 +91,13 @@ The [9 November ESL and image audit handoff](WORLD_DISCOVERY_ESL_AUDIT_HANDOFF.m
 records the earlier 397-book review and its remediation evidence, including the
 first two World Discovery cohorts. It remains historical evidence, not a new
 publication or media approval for the fifty additions.
+
+Students and classes can tap to hear examples in *Stop the Drum* and *The
+Doorbell*. The open and damped taps use the same drum recording with different
+decay times. Both that recording and the two-note doorbell were generated with
+Sound and trimmed for playback. The clips in `public/audio/reading-effects/`
+load only on request. They stop for narration, page changes and exit, and have
+no effect on reading records. Page choices live in `ReadingSoundButton.jsx`.
 
 The [10 November topic replacements](WORLD_DISCOVERY_TOPIC_REPLACEMENTS_2026-11-10.md)
 record five broader ESL discovery manuscripts and their exact current media
@@ -161,15 +185,26 @@ check:guided-reading-writing-evidence` enforces the 100-example floor, source an
 quotation limits, A/B/C coverage, and fiction/nonfiction coverage.
 
 Every readable word and page narration must resolve through the current production
-audio paths. Continuous reading follows page order and page timing. **Follow
-along** is an optional control for pages with [sentence timings](../../src/data/guidedReadingSentenceTimings.js)
-for their current text and recording. It starts off each time a book opens.
-When enabled, the sentence cue follows the recording's clock during page or
-whole-book narration, holds at the paused position, and clears when narration
-ends or stops. This visual cue preserves keyboard focus.
-When a page has no matching intervals, the read-aloud uses the steady page-text
-cue while narration plays, pauses or buffers. Use **Line focus** to mark a sentence
-manually.
+audio paths. Continuous reading follows the displayed page order. **Follow
+along** is available across the runtime library and starts off when a book opens.
+When enabled, it highlights the spoken sentence in page and whole-book narration.
+It reads the media clock on each paint during playback, holds during pauses,
+clears between timed sentences and on stop, and scrolls the text panel as needed
+without moving keyboard focus. **Line focus** remains available for manual use.
+
+[Sentence timings](../../src/data/guidedReadingSentenceTimings.js) use the source
+page number and seconds in the original recording, before playback-rate changes
+or page-turn pauses. For new or revised pages, split the exact text with
+`splitGuidedReadingSentences`, resolve the production MP3, and measure the decoded
+duration in milliseconds. Align its transcript to speech and check the
+edges against audible speech, including quiet consonants and gaps. Earlier
+editions used offline wav2vec2. The 553 additions use offline Whisper
+alignment for multi-sentence pages and 10 ms speech and pause analysis on
+all pages. Record each interval as an inclusive start
+and exclusive end, with the text, audio path and SHA-256 of the file. Run
+`node --test tests/unit/guidedReadingSentenceTimings.test.js` with media present
+and inspect playback in iPad emulation. If text, path or sentence structure no
+longer matches at runtime, narration retains the steady page-text cue.
 
 Child publication follows continuous pass-by-exception review and is controlled by
 the app-admin role. A missing row or `approved` row is accepted. A `quarantined`

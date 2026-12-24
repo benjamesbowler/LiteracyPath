@@ -29,9 +29,22 @@ for (const game of games) {
       await expect.poll(async () => JSON.parse(await hud.getAttribute('data-sound-racer-position')).heading).not.toBe(before.heading);
       await page.keyboard.up('ArrowLeft');
     }
-    const first = await canvas.screenshot();
-    await page.waitForTimeout(700);
-    expect((await canvas.screenshot()).equals(first), 'the playfield should advance without a confirmation click').toBe(false);
+    // Sound Racer can hand off from WebGL to a new canvas during its first
+    // seconds. Compare two frames on the same surface, never across a swap.
+    const sampleMotion = async () => {
+      const surface = await canvas.elementHandle();
+      const first = await surface.screenshot();
+      await page.waitForTimeout(700);
+      const last = await surface.screenshot();
+      expect(last.equals(first), 'the playfield should advance without a confirmation click').toBe(false);
+    };
+    try {
+      await sampleMotion();
+    } catch (error) {
+      if (game !== 'sound-racer' || !/not attached to the DOM/.test(error.message)) throw error;
+      await expect.poll(() => page.locator('.sound-racer').evaluate(node => node.racerInspection?.graphicsLoading)).toBe(false);
+      await sampleMotion();
+    }
     await page.getByRole('button', { name: /^Close / }).click();
     await expect(page.getByRole('button', { name: /Keep playing/i })).toBeVisible();
     expect(errors).toEqual([]);

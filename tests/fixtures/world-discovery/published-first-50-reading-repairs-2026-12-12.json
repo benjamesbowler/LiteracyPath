@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "scope": "World Discovery first 50. A06 picture sequence, B05 text and narration, C07 description, and page-specific teaching targets.",
+  "priorFixtureSha256": "38d46aeae0b5e5b773cdc87a8998d72e1912ad59e0cd934a5d65d6cf087110e3",
+  "evidence": [
+    {
+      "path": "source-art/world-discovery/remediation/2026-12-12/complete-book-review.json",
+      "sha256": "b333d453bf7ac873fb8abd26957e8003ab91a54c4cd78b51468f042c311d1d9c"
+    },
+    {
+      "path": "source-art/world-discovery/remediation/2026-12-12/reading-complete-book-review.json",
+      "sha256": "4188d855a55e3978412e3fbf27756902f247f54c5497f0d874def8cf502333fb"
+    }
+  ],
+  "registration": "src/content/world-discovery/registrations/2026-12-12/01-10-reading-repairs.json",
+  "registrationSha256": "a3960d7b834dc71f7b560ebf5b7449665e177f94103e378dafe4533f07ea49f3",
+  "pages": {
+    "world-discovery-a-06": [
+      2,
+      4,
+      7
+    ],
+    "world-discovery-b-02": [
+      2,
+      5
+    ],
+    "world-discovery-b-03": [
+      2,
+      3
+    ],
+    "world-discovery-b-05": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "world-discovery-c-01": [
+      4,
+      6,
+      8
+    ],
+    "world-discovery-c-02": [
+      1,
+      3,
+      4,
+      6,
+      8
+    ],
+    "world-discovery-c-04": [
+      1,
+      3,
+      4,
+      5,
+      6
+    ],
+    "world-discovery-c-07": [
+      8
+    ],
+    "world-discovery-d-01": [
+      2,
+      4,
+      5,
+      9
+    ],
+    "world-discovery-d-02": [
+      2,
+      5,
+      6,
+      7,
+      10
+    ],
+    "world-discovery-d-04": [
+      4,
+      10
+    ],
+    "world-discovery-d-05": [
+      1
+    ],
+    "world-discovery-d-09": [
+      1
+    ],
+    "world-discovery-e-01": [
+      1,
+      3,
+      4,
+      6,
+      7,
+      9
+    ],
+    "world-discovery-e-02": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "world-discovery-e-04": [
+      4,
+      8,
+      9
+    ]
+  },
+  "delta": {
+    "sourceFiles": {
+      "src/content/world-discovery/level-b.json": "6903235c4962ee534d38f1f0ddb597ea42e4cdbbd24c436de104334e4b195cd7",
+      "src/content/world-discovery/reviews.json": "fcfa87cb889c073860e2ffe8ec618ab14644f2a4da35def665dca107eadf5af4"
+    },
+    "runtimeBindings": {
+      "world-discovery-a-06": "1d8fc7259078171b13f451e40f3f581ee7215e01ccff26a709a6ea0f52487b01",
+      "world-discovery-b-02": "b619dc83fccb3d1c8c8a522e31326a025cfba07295aca8f3786e6f6a13a42026",
+      "world-discovery-b-03": "2a88f13d7124aba3c470d95802b79ec0c55c3776121fc63344dd109d437ce539",
+      "world-discovery-b-05": "bfbb9f3302e30987d43a84c43cc926c42a6dac203aa688d9f771104500d2c27e",
+      "world-discovery-c-01": "a5720ce29f378466a09d35b9818a653544cf3ecb06486c2c20416e2bbbc731b5",
+      "world-discovery-c-02": "045e9c9428423675b9a6539aadb9ccdb264001d0a30e3ab58fde96a2233c6a3f",
+      "world-discovery-c-04": "fbc87ee00331572de7357d5ddaac6b4ed69fa3dfe9fe61aaeaeb8b2287fa59b4",
+      "world-discovery-c-07": "b4853674dd5aa84ee5993f5a90c21a649b0891332f5982e08026c56a67bd0217",
+      "world-discovery-d-01": "75b41a678163ef36ac0fb53296c84bb87ae7853f4744b8d07925e91f17f2952f",
+      "world-discovery-d-02": "db98aa750ec5e8f8d908254a207b9a3f4ca7a7e28075df59bf3eb20061dfb15a",
+      "world-discovery-d-04": "d0f34ae1798509ecfab31625931d745a4dcef391879331571cda1f1f92c42906",
+      "world-discovery-d-05": "828bd265f0976a4d86bc7fa525a58d50d9b2a2a20702ee61d3ab17844f5a05a7",
+      "world-discovery-d-09": "1acb46a68ccd16a31e4e31274020f45f2a81f93fd630b57877637ae9e28cd712",
+      "world-discovery-e-01": "1c1aecfb588ec18f7c197b27b6cdfb45ce4a82e28e06ebdfe13ead23b8a208a8",
+      "world-discovery-e-02": "ab2f523874a187f52c54e975e85ff93961d5a738a81a2763e077ca80c88052f2",
+      "world-discovery-e-04": "82efb40d1353e2a6a6c70448ff77596e761c09a6f019b904b5e8aabfc00ca398"
+    },
+    "assets": {
+      "illustrations": {
+        "count": 490,
+        "pathAndByteManifestSha256": "6096f957713be24169bdcf536e63e85cb2eaf2c0ed6f67550f0fad51e2f816c7"
+      },
+      "pageAudio": {
+        "count": 490,
+        "pathAndByteManifestSha256": "5b03e6b7489ad1393e166ce4bbb982e7ec2dbbbb6bf10ba710c1a8f3d3bdc76a"
+      },
+      "wordAudio": {
+        "count": 1213,
+        "pathAndByteManifestSha256": "2ebac83625b45193ff3794780231467dfaac5933a2458ceeb7bda330eebadfce"
+      },
+      "receipts": {
+        "count": 540,
+        "pathAndByteManifestSha256": "a94f15929fab1bee48d4be75a4b569287605a52688760d799348d01648e62111"
+      }
+    },
+    "sharedReviewRows": {
+      "narrationClearance": {
+        "count": 440,
+        "sha256": "0de86099fe89e6fad3b4ef7ad0a8fcd88c126d585c9b125feb43b4a210b4186a"
+      },
+      "appVisual": {
+        "count": 540,
+        "sha256": "6b5d29d1c4ce8e4de86a59a9de7b5147972595ea7749b76415a7ae37eb565827"
+      },
+      "pageAlignment": {
+        "count": 440,
+        "sha256": "e79491000e89fbad9546f601aaec887a0ecb4e2126a519bf49d36556872f965d"
+      }
+    }
+  }
+}

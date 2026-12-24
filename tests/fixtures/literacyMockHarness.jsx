@@ -8,12 +8,14 @@ import { LiteracyMockQuestion } from '../../src/components/progress/LiteracyMock
 import { useStudentFocusSession } from '../../src/hooks/useStudentFocusSession.js';
 import { TeacherLiteracyMockPanel } from '../../src/components/progress/TeacherLiteracyMockPanel.jsx';
 import { loadLiteracyMockBank, literacyMockTutorialIdsForVersion } from '../../src/data/literacyMockBank.js';
+import { loadLiteracyMockRuntimeBank } from '../../src/data/literacyMockRuntimeBank.js';
+import { selectLiteracyMockTutorials } from '../../src/utils/literacyMockReadiness.js';
 import { selectLiteracyMockPlan, selectLiteracyMockFreshCheck, mockChoices } from '../../src/utils/literacyMockPlanner.js';
 import { literacyMockFocus, sameLiteracyMockTask } from '../../src/utils/literacyMockConditions.js';
 import { buildLiteracyExposureIndex, getLiteracyExposure } from '../../src/utils/literacyEvidence.js';
 import { literacyItemQualityIssue } from '../../src/policy/literacyItemEligibility.js';
 import { validateClassRpcData } from '../../src/data/boundaries/classes.js';
-import { isLiteracyMockBoundaryVersion, LITERACY_MOCK_EVIDENCE_VERSIONS } from '../../src/policy/literacyMockVersions.js';
+import { isLiteracyMockBoundaryVersion, LITERACY_MOCK_EVIDENCE_VERSIONS, isLiteracyMockProgressionVersion, LITERACY_MOCK_BALANCED_VERSION, usesPairedLiteracyMockRouting } from '../../src/policy/literacyMockVersions.js';
 import { LITERACY_MOCK_SHORT_ITEM_COUNTS } from '../../src/policy/literacyMockQuestionLimit.js';
 
 // A local protocol simulator, deliberately separate from production persistence.
@@ -25,18 +27,20 @@ const routingPolicy = query.get('policy');
 const boundaryAdaptive = isLiteracyMockBoundaryVersion(contentVersion);
 const areaAdaptive = boundaryAdaptive || ['literacy-mock-v5','literacy-mock-v6','literacy-mock-v7','literacy-mock-v8'].includes(contentVersion);
 const v3 = LITERACY_MOCK_EVIDENCE_VERSIONS.includes(contentVersion);
-const currentShortRoute = ['literacy-mock-v13','literacy-mock-v14','literacy-mock-v15','literacy-mock-v16'].includes(contentVersion);
+const currentShortRoute = contentVersion === LITERACY_MOCK_BALANCED_VERSION || usesPairedLiteracyMockRouting(contentVersion);
 const capabilities = { presentationReceipts: v3, supportResolution: v3, freshChecks: v3, entryChecks: v3, windowModes: v3,
   offlineDelivery:query.has('device'), contentQuarantineRepair: !query.has('legacyContentBackend'), preRenderMediaFailure: currentShortRoute };
 const requestedCount = Number(query.get('count'));
 const shortCount = (currentShortRoute || contentVersion === 'literacy-mock-v12') && LITERACY_MOCK_SHORT_ITEM_COUNTS.includes(requestedCount) ? requestedCount : null;
 const itemCount = shortCount ?? (currentShortRoute ? 25 : ['literacy-mock-v11','literacy-mock-v12'].includes(contentVersion) ? 124 : boundaryAdaptive ? 67 : areaAdaptive || requestedCount === 43 ? 43 : 24);
-const bank = await loadLiteracyMockBank({ includeUnavailable: true, contentVersion });
+const bank = query.get('mode') === 'format' && currentShortRoute && !query.has('includeUnavailable')
+  ? await loadLiteracyMockRuntimeBank({ mixed:true, contentVersion })
+  : await loadLiteracyMockBank({ includeUnavailable: true, contentVersion });
 const available = bank.filter(item => item.mediaReady);
 const key = `literacy-mock-browser-server:${query.get('case') || 'default'}`;
 // The simulated external V11 database has its own storage bucket. Keep its
 // test records from consuming the real learner outbox's localStorage quota.
-const fixtureServerStorage = ['literacy-mock-v11','literacy-mock-v12','literacy-mock-v13','literacy-mock-v14','literacy-mock-v15','literacy-mock-v16'].includes(contentVersion) ? sessionStorage : localStorage;
+const fixtureServerStorage = isLiteracyMockProgressionVersion(contentVersion) ? sessionStorage : localStorage;
 let releaseHistoryRead;
 const heldHistoryRead = query.has('holdHistory') ? new Promise(resolve => { releaseHistoryRead = resolve; }) : null;
 const clone = value => structuredClone(value);
@@ -195,14 +199,14 @@ function batchReceipt(value,compact=false){
 const client = { async call(name, args = {}) {
   state.calls.push({ name, args: clone(args) }); persist();
   const target = sessionRecord(args.p_session_id || args.p_source_session_id);
-  const continuousPreparation = ['teacher_prepare_literacy_mock_continuous_session','teacher_prepare_literacy_mock_session_v15','teacher_prepare_literacy_mock_session_v16'].includes(name);
-  const mockPreparation = continuousPreparation || /^teacher_prepare_literacy_mock_session(?:_v(?:[3-9]|1[0-6]))?$/.test(name);
+  const continuousPreparation = name === 'teacher_prepare_literacy_mock_continuous_session' || /^teacher_prepare_literacy_mock_session_v1[5-8]$/.test(name);
+  const mockPreparation = continuousPreparation || /^teacher_prepare_literacy_mock_session(?:_v(?:[3-9]|1[0-4]))?$/.test(name);
   if ((state.fault === 'hang-read' && name === 'student_get_literacy_mock_run') || (state.fault === 'hang-save' && name === 'student_save_literacy_mock_run') || (state.fault === 'hang-event' && name === 'student_record_literacy_mock_event') || (state.fault === 'hang-prepare' && mockPreparation) || (state.fault === 'hang-report' && name === 'teacher_get_literacy_mock_report') || (state.fault === 'hang-status' && name === 'teacher_get_literacy_mock_status')) return new Promise(() => {});
   if (state.fault === 'offline') throw new Error('Simulated disconnected network');
-  if (['teacher_literacy_mock_v15_available', 'teacher_literacy_mock_v16_available'].includes(name)) {
+  if (/^teacher_literacy_mock_v1[5-8]_available$/.test(name)) {
     if (query.get('availability') === 'missing') return { error: Object.assign(new Error('Function missing'), { code: 'PGRST202' }) };
     if (query.get('availability') === 'network') throw new Error('Test availability could not be checked.');
-    return { data: name === 'teacher_literacy_mock_v15_available' || contentVersion === 'literacy-mock-v16' };
+    return { data: name === 'teacher_literacy_mock_v15_available' || name === 'teacher_literacy_mock_' + contentVersion.split('-').at(-1) + '_available' };
   }
   if (name === 'teacher_get_literacy_mock_status') return { data: teacherStatus(target) };
   if (name === 'teacher_get_literacy_mock_report' && state.fault === 'fail-report') return { error: new Error('Simulated detailed report failure') };
@@ -394,10 +398,22 @@ const client = { async call(name, args = {}) {
   if (lose) throw new Error('Simulated response lost after server commit');
   return { data: result };
 } };
+const root = createRoot(document.getElementById('root'));
 window.__literacyMock = {
+  // Exercise the same React renderer even when Vite uses a private cache.
+  showCollectionPanel(props) {
+    root.render(<div id="collection-regression"><TeacherLiteracyMockPanel {...props}/></div>);
+  },
   device: () => JSON.parse(localStorage.getItem(`lp-mock-outbox:student-a:${state.session.id}`) || 'null'),
   deviceItem:()=>{const box=JSON.parse(localStorage.getItem(`lp-mock-outbox:student-a:${state.session.id}`) || 'null');return box ? clone(bank.find(item=>item.id===box.run.plan.itemIds[box.run.responses.length])) : null;},
-  state: () => ({ ...clone(state), run: effectiveRun() }), rawResponses: () => clone(state.run?.responses || []), planItems: () => state.run?.plan.itemIds.map(id => clone(bank.find(item => item.id === id))) || [], choiceOrder: id => clone(mockChoices(bank.find(item => item.id === id), query.get('mode') === 'format' ? 'browser-format' : state.run?.plan.seed || `warmup:${state.session.id}:student-a`)), tutorials: () => Object.values(literacyMockTutorialIdsForVersion(contentVersion)).map(id => clone(bank.find(item => item.id === id))), item: () => clone(query.get('mode') === 'format' ? chosen : bank.find(item => item.id === state.run?.plan.itemIds[state.run.responses.length])),
+  state: () => ({ ...clone(state), run: effectiveRun() }), rawResponses: () => clone(state.run?.responses || []), planItems: () => state.run?.plan.itemIds.map(id => clone(bank.find(item => item.id === id))) || [], choiceOrder: id => clone(mockChoices(bank.find(item => item.id === id), query.get('mode') === 'format' ? 'browser-format' : state.run?.plan.seed || `warmup:${state.session.id}:student-a`)),
+  tutorials: () => {
+    const mock = state.session.mock;
+    const pool = currentShortRoute && mock.plan_kind !== 'fresh_check'
+      ? available.filter(item => item.tutorialOnly || item.adaptiveMixedEligible) : available;
+    return clone(selectLiteracyMockTutorials(pool, literacyMockTutorialIdsForVersion(contentVersion), mock));
+  },
+  item: () => clone(query.get('mode') === 'format' ? chosen : bank.find(item => item.id === state.run?.plan.itemIds[state.run.responses.length])),
   setFault(fault) { state.fault = fault; persist(); },
   finishCollection(pending = 0) {
     state.session.status = 'ended';
@@ -425,4 +441,4 @@ function Harness() {
   return <LiteracyMockPage client={client} token="local-browser-fixture" studentId="student-a" studentName="Alex" focusSession={state.session}/>;
 }
 const harness = <Harness/>;
-createRoot(document.getElementById('root')).render(query.get('strictMode') === '1' ? <React.StrictMode>{harness}</React.StrictMode> : harness);
+root.render(query.get('strictMode') === '1' ? <React.StrictMode>{harness}</React.StrictMode> : harness);

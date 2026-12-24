@@ -2,6 +2,7 @@ import { guidedReadingHistoryBook } from "../utils/guidedReading/editions.js";
 import { getPublicBookMetadata } from "../utils/guidedReading/bookLevelMetadata.js";
 import { guidedReadingCompletion } from "../utils/guidedReading/completionPolicy.js";
 import { guidedReadingBookmark } from "../utils/guidedReading/bookmark.js";
+import { guidedReadingPageNotes, guidedReadingWholeBookNoteDate } from "../utils/guidedReading/teacherNotes.js";
 import { buildLiteracyPracticeReport } from "../utils/literacyPracticeReport.js";
 import { LITERACY_PRACTICE_SKILLS } from "./literacyPracticeBank.js";
 import { LITERACY_PRACTICE_ID } from "../policy/literacyPracticePolicy.js";
@@ -1006,23 +1007,18 @@ export function buildElAssessmentReportModel({
 }
 
 function normalizedNoteRows(record = {}) {
-  const pageNotes = Object.entries(record.pages || {}).flatMap(([pageKey, page = {}]) => (
-    String(page.note || "").trim()
-      ? [{
-          page: Number(pageKey) + 1,
-          label: `Page ${Number(pageKey) + 1}`,
-          note: String(page.note).trim(),
-          date: page.noteUpdatedAt || page.noteAt || page.updatedAt || ""
-        }]
-      : []
-  ));
+  const pageNotes = guidedReadingPageNotes(record.pages).map(item => ({
+    ...item,
+    label: `Page ${item.page}`,
+    note: item.note.trim()
+  }));
   return [
     String(record.wholeBookNote || "").trim()
       ? {
           page: null,
           label: "Whole book",
           note: String(record.wholeBookNote).trim(),
-          date: record.wholeBookNoteUpdatedAt || record.wholeBookNoteAt || record.noteUpdatedAt || ""
+          date: guidedReadingWholeBookNoteDate(record)
         }
       : null,
     ...pageNotes

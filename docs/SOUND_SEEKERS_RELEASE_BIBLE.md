@@ -28,10 +28,10 @@ missions. Finishing a mission returns control to exploration, without forcing
 the next mission open. Each completed main mission leaves its exact authored
 repair; a finale or optional action cannot stand in for the other four repairs.
 
-Assisted travel shows the selected Pal or painted object throughout the walk,
+Assisted travel shows the selected Pal or object throughout the walk,
 with collision-aligned route dots and a destination ring. Arrival still requires
 the explicit Help, Pick it up, Put it here or Use it action. Optional object cues
-yield space to mission portraits and controls; Places also exposes those objects
+yield space to mission beacons and controls. Places also exposes those objects
 for direct travel. These cues read public world state only and never grant
 learning evidence. Stop walking, manual movement, pause and loss of focus clear
 the selected route and its cues together.
@@ -40,9 +40,33 @@ Every place also has an optional trail through three or four authored markers.
 Walking through the current marker lights the next one. Find the next trail
 marker offers the same physical route in single legs for motor assistance.
 Reaching the lookout saves one narrative discovery for that place. Partial
-trail progress lasts in the active scene. The lookout and its receipt survive
-re-entry. Trail markers, jumps and landings never record literacy responses or
+trail progress now survives re-entry through ordered narrative discovery
+receipts in the existing learner scope. The final lookout still has its original
+receipt. Each main repair at the Hollow Tree adds a blossom to its garland. Trail markers, jumps and landings never record literacy responses or
 unlock missions. The ground route stays available in both scene qualities.
+
+Each place has its own optional eight-note tune. Land on the three spring
+stones and explore five stretches of road in any order. A player can steer
+and jump, tap a visible note or use Find a note (N) to walk and jump to one.
+Assisted takeoffs use the same collision and landing rules as manual jumps.
+A press just before landing queues the next jump. A completed tune brings a
+butterfly and can be replayed. Partial and complete collections use narrative
+discoveries in the existing learner scope. Neither notes nor replays change
+lesson evidence, mission availability or repair counts.
+
+A second press on the ascent adds a spin. Near a Pal, Bouncy can play an
+eight-note duet in four jumps. Each landing earns a musical reply. This
+optional interaction is local to the scene and never collects trail notes,
+records answers or unlocks a repair.
+
+The original geometry in campaignCountryside.js and campaignSongView.js supplies
+the layered hills, ground cover, flowers, notes, landing effects and butterfly.
+The three garden palettes live with the visual tokens. Simple scenery keeps
+every collectible and its controls. Sound uses the existing effects channel.
+Each place warms its own Pal models, portraits and Bouncy for offline return.
+Check all places and both scenery levels with tests/unit/soundSeekersSong.test.js
+and exercise collection, interruption, restoration and the return to a Pal with
+tests/release/sound-seekers-song.spec.js.
 
 Space and the on-screen Jump control both launch Bouncy using the same fixed
 movement steps. Three raised stepping stones at each entrance provide optional
@@ -63,12 +87,50 @@ and exact approved resident models in both scene qualities. The shared arcade
 pixel-density policy remains active after state, quality and viewport changes.
 
 Woolly, Splashy and Clucky use their existing approved model and animation clips.
-Residents stay at their authored encounter positions, turn toward nearby Bouncy
-with bounded motion and briefly celebrate a newly completed main repair. Restored
-receipts do not replay celebrations. Pause freezes these reactions; reduced motion
-settles attention without animation. This presentation reads geometry and existing
-repair receipts only: it does not select answers, change difficulty or create
-learning evidence. Other residents retain their canonical illustrated encounters.
+Each resident appears once. The model walks to a selected mission, faces
+nearby Bouncy, greets arrivals and celebrates a newly completed repair. Restored receipts do not replay celebrations.
+Visible models and faceted beacons have native controls for keyboard and touch.
+Pause freezes reactions. Gentle movement settles attention without animation.
+Presentation reads geometry and existing receipts only. It cannot choose
+answers, change difficulty or create learning evidence.
+
+### Physical play and side trips
+
+`campaignBodies.js` owns the space occupied by Bouncy and each moving Pal.
+The player's centre, resident bodies and effective radii are on the same
+ground plane as the trees, stands, rocks, water and restored crossings.
+A jump keeps a body solid. When the map changes, preserve the learner's
+position and give the Pal a free greeting point. Test manual contact from
+multiple directions and the guided routes with actual bodies present.
+`campaignActing.js` poses the rig after clip playback. The sole projections
+in `campaignContactShadows.js` follow those poses in both detail modes.
+
+Explore opens the current place's side trip, My treehouse, music and a
+choice of local companion. The companion follows between encounters.
+`campaignTrips.js` holds one route per place. The arrows and WASD steer.
+Guide me travels to one stop. A second press, manual steering or pausing
+cancels guidance. Press E or the visible action to operate a station.
+`campaignExcursion.js` uses the existing renderer and cast. The route can
+be left at any time. Return restores the player's field position.
+
+At Hollow Tree the mat repair opens the curved crossing. In Root Run,
+fetch the pail, fit the plank, collect water, bring soap and ring the
+bell. Muddy splashes Bouncy. A fully repaired Hollow Tree also opens
+the direct bath celebration. The three world finales keep their cumulative
+reading tasks. At places 10, 20 and 30, the side trip lights the arch
+and all five main repairs light the inner stars. The festival is also
+available directly after all five repairs.
+
+The controller accepts ordered `outdoor-N` receipts and one `hideaway`
+coin per place in the scoped narrative discoveries. Partial routes resume
+at a saved stop. Completed routes can be played again. One star per main
+repair, finished side trip or coin unlocks outfit and furniture choices.
+Stars never expire or get spent. Presentation settings store choices.
+None of these optional actions adds a literacy response, unlocks another
+place, changes difficulty or awards a repair. Continue to offer Places
+and the illustrated playfield when WebGL is unavailable.
+
+### Movement and interaction
 
 Movement follows the current Game Design Bible: left/right steering at the
 lower left, independent forward/back controls at the lower right and the
@@ -143,18 +205,21 @@ The Blender Bouncy is the golden spring-legged lamb. The shared campaign and
 Woodland model uses sculpted fleece, rounded wool curls, a broad red scarf
 and two thicker satin-silver coils. Bouncy, Woolly, Clucky and Splashy use
 first-party GLBs and authored animation clips, with editable source and hashes
-in the demo character provenance. Other Pals
-appear as their canonical illustrated portraits and encounter art. Do not present
+in the demo character provenance. The other 30 named residents use local
+skinned models generated with `demos/sound-seekers/source/build_campaign_pals.py`.
+Their hashes, sizes and triangle counts are in `assets/pals/manifest.json` under
+the same demo. The HUD and illustrated trail retain the original portraits.
+Do not present
 unrelated placeholder models as a named resident. Three world palettes and the
 thirty place layouts, problem objects and repairs share this book-world direction.
 Simpler scenery and gentle motion preserve paths, controls and learning content.
 
-Rounded activity panels keep the scene and response controls together instead of
-placing a clipped route strip in an otherwise empty screen. All twelve families
-use their own scene, canonical portraits and registered painted prop atlases.
-Activity-banner landscapes, bridge pieces, stepping stones, train, mailbox,
-bubbles and garden props are complete painted raster images. CSS positions and
-animates those images; it does not construct the depicted objects from shapes.
+All twelve activity families use the exploration renderer for a 3D scene in
+`campaignDiorama.js`. In that scene, measured native buttons position the
+physical targets. The character, props and water respond to public actions.
+The renderer keeps printed letters and words accessible in the DOM.
+When 3D is unavailable, the illustrated playfield uses the registered portraits,
+landscapes and painted prop atlases. CSS positions and animates these images.
 `campaignSceneArt.generated.json` retains exact source paths and natural aspect
 ratios. `tools/soundSeekersQuestionArt/landscape-source.json` records the three
 painted landscape variants and their generation prompt.
@@ -172,7 +237,10 @@ effects bus does not interrupt speech or claim instructional delivery.
 Question choices, carried-object cues, worked examples and eligible fresh spatial
 practice use the same exact
 committed painted scene selected by `rounded/campaignQuestionArt.js`. Spatial
-choices depict the carried object in every proposed position. The renderer never
+choices depict the carried object in every proposed position. For 3D choices,
+`campaignRelief.js` uses the exact alpha contour and original colour texture
+to shape a two-sided relief. The full composition stays registered, including
+holes, count, handedness and relative size. The renderer never
 constructs a meaningful picture from primitive shapes or dotted target markers.
 `tools/soundSeekersQuestionArt/sources.json` records source illustrations and
 generation prompts; its builder composites owned raster artwork into the complete
@@ -195,7 +263,10 @@ same-origin catalogues. Speech synthesis is not a fallback. Teaching exposure is
 credited only after the complete still-current recording sequence, or explicitly
 labelled visual support. Option replay does not choose an answer. Pause, exit,
 new input and content change cancel obsolete cues. Muted play has a visual support
-path. Music is optional and does not start with the game.
+path. Music is off by default. `campaignScore.js` supplies one original
+round per world with arrangements for exploration, travel and home.
+The shared audio owner stops the loop for speech, lessons, pause, mute,
+hidden pages and exit. Verify the game remains playable in silence.
 
 The owner's 7 October listening review accepted the standard contextual masters
 for schwa, ear_lax, ed_id and ure_no_y. once_onset reuses the unchanged approved
@@ -270,6 +341,12 @@ synthetic stage fixtures never belong to the child route or learning evidence.
 No learner history, canonical artwork or editable approved model source is removed.
 
 ## Verification and release
+
+Check the bodies, outings, acting and landscapes with the corresponding
+`soundSeekers*.test.js` tests. The flagship Playwright cases exercise a
+running jump into Muddy, a following Pal, mid-trip resume and decorating
+the room without evidence. `tests/quest-offline/rounded-campaign.spec.js`
+opens the wardrobe and an outing on a cold offline return.
 
 Verify all thirty places and 210 mission entrances, collision-safe travel, actual
 object discoveries, all 150 exact repairs and the ending. Exercise every mechanic

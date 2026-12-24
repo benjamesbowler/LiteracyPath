@@ -5,6 +5,36 @@ const classB = "00000000-0000-4000-8000-0000000000b2";
 const worksheetUrl = (classId, cycleId) => `/preview/teacher-a11y.html?surface=worksheets&workspace-class=${classId}&cycle=${cycleId}`;
 test.setTimeout(90000);
 
+test("pupil and teacher copies each print once after the prepared document loads", async ({ page, context }) => {
+  await context.addInitScript(() => {
+    window.print = () => { window.printCalls = (window.printCalls || 0) + 1; };
+  });
+  await page.goto(worksheetUrl(classA, "cycle-3"));
+  await page.getByRole("combobox", { name: "Pack length" }).selectOption("6");
+  await page.getByRole("button", { name: "Change activity" }).click();
+  await page.getByRole("radio", { name: /Picture and word matching/ }).click();
+  let answers;
+  for (const label of ["Open print preview", "Print teacher answers separately"]) {
+    const [popup] = await Promise.all([
+      page.waitForEvent("popup"),
+      page.getByRole("button", { name: label, exact: true }).click()
+    ]);
+    await popup.waitForURL(/^blob:/);
+    await expect(popup.locator("section.page")).toHaveCount(6);
+    await expect.poll(() => popup.evaluate(() => window.printCalls)).toBe(1);
+    await expect(page.getByText("Getting the worksheet pictures ready…")).toHaveCount(0);
+    if (label === "Open print preview") {
+      const cues = popup.locator('[data-worksheet-page="3"] .ws-fill img');
+      await expect(cues).toHaveCount(4);
+      answers = await cues.evaluateAll(images => images.map(image => image.alt[0]));
+      expect(new Set(answers).size).toBeLessThan(answers.length);
+    } else {
+      await expect(popup.locator('[data-answer-key-page="3"] .ws-answer-values').last()).toHaveText(answers.join(" · "));
+    }
+    await popup.close();
+  }
+});
+
 test("worksheets inherit teaching context and retain deliberate overrides only for their class", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("lp-worksheets-last-cycle", "cycle-1"));
   await page.goto(worksheetUrl(classA, "cycle-6"));

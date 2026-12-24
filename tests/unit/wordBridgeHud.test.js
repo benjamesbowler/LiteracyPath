@@ -1,3 +1,4 @@
+import { dressBridge } from '../../src/components/learn/games/games/wordBridgeRig.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -63,12 +64,12 @@ test('actual bridge renderer hides every unfilled answer and keeps only genuinel
       const slots = round.units.map((needed, order) => ({ needed, order, filled: false, snap: 0, x: 200 + order * 80, y: 350, w: 76, h: 58 }));
       const render = () => {
         const labels = [];
-        const ctx = new Proxy({ createLinearGradient: () => ({ addColorStop() {} }),
+        const ctx = new Proxy({ createRadialGradient: () => ({ addColorStop() {} }), createLinearGradient: () => ({ addColorStop() {} }),
           fillText: glyph => labels.push(String(glyph)), strokeText() {} }, {
           get: (target, key) => key in target ? target[key] : () => {} });
-        const context = vm.createContext({ slots, ctx, world, KEY_HEIGHT: 58, bridgeGlow: 0,
+        const context = vm.createContext({ slots, ctx, world, dressBridge, opts:{}, KEY_HEIGHT: 58, bridgeGlow: 0,
           gap: { x: 180, w: slots.length * 80 }, wobbleSlot: -1, wobbleT: 0,
-          reduceMotion: true, constructionMotion: null, constructionSlot: null,
+          sounding: -1, reduceMotion: true, constructionMotion: null, constructionSlot: null,
           theme: { tile: '#ffd451', tileEdge: '#e58d27' }, authoredView: { drawProp: () => false },
           drawPoly() {}, fillChamfer() {}, strokeChamfer() {}, clamp: (value, min, max) => Math.min(max, Math.max(min, value)) });
         vm.runInContext(renderer + ';drawSlots()', context);

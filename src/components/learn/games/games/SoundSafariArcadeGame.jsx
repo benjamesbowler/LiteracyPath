@@ -1,8 +1,10 @@
+import ActionTools from './ActionTools.jsx';
 import { withRepairedImageVersion } from '../../../../utils/repairedImageVersion.js';
 import { createSoundSafariRenderMotion } from './soundSafariRenderMotion.js';
 import { createArcadeRenderGate } from '../shared/arcadeFramePolicy.js';
 import { isAppleTouchDevice } from '../shared/arcadeRenderBudget.js';
 import { phonicsTargetHint } from "../../../../utils/phonicsTargetPresentation.js";
+import { phonicsPictureClue } from "../../../../utils/phonicsPicturePrompts.js";
 import { createLearningDwell, LEARNING_PACE } from "../../../../utils/learningPace.js";
 import { createBlenderWorldSprite } from '../shared/arcadeBlenderWorlds.js';
 import { useEffect, useRef } from "react";
@@ -42,7 +44,7 @@ import {
 } from "../shared/canvasUtils.js";
 import { laneDirectionForKey, verticalDirectionForKey } from "../shared/premiumGameStandard.js";
 import { advanceSoundSafariWorld, createSoundSafariStepper, releaseSoundSafariNetInput } from "./soundSafariSimulation.js";
-import { createSoundSafariCaptureMotion, soundSafariGuideSlot } from './soundSafariCaptureMotion.js';
+import { SAFARI_CATCH_SECONDS, createSoundSafariCaptureMotion, soundSafariGuideSlot } from './soundSafariCaptureMotion.js';
 import { SOUND_SAFARI_ATLASES, SOUND_SAFARI_HORIZONS, SOUND_SAFARI_HORIZON_SIZES } from "./soundSafariArt.generated.js";
 import { createSoundSafariAuthoredView } from "./soundSafariAuthoredView.js";
 import { buildSoundSafariRounds, commitSoundSafariCapture, newSoundSafariEvidence, soundSafariChoiceSoundKey, requestSoundSafariWordReplay, SOUND_SAFARI_CONSTRUCT } from "./soundSafariLearning.js";
@@ -698,13 +700,28 @@ function drawSoundSlots(ctx, task, theme, w, h) {
   }
 }
 
-function drawFieldGuide(ctx, task, theme, w, h, showNeeded, coach = "") {
+const safariPictureClues = {
+  big: 'The opposite of small', wet: 'The opposite of dry', red: 'What colour?', run: 'Move fast on foot',
+  crisp: 'Crunchy snack', green: 'What colour?', track: 'A path for racing', bright: 'Full of light',
+  three: 'How many?', ten: 'How many?', prize: 'Win this in a race', float: 'Stay on the surface',
+  sunlight: 'Daylight', meadow: 'A grassy field', river: 'A wide waterway', silver: 'A shiny grey metal',
+  dark: 'The lights are out', glow: 'Give off soft light', thunder: 'A storm makes this noise',
+  glimmer: 'A faint sparkle', sunshine: 'Warm rays', glowing: 'Giving off soft light', shining: 'Giving off bright light'
+};
+
+function drawFieldGuide(ctx, task, theme, w, h, showNeeded, coach = "", muted = false) {
   const box = fieldGuideReplayBox(w, h);
   psxPanel(ctx, box.x, box.y, box.w, box.h, "rgba(255,249,224,.97)", "#929DAF", 14);
   const label = "Build the word";
-  const caption = h < 360 && coach ? coach : showNeeded ? `Hint: ${phonicsTargetHint(task.item.word, task.attempts)}` : "";
+  const hasPicture = task.picture?.complete && task.picture.naturalWidth;
+  const clue = !hasPicture ? phonicsPictureClue(task.item.word)
+    : muted ? safariPictureClues[task.item.word] || 'Name the picture.' : '';
+  const caption = h < 360 && coach ? coach : showNeeded ? `Hint: ${phonicsTargetHint(task.item.word, task.attempts)}` : clue;
   const picture = task.picture;
-  if (picture?.complete && picture.naturalWidth) ctx.drawImage(picture, box.x + 6, box.y + 5, 48, 48);
+  if (hasPicture) {
+    const size = Math.min(80, box.h + 6);
+    ctx.drawImage(picture, box.x + 3, box.y + (box.h - size) / 2, size, size);
+  }
   const textX = box.x + 62 + (box.w - 126) / 2;
   plateText(ctx, label, textX, box.y + (caption ? 20 : 28), box.w - 126, 22, 14);
   if (caption) plateText(ctx, caption, textX, box.y + 43, box.w - 126, 16, 12);
@@ -815,7 +832,9 @@ function drawNet(ctx, state, theme, w, h, image) {
   ctx.restore();
 }
 
+import { habitats, insectNames, speciesOf, drawPerch, drawInsect, drawFieldTrip } from './soundSafariHabitats.js';
 function critterCenter(critter, time) {
+  if ('perched' in critter) return {x:critter.x,y:critter.y};
   const wobbleX = Math.sin(time * critter.wobbleSpeed + critter.phase) * critter.wobble;
   const wobbleY = Math.cos(time * (critter.wobbleSpeed * 0.8) + critter.phase) * critter.wobbleY;
   return {
@@ -929,7 +948,30 @@ function drawCreatureBody(ctx, critter, world, r, bright, dark, isNeeded, theme,
   ctx.fill();
 }
 
-function drawCritter(ctx, critter, theme, time, world, sprite, renderProfile, authoredView) {
+function FieldSketchbook({ sketches }) {
+  return habitats.map((habitat, h) => {
+    if (!(sketches & (7 << (h * 3)))) return null;
+    return <div key={habitat} style={{ marginTop: 6, padding: '6px 10px', borderRadius: 12, background: '#fff8e3' }}>
+      <strong>{habitat}</strong>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-evenly', gap: 6 }}>
+        {insectNames.map((name, i) => {
+          if (!(sketches & (1 << (h * 3 + i)))) return null;
+          return <span key={name} style={{ display: 'grid', justifyItems: 'center', fontWeight: 700 }}>
+            <canvas aria-hidden="true" width={128} height={80} style={{ width: 64, height: 40 }} ref={canvas => {
+              if (!canvas) return;
+              const ctx = canvas.getContext('2d');
+              ctx.clearRect(0, 0, 128, 80);
+              drawInsect(ctx, { type: i, spriteFrame: 0, perched: true }, 0, 64, 46, 36, 0);
+            }}/>
+            {name}
+          </span>;
+        })}
+      </div>
+    </div>;
+  });
+}
+
+function drawCritter(ctx, critter, theme, time, world, sprite, renderProfile, authoredView, habitat, gazeNet) {
   const center = critterCenter(critter, time);
   const spawn = easeOut(critter.spawnT ?? 1);
   const r = critter.r * (critter.scareT > 0 ? 0.94 + Math.sin(time * 36) * 0.04 : 1) * clamp(spawn, 0.24, 1);
@@ -940,7 +982,6 @@ function drawCritter(ctx, critter, theme, time, world, sprite, renderProfile, au
   const footY = center.y + r * (0.72 + depth * 0.08);
   const spriteMaxH = r * (2.42 + depth * 0.62);
   const spriteMaxW = spriteMaxH * 1.14;
-  const plateTextValue = String(critter.label);
   const plateW = critter.plateWidth || 140;
   const plateH = 56;
   const plateY = footY - clamp(r * 0.04, 3, 8);
@@ -974,7 +1015,8 @@ function drawCritter(ctx, critter, theme, time, world, sprite, renderProfile, au
   ctx.fill();
   ctx.restore();
 
-  const authoredBody = authoredView?.drawCritter(ctx, world, critter, time);
+  const authoredBody = Number.isInteger(habitat) ? drawInsect(ctx,critter,habitat,center.x,center.y,r,gazeNet?time:0,gazeNet)
+    : authoredView?.drawCritter(ctx, world, critter, time);
   const spriteReady = imageReady(sprite);
   if (!authoredBody && spriteReady) {
     ctx.save();
@@ -1015,7 +1057,6 @@ function drawCritter(ctx, critter, theme, time, world, sprite, renderProfile, au
     ctx.restore();
   }
 
-  drawSoundPlaque(ctx, plateTextValue, center.x - plateW / 2, plateY, plateW, plateH, theme, isNeeded, time);
 
   ctx.restore();
 }
@@ -1075,17 +1116,18 @@ function drawSafari(ctx, state, config, theme, images, w, h, blenderWorld, reduc
     drawWorldGeometry(ctx, state, theme, w, h, "back");
     blenderWorld?.drawLandscape(ctx,{width:w,height:h,ground:h*.88,time:state.time,world:state.level?.world,reducedMotion:reduceMotion,paused:state.paused});
   }
+  drawFieldTrip(ctx,state,w,h,reduceMotion);
   drawWorldMotion(ctx, state, theme, w, h);
   if (!state.backgroundReady) drawWorldGeometry(ctx, state, theme, w, h, "front");
   const campSize = Math.min(175, h * .25);
   blenderWorld?.draw(ctx, w - campSize * 1.04, h * .96 - campSize, campSize, campSize, state.time, { reducedMotion: reduceMotion, paused: state.paused, opacity: .87 });
-  drawFieldGuide(ctx, task, theme, w, h, showHint, state.coachT ? state.coachText : "");
   const palSprite = images.pals[state.level?.world] || images.pals.meadow;
   // Accepted creatures travel beneath the live choice/label layers. Their
   // illustration can never conceal a required sound or own another catch.
   for (const flight of captureMotion.sample(w, h, (slot, count) => soundSafariGuideSlot(slot, count, w, h).centre, reduceMotion)) {
     ctx.save(); ctx.globalAlpha = flight.opacity;
-    if (!authoredView.drawCritter(ctx, state.level?.world || 'meadow', flight.critter, state.time)) {
+    if (Number.isInteger(state.habitat)) drawInsect(ctx,flight.critter,state.habitat,flight.x,flight.y,flight.radius,state.time);
+    else if (!authoredView.drawCritter(ctx, state.level?.world || 'meadow', flight.critter, state.time)) {
       if (imageReady(palSprite)) drawPalSprite(ctx, palSprite, flight.critter.spriteFrame, flight.x, flight.y + flight.radius,
         flight.radius * 2.5, flight.radius * 2.5, state.renderProfile?.smoothingQuality || 'high');
       else {
@@ -1095,7 +1137,12 @@ function drawSafari(ctx, state, config, theme, images, w, h, blenderWorld, reduc
       }
     }
     ctx.restore();
+    if (flight.phase === 'collect' && flight.critter.label) {
+      const width = Math.max(52, 20 + String(flight.critter.label).length * 20);
+      drawSoundPlaque(ctx, flight.critter.label, flight.x - width / 2, flight.y - 21, width, 42, theme, true, state.time);
+    }
   }
+  for (const c of state.critters) if (!c.hidden) drawPerch(ctx,c,state.habitat,w,h);
   for (const critter of [...state.critters].sort((a, b) => (a.hitY || a.y) - (b.hitY || b.y))) {
     if (critter.hidden) continue;
     drawCritter(
@@ -1106,11 +1153,10 @@ function drawSafari(ctx, state, config, theme, images, w, h, blenderWorld, reduc
       state.level?.world || "meadow",
       palSprite,
       state.renderProfile,
-      authoredView
+      authoredView, state.habitat, reduceMotion || state.stillPerch ? null : state.net
     );
   }
   for (const burst of state.bursts) drawCaptureBurst(ctx, burst);
-  drawSoundSlots(ctx, task, theme, w, h);
   const world = state.level?.world || "meadow";
   const netRadius = 98 * clamp(Math.min(w, h) * .0005, .29, .4);
   if (!authoredView?.drawOperatorAndNet(ctx, world, state, w, h, netRadius)) {
@@ -1118,6 +1164,15 @@ function drawSafari(ctx, state, config, theme, images, w, h, blenderWorld, reduc
     drawNet(ctx, state, theme, w, h, images.net);
   }
 
+  // The net can reach every insect without obscuring the choice labels,
+  // the name cue or sounds the child has already placed.
+  for (const critter of state.critters) {
+    if (critter.hidden || !critter.labelBox) continue;
+    const { x, y, w: width, h: height } = critter.labelBox;
+    drawSoundPlaque(ctx, String(critter.label), x, y, width, height, theme, false, state.time);
+  }
+  drawSoundSlots(ctx, task, theme, w, h);
+  drawFieldGuide(ctx, task, theme, w, h, showHint, state.coachT ? state.coachText : "", state.muted);
   if (state.judgementT > 0) {
     const p = clamp(state.judgementT / 0.72, 0, 1);
     const color = state.judgement === "CAUGHT" ? theme.accent : "#ff9aa8";
@@ -1177,6 +1232,7 @@ function startSoundSafariArcadeGame(mount, options) {
   const cue = createSoundSafariCue({ speakWord, speakPhoneme, getSound: soundAllowed });
 
   const state = {
+    habitat: journeyIndex % 3, stillPerch:false, sketches:0,
     stage: heldSession?.stage ?? clamp(Number(options.startLevel) || 0, 0, 9),
     rank: difficultyRank(options.difficulty),
     level: null,
@@ -1274,6 +1330,12 @@ function startSoundSafariArcadeGame(mount, options) {
 
   function syncNativeChoices() {
     replayButton.disabled = !soundAllowed() || state.paused || state.ended;
+    const replay = soundAllowed() ? 'Hear' : 'Off';
+    if (replayLabel.textContent !== replay) {
+      replayLabel.textContent = replay;
+      replayButton.style.opacity = soundAllowed() ? '1' : '.65';
+      replayButton.setAttribute('aria-label', soundAllowed() ? 'Hear the word' : 'Sound off');
+    }
     for (const [critter, button] of choiceButtons) {
       if (!state.critters.includes(critter)) { button.remove(); choiceButtons.delete(critter); }
     }
@@ -1392,7 +1454,7 @@ function startSoundSafariArcadeGame(mount, options) {
     const task = state.currentTask;
     if (!task || w < 10 || h < 10 || state.pendingAdvance) return;
     const round = learningRounds.find(item => item.stage === state.stage && item.wordSlot === state.taskIndex);
-    state.critters = createSoundSafariCritters(round, { difficulty: options.difficulty,
+    state.critters = createSoundSafariCritters(round, { difficulty: options.difficulty, world: state.level?.world,
       unitSlot: task.index, waveSeed: state.waveSeed, width: w, height: h });
   }
 
@@ -1457,6 +1519,7 @@ function startSoundSafariArcadeGame(mount, options) {
       return;
     }
     state.stage = nextStage;
+    if (!state.chosenHabitat) state.habitat = (state.habitat+1)%3;
     startLevel();
     pendingCheckpoint = state.stage;
     if (persistPractice()) {
@@ -1541,7 +1604,7 @@ function startSoundSafariArcadeGame(mount, options) {
       hit.critter.scareT = 0.7;
       hit.critter.vx += (hit.center.x >= x ? 1 : -1) * 60;
       hit.critter.vy += (hit.center.y >= y ? 1 : -1) * 34;
-      setCoach(task.attempts >= 2 ? `Need ${needed} before ${hit.critter.label}` : `You caught ${hit.critter.label}. Listen again.`);
+      setCoach(task.attempts >= 2 ? `Need ${needed} before ${hit.critter.label}` : `You caught ${hit.critter.label}. Try again.`);
       sfx(playSoftBuzz);
       const selectedSoundKey = soundSafariChoiceSoundKey(round, task.index, hit.critter.label);
       const selectedSlot = task.index, selectedAttempt = task.attempts;
@@ -1584,6 +1647,7 @@ function startSoundSafariArcadeGame(mount, options) {
       // Medium/hard: naming the next grapheme here would undo the concealment
       // (attempts resets on each catch), so coach without revealing it.
       setCoach("Caught! Which sound is next?");
+      state.perchT = SAFARI_CATCH_SECONDS;
       state.waveSeed += 1;
       setupCritters();
     }
@@ -1602,14 +1666,28 @@ function startSoundSafariArcadeGame(mount, options) {
     state.net.targetY = clamp(point.y, h * 0.18, h * 0.79);
   }
 
+  let patient = null;
   function onPointerDown(event) {
     const point = pointerPosition(event);
     state.pointer = point;
 
+    if (!state.paused && !state.pendingAdvance && !state.ended && !state.onboarding &&
+        !pointInside(fieldGuideReplayBox(w,h),point.x,point.y) &&
+        !state.critters.some(c=>!c.hidden&&Math.hypot(point.x-c.hitX,point.y-c.hitY)<c.hitRadius)) {
+      patient={...point,id:event.pointerId,held:0};
+      canvas.setPointerCapture?.(event.pointerId);
+      onPointerMove(event);
+      return;
+    }
     captureAt(point.x, point.y);
   }
 
-  function releaseNetInput() { releaseSoundSafariNetInput(state); }
+  function endPatient(event) {
+    if (patient?.id!==event.pointerId) return;
+    const point=patient;patient=null;
+    if (point.held<.35) captureAt(point.x,point.y);
+  }
+  function releaseNetInput() { patient=null;releaseSoundSafariNetInput(state); }
 
   function onKeyDown(event) {
     if (isInteractiveKeyTarget(event.target, event.key)) return;
@@ -1643,6 +1721,12 @@ function startSoundSafariArcadeGame(mount, options) {
     const revision=`${authoredView.deliveryRevision()}:${mount.dataset.blenderWorldState}:${mount.dataset.landscapeState}:${images.guide?.complete}:${images.net?.complete}:${Object.values(images.backgrounds).map(image=>image.complete).join()}:${Object.values(images.pals).map(image=>image.complete).join()}`;
     if(!renderGate.shouldRender(state.paused||document.hidden,revision))return;
     simulation.advance(dt);
+    if (patient && !state.paused && !state.ended) {
+      if (Math.hypot(patient.x-state.pointer.x,patient.y-state.pointer.y)>14) patient=null;
+      else if ((patient.held+=dt)>.35 && state.critters.some(c=>!c.hidden&&Math.hypot(patient.x-c.hitX,patient.y-c.hitY)<c.hitRadius*.88)) {
+        const point=patient;patient=null;captureAt(point.x,point.y);
+      }
+    }
     if (!state.paused && !state.ended) {
       sincePracticeSave += dt;
       if (sincePracticeSave >= 2) persistPractice();
@@ -1657,6 +1741,7 @@ function startSoundSafariArcadeGame(mount, options) {
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const activeTheme = theme();
+    state.muted = !soundAllowed();
     if (state.currentTask) state.currentTask.picture = cue.picture;
     const bg = images.backgrounds[state.level?.world] || images.backgrounds.meadow;
     state.backgroundReady = authoredView.drawBackground(ctx, state.level?.world || "meadow", w, h)
@@ -1664,6 +1749,7 @@ function startSoundSafariArcadeGame(mount, options) {
     if (!state.backgroundReady) {
       drawFallback(ctx, w, h, activeTheme, state.time, renderProfile.effectScale);
     }
+    for (const c of state.critters) if (!c.hidden) state.sketches |= 1 << (state.habitat*3+speciesOf(c,state.habitat));
     drawSceneLighting(ctx, w, h, activeTheme, renderProfile);
     drawSafari(ctx, state, config, activeTheme, images, w, h, blenderWorld, reduceMotion, authoredView, captureMotion);
     drawHud(ctx, state, config, activeTheme, w, h);
@@ -1675,6 +1761,7 @@ function startSoundSafariArcadeGame(mount, options) {
 
   canvas.addEventListener("pointermove", onPointerMove);
   canvas.addEventListener("pointerdown", onPointerDown);
+  canvas.addEventListener("pointerup", endPatient);
   canvas.addEventListener("pointercancel", releaseNetInput);
   canvas.addEventListener("lostpointercapture", releaseNetInput);
   nativeControls.addEventListener("pointercancel", releaseNetInput);
@@ -1705,6 +1792,15 @@ function startSoundSafariArcadeGame(mount, options) {
   loop.start();
 
   const api = {
+    actionTools:()=>[{
+      title:'Field trip',options:habitats.map((label,i)=>({label,selected:state.habitat===i,choose:()=>{
+        state.habitat=i;state.chosenHabitat=true;persistPractice();
+      }})), note:'Hold the net still in a flight path, or tap a creature.'
+    },{
+      title:'Field sketchbook',options:[{label:'Still perches',selected:state.stillPerch,choose:()=>{
+        state.stillPerch=!state.stillPerch;persistPractice();
+      }}],note:<FieldSketchbook sketches={state.sketches} />
+    }],
     pause() {
       externalPause = true; persistPractice();
       resultDwell?.pause(); cue.stop(); cancelSpeech();
@@ -1726,6 +1822,7 @@ function startSoundSafariArcadeGame(mount, options) {
       resizeObserver.disconnect();
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerdown", onPointerDown);
+      canvas.removeEventListener("pointerup", endPatient);
       canvas.removeEventListener("pointercancel", releaseNetInput);
       canvas.removeEventListener("lostpointercapture", releaseNetInput);
       nativeControls.removeEventListener("pointercancel", releaseNetInput);
@@ -1817,7 +1914,7 @@ function startSoundSafariArcadeGame(mount, options) {
   return api;
 }
 
-export default function SoundSafariArcadeGame({
+export default function SoundSafariArcadeGame({ gameToolsHost,
   kind,
   difficulty = "easy",
   sessionSeed = 0, journey = null,
@@ -1878,6 +1975,8 @@ export default function SoundSafariArcadeGame({
   }, [kind, difficulty, sessionSeed, startLevel, journey, progressScopeKey]);
 
   return (
+    <>
+    <ActionTools host={gameToolsHost} engine={engineRef} />
     <div
       ref={mountRef}
       style={{
@@ -1890,5 +1989,6 @@ export default function SoundSafariArcadeGame({
       }}
       aria-label={CONFIG[kind]?.title || "Sound Safari"}
     />
+    </>
   );
 }

@@ -1,3 +1,4 @@
+import { CYCLE_ACTIVITY_REVISION, CYCLE_PRACTICE_VERSION } from "../../src/policy/cyclePracticePolicy.js";
 import { expect, test } from "@playwright/test";
 import { elSkillsBlockCycles } from "../../src/data/elSkillsBlockCycles.js";
 import { buildCyclePlan, cycleStorageKey } from "../../src/components/cycle-practice/cyclePracticeState.js";
@@ -56,7 +57,13 @@ async function installAudioSpy(page) {
   });
 }
 
-test("Cycle Practice warms the next activities and automatically speaks the instruction then the phoneme", async ({ page }) => {
+for (const [practiceSeed, variant, target] of [["warm2", "finalSound", "phoneme"], ["warm0", "wordMeaning", "whole word"]]) {
+test(`Cycle Practice warms the next activities and automatically speaks the instruction then the ${target}`, async ({ page }) => {
+  const key = cycleStorageKey("child-surface-preview","preview",cycle.id);
+  await page.addInitScript(({key, state}) => localStorage.setItem(key, JSON.stringify(state)), {
+    key, state: { version:CYCLE_PRACTICE_VERSION, activityRevision:CYCLE_ACTIVITY_REVISION, practiceSeed, practiceIndex:0, pass:0,
+      mode:"practice", assessmentIndex:0, practiceRecords:[], assessmentRecords:[], attempts:0, earnedCount:0, paused:false }
+  });
   await installAudioSpy(page);
   await page.goto("/preview/child-surfaces.html?surface=cycle-practice&cycle=cycle-1");
   await expect(page.locator('[data-cycle-id="cycle-1"]')).toBeVisible();
@@ -68,15 +75,22 @@ test("Cycle Practice warms the next activities and automatically speaks the inst
   const played = await page.evaluate(() => window.__cyclePracticePlayedAudio);
   expect(played.slice(-resolved.sequence.length)).toEqual(resolved.sequence);
   expect(resolved.sequence[0]).toBe(resolved.instructionAudio);
-  expect(resolved.sequence.at(-1)).toBe(plan[0].soundAudio);
-  // The named correct picture must not replace discrimination of its sound.
-  expect(played).not.toContain(plan[0].audio);
+  expect(plan[0].variant).toBe(variant);
+  if (variant === "wordMeaning") {
+    expect(resolved.sequence.at(-1)).toBe(plan[0].audio);
+    expect(played).toContain(plan[0].audio);
+  } else {
+    expect(resolved.sequence.at(-1)).toBe(plan[0].soundAudio);
+    // The named correct picture must not replace discrimination of its sound.
+    expect(played).not.toContain(plan[0].audio);
+  }
   const nextWindow = plan.slice(0, 3).flatMap(round => [...resolveCyclePracticeAudio(round).sequence, ...(round.choices || []).map(choice => choice.audio)]).filter(Boolean);
   await expect.poll(() => page.evaluate(paths => paths.every(path => window.__cyclePracticeCreatedAudio.includes(path)), nextWindow)).toBe(true);
   await page.getByRole("button", { name: "Hear what to do", exact: true }).click();
   await expect(page.locator(".cycle-listen-button")).toHaveAttribute("data-audio-state", "ready");
   expect((await page.evaluate(() => window.__cyclePracticePlayedAudio)).slice(-resolved.sequence.length)).toEqual(resolved.sequence);
 });
+}
 
 test("Cycle Practice uses large picture targets and an individual recorded-name replay for every picture", async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 768 });

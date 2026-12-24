@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-13",
+  "books": [
+    {
+      "bookId": "world-discovery-c-11",
+      "reviewedAt": "2026-12-13",
+      "method": "codex-full-manuscript-and-complete-image-sequence-inspection",
+      "textFingerprint": "fnv1a64:a74bdb6eaf0a991c",
+      "sourceBookSha256": "5cc4e32c75ce7c51a9cb2e0baa926f9a5f23f7d6fec70ba1def51dd6d8c682cb",
+      "fullTextPrepAndDiscussionReviewed": true,
+      "allReferencesCoversAndPagesReviewed": true,
+      "changes": [
+        {
+          "pageNumber": 4,
+          "reason": "Kit looks toward Zoe with his hand at his chin. His words express uncertainty without assigning an eye movement."
+        }
+      ],
+      "narrationTextChanged": true,
+      "discussionChanged": false,
+      "descriptionPages": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "appReadingLevel": "C",
+      "levelEvidence": "Short exchanges and the three-beat list support recall. The reader uses what is outside and what remains on the shelf to identify one missing item, then follows Kit’s check.",
+      "assets": [
+        {
+          "slot": "reference",
+          "path": "source-art/world-discovery/c-11-reference.webp",
+          "sha256": "9ff580565cfc10e0435e69b7e34157c624aa6dfe1a31d3d0fbd00f44aa0dccde"
+        },
+        {
+          "slot": "cover",
+          "path": "public/guided-reading/world-discovery/c-11/cover.webp",
+          "sha256": "5b707dabc7d95b551477feda422bd16b91534e848f551d9b4d5b947115b3dc18"
+        },
+        {
+          "slot": "page-01",
+          "path": "public/guided-reading/world-discovery/c-11/page-01.webp",
+          "sha256": "b2f335e627ef3e6f56ff6ecee516b672d4867c0ddc4638a9f50a960cccfb8c53"
+        },
+        {
+          "slot": "page-02",
+          "path": "public/guided-reading/world-discovery/c-11/page-02.webp",
+          "sha256": "bfbe4001c3f5af2e0e9096dcdc58d6d23853293145a315d629a13acca2ba7fe8"
+        },
+        {
+          "slot": "page-03",
+          "path": "public/guided-reading/world-discovery/c-11/page-03.webp",
+          "sha256": "2bc25ff3d5260178e1dd2bcefb91b807c7bf13d8a222aa13e70c16f458bf51fb"
+        },
+        {
+          "slot": "page-04",
+          "path": "public/guided-reading/world-discovery/c-11/page-04.webp",
+          "sha256": "f711aa6cf087c66b53c0c312a32ed090e76638f5a5ad29da1391a2eda92239ba"
+        },
+        {
+          "slot": "page-05",
+          "path": "public/guided-reading/world-discovery/c-11/page-05.webp",
+          "sha256": "6729d9f581f7205c023f1ef5942a1e7c6ad1ce25cbc811dbd9d0d268d0652005"
+        },
+        {
+          "slot": "page-06",
+          "path": "public/guided-reading/world-discovery/c-11/page-06.webp",
+          "sha256": "b8cc19127fdb50400bb4e4b18225b228fbf6b237fdbf85902b858d9652c1b9db"
+        },
+        {
+          "slot": "page-07",
+          "path": "public/guided-reading/world-discovery/c-11/page-07.webp",
+          "sha256": "9569cf4ee48f056f261a416da9a6f71a1126f724d8f9fe8dfaf6cb8a96278478"
+        },
+        {
+          "slot": "page-08",
+          "path": "public/guided-reading/world-discovery/c-11/page-08.webp",
+          "sha256": "ae54fdd9c6051e7c866220e2a5ef5e0faf2c85d1ddcd8836e3de5e242522476f"
+        }
+      ],
+      "openFindings": []
+    },
+    {
+      "bookId": "world-discovery-e-11",
+      "reviewedAt": "2026-12-13",
+      "method": "codex-full-manuscript-and-complete-image-sequence-inspection",
+      "textFingerprint": "fnv1a64:fc4176821bd83c4b",
+      "sourceBookSha256": "07b3bf96c1fc48fc5e586e482acadc1a5b29fa83a07c3ca3aa83f7ba68064fe3",
+      "fullTextPrepAndDiscussionReviewed": true,
+      "allReferencesCoversAndPagesReviewed": true,
+      "changes": [
+        {
+          "pageNumber": 8,
+          "reason": "Zoe draws the smile above the bubbles on the sheet she started on page 7. The first drawing stays face down."
+        }
+      ],
+      "narrationTextChanged": true,
+      "discussionChanged": false,
+      "descriptionPages": [
+        7,
+        8
+      ],
+      "appReadingLevel": "E",
+      "levelEvidence": "Tracking a drawing of an earlier fear alongside a present wish to share requires inference across two time frames. The open fold, second sheet and closed folder give concrete cues to Zoe’s choice.",
+      "assets": [
+        {
+          "slot": "reference",
+          "path": "source-art/world-discovery/e-11-reference.webp",
+          "sha256": "0163f068ee86f62f7e3cd1b8639f9cfd122fd92ef35366c17198960124b67d05"
+        },
+        {
+          "slot": "cover",
+          "path": "public/guided-reading/world-discovery/e-11/cover.webp",
+          "sha256": "6e4439c24d13aea7531e2f909d0eb4b46823e3181943e8ae2c9c07c1641b8aad"
+        },
+        {
+          "slot": "page-01",
+          "path": "public/guided-reading/world-discovery/e-11/page-01.webp",
+          "sha256": "35de55745d70cfa42b41a02c300e8b5bf30a188639d7c53801a632c73d54cf4f"
+        },
+        {
+          "slot": "page-02",
+          "path": "public/guided-reading/world-discovery/e-11/page-02.webp",
+          "sha256": "e6c51877c43b7042d3a4c2b91a0e513bf90ab9bf67dfd1af65c39443cf3c9c5f"
+        },
+        {
+          "slot": "page-03",
+          "path": "public/guided-reading/world-discovery/e-11/page-03.webp",
+          "sha256": "db0b4af113f58018ed8a5442cac527408ed1da666999ab6a4d243537b01f06f6"
+        },
+        {
+          "slot": "page-04",
+          "path": "public/guided-reading/world-discovery/e-11/page-04.webp",
+          "sha256": "2bcf6799501118b3abdf5c7249570707b987f6d2c6efd6e676fc185bed7ac926"
+        },
+        {
+          "slot": "page-05",
+          "path": "public/guided-reading/world-discovery/e-11/page-05.webp",
+          "sha256": "a11180458c89e0c80bd1cd277c8cd74ac1dda992179d737484ed1b851bd0634a"
+        },
+        {
+          "slot": "page-06",
+          "path": "public/guided-reading/world-discovery/e-11/page-06.webp",
+          "sha256": "ad14b0e074560ccc8a75752672dd1449ce24f3cd058594e9e0d13aa245bc98e0"
+        },
+        {
+          "slot": "page-07",
+          "path": "public/guided-reading/world-discovery/e-11/page-07.webp",
+          "sha256": "6a7a349a0a679b2f3e05b9c116dc81b78f499f12097724937413c4e2f7bc35f6"
+        },
+        {
+          "slot": "page-08",
+          "path": "public/guided-reading/world-discovery/e-11/page-08.webp",
+          "sha256": "108b1c918f27427751f5a4a952a56d8400bd5f39ff1d5bcb9f9b8d8591ce6bc8"
+        },
+        {
+          "slot": "page-09",
+          "path": "public/guided-reading/world-discovery/e-11/page-09.webp",
+          "sha256": "7a45fc195882c0b727bf25169465b771a7da2d7eea0502d105f474cd030815bc"
+        },
+        {
+          "slot": "page-10",
+          "path": "public/guided-reading/world-discovery/e-11/page-10.webp",
+          "sha256": "91c55190f73cb301ed4a6d208592d2c2ecd954f968e3d98bbe9c132fb693d8fe"
+        }
+      ],
+      "openFindings": []
+    },
+    {
+      "bookId": "world-discovery-e-16",
+      "reviewedAt": "2026-12-13",
+      "method": "codex-full-manuscript-and-complete-image-sequence-inspection",
+      "textFingerprint": "fnv1a64:9a335abcd3d05112",
+      "sourceBookSha256": "18c3e5f350b5719e1e23e4fad51c9ca784bb8da505c2f8ee2d05042a8914bbb2",
+      "fullTextPrepAndDiscussionReviewed": true,
+      "allReferencesCoversAndPagesReviewed": true,
+      "changes": [
+        {
+          "pageNumber": 7,
+          "reason": "The return outdoors names the model stars from page 6. The change in scale explains why the children cannot get a second view by walking across the yard."
+        }
+      ],
+      "narrationTextChanged": true,
+      "discussionChanged": false,
+      "descriptionPages": [
+        7
+      ],
+      "appReadingLevel": "E",
+      "levelEvidence": "The reader compares two views of the same model and then judges the limits of the comparison. The shift to the real sky requires holding distance and apparent position in mind together.",
+      "assets": [
+        {
+          "slot": "reference",
+          "path": "source-art/world-discovery/e-16-reference.webp",
+          "sha256": "c4946f4d0d0f84feded42a78cf977fb915d3baa7d473845045b0948a92a61aae"
+        },
+        {
+          "slot": "cover",
+          "path": "public/guided-reading/world-discovery/e-16/cover.webp",
+          "sha256": "7223dea6158b2974b8a712b3b4932e671f061b7f3a451bc11b17edf77ec2e2db"
+        },
+        {
+          "slot": "page-01",
+          "path": "public/guided-reading/world-discovery/e-16/page-01.webp",
+          "sha256": "15eda1c425202fa38c2044d9734005a378741d939d6113a05e1ff13ea7aed198"
+        },
+        {
+          "slot": "page-02",
+          "path": "public/guided-reading/world-discovery/e-16/page-02.webp",
+          "sha256": "4757ed7fe104a9c4c3b18f0cc4bbc758d4101de01ee655ef7553dc45a53ba655"
+        },
+        {
+          "slot": "page-03",
+          "path": "public/guided-reading/world-discovery/e-16/page-03.webp",
+          "sha256": "8f138bad46fba830a2a6060409a90b6fec66eadf1e738736e64ba9ea1503c8d0"
+        },
+        {
+          "slot": "page-04",
+          "path": "public/guided-reading/world-discovery/e-16/page-04.webp",
+          "sha256": "573faa1e19898631fe51b71d6a9f5619cb869da55f093a2e290cf73904e85864"
+        },
+        {
+          "slot": "page-05",
+          "path": "public/guided-reading/world-discovery/e-16/page-05.webp",
+          "sha256": "62f6d3cb2bcd94242d7fe27fe673f5f94297d3ee1cbf5e956393a16d48b31614"
+        },
+        {
+          "slot": "page-06",
+          "path": "public/guided-reading/world-discovery/e-16/page-06.webp",
+          "sha256": "d69762fe989dfce1a29870768a067b726afbfe5ad17f93f648695f68a3725408"
+        },
+        {
+          "slot": "page-07",
+          "path": "public/guided-reading/world-discovery/e-16/page-07.webp",
+          "sha256": "2d67ea9c06d8fe1b0f1c8e719f03698d4628cd0d0365cdf18a37b5dc8e342fb6"
+        },
+        {
+          "slot": "page-08",
+          "path": "public/guided-reading/world-discovery/e-16/page-08.webp",
+          "sha256": "74fb1e03df0c000064cd930b3246a10d9963073c3ca2b9601cb9e6bbf60e0f16"
+        },
+        {
+          "slot": "page-09",
+          "path": "public/guided-reading/world-discovery/e-16/page-09.webp",
+          "sha256": "f5454caf6d1be8cef7920865f50114f6457b8355d089fa1a34b1c8f8ba697302"
+        },
+        {
+          "slot": "page-10",
+          "path": "public/guided-reading/world-discovery/e-16/page-10.webp",
+          "sha256": "6c995f5aec98a274d52db6a16ee58c32769306ece38c35ee558a5d4109d22541"
+        }
+      ],
+      "openFindings": []
+    },
+    {
+      "bookId": "world-discovery-e-19",
+      "reviewedAt": "2026-12-13",
+      "method": "codex-full-manuscript-and-complete-image-sequence-inspection",
+      "textFingerprint": "fnv1a64:edc79687c94016c9",
+      "sourceBookSha256": "7aca8e691f3eb40ad724e7a78b9091264f1f3fcbb6fa11cdc29004e6cc73ef02",
+      "fullTextPrepAndDiscussionReviewed": true,
+      "allReferencesCoversAndPagesReviewed": true,
+      "changes": [
+        {
+          "pageNumber": 7,
+          "reason": "The teacher key now locates the square using the two labels printed on the grid."
+        }
+      ],
+      "narrationTextChanged": false,
+      "discussionChanged": true,
+      "descriptionPages": [
+        7
+      ],
+      "appReadingLevel": "E",
+      "levelEvidence": "The child must hold two rules at once, interpret neither and transfer the rules to a new shape. The stable row and column labels support the negation and the final comparison.",
+      "assets": [
+        {
+          "slot": "reference",
+          "path": "source-art/world-discovery/e-19-reference.webp",
+          "sha256": "f6e5cbd0ec61297abf697bbe87b4df098719e59f29b4317a0c9070f51a396a61"
+        },
+        {
+          "slot": "cover",
+          "path": "public/guided-reading/world-discovery/e-19/cover.webp",
+          "sha256": "469acfcbed4bce7e40fca9ff4bf98e3c840d7c675eb8636e11ad362dd73cf761"
+        },
+        {
+          "slot": "page-01",
+          "path": "public/guided-reading/world-discovery/e-19/page-01.webp",
+          "sha256": "1d9abc50ac26b5e085cb04b39cbc90a6ba05e64ed3553a6258b5d9c7bf2d5688"
+        },
+        {
+          "slot": "page-02",
+          "path": "public/guided-reading/world-discovery/e-19/page-02.webp",
+          "sha256": "2e534d82aee07d169ea3f83d6f0a0ff0408a45eb12f9846f7ab33191fc872a0e"
+        },
+        {
+          "slot": "page-03",
+          "path": "public/guided-reading/world-discovery/e-19/page-03.webp",
+          "sha256": "9d7a35fd4b83f59fb1bed8437aa8423b23890a8d2f71f01d0f0a122fc678e687"
+        },
+        {
+          "slot": "page-04",
+          "path": "public/guided-reading/world-discovery/e-19/page-04.webp",
+          "sha256": "81aa553e461c8907a9ffe73062846c3b98c4128d465f232da735c92b17e6254f"
+        },
+        {
+          "slot": "page-05",
+          "path": "public/guided-reading/world-discovery/e-19/page-05.webp",
+          "sha256": "12aeef9020b36a43bd94c3c8c742730e5178760d55fb79f38fab59c0d5b96004"
+        },
+        {
+          "slot": "page-06",
+          "path": "public/guided-reading/world-discovery/e-19/page-06.webp",
+          "sha256": "827d32b6cc9acb4065f0d463597e40a91ece34f0d10fd10b50a84729dca45702"
+        },
+        {
+          "slot": "page-07",
+          "path": "public/guided-reading/world-discovery/e-19/page-07.webp",
+          "sha256": "a2ea81a88efbd75dc051beed6931ee5ef9b64e82b1cb61ea067a110a510b4830"
+        },
+        {
+          "slot": "page-08",
+          "path": "public/guided-reading/world-discovery/e-19/page-08.webp",
+          "sha256": "a0c763aef329f4113db84568dd4178d85902b66d2f722aad91b1a17f9dc42a67"
+        },
+        {
+          "slot": "page-09",
+          "path": "public/guided-reading/world-discovery/e-19/page-09.webp",
+          "sha256": "5c3ee5fc0f32343051a56287e61c808af6fcb16922ba0849399cbe5f36759742"
+        },
+        {
+          "slot": "page-10",
+          "path": "public/guided-reading/world-discovery/e-19/page-10.webp",
+          "sha256": "81f5322a391609a21059bdd8e9ee73be40e28d0d70c2e018b7e305af7722aed9"
+        }
+      ],
+      "openFindings": []
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { adventureStationContinuation } from "../policy/adventureContinuation.js";
+import { adventureReviewTarget, adventureStationContinuation, unfinishedAdventureVisit } from "../policy/adventureContinuation.js";
 import { withRepairedImageVersion } from "../utils/repairedImageVersion.js";
 // One authored atlas fills the child viewport. Place details are available by
 // mouse, keyboard and touch; only the continuation action opens practice.
@@ -68,6 +68,7 @@ function readMapProgress(scopeKey) {
   return {
     ok: read.ok,
     reason: read.reason || "",
+    resumeCycleId: unfinishedAdventureVisit(read.value?.learningCheckpoint)?.cycleId,
     cycles: cycles && typeof cycles === "object" && !Array.isArray(cycles) ? cycles : {}
   };
 }
@@ -141,6 +142,7 @@ export function StudentAdventureMapPage({
   const mapCycles = cycleLock.locked ? exactAssignmentCycles : availableCycles;
   const continuation = resolveAdventureMapContinuation({
     cycles: mapCycles,
+    resumeCycleId: read.resumeCycleId,
     starsFor,
     cycleLock,
     moreWordMatch: availableCycles.length === exactAssignmentCycles.length
@@ -154,9 +156,7 @@ export function StudentAdventureMapPage({
     onLockedCycleAvailabilityChange?.(cycleLock.contentAvailable);
   }, [cycleLock.contentAvailable, cycleLock.locked, onLockedCycleAvailabilityChange]);
 
-  // The land the child is standing in: the one holding their first unfinished
-  // stop. Same rule the mode itself uses to pick its home world, so the sign on
-  // this screen and the map inside the mode never disagree.
+  // Pin the atlas to the assigned, interrupted or next unearned stop.
   const currentCycle = continuation.cycle;
   const part = adventureMapPartFor(currentCycle?.cycleNumber || 1);
   const worldCycles = currentCycle
@@ -179,7 +179,7 @@ export function StudentAdventureMapPage({
     starsFor,
     landmarks,
     points: mapPoints,
-    activeCycleId: cycleLock.locked ? cycleLock.cycleId : null
+    activeCycleId: cycleLock.locked ? cycleLock.cycleId : continuation.resume ? currentCycle.id : null
   });
   const primaryStop = moreWordMatch
     ? { id: continuation.cycle.id, name: "More Word Match", number: "✓" }
@@ -335,14 +335,14 @@ export function StudentAdventureMapPage({
     if (stop.state === "next") {
       return cycleLock.locked
         ? "Your teacher chose this map space"
-        : "This is your next unfinished stop";
+        : continuation.resume ? "Carry on where you stopped" : "This is your next unfinished stop";
     }
     return "Locked";
   };
 
   const primaryReason = cycleLock.locked
     ? "Your teacher chose this map space."
-    : moreWordMatch ? "Match four pairs of new words." : "This is your next unfinished stop.";
+    : moreWordMatch ? "Match four pairs of new words." : continuation.resume ? "Carry on where you stopped." : "This is your next unfinished stop.";
 
   async function openPrimaryStop() {
     if (opening) return;
@@ -352,7 +352,7 @@ export function StudentAdventureMapPage({
       const { stationsForCycle } = await import("./elQuest/elQuestEngine.js");
       const fresh = readMapProgress(progressScopeKey);
       if (!fresh.ok) { setSpeechStatus("Your map could not be read. Try again."); return; }
-      const { nextStation } = adventureStationContinuation(stationsForCycle(cycle), fresh.cycles[cycle.id]);
+      const { nextStation } = adventureStationContinuation(stationsForCycle(cycle), fresh.cycles[cycle.id], {}, adventureReviewTarget(fresh, cycle.id));
       setOpenStationId(moreWordMatch ? "spell" : nextStation?.id || "");
       setOpenCycleId(cycle.id);
     } catch {

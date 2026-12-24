@@ -4,13 +4,13 @@ export const GUIDED_READING_NARRATION_PROVENANCE = Object.freeze({
   "auditedAudioHashMismatchCount": 0,
   "auditedPageAudioTextMismatchCount": 0,
   "auditedWordSequenceMismatchCount": 0,
-  "corpusSha256": "0e7a710d057646145788741bfacbb855ffbefd4f5f2f1dd880d8524687db191b",
+  "corpusSha256": "c3bba3e3b7a1dc09b36b63d3531ecf7798a3094077fca49eda058b0bf9a276ba",
   "exactPageAudioByText": Object.freeze({
   "The bun is hot.": "/audio/production/en-US/guided_page/the-bun-is-hot-44b1eb534f.mp3"
 }),
   "generatedBy": "tools/checkGuidedReadingNarrationProvenance.mjs --refresh",
-  "liveBookCount": 446,
-  "livePageCount": 3929,
+  "liveBookCount": 999,
+  "livePageCount": 8353,
   "narrationRebuildClearanceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "productionManifestPageCount": 1603,
   "productionManifestSha256": "8f073c32ac2c9d6c66639ac89501a3146858976e52f29711f94ee94fae3c08f1",

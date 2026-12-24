@@ -30,6 +30,8 @@
  * exists and still backs the class report and the saved-report re-download. What
  * changed is what a teacher gets when they press the button.
  */
+import { localDateKey } from "./localDateKey.js";
+import { reportNamePart } from "./reportFileName.js";
 import {
   REPORT_STATUS_IDS,
   canonicalStatusId,
@@ -483,11 +485,8 @@ export async function createSimpleElAssessmentWorkbook(report = {}, {
 }
 
 export function fileNameFor(studentName, generatedAt) {
-  const slug = String(studentName || "student")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "") || "student";
-  const date = generatedAt.toISOString().slice(0, 10);
+  const slug = reportNamePart(studentName, "student");
+  const date = localDateKey(generatedAt);
   return `${slug}-letters-and-sounds-${date}.xlsx`;
 }
 

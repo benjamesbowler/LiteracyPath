@@ -1,5 +1,38 @@
 # Current system cleanup — 31 July 2026
 
+## 15 December 2026 · Reading library expansion
+
+The [Guided Reading index](guided-reading/INDEX.md) lists the new manuscripts,
+series guides and reader bindings. Keep the earlier 447 book IDs and their
+saved records intact. The additional 553 use the same catalogue, access and
+quarantine rules. Reuse matching production recordings by content and keep
+Home signing material, local checks and device state outside the web release.
+
+## 13 December 2026 · Lesson pacing, reading and classroom evidence
+
+[Present](PRESENT_REDESIGN_2026-07-28.md) supplies the core lesson and
+optional extensions. Keep the complete deck available for teaching and export.
+[Cycle Checks](product/CYCLE_PRACTICE.md) use sample version 3 for new
+attempts. Retain the original selections for earlier versions and saved work.
+[New adaptive sittings](product/LITERACY_MOCK_SESSIONS.md) prefer V18.
+The teacher report describes the tasks and reconstructs answer positions
+only when the saved question and order support that comparison. It does
+not change scores or infer guessing.
+
+The [illustration record](../source-art/guided-reading-remediation/2026-12-13/continuity.json)
+identifies the corrected pages and source digests. The active reader index,
+versioned media and narration records follow the revised text and pictures.
+Keep earlier media required by existing readers and historical sessions.
+
+## 12 December 2026 · Adaptive test and reading revisions
+
+[New adaptive sessions](product/LITERACY_MOCK_SESSIONS.md) use the V17
+catalogue and pacing rules when published. Keep earlier catalogues and their
+audio for in-progress sittings, retries and historical reports. The schema and
+item generators cited there own the new migrations. The reader index and
+narration manifests follow the active book text and versioned illustration
+paths. Independent placement uses [the reading level policy](guided-reading/READING_LEVELS_AND_TEXT_MEASURES.md).
+
 ## Burrow Builders construction redesign
 
 The [Burrow Builders implementation](design/BURROW_BUILDERS_IMPLEMENTATION.md)
@@ -1961,3 +1994,17 @@ and unrelated worktrees were not touched.
 ## Mock MAP shared assessment, November 2026
 
 V14 replaces the separate class-practice pack and class-only router at the teacher entry point. New mixed sittings on both surfaces use the versioned pupil planner and question renderer. V13 sources remain available to rebuild and verify historical publications.
+
+## Sound Seekers, December 2026
+
+The rounded campaign owns physical play, wardrobe choices and one side trip
+per place. Bouncy and the resident meshes were rebuilt at the existing paths.
+Their editable sources and rights records remain with the demo. Earlier
+exports and title snapshots are recoverable from Git. The separate Woodland
+chapter shares Bouncy and retains its own progression. Landscape GLBs belong
+to the campaign bank. The shared 3D library manifest and its models are unchanged.
+The [release Bible](SOUND_SEEKERS_RELEASE_BIBLE.md) describes receipt ownership.
+
+## Arcade play and contact, 14 December 2026
+
+The Mission guide uses a separate three-step illustration in place of the previous static steps. The existing 16 games still own the prompts, awards and saved journeys. Runtime drawing uses the existing registered artwork. No change to public media or saved data was needed. Keep comparison captures and gate results in the ignored Arcade worktree evidence directory. Superseded test traces and interrupted staging output are disposable once the replacement passes.

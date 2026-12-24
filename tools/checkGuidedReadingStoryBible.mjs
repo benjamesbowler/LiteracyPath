@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 import { getRuntimeGuidedReadingBooks } from "../src/utils/guidedReading/runtimeBooks.js";
 import { getGuidedReadingPageAudioPath } from "../src/utils/guidedReading/readAloudPolicy.js";
+import { readingRoomPageRule } from "./readingRoomManuscript.mjs";
 import { validateSharedReadAloudManuscript } from "./sharedReadAloudGateLib.mjs";
 import {
   classifyGuidedReadingMediaFinding,
@@ -67,7 +68,10 @@ const CANON_PREFIX_BY_SERIES = Object.freeze({
   "aiden-and-betty": "HUMAN-",
   "meadow-pals": "MEADOW-",
   "dino-pals": "DINO-",
-  "moonwood-tales": "MOON-"
+  "moonwood-tales": "MOON-",
+  "daisybank-garden": "DAISYBANK-",
+  "bell-quay": "BQ-",
+  "world-discovery-fiction": "WD-"
 });
 
 const LEVEL_A_FORBIDDEN_SYNTAX = /\b(?:but|so|because|while|when|if|will|might|could|would|should)\b/i;
@@ -126,11 +130,12 @@ for (const book of books) {
   if (sharedReadAloud) {
     for (const error of validateSharedReadAloudManuscript(book)) failures.push(`${label}: ${error}`);
   }
-  const levelRule = sharedReadAloud
+  const roomRule = readingRoomPageRule(book, error => failures.push(error));
+  const levelRule = roomRule || (sharedReadAloud
     ? { minimumScenes: 12, maximumScenes: 12, profileLabel: "shared read-aloud" }
     : book.readingPageProfile === "compact-stable"
     ? COMPACT_STABLE_RULE
-    : BAND_PROFILE_RULES[book.readingBandProfile] || LEVEL_RULES[book.level];
+    : BAND_PROFILE_RULES[book.readingBandProfile] || LEVEL_RULES[book.level]);
   if (!levelRule) {
     failures.push(`${label}: unsupported Story Bible level ${book.level || "missing"}`);
     continue;

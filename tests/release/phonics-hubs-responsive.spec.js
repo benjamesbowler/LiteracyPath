@@ -1,3 +1,5 @@
+import { elSkillsBlockCycles } from "../../src/data/elSkillsBlockCycles.js";
+import { stationsForCycle } from "../../src/components/elQuest/elQuestEngine.js";
 import { expect, test } from "@playwright/test";
 
 const SHORT_PHONE_LANDSCAPE = Object.freeze({ width: 568, height: 320 });
@@ -33,14 +35,14 @@ test("Adventure Map keeps its sole forward action above the fold on a short phon
 
   const geometry = await page.evaluate(() => {
     const main = document.querySelector(".kg-main");
-    const scene = document.querySelector(".kg-map-scene");
+    const scene = document.querySelector(".kg-atlas-scene");
     const primary = document.querySelector(".kg-map-card--next");
     const mainBox = main.getBoundingClientRect();
     const sceneBox = scene.getBoundingClientRect();
     const primaryBox = primary.getBoundingClientRect();
     return {
       mainOverflow: main.scrollHeight - main.clientHeight,
-      scrimBackground: getComputedStyle(scene, "::after").backgroundImage,
+      scrimBackground: getComputedStyle(scene.querySelector(".kg-atlas-scroll")).backgroundColor,
       primaryInsideMain: primaryBox.top >= mainBox.top - 1
         && primaryBox.bottom <= mainBox.bottom + 1,
       sceneInsideMain: sceneBox.top >= mainBox.top - 1
@@ -51,7 +53,7 @@ test("Adventure Map keeps its sole forward action above the fold on a short phon
 
   expect(geometry, JSON.stringify(geometry)).toEqual({
     mainOverflow: 0,
-    scrimBackground: "linear-gradient(rgba(18, 44, 38, 0.06), rgba(18, 44, 38, 0.14))",
+    scrimBackground: "rgba(20, 34, 59, 0.15)",
     primaryInsideMain: true,
     sceneInsideMain: true,
     sceneHasMaterialSize: true
@@ -69,7 +71,10 @@ test("Cycle chooser exposes all stations on one visible short-phone scroll lane"
   });
 
   const stations = page.locator(".sbq-stations .sbq-station");
-  await expect(stations).toHaveCount(10);
+  const expected = stationsForCycle(elSkillsBlockCycles.find(cycle => cycle.id === 'cycle-1'));
+  await expect(stations).toHaveCount(expected.length);
+  expect(await stations.evaluateAll(items => items.map(item => item.dataset.stationId))).toEqual(expected.map(item => item.id));
+  await expect(stations.last()).toBeDisabled();
   await expect(page.locator(".sbq-cycle-scroll-hint"))
     .toContainText("Swipe or scroll to see every station");
   await expect(page.locator("[data-child-primary]")).toHaveCount(1);

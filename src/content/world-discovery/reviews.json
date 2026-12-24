@@ -1135,22 +1135,22 @@
   },
   "world-discovery-b-05": {
     "appReadingLevel": "B",
-    "rationale": "B uses concrete location words, small sentence-frame changes and a simple continuous journey. The final familiar-word phrase makes the visible connection explicit without a watershed terminology burden.",
-    "reviewedAt": "2026-11-09",
+    "rationale": "B uses concrete place words and one continuous journey. A final question asks the reader to find the stream again in a wider view.",
+    "reviewedAt": "2026-12-12",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:c2f35ed6b89b0459",
+    "reviewedTextFingerprint": "fnv1a64:2d89611d5a299f12",
     "dimensionObservations": {
-      "syntax": "8 pages; 5–13 words per page, 60 page words overall. Complete manuscript checked against current B limits.",
+      "syntax": "8 pages with 57 words, ranging from 5 to 10 per page. A short direction and a question follow the water’s journey.",
       "vocabulary": "Current oral preparation covers stream, valley, sea, fresh water. All prose and glosses reread for literal, contemporary ESL language and picture support.",
       "knowledge": "The specific illustrated stream reaches the sea; the text makes no claim about every river.",
       "progression": "Downhill flow, joining a river, passing a bridge and reaching the sea stay in sequence.",
-      "inference": "Low: the connection is explicitly restated on the last page."
+      "inference": "Use the arch of the bridge to trace the connected route in reverse. The picture supports the question without an extra explanation."
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-12",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:c2f35ed6b89b0459",
+      "reviewedTextFingerprint": "fnv1a64:2d89611d5a299f12",
       "categories": {
         "character": {
           "score": 4,
@@ -1174,15 +1174,15 @@
         },
         "ending": {
           "score": 4,
-          "evidence": "src/content/world-discovery/level-b.json#world-discovery-b-05: final page pays off storyBibleReview.synthesis through an already-prepared state."
+          "evidence": "The wide view gives the child a second way to follow this particular stream to the sea."
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-b-05: complete manuscript, preparation and discussion reread; 5 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "The final command and question repeat two concrete nouns from this route. Stream, valley and sea have short oral explanations."
         },
         "voice": {
           "score": 3,
-          "evidence": "src/content/world-discovery/level-b.json#world-discovery-b-05: full text editorial read for speakable phrasing, varied verbs and coherent references. This is manuscript review, not human listening or audio approval."
+          "evidence": "“Start at the sea” gives a direction a child can follow by pointing. The question sends the eye back to the top of the hill."
         },
         "delight": {
           "score": 3,
@@ -1195,12 +1195,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-b-05: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-12/reading-complete-book-review.json#world-discovery-b-05. The white water on the left marks the small stream as it runs over rocks, divides around a boulder and joins the wide river. The bridge spans the river below that junction. The last picture allows a child to track the route back from the sea, then follow it forward for the teacher’s question."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-12/01-10-reading-narration-review.json. Changed text is bound to its Leda request, file digest, decoded signal and offline recognition report. No human listening claim."
         }
       },
       "manuscriptSubtotal": 36,
@@ -1208,8 +1208,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-12/reading-complete-book-review.json#world-discovery-b-05",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-12/01-10-reading-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -2350,12 +2350,12 @@
   },
   "world-discovery-d-10": {
     "appReadingLevel": "D",
-    "rationale": "App D tracks a three-part energy system across a flashback and evening return. Concrete parts and explicit time markers support the distinction between converting energy and storing it.",
-    "reviewedAt": "2026-11-09",
+    "rationale": "The time shift to daytime on page 2 and the return to night make readers link the panel, battery and bulb across several steps. The lit stone and cutaways keep each step concrete.",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:a37c2c93cd37ee00",
+    "reviewedTextFingerprint": "fnv1a64:c0b8aba95afecd4b",
     "dimensionObservations": {
-      "syntax": "10 pages; 15–20 words per page, 179 page words overall. Complete manuscript checked against current D limits.",
+      "syntax": "10 pages with 178 words in all and 15–20 words per page.",
       "vocabulary": "Current oral preparation covers solar panel, battery, electricity. All prose and glosses reread for literal, contemporary ESL language and picture support.",
       "knowledge": "One self-contained light rather than grid engineering; no prior circuit knowledge required.",
       "progression": "Night question, daytime charging, night use, limited charging and care, synthesis.",
@@ -2363,9 +2363,9 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-13",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:a37c2c93cd37ee00",
+      "reviewedTextFingerprint": "fnv1a64:c0b8aba95afecd4b",
       "categories": {
         "character": {
           "score": 4,
@@ -2389,15 +2389,15 @@
         },
         "ending": {
           "score": 4,
-          "evidence": "src/content/world-discovery/level-d.json#world-discovery-d-10: final page pays off storyBibleReview.synthesis through an already-prepared state."
+          "evidence": "A lit stone gives the question a visible subject. The answer on page 10 follows the storage sequence on pages 2–6."
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-d-10: complete manuscript, preparation and discussion reread; 4 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "The time shift to daytime on page 2 and the return to night make readers link the panel, battery and bulb across several steps. The lit stone and cutaways keep each step concrete."
         },
         "voice": {
           "score": 3,
-          "evidence": "src/content/world-discovery/level-d.json#world-discovery-d-10: full text editorial read for speakable phrasing, varied verbs and coherent references. This is manuscript review, not human listening or audio approval."
+          "evidence": "A lit stone gives the question a visible subject. The answer on page 10 follows the storage sequence on pages 2–6."
         },
         "delight": {
           "score": 3,
@@ -2410,12 +2410,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-d-10: reference, cover and all 10 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-books.json#world-discovery-d-10. Reference, cover and 10 pages compared with the complete manuscript in sequence."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-narration-review.json. Automated transcript and signal evidence, with earlier screening reused only for an exact match of clip, role, words and voice."
         }
       },
       "manuscriptSubtotal": 36,
@@ -2423,11 +2423,12 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-books.json",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-narration-review.json",
         "humanListeningObserved": false
       }
-    }
+    },
+    "reviewer": "Codex complete manuscript review with a second independent reading-level check"
   },
   "world-discovery-c-01": {
     "appReadingLevel": "C",
@@ -3656,12 +3657,12 @@
   },
   "world-discovery-e-06": {
     "appReadingLevel": "E",
-    "rationale": "App E coordinates two viewpoints, a sunlit hemisphere and a month-long orbital sequence. The distinction between actual shape, visible illumination and eclipse requires supported conceptual inference.",
-    "reviewedAt": "2026-11-09",
+    "rationale": "Readers switch between the view from Earth and a view from space, then use both to explain a month of changing phases. The diagrams support the distinction between a whole Moon and its visible sunlit part.",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
     "reviewedTextFingerprint": "fnv1a64:9f7fd88263d0353a",
     "dimensionObservations": {
-      "syntax": "10 pages; 18–22 words per page, 201 page words overall. Complete manuscript checked against current E limits.",
+      "syntax": "10 pages with 201 words in all and 18–22 words per page.",
       "vocabulary": "Current oral preparation covers phase, orbiting, viewpoint. All prose and glosses reread for literal, contemporary ESL language and picture support.",
       "knowledge": "A whole object and its visible illumination must be kept separate; the needed geometry is supplied.",
       "progression": "Question, invariant sphere/light, changing view, monthly examples and eclipse distinction.",
@@ -3669,7 +3670,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-13",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:9f7fd88263d0353a",
       "categories": {
@@ -3699,11 +3700,11 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-e-06: complete manuscript, preparation and discussion reread; 1 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "Readers switch between the view from Earth and a view from space, then use both to explain a month of changing phases. The diagrams support the distinction between a whole Moon and its visible sunlit part."
         },
         "voice": {
           "score": 3,
-          "evidence": "src/content/world-discovery/level-e.json#world-discovery-e-06: full text editorial read for speakable phrasing, varied verbs and coherent references. This is manuscript review, not human listening or audio approval."
+          "evidence": "The discussion separates a lunar eclipse from the normal cycle of phases."
         },
         "delight": {
           "score": 3,
@@ -3716,12 +3717,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-e-06: reference, cover and all 10 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-books.json#world-discovery-e-06. Reference, cover and 10 pages compared with the complete manuscript in sequence."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-narration-review.json. Automated transcript and signal evidence, with earlier screening reused only for an exact match of clip, role, words and voice."
         }
       },
       "manuscriptSubtotal": 36,
@@ -3729,11 +3730,12 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-books.json",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-narration-review.json",
         "humanListeningObserved": false
       }
-    }
+    },
+    "reviewer": "Codex complete manuscript review"
   },
   "world-discovery-e-07": {
     "appReadingLevel": "E",
@@ -3980,12 +3982,12 @@
   },
   "world-discovery-e-10": {
     "appReadingLevel": "E",
-    "rationale": "App E connects observation, hidden soil moisture, evaporation, mulch and conditional watering decisions across several days. The ending depends on checking evidence rather than following a fixed routine.",
-    "reviewedAt": "2026-11-22",
+    "rationale": "The reader uses evidence from several mornings to decide when plants need water. The roots and straw give visible support for the less visible effects of evaporation and hidden moisture.",
+    "reviewedAt": "2026-12-13",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:e0ee7687c272e558",
+    "reviewedTextFingerprint": "fnv1a64:9462a46d9a63135d",
     "dimensionObservations": {
-      "syntax": "10 pages, 214 words. Pages contain 20–22 words. The revised sentences preserve the book’s E reading demands.",
+      "syntax": "10 pages with 207 words in all and 14–22 words per page.",
       "vocabulary": "Current oral preparation covers moisture, evaporation, mulch. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
       "knowledge": "Visible surface, unseen moisture and care decisions are distinct; no fixed schedule is imposed.",
       "progression": "Initial appearance, deeper check, loss mechanism, mulch, later need, slow watering and recheck.",
@@ -3993,9 +3995,9 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-13",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:e0ee7687c272e558",
+      "reviewedTextFingerprint": "fnv1a64:9462a46d9a63135d",
       "categories": {
         "character": {
           "score": 4,
@@ -4019,15 +4021,15 @@
         },
         "ending": {
           "score": 4,
-          "evidence": "src/content/world-discovery/level-e.json#world-discovery-e-10: final page pays off storyBibleReview.synthesis through an already-prepared state."
+          "evidence": "Zoe invites a second check under the straw. Page 9 already shows why the can stays by the gate."
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-10. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "The reader uses evidence from several mornings to decide when plants need water. The roots and straw give visible support for the less visible effects of evaporation and hidden moisture."
         },
         "voice": {
           "score": 3,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-10. The revised lines were read in page order against the complete manuscript and written in ordinary U.S. English."
+          "evidence": "Zoe invites a second check under the straw. Page 9 already shows why the can stays by the gate."
         },
         "delight": {
           "score": 3,
@@ -4040,12 +4042,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-10. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-books.json#world-discovery-e-10. Reference, cover and 10 pages compared with the complete manuscript in sequence."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-narration-review.json. Automated transcript and signal evidence, with earlier screening reused only for an exact match of clip, role, words and voice."
         }
       },
       "manuscriptSubtotal": 36,
@@ -4053,10 +4055,11 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-books.json",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-narration-review.json",
         "humanListeningObserved": false
       }
-    }
+    },
+    "reviewer": "Codex complete manuscript review with a second independent reading-level check"
   }
 }

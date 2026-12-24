@@ -1,4 +1,5 @@
 import { learningResponseEpisodes } from "./learningResponseState.js";
+import { adventureReviewPriorities, recordedAdventureCheck } from "../policy/adventureContinuation.js";
 import { isCurrentElQuestProgress } from "./adventureMapProgress.js";
 import { buildLearningEvidenceProfile } from "./learningEvidenceInsights.js";
 
@@ -10,9 +11,7 @@ export function buildAdventureMapReport(progress = {}) {
     Number(cycle.plays) > 0 || cycle.lastPlayedAt || Object.keys(cycle.stations || {}).length
   ).map(([cycleId, cycle]) => {
     const check = cycle.lastCheck;
-    const validSnapshot = check?.version === 1 && check.source === "adventure_map"
-      && typeof check.completedAt === "string" && Number.isFinite(Date.parse(check.completedAt))
-      && check.completedAt === cycle.lastPlayedAt && Array.isArray(check.questionRecords);
+    const validSnapshot = recordedAdventureCheck(cycle);
     const profile = buildLearningEvidenceProfile(validSnapshot ? check.questionRecords : [], { source: "adventure_map" });
     return {
       cycleId, title: cycle.title || cycleId.replace(/[_-]+/g, " ").replace(/^\w/, letter => letter.toUpperCase()),
@@ -22,5 +21,18 @@ export function buildAdventureMapReport(progress = {}) {
       profile
     };
   }).sort((a, b) => b.lastPlayedAt.localeCompare(a.lastPlayedAt) || a.cycleId.localeCompare(b.cycleId));
-  return { cycles, learningEpisodes: learningResponseEpisodes(progress.learningResponses, progress.learningResponseConflicts), note: "Latest saved practice check for each cycle. Earlier activity totals do not establish mastery or independent reading." };
+  const recurring = adventureReviewPriorities(progress, { recordedOnly: true })
+    .find(item => item.missDates.size >= 2 && item.row.construct && item.row.mechanicId);
+  const followUp = recurring ? {
+    target: recurring.row.targetSound || recurring.row.targetWord,
+    checks: recurring.missDates.size,
+    instruction: recurring.row.construct === "heard_phoneme_grapheme_mapping"
+      ? "Say the sound. Show the matching letters and blend a word together. Tomorrow, say the sound again and let the child choose the letters unaided."
+      : recurring.row.construct === "initial_phoneme_discrimination"
+        ? "Name two pictures together. Stretch the first sound of each word. Tomorrow, try the same sound with two new pictures without a hint."
+        : recurring.row.construct?.includes("ending") || recurring.row.construct === "final_phoneme_completion"
+          ? "Say two words slowly and model the ending. Tomorrow, listen for that ending in a different word without a hint."
+          : "Model one example and practise it together. Tomorrow, try a different example without a hint."
+  } : null;
+  return { cycles, followUp, learningEpisodes: learningResponseEpisodes(progress.learningResponses, progress.learningResponseConflicts), note: "Latest saved practice check for each cycle. Earlier activity totals do not establish mastery or independent reading." };
 }

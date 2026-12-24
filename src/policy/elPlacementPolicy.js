@@ -42,7 +42,9 @@ function completedRecord(record = {}) {
   return status === "completed";
 }
 
-function normalizePlacement(placement = {}, record = {}) {
+function normalizePlacement(placement, record = {}) {
+  // A completed EL score can be saved before a teacher confirms a placement.
+  if (!placement || typeof placement !== "object") return null;
   const microphase = String(
     placement.microphase || placement.candidateMicrophase || placement.id || ""
   ).trim();

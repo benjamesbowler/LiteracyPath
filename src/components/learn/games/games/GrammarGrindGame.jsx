@@ -1,9 +1,12 @@
+import { skateRoute, skateStarPaint, rollOverStar } from './spellSkateStars.js';
+import ActionTools from './ActionTools.jsx';
 import { warmArcadeScene } from '../shared/arcadeSceneWarmup.js';
 import { createSpellSkateRenderMotion } from './spellSkateRenderMotion.js';
 import { createArcadeRenderGate } from '../shared/arcadeFramePolicy.js';
 import { arcadePixelRatio } from '../shared/arcadeRenderBudget.js';
 import { getChildWordAsset } from "../../../../data/childAssets.js";
 import { phonicsTargetHint } from "../../../../utils/phonicsTargetPresentation.js";
+import { phonicsPictureClue } from "../../../../utils/phonicsPicturePrompts.js";
 import { createLearningDwell, LEARNING_PACE } from "../../../../utils/learningPace.js";
 import { arcadeSurfaceTexture } from '../shared/arcadeWorldSurfaces.js';
 import {createSkateAuthoredWorld,createSkateOriginalMaterials,mapSkateSurface,SKATE_MATERIAL_TINTS} from './spellSkateAuthoredWorld.js';
@@ -336,6 +339,8 @@ function startGame(mount, opts) {
     new THREE.MeshBasicMaterial({ map: makeSkyTexture(theme, difficulty), side: THREE.BackSide, depthWrite: false, fog: false })
   );
   root.add(skyDome);
+  const pads=skateRoute(opts.journey);
+  const starPaint=skateStarPaint(THREE,root,theme.world,pads);
   const park = new THREE.Group();
   root.add(park);
   const pickupsRoot = new THREE.Group();
@@ -424,7 +429,11 @@ function startGame(mount, opts) {
 
   const rampZones = [];
   const rampAccents = [];
-  const railZones = [];
+  const railZones = [], railLights = [];
+  const lineNames=['Bowl','Rooftop'];
+  let routeLine=opts.journey?.returnJourney?(opts.journey.index%2):null;
+  const maxSections=Math.max(...ladder.map(row=>row.segments.length));
+  const tread=new THREE.MeshBasicMaterial({color:'#62594e',transparent:true,opacity:.4,depthWrite:false});
   const platformZones = [];
 
   function addRamp(x, z, rot, width, depth, height) {
@@ -447,10 +456,23 @@ function startGame(mount, opts) {
     const group = new THREE.Group();
     group.position.set(x, 1.14, z);
     group.rotation.y = rot;
-    const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, length, 10), shared.rail);
-    rail.rotation.z = Math.PI / 2;
-    rail.castShadow = true;
-    group.add(rail);
+    // A continuous physical rail has one independently lit sleeve per
+    // banked part. It casts no light on the rider or answer flags.
+    const sleeves=[];
+    for(let i=0;i<maxSections;i++) {
+      const mat=shared.rail.clone();mat.userData.sportsMutable=true;
+      const rail=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,1,10),mat);
+      rail.rotation.z=Math.PI/2;rail.castShadow=true;rail.userData.sportsBatchDynamic=true;
+      rail.name='Grapheme sleeve';group.add(rail);sleeves.push(rail);
+    }
+    railLights.push(sleeves);
+    // Twin wheel tracks sweep into both ends, with open ground either side
+    // for riders who roll instead of grinding.
+    for(const end of [-1,1])for(const side of [-1,1]){
+      const points=Array.from({length:9},(_,i)=>new THREE.Vector3(end*(length/2+i*1.15),-1.08,side*.56+end*i*i*.055));
+      const track=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),10,.075,5,false),tread);
+      group.add(track);
+    }
     for (const sx of [-length * 0.38, length * 0.38]) {
       const post = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 1.18, 8), shared.post);
       post.position.set(sx, -0.58, 0);
@@ -557,6 +579,9 @@ function startGame(mount, opts) {
     park.add(group);
   }
 
+  // The bowl is present in every park. Its rim needs a rideable approach
+  // even when the beginner route omits the more difficult jumps.
+  addRamp(-51, -14, Math.PI, 12, 18, 3.6);
   if (difficulty === "easy") {
     // Actual gentle side banks are visible from the opening and stay clear of
     // the teaching corridor and the existing planted furniture islands.
@@ -566,7 +591,6 @@ function startGame(mount, opts) {
     addSkillSign(-31, 28, Math.PI * 0.04, "LISTEN");
     addSkillSign(31, -8, -Math.PI * 0.04, "BUILD");
   } else {
-    addRamp(-51, -14, Math.PI, 12, 18, 3.6);
     addRamp(24, -24, Math.PI * 1.18, 20, 22, 5.2);
     addRamp(-2, 56, Math.PI, 32, 18, 4.1);
     addRamp(44, -46, -Math.PI * 0.38, 16, 18, 3.8);
@@ -641,8 +665,8 @@ function startGame(mount, opts) {
       '<div data-gg="combo" style="font-size:.82rem;color:#ffe17a;font-weight:900">Combo x1</div>' +
     '</div>' +
     '<div data-gg-panel="center" style="position:absolute;top:14px;left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 360px));min-width:330px;text-align:center;background:linear-gradient(135deg,rgba(6,10,28,.96),rgba(20,32,70,.86));border:2px solid rgba(125,242,255,.32);padding:14px 24px 16px;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%);box-shadow:0 14px 38px rgba(0,0,0,.42)">' +
-      '<img data-gg="picture" alt="Word picture. Tap Hear for its name." style="width:56px;height:56px;object-fit:contain;float:left;margin-right:10px">' +
-      '<div data-gg="picture-recovery" role="img" aria-label="Picture unavailable. Use Hear for the word." hidden><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 25h11l15-12v38L23 39H12z" fill="#3454C8"/><path d="M45 23q10 9 0 18m7-25q17 16 0 32" fill="none" stroke="#18263E" stroke-width="4" stroke-linecap="round"/></svg></div>' +
+      '<img data-gg="picture" alt="Word picture" style="width:56px;height:56px;object-fit:contain;float:left;margin-right:10px">' +
+      '<div data-gg="picture-recovery" role="img" aria-label="Picture unavailable." hidden>?</div>' +
       '<div data-gg="prompt" data-child-instruction style="font-size:clamp(1.38rem,2.4vw,1.78rem);font-weight:950;line-height:1.05;text-wrap:balance"></div>' +
       '<div data-gg="sentence" style="margin-top:7px;font-size:clamp(1.1rem,1.8vw,1.42rem);font-weight:900;color:#eaf8ff;letter-spacing:.08em"></div>' +
       '<div data-gg="cue" style="margin-top:5px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#9bf4ff;font-weight:900"></div>' +
@@ -886,6 +910,7 @@ function startGame(mount, opts) {
     lastContact: null
   };
   let assistRoute = [];
+  let practiceView = null;
   const assistRouteRecovery=createSkateRouteRecovery();
   const assistContactRecoveries=[];
   const assistTravelLog=[];
@@ -898,7 +923,16 @@ function startGame(mount, opts) {
   graphicsNotice.textContent='Getting your park ready…';
   graphicsNotice.setAttribute('role','status');overlay.appendChild(graphicsNotice);
   const movementControls = overlay.querySelectorAll('[data-gg-btn]');
-  const setMovementReady = ready => movementControls.forEach(control => { control.disabled = !ready; });
+  let presented = false;
+  // The fallback renderer replaces the canvas, not the keyboard. Keep only
+  // physical keys that are still down when the replacement frame appears.
+  const heldKeys = new Map();
+  let changingRenderer = false;
+  const setMovementReady = ready => {
+    if (!ready) presented = false;
+    overlay.dataset.presented = String(presented);
+    movementControls.forEach(control => { control.disabled = !ready || !presented; });
+  };
   setMovementReady(false);
   function releasePrimaryOwners(){
     if(primaryOwnersReleased)return;
@@ -916,7 +950,16 @@ function startGame(mount, opts) {
     if ([...movementControls].includes(document.activeElement)) {
       mount.closest('.lg-game-player-main')?.focus({ preventScroll: true });
     }
-    graphicsLoading=true;releaseControls();setMovementReady(false);physicsClock.reset();frameTelemetry.reset();
+    changingRenderer = presented;
+    graphicsLoading = true;
+    const active = new Set(heldKeys.values());
+    for (const key of Object.keys(keys)) {
+      if (!active.has(key === "jumpPressed" ? "jump" : key)) keys[key] = false;
+    }
+    movementControls.forEach(button => { button.style.transform = ""; });
+    setMovementReady(false);
+    physicsClock.reset();
+    frameTelemetry.reset();
     detachContextGuard();premiumRender.destroy();presentationHost.switchCanvas(reason);
     renderer.setPixelRatio(arcadePixelRatio(1.5));renderer.setSize(mount.clientWidth||960,mount.clientHeight||560,false);
     canvasPresentation=createSkateCanvasPresentation({world:theme.world,renderer,camera,sceneData:gardenWorld.canvasScene(),ramps:rampZones,platforms:platformZones,rails:railZones,heroScale:skater.scale.y});
@@ -925,7 +968,7 @@ function startGame(mount, opts) {
       if(!running)return false;
       if(ready){await primaryAssetsReady;if(!running)return false;releasePrimaryOwners();}
       physicsClock.reset();lastTime=0;
-      if(ready){graphicsLoading=false;graphicsNotice.hidden=true;setMovementReady(!assetsLoading);}
+      if(ready){graphicsLoading=false;}
       else{
         graphicsNotice.textContent='The skater artwork could not load. ';
         const retry=document.createElement('button');retry.type='button';retry.textContent='Try graphics again';retry.onclick=()=>{canvasPresentation.dispose();canvasPresentation=null;canvasReady=null;switchToCanvas(reason);};graphicsNotice.appendChild(retry);
@@ -941,7 +984,14 @@ function startGame(mount, opts) {
     height: () => mount.clientHeight || 560,
     listenToWindow: false,
     updateStyle: false,
-    onResize: () => { reassessQualityTier(); renderGate.invalidate(); }
+    onResize: () => {
+      reassessQualityTier();
+      if (!assetsLoading && !graphicsLoading) {
+        renderMotion.reset();
+        updateCamera(1);
+      }
+      renderGate.invalidate();
+    }
   });
 
   function clearPickups() {
@@ -962,7 +1012,9 @@ function startGame(mount, opts) {
   }
 
   function safeLearningPosition(index, seedOffset = 0) {
-    return chooseSkateDestination(player.pos,player.yaw,index,seedOffset,lineNodes.map(item=>item.group.position),rampZones,platformZones,parkObstacles);
+    const line=routeLine===0?{x:-51,z:-39}:routeLine===1?{x:48,z:33}:null;
+    const heading=line?Math.atan2(line.x-player.pos.x,line.z-player.pos.z):player.yaw;
+    return chooseSkateDestination(player.pos,heading,index,seedOffset+(line?routeLine+5:0),lineNodes.map(item=>item.group.position),rampZones,platformZones,parkObstacles);
   }
 
   function destinationExclusions(button) {
@@ -984,12 +1036,12 @@ function startGame(mount, opts) {
 
   function choiceButton(label, position, kind) {
     const button=document.createElement("button");
-    button.type="button";button.className="gg-world-choice";button.textContent=label;
+    button.type="button";button.className="gg-world-choice";button.textContent=label; button.hidden=true; button.disabled=true;
     button.dataset.skateChoice=kind;button.dataset.value=label;
     button.setAttribute("aria-label",`Skate to ${label}`);
     button.style.width=`${Math.max(64,Math.min(150,label.length*17+24))}px`;
     button.addEventListener("click",()=>{
-      if(paused||completed||assetsLoading||graphicsLoading)return;
+      if(paused||completed||assetsLoading||graphicsLoading||!presented)return;
       frameTelemetry.markInput();
       const sameIntent=selectedIntent?.levelIndex===levelIndex&&selectedIntent.step===lineStep&&selectedIntent.label===label;
       if(!sameIntent) {
@@ -1003,12 +1055,14 @@ function startGame(mount, opts) {
       const others=destinationExclusions(button);
       assistRouteRecovery.reset();
       assistRoute=planSkateRoute(player.pos,position,rampZones,platformZones,[...parkObstacles,...others]);
+      if (!practiceView && assistRoute.length && levelIndex === startAt && lineStep === 0) {
+        practiceView = { origin: player.pos.clone(), remaining: 0.85 };
+      }
       assistTravelLog.push({start:{x:player.pos.x,z:player.pos.z,yaw:player.yaw,speed:Math.max(0,player.speed)},target:{...position},route:assistRoute.map(point=>({...point})),radius:4.2,maxSpeed:MAX_SPEED[difficulty]});
       if(assistTravelLog.length>60)assistTravelLog.shift();
       mount.dataset.skateTravelLog=JSON.stringify(assistTravelLog);
       saveCurrentSession();
     });
-    button.addEventListener("keydown",event=>{const key={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"push",ArrowDown:"brake"}[event.key];if(key){event.preventDefault();setKey(key,true);}});
     mount.appendChild(button);return button;
   }
 
@@ -1020,7 +1074,7 @@ function startGame(mount, opts) {
     const choiceRowY=Math.min(cueRect.bottom-mountRect.top+38,height-132);
     const cameraForward=new THREE.Vector3();camera.getWorldDirection(cameraForward);
     for(const item of lineNodes) {
-      const visible=choices.includes(item)&&!completed;
+      const visible=presented&&choices.includes(item)&&!completed;
       item.button.hidden=!visible;item.button.disabled=paused||!visible||assetsLoading||graphicsLoading;
       if(!visible)continue;
       const point=item.group.position.clone();point.y+=3.8;
@@ -1028,19 +1082,26 @@ function startGame(mount, opts) {
       point.project(camera);
       const x=(point.x*.5+.5)*width,y=(-point.y*.5+.5)*height;
       const offscreen=short||!inFront||x<45||x>width-45||y<choiceRowY-28||y>height-132;
+      // The arrow follows the ramp relative to the skater, including
+      // destinations behind the camera. All three choices use one rule.
+      const dx=item.group.position.x-player.pos.x, dz=item.group.position.z-player.pos.z;
+      const bearing= Math.atan2(-dx*Math.cos(player.yaw)+dz*Math.sin(player.yaw),
+        dx*Math.sin(player.yaw)+dz*Math.cos(player.yaw));
+      const direction=['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(bearing/(Math.PI/4))+8)%8];
+      item.button.dataset.direction=direction;
       item.button.dataset.offscreen=String(offscreen);
-      fitChoice(item,offscreen);
+      fitChoice(item);
       item.button.style.left=`${offscreen?(choices.indexOf(item)+.5)*width/choices.length:clamp(x,75,width-75)}px`;
       item.button.style.top=`${offscreen?choiceRowY:clamp(y,choiceRowY,height-132)}px`;
       if(short){item.button.style.left=`${width-248+(choices.indexOf(item)+.5)*80}px`;item.button.style.top="112px";}
       item.button.dataset.worldX=item.group.position.x.toFixed(2);item.button.dataset.worldZ=item.group.position.z.toFixed(2);
     }
-    function fitChoice(item,offscreen) {
+    function fitChoice(item) {
       const length=item.label.length;
       const available=short?72:width/choices.length-12;
-      const fitted=Math.min(Math.max(64,length*17+32+(offscreen?24:0)),150,available);
+      const fitted=Math.min(Math.max(64,length*17+32),150,available);
       item.button.style.width=`${fitted}px`;
-      item.button.style.fontSize=`${short?18:Math.max(18,Math.min(28,(fitted-28-(offscreen?22:0))/(length*.65)))}px`;
+      item.button.style.fontSize=`${short?18:Math.max(18,Math.min(28,(fitted-20)/(length*.65)))}px`;
     }
     // Near-collinear destinations must never produce overlapping touch targets.
     const overlap=choices.some((a,i)=>choices.slice(i+1).some(b=>
@@ -1048,7 +1109,7 @@ function startGame(mount, opts) {
       Math.abs(parseFloat(a.button.style.top)-parseFloat(b.button.style.top))<66));
     if(overlap&&!short) choices.forEach((item,index)=>{
       item.button.dataset.offscreen="true";
-      fitChoice(item,true);
+      fitChoice(item);
       item.button.style.left=`${(index+.5)*width/choices.length}px`;
       item.button.style.top=`${choiceRowY}px`;
     });
@@ -1089,7 +1150,7 @@ function startGame(mount, opts) {
         safeLearningPosition(index, lineStep + levelIndex + (opts.journey?.route || 0)),
         lineStep === level.segments.length - 1
           ? `${expected} completes ${level.audioWord}. Word built!`
-          : "Good. Listen for the next part.",
+          : getSound() ? "Good. Listen for the next part." : "Good. Find the next part.",
         expected
       );
     });
@@ -1151,21 +1212,37 @@ function startGame(mount, opts) {
     const url=getChildWordAsset(level.audioWord)?.image||null;
     if(pictureRequested&&url===pictureUrl&&!retry)return;
     pictureRequested=true;
+    el.picture.alt=phonicsPictureClue(level.audioWord) || "Word picture";
     pictureUrl=url;pictureDelivery=url?"pending":"unavailable";
     el.picture.hidden=!url;el.pictureRecovery.hidden=Boolean(url);
     if(url)el.picture.src=url;else el.picture.removeAttribute("src");
   }
   function updateHud() {
     const canHearLevel = getSound() && levelSpeechParts().some(part => hasRecordedSpeech(part));
+    // A part is banked by arriving at its ramp. Steering, tricks and grinding
+    // never light a rail on their own. Both renderers use the same progress.
+    const charge = lineStep / level.segments.length;
+    railLights.forEach((sleeves,index)=>{
+      const zone=railZones[index],count=level.segments.length;
+      if(zone.charge===charge && zone.sections===count)return;
+      zone.charge=charge;zone.sections=count;
+      const length=zone.length/count;
+      sleeves.forEach((rail,i)=>{
+        rail.visible=i<count;rail.scale.y=length;
+        rail.position.x=(i+.5)*length-zone.length/2;
+        rail.material.emissive.set('#ffbf28');
+        rail.material.emissiveIntensity=i<lineStep?1.2:0;
+      });
+    });
     el.hear.style.display = "";
     el.hear.disabled = !canHearLevel;
-    setHudText(el.level, `Word ${levelIndex + 1} of ${ladder.length}`);
+    setHudText(el.level, `${lineNames[routeLine] || 'Word'} ${levelIndex + 1} of ${ladder.length}`);
     setHudText(el.score, `${Math.max(0, Math.round(score))} pts`);
     setHudText(el.combo, `Combo x${combo}`);
     loadWordPicture();
-    const buildPrompt = canHearLevel
+    const buildPrompt = canHearLevel && wordDelivery !== "unavailable"
       ? "Build the word you hear"
-      : pictureDelivery !== "unavailable" ? "Build the picture word" : `Build ${level.audioWord}`;
+      : pictureDelivery !== "unavailable" ? "Build the picture word" : phonicsPictureClue(level.audioWord);
     setHudText(el.prompt, completed ? "Park complete" : lineReady ? `${level.audioWord} complete!` : buildPrompt);
     setHudText(el.sentence, level.segments.map((segment, index) => (index < lineStep ? segment : "_")).join("  "));
     setHudText(el.cue, lineReady ? level.focus : phonicsTargetHint(level.audioWord, wordMistakes));
@@ -1460,7 +1537,9 @@ function startGame(mount, opts) {
     player.grindDirection = Math.cos(travelHeading - along) >= 0 ? 1 : -1;
     player.yaw = along + (player.grindDirection < 0 ? Math.PI : 0);
     player.speed = Math.max(4, Math.abs(player.speed));
-    player.grind = .95;
+    const aligned=Math.abs(Math.cos(travelHeading-along))>.94;
+    const run=rail.length*(player.grindDirection>0?1-hit.t:hit.t);
+    player.grind=aligned?Math.min(8,Math.max(.95,run/player.speed+.12)):.95;
     player.grindRail = rail;
     player.grindT = hit.t;
     player.onGround = false;
@@ -1470,7 +1549,7 @@ function startGame(mount, opts) {
     player.spinAngle = player.spinTarget = 0;
     player.railIntent = 0;
     combo = clamp(combo + 1, 1, 9);
-    awardStyle(24, "Rail +24");
+    awardStyle(24, aligned?"Grind chain +24":"Rail +24");
     sfx(playPopSound);
   }
 
@@ -1516,7 +1595,12 @@ function startGame(mount, opts) {
     if (player.grind > 0 && player.grindRail) {
       const rail = player.grindRail;
       player.grind -= dt;
+      const lastSection=Math.floor(player.grindT*rail.sections);
       player.grindT = clamp(player.grindT + player.grindDirection * (dt * Math.max(0.12, Math.abs(player.speed))) / rail.length, 0, 1);
+      if(Math.floor(player.grindT*rail.sections)!==lastSection) {
+        combo=clamp(combo+1,1,9);comboTimer=6;
+        awardStyle(8,'Grind link +8');
+      }
       const x = rail.ax + (rail.bx - rail.ax) * player.grindT;
       const z = rail.az + (rail.bz - rail.az) * player.grindT;
       // The deck underside meets the 1.30 m rail crown at either actor scale.
@@ -1786,7 +1870,8 @@ function startGame(mount, opts) {
     const width=mount.clientWidth,height=mount.clientHeight;
     const portrait=width<500&&height>width,short=width>=500&&height<=450;
     const heroHeight=(skater.userData.authoredHeight||3.8)*skater.scale.y;
-    const heroPixels=portrait?Math.min(190,height*.32):120;
+    // Leave the tail of the board above Forward even at 320 × 568.
+    const heroPixels=portrait?Math.min(190,height*.265):120;
     const followDistance = portrait||short?Math.max(12.5,heroHeight*height/(2*Math.tan(camera.fov*Math.PI/360)*heroPixels)):11.5;
     const followHeight = 6.8;
     const sideOffset = portrait||short?0:1.7;
@@ -1834,12 +1919,29 @@ function startGame(mount, opts) {
     comboTimer = Math.max(0, comboTimer - dt);
     if (comboTimer <= 0 && combo > 1 && player.grind <= 0) combo = 1;
     updatePlayer(dt);
+    if(phase==='playing' && !selectedIntent && !assistRoute.length && rollOverStar(pads,player)){
+      if(!primaryOwnersReleased)starPaint.update();
+      const count=pads.filter(p=>p.lit).length;
+      if(correctionTimer<=0){
+        message=count===pads.length ? 'Star trail complete!' : 'Park stars '+count+' / '+pads.length;
+        messageTimer=1.4;
+        sfx(playPopSound);
+      }
+    }
     updatePickups(dt, time);
     updateLineNodes(dt, time);
     updateTrails(dt, time);
     updateParticles(dt);
     updateSkater(dt);
-    updateCamera(dt);
+    // For the first guided approach let the child see the ramp and skater
+    // together without a turning camera. Manual steering resumes follow.
+    if (practiceView?.remaining > 0) {
+      practiceView.remaining -= dt;
+      if (!assistRoute.length || !selectedIntent || player.pos.distanceTo(practiceView.origin) >= 2.75) {
+        practiceView.remaining = 0;
+      }
+    }
+    if (!(practiceView?.remaining > 0)) updateCamera(dt);
   }
 
   premiumRender.resize(mount.clientWidth || 960, mount.clientHeight || 560);
@@ -1885,6 +1987,7 @@ function startGame(mount, opts) {
     mount.dataset.motorRecoveries = String(player.motorRecoveries);
     mount.dataset.skateLevel = String(levelIndex);
     mount.dataset.spellingStep = String(lineStep);
+    mount.dataset.skateLine = lineNames[routeLine] || 'Park';
     mount.dataset.languageMistakes = String(mistakes);
     mount.dataset.skateAssist = String(assistRoute.length>0);
       mount.dataset.skaterFrameMs=(rawDelta*1000).toFixed(1);
@@ -1893,6 +1996,19 @@ function startGame(mount, opts) {
     updateWorldChoices();
     const renderedTier = presentationHost.mode==='canvas'?'canvas':assetsLoading?qualityTier:premiumRender.render(dt);
     if(canvasPresentation){const pose=skaterAsset.presentationPose();canvasPresentation.draw({player:renderedPlayer,state:pose.state,phase:pose.phase,dt,groundHeight:sampleSkateSurface(renderedPlayer.pos.x,renderedPlayer.pos.z,rampZones,platformZones).height,choices:lineNodes.map(node=>({x:node.group.position.x,y:node.group.position.y,z:node.group.position.z})),pickups:pickups.filter(item=>!item.collected).map(item=>({x:item.group.position.x,y:item.group.position.y,z:item.group.position.z}))});}
+    if(canvasPresentation)starPaint.canvas(camera,renderer,renderedPlayer);
+    if(!presented && !assetsLoading && !graphicsLoading) {
+      presented=true;
+      graphicsNotice.hidden=true;
+      setMovementReady(true);
+      if (changingRenderer) {
+        changingRenderer = false;
+        for (const action of new Set(heldKeys.values())) {
+          if (!keys[action]) setKey(action, true);
+        }
+      }
+      updateWorldChoices();
+    }
     if (renderedTier !== 'canvas' && renderedTier !== qualityTier) {
       qualityTier = renderedTier;
       gardenWorld?.setQuality(qualityTier);
@@ -1906,7 +2022,7 @@ function startGame(mount, opts) {
   const loop = createFrameLoop(render);
 
   function setKey(key, value) {
-    if (value && (paused || completed || assetsLoading||graphicsLoading)) return;
+    if (value && (!presented || paused || completed || assetsLoading||graphicsLoading)) return;
     frameTelemetry.markInput();
     if(value) {assistRoute = [];selectedIntent=null;if(["left","right","push","brake"].includes(key))motorIntent=true;}
     if (value && !keys[key]) {
@@ -1918,24 +2034,29 @@ function startGame(mount, opts) {
     keys[key] = value;
   }
 
+  const keyboardActions = new Map([
+    ["arrowleft", "left"], ["a", "left"], ["arrowright", "right"], ["d", "right"],
+    ["arrowup", "push"], ["w", "push"], ["arrowdown", "brake"], ["s", "brake"],
+    [" ", "jump"], ["enter", "jump"]
+  ]);
+
   function onKeyDown(event) {
     if (isInteractiveKeyTarget(event.target, event.key)) return;
-    if (["ArrowLeft", "a", "A"].includes(event.key)) setKey("left", true);
-    else if (["ArrowRight", "d", "D"].includes(event.key)) setKey("right", true);
-    else if (["ArrowUp", "w", "W"].includes(event.key)) setKey("push", true);
-    else if (["ArrowDown", "s", "S"].includes(event.key)) setKey("brake", true);
-    else if (event.key === " " || event.key === "Enter") setKey("jump", true);
-    else return;
+    const key = event.key.toLowerCase();
+    const action = keyboardActions.get(key);
+    if (!action || paused || completed || document.hidden || (!presented && !changingRenderer)) return;
     event.preventDefault();
+    if (event.repeat || heldKeys.has(key)) return;
+    heldKeys.set(key, action);
+    if (!changingRenderer) setKey(action, true);
   }
 
   function onKeyUp(event) {
-    if (["ArrowLeft", "a", "A"].includes(event.key)) setKey("left", false);
-    else if (["ArrowRight", "d", "D"].includes(event.key)) setKey("right", false);
-    else if (["ArrowUp", "w", "W"].includes(event.key)) setKey("push", false);
-    else if (["ArrowDown", "s", "S"].includes(event.key)) setKey("brake", false);
-    else if (event.key === " " || event.key === "Enter") setKey("jump", false);
-    else return;
+    const key = event.key.toLowerCase();
+    const action = heldKeys.get(key);
+    if (!action) return;
+    heldKeys.delete(key);
+    if (![...heldKeys.values()].includes(action)) setKey(action, false);
     if (!isInteractiveKeyTarget(event.target)) event.preventDefault();
   }
 
@@ -1964,6 +2085,8 @@ function startGame(mount, opts) {
   }
 
   function releaseControls() {
+    heldKeys.clear();
+    changingRenderer = false;
     Object.keys(keys).forEach(key => { keys[key] = false; });
     overlay.querySelectorAll('[data-gg-btn]').forEach(button => { button.style.transform = ""; });
   }
@@ -1997,7 +2120,9 @@ function startGame(mount, opts) {
       if(['failed','timeout','partial'].includes(warmup.status))switchToCanvas('scene-warmup-unavailable');
     }
     assetsLoading=false;physicsClock.reset();renderMotion.reset();lastTime=performance.now();
-    if (!graphicsLoading) { graphicsNotice.hidden = true; setMovementReady(true); }
+    // Present the actual spawn pose even when the first frame has no physics step.
+    updateSkater(0);
+    updateCamera(1);
     opts.onSessionStart?.();
     saveCurrentSession();
     if(lineReady){
@@ -2063,10 +2188,14 @@ function startGame(mount, opts) {
   });
 
   const api = {
+    actionTools:()=>[{title:'Skating line',options:lineNames.map((label,i)=>({label,selected:routeLine===i,choose:()=>{
+      routeLine=i;
+      if (phase==='playing' && !selectedIntent && !lineStep && !assistRoute.length) rebuildLineChoices();
+    }})),note:'Pick the route to your next flags. Skate along a rail to grind, or roll across the three painted stars.'}],
     debugSnapshot() {
       if(!running)return null;
       return {
-        phase, paused, completed, assetsLoading,graphicsLoading, levelIndex, lineStep, mistakes, score,
+        phase, paused, completed, assetsLoading,graphicsLoading, routeLine, levelIndex, lineStep, mistakes, score,
         character:skaterAsset.snapshot(),qualityTier,
         presentation:{...presentationHost.snapshot(),canvas:canvasPresentation?.snapshot()||null,primaryOwnersReleased,primaryReleaseReceipt:primaryReleaseReceipt?structuredClone(primaryReleaseReceipt):null},
         performance:{...frameTelemetry.snapshot(),requestedRendererFallback:requestedRendererFallback?{...requestedRendererFallback}:null,
@@ -2074,8 +2203,10 @@ function startGame(mount, opts) {
         scenery:structuredClone(gardenWorld.root.userData),materials:authoredMaterials.snapshot(),staticBatch:staticParkBatch?.snapshot()||null,
         camera:{position:camera.position.toArray(),matrix:camera.matrixWorld.toArray(),projection:camera.projectionMatrix.toArray()},
         wordDelivery,wordReceipt:wordReceipt?{...wordReceipt}:null,picture:{source:pictureUrl,delivery:pictureDelivery},supportReasons:[...supportReasons],evidence:structuredClone(evidence),
+        parkStars:pads.map(p=>({...p})),
         position: { x: player.pos.x, z: player.pos.z },
         heading: player.yaw, speed: player.speed, height: player.air,
+        heldActions: [...new Set(heldKeys.values())],
         grounded: player.onGround, stun: player.stun, grind: player.grind,
         motorRecoveries: player.motorRecoveries, landingRecoveries: player.landingRecoveries, lastContact: player.lastContact?structuredClone(player.lastContact):null, activeSeconds: activeSimulationSeconds,
         assistRoute: assistRoute.map(point => ({ ...point })),
@@ -2152,7 +2283,7 @@ function startGame(mount, opts) {
   return api;
 }
 
-export default function GrammarGrindGame({
+export default function GrammarGrindGame({ gameToolsHost,
   difficulty = "easy",
   sessionSeed = 0, journey = null,
   startLevel = 0,
@@ -2195,8 +2326,11 @@ export default function GrammarGrindGame({
   }, [difficulty, sessionSeed]);
 
   return (
+    <>
+    <ActionTools host={gameToolsHost} engine={engineRef} />
     <div
       ref={mountRef}
+      className="spell-skate-park"
       style={{
         position: "relative",
         width: "100%",
@@ -2207,5 +2341,6 @@ export default function GrammarGrindGame({
         touchAction: "none"
       }}
     />
+    </>
   );
 }

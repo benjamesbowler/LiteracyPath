@@ -112,7 +112,14 @@ export function createSentenceGroveCanvasWorld(THREE, { canvas, atlases, getStat
           const coordinates = [0,1,2].map(delta => ({ x: uv.getX(index.getX(offset+delta)), y: uv.getY(index.getX(offset+delta)) * 24 }));
           const tile = Math.floor(Math.min(...coordinates.map(point => point.y)) + 1e-7);
           const source = coordinates.map(point => ({ x: point.x * image.width, y: (1 - (point.y - tile)) * image.height }));
-          drawGroveTexturedTriangle(context,image,source,points);continue;
+          // One projected triangle can cross a texture repeat. Clip and
+          // draw both intervals, otherwise the path gets a green gap.
+          const span=Math.ceil(Math.max(...coordinates.map(point=>point.y))-1e-7)-tile;
+          for(let i=0;i<Math.max(1,span);i++){
+            const texels=i ? source.map(p=>({x:p.x,y:p.y+i*image.height})) : source;
+            drawGroveTexturedTriangle(context,image,texels,points);
+          }
+          continue;
         }
         context.beginPath(); points.forEach((point, slot) => slot ? context.lineTo(point.x, point.y) : context.moveTo(point.x, point.y));
         context.closePath(); context.fill();
@@ -177,6 +184,11 @@ export function createSentenceGroveCanvasWorld(THREE, { canvas, atlases, getStat
         } else {
           const token = object.token, point = project(camera, token.group.position.x, token.group.position.y, token.group.position.z);
           if (!point.visible) continue;
+          const unit=worldPixelScale(camera,token.group.position);
+          context.save();context.beginPath();context.ellipse(point.x,point.y,1.88*unit,.48*unit,0,0,Math.PI*2);
+          context.fillStyle='#1524394a';context.fill();
+          if(token.reachRing?.visible){context.strokeStyle='#ffe787';context.lineWidth=3;context.stroke();}
+          context.restore();
           const drawn = drawCard(camera, kit, 'tree', token.group.position, 6.4, -token.group.rotation.z);
           if (!drawn) {
             const scale = worldPixelScale(camera, token.group.position);
@@ -191,6 +203,16 @@ export function createSentenceGroveCanvasWorld(THREE, { canvas, atlases, getStat
         const radius = worldPixelScale(camera, hazard.mesh.position) * hazard.radius;
         context.fillStyle = theme.hazard || '#C16443'; context.strokeStyle = '#18263E'; context.lineWidth = 2;
         context.beginPath(); context.arc(point.x, point.y, radius, 0, Math.PI * 2); context.fill(); context.stroke();
+      }
+      const centre=project(camera,state.vehicle.position.x,.05,state.vehicle.position.z);
+      if(centre.visible){
+        const unit=worldPixelScale(camera,state.vehicle.position);
+        context.save();context.translate(centre.x,centre.y);context.scale(2.5*unit,1.25*unit);
+        context.fillStyle='#15102124';
+        for(const size of [1,.86,.71,.55]){
+          context.beginPath();context.arc(0,0,size,0,Math.PI*2);context.fill();
+        }
+        context.restore();
       }
       prepareRover(state.vehicle);
       const driverDelivery = bank?.delivery()[driverIds[world]] || 'unavailable';
@@ -210,13 +232,15 @@ export function createSentenceGroveCanvasWorld(THREE, { canvas, atlases, getStat
         if (!point.visible) continue;
         const text = String(token.label); let fontSize = clamp(worldPixelScale(camera, right) * 1.4, 18, 36);
         context.font = `700 ${fontSize}px Fredoka, sans-serif`;
-        let metrics = context.measureText(text), inkHeight = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent;
+        const punctuation = /^[.!?]$/.test(text);
+        const metricsFor = () => context.measureText(punctuation ? '?' : text);
+        let metrics = metricsFor(), inkHeight = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent;
         if (inkHeight > 0 && inkHeight < 18) {
           fontSize *= 18 / inkHeight;
           context.font = `700 ${fontSize}px Fredoka, sans-serif`;
-          metrics = context.measureText(text); inkHeight = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent;
+          metrics = metricsFor(); inkHeight = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent;
         }
-        const boxWidth = metrics.width + 22, boxHeight = inkHeight + 14;
+        const boxHeight = inkHeight + 14, boxWidth = punctuation ? boxHeight : metrics.width + 22;
         reading.push({ id, x: point.x, y: point.y, aspect: boxWidth / boxHeight, pixelsPerUnit: 1,
           worldHeight: boxHeight, glyphFraction: inkHeight / boxHeight, text, fontSize, metrics });
       }

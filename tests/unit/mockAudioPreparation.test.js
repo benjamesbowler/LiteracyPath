@@ -90,3 +90,24 @@ test('gain uses shared stereo headroom and ignores the length of internal silenc
   const padded = Float32Array.from([...samples, ...new Float32Array(1000)]);
   assert.equal(mockSpeechGain(buffer([samples])), mockSpeechGain(buffer([padded])));
 });
+
+test('online assessment playback fetches the clearer recording but keeps the published receipt path', async t => {
+  const original = { fetch: globalThis.fetch, OfflineAudioContext: globalThis.OfflineAudioContext };
+  const fetched = [];
+  t.after(() => Object.assign(globalThis, original));
+  globalThis.OfflineAudioContext = class { async decodeAudioData() { return buffer([new Float32Array([0.15, 0.3])]); } };
+  globalThis.fetch = async path => {
+    fetched.push(path);
+    return new Response(new Uint8Array([1, 2]));
+  };
+  const published = '/audio/production/en-US/isolated_word/fit-1257b065e3.mp3';
+  const audio = prepareMockAudio([{ path: published }]);
+  try {
+    const sources = await audio.ready;
+    assert.deepEqual(fetched, ['/audio/production/en-US/isolated_word/fit-77a429110b.mp3']);
+    assert.deepEqual([...sources.keys()], [published]);
+    assert.ok(sources.get(published).src.endsWith('#' + encodeURIComponent(published)));
+  } finally {
+    audio.dispose();
+  }
+});

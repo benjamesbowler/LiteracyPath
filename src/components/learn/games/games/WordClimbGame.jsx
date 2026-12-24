@@ -1,3 +1,4 @@
+import { climbLights } from './wordClimbLights.js';
 import { createLearningDwell, LEARNING_PACE } from "../../../../utils/learningPace.js";
 import { isInteractiveKeyTarget } from "../../../../utils/interactiveEventTarget.js";
 import { gameRandom } from "../../../../utils/gameReplay.js";
@@ -26,7 +27,9 @@ import "./WordClimbGame.css";
 
 function safeSfx(enabled, effect) { if (enabled) { try { effect(); } catch { /* Playback is optional. */ } } }
 
-export default function WordClimbGame({ difficulty = "easy", startLevel = 0, onScoreUpdate,
+import ActionTools from './ActionTools.jsx';
+import { springSide } from './wordClimbBoughs.js';
+export default function WordClimbGame({ gameToolsHost, difficulty = "easy", startLevel = 0, onScoreUpdate,
   onProgressUpdate, onComplete, onCheckpoint, onEngineReady, onSessionStart, onRequestNextLevel, onRequestReplay, onRequestHistoricalReplay, onExit, sessionSeed = 0, journey = null, isSoundEnabled = true, progressScopeKey = "default" }) {
   const seed=Number.isSafeInteger(sessionSeed)&&sessionSeed>=0?sessionSeed:0;
   const initialChapter=Number.isInteger(journey?.index)&&journey.index>=0&&journey.index<12?journey.index:0;
@@ -66,6 +69,7 @@ export default function WordClimbGame({ difficulty = "easy", startLevel = 0, onS
   const crossingDestination=useRef(null);
   const guideActive=useRef(false);
   const [guided,setGuided]=useState(false);
+  const climbTools = useRef(null);
   const guideClimb=useCallback(active=>{
     if(guideActive.current===active)return;
     guideActive.current=active;
@@ -95,9 +99,13 @@ export default function WordClimbGame({ difficulty = "easy", startLevel = 0, onS
   useLayoutEffect(() => { callbacks.current = { onScoreUpdate, onProgressUpdate, onCheckpoint, onComplete, onSessionStart, onEngineReady, onRequestNextLevel, onRequestReplay, onRequestHistoricalReplay, onExit, isSoundEnabled }; }, [onScoreUpdate, onProgressUpdate, onCheckpoint, onComplete, onSessionStart, onEngineReady, onRequestNextLevel, onRequestReplay, onRequestHistoricalReplay, onExit, isSoundEnabled]);
   const canJump = !world.paused && !world.completed && world.journey.phase==="word" && ["grounded", "landed"].includes(world.state);
   const reachable = reachableClimbPlatforms(world);
-  const nextWords = world.platforms.filter(p => p.row === world.step + 1 && p.kind === "word");
+  const nextWords = world.platforms.filter(p => p.row === world.step + 1 && p.kind === "word").sort((a, b) => a.x - b.x);
   const route = isPacedClimb(world.journey) ? pacedClimbSection(world.journey,world.step) : null;
   const crossing = world.journey.crossing;
+  const canLight=route && world.journey.phase==='climb' && !world.completed;
+  const trail=canLight ? climbLights(world) : null;
+  const previousWord = practice.evidence.acceptedResponses.at(-1)?.selected;
+  const preview = <div className="wc-ledge-preview">{nextWords.map(p => <strong key={p.id}>{p.word}</strong>)}</div>;
   const projectY = y => 100 - (y - paintedWorld.camera-viewport.cameraOffset) / viewport.viewHeight * 100;
   const pacedProfiles=isPacedClimb(world.journey)?pacedClimbSurfaces(world.journey,paintedWorld.camera+viewport.cameraOffset,paintedWorld.camera+viewport.cameraOffset+viewport.viewHeight,viewport.viewHeight/24):null;
   const routeProfile=Array.from({length:25},(_,i)=>{const y=paintedWorld.camera+viewport.cameraOffset+i*viewport.viewHeight/24;return{center:climbRouteCenter(world.journey,y,world.journey.branchStartX),radius:climbRouteRadius(world.journey,y),screen:viewport.viewHeight-i*viewport.viewHeight/24};});
@@ -134,9 +142,12 @@ export default function WordClimbGame({ difficulty = "easy", startLevel = 0, onS
       addWordClimbMotorEvent(practice,"jumps");
       safeSfx(callbacks.current.isSoundEnabled, playTapSound);
       announce("Up we go!");
+      // Save the launch independently of the later language response. A
+      // short flight may finish before the next periodic checkpoint.
+      persist();
       setFrame(n => n + 1);
     }
-  }, [world,announce,practice,renderMetrics]);
+  }, [world,announce,practice,renderMetrics,persist]);
 
   useEffect(() => {
     const pause = () => { externalPause.current=true;simulation.current?.reset();completionDwell.current?.pause();pauseWordClimbWorld(world,true);presentation.reset();inputLatch.clear();input.current={left:false,right:false,up:false};crossingDestination.current=null;guideClimb(false);cue.stop();setFrame(n=>n+1); };
@@ -218,7 +229,8 @@ export default function WordClimbGame({ difficulty = "easy", startLevel = 0, onS
             completionDwell.current.waitFor(readback);
           }
         } else if (event.type === "wrong") {
-          const onset = onsetGrapheme(event.platform.word) || event.platform.word[0];
+          const start = onsetGrapheme(event.platform.word) || event.platform.word[0];
+          const onset = start === 'c' ? 'k' : start;
           announce(`${event.platform.word} starts with /${onset}/. Try a /${session.target}/ word.`);
           safeSfx(audio, playSoftBuzz);
           if (audio) void cue.playFeedback(event.platform.word);
@@ -226,11 +238,15 @@ export default function WordClimbGame({ difficulty = "easy", startLevel = 0, onS
           guideClimb(false);
           announce(event.reason==="branch"?"Climb around the branch. Your last hold is safe.":"The safety vine caught you. Try that move again.");
         } else if(event.type==="bough"){
-          announce(event.phase==="out"?"Choose a bough. Cross left or right.":"Cross back to the canopy.");
+          announce(event.phase==="out"?"At the hollow, cross left or right.":"Compare the first sounds. Cross back when ready.");
         } else if(event.type==="crossed"){
           announce(event.phase==="out"?"Across the bough. Climb this tree.":"Back in the canopy. Climb to the word ledges.");
         } else if(event.type==="station"){
           guideClimb(false);
+          // Stop both the automatic ascent and any held steering. Choosing a
+          // word needs a fresh tap or key press after the ledges appear.
+          inputLatch.clear();
+          input.current = { left:false, right:false, up:false };
           announce(`Choose a word that starts with /${session.target}/. Tap it, or aim with ← → and press ↑.`);
         } else if(event.type==="light"){
           safeSfx(audio,playTapSound);
@@ -360,6 +376,10 @@ export default function WordClimbGame({ difficulty = "easy", startLevel = 0, onS
     inputLatch.clear();input.current={left:false,right:false,up:false};renderMetrics.input(performance.now());
     worldElement.current?.closest(".word-climb")?.focus({preventScroll:true});
   },[world,renderMetrics,inputLatch]);
+  useLayoutEffect(()=>{
+    climbTools.current={actionTools:()=>[{title:'Canopy crossing',note:'Both boughs lead to the same words. Rest on the perch as long as you like.',
+      options:[{label:'Auto climb',selected:guideActive.current,choose:()=>guideClimb(!guideActive.current)}]}]};
+  },[guideClimb]);
   function controlButton(direction) {
     const press = () => {
       if (world.paused || world.completed) return;
@@ -404,19 +424,44 @@ export default function WordClimbGame({ difficulty = "easy", startLevel = 0, onS
     data-motion-state={world.state} data-motor-falls={world.motorFalls} data-reading-errors={world.wrong} data-standing-ledge={world.standingId || ""} data-frame={frame}
     data-layout-revision={world.journey.layoutRevision || "retained"} data-crossing={world.journey.crossing?.phase || ""} data-climb-stage={stageIndex} data-journey-phase={world.journey.phase} data-route-center={climbRouteCenter(world.journey,world.y,world.journey.branchStartX).toFixed(2)} data-world-x={world.x.toFixed(2)} data-lights={world.journey.collected.length}>
     <header className="wc-mission-card" inert={finished || saveHeld || undefined}>
-      <h2><span className="wc-stage-label">{stageIndex%3+1} · {CLIMB_STAGE_NAMES[stageIndex%3]}</span>Find <strong data-wc="target">/{session.target}/</strong> words</h2>
+      <h2><span className="wc-stage-label">{canJump ? "Choose a ledge" : `${stageIndex%3+1} · ${CLIMB_STAGE_NAMES[stageIndex%3]}`}</span>Find <strong data-wc="target">/{session.target}/</strong> words</h2>
       <span className="wc-height">{world.step}/{world.summit} <span>words</span></span>
       <button className="wc-replay" data-wc="replay" type="button" disabled={!isSoundEnabled}
         aria-label={isSoundEnabled ? `Hear the ${session.target} sound again` : `Target is ${session.target}; sound is off`}
         onClick={() => { if (!world.paused) { const voice = cue.play(session.target); completionDwell.current?.waitFor(voice); } }}>♪</button>
     </header>
     <div ref={worldElement} className="wc-world" data-wc="world" data-view-height={viewport.viewHeight} inert={finished || saveHeld || undefined}>
+      <ActionTools host={gameToolsHost} engine={climbTools}/>
       <WordClimbScene world={paintedWorld} difficulty={difficulty} renderMetrics={renderMetrics} />
+      {trail && <div className="wc-light-path" data-family={difficulty} aria-hidden="true">
+        {trail.beacons.map(({light,taken,x,y,side})=>{
+          const top=projectY(light.y);
+          if (top < -5 || top>122) return null;
+          return <div key={light.id}>
+            {!taken && light.y>paintedWorld.y+18 && <svg viewBox="0 0 50 60" className="wc-lantern" style={{left:light.x/10+'%',top:top+'%'}}>
+              <path d="M17 15C14 -2 36 -2 33 15" fill="none" stroke="#542f21" strokeWidth="4"/>
+              <path d="M7 18Q2 35 13 48H37Q48 35 43 18Z" fill="#ffb432" stroke="#542f21" strokeWidth="3"/>
+              <path d="M20 19Q14 31 21 46H29Q36 31 30 19" fill="#fff6b4"/>
+              <path d="M5 17L16 10H34L45 17V20H5ZM12 47H38L40 52H10Z" fill="currentColor" stroke="#542f21" strokeWidth="3" strokeLinejoin="round"/>
+              <circle cx="25" cy="33" r="6" fill="#fff"/>
+            </svg>}
+            {taken && y>paintedWorld.y+36 && <svg className="wc-lit-route" viewBox="0 0 44 38" style={{left:x/10+'%',top:projectY(y)+'%',transform:'translate(-50%,-50%) scaleX('+side+')'}}>
+              <path d="M5 32L19 18V5M8 15L19 5L30 15" fill="none" stroke="#67361a" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M5 32L19 18V5M8 15L19 5L30 15" fill="none" stroke="#fff5af" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>}
+          </div>;
+        })}
+      </div>}
       {world.journey.phase === "climb" && <div className="wc-next-words" aria-label={crossing ? "Choose a physical bough" : "Words on the next ledges"}>
         {crossing ? <>
-          <span>{route.place} · {crossing.phase==="out"?"Pick a bough":"Cross back"}</span>
-          <div className="wc-cross-controls">{crossing.phase==="out"?<><button type="button" onClick={()=>crossTo(-1)} aria-label="Cross left bough">← Left bough</button><button type="button" onClick={()=>crossTo(1)} aria-label="Cross right bough">Right bough →</button></>:<button type="button" onClick={()=>crossTo(crossing.side)}>Cross to the canopy</button>}</div>
-        </>:<><span>Next word ledges ↑</span><div>{nextWords.map(p => <strong key={p.id}>{p.word}</strong>)}</div>
+          <span>{crossing.phase === 'out' ? `${route.place} · Go around the hollow`
+            : previousWord ? `Which starts like ${previousWord}?` : `Compare the first sounds. Find /${session.target}/.`}</span>
+          {crossing.phase === 'back' && preview}
+          <div className="wc-cross-controls">{crossing.phase==="out"?<><button type="button" onClick={()=>crossTo(-1)} aria-label="Cross left bough">← {springSide(world.step,world.journey.stageIndex)===-1?'Springy':'Steps'}</button><button type="button" onClick={()=>crossTo(1)} aria-label="Cross right bough">{springSide(world.step,world.journey.stageIndex)===1?'Springy':'Steps'} →</button></>:<button type="button" onClick={()=>crossTo(crossing.side)}>Cross to the canopy</button>}</div>
+        </>:<><span>Words on the next ledges</span>{preview}
+          {trail && <div className="wc-light-string" role="img" aria-label={trail.lamps.filter(Boolean).length+" of 3 lanterns lit"}>
+            {trail.lamps.map((lit,i)=><i key={i} data-lit={lit}/>)}
+          </div>}
           {route&&<progress className="wc-route-progress" aria-label="Climb to the next word ledges" max={route.top-route.start} value={Math.max(0,world.y-route.start)}/>}
         </>}
       </div>}

@@ -75,23 +75,23 @@ export const GUIDED_READING_BRIDGE_BOOKS = Object.freeze([
     bridgeGenre: "everyday-fiction",
     visualTreatment: "willow-street-illustrated",
     cast: ["WILLOW-MAYA", "WILLOW-SAMIR"],
-    repeatedLanguage: "lunchbox",
+    repeatedLanguage: "cup",
     coverBrief: "Illustrated Willow Street school lunch table, Maya holding a yellow lunchbox and Samir holding a green one, both noticing the swapped blue cup and green apple; warm midday light, clear puzzled expressions, no written text.",
     storyBibleReview: fictionReview(
       "Maya and Samir keep their own lunchboxes and work out which things inside need to go back.",
       "They return the cup and apple, but the spoon stays beside Samir's napkin.",
-      "Maya spots the missed spoon, Samir returns it, and the two eat from their own lunchboxes with the right contents.",
+      "Maya spots the spoon, Samir returns it, and the two check their lunches once more before eating.",
       ["WILLOW-MAYA", "WILLOW-SAMIR"]
     ),
     rows: [
-      ["Maya opens her lunchbox and finds Samir's blue cup.", "At the school oak table, Maya opens her yellow lunchbox with Samir's blue lidded cup inside; Samir's open green box contains Maya's green apple. The silver spoon lies beside Samir's folded orange napkin between them. Each box stays with its owner."],
-      ["Maya has her yellow box. Samir has his green box.", "Maya and Samir hold their open lunchboxes on the table. Samir's blue cup is inside Maya's yellow box, and her green apple is inside his green box. A spoon and orange napkin lie between them."],
-      ["Samir spots Maya’s green apple inside his own lunchbox.", "Samir points to Maya's green apple inside his open green lunchbox. Maya's yellow lunchbox still contains his blue cup. A spoon and orange napkin remain on the table between them."],
-      ["They trade the cup and apple. The spoon stays behind.", "Maya hands the blue cup to Samir while he hands her the green apple. Their open empty yellow and green lunchboxes stay in front of their respective owners. The silver spoon remains on the table beside Samir's folded orange napkin; no duplicate contents."],
-      ["Maya sees the spoon beside Samir's folded napkin.", "Maya notices the silver spoon resting beside Samir's folded orange napkin; Samir pauses with his blue cup, and the yellow and green lunchboxes remain by their owners with the contents corrected."],
-      ["Samir returns the spoon and thanks Maya.", "Samir offers the silver spoon across the lunch table to Maya with a relieved smile; Maya reaches to accept it, while the blue cup and green apple confirm the corrected lunches."],
-      ["Now each lunchbox holds the right things.", "Neat overhead view into both open lunchboxes: Maya's green apple and silver spoon together, Samir's blue cup and orange napkin together; the children compare them happily without any printed labels."],
-      ["Maya and Samir eat lunch together at last.", "Wide illustrated finish at the bright school lunch table: Maya and Samir eat from their own lunchboxes, relaxed and chatting, with the resolved cup, apple, spoon, and napkin all consistent." ]
+      ["“Samir, why is your blue cup in my lunch?”", "At the school oak table, Maya opens her yellow lunchbox with Samir's blue lidded cup inside; Samir's open green box contains Maya's green apple. The silver spoon lies beside Samir's folded orange napkin between them. Each box stays with its owner."],
+      ["Maya checks her yellow box. Samir checks his green one.", "Maya and Samir hold their open lunchboxes on the table. Samir's blue cup is inside Maya's yellow box, and her green apple is inside his green box. A spoon and orange napkin lie between them."],
+      ["“And here’s your green apple, Maya!”", "Samir points to Maya's green apple inside his open green lunchbox. Maya's yellow lunchbox still contains his blue cup. A spoon and orange napkin remain on the table between them."],
+      ["Maya passes the cup. Samir passes the apple.", "Maya hands the blue cup to Samir while he hands her the green apple. Their open empty yellow and green lunchboxes stay in front of their respective owners. The silver spoon remains on the table beside Samir's folded orange napkin; no duplicate contents."],
+      ["“Wait,” says Maya. “Whose spoon is that?”", "Maya notices the silver spoon resting beside Samir's folded orange napkin; Samir pauses with his blue cup, and the yellow and green lunchboxes remain by their owners with the contents corrected."],
+      ["“Yours!” Samir hands it back to Maya.", "Samir offers the silver spoon across the lunch table to Maya with a relieved smile; Maya reaches to accept it, while the blue cup and green apple confirm the corrected lunches."],
+      ["“Apple, spoon,” says Maya. “Cup,” says Samir.", "At the school table Maya and Samir tip their open boxes toward each other. Maya has the apple and spoon in her yellow box. Samir’s blue cup and orange napkin are together in the green box."],
+      ["“Now can we eat?” asks Samir.", "Maya and Samir smile at each other across their open lunchboxes. Samir has his blue cup and Maya has her apple and spoon. They are ready for lunch." ]
     ]
   }),
   makeBook({
@@ -221,7 +221,7 @@ export const GUIDED_READING_BRIDGE_BOOKS = Object.freeze([
       ["Leo lifts the loose stone with both hands.", "Leo uses both hands to lift the small manageable stone from the path while Maya holds a garden bucket nearby; posture is safe, and the gate remains fully closed."],
       ["Maya sweeps the gritty path beneath the gate.", "Maya uses a child-size brush to sweep loose grit from the gate's swing path into a small pan; Leo places the stone beside the garden border, not on the path."],
       ["The gate swings open without catching now.", "Maya opens the green gate smoothly from the handle while Leo watches the clear lower rail; the swept path and relocated stone make the repair visually understandable."],
-      ["They carry the watering can into the garden.", "Resolved morning garden scene: Maya and Leo walk through the fully open gate together carrying one blue watering can between them; flowers, path, and gate details remain consistent." ]
+      ["Together they carry the watering can through the gate.", "Resolved morning garden scene: Maya and Leo walk through the fully open gate together carrying one blue watering can between them; flowers, path, and gate details remain consistent." ]
     ]
   }),
   makeBook({
@@ -236,18 +236,18 @@ export const GUIDED_READING_BRIDGE_BOOKS = Object.freeze([
     storyBibleReview: fictionReview(
       "Maya worries the chapatis will not fit her lunch tin, and Nani shows a familiar folding solution.",
       "Stacking the chapatis flat leaves no room for the lentils and cucumber.",
-      "Nani folds each chapati, Maya packs the side dishes, and they share the completed lunch.",
+      "Nani shows Maya how to fold a chapati. Maya copies her and discovers space in the tin for one more slice.",
       ["WILLOW-MAYA", "WILLOW-NANI"]
     ),
     rows: [
       ["Nani makes warm chapatis for Maya's family lunch.", "Illustrated family kitchen: Nani, wearing a plain plum long-sleeved top and cream apron, cooks one round chapati on a flat tawa at the adult stove while Maya watches from the table; safe distance is clear."],
-      ["Maya stacks them inside the round steel tin.", "At the kitchen table away from heat, Maya places a stack of cooked chapatis into the lower round steel tiffin; Nani sets a covered bowl nearby and steam is gentle."],
+      ["Maya stacks the chapatis inside the round steel tin.", "At the kitchen table away from heat, Maya places a stack of cooked chapatis into the lower round steel tiffin; Nani sets a covered bowl nearby and steam is gentle."],
       ["The flat chapatis leave no room for lentils.", "Overhead view of the open tiffin: flat chapatis fill the lower tier while a small sealed lentil container cannot fit; Maya compares the spaces with a puzzled expression."],
       ["Nani folds one chapati into a neat triangle.", "Close view of Nani's hands folding a cooled round chapati once and then again into a triangle on a clean plate; Maya watches closely, with the hot stove distant."],
       ["Nani folds another, and Maya copies carefully.", "Maya folds a second cooled chapati into the same triangle beside Nani's completed one; their hands and the two shapes are clearly distinct and the table remains tidy."],
       ["The folded chapatis fit beside the lentil pot.", "Overhead tiffin view: folded chapati triangles sit neatly beside the sealed small lentil pot, leaving an exact open space; Maya points to the successful arrangement."],
       ["Maya adds cool cucumber slices to the top.", "Maya places pre-cut cucumber slices into the upper tiffin tier using clean tongs; Nani closes the lower tier, and no child handles knives or the hot pan."],
-      ["Maya opens the tin. Lunch for everyone fits inside!", "Warm family lunch scene at the Willow Street kitchen table: Maya, Nani, and family members share chapatis, lentils, and cucumber from the open tiffin, with joyful natural interaction and no ceremonial tokenism." ]
+      ["Maya lifts the lid. “Room for one more cucumber slice!”", "Maya lifts the lid over the packed round tin. Nani smiles beside her. Cucumber slices rest on folded chapatis, with the lentil pot tucked into the space beside them." ]
     ]
   }),
   makeBook({

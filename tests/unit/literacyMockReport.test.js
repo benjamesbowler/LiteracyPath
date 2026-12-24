@@ -3,6 +3,7 @@ import test from "node:test";
 import { buildLiteracyMockReport, LITERACY_MOCK_REPORT_SKILLS, literacyMockAnswerText, literacyMockResponseText, literacyMockControlError, literacyMockReportConditions } from "../../src/utils/literacyMockReport.js";
 import { REPORTING_BIBLE_POLICY } from "../../src/policy/reportingBible.js";
 import { loadLiteracyMockBank } from "../../src/data/literacyMockBank.js";
+import { loadLiteracyMockRuntimeBank } from "../../src/data/literacyMockRuntimeBank.js";
 import { canonicalLiteracyIdentity } from "../../src/utils/literacyEvidence.js";
 
 const now = "2026-10-06T04:00:00.000Z";
@@ -187,6 +188,60 @@ test("teaching suggestions separate levels and decode canonical answer IDs for e
   assert.equal(literacyMockResponseText(["c0", "c1"], { ...snapshot, format: "match", matchTargets: [{ label: "kitten" }, { label: "cap" }] }), "kitten → cat; cap → hat");
   assert.equal(literacyMockResponseText("ship", { format: "build_word" }), "ship");
   assert.equal(literacyMockResponseText(null, snapshot), "Not recorded");
+});
+
+test("V18 word selections identify the exact occurrence in passage order", async () => {
+  const bank = await loadLiteracyMockRuntimeBank({ contentVersion: 'literacy-mock-v18', mixed: true });
+  const item = bank.find(q => q.id === 'literacy.punctuation.sentence-fix-hard-2.v11');
+  const snapshot = { ...item.itemSnapshot, choices: [...item.choices].reverse() };
+  assert.equal(literacyMockResponseText('w1', snapshot), 'the (word 2)');
+  assert.equal(literacyMockResponseText(item.answer, snapshot), 'the (word 9)');
+  for (const q of bank.filter(q => q.adaptiveMixedEligible && q.format === 'select_text')) {
+    const responses = q.choices.map(choice => literacyMockResponseText(choice.id, q.itemSnapshot));
+    assert.equal(new Set(responses).size, q.choices.length, q.id);
+  }
+});
+
+test("V18 reviews separate different operations and answer formats at the same demand", async () => {
+  const contentVersion = 'literacy-mock-v18';
+  const bank = await loadLiteracyMockRuntimeBank({ contentVersion, mixed: true });
+  const half = Math.ceil(REPORTING_BIBLE_POLICY.evidenceSufficiency.judgementMinimumScoredItems / 2);
+  // Each pair shares the same skill, construct, band, level and access.
+  // The first differs only in operation, the second only in response format.
+  const pairs = [
+    ['mock.v4.context.bank.l1.v11', 'mock.v4.context.spring.l1.v11'],
+    ['literacy.punctuation.sentence-fix-easy-1.v11', 'literacy.punctuation.sentence-fix-easy-9.v11'],
+    ['mock.v4.comprehension.main_idea.mostly_about_info.l2.roots.v11', 'mock.v8.comprehension.reading.main_idea.lunchbox.b4.v11'],
+  ];
+  for (const pair of pairs) {
+    const pools = pair.map(id => {
+      const seed = bank.find(q => q.id === id);
+      const pool = bank.filter(q => q.adaptiveMixedEligible && q.skillId === seed.skillId && q.level === seed.level
+        && q.constructClaim === seed.constructClaim && q.adaptiveAreaBand === seed.adaptiveAreaBand
+        && q.adaptiveDemand.operation === seed.adaptiveDemand.operation && q.format === seed.format);
+      assert.ok(pool.length >= half, id);
+      return pool;
+    });
+    const runs = Array.from({ length: half }, (_, i) => ({
+      assignmentId: 'run-' + i, contentVersion, windowMode: 'untimed',
+      responses: pools.map(pool => {
+        const q = pool[i];
+        const selected = q.format === 'multi_select'
+          ? q.choices.filter(c => !q.answer.includes(c.id)).map(c => c.id)
+          : q.choices.find(c => c.id !== q.answer).id;
+        return response(q.id, { itemSnapshot: q.itemSnapshot, skillId: q.skillId, domainId: q.domainId, level: q.level, selected });
+      }),
+    }));
+    const run = runs.pop();
+    const report = buildLiteracyMockReport({ session: { id: run.assignmentId, content_version: contentVersion },
+      members: [{ student_id: 'a', run, priorRuns: runs }] }, { now, students });
+    const pupil = report.pupils[0];
+    assert.equal(pupil.totals.independent, 2);
+    assert.deepEqual(pupil.longitudinal.patterns.map(pattern => pattern.responses.length), [half, half], pair.join(', '));
+    assert.ok(pupil.longitudinal.patterns.every(pattern => !pattern.teachingReviewEligible));
+    assert.equal(report.reviewCandidates.length, 2);
+    assert.equal(report.groups.length, 0);
+  }
 });
 
 test("a skipped or unavailable-media item does not claim literacy skill coverage", () => {

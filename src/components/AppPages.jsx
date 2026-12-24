@@ -1,4 +1,5 @@
 /* eslint-disable no-unused-vars, react-hooks/set-state-in-effect -- LEGACY-LINT: pre-strict-rules file; new code must not add violations. */
+import { teachingExample, groupSkillId } from "../utils/groupTeaching.js";
 import { SpeakerHigh } from "@phosphor-icons/react";
 import { withRepairedImageVersion } from "../utils/repairedImageVersion.js";
 import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -1554,9 +1555,9 @@ function ClassReportSkillsTable({ model, skillFilter = "", onClearSkillFilter })
   );
 }
 
-function ClassTeachingSummary({ model }) {
+function ClassTeachingSummary({ model, onPlanGroup }) {
   const priorities = (model?.focusRows || []).slice(0, 3);
-  const groups = (model?.groups || []).slice(0, 3);
+  const groups = model?.groups || [];
   const strengths = (model?.masteryRows || []).slice(0, 3);
   return (
     <section className="report-quick-summary" aria-label="Class teaching summary">
@@ -1580,6 +1581,9 @@ function ClassTeachingSummary({ model }) {
         <ul>{groups.map((group, index) => <li key={`${group.focus}-${index}`}>
           <strong>{group.focus}</strong><span>{group.students?.join(", ")}</span>
           <p>{group.suggestedActivity}</p>
+          {onPlanGroup && <button type="button" className="lp-button lp-button-secondary"
+            aria-label={`Plan this group for ${group.focus} · ${group.groupName}`}
+            onClick={() => onPlanGroup(group)}>Plan this group</button>}
         </li>)}</ul>
       </article>}
       <p className="report-summary-note">Suggestions are for teacher review. Missing results mean we need to check, not that a child needs support.</p>
@@ -1588,6 +1592,7 @@ function ClassTeachingSummary({ model }) {
 }
 
 export function TeacherReportsPage({
+  onPlanGroup,
   allAssessmentHistory = [],
   allAnswerHistory = [],
   answerHistoryReadState = {
@@ -1847,7 +1852,8 @@ export function TeacherReportsPage({
         )}
         {reportSourcesReady && (
           <>
-            <ClassTeachingSummary model={classReportingModel} />
+            <ClassTeachingSummary model={classReportingModel} onPlanGroup={selectedClassId && onPlanGroup
+              ? group => onPlanGroup(group, selectedClassId, selectedDatePeriod.label) : undefined} />
             <details className="teacher-report-detail" open={Boolean(activeSkillFilter) || undefined}>
               <summary>All skills and learning statuses</summary>
               <p className="teacher-class-report-reconcile">
@@ -1951,6 +1957,7 @@ export function CheckpointDecisionPage({
   const primaryPassedLabel = completedLevelOne || completedLevelTwo || pathStatus.finalStepComplete
     ? `Move to next skill${checkpoint.nextSkillLabel ? `: ${checkpoint.nextSkillLabel}` : ""}`
     : pathStatus.nextActionLabel;
+  const practise = !checkpoint.passed && teachingExample(groupSkillId(checkpoint.skillId));
   const retryLabel = checkpoint.assessmentMode === "retention" ? TEACHER_COPY.skillsAssessment.retryRetention : checkpoint.accuracyPassed
     ? `Continue ${pathStatus.label}`
     : `Retry ${pathStatus.label}`;
@@ -1962,6 +1969,8 @@ export function CheckpointDecisionPage({
         <h2>You completed {completedText}.</h2>
         <div className="level-mastery-callout checkpoint-path-callout">
           <strong>{pathStatus.label}</strong>
+          {Number.isInteger(checkpoint.passScore) && checkpoint.passScore > 0 && checkpoint.passScore <= checkpoint.total &&
+            <p>{checkpoint.assessmentMode === "retention" ? TEACHER_COPY.skillsAssessment.retentionTitle : "This phase"} needs at least {checkpoint.passScore} of {checkpoint.total} correct without help.</p>}
           <p>
             {checkpoint.assessmentMode === "retention"
               ? checkpoint.passed ? TEACHER_COPY.skillsAssessment.retentionPassed : TEACHER_COPY.skillsAssessment.retentionNeedsPractice
@@ -1987,7 +1996,7 @@ export function CheckpointDecisionPage({
                 ? "The next skill is unlocked. Level 2 is available as an optional harder challenge."
                 : levelOneMastered && initialLevel === 2
                   ? "Level 2 is using harder words after Level 1 mastery."
-                  : "Pass both Level 1 phases at 70% to unlock the next skill."}
+                  : "Pass both Level 1 phases to unlock the next skill."}
             </p>
           </div>
         )}
@@ -2024,6 +2033,13 @@ export function CheckpointDecisionPage({
           </div>
         )}
 
+        {practise && (
+          <div className="level-mastery-callout">
+            <strong>Try this together before the next check</strong>
+            <p>{practise.activity}</p>
+            <p>This is practice. Your next check is separate.</p>
+          </div>
+        )}
         <div className="checkpoint-detail-grid">
           <section>
             <h3>Correct this time</h3>

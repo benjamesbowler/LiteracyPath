@@ -1,3 +1,4 @@
+import { localDateKey } from "../utils/localDateKey.js";
 import { localProgressStorageKey } from "../utils/progressKeys.js";
 
 const EMPTY_TRANSFER_PROGRESS = Object.freeze({
@@ -37,7 +38,7 @@ export function beginTransferMission(progress, mission, at = new Date().toISOStr
     && current.active?.contentVersion === mission.contentVersion
   ) return current;
   const alreadyOffered = current.offers.some(offer =>
-    offer.missionId === mission.id && String(offer.offeredAt || "").slice(0, 10) === at.slice(0, 10)
+    offer.missionId === mission.id && localDateKey(offer.offeredAt) === localDateKey(at)
   );
   return {
     ...current,
@@ -51,13 +52,14 @@ export function beginTransferMission(progress, mission, at = new Date().toISOStr
       context: mission.context,
       rehearsed: false,
       itemResults: [],
+      pending: null,
       startedAt: at,
       updatedAt: at
     }
   };
 }
 
-export function saveTransferMissionStep(progress, mission, { rehearsed, itemResults }, at = new Date().toISOString()) {
+export function saveTransferMissionStep(progress, mission, { rehearsed, itemResults, pending = null }, at = new Date().toISOString()) {
   const started = beginTransferMission(progress, mission, at);
   return {
     ...started,
@@ -65,6 +67,7 @@ export function saveTransferMissionStep(progress, mission, { rehearsed, itemResu
       ...started.active,
       rehearsed: Boolean(rehearsed),
       itemResults: Array.isArray(itemResults) ? itemResults : [],
+      pending,
       updatedAt: at
     }
   };

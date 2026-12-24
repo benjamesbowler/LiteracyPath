@@ -198,8 +198,8 @@ export const assessmentRebuildStatusBySkillId = {
    "G9_required_audio": "pass",
    "G10_visual_policy": "pass"
   },
-  "generatedAt": "2026-10-28T04:07:20.072Z",
-  "commit": "279ace183"
+  "generatedAt": "2026-12-12T07:34:46.779Z",
+  "commit": "011a232d2"
  },
  "hfw_1_25": {
   "skillId": "hfw_1_25",

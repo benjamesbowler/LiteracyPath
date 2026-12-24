@@ -61,6 +61,33 @@ test("report projections resolve a known book's current level and retain saved l
   assert.deepEqual(summary.byLevel, [{ level: "C", count: 1 }, { level: "pending", count: 1 }]);
 });
 
+test("partial page records retain page numbers and note dates across reader and teacher reports", () => {
+  const earlier = "2026-10-24T09:00:00.000Z";
+  const record = {
+    totalPages: 6,
+    pages: {
+      5: { note: "Final observation", noteAt: stamp },
+      1: { note: "Early observation", noteUpdatedAt: earlier, updatedAt: stamp },
+      3: { note: "  ", wordMarks: { 0: "correct" }, wordTexts: ["dog"] }
+    }
+  };
+  const records = { [knownId]: record };
+  const before = JSON.stringify(records);
+  const summary = readingModule.summarizeGuidedReadingRecord(record);
+  assert.deepEqual(summary.pageNotes, [
+    { page: 2, note: "Early observation", date: earlier },
+    { page: 6, note: "Final observation", date: stamp }
+  ]);
+  assert.equal(summary.correct, 1);
+  const model = buildGuidedReadingReportModel({ guidedReadingRecords: records });
+  assert.deepEqual(model.books[0].notes, summary.pageNotes.map(item => ({ ...item, label: `Page ${item.page}` })));
+  assert.deepEqual(buildGuidedReadingReportRows(records, readingModule)[0].notes, [
+    { label: "Page 2", note: "Early observation" },
+    { label: "Page 6", note: "Final observation" }
+  ]);
+  assert.equal(JSON.stringify(records), before);
+});
+
 test("prepared report rows cannot promote arbitrary saved letters to current App levels", () => {
   const model = buildGuidedReadingReportModel({
     guidedReadingRows: [
@@ -163,6 +190,15 @@ test("App reading export exercises A-H counts, pending completions and every boo
   const h = GUIDED_READING_BOOK_INDEX.find(book => book.appReadingLevel === "H");
   assert.ok(g && h, "the catalogue supplies real G and H books");
   const records = Object.fromEntries([knownId, g.id, h.id, removedId].map(id => [id, savedRecord("A")]));
+  const noteDate = "2026-10-24T09:00:00.000Z";
+  records[knownId].wholeBookNoteUpdatedAt = noteDate;
+  records[knownId].totalPages = 6;
+  records[knownId].completedPages = 6;
+  records[knownId].pages = {
+    1: { note: "Observed on two", noteUpdatedAt: noteDate, updatedAt: stamp },
+    5: { note: "Observed on six", updatedAt: stamp }
+  };
+  records[removedId].pages = { 2: { note: "Undated legacy note" } };
   const workbook = new ExcelJS.Workbook();
   let message = "";
   const run = vm.runInNewContext(`(${source.slice(node.start, node.end)})`, {
@@ -177,6 +213,17 @@ test("App reading export exercises A-H counts, pending completions and every boo
   });
   await run();
   assert.equal(message, "Reading report Excel exported.");
+  const notes = cellRows(workbook.getWorksheet("Teacher Notes"));
+  assert.deepEqual(notes.filter(row => row[3] === "Whole book").map(row => row[0]).sort(), ["", "", "", noteDate]);
+  const pageNotes = notes
+    .filter(row => row[3]?.startsWith("Page "))
+    .map(row => [row[3], row[4], row[0]])
+    .sort(([a], [b]) => a.localeCompare(b));
+  assert.deepEqual(pageNotes, [
+    ["Page 2", "Observed on two", noteDate],
+    ["Page 3", "Undated legacy note", ""],
+    ["Page 6", "Observed on six", stamp]
+  ]);
   const metrics = new Map(cellRows(workbook.getWorksheet("Summary")).slice(1));
   for (const level of APP_READING_LEVELS) assert.ok(metrics.has(`Book App level ${level} count`));
   assert.equal(metrics.get("Book App level A count"), 0, "the saved A is not a current book level");

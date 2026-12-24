@@ -126,6 +126,32 @@ export function createAudio({
     effects.clear();
   }
 
+  let stopMusic;
+  function music(bufferFor) {
+    stopMusic?.();
+    if (!context || context.state !== 'running' || disposed || muted || current || globalThis.document?.hidden) return;
+    const buffer=bufferFor(context);
+    if (!buffer) return;
+    const source=context.createBufferSource(), bus=context.createGain();
+    source.buffer=buffer;
+    source.loop=true;
+    bus.gain.value=.075;
+    source.connect(bus);
+    bus.connect(context.destination);
+    source.start();
+    let active=true;
+    const end=()=>{
+      if (!active)return;
+      active=false;
+      source.stop();
+      source.disconnect();
+      bus.disconnect();
+      if(stopMusic===end)stopMusic=undefined;
+    };
+    stopMusic=end;
+    return end;
+  }
+
   function stop(stopDecorations = true) {
     generation += 1;
     const cancel = cancelSequence;
@@ -154,6 +180,7 @@ export function createAudio({
       report(audioContext ? 'gesture-required' : 'unsupported');
       return false;
     }
+    stopMusic?.();
     onSpeakingChange(true);
     const cancelled = new Promise(resolve => { cancelSequence = () => resolve(null); });
     // Load the following clips together to avoid gaps between letter sounds.
@@ -239,9 +266,13 @@ export function createAudio({
     } catch (error) { report('effect-unavailable', path, error); return false; }
   }
 
-  function sfx(kind = 'tap') {
+  function sfx(kind = 'tap', pitches = []) {
     if (disposed || muted || !context || context.state !== 'running' || globalThis.document?.hidden) return;
+    if (kind === 'song' && pitches.length > 1) stopEffects();
     const phrases = {
+      // Optional exploration tones share mute, cancellation and voice ducking.
+      song: pitches.slice(0, 8).map((pitch, index) => [pitch, index * .2, index === pitches.length - 1 ? .54 : .29]),
+      spring: [[294, 0, .08], [440, .055, .12]],
       tap: [[660, 0, 0.07]],
       seed: [[780, 0, 0.1], [1040, 0.06, 0.13]],
       correct: [[660, 0, 0.14], [880, 0.09, 0.18], [1100, 0.18, 0.22]],
@@ -270,20 +301,22 @@ export function createAudio({
     }
   }
 
-  const visibilityChanged = () => { if (globalThis.document?.hidden) stop(); };
+  const visibilityChanged = () => { if (globalThis.document?.hidden) { stopMusic?.(); stop(); } };
   globalThis.document?.addEventListener('visibilitychange', visibilityChanged);
 
   return {
     unlock,
+    music,
     play: keyOrPath => sequence(Array.isArray(keyOrPath) ? keyOrPath : [keyOrPath]),
     sequence,
     preload,
     stop,
     sfx,
     effect,
-    setMuted(value) { muted = Boolean(value); if (muted) stop(); },
+    setMuted(value) { muted = Boolean(value); if (muted) { stopMusic?.(); stop(); } },
     dispose() {
       if (disposed) return;
+      stopMusic?.();
       disposed = true;
       stop();
       globalThis.document?.removeEventListener('visibilitychange', visibilityChanged);

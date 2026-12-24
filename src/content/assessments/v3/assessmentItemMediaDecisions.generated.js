@@ -19323,7 +19323,7 @@ export const ASSESSMENT_ITEM_MEDIA_DECISIONS = Object.freeze({
     "itemId": "lp3.final_sounds.l1.C.l.v6",
     "role": "target-or-scene",
     "paths": [
-      "/images/assessment/language/variants/homophones-homonyms/tail-tale-01.webp"
+      "/images/assessment/literacy-mock/clarity/tail-v1.webp"
     ],
     "constructReview": "approved",
     "answerNeutral": "approved",

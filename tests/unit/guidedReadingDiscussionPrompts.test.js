@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { guidedReadingBooks } from "../../src/data/guidedReadingBooks.js";
+import readingRoomDiscussion from "../../src/content/reading-room/discussion.json" with { type: "json" };
+import readingRoom from "../../src/content/reading-room/books.json" with { type: "json" };
 import worldDiscoveryCohortManifest from "../../src/content/world-discovery/cohorts.json" with { type: "json" };
 import {
   GUIDED_READING_DISCUSSION_PROMPTS,
@@ -30,10 +32,14 @@ test("every current runtime book has one frozen oral move and one valid visual m
     Array.from({ length: 10 }, (_, index) => `world-discovery-${level}-${21 + index}`)
   )));
   const additions = guidedReadingBooks.filter(book => additionIds.has(book.id));
-  assert.equal(guidedReadingBooks.filter(book => !additionIds.has(book.id)).length, 397);
+  const roomIds = new Set(readingRoom.map(book => book.id));
+  assert.equal(roomIds.size, 553);
+  assert.deepEqual(new Set(Object.keys(readingRoomDiscussion)), roomIds);
+  assert.equal(guidedReadingBooks.filter(book => roomIds.has(book.id)).length, 553);
+  assert.equal(guidedReadingBooks.filter(book => !additionIds.has(book.id) && !roomIds.has(book.id)).length, 397);
   assert.deepEqual(new Set(additions.map(book => book.id)), cohort.active ? additionIds : new Set());
   assert.equal(additions.length, cohort.active ? 50 : 0);
-  assert.equal(guidedReadingBooks.length, 397 + (cohort.active ? 50 : 0));
+  assert.equal(guidedReadingBooks.length, 397 + 553 + (cohort.active ? 50 : 0));
   assert.deepEqual(
     new Set(Object.keys(GUIDED_READING_DISCUSSION_PROMPTS)),
     new Set(guidedReadingBooks.map(book => book.id))
@@ -283,6 +289,7 @@ test("normalization preserves the private discussion authority for teacher consu
 test("the source-of-truth registry includes the static discussion authority", () => {
   for (const sourceFile of [
     "src/data/guidedReadingDiscussionPrompts.js",
+    "src/content/reading-room/discussion.json",
     "src/data/guidedReadingDiscussionPrompts.core.js",
     "src/data/guidedReadingDiscussionPrompts.series.js",
     "src/data/guidedReadingDiscussionPrompts.world.js",

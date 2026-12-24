@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { elSkillsBlockCycles } from '../../src/data/elSkillsBlockCycles.js';
 import { buildCyclePlan, cycleStorageKey } from '../../src/components/cycle-practice/cyclePracticeState.js';
-import { cycleActivityRevision, CYCLE_ACTIVITY_REVISION, CYCLE_CHECK_REVISION, CYCLE_PRACTICE_VERSION } from '../../src/policy/cyclePracticePolicy.js';
-import { mkdir } from 'node:fs/promises';
+import { cycleActivityRevision, CYCLE_ACTIVITY_REVISION, defaultCycleCheckRevision, CYCLE_PRACTICE_VERSION } from '../../src/policy/cyclePracticePolicy.js';
+import { resolveCyclePracticeAudio } from '../../src/components/cycle-practice/cyclePracticeAudio.js';
 import { getCyclePracticeFeedbackAudio } from '../../src/components/cycle-practice/cyclePracticeAudio.js';
 import { LEARNING_PACE } from '../../src/utils/learningPace.js';
 import { createCycleTraceModel } from '../../src/components/cycle-practice/cycleTraceRules.js';
@@ -13,7 +13,7 @@ const cycles = elSkillsBlockCycles.filter(cycle => cycle.cycleNumber);
 const families = ['pictureSound', 'letterMatch', 'rhymeMatch', 'wordBuild', 'soundSort', 'letterTrace'];
 test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
 
-async function start(page, cycle, match, { duration = 8, mode = 'practice', expectMediaFailure = false, blockTargetAudio = false, priorSpellingRevision = "" } = {}) {
+async function start(page, cycle, match, { duration = 8, mode = 'practice', expectMediaFailure = false, blockTargetAudio = false, blockSentence = false, priorSpellingRevision = "" } = {}) {
   const rounds = buildCyclePlan(cycle, mode === 'assessment' ? `${seed}:assessment` : seed, 0, mode === 'assessment', { includeSpellingTransfer: !priorSpellingRevision }).rounds;
   const index = rounds.findIndex(match);
   expect(index).toBeGreaterThanOrEqual(0);
@@ -38,8 +38,8 @@ async function start(page, cycle, match, { duration = 8, mode = 'practice', expe
       pause() { clearTimeout(this.timer); this.paused = true; window.__touchAudio.active.delete(this.id); }
     };
   }, { key, index, duration, mode, revision: priorSpellingRevision || cycleActivityRevision(cycle.cycleNumber), version: CYCLE_PRACTICE_VERSION,
-    checkRevision: mode === 'assessment' ? CYCLE_CHECK_REVISION : undefined,
-    blockedClip: blockTargetAudio ? rounds[index].audio : "", practiceSeconds: priorSpellingRevision ? 640 : 0 });
+    checkRevision: mode === 'assessment' ? defaultCycleCheckRevision(cycle.cycleNumber) : undefined,
+    blockedClip: blockSentence ? resolveCyclePracticeAudio(rounds[index]).contentAudio : blockTargetAudio ? rounds[index].audio : "", practiceSeconds: priorSpellingRevision ? 640 : 0 });
   page.on('pageerror', error => { throw error; });
   await page.goto(`/preview/child-surfaces.html?surface=cycle-practice&cycle=${cycle.id}&motion=reduced`, { waitUntil: 'domcontentloaded' });
   if (!expectMediaFailure) await expect(page.locator(".cycle-play-overlay")).toHaveCount(0);
@@ -331,9 +331,16 @@ test('a native touch click without a pointer sequence is retained as an accessib
 });
 
 test('thirty rapid replay taps keep one voice, reuse loaded audio and leave answers responsive', async ({ page }) => {
-  const { round, records } = await start(page, cycles[0], round => round.mechanicId === 'pictureSound', { duration: 60000 });
+  const { round, records, index } = await start(page, cycles[0], round => round.mechanicId === 'pictureSound', { duration: 60000 });
   const replay = page.getByRole('button', { name: 'Hear what to do', exact: true });
   await expect(replay).toHaveAttribute('data-audio-state', 'playing');
+  // The picture and all three rounds warm asynchronously. Do not count
+  // new sources in the look-ahead window as repeated instruction loads.
+  const sources = [...new Set(buildCyclePlan(cycles[0],seed).rounds.slice(index,index+3).flatMap(item => {
+    const audio = resolveCyclePracticeAudio(item);
+    return [...(audio.sequence || []), ...(audio.choiceAudio || [])].filter(Boolean);
+  }))];
+  await expect.poll(() => page.evaluate(paths => paths.filter(path => !window.__touchAudio.loads.some(load => load.src === path)),sources)).toEqual([]);
   const before = await page.evaluate(() => ({ created: window.__touchAudio.created, played: window.__touchAudio.played.length }));
   for (let tap = 0; tap < 30; tap += 1) await replay.tap();
   expect(await page.evaluate(() => ({ created: window.__touchAudio.created, played: window.__touchAudio.played.length, active: window.__touchAudio.active.size }))).toEqual({ ...before, played: before.played + 30, active: 1 });
@@ -387,8 +394,7 @@ test('WebKit touch unlocks the real recorded instruction and records a delivered
   const record = await page.evaluate(key => JSON.parse(localStorage.getItem(key)).practiceRecords[0], key);
   expect(record.selected).toEqual(['a', 'n', 'd']);
   expect(record.audioDelivery).toBe('delivered');
-  await mkdir('.artifacts/cycles-touch-review', { recursive: true });
-  await page.screenshot({ path: '.artifacts/cycles-touch-review/webkit-real-audio-and.png' });
+  await page.screenshot({ path: test.info().outputPath('webkit-real-audio-and.png') });
 });
 
 test('a sorting drag follows the finger, cancels cleanly and accepts its released basket exactly once', async ({ page, browserName }) => {
@@ -460,23 +466,36 @@ const variants = [
   ['beats', round => round.variant === 'syllableSort'],
   ['trace-team', round => round.mechanicId === 'letterTrace' && round.targetGrapheme.length > 1],
 ];
+const layoutPlans = new Map();
+function layoutRounds(cycle) {
+  if (!layoutPlans.has(cycle.id)) layoutPlans.set(cycle.id, buildCyclePlan(cycle, seed).rounds);
+  return layoutPlans.get(cycle.id);
+}
 for (const viewport of [{ width: 1024, height: 768 }, { width: 834, height: 1194 }, { width: 568, height: 320 }, { width: 320, height: 568 }]) {
   test(`all variant controls fit at ${viewport.width}x${viewport.height} with physical targets and separation`, async ({ page }) => {
-    test.setTimeout(120_000);
+    // Twelve full page loads share one test. Keep the normal four minutes
+    // and allow a longer suite timeout on a busy local browser host.
+    test.setTimeout(Math.max(240_000, test.info().timeout));
     await page.setViewportSize(viewport);
-    await mkdir('.artifacts/cycles-touch-review/layout', { recursive: true });
     for (const [variant, match] of variants) {
-      const cycle = cycles.find(cycle => buildCyclePlan(cycle, seed).rounds.some(match));
-      await start(page, cycle, match);
+      const cycle = cycles.find(cycle => layoutRounds(cycle).some(match));
+      const { round } = await start(page, cycle, match);
       await ready(page);
       if (variant === 'baskets') {
-        const round = buildCyclePlan(cycle, seed).rounds.find(match);
         for (const object of round.objects.slice(0, 2)) {
           await page.locator(`[data-cycle-bin="${object.answer}"]`).tap();
           await ready(page);
         }
       }
-      await page.screenshot({ path: `.artifacts/cycles-touch-review/layout/${viewport.width}x${viewport.height}-${variant}.png` });
+      if (['first-sound', 'ending-sound', 'rhyme'].includes(variant)) {
+        expect(await page.locator('.cycle-answer--picture .cycle-picture').count()).toBeGreaterThan(1);
+      }
+      if (variant === 'copy') {
+        await expect(page.locator('.cycle-context-replays button')).toHaveCount(2);
+        await expect(page.locator('.cycle-copy-model')).toHaveText('little');
+        await page.evaluate(() => document.fonts.ready);
+      }
+      await page.screenshot({ path: test.info().outputPath(`${viewport.width}x${viewport.height}-${variant}.png`) });
       const errors = await page.locator('.cycle-practice-page').evaluate(root => {
         const errors = [];
         const frame = root.getBoundingClientRect();
@@ -490,6 +509,21 @@ for (const viewport of [{ width: 1024, height: 768 }, { width: 834, height: 1194
           const a = controls[i].getBoundingClientRect(), b = other.getBoundingClientRect();
           const dx = Math.max(b.left - a.right, a.left - b.right, 0), dy = Math.max(b.top - a.bottom, a.top - b.bottom, 0);
           if (Math.hypot(dx, dy) < 7.8) errors.push(`${controls[i].getAttribute('aria-label')} / ${other.getAttribute('aria-label')}: gap ${Math.hypot(dx, dy).toFixed(1)}`);
+        }
+        for (const image of root.querySelectorAll('.cycle-answer--picture .cycle-picture')) {
+          const button = image.closest('button');
+          const b = button.getBoundingClientRect(), r = image.getBoundingClientRect();
+          if (getComputedStyle(image).objectFit !== "contain") errors.push("Picture is cropped");
+          for (const x of [r.left + 1, r.right - 1]) for (const y of [r.top + 1, r.bottom - 1]) {
+            if (!button.contains(document.elementFromPoint(x, y))) errors.push(`${image.alt} corner is outside its answer`);
+          }
+          if (r.width < b.width * 0.6 || r.height < b.height * 0.6) errors.push(`${image.alt} is too small for its answer (${Math.round(r.width)}x${Math.round(r.height)} on ${Math.round(b.width)}x${Math.round(b.height)})`);
+        }
+        const model = root.querySelector('.cycle-copy-model')?.getBoundingClientRect();
+        if (model) for (const button of root.querySelectorAll('.cycle-build-target .cycle-picture-hear')) {
+          const replay = button.getBoundingClientRect();
+          const gap = Math.max(replay.left - model.right, model.left - replay.right, replay.top - model.bottom, model.top - replay.bottom);
+          if (gap < 7.8) errors.push(`Copy model / replay: gap ${gap.toFixed(1)}`);
         }
         const instruction = root.querySelector('.cycle-instruction-row').getBoundingClientRect();
         const instructionFrame = root.querySelector('.cycle-instruction-row').parentElement.getBoundingClientRect();
@@ -509,16 +543,15 @@ for (const viewport of [{ width: 1024, height: 768 }, { width: 834, height: 1194
           if (title.bottom > progress.top) errors.push('Title overlaps activity progress');
         }
         if (root.querySelector('.cycle-playground').scrollTop !== 0) errors.push('Playground scrolled under header');
+        for (const button of root.querySelectorAll('.cycle-activity-space button')) {
+          const rect = button.getBoundingClientRect();
+          if (!button.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2))) {
+            errors.push(`${button.getAttribute('aria-label')} does not receive a touch at its centre`);
+          }
+        }
         return errors;
       });
       expect(errors, `${variant} at ${viewport.width}x${viewport.height}`).toEqual([]);
-      for (const control of await page.locator('.cycle-activity-space button').all()) {
-        expect(await control.evaluate(button => {
-          const rect = button.getBoundingClientRect();
-          return button.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
-        }), `${variant}: ${await control.getAttribute('aria-label')} reaches the finger`).toBe(true);
-      }
-      const round = buildCyclePlan(cycle, seed).rounds.find(match);
       await answer(page, variant === 'baskets' ? { ...round, objects: round.objects.slice(2) } : round);
     }
   });
@@ -599,5 +632,71 @@ for (const cycle of cycles) {
     await answer(page, round, browserName === 'chromium');
     await expect.poll(async () => (await records()).length).toBe(round.objects?.length || 1);
     expect((await records()).every(record => record.correct === true || record.evidence?.objectCorrect === true || record.responseStatus === 'supported' || record.responseStatus === 'correct')).toBe(true);
+  });
+}
+
+for (const cycle of cycles) {
+  test(`Cycle ${cycle.cycleNumber} sentence and word controls replay only their own clip and save one recognition response`, async ({ page }, info) => {
+    const { round, records } = await start(page, cycle, item => item.variant === "wordListen" && item.contextText, { mode: "assessment" });
+    await ready(page);
+    const audio = resolveCyclePracticeAudio(round);
+    const heard = () => page.evaluate(() => window.__touchAudio.played.map(src => new URL(src, location.href).pathname));
+    const baseline = await heard();
+    expect(baseline.slice(-3)).toEqual([audio.instructionAudio, audio.contentAudio, round.audio]);
+    await expect(page.locator('.cycle-picture-model img')).toHaveAttribute('alt', round.imageWord);
+    for (const [part, path] of [["sentence", audio.contentAudio], ["word", round.audio]]) {
+      const control = page.getByRole("button", { name: "Hear the " + part, exact: true });
+      await control.tap();
+      baseline.push(path);
+      await expect.poll(heard).toEqual(baseline);
+      await ready(page);
+      expect(await records()).toEqual([]);
+      expect(await heard()).toEqual(baseline);
+    }
+    if ([1, 17, 27].includes(cycle.cycleNumber)) await page.screenshot({ path: info.outputPath(cycle.id + "-word.png") });
+    await answer(page, round);
+    await expect.poll(async () => (await records()).length).toBe(1);
+    expect((await records())[0]).toMatchObject({ responseStatus: "correct", audioRequired: true, audioDelivery: "delivered", targetWord: round.targetWord });
+  });
+}
+test("a child answering during optional sentence replay keeps credit for the complete first prompt", async ({ page }) => {
+  const { round, records } = await start(page, cycles[0], item => item.variant === "wordListen" && item.contextText, { mode: "assessment" });
+  await ready(page);
+  await page.evaluate(() => { window.__touchAudio.duration = 60000; });
+  await page.getByRole("button", { name: "Hear the sentence", exact: true }).tap();
+  await expect(page.locator(".cycle-listen-button")).toHaveAttribute("data-audio-state", "playing");
+  await answer(page, round);
+  await expect.poll(async () => (await records()).length).toBe(1);
+  expect((await records())[0]).toMatchObject({ responseStatus: "correct", audioRequired: true, audioDelivery: "delivered" });
+});
+
+test("an interrupted first prompt needs a complete replay before the same answer earns credit", async ({ page }) => {
+  const { round, records } = await start(page, cycles[0], item => item.variant === "wordListen" && item.contextText,
+    { mode: "assessment", duration: 60000 });
+  const listen = page.locator(".cycle-listen-button");
+  await expect(listen).toHaveAttribute("data-audio-state", "playing");
+  await page.evaluate(() => { window.__touchAudio.duration = 8; });
+  await page.getByRole("button", { name: "Hear the word", exact: true }).tap();
+  await expect(listen).toHaveAttribute("data-audio-state", "incomplete");
+  expect(await records()).toEqual([]);
+  await listen.tap();
+  await ready(page);
+  await answer(page, round);
+  await expect.poll(async () => (await records()).length).toBe(1);
+  expect((await records())[0]).toMatchObject({ responseStatus: "correct", audioRequired: true, audioDelivery: "delivered" });
+});
+
+for (const blocked of ["sentence", "word"]) {
+  test(`an apple and a ${blocked} failure cannot earn listening credit through the other replay`, async ({ page }) => {
+    const { round, records } = await start(page, cycles[0], item => item.variant === "wordListen" && item.targetWord === (blocked === "sentence" ? "am" : "i"),
+      { mode: "assessment", blockSentence: blocked === "sentence", blockTargetAudio: blocked === "word" });
+    await expect(page.locator('.cycle-picture-model img')).toHaveAttribute('alt', "apple");
+    await expect(page.locator('.cycle-listen-button')).toHaveAttribute('data-audio-state', 'unavailable');
+    await page.getByRole("button", { name: blocked === "sentence" ? "Hear the word" : "Hear the sentence", exact: true }).tap();
+    await expect(page.locator('.cycle-listen-button')).toHaveAttribute('data-audio-state', 'incomplete');
+    expect(await records()).toEqual([]);
+    await answer(page, round);
+    await expect.poll(async () => (await records())[0]?.responseStatus).toBe("media_failed");
+    expect((await records())[0].audioDelivery).toBe("unavailable");
   });
 }

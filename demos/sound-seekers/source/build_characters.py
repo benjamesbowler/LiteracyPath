@@ -339,7 +339,13 @@ for side,sign in [('L',-1),('R',1)]:
     soft_shape('Soft upper arm '+side,(sign*.348,-.002,1.139),(.113,.122,.209),'wool','Arm.'+side,segments=28,rings=20,wool=.035,tilt=sign*-.30)
     soft_shape('Arm cuff wool '+side,(sign*.417,-.034,.987),(.098,.105,.107),'tuft','Arm.'+side,segments=24,rings=16,wool=.035)
     soft_shape('Hand hoof '+side,(sign*.429,-.049,.913),(.092,.085,.115),'hoof','Arm.'+side,segments=28,rings=20,pear=.1,tilt=sign*-.10)
-    tube('Hand hoof cleft '+side,[(sign*.429,-.130,.852),(sign*.429,-.138,.887),(sign*.429,-.133,.915)],.0045,'dark','Arm.'+side,sides=6)
+    # Seat each seam on the actual curved hoof, including the hand tilt.
+    cleft = []
+    for ring in (14,12,10):
+        a = math.pi*ring/20
+        d = .115*math.cos(a)
+        cleft.append((sign*.429-sign*d*math.sin(.10),-.050-.085*math.sin(a),.913+d*math.cos(.10)))
+    tube('Hand hoof cleft '+side,cleft,.0045,'dark','Arm.'+side,sides=6)
 
 # Precisely two springs. Their vertices blend between the planted hoof and body
 # so compression/extension remains connected throughout every animation.
@@ -359,7 +365,8 @@ for side,sign in [('L',-1),('R',1)]:
     soft_shape('Upper spring socket '+side,(x,0,.653),(.082,.082,.039),'hoof','Body',segments=24,rings=14)
     soft_shape('Lower spring socket '+side,(x,0,.21),(.08,.083,.029),'metal','Foot.'+side,segments=24,rings=14)
     soft_shape('Cloven foot hoof '+side,(x,-.052,.105),(.147,.172,.105),'hoof','Foot.'+side,segments=36,rings=24,pear=.14)
-    tube('Foot hoof cleft '+side,[(x,-.211,.029),(x,-.215,.065),(x,-.197,.118),(x,-.154,.153)],.0065,'dark','Foot.'+side,sides=7)
+    cleft = [(x,-.054-.172*math.sin(i*math.pi/24),.105+.105*math.cos(i*math.pi/24)) for i in (18,16,14,12)]
+    tube('Foot hoof cleft '+side,cleft,.0065,'dark','Foot.'+side,sides=7)
 
 # A small fleece tail reads from the adventure camera without altering the front model.
 soft_shape('Wool tail',(0,.305,.958),(.102,.12,.127),'tuft','Body',segments=24,rings=16,wool=.04,tilt=.11)
@@ -376,6 +383,35 @@ hero.name='Bouncy sculpted surface'
 decimate=hero.modifiers.new('Mobile-friendly smooth surface reduction','DECIMATE')
 decimate.ratio=.66
 bpy.ops.object.modifier_apply(modifier=decimate.name)
+def bake_contact_tint(surface):
+    # Bake soft local occlusion into the bind mesh once. A warm narrow shadow
+    # sits inside fleece curls and under the scarf, without a runtime AO pass.
+    from mathutils.bvhtree import BVHTree
+    mesh = surface.data
+    tree = BVHTree.FromPolygons([v.co for v in mesh.vertices], [p.vertices[:] for p in mesh.polygons])
+    samples = []
+    for index in range(96):
+        z = 1 - 2 * (index + .5) / 96
+        r = math.sqrt(1 - z*z)
+        angle = index * 2.39996322973
+        samples.append(Vector((r*math.cos(angle),r*math.sin(angle),z)))
+    attribute = mesh.color_attributes.new(name='Soft contact', type='BYTE_COLOR', domain='POINT')
+    mesh.color_attributes.active_color = attribute
+    for vert in mesh.vertices:
+        total = blocked = 0.
+        origin = vert.co + vert.normal * .003
+        for direction in samples:
+            weight = direction.dot(vert.normal)
+            if weight <= .001:
+                continue
+            total += weight
+            distance = tree.ray_cast(origin, direction, .22)[3]
+            if distance is not None:
+                blocked += weight * (1-distance/.22)
+        shade = min(.56, .86*blocked/max(.01,total))
+        attribute.data[vert.index].color=(1-.85*shade,1-shade,1-1.08*shade,1)
+
+bake_contact_tint(hero)
 modifier=hero.modifiers.new('Bouncy soft-part deformation','ARMATURE')
 modifier.object=rig
 hero.parent=rig
@@ -427,19 +463,27 @@ for name,frames in [('Idle',96),('Walk',20),('Celebrate',64)]:
                 blink=[1,.65,.06,.06,.55,1][frame-61]
                 b['Eye.L'].scale.z=blink;b['Eye.R'].scale.z=blink
         elif name=='Walk':
-            b['Body'].location.z=.037*(1-math.cos(2*p))
-            b['Body'].rotation_euler.y=.033*math.sin(p)
-            b['Body'].rotation_euler.x=.05
-            b['Head'].rotation_euler.x=-.03+.014*math.sin(2*p+.5)
-            for side,offset,sign in [('L',0,1),('R',math.pi,-1)]:
-                phase=p+offset
-                b['Foot.'+side].location.y=-.21*math.cos(phase)
-                b['Foot.'+side].location.z=.115*max(0,math.sin(phase))
-                b['Foot.'+side].rotation_euler.x=.15*math.sin(phase)
-                b['Arm.'+side].rotation_euler.x=-.35*math.cos(phase)
-                b['Arm.'+side].rotation_euler.y=.06*sign
-                b['Ear.'+side].rotation_euler.y=sign*.05*math.sin(2*p-.7)
-                b['Scarf.'+side].rotation_euler.x=-.06+.09*math.sin(2*p-.8-offset*.2)
+            # One paired spring bound, 2.36 authored metres per cycle. Four
+            # planted frames move backwards at exactly the travel rate. During
+            # flight both hooves tuck and recover with a slight stagger.
+            flight=max(0,(frame-4)/16)
+            arc=math.sin(math.pi*flight)
+            load=math.sin(math.pi*min(1,frame/4))
+            follow=math.sin(p-1.0)
+            b['Body'].location.z=.218*arc-.106*load
+            b['Body'].rotation_euler.x=.048+.05*math.sin(p-.68)
+            b['Body'].rotation_euler.y=.029*math.sin(p-.27)
+            b['Head'].rotation_euler.x=-.032+.049*math.sin(p-.33)
+            b['Head'].rotation_euler.z=.029*follow
+            for side,sign in [('L',-1),('R',1)]:
+                reach=.236-.118*frame if frame<=4 else -.236*math.cos(math.pi*flight)
+                b['Foot.'+side].location.y=-reach-sign*.048*arc
+                b['Foot.'+side].location.z=arc*(.247+sign*.026*math.sin(p))
+                b['Foot.'+side].rotation_euler.x=arc*(.14*math.cos(p)+sign*.03)
+                b['Arm.'+side].rotation_euler.x=.22*math.sin(p-.5)+sign*.065*arc
+                b['Arm.'+side].rotation_euler.y=-sign*(.115+.114*arc)
+                b['Ear.'+side].rotation_euler.y=sign*(.135*math.sin(p-.74+sign*.19)-.027)
+                b['Scarf.'+side].rotation_euler.x=.127+.122*math.sin(p-1.18+sign*.21)
         else:
             # Chosen anticipation -> spring release -> landing -> happy settle.
             key_times=[0,.09,.16,.25,.36,.43,.55,.67,.78,.88,1]
@@ -486,12 +530,12 @@ scene.frame_end=96
 scene.frame_set(0)
 rig['runtime_forward']='+Z (glTF)'
 rig['runtime_up']='+Y (glTF)'
-rig['animation_notes']='Idle 4s loop; Walk 0.8333s in-place loop; Celebrate 2.6667s one-shot with anticipation and landing. Cross-fade recommended.'
+rig['animation_notes']='Idle 4s loop; Walk 0.8333s paired spring bound (2.36m); Celebrate 2.6667s one-shot with anticipation and landing. Cross-fade recommended.'
 
 bpy.ops.object.select_all(action='DESELECT')
 rig.select_set(True);hero.select_set(True)
 bpy.context.view_layer.objects.active=rig
-bpy.ops.export_scene.gltf(filepath=str(bouncy_export),export_format='GLB',use_selection=True,export_yup=True,export_animations=True,export_animation_mode='ACTIONS',export_merge_animation='ACTION',export_anim_single_armature=True,export_force_sampling=True,export_frame_range=False,export_optimize_animation_size=True,export_materials='EXPORT',export_skins=True,export_extras=True,export_apply=False)
+bpy.ops.export_scene.gltf(filepath=str(bouncy_export),export_format='GLB',export_vertex_color='ACTIVE',use_selection=True,export_yup=True,export_animations=True,export_animation_mode='ACTIONS',export_merge_animation='ACTION',export_anim_single_armature=True,export_force_sampling=True,export_frame_range=False,export_optimize_animation_size=True,export_materials='EXPORT',export_skins=True,export_extras=True,export_apply=False)
 
 # Render evidence uses the actual mesh and authored rig in this saved source.
 floor_mat=material('Review floor • muted sage','788B66',.9)

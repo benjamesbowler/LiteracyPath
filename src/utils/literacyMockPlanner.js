@@ -2,7 +2,7 @@ import { isEligibleLiteracyResponse, canonicalLiteracyIdentity, buildLiteracyExp
 import { literacyMockFocus, literacyMockTaskKey, sameLiteracyMockTask } from './literacyMockConditions.js';
 import { LITERACY_MOCK_OPENING_DOMAINS, LITERACY_MOCK_ADDITIONAL_DOMAINS, LITERACY_MOCK_ENTRY_SKILLS } from '../policy/literacyMockBlueprint.js';
 import { isLiteracyItemEligible } from '../policy/literacyItemEligibility.js';
-import { isLiteracyMockBoundaryVersion } from '../policy/literacyMockVersions.js';
+import { isLiteracyMockBoundaryVersion, LITERACY_MOCK_CONTINUOUS_ROUTING } from '../policy/literacyMockVersions.js';
 import { selectLiteracyMockAreaPlan,adaptLiteracyMockAreaPlan,repairLiteracyMockAreaPlan } from './literacyMockAreaPlanner.js';
 import { selectLiteracyMockBoundaryPlan,adaptLiteracyMockBoundaryPlan,repairLiteracyMockBoundaryPlan } from './literacyMockBoundaryPlanner.js';
 const DOMAIN_IDS = ['sound_awareness', 'phonics', 'vocabulary', 'listening', 'reading', 'language', 'print', 'writing'];
@@ -39,7 +39,22 @@ export function shuffleLiteracyMock(values, seed) {
 
 export function mockChoices(item, seed) {
   if (item.format === 'select_text') return [...item.choices];
-  return shuffleLiteracyMock(item.choices, `${seed}:${item.id}:choices`);
+  const key = `${seed}:${item.id}:choices`;
+  let choices = shuffleLiteracyMock(item.choices, key);
+  if (item.format !== 'order' || item.tutorialOnly || choices.length < 2 || item.answer?.length !== choices.length) return choices;
+
+  // The speakers follow the tile order. Reject only a complete worked answer,
+  // keeping every other seeded layout stable on replay and resume.
+  const solved = () => choices.every((choice, index) => choice.id === item.answer[index]);
+  for (let retry = 1; retry <= 8 && solved(); retry++) {
+    choices = shuffleLiteracyMock(item.choices, `${key}:retry:${retry}`);
+  }
+  if (solved()) {
+    // Bound rejection even for small sets by exchanging two distinct tiles.
+    const other = 1 + Math.floor(randomFor(`${key}:swap`)() * (choices.length - 1));
+    [choices[0], choices[other]] = [choices[other], choices[0]];
+  }
+  return choices;
 }
 
 const stimulus = item => item.stimulusKey || item.id;
@@ -343,6 +358,36 @@ function contingentLiteracyMockOptions(slots, pending, candidates, seed) {
     for (let index = 0; index < count; index += 1) { options.push(pool); keys.push(key); }
   }
   return { options, keys };
+}
+
+// A prepared set can run out before the published bank does. Offline callers
+// pass no expansion bank. Keep the same evidence, exclusions and demand when
+// retrying, and only admit media belonging to the resulting plan.
+export function adaptPreparedLiteracyMockPlan(reserve, run, options, expansionBank) {
+  const adapt = items => adaptLiteracyMockPlan(items, run.plan, run.responses, run.mediaFailures, run.presentations, options);
+  try {
+    return { plan: adapt(reserve), additionalMediaItemIds: [] };
+  } catch (error) {
+    if (error.code !== 'mock_fresh_capacity' || options.routingPolicy !== LITERACY_MOCK_CONTINUOUS_ROUTING
+      || !expansionBank || expansionBank.length <= reserve.length
+      || expansionBank.some(item => item.contentVersion !== reserve[0]?.contentVersion)) throw error;
+  }
+
+  const plan = adapt(expansionBank);
+  const prepared = new Set(reserve.map(item => item.id));
+  const extra = plan.itemIds.filter(id => !prepared.has(id));
+  // The required next item is often the only gap. Try it first so a tablet
+  // need not fetch new media for all of the provisional future questions.
+  if (extra.length > 1) {
+    const expanded = expansionBank.filter(item => prepared.has(item.id) || item.id === extra[0]);
+    try {
+      const minimal = adapt(expanded);
+      return { plan: minimal, additionalMediaItemIds: minimal.itemIds.filter(id => !prepared.has(id)) };
+    } catch (error) {
+      if (error.code !== 'mock_fresh_capacity') throw error;
+    }
+  }
+  return { plan, additionalMediaItemIds: extra };
 }
 
 /** Change only unoffered slots using independent evidence in that same task. */

@@ -74,6 +74,9 @@ test("@sound-seekers-stage Strict Mode keeps one Phaser child canvas and visibly
   await page.evaluate(() => window.__moveSoundSeekersAvatar(0.82, 0.3));
   await expect.poll(async () => Number(await page.locator("[data-ss-live-avatar]").getAttribute("data-traversal-x")))
     .toBeGreaterThan(0.8);
+  // The logical position can arrive before the visible CSS transition finishes.
+  await expect.poll(async () => (await stageSnapshot(page)).avatarX).toBeGreaterThan(before.avatarX + before.worldWidth * 0.55);
+  await expect.poll(async () => (await stageSnapshot(page)).avatarY).toBeLessThan(before.avatarY - before.worldHeight * 0.08);
   const afterMove = await stageSnapshot(page);
   expect(afterMove.avatarX).toBeGreaterThan(before.avatarX + (before.worldWidth * 0.55));
   expect(afterMove.avatarY).toBeLessThan(before.avatarY - (before.worldHeight * 0.08));

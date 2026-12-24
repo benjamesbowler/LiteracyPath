@@ -68,6 +68,8 @@ function auditLedaNarrationProvenance({ verifySnapshot = true } = {}) {
       failures.push({ ...row, reason: "missing_audio_mapping" });
     } else if (!row.audioExists) {
       failures.push({ ...row, reason: "missing_audio_file" });
+    } else if (row.expectedAudioSha256 && row.audioSha256 !== row.expectedAudioSha256) {
+      failures.push({ ...row, reason: "recording_hash_mismatch" });
     } else if (!row.transcriptMatches) {
       failures.push({ ...row, reason: "word_sequence_mismatch" });
     }
@@ -138,6 +140,7 @@ function auditLedaNarrationProvenance({ verifySnapshot = true } = {}) {
 
   const originCounts = {
     production_manifest: 0,
+    reading_room_manifest: 0,
     gap_generator: 0,
     exact_text_override: 0,
     unknown: 0

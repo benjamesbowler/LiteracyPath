@@ -1,3 +1,4 @@
+import {createRocketStation,rocketCourseLane,rocketDestination} from './rocketStation.js';
 import { createArcadeRenderGate, arcadeDampingFactor } from '../shared/arcadeFramePolicy.js';
 import { warmArcadeScene } from '../shared/arcadeSceneWarmup.js';
 import { gameRandom, replayWithinBands } from "../../../../utils/gameReplay.js";
@@ -17,6 +18,9 @@ import {
   rocketRunStars,
   rocketRunLadder
 } from "../../../../utils/rocketRunRounds.js";
+import { createCanvasPremiumBridge, createSportsRendererHost } from "./sportsCanvasRenderer.js";
+import { createRocketFlightView, leadingRocketWord } from "./rocketFlightView.js";
+import "./RocketFlight.css";
 import { attachRocketCourier } from "./rocketCourierAsset.js";
 import { ARCADE_BACKING_PIXEL_BUDGET } from '../shared/arcadeRenderBudget.js';
 import { starRubric } from "../../../../utils/starRubric.js";
@@ -72,7 +76,7 @@ function rocketRenderTierForViewport(requestedTier, cssWidth, cssHeight, deviceP
 // every release path clears the repeat timer. The wide side-tap zones retain
 // swipe-aware release handling through `attachSteerZones` below.
 function attachRocketPressControl(element, onActivate) {
-  if (!element) return () => {};
+  if (!element) return { release() {}, detach() {} };
   let pointerId = null;
   let repeatDelay = 0;
   let repeatTimer = 0;
@@ -103,9 +107,12 @@ function attachRocketPressControl(element, onActivate) {
     element.dataset.pressed = "true";
     element.setPointerCapture?.(event.pointerId);
     onActivate();
+    // Schedule the first repeat directly. Starting a second timer after a
+    // delayed frame used to lose the lane change even on a long press.
     repeatDelay = window.setTimeout(() => {
-      repeatTimer = window.setInterval(onActivate, 220);
-    }, 360);
+      repeatTimer = window.setInterval(() => onActivate(true), 220);
+      onActivate(true);
+    }, 580);
   };
   const onClick = event => {
     // Enter/Space produce a zero-detail native click. Pointer movement already
@@ -118,14 +125,15 @@ function attachRocketPressControl(element, onActivate) {
   element.addEventListener("pointercancel", release);
   element.addEventListener("lostpointercapture", release);
   element.addEventListener("click", onClick);
-  return () => {
-    clearRepeat();
+  function detach() {
+    release();
     element.removeEventListener("pointerdown", onPointerDown);
     element.removeEventListener("pointerup", release);
     element.removeEventListener("pointercancel", release);
     element.removeEventListener("lostpointercapture", release);
     element.removeEventListener("click", onClick);
-  };
+  }
+  return { release, detach };
 }
 
 // Locally authored Blender landmarks. Static geometry is merged by material,
@@ -173,7 +181,7 @@ function startGame(THREE, mount, opts) {
   const laneX = lane => LANES[lane] * laneSpread();
   const count = difficultyCount(opts.difficulty);
   // Ramped, no-repeat sound targets for this difficulty (framework ladder).
-  const random = gameRandom(opts.sessionSeed || 0);
+  let random;
   const ladder = replayWithinBands(rocketRunLadder(opts.difficulty), opts.sessionSeed, target => target.length);
   const targets = ladder.length ? ladder : rocketRunTargets();
   const sfx = fn => { if (opts.getSound ? opts.getSound() : opts.isSoundEnabled) { try { fn(); } catch { /* audio optional */ } } };
@@ -307,11 +315,7 @@ function startGame(THREE, mount, opts) {
     return tex;
   }
 
-  // ── Three.js scene + renderer FIRST. WebGLRenderer creation is the one step
-  //    that can throw (WebGL unavailable / GPU context lost / antialias rejected
-  //    on a constrained GPU). Doing it before the HUD means a failure produces a
-  //    clean error instead of an orphaned HUD sitting behind the fallback text,
-  //    and we retry once without antialias before giving up. ─────────────────
+  // Both presentations run this exact flight plan and physical clock.
   const scene = createScene(THREE, new THREE.FogExp2(0x070b1e, 0.055));
   const camera = createPerspectiveCamera(THREE, {
     fov: CAMERA_FOV,
@@ -321,14 +325,18 @@ function startGame(THREE, mount, opts) {
     position: [0, 2.65, 8.35],
     lookAt: [0, 1.1, -6]
   });
-  const renderer = createRenderer(THREE, {
+  const host = createSportsRendererHost(() => createRenderer(THREE, {
     antialias: true,
     powerPreference: "default",
     pixelRatioCap: QUALITY_TIERS[renderTier].pixelRatioCap,
     srgbOutput: true,
     toneMappingExposure: 1.12,
     shadowMap: shadowMapForTier(qualityTier, "pcf")
-  });
+  }));
+  const renderer = host.renderer;
+  let canvasFlight = host.mode==="canvas";
+  renderer.domElement.dataset.rocketRenderer=host.mode;
+  if (canvasFlight) qualityTier=renderTier="low";
   applyQualityTier(renderer, renderTier);
   renderer.setSize(width(), height());
   renderer.domElement.style.display = "block";
@@ -342,14 +350,15 @@ function startGame(THREE, mount, opts) {
   hud.innerHTML =
     '<style>[data-rr-steer-control][data-pressed="true"]{transform:scale(.94)!important;filter:brightness(1.16)!important}</style>' +
     '<div data-rr="lens" style="position:absolute;inset:0;opacity:.16;background:linear-gradient(180deg,rgba(130,218,255,.12),transparent 24%,transparent 76%,rgba(5,8,24,.45));mix-blend-mode:soft-light"></div>' +
-    '<div style="position:absolute;top:12px;left:14px;display:flex;align-items:stretch;gap:10px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.32))">' +
+    '<style>@media(max-width:410px){[data-rr="task"]{left:6px!important;gap:4px!important}[data-rr="task"]>div:first-of-type{min-width:0!important;width:calc(100vw - 172px);padding:6px 12px 6px 8px!important}[data-rr="task"]>div:first-of-type>div:first-child{font-size:.55rem!important;letter-spacing:.06em!important}[data-rr="combo"]{position:absolute;top:100%;left:0}[data-rr="copy"]{font-size:.86rem!important}}</style>' +
+    '<div data-rr="task" style="position:absolute;top:12px;left:14px;display:flex;align-items:stretch;gap:10px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.32))">' +
     '<button type="button" data-rr="hear-target" aria-label="Hear the target sound again" title="Hear target sound" style="position:relative;width:62px;height:56px;display:grid;place-items:center;padding:0;font:inherit;color:#071033;background:linear-gradient(160deg,#ffe879,#ff9f24);clip-path:polygon(10% 0,100% 0,90% 100%,0 100%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 0 0 2px rgba(255,255,255,.22);pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;outline-offset:3px"><span data-rr="letter" style="font-size:2rem;font-weight:900;line-height:1"></span><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" style="position:absolute;right:8px;bottom:5px;opacity:.72"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm11.5-.7v7.4a4.5 4.5 0 0 0 0-7.4Zm0-3.3v2.1a7 7 0 0 1 0 9.8V19a9 9 0 0 0 0-14Z"/></svg></button>' +
     '<div style="min-width:210px;padding:7px 18px 8px 14px;background:linear-gradient(90deg,rgba(7,12,32,.9),rgba(15,35,78,.72));border:1px solid rgba(126,232,255,.46);clip-path:polygon(0 0,94% 0,100% 50%,94% 100%,0 100%)">' +
     '<div style="font-size:.62rem;font-weight:900;letter-spacing:.18em;color:#7ff0ff;text-transform:uppercase">Beginning sound</div>' +
-    '<div data-rr="copy" style="font-size:1.05rem;font-weight:800;line-height:1.1"></div>' +
+    '<div data-rr="copy" style="font-size:.95rem;font-weight:800;line-height:1.1;max-width:190px"></div>' +
     '</div>' +
     '<div data-rr="combo" style="display:none;align-self:center;padding:8px 12px;font-size:1.2rem;font-weight:900;color:#071033;background:linear-gradient(160deg,#8ff6ff,#55d4ff);clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);text-shadow:none;transition:transform .12s cubic-bezier(.2,.9,.3,1)">x2</div></div>' +
-    '<div style="position:absolute;top:13px;right:14px;text-align:right;display:grid;gap:6px;justify-items:end">' +
+    '<div data-rr="flight-status" style="position:absolute;top:13px;right:14px;text-align:right;display:grid;gap:6px;justify-items:end">' +
     '<div style="padding:7px 14px;background:linear-gradient(90deg,rgba(7,12,32,.75),rgba(22,41,74,.9));border:1px solid rgba(126,232,255,.36);clip-path:polygon(8% 0,100% 0,100% 100%,0 100%)">' +
     '<div style="font-size:.62rem;font-weight:900;letter-spacing:.16em;color:#7ff0ff;text-transform:uppercase">Shield</div>' +
     '<div data-rr="hearts" style="font-size:1.12rem;letter-spacing:2px">❤❤❤</div></div>' +
@@ -360,7 +369,6 @@ function startGame(THREE, mount, opts) {
     '<div data-rr="right-zone" aria-hidden="true" style="position:absolute;right:0;top:80px;bottom:0;width:42%;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none"></div>' +
     '<button type="button" data-rr="left-control" data-rr-steer-control aria-label="Steer left" style="position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:68px;height:68px;display:grid;place-items:center;padding:0;border:2px solid rgba(127,240,255,.82);border-radius:18px;background:linear-gradient(160deg,rgba(13,40,72,.96),rgba(5,18,38,.94));box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.42);color:#fff;font:900 2rem/1 var(--kid-font-display,Fredoka,sans-serif);pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;transition:transform .08s ease,filter .08s ease">&#8592;</button>' +
     '<button type="button" data-rr="right-control" data-rr-steer-control aria-label="Steer right" style="position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:68px;height:68px;display:grid;place-items:center;padding:0;border:2px solid rgba(127,240,255,.82);border-radius:18px;background:linear-gradient(160deg,rgba(13,40,72,.96),rgba(5,18,38,.94));box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.42);color:#fff;font:900 2rem/1 var(--kid-font-display,Fredoka,sans-serif);pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;transition:transform .08s ease,filter .08s ease">&#8594;</button>' +
-    '<div data-rr="reticle" style="position:absolute;left:50%;top:58%;width:72px;height:28px;transform:translate(-50%,-50%);opacity:.38;border-left:2px solid #7ff0ff;border-right:2px solid #7ff0ff;border-radius:50%;box-shadow:0 0 18px rgba(127,240,255,.42)"></div>' +
     '<div data-rr="banner" style="position:absolute;top:80px;left:14px;max-width:calc(100% - 28px);padding:6px 10px;border-radius:9px;background:rgba(4,14,32,.82);text-align:left;pointer-events:none;font-weight:700;font-size:clamp(14px,2vw,18px);line-height:1.3;color:#eaf2ff;text-shadow:0 2px 8px rgba(0,0,0,.5);opacity:0;transition:opacity .3s ease,transform .3s ease;transform:translateX(-40px)"></div>' +
     '<div data-rr="countdown" style="position:absolute;inset:0;display:none;place-items:center;text-align:center;pointer-events:none;background:radial-gradient(120% 90% at 50% 42%,rgba(10,16,40,.6),rgba(6,9,24,.25))"></div>' +
     '<div data-rr="overlay" style="position:absolute;inset:0;display:none;place-items:center;text-align:center;background:radial-gradient(120% 90% at 50% 25%,rgba(30,44,96,.72),rgba(6,9,24,.94));pointer-events:auto;overflow:auto;padding:8px;box-sizing:border-box"></div>';
@@ -369,7 +377,7 @@ function startGame(THREE, mount, opts) {
   let bannerT = 0;
   function showBanner(text, seconds = 1.2) {
     const b = el("banner"); if (!b) return;
-    b.textContent = text;
+    b.textContent = homeward && text === "Fuel arc!" ? "Scout joined!" : text;
     b.style.opacity = "1"; b.style.transform = "translateX(0)";
     bannerT = seconds;
   }
@@ -395,7 +403,7 @@ function startGame(THREE, mount, opts) {
   rim.position.set(-5, 4.5, -8);
   scene.add(rim);
 
-  const premiumRender = createArcadePremiumRenderPipeline({
+  let premiumRender = canvasFlight ? createCanvasPremiumBridge() : createArcadePremiumRenderPipeline({
     THREE,
     renderer,
     scene,
@@ -421,7 +429,7 @@ function startGame(THREE, mount, opts) {
   premiumRender.resize(width(), height());
 
   function reassessQualityTier() {
-    qualityTier = detectQualityTier();
+    qualityTier = canvasFlight ? "low" : detectQualityTier();
     const nextRenderTier = rocketRenderTierForViewport(
       qualityTier,
       width(),
@@ -642,6 +650,7 @@ function startGame(THREE, mount, opts) {
   const setpieceWrap = Math.max(1, setpieceBudget.setpieceCopies) * 5.8;
   const yieldSceneryFrame = () => new Promise(resolve => window.requestAnimationFrame(() => resolve()));
   const sceneryReady = (async () => {
+    if (canvasFlight) return;
     // Loading every cached clone in one Promise microtask burst blocks steering
     // and looks like a frozen game. Stream one decorative clone per frame; the
     // complete procedural route stays visible throughout the load.
@@ -718,6 +727,7 @@ function startGame(THREE, mount, opts) {
   planetRing.rotation.y = 0.24;
   planetGroup.add(planetRing);
   planetGroup.position.set(14, 10, -49);
+  farPlanet.material.transparent=planetRing.material.transparent=true;
   scene.add(planetGroup);
 
   // ── Per-theme backdrop glow (a distant "sun"/nebula core) — recoloured each
@@ -743,7 +753,7 @@ function startGame(THREE, mount, opts) {
   const planets = [];
   for (let i = 0; i < 3; i += 1) {
     const hue = Math.floor(Math.random() * 360);
-    const mesh = new THREE.Mesh(new THREE.SphereGeometry(2.2, 24, 24), new THREE.MeshBasicMaterial({ map: planetTexture(hue) }));
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(2.2, 24, 24), new THREE.MeshBasicMaterial({ map: planetTexture(hue),transparent:true }));
     mesh.position.set((Math.random() - 0.5) * 34, 4 + Math.random() * 10, -70 - i * 8);
     scene.add(mesh); planets.push(mesh);
   }
@@ -840,7 +850,7 @@ function startGame(THREE, mount, opts) {
   nozzle.position.z = 1.16;
   ship.add(nozzle);
   const fallbackHull = [...ship.children];
-  const courier = attachRocketCourier(ship, {
+  const courier = canvasFlight ? {ready:Promise.resolve(),dispose(){}} : attachRocketCourier(ship, {
     isCurrent: () => !disposed && !sceneryClosed,
     onReady: model => {
       renderGate.invalidate();
@@ -963,15 +973,12 @@ function startGame(THREE, mount, opts) {
       new THREE.MeshBasicMaterial({ color: 0x2b5fd0, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false })
     );
     group.add(glowIn);
-    const sprite = labelSprite(word);
-    group.add(sprite);
     group.position.set(laneX(lane), 1.05, -46);
     group.userData = {
       word, correct, lane, orb, cage, halo, alive: true, tries: tries || 0,
       approachCueSpoken: false,
       setFade: a => {
         mat.uniforms.uFade.value = a;
-        sprite.material.opacity = a;
         glowIn.material.opacity = 0.18 * a;
         cage.material.opacity = 0.36 * a;
         halo.material.opacity = 0.36 * a;
@@ -1062,6 +1069,33 @@ function startGame(THREE, mount, opts) {
   }
 
   // ── State ────────────────────────────────────────────────────────────────
+  let readable = null, selected = null, pressedCarrier = null;
+  const flight = createRocketFlightView(hud,renderer,opts.difficulty,chooseCarrier);
+  function clearChoice() {
+    selected=readable=pressedCarrier=null;
+    flight.reset();
+  }
+  function chooseCarrier(carrier) {
+    if (!carrier || carrier!==readable || !running || paused || document.hidden || !carrier.userData.alive) return;
+    moveLane(carrier.userData.lane-laneIx);
+  }
+  function presentFlight() {
+    const noseZ=ship.position.z-1.9;
+    const active = running && !paused && !document.hidden;
+    readable=active ? leadingRocketWord(bubbles,noseZ) : null;
+    if (selected!==readable) selected=null;
+    // The native face takes over from its incoming orb. Keep the next
+    // approach in depth so a single word always owns the visible ring.
+    for (const bubble of bubbles) if (bubble.userData.word) bubble.visible=bubble!==readable;
+    const contrast = readable ? .18 : 1;
+    farPlanet.material.opacity=contrast;
+    planetRing.material.opacity=contrast*.6;
+    for (const planet of planets) planet.material.opacity=contrast;
+    flight.render({w:width(),h:height(),shipX:ship.position.x/laneX(2),bank:ship.rotation.z,noseZ,
+      word:readable,selected,bubbles,elapsed,reducedMotion:reduceMotion,theme,active,dock});
+    station.draw({w:width(),h:height(),elapsed,reducedMotion:reduceMotion,caught,needed,
+      reading:Boolean(readable),dock,shipX:ship.position.x/laneX(2)});
+  }
   let laneIx = 1;
   hud.dataset.rocketLane = String(laneIx);
   let bubbles = [];
@@ -1070,14 +1104,16 @@ function startGame(THREE, mount, opts) {
   let caught = 0;
   let needed = 0;
   let wrongHits = 0;
-  let missed = 0; // correct words that flew past uncaught this round
   let roundIx = Math.max(0, Math.min(Number(opts.startLevel) || 0, ROUNDS_PER_GAME - 1));
   let running = false, pendingRoundCue = null;
   let last = 0;
+  let dock=0;
+  const homeward=Boolean(opts.journey?.returnJourney);
+  const station=createRocketStation(hud,opts.progressScopeKey,opts.difficulty,()=>running&&!paused&&!document.hidden,opts.journey);
   let shakeV = 0;
   let hearts = 3;
   let elapsed = 0;
-  let score = 0, caughtTotal = 0, neededTotal = 0, wrongTotal = 0, missedTotal = 0, deaths = 0;
+  let score = 0, caughtTotal = 0, neededTotal = 0, wrongTotal = 0;
   const bursts = [];
   // ── quality-pass state (missions 1-5) ────────────────────────────────────
   let rollT = 0, rollDir = 0, shipPulse = 0;       // bank flourish + catch pulse
@@ -1153,7 +1189,6 @@ function startGame(THREE, mount, opts) {
     combo += 1;
     const c = el("combo");
     if (c && combo >= 2) { c.style.display = "block"; c.textContent = "×" + combo; c.style.transform = "scale(1.4)"; setTimeout(() => { c.style.transform = "scale(1)"; }, 120); }
-    if (combo % 5 === 0) queue.splice(Math.min(2, queue.length), 0, { ring: true }); // Wipeout boost ring every 5
   }
   function resetCombo() { combo = 0; const c = el("combo"); if (c) c.style.display = "none"; }
   let finaleComet = null;
@@ -1170,24 +1205,31 @@ function startGame(THREE, mount, opts) {
     sfx(playPopSound);
   }
   function requeueMissed(data) {
-    // Catch-up: a correct word that slipped past comes back. After 2 tries it
-    // returns in the ship's OWN lane (a guaranteed catch) — a word is never lost.
+    // A missed target returns on a fresh pass. Even the late same-lane
+    // assist still needs a new press on this word.
     const tries = (data.tries || 0) + 1;
-    missed += 1; // a missed catch counts as a mistake in the end-of-game rubric
-    resetCombo(); // a correct word slipping past breaks the streak
     missCue();
     if (approachCueCarrier?.userData?.word === data.word) clearApproachCue();
     if (tries <= 2) queue.splice(Math.min(3, queue.length), 0, { word: data.word, correct: true, tries });
-    else queue.splice(Math.min(1, queue.length), 0, { word: data.word, correct: true, tries, guaranteed: true });
+    else queue.splice(Math.min(1, queue.length), 0, { word: data.word, correct: true, tries, sameLane: true });
   }
   function updateHearts() { el("hearts").textContent = "❤".repeat(Math.max(0, hearts)) + "♡".repeat(Math.max(0, 3 - hearts)); }
   function loseHeart() {
     if (hearts <= 0) return;
-    hearts -= 1; wrongHits += 1; updateHearts(); sfx(playSoftBuzz); shakeV = 0.55;
-    if (hearts <= 0) { deaths += 1; retryRound(); }
+    hearts -= 1; updateHearts(); sfx(playSoftBuzz); shakeV = 0.55;
+    if (hearts <= 0) retryRound();
   }
 
   function startRound() {
+    clearChoice();
+    dock=0;
+    ship.position.z=4.05;
+    shipShadow.visible=true;
+    station.start(roundIx);
+    elapsed = 0;
+    // A saved planet owns its random stream. Decorative particles and
+    // frame rate never consume the words, obstacles or lane sequence.
+    random = gameRandom(String(opts.sessionSeed || 0)+":"+roundIx);
     clearApproachCue();
     theme = ROUND_THEMES[(roundIx + (opts.journey?.route || 0)) % ROUND_THEMES.length];       // themed sector
     fogTarget.set(theme.fog); ambientTarget.set(theme.ambient); // tweened in tick
@@ -1244,7 +1286,9 @@ function startGame(THREE, mount, opts) {
     roundTarget = target;
     const round = buildRocketRunRound(target, { count, difficulty: opts.difficulty, random });
     el("letter").textContent = target;
-    el("copy").innerHTML = "Catch the <b>" + target + "</b> words!";
+    el("copy").textContent = target === "c" || target === "k"
+      ? "Catch /k/ as in cat or kite."
+      : `Catch words starting with /${target}/.`;
     syncHearTargetControl();
     const seq = round.sequence.map(item => ({ word: item.word, correct: item.correct }));
     // Interleave meteors to dodge — more the deeper you get, scaled by the sector.
@@ -1256,13 +1300,15 @@ function startGame(THREE, mount, opts) {
     const meteorCount = isEasy
       ? (roundIx === 0 ? 0 : Math.min(3, 1 + Math.floor(roundIx / 3)))
       : Math.min(10, Math.round((2 + roundIx * 0.6) * (theme.meteorMul || 1)));
-    for (let i = 0; i < meteorCount; i += 1) seq.splice(Math.floor(Math.random() * (seq.length + 1)), 0, { meteor: true });
-    seq.splice(Math.floor(Math.random() * (seq.length + 1)), 0, { heart: true }); // a life to win back
-    queue = seq;
+    for (let i = 0; i < meteorCount; i += 1) seq.splice(Math.floor(random() * (seq.length + 1)), 0, { meteor: true });
+    seq.splice(Math.floor(random() * (seq.length + 1)), 0, { heart: true }); // a life to win back
+    // Keep the seeded lane stream identical. Optional fuel has its own lane
+    // rule and uses a free encounter, never a second task on a reading gate.
+    queue = seq.flatMap((item,i)=>item.word && seq[i+1]?.word && i%4===1
+      ? [item,{ring:true,lane:rocketCourseLane((roundIx+i)%3,homeward)}] : [item]);
     needed = round.needed;
     caught = 0;
     wrongHits = 0;
-    missed = 0;
     hearts = 3;
     bubbles = [];
     spawnTimer = 0.3;
@@ -1270,7 +1316,7 @@ function startGame(THREE, mount, opts) {
     resetCombo();
     setFuel();
     updateHearts();
-    showBanner("Round " + (roundIx + 1) + " — " + theme.name);
+    showBanner(roundIx===0 ? (homeward ? "Fly through fuel arcs to bring scouts home" : "Tap a word or steer to it") : "Round " + (roundIx + 1) + " — " + theme.name);
     if (paused || document.hidden) pendingRoundCue = target;
     else sfx(() => speakPhoneme(target));
     if (roundIx === ROUNDS_PER_GAME - 1 && !finaleComet) spawnFinaleComet(); // Comet Chase finale
@@ -1278,15 +1324,16 @@ function startGame(THREE, mount, opts) {
     if (opts.onCheckpoint) opts.onCheckpoint(roundIx, ROUNDS_PER_GAME);
   }
 
-  function moveLane(dir) {
+  function moveLane(dir,carrier=readable) {
     const canSteer = !paused && !introActive && (running || countdownT > 0);
-    if (!canSteer) return;
+    if (!canSteer || document.hidden) return;
     const next = Math.max(0, Math.min(2, laneIx + dir));
+    selected = carrier && carrier===readable && carrier.userData.lane===next ? carrier : null;
     if (next !== laneIx) {
       laneIx = next;
       hud.dataset.rocketLane = String(laneIx);
       rollT = 0.38;
-      rollDir = dir;
+      rollDir = Math.sign(dir);
       sfx(playTapSound);
     }
   }
@@ -1308,11 +1355,12 @@ function startGame(THREE, mount, opts) {
   function resolveBubble(bubble) {
     if (approachCueCarrier === bubble) clearApproachCue();
     bubble.userData.alive = false;
-    const hit = bubble.userData.lane === laneIx;
+    const hit = bubble.userData.lane===laneIx && (!bubble.userData.word || (bubble===readable && bubble===selected));
+    if (bubble === readable) clearChoice();
     if (bubble.userData.ring) {
       // Boost ring: fly through in the right lane for a Wipeout speed burst. Never
       // a penalty in the wrong lane — it just passes.
-      if (hit) { boostT = 1.6; addScore(25); sfx(playWhoosh); burst(bubble.position, 0x59ffe0); }
+      if (hit) { boostT = 1.6; station.fuel(); showBanner("Fuel arc!"); sfx(playWhoosh); burst(bubble.position, 0x59ffe0); }
       scene.remove(bubble); disposeGroup(bubble);
       return;
     }
@@ -1340,7 +1388,12 @@ function startGame(THREE, mount, opts) {
       // collision would make the next carrier's cue stale or overlap it.
       say(() => speakPhoneme(roundTarget));
       burst(bubble.position, 0x8affc0);
+    } else if (!hit && bubble.userData.correct) {
+      // Crossing the nose in another lane is a steering miss. Give the same
+      // word another approach, with no incorrect reading response.
+      requeueMissed(bubble.userData);
     } else if (hit && !bubble.userData.correct) {
+      wrongHits += 1;
       // Wrong word = SOFT penalty (hearts are for meteors only): the bubble
       // bounces off the shield, the combo breaks, and we flash + speak the
       // contrast ("map starts with m") so the hit teaches the sound difference.
@@ -1365,6 +1418,7 @@ function startGame(THREE, mount, opts) {
   }
 
   function clearField() {
+    clearChoice();
     // Remove every in-flight bubble/meteor from the SCENE, not just the array —
     // this is what used to leave frozen "ghost" words behind between rounds.
     for (const b of bubbles) { b.userData.alive = false; scene.remove(b); disposeGroup(b); }
@@ -1394,7 +1448,7 @@ function startGame(THREE, mount, opts) {
     // (plus a heart) — the round loops until they've caught enough or run out of hearts.
     const round = buildRocketRunRound(roundTarget, { count, difficulty: opts.difficulty, random });
     for (const item of round.sequence) queue.push({ word: item.word, correct: item.correct });
-    queue.splice(Math.floor(Math.random() * (queue.length + 1)), 0, { heart: true });
+    queue.splice(Math.floor(random() * (queue.length + 1)), 0, { heart: true });
   }
 
   function retryRound() {
@@ -1404,7 +1458,7 @@ function startGame(THREE, mount, opts) {
     clearField();
     const overlay = showOverlay(
       '<div><div style="font-size:2rem;font-weight:700;margin-bottom:8px">Out of fuel!</div>' +
-      '<div style="opacity:.85;margin-bottom:14px">Catch the <b>' + roundTarget + '</b> words to reach the next planet.</div>' +
+      '<div style="opacity:.85;margin-bottom:14px">Catch words starting with <b>/' + (roundTarget === 'c' ? 'k' : roundTarget) + '/</b> to reach the next planet.</div>' +
       '<button type="button" data-rr="retry" style="' + overlayButtonStyle + '">Try again →</button></div>'
     );
     const retry = overlay.querySelector('[data-rr="retry"]');
@@ -1420,7 +1474,15 @@ function startGame(THREE, mount, opts) {
     if (!running) return; // idempotent — a death and a caught>=needed can both fire in one frame
     running = false;
     clearField();
-    caughtTotal += caught; neededTotal += needed; wrongTotal += wrongHits; missedTotal += missed;
+    dock=.001;
+    station.dock();
+    const {wing,port}=station.snapshot();
+    showBanner(wing+" wing · Docking at "+port);
+  }
+  function completeDock() {
+    const arrival=station.snapshot();
+    station.next();
+    caughtTotal += caught; neededTotal += needed; wrongTotal += wrongHits;
     const stars = rocketRunStars(caught, needed, wrongHits);
     el("stars").textContent = "★".repeat(stars) + "✩".repeat(3 - stars);
     sfx(playStarChime);
@@ -1431,8 +1493,10 @@ function startGame(THREE, mount, opts) {
     }
     const nextTheme = ROUND_THEMES[(roundIx + (opts.journey?.route || 0)) % ROUND_THEMES.length];
     const overlay = showOverlay(
-      '<div><div style="font-size:2rem;font-weight:700;margin-bottom:4px">Planet reached!</div>' +
-      '<div style="opacity:.85;margin-bottom:12px">Entering the <b>' + nextTheme.name + '</b></div>' +
+      '<div data-rr="landing"><span>' + arrival.place + ' · ' + roundIx + ' / ' + ROUNDS_PER_GAME + '</span>' +
+      '<strong>' + arrival.port + ' · ' + arrival.wing + ' wing restored!</strong>' +
+      (homeward && arrival.fuel ? '<div>'+arrival.fuel+(arrival.fuel===1?' scout':' scouts')+' safely home</div>' : '') +
+      '<div>Next stop: '+rocketDestination(roundIx,opts.journey?.route||0,homeward)+' · '+nextTheme.name+'</div>' +
       '<button type="button" data-rr="next" style="' + overlayButtonStyle + '">Next sound →</button></div>'
     );
     const next = overlay.querySelector('[data-rr="next"]');
@@ -1446,16 +1510,16 @@ function startGame(THREE, mount, opts) {
 
   function finishGame() {
     sfx(playCelebrationFanfare);
-    // Mistakes = heart-losing hits + correct words that flew past uncaught.
-    // Without the misses, endRound only fires at caught >= needed, so rubric
-    // accuracy was a structural 100% and stars could never drop below 2.
-    const stars = starRubric({ correct: caughtTotal, total: neededTotal, mistakes: wrongTotal + missedTotal, deaths });
+    // Only a deliberate collision with a distractor is a wrong word.
+    // Meteors and missed lanes already have their own motor consequences.
+    const stars = starRubric({ correct: caughtTotal, total: neededTotal, mistakes: wrongTotal, deaths: 0 });
     // Comet Chase finale: a burst of confetti as the run completes.
     const confettiColors = [0xffd34e, 0x59ffe0, 0xff7a9c, 0x8affc0];
     for (let i = 0; i < 6; i += 1) burst({ x: (Math.random() - 0.5) * 6, y: 1 + Math.random() * 3, z: 3 }, confettiColors[i % 4]);
     const overlay = showOverlay(
       '<div style="display:grid;gap:6px;justify-items:center;max-width:100%;max-height:100%;overflow:auto;padding:4px;box-sizing:border-box">' +
       '<div style="font-size:clamp(1.2rem,4vw,2rem);font-weight:800">You caught the comet!</div>' +
+      '<div data-rr="home">' + station.snapshot().place + ' · ' + (homeward ? 'Home at ' : 'Docked at ') + station.snapshot().port + '</div>' +
       '<div data-rr="rstars" style="font-size:2.3rem;letter-spacing:8px;min-height:2.5rem">✩✩✩</div>' +
       '<div style="font-size:1.15rem;opacity:.9">Score <b data-rr="rscore">0</b></div>' +
       '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;max-width:520px">' +
@@ -1503,22 +1567,43 @@ function startGame(THREE, mount, opts) {
   }
 
   // ── Controls ─────────────────────────────────────────────────────────────
-  const onLeft = () => moveLane(-1);
-  const onRight = () => moveLane(1);
+  // An auto-repeat may finish the original lane change. It can never
+  // become a fresh answer on a carrier spawned under a held finger.
+  const rememberPress = () => { pressedCarrier=readable; };
+  const cancelPress = () => { pressedCarrier=selected=null; };
+  hud.addEventListener("pointerdown", rememberPress,true);
+  hud.addEventListener("pointercancel",cancelPress,true);
+  const onLeft = () => moveLane(-1,pressedCarrier);
+  const onRight = () => moveLane(1,pressedCarrier);
   const detachSteerZones = attachSteerZones({ left: el("left-zone"), right: el("right-zone"), onLeft, onRight });
-  const detachLeftControl = attachRocketPressControl(el("left-control"), onLeft);
-  const detachRightControl = attachRocketPressControl(el("right-control"), onRight);
+  const leftSteering = attachRocketPressControl(el("left-control"), repeat=>moveLane(-1,repeat ? selected : readable));
+  const rightSteering = attachRocketPressControl(el("right-control"), repeat=>moveLane(1,repeat ? selected : readable));
+  function cancelSteering() {
+    leftSteering.release();
+    rightSteering.release();
+    clearChoice();
+  }
+  window.addEventListener("blur", cancelSteering);
+  document.addEventListener("visibilitychange", cancelSteering);
   const onKey = event => {
+    if(event.repeat && ["Enter"," "].includes(event.key) && event.target?.matches?.("[data-rr-steer-control]")) {
+      event.preventDefault();
+      return;
+    }
     const steeringControlOwnsFocus = event.target?.matches?.('[data-rr="left-control"],[data-rr="right-control"]');
     if (isInteractiveKeyTarget(event.target, event.key) && !steeringControlOwnsFocus) return;
     const direction = laneDirectionForKey(event.key);
     if (direction) {
       event.preventDefault();
-      moveLane(direction);
+      moveLane(direction,event.repeat ? selected : readable);
+    } else if (event.key === "ArrowUp" && !event.repeat) {
+      event.preventDefault();
+      chooseCarrier(readable);
     }
   };
   window.addEventListener("keydown", onKey);
-  const detachSwipeSteer = attachSwipeSteer(renderer.domElement, { threshold: 40, onSteer: dir => moveLane(dir) });
+  renderer.domElement.addEventListener("pointerdown",rememberPress);
+  let detachSwipeSteer = attachSwipeSteer(renderer.domElement, { threshold: 40, onSteer: dir => moveLane(dir,pressedCarrier) });
 
   const detachResize = attachResize({
     mount,
@@ -1534,7 +1619,10 @@ function startGame(THREE, mount, opts) {
     if (graphicsLoading) { last = now; return; }
     if (paused || document.hidden) {
       last = now;
-      if (renderGate.shouldRender(true)) premiumRender.render(0);
+      if (renderGate.shouldRender(true)) {
+        presentFlight();
+        premiumRender.render(0);
+      }
       return;
     }
     renderGate.shouldRender(false);
@@ -1622,14 +1710,20 @@ function startGame(THREE, mount, opts) {
     if (cometStreak.userData.run > 0) { cometStreak.userData.run -= dt; cometStreak.position.x += dt * 34; cometStreak.material.opacity = Math.max(0, cometStreak.userData.run / 1.2) * 0.8; }
     if (finaleComet) { finaleComet.position.x = -14 + Math.sin(elapsed * 0.3) * 8; finaleComet.rotation.y += dt * 0.4; }
 
-    const shipTargetX = laneX(laneIx);
+    if (dock>0 && dock<1) {
+      dock=Math.min(1,dock+dt/(reduceMotion ? .65 : 1.35));
+      shipShadow.visible=false;
+      ship.position.z=4.05-(reduceMotion?0:7.5*dock*dock);
+      if (dock===1) completeDock();
+    }
+    const shipTargetX = dock ? 0 : laneX(laneIx);
     ship.position.x += (shipTargetX - ship.position.x) * arcadeDampingFactor(dt, 12 / 60);
-    ship.rotation.z = (shipTargetX - ship.position.x) * -0.25;
+    ship.rotation.z = reduceMotion ? 0 : Math.max(-.52,Math.min(.52,(shipTargetX - ship.position.x) * -.25));
     if (rollT > 0) { ship.rotation.z += Math.sin((1 - rollT / 0.38) * Math.PI) * -rollDir * 0.7; rollT -= dt; }
     shipShadow.position.x = ship.position.x;
     shipShadow.scale.setScalar(1 + Math.abs(ship.rotation.z) * 0.18 + (boost > 1 ? 0.18 : 0));
     shipShadow.material.opacity = 0.34 + (boost > 1 ? 0.1 : 0);
-    camera.position.y = 2.6 + Math.sin(elapsed * 1.3) * 0.05;
+    camera.position.y = 2.6;
     shipPulse = Math.max(0, shipPulse - dt); ship.scale.setScalar(SHIP_BASE_SCALE * (1 + shipPulse * 0.3));
     const bl = boost > 1 ? 1.6 : 1;
     const fl = (0.9 + Math.random() * 0.25) * bl;
@@ -1657,15 +1751,15 @@ function startGame(THREE, mount, opts) {
 
     if (running) {
       const longestClip = Math.max(0.8, ...bubbles.filter(b => b.userData.alive && b.userData.word).map(b => wordAudioDuration(b.userData.word)), queue[0]?.word ? wordAudioDuration(queue[0].word) : 0);
-      const wordSpeed = rocketWordSpeed(11 * speed * boost, longestClip);
+      const wordSpeed = rocketWordSpeed(11 * speed, longestClip);
       const previousWord = bubbles.filter(b => b.userData.alive && b.userData.word).sort((a, b) => a.position.z - b.position.z)[0];
-      // Reserve separation for the fastest possible later boost; all words
-      // share a velocity so short clips cannot overtake longer recordings.
+      // All encounters share a velocity so a short clip or a fuel arc
+      // cannot overtake a longer recording. Boost affects only scenery.
       const spawnClear = !queue[0]?.word || !previousWord || previousWord.position.z + 46 >= rocketWordSpeed(Infinity, longestClip) * rocketWordSpacing(longestClip, opts.difficulty);
       spawnTimer -= dt;
       if (spawnTimer <= 0 && queue.length && spawnClear) {
         const item = queue.shift();
-        const lane = item.guaranteed ? laneIx : Math.floor(Math.random() * 3);
+        const lane = item.ring ? item.lane : item.sameLane ? laneIx : rocketCourseLane(Math.floor(random() * 3),homeward);
         bubbles.push(item.ring ? makeRing(lane) : item.heart ? makeHeart(lane) : item.meteor ? makeMeteor(lane) : makeBubble(item.word, item.correct, lane, item.tries));
         // Simultaneous word pairs cannot both receive an intelligible approach
         // cue. Separate encounters also preserve a readable steering window.
@@ -1675,9 +1769,7 @@ function startGame(THREE, mount, opts) {
       cueNearestApproach(noseZ, wordSpeed);
       for (const bubble of bubbles) {
         if (!bubble.userData.alive) continue;
-        const travelSpeed = bubble.userData.word
-          ? wordSpeed
-          : 11 * speed * boost;
+        const travelSpeed = wordSpeed;
         bubble.position.z += dt * travelSpeed;
         if (bubble.userData.meteor) bubble.userData.rock.rotation.x += dt * 1.8;
         else if (bubble.userData.ring) bubble.rotation.z += dt * 1.4;
@@ -1726,7 +1818,10 @@ function startGame(THREE, mount, opts) {
     }
     for (let i = bursts.length - 1; i >= 0; i -= 1) if (bursts[i].life <= 0) bursts.splice(i, 1);
 
-    if (!reduceMotion && shakeV > 0) { camera.position.x = Math.sin(now * 0.08) * shakeV; shakeV = Math.max(0, shakeV - dt * 1.2); } else { camera.position.x *= Math.pow(0.8, dt * 60); }
+    // A bump rocks the craft. The horizon stays put.
+    if (!reduceMotion && shakeV>0) ship.rotation.z+=Math.sin(now*.06)*shakeV*.28;
+    shakeV=Math.max(0,shakeV-dt*1.2);
+    presentFlight();
     const renderedTier = premiumRender.render(dt);
     if (renderedTier !== renderTier) {
       renderTier = renderedTier;
@@ -1739,6 +1834,7 @@ function startGame(THREE, mount, opts) {
 
   let paused = false, savedRunning = false, introActive = false;
   function pause() {
+    cancelSteering();
     if (paused) return;
     paused = true;
     savedRunning = running;
@@ -1749,10 +1845,27 @@ function startGame(THREE, mount, opts) {
   function resume() { if (!paused || introActive) return; paused = false; last = performance.now(); if (savedRunning) running = true; }
 
   const detachContextGuard = attachContextLossGuard(renderer, {
-    onLost: pause,
-    onRestored: () => {
-      premiumRender.restoreContext();
-      resume();
+    onLost: () => {
+      if (disposed || canvasFlight) return;
+      // Never clear or rebuild the current approach. Keep the original native
+      // button, pressed carrier, audio owner, word window and docking state.
+      detachContextGuard();
+      detachSwipeSteer();
+      renderer.domElement.removeEventListener("pointerdown",rememberPress);
+      premiumRender.destroy();
+      host.switchCanvas("webgl-context-lost");
+      canvasFlight=true;
+      premiumRender=createCanvasPremiumBridge();
+      qualityTier=renderTier="low";
+      applyQualityTier(renderer,renderTier);
+      renderer.setSize(width(),height());
+      renderer.domElement.dataset.rocketRenderer=host.mode;
+      renderer.domElement.addEventListener("pointerdown",rememberPress);
+      detachSwipeSteer=attachSwipeSteer(renderer.domElement,{threshold:40,onSteer:dir=>moveLane(dir,pressedCarrier)});
+      applyRocketQualitySettings();
+      renderGate.invalidate();
+      last=performance.now();
+      if (!graphicsLoading) presentFlight();
     }
   });
   function teardown() {
@@ -1764,9 +1877,16 @@ function startGame(THREE, mount, opts) {
     clearApproachCue();
     loop.stop();
     detachContextGuard();
+    document.removeEventListener("visibilitychange", cancelSteering);
+    window.removeEventListener("blur", cancelSteering);
+    hud.removeEventListener("pointerdown",rememberPress,true);
+    hud.removeEventListener("pointercancel",cancelPress,true);
+    renderer.domElement.removeEventListener("pointerdown",rememberPress);
+    station.dispose();
+    flight.dispose();
     detachSteerZones();
-    detachLeftControl();
-    detachRightControl();
+    leftSteering.detach();
+    rightSteering.detach();
     detachSwipeSteer();
     motionQuery?.removeEventListener?.("change", syncMotionPreference);
     window.removeEventListener("keydown", onKey);
@@ -1816,9 +1936,11 @@ function startGame(THREE, mount, opts) {
     clearTimeout(sceneryTimeout);
     if (disposed) return;
     premiumRender.prepareObject(scene);
-    const prepare = () => warmArcadeScene({ renderer, scene, camera, isCurrent: () => !disposed,
+    const prepare = () => renderer.domElement?.dataset.rocketRenderer==="canvas"
+      ? {status:"canvas-ready"} : warmArcadeScene({ renderer, scene, camera, isCurrent: () => !disposed,
       renderFrame: () => premiumRender.render(0) });
     let warmup = await prepare();
+    if (renderer.domElement?.dataset.rocketRenderer==="canvas") warmup={status:"canvas-ready"};
     if (!disposed && warmup.status === 'partial') {
       // A failed decorative image must not defer its first upload into play.
       // Retain the complete original hull/corridor, as with failed model loads.
@@ -1842,10 +1964,19 @@ function startGame(THREE, mount, opts) {
     startRound();
     if (paused) { savedRunning = running; running = false; }
   })();
-  return { teardown, pause, resume, ready, ...(import.meta.env.DEV ? { debugSnapshot: () => ({ paused, graphicsLoading, warmup: graphicsWarmup, elapsedSeconds: elapsed, lane: laneIx, shipX: ship.position.x, round: roundIx, countdown: countdownT, boost: boostT }) } : {}) };
+  return { teardown, pause, resume, ready, ...(import.meta.env.DEV ? { debugSnapshot: () => ({ paused, graphicsLoading, warmup: graphicsWarmup, elapsedSeconds: elapsed, lane: laneIx, shipX: ship.position.x, round: roundIx, countdown: countdownT, boost: boostT,
+    caught, needed, wrongHits, target:roundTarget,renderer:host.mode,
+    station:station.snapshot(),dock,fuelArcs:bubbles.filter(b=>b.userData.ring).map(b=>b.userData.lane),
+    readableWord:readable?.userData.word || null,selectedWord:selected?.userData.word||null,
+    queued:queue.filter(row=>row.word).map(({word,correct,tries})=>({word,correct,tries})),
+    carriers:bubbles.filter(row=>row.userData.word).map(({userData,position})=>({
+      word:userData.word, correct:userData.correct, tries:userData.tries,
+      lane:userData.lane, lead:ship.position.z - 1.9 - position.z
+    }))
+  }) } : {}) };
 }
 
-export default function RocketRunGame({ difficulty = "easy", sessionSeed = 0, journey = null, startLevel = 0, onScoreUpdate, onProgressUpdate, onComplete, onCheckpoint, onEngineReady, onExit, onRequestNextLevel, onRequestReplay, isSoundEnabled = true }) {
+export default function RocketRunGame({ progressScopeKey="default", difficulty = "easy", sessionSeed = 0, journey = null, startLevel = 0, onScoreUpdate, onProgressUpdate, onComplete, onCheckpoint, onEngineReady, onExit, onRequestNextLevel, onRequestReplay, isSoundEnabled = true }) {
   const mountRef = useRef(null);
   const [status, setStatus] = useState("loading");
   const soundRef = useRef(isSoundEnabled);
@@ -1861,7 +1992,7 @@ export default function RocketRunGame({ difficulty = "easy", sessionSeed = 0, jo
       .then(async THREE => {
         if (cancelled || !mountRef.current || !THREE) return;
         try {
-          api = startGame(THREE, mountRef.current, { difficulty, sessionSeed, journey, startLevel, onScoreUpdate, onProgressUpdate, onComplete, onCheckpoint, onExit, onRequestNextLevel, onRequestReplay, getSound: () => soundRef.current });
+          api = startGame(THREE, mountRef.current, { progressScopeKey, difficulty, sessionSeed, journey, startLevel, onScoreUpdate, onProgressUpdate, onComplete, onCheckpoint, onExit, onRequestNextLevel, onRequestReplay, getSound: () => soundRef.current });
           if (onEngineReady) onEngineReady(api);
           await api.ready;
           if (!cancelled) setStatus("playing");
@@ -1886,13 +2017,13 @@ export default function RocketRunGame({ difficulty = "easy", sessionSeed = 0, jo
     <div
       className="rocket-run"
       ref={mountRef}
-      style={{ position: "relative", width: "100%", height: "100%", minHeight: "420px", borderRadius: "20px", overflow: "hidden", background: "#070b1e" }}
+      style={{ position: "relative", width: "100%", height: "100%", minHeight: "min(420px, 100dvh)", borderRadius: "20px", overflow: "hidden", background: "#070b1e" }}
     >
       {status === "loading" && (
         <div className="rocket-run-status" style={statusStyle}>Loading the launchpad…</div>
       )}
       {status === "error" && (
-        <div className="rocket-run-status" style={statusStyle}>This game needs 3D graphics. Try refreshing the page, or pick another game!</div>
+        <div className="rocket-run-status" style={statusStyle}>Could not open the launchpad. Try refreshing the page.</div>
       )}
     </div>
   );

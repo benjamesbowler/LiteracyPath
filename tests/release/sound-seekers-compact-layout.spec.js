@@ -1,16 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-const PREVIEW = "/preview/quest-preview.html";
-const FIXTURE = "s1-primary-echo-search";
+if (process.platform === 'darwin') test.use({ channel: 'chromium' });
+test.use({ hasTouch: true });
 
-function fixtureUrl(scope) {
-  const params = new URLSearchParams({
-    fixture: FIXTURE,
-    reset: "1",
-    scope,
-    sound: "1"
-  });
-  return `${PREVIEW}?${params}`;
+async function openCampaign(page, scope) {
+  await page.goto('/preview/rounded-campaign.html?stage=meadow-01&simple=1&scope=' + scope);
+  await page.locator('.rc-title .rc-primary').tap();
+  const game = page.locator('[data-sound-seekers-game="rounded-campaign"]');
+  await expect(game).toHaveAttribute('data-mode', 'explore');
+  await expect(game).toHaveAttribute('data-scene-ready', 'true');
 }
 
 async function expectVisiblePreschoolTargets(page, locator) {
@@ -41,21 +39,36 @@ async function expectVisiblePreschoolTargets(page, locator) {
 
 for (const viewport of [
   { width: 568, height: 320 },
-  { width: 720, height: 450 }
+  { width: 720, height: 450 },
+  { width: 844, height: 390 }
 ]) {
   test(`compact expedition keeps movement and learning controls in frame at ${viewport.width}x${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await page.goto(fixtureUrl(`compact-layout-${viewport.width}x${viewport.height}`));
+    await openCampaign(page, `compact-layout-${viewport.width}x${viewport.height}`);
 
-    const game = page.locator('[data-sound-seekers-game="v2"]');
-    await expect(game).toHaveAttribute("data-view", "expedition");
-    const movement = page.locator("[data-ss-fallback-controls] button");
-    const learning = page.locator("[data-ss-action-layer] button");
+    const movement = page.locator(".rc-movement button");
+    const learning = page.getByRole("button", { name: "Walk to Muddy", exact: true });
+    await expectVisiblePreschoolTargets(page, page.locator(".rc-jump"));
     await expect(movement).toHaveCount(4);
     await expect(learning).toHaveCount(1);
 
     await expectVisiblePreschoolTargets(page, movement);
     await expectVisiblePreschoolTargets(page, learning);
+
+    // The second beacon sits close above Muddy. Neither mission may turn
+    // into a keyboard-only stop or take the other one's tap.
+    const first = page.getByRole("button", { name: "Walk to Muddy: Listen at the Roots", exact: true });
+    const second = page.getByRole("button", { name: "Walk to Muddy: Soap on the Shelf", exact: true });
+    for (const marker of [first, second]) {
+      await expect(marker).toBeVisible();
+      await expectVisiblePreschoolTargets(page, marker);
+      await expect.poll(() => marker.evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        return document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2) === node;
+      })).toBe(true);
+    }
+    await second.tap();
+    await expect(page.locator(".rc-landscape canvas")).toHaveAttribute("data-navigation-target", "meadow-01-2");
 
     expect(await page.evaluate(() => ({
       documentOverflow: document.documentElement.scrollWidth
@@ -69,29 +82,29 @@ for (const viewport of [
 
 test("phone modal paints above expedition toolbar", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(fixtureUrl("compact-layout-modal"));
-  await expect(page.locator('[data-sound-seekers-game="v2"]')).toHaveAttribute("data-view", "expedition");
-
-  await page.getByRole("button", { name: "Game settings" }).click();
-  await expect(page.getByRole("dialog", { name: "Game settings" })).toBeVisible();
-
-  const stacking = await page.evaluate(() => {
-    const modal = document.querySelector(".ss-modal-layer");
-    const toolbar = document.querySelector(".ss-expedition__route-tools");
-    const toolbarBounds = toolbar.getBoundingClientRect();
-    const point = document.elementFromPoint(
-      toolbarBounds.left + toolbarBounds.width / 2,
-      toolbarBounds.top + toolbarBounds.height / 2
-    );
-    return {
-      modalZ: Number.parseInt(getComputedStyle(modal).zIndex, 10),
-      toolbarZ: Number.parseInt(getComputedStyle(toolbar).zIndex, 10),
-      pointOwnedByModal: Boolean(point?.closest(".ss-modal-layer")),
-      horizontalOverflow: document.documentElement.scrollWidth
-        - document.documentElement.clientWidth
-    };
+  await openCampaign(page, "compact-layout-modal");
+  const pause = page.getByRole("button", { name: "Pause", exact: true });
+  const point = await pause.evaluate(button => {
+    const box = button.getBoundingClientRect();
+    return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
   });
-  expect(stacking.modalZ).toBeGreaterThan(stacking.toolbarZ);
-  expect(stacking.pointOwnedByModal).toBe(true);
-  expect(stacking.horizontalOverflow).toBe(0);
+  await pause.tap();
+  const dialog = page.getByRole("dialog", { name: "Paused" });
+  await expect(dialog).toBeVisible();
+
+  // Native modal dialogs paint in the browser top layer, above every z-index.
+  const stacking = await dialog.evaluate((modal, { x, y }) => ({
+    inTopLayer: modal.matches(":modal"),
+    pointOwnedByModal: modal.contains(document.elementFromPoint(x, y)),
+    focusOwnedByModal: modal.contains(document.activeElement),
+    horizontalOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
+  }), point);
+  expect(stacking).toEqual({
+    inTopLayer: true,
+    pointOwnedByModal: true,
+    focusOwnedByModal: true,
+    horizontalOverflow: 0
+  });
+  await dialog.getByRole('button', { name: 'Keep playing', exact: true }).tap();
+  await expect(dialog).toBeHidden();
 });

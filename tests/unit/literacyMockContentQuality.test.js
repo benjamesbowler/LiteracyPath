@@ -4,6 +4,9 @@ import { loadLiteracyPracticeExtensions } from '../../src/data/literacyPracticeE
 import { loadLiteracyMockItems } from '../../src/data/literacyMockItems.js';
 import { PHASE_PASS_RULE } from '../../src/content/blueprints/skillBlueprints.js';
 import { loadLiteracyMockBank } from '../../src/data/literacyMockBank.js';
+import { LITERACY_MOCK_RUNTIME_V18 } from '../../src/data/generated/literacyMockRuntimeV18.generated.js';
+import { mockChoices, shuffleLiteracyMock } from '../../src/utils/literacyMockPlanner.js';
+import { literacyMockNarrationCues } from '../../src/utils/literacyMockNarration.js';
 import { literacyMockTaskKey } from '../../src/utils/literacyMockConditions.js';
 import { buildLiteracyExposureIndex, getLiteracyExposure } from '../../src/utils/literacyEvidence.js';
 
@@ -73,6 +76,34 @@ test('every ordered writing task narrates each piece once without an ordered-ans
     assert.deepEqual(item.requiredAudioCues.filter(cue => cue.role !== 'choice').map(cue => cue.role), ['instruction'], item.id);
   }
   assert.ok(items.filter(item => item.oralLanguageAccess).every(item => entry.includes(item)));
+});
+
+test('scored ordering never displays or narrates the solution, including after a reload', () => {
+  const items = LITERACY_MOCK_RUNTIME_V18.filter(item => item.format === 'order' && !item.tutorialOnly);
+  assert.ok(items.some(item => item.id === 'mock.sentence.birds'));
+  assert.ok(items.some(item => item.id === 'mock.capacity.writing.events-entry-2'));
+  for (const item of items) {
+    const key = [...item.answer];
+    const original = [...item.choices];
+    const permutations = new Set();
+    for (let n = 0; n < 100; n++) {
+      const seed = `sample-${n}`;
+      const choices = mockChoices(item, seed);
+      const ids = choices.map(choice => choice.id);
+      const cues = literacyMockNarrationCues(item, choices).filter(cue => cue.role === 'choice');
+      assert.notDeepEqual(ids, key, `${item.id} ${seed}`);
+      assert.deepEqual(cues.map(cue => cue.choiceId), ids);
+      assert.deepEqual(cues.map(cue => cue.path), choices.map(choice => choice.audioPath));
+      assert.deepEqual(new Set(choices), new Set(original));
+      assert.deepEqual(mockChoices(item, seed), choices);
+      const prior = shuffleLiteracyMock(original, `${seed}:${item.id}:choices`);
+      if (prior.some((choice, index) => choice.id !== key[index])) assert.deepEqual(choices, prior);
+      permutations.add(ids.join(','));
+    }
+    assert.ok(permutations.size > 1, item.id);
+    assert.deepEqual(item.answer, key);
+    assert.deepEqual(item.choices, original);
+  }
 });
 
 test('independent reading directions contain the question only, never the source narrated story', async () => {

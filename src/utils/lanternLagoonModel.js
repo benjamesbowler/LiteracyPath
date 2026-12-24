@@ -32,7 +32,7 @@ export function lanternAvailableModes(taughtCycle) {
   const reading = LANTERN_READING_SCENES.some(scene => isLanternSentenceReadable(scene.sentence, taughtCycle));
   return { reading, listening: [...LANTERN_READING_SCENES, ...LANTERN_SUPPORTED_SCENES].some(scene => lanternSentenceRecording(scene.sentence)), together: true };
 }
-export function buildLanternLagoonDeck({ difficulty = 'easy', taughtCycle, mode = 'reading', sessionSeed = 0, journey } = {}) {
+export function buildLanternLagoonDeck({ difficulty = 'easy', taughtCycle, mode = 'reading', sessionSeed = 0, journey, route = "transfer" } = {}) {
   const available = lanternAvailableModes(taughtCycle);
   const resolvedMode = mode === 'reading' && !available.reading ? 'listening' : ['reading', 'listening', 'together'].includes(mode) ? mode : 'reading';
   const maximumBand = difficulty === 'hard' ? 4 : difficulty === 'medium' ? 3 : 2;
@@ -52,7 +52,31 @@ export function buildLanternLagoonDeck({ difficulty = 'easy', taughtCycle, mode 
   const total = Math.min(8, ordered.length);
   // A short outing still reaches the difficulty's upper eligible band.
   const selected = total >= ordered.length ? ordered : Array.from({ length: total }, (_, index) => ordered[Math.floor(index * (ordered.length - 1) / (total - 1))]);
-  return Object.freeze({ version: LANTERN_LAGOON_VERSION, mode: resolvedMode, taughtCycle: Number(taughtCycle) || null,
+  // On a return outing, repeat a relation after a different message. Change
+  // both nouns. Stay inside the eligible band, audio bank and taught code.
+  const transfer = route === 'transfer' && journey?.index > 0;
+  if (transfer) {
+    const answer = item => item.choices[item.answer];
+    for (let i=0; i+2<total; i++) {
+      const prior = answer(selected[i]);
+      if (prior.action !== 'sitting' || prior.companion) continue;
+      const later = i+2;
+      const matches = ordered.filter(scene => {
+        const next = answer(scene);
+        return scene.band === selected[later].band && next.action === 'sitting' &&
+          !next.companion && prior.relation === next.relation &&
+          prior.species !== next.species && prior.object !== next.object;
+      });
+      const replacement = matches.find(item=>item===selected[later] || !selected.includes(item)) ||
+        matches.find(item=>selected.indexOf(item)>i && selected.indexOf(item)!==later);
+      if (!replacement) continue;
+      const previousIndex = selected.indexOf(replacement);
+      if (previousIndex >= 0) selected[previousIndex] = selected[later];
+      selected[later] = replacement;
+      break;
+    }
+  }
+  return Object.freeze({ ...(transfer ? {route:"transfer"} : {}), version: LANTERN_LAGOON_VERSION, mode: resolvedMode, taughtCycle: Number(taughtCycle) || null,
     rounds: Object.freeze(selected.map((scene, index) => {
       const choices = replayShuffle(scene.choices.map((choice, slot) => ({ ...choice, id: `${scene.id}:${slot}`, authoredSlot: slot })), `${seed}:choices:${index}`);
       return Object.freeze({ ...scene, index, mode: resolvedMode, choices: Object.freeze(choices.map(Object.freeze)),
@@ -94,7 +118,7 @@ export function isLanternSavedSessionValid(snapshot, { difficulty = 'easy', taug
   if (deck.mode === 'reading' && !deck.rounds.every(item => isLanternSentenceReadable(item.sentence, taughtCycle))) return false;
   // Preserve a previously narrower confirmed code boundary, but accept only
   // the actual authored seeded deck and answer truth, never cached mutations.
-  const expected = buildLanternLagoonDeck({ difficulty, taughtCycle: deck.taughtCycle, mode: deck.mode, sessionSeed, journey });
+  const expected = buildLanternLagoonDeck({ difficulty, taughtCycle: deck.taughtCycle, mode: deck.mode, sessionSeed, journey, route: deck.route ?? "original" });
   if (JSON.stringify(deck) !== JSON.stringify(expected)) return false;
   const seen = new Set();
   for (const response of [...evidence.firstResponses, ...evidence.assistedRetries]) {

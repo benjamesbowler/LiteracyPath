@@ -213,7 +213,7 @@ test("map replay and station entry play native recordings to completion while in
   await expect(page.locator('button[data-child-primary]')).toBeEnabled();
   await expect.poll(() => page.evaluate(() => window.__nativeAdventureAudio.some(clip => clip.src.includes('tap-the-card-with-the-arrow-to-start') && clip.started && clip.ended && clip.elapsed > 1))).toBe(true);
   await page.locator('button[data-child-primary]').click();
-  await page.getByRole('button', { name: /Letter Match/ }).click();
+  await expect(page.locator('[data-quest-view="round"]')).toHaveAttribute('data-station-id', 'letters');
   const round = page.locator('[data-quest-view="round"][data-round-type="letterPair"]');
   await expect(round.locator('.am-letter-press-choices').getByRole('button').first()).toBeEnabled();
   const instruction = await round.locator('[data-instruction-audio]').getAttribute('data-instruction-audio');

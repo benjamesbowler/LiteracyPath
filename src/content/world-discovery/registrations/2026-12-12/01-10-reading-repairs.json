@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "cohortId": "01-10",
+  "status": "release-ready",
+  "method": "validated-source-direct-image-and-automated-narration-evidence",
+  "inputFingerprint": "fnv1a64:0bfb6c75c40d92f7",
+  "inputSha256": "31fae0f96b91e847cd6bb4066d04a58539cf22e2642b0d5dc898b7cbba3969d8",
+  "evidenceSha256": "2cdea700a3f72164bd327dffb72af30137a3ddc3953b7f9b574f8f1e0f5bd747",
+  "counts": {
+    "books": 50,
+    "pages": 440,
+    "illustrations": 490,
+    "cards": 50,
+    "references": 51,
+    "audioFiles": 1703,
+    "screenedClips": 522
+  }
+}

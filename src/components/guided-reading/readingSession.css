@@ -84,3 +84,40 @@
 @media (prefers-reduced-motion: reduce) {
   .reading-session-bar.choose-prompt { animation: none; box-shadow: 0 0 0 4px #f2b84b; }
 }
+
+.reading-session-setup.reading-session-setup {
+  padding: clamp(14px, 2.3vw, 28px);
+  max-height: min(900px, calc(100dvh - 32px));
+  scroll-padding-block: 12px 76px;
+}
+.reading-session-setup .reading-session-setup-header { margin-bottom: 12px; }
+.reading-session-setup .reading-session-setup-header p { margin: 0; }
+.reading-session-search {
+  display: grid; grid-template-columns: 1.4fr .8fr 1fr;
+  gap: 10px; margin-bottom: 8px;
+}
+.reading-session-search label { min-width: 0; font-size: 14px; font-weight: 700; }
+.reading-session-search :is(input,select) {
+  display: block; width: 100%; min-width: 0; min-height: 44px;
+  background: #fff; color: #18263e; border: 1px solid #929daf; border-radius: 10px;
+  font-family: inherit; font-size: 16px; line-height: 1.25; padding: 6px 10px; margin-top: 4px;
+}
+.reading-session-setup .reading-session-count { margin: 4px 0 8px; color: #5c677a; font-size: 14px; }
+.reading-session-count button { min-height: 44px; color: #2844a9; border: 0; background: white; text-decoration: underline; }
+.reading-session-setup .reading-session-book-grid {
+  max-height: clamp(116px, calc(100dvh - 535px), 340px);
+  margin-bottom: 0; overscroll-behavior: contain; gap: 8px;
+}
+.reading-session-setup .reading-session-book-grid button {
+  display: block; padding: 10px; border-color: #929daf; border-radius: 12px;
+  font-size: 15px; color: #18263e; overflow-wrap: anywhere;
+}
+.reading-session-setup .reading-session-book-grid button.selected { border-color: #3454c8; background: #e9edf9; }
+.reading-session-setup .reading-session-book-grid button:focus-visible { outline: 3px solid #18263e; outline-offset: -5px; }
+.reading-session-book-grid span { font-size: 14px; line-height: 1.25; font-weight: 500; }
+.reading-session-selection { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  position: sticky; bottom: -1px; z-index: 1; background: #fff; border-top: 1px solid #dfe3eb; padding: 10px 0; }
+@media (max-width: 610px) {
+  .reading-session-search { grid-template-columns: 1fr 1fr; }
+  .reading-session-search label:first-child { grid-column: 1 / -1; }
+}

@@ -1,3 +1,4 @@
+import { discoveryTitle } from "../../utils/guidedReading/discoveryTitle.js";
 import { useEffect, useMemo, useState } from "react";
 
 import { startStudentFocusSession } from "../../data/studentFocusSessionCore.js";
@@ -77,6 +78,7 @@ export function StudentSessionSetup({
   initialCycleId = "",
   initialBookId = "",
   initialGameId = "",
+  initialSkillId = "",
   onClose,
   onStarted,
   onOpenLiteracyTest,
@@ -104,9 +106,10 @@ export function StudentSessionSetup({
     startsWithWholeClass ? [] : requestedStudentIds
   ));
   const [skillAssignmentMode, setSkillAssignmentMode] = useState(
-    STUDENT_SKILL_ASSIGNMENT_MODES.EACH_CHILD_NEXT
+    initialSkillId ? STUDENT_SKILL_ASSIGNMENT_MODES.ONE_SKILL_FOR_EVERYONE
+      : STUDENT_SKILL_ASSIGNMENT_MODES.EACH_CHILD_NEXT
   );
-  const [commonSkillId, setCommonSkillId] = useState(() => skillTree[0]?.id || "");
+  const [commonSkillId, setCommonSkillId] = useState(() => initialSkillId || skillTree[0]?.id || "");
   const [books, setBooks] = useState([]);
   const [bookId, setBookId] = useState(initialBookId);
   const [bookLoadStatus, setBookLoadStatus] = useState("idle");
@@ -267,7 +270,7 @@ export function StudentSessionSetup({
   ), [mapSpaces]);
   const resolvedCommonSkillId = skillTree.some(skill => skill.id === commonSkillId)
     ? commonSkillId
-    : skillTree[0]?.id || "";
+    : initialSkillId ? "" : skillTree[0]?.id || "";
   const assignments = useMemo(() => buildStudentFocusAssignments({
     target,
     students: audienceSelection.students,
@@ -452,7 +455,7 @@ export function StudentSessionSetup({
   const selectedActivityLabel = sessionActivityLabel(target);
   const chosenSkill = skillTree.find(skill => skill.id === resolvedCommonSkillId);
   const chosenContentLabel = target === STUDENT_FOCUS_TARGETS.ASSIGNED_BOOK
-    ? selectedBook?.title || ""
+    ? discoveryTitle(selectedBook)
     : target === STUDENT_FOCUS_TARGETS.ARCADE_GAME
       ? selectedGame?.title || ""
       : target === STUDENT_FOCUS_TARGETS.SKILLS_ASSESSMENT
@@ -560,6 +563,7 @@ export function StudentSessionSetup({
                       setMessage("");
                     }}
                   >
+                    {!resolvedCommonSkillId && <option value="">Choose an available skill</option>}
                     {skillTree.map(skill => <option key={skill.id} value={skill.id}>{skill.label}</option>)}
                   </select>
                 </label>
@@ -727,7 +731,7 @@ export function StudentSessionSetup({
                   <option value="">Choose one available book</option>
                   {books.map(book => (
                     <option key={book.id} value={book.id}>
-                      {book.title} ({getPublicBookMetadata(book).levelLabel}, {guidedReadingModeLabel(book.readingMode)}, {book.pages.length} pages)
+                      {discoveryTitle(book)} ({getPublicBookMetadata(book).levelLabel}, {guidedReadingModeLabel(book.readingMode)}, {book.pages.length} pages)
                     </option>
                   ))}
                 </select>

@@ -105,6 +105,25 @@ test("factory outings are bounded, balanced, tiered and varied across recorded s
   }
 });
 
+test("factory varies both halves of a shift and gives a clue without printing the answer", () => {
+  for (const difficulty of ["easy", "medium", "hard"]) {
+    const orders = new Set();
+    for (let seed = 1; seed <= 40; seed++) {
+      const { items } = buildFactoryOuting(difficulty, gameRandom(seed));
+      orders.add(items.slice(0, 4).map(item => item.bin === item.binA ? "A" : "B").join(""));
+      items.forEach(({ word, bin, binA, binB }, index) => {
+        assert.notEqual(word, items[index - 1]?.word);
+        const wrong = bin === binA ? binB : binA;
+        const feedback = factoryRetryFeedback(word, bin, wrong);
+        assert.doesNotMatch(feedback, new RegExp(`\\b${word}\\b`, "i"));
+        assert.doesNotMatch(feedback, new RegExp(`\\b${bin}\\b`, "i"));
+        assert.match(feedback, word.startsWith(wrong) ? /Both fit/ : wrong.startsWith(bin) ? /Only the first/ : /slowly/);
+      });
+    }
+    assert.equal(orders.size, 6, difficulty);
+  }
+});
+
 test("factory teaches longest overlapping groups without false short-prefix feedback", () => {
   for (const [word, target, short] of [["ship", "sh", "s"], ["whale", "wh", "w"], ["thin", "th", "t"], ["chin", "ch", "c"]]) {
     assert.match(factoryChoiceRule([target, short]), /both match.*longer/);

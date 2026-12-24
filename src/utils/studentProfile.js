@@ -1,7 +1,7 @@
 // Student profile: the chosen Little Literacy Guide (avatar). Stored per student and
 // synced to the cloud with the rest of their progress.
 import { queueProgressSave } from "./progressSync.js";
-import { companionPortraitPath } from '../data/companionArtwork.js';
+import { companionPortraitPath } from './shellArtwork.js';
 
 // Little Literacy Guides use their qualified story or Guide identity. Guide
 // Socks is the monkey explicitly retained for comprehension, distinct from the

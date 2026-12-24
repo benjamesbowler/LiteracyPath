@@ -1,3 +1,4 @@
+import { climbHollowPoint, hollowRings } from './wordClimbHollow.js';
 import { createArcadeRenderGate } from '../shared/arcadeFramePolicy.js';
 import { arcadePixelRatio } from '../shared/arcadeRenderBudget.js';
 import { createRegisteredPalArtBank, registeredPalCanvasPose, drawRegisteredPalFrame } from '../shared/registeredPalArt.js';
@@ -9,12 +10,13 @@ import { drawWordClimbScenery, wordClimbSceneryLayout, wordClimbSceneryAtCamera 
 import { wordClimbRegisteredAction } from './wordClimbRegisteredActor.js';
 import { climbViewportMetrics, climbGripVineMode } from './wordClimbView.js';
 import { climbRouteCenter, climbRouteRadius, climbJourneyWind } from './wordClimbJourney.js';
-import { isPacedClimb, pacedClimbSurfaces, pacedClimbCrossings } from './wordClimbPacedRoute.js';
+import { isPacedClimb, pacedClimbSurfaces, pacedClimbCrossings, pacedClimbCenter } from './wordClimbPacedRoute.js';
 import { createWordClimbCanvasBark, drawWordClimbBarkStrips } from './wordClimbCanvasBark.js';
 import { wordClimbRecoveryAtlases, wordClimbRecoveryFrame, WORD_CLIMB_LEGACY_PIP } from './wordClimbRecoveryArt.js';
 
 // Canvas uses the same sole plane, physical shelf coordinates and measured
 // source contacts as Three. The renderer never selects a reading answer.
+import { boughHeight, boughContact, springSide } from './wordClimbBoughs.js';
 export function wordClimbCanvasProjection(world, width, height) {
   const metrics = climbViewportMetrics(width, height), scale = height / metrics.viewHeight;
   const camera = world.camera + metrics.cameraOffset;
@@ -105,16 +107,49 @@ export function createWordClimbCanvasWorld(host, world, difficulty, { onReady = 
       }
     if(isPacedClimb(world.journey))for(const bough of pacedClimbCrossings(world.journey)){
       const a=physical(bough.fromX,bough.y),b=physical(bough.toX,bough.y);
+      if (bough.phase === 'out' && bough.side === 1 && a.y > -230 * framing.project.scale && a.y < height) {
+        for (const [radius, , colour] of hollowRings) {
+          if (!radius) continue;
+          ctx.beginPath();
+          for (let i = 0; i < 48; i++) {
+            const offset = climbHollowPoint(bough.section, i * Math.PI / 24, radius);
+            const p = physical(500 + offset.x, bough.y + offset.y);
+            if (!i) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+          }
+          ctx.closePath(); ctx.fillStyle = colour; ctx.fill();
+        }
+      }
       if(a.y<-80||a.y>height+80)continue;
       ctx.strokeStyle=theme.id==='moonwood'?'#b7ab79':'#92a967';ctx.lineWidth=Math.max(3,framing.project.scale*3);ctx.lineCap='round';
       ctx.beginPath();ctx.moveTo(a.x,a.y-110*framing.project.scale);ctx.quadraticCurveTo((a.x+b.x)/2,a.y-100*framing.project.scale,b.x,b.y-110*framing.project.scale);ctx.stroke();
       // Nest/lantern landmarks belong to real endpoints of the connected bough.
       const scale=framing.project.scale;
+      const root=physical(500,bough.y),flex=bough.side===springSide(bough.section,world.journey.stageIndex);
+      const span=bough.side*world.journey.crossingSpan, count=flex?16:10;
+      for(let i=0;i<count;i++){
+        const t=(i+.5)/count, dy=boughHeight(world,bough.section,bough.side,bough.phase,t);
+        const p=physical(500+span*t,bough.y+dy);
+        const size=Math.abs(b.x-a.x)/count;
+        ctx.fillStyle=flex?'#653b23':'#4a341f';ctx.fillRect(p.x-size*.55,p.y,size*1.1,17*scale);
+        ctx.fillStyle=flex?'#d7964e':'#95bc51';ctx.fillRect(p.x-size*.48,p.y,size*.96,7*scale);
+      }
+      for(const [radius,tone] of [[13,'#63311b'],[10,'#ebb355'],[5,'#663d21']]) {
+        ctx.fillStyle=tone;ctx.beginPath();ctx.arc(root.x,root.y+7*scale,radius*scale,0,7);ctx.fill();
+      }
       if(bough.phase==='out'){
         ctx.strokeStyle='#69462e';ctx.lineWidth=Math.max(2,scale*3);ctx.beginPath();ctx.ellipse(b.x+bough.side*18*scale,b.y-18*scale,15*scale,6*scale,0,0,Math.PI*2);ctx.stroke();
-        ctx.fillStyle=theme.id==='dino'?'#dfccb0':'#c8d4b2';for(let i=-1;i<=1;i++){ctx.beginPath();ctx.ellipse(b.x+(bough.side*18+i*5)*scale,b.y-21*scale,3*scale,4*scale,0,0,Math.PI*2);ctx.fill();}
+        if(world.step>bough.section && world.journey.routeChoices?.[bough.section]===bough.side){
+          ctx.fillStyle=theme.id==='dino'?'#f4deaf':'#baf6f7';for(let i=-1;i<=1;i++){ctx.beginPath();ctx.ellipse(b.x+(bough.side*18+i*5)*scale,b.y-21*scale,3*scale,4*scale,0,0,Math.PI*2);ctx.fill();}}
       }else{
-        ctx.fillStyle='#f5d487';ctx.beginPath();ctx.arc(b.x+bough.side*18*scale,b.y-48*scale,7*scale,0,Math.PI*2);ctx.fill();
+        const x = b.x + bough.side * 26 * scale, y = b.y - 48 * scale;
+        ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+        ctx.lineWidth = 2.4; ctx.strokeStyle = '#61402e';
+        ctx.beginPath(); ctx.moveTo(0, -58); ctx.lineTo(0, -10); ctx.stroke();
+        ctx.fillStyle = '#ffda76'; ctx.shadowColor = '#ffe899'; ctx.shadowBlur = 9;
+        ctx.beginPath(); ctx.ellipse(0, 0, 8, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.shadowBlur = 0; ctx.fillStyle = '#58382a';
+        ctx.fillRect(-7, -12, 14, 4); ctx.fillRect(-6, 9, 12, 3);
+        ctx.fillStyle = '#fff6c5'; ctx.fillRect(-4, -6, 3, 10); ctx.restore();
       }
     }
   }
@@ -122,10 +157,16 @@ export function createWordClimbCanvasWorld(host, world, difficulty, { onReady = 
   function shelves() {
     const { physical, metrics } = framing;
     for (const platform of world.platforms) {
+      if(platform.id.startsWith('cross-')) continue;
       const p = physical(platform.x, platform.y), w = platform.width / 1000 * width;
       if (p.y < -80 || p.y > height + 80) continue;
       const h = platform.kind === 'rest' ? Math.max(9, metrics.shelfPixels * .43) : metrics.shelfPixels;
-      const anchor = physical(climbRouteCenter(world.journey, platform.y - 40, world.journey.branchStartX), platform.y - 40);
+      // Match the Three supports. Before the fork is chosen the opposing
+      // rest ledges still attach to their own trees.
+      const supportX = isPacedClimb(world.journey)
+        ? pacedClimbCenter(world.journey, platform.y - 40, null, platform.x < 500 ? -1 : 1)
+        : climbRouteCenter(world.journey, platform.y - 40, world.journey.branchStartX);
+      const anchor = physical(supportX, platform.y - 40);
       ctx.lineCap = 'round'; ctx.strokeStyle = '#493022'; ctx.lineWidth = platform.kind === 'rest' ? 7 : 15;
       ctx.beginPath(); ctx.moveTo(anchor.x, anchor.y); ctx.quadraticCurveTo((anchor.x + p.x) / 2, p.y + h * .75, p.x, p.y + h * .45); ctx.stroke();
       ctx.strokeStyle = '#ab7750'; ctx.lineWidth *= .65; ctx.stroke();
@@ -174,7 +215,8 @@ export function createWordClimbCanvasWorld(host, world, difficulty, { onReady = 
     const mode = climbGripVineMode(world.state);
     if (!grip || !mode) return;
     const safe = world.platforms.find(platform => platform.id === world.safeId);
-    const anchor = mode === 'ascent' ? { x: grip.x, y: grip.y - 110 * framing.project.scale }
+    const anchor = mode === 'ascent' ? { x: grip.x, y: world.journey?.crossing
+      ? framing.physical(world.x,world.journey.crossing.y+105).y : grip.y - 110 * framing.project.scale }
       : framing.physical(500, Math.max((safe?.y || 0) + 180, world.y + 90));
     ctx.strokeStyle = '#c6ba83'; ctx.lineWidth = Math.max(3, heroHeight * .04);
     ctx.beginPath(); ctx.moveTo(anchor.x, anchor.y);
@@ -189,7 +231,7 @@ export function createWordClimbCanvasWorld(host, world, difficulty, { onReady = 
     host.dataset.pose = action;
   }
   function actor() {
-    const point = framing.physical(world.x, world.y), heroHeight = framing.metrics.heroPixels;
+    const point = framing.physical(world.x, world.y+boughContact(world)), heroHeight = framing.metrics.heroPixels;
     const lean = Math.max(-.12, Math.min(.12, world.vx / 13000));
     action = wordClimbRegisteredAction(world, lastGrip, reducedMotion ? 0 : summitTime || world.elapsed);
     if (action === 'climb-a' || action === 'climb-b') lastGrip = action;
@@ -250,6 +292,6 @@ export function createWordClimbCanvasWorld(host, world, difficulty, { onReady = 
   }
   frameId = requestAnimationFrame(tick);
   return { inspect: () => structuredClone({ renderer: 'canvas', world: theme.id, representation, delivery: bank.delivery(), recoveryDelivery: recoveryBank?.delivery() || null, legacyDelivery, action, hand: sockets.grip || null, contacts: sockets,
-    sole: framing.physical(world.x, world.y), rendering:renderMetrics?.snapshot()||null, scenery: { layout, textureCount: images.scenery ? 1 : 0 }, bark: barkBank.inspect(), heroHeight: framing.metrics.heroPixels }),
+    sole: framing.physical(world.x, world.y+boughContact(world)), rendering:renderMetrics?.snapshot()||null, scenery: { layout, textureCount: images.scenery ? 1 : 0 }, bark: barkBank.inspect(), heroHeight: framing.metrics.heroPixels }),
   dispose() { if (disposed) return; disposed = true; cancelAnimationFrame(frameId); observer.disconnect(); bank.dispose(); recoveryBank?.dispose(); barkBank.dispose(); clearTimeout(legacyTimer); if (legacyRequest) { legacyRequest.onload = legacyRequest.onerror = null; legacyRequest.src = ''; } legacy = null; images = {}; canvas.width = canvas.height = 1; canvas.remove(); } };
 }

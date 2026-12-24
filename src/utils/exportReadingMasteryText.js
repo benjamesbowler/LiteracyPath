@@ -1,3 +1,5 @@
+import { localDateKey } from "./localDateKey.js";
+import { reportNamePart } from "./reportFileName.js";
 import { getGuidedReadingEvidenceMetadata } from "./guidedReading/bookLevelMetadata.js";
 import { buildMetricDefinitionsText } from "./metricDefinitions.js";
 import {
@@ -95,7 +97,7 @@ export function buildReadingMasteryTextReport({
 Reading Mastery Report
 
 Student: ${learnerName}
-Date: ${generatedDate.toISOString().slice(0, 10)}
+Date: ${localDateKey(generatedAt)}
 
 ${provenanceText}
 
@@ -112,9 +114,13 @@ Next step: ${passScore} of ${roundLength} correct opens the next skill.
 Guided Reading
 
 ${guidedReadingSummaries.length
-    ? guidedReadingSummaries.map(item =>
-      `${item.title} (${item.type}, ${getGuidedReadingEvidenceMetadata(item).levelLabel}): ${item.correct} of ${item.attempted} words read correctly (${item.accuracy}%). Support words: ${item.supportWords.length ? item.supportWords.join(", ") : "none"}. Notes: ${[item.wholeBookNote, ...item.pageNotes.map(note => `Page ${note.page}: ${note.note}`)].filter(Boolean).join(" | ") || "none"}`
-    ).join("\n")
+    ? guidedReadingSummaries.map(item => {
+      const result = item.attempted
+        ? `${item.correct} of ${item.attempted} words read correctly (${item.accuracy}%)`
+        : "No marked words";
+      const notes = [item.wholeBookNote, ...item.pageNotes.map(note => `Page ${note.page}: ${note.note}`)];
+      return `${item.title} (${item.type}, ${getGuidedReadingEvidenceMetadata(item).levelLabel}): ${result}. Support words: ${item.supportWords.join(", ") || "none"}. Notes: ${notes.filter(Boolean).join(" | ") || "none"}`;
+    }).join("\n")
     : "No guided reading records saved yet."}
 
 Teacher Notes by Skill
@@ -136,16 +142,14 @@ ${buildMetricDefinitionsText()}
 }
 
 export function exportReadingMasteryText(options = {}) {
-  const generatedAt = options.generatedAt instanceof Date ? options.generatedAt : new Date(options.generatedAt);
+  const generatedAt = options.generatedAt ?? new Date();
   const reportText = buildReadingMasteryTextReport({ ...options, generatedAt });
-  const safeName = (options.studentName || "Unnamed student")
-    .replace(/[^a-z0-9]/gi, "_")
-    .toLowerCase();
+  const safeName = reportNamePart(options.studentName, "unnamed_student", "_");
   const blob = new Blob([reportText], { type: "text/plain" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `${safeName}_reading_mastery_report_${generatedAt.toISOString().slice(0, 10)}.txt`;
+  link.download = `${safeName}_reading_mastery_report_${localDateKey(generatedAt)}.txt`;
   link.style.display = "none";
   document.body.appendChild(link);
   link.click();
