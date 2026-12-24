@@ -125,6 +125,9 @@ starting with ASCII A–M, case insensitive) and `-b` (all other filenames).
 Speech, readers, app and art keep their existing groups, giving eight bounded
 collections. Routing uses the same partition as publication and verification;
 older version 2 and 3 receipts remain supported for rollbacks.
+Version 4 also routes eligible `/learn-decks/` files through the art collection.
+Two original classroom PowerPoints are byte-verified there. Files above 25 MiB
+and the complete recent action-song pack retain native Vercel delivery.
 
 The publisher now prepares version 4. Every collection must still fit the
 19,000-file guard, every served file must pass full-byte verification, and final
