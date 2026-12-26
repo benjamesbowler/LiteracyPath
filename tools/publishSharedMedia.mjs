@@ -2,11 +2,13 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
-import { COHORTS, STATIC_HEADERS } from '../infra/shared-media/protocol.mjs';
-import { planSharedMedia, stageSharedMedia, verifyPublishedMedia } from './lib/sharedMediaPublisher.mjs';
+import { cohortsForVersion, STATIC_HEADERS } from '../infra/shared-media/protocol.mjs';
+import { planSharedMedia, stageSharedMedia, verifyPublishedMedia, sha256 } from './lib/sharedMediaPublisher.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const plan = await planSharedMedia({ distRoot: path.join(root, 'dist'), publicRoot: path.join(root, 'public') });
+const SCHEMA_VERSION = 4;
+const COHORTS = cohortsForVersion(SCHEMA_VERSION);
+const plan = await planSharedMedia({ distRoot: path.join(root, 'dist'), publicRoot: path.join(root, 'public'), schemaVersion: SCHEMA_VERSION });
 const summary = { files: plan.files.length, bytes: plan.bytes, local: plan.retained,
   cohorts: Object.fromEntries(COHORTS.map(cohort => [cohort, { files: plan.cohorts[cohort].files.length, bytes: plan.cohorts[cohort].bytes }])) };
 console.log('[free static media]', JSON.stringify(summary));
@@ -28,9 +30,21 @@ if (process.argv.includes('--publish') || verifyOnly) {
       await fs.writeFile(path.join(staging, cohort, 'assets/_headers'), STATIC_HEADERS);
     }
   } else await stageSharedMedia(plan, staging);
-  const receipt = verifyOnly ? JSON.parse(await fs.readFile(path.join(staging, 'candidate.json'), 'utf8'))
-    : { schemaVersion: 2, provider: 'cloudflare-static-free', enabled: true, cohorts: {} };
+  const saved = resume && !verifyOnly ? await fs.readFile(path.join(staging, 'candidate.json'), 'utf8').then(JSON.parse).catch(error => error.code === 'ENOENT' ? null : Promise.reject(error)) : null;
+  if (saved && (saved.schemaVersion !== SCHEMA_VERSION || saved.provider !== 'cloudflare-static-free')) throw new Error('Incompatible saved publication');
+  const receipt = verifyOnly ? JSON.parse(await fs.readFile(path.join(staging, 'candidate.json'), 'utf8')) : saved
+    || { schemaVersion: SCHEMA_VERSION, provider: 'cloudflare-static-free', enabled: true, cohorts: {} };
   for (const cohort of verifyOnly ? [] : COHORTS) {
+    const existing = receipt.cohorts[cohort];
+    if (existing) {
+      if (existing.manifestSha256 !== plan.cohorts[cohort].manifestSha256 || existing.files !== plan.cohorts[cohort].files.length
+        || existing.bytes !== plan.cohorts[cohort].bytes
+        || !new RegExp(`^https://[a-f0-9]{8}-literacy-media-${cohort}\\.[a-z0-9-]+\\.workers\\.dev$`).test(existing.origin)) throw new Error('Saved collection differs from the publication plan');
+      const response = await fetch(existing.origin + '/_shared-media/manifest.json', { redirect: 'error', signal: AbortSignal.timeout(30_000) });
+      if (!response.ok || sha256(await response.text()) !== existing.manifestSha256) throw new Error('Saved collection catalog cannot be verified');
+      console.log(`[free static media] Reusing published ${cohort}; every asset will still undergo full-byte verification.`);
+      continue;
+    }
     const name = `literacy-media-${cohort}`;
     // Assets-only deployments never enable an R2, KV, D1 or paid compute service.
     const config = { name, account_id: account, compatibility_date: '2026-11-03',
