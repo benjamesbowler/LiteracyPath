@@ -282,12 +282,12 @@ test("teacher page notes keep pages 2 and 6, their dates and unmarked accuracy a
   });
 });
 
-for (const [id, title, firstImageRevision] of [
-  ["story-044", "Why Does the Leaf Tip?", "ec9f22bd6e04"],
-  ["look-020", "A Print from a Wheel", "9eb01ec2516c"],
-  ["look-231", "Why Do Apple Slices Turn Brown?", "ae9eb71d6def"]
+for (const [id, title, firstImageRevision, access] of [
+  ["story-044", "Why Does the Leaf Tip?", "ec9f22bd6e04", "guest"],
+  ["look-020", "A Print from a Wheel", "9eb01ec2516c", "guest"],
+  ["look-231", "Why Do Apple Slices Turn Brown?", "ae9eb71d6def", "full library"]
 ]) {
-  test("Reading Room guest search, narration and word help for " + title, async ({ page }, info) => {
+  test("Reading Room " + access + " search, narration and word help for " + title, async ({ page }, info) => {
     const recordings = (await import("../../src/content/reading-room/audio.json", { with: { type: "json" } })).default[id];
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
@@ -300,12 +300,17 @@ for (const [id, title, firstImageRevision] of [
       };
     });
     const button = (from, name) => from.getByRole("button", { name, exact: true });
-    await page.goto("/", { waitUntil: "domcontentloaded" });
-    await button(page, "Try for free").tap();
-    await button(page, "Start playing").tap();
-    const chooser = page.getByRole("dialog", { name: "Choose your Little Literacy Guide" });
-    if (await chooser.isVisible()) await chooser.getByRole("button", { name: "Fluff Bob and Nan" }).tap();
-    await button(page.getByRole("navigation", { name: "Where to go" }), "Books").tap();
+    if (access === "guest") {
+      await page.goto("/", { waitUntil: "domcontentloaded" });
+      await button(page, "Try for free").tap();
+      await button(page, "Start playing").tap();
+      const chooser = page.getByRole("dialog", { name: "Choose your Little Literacy Guide" });
+      if (await chooser.isVisible()) await chooser.getByRole("button", { name: "Fluff Bob and Nan" }).tap();
+      await button(page.getByRole("navigation", { name: "Where to go" }), "Books").tap();
+    } else {
+      // The apple book is outside the free sample. Use the same full shelf as the title search test.
+      await page.goto("/preview/child-surfaces.html?surface=reading-library");
+    }
     await button(page, "Find a book").tap();
     const finder = page.getByRole("dialog", { name: "Find a book" });
     await button(finder, "Find by title").tap();
