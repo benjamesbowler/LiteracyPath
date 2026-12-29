@@ -31,9 +31,10 @@
     "note": "Directly inspected native: one intact bag partly floating in stream with lower-right notch edge touching water and local ripples, two handles visible, no airborne shadow. Wider rightward view keeps street/tree/branch behind left and continuous stream to right; bag and branch tips have wide margins."
   },
   "reviewedManuscriptSource": {
-    "bookId": "world-discovery-a-30",
     "path": "src/content/world-discovery/cohorts/21-30/level-a.json",
-    "sha256": "f9ec508c059ddf7bc839efb70dfb744ce32989e7c1fecee092e761c78496361a",
-    "evidence": "source-art/world-discovery/cohorts/21-30/a30-teaching-cue-revalidation.json"
+    "bookId": "world-discovery-a-30",
+    "sha256": "2282bd4450bc78eb6e1c48cde520999b44185eb1368fa986dbaa239587f71217",
+    "reviewedAt": "2026-12-29",
+    "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json"
   }
 }

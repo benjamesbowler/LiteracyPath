@@ -1,22 +1,22 @@
 {
   "world-discovery-a-01": {
     "appReadingLevel": "A",
-    "rationale": "One concrete five- or six-word clause on each page; repeated she/Zoe plus draws/adds; the missing-and-added smile is explicit. A visible drawing sequence supports the identity inquiry without hidden inference.",
-    "reviewedAt": "2026-11-09",
+    "rationale": "Zoe draws one part of herself at a time. Her repeated actions and the changing picture make the missing smile easy to spot.",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:3af61a2b91f1471d",
+    "reviewedTextFingerprint": "fnv1a64:b24b9e5de138434c",
     "dimensionObservations": {
-      "syntax": "8 pages; 5–5 words per page, 40 page words overall. Complete manuscript checked against current A limits.",
-      "vocabulary": "Current oral preparation covers mirror, puffs. All prose and glosses reread for literal, contemporary ESL language and picture support.",
+      "syntax": "8 pages with 41 words. Each page has 5–6 words.",
+      "vocabulary": "Words to discuss before reading include mirror, puffs.",
       "knowledge": "One child-sized goal or problem with an explicit action and outcome.",
       "progression": "Additive portrait steps culminate in noticing and filling one missing feature.",
-      "inference": "Low: the absent smile and its repair are printed directly."
+      "inference": "What did Zoe add at the end?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:3af61a2b91f1471d",
+      "reviewedTextFingerprint": "fnv1a64:b24b9e5de138434c",
       "categories": {
         "character": {
           "score": 4,
@@ -44,7 +44,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-a-01: complete manuscript, preparation and discussion reread; 1 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-01. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -61,12 +61,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-a-01: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-01. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 38,
@@ -74,8 +74,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-01",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -95,7 +95,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:f3ae10b6ea0b01df",
       "categories": {
@@ -125,7 +125,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-a-02. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-02. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -142,12 +142,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-a-02. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-02. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 38,
@@ -155,8 +155,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-02",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -245,21 +245,21 @@
   "world-discovery-a-04": {
     "appReadingLevel": "A",
     "rationale": "A visible one-object magical grip supports a short goal/failed attempt/changed attempt sequence. Five-word or shorter clauses, concrete actions and no dialogue keep the language at A.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:ee24c8f03453790d",
+    "reviewedTextFingerprint": "fnv1a64:a887f6a4d58036cd",
     "dimensionObservations": {
-      "syntax": "8 pages; 4–5 words per page, 38 page words overall. Complete manuscript checked against current A limits.",
-      "vocabulary": "Current oral preparation covers bites, bun. All prose and glosses reread for literal, contemporary ESL language and picture support.",
+      "syntax": "8 pages with 39 words. Each page has 4–6 words.",
+      "vocabulary": "Words to discuss before reading include bites, bun.",
       "knowledge": "One child-sized goal or problem with an explicit action and outcome.",
       "progression": "A failed retrieval leads to a food swap and recovered sock.",
-      "inference": "Low: each necessary exchange and outcome appears in the printed text."
+      "inference": "How did Kit get his sock back?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:ee24c8f03453790d",
+      "reviewedTextFingerprint": "fnv1a64:a887f6a4d58036cd",
       "categories": {
         "character": {
           "score": 4,
@@ -287,7 +287,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-a-04: complete manuscript, preparation and discussion reread; 0 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-04. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -304,12 +304,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-a-04: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-04. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 38,
@@ -317,8 +317,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-04",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -338,7 +338,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:2a247d66232bb79e",
       "categories": {
@@ -368,7 +368,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-a-05: complete manuscript, preparation and discussion reread; 1 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-05. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -385,12 +385,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-a-05: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-05. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -398,8 +398,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-05",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -419,7 +419,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:541dfb55766795fe",
       "categories": {
@@ -449,7 +449,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-a-06: complete manuscript, preparation and discussion reread; 1 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-06. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -466,12 +466,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-a-06: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-06. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -479,8 +479,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-06",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -500,7 +500,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:6aa1b8433666a946",
       "categories": {
@@ -530,7 +530,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-a-07. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-07. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -547,12 +547,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-a-07. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-07. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -560,8 +560,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-07",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -581,7 +581,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:50e3722991a053d9",
       "categories": {
@@ -611,7 +611,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-a-08: complete manuscript, preparation and discussion reread; 1 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-08. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -628,12 +628,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-a-08: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-08. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -641,8 +641,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-08",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -662,7 +662,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:d074dc6f45f8c29c",
       "categories": {
@@ -692,7 +692,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-a-09: complete manuscript, preparation and discussion reread; 0 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-09. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -709,12 +709,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-a-09: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-09. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -722,8 +722,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-09",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -743,7 +743,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:b75cf2bd41d26740",
       "categories": {
@@ -773,7 +773,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-a-10: complete manuscript, preparation and discussion reread; 1 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-10. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -790,12 +790,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-a-10: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-10. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 38,
@@ -803,8 +803,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-a-10",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -824,7 +824,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:8d07a8fb4c61e56b",
       "categories": {
@@ -854,7 +854,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-b-01: complete manuscript, preparation and discussion reread; 0 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-01. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -871,12 +871,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-b-01: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-01. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 38,
@@ -884,8 +884,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-01",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -893,21 +893,21 @@
   "world-discovery-b-02": {
     "appReadingLevel": "B",
     "rationale": "B uses short present-tense actions, controlled dialogue on two pages and a visible pause that repairs an interruption. Repeated tapping/listening changes roles rather than repeating an unchanged event.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:bcb9d23e8a0cd099",
+    "reviewedTextFingerprint": "fnv1a64:f58c82cc55c5a98b",
     "dimensionObservations": {
-      "syntax": "8 pages; 7–10 words per page, 67 page words overall. Complete manuscript checked against current B limits.",
-      "vocabulary": "Current oral preparation covers beat, taps. All prose and glosses reread for literal, contemporary ESL language and picture support.",
+      "syntax": "8 pages with 68 words. Each page has 8–10 words.",
+      "vocabulary": "Words to discuss before reading include beat, taps.",
       "knowledge": "An everyday turn-taking situation; no musical notation needed.",
       "progression": "Overlapping sounds prevent listening, then each child makes space for a response.",
-      "inference": "Low: readers connect still hands with listening; no concealed motive."
+      "inference": "What helped Kit hear Zoe’s beat?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:bcb9d23e8a0cd099",
+      "reviewedTextFingerprint": "fnv1a64:f58c82cc55c5a98b",
       "categories": {
         "character": {
           "score": 4,
@@ -935,7 +935,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-b-02: complete manuscript, preparation and discussion reread; 2 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-02. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -952,12 +952,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-b-02: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-02. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 38,
@@ -965,8 +965,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-02",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -986,7 +986,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:e91f96a546194774",
       "categories": {
@@ -1016,7 +1016,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-b-03. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-03. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -1033,12 +1033,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-b-03. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-03. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 38,
@@ -1046,8 +1046,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-03",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -1148,7 +1148,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-12-12",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:2d89611d5a299f12",
       "categories": {
@@ -1178,7 +1178,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "The final command and question repeat two concrete nouns from this route. Stream, valley and sea have short oral explanations."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-05. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -1195,12 +1195,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-12-12/reading-complete-book-review.json#world-discovery-b-05. The white water on the left marks the small stream as it runs over rocks, divides around a boulder and joins the wide river. The bridge spans the river below that junction. The last picture allows a child to track the route back from the sea, then follow it forward for the teacher’s question."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-05. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-12-12/01-10-reading-narration-review.json. Changed text is bound to its Leda request, file digest, decoded signal and offline recognition report. No human listening claim."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -1208,8 +1208,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-12-12/reading-complete-book-review.json#world-discovery-b-05",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-12-12/01-10-reading-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-05",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -1229,7 +1229,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:b20d4a89232921ad",
       "categories": {
@@ -1259,7 +1259,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-b-06: complete manuscript, preparation and discussion reread; 0 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-06. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -1276,12 +1276,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-b-06: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-06. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -1289,8 +1289,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-06",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -1298,21 +1298,21 @@
   "world-discovery-b-07": {
     "appReadingLevel": "B",
     "rationale": "B follows one visible body part through a simple action and outcome. Short clauses and repeated foot/feet/water support the few topic words, with no technical force vocabulary.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:617996eb4082d0d6",
+    "reviewedTextFingerprint": "fnv1a64:2e3ac46cd5b9c954",
     "dimensionObservations": {
-      "syntax": "8 pages; 5–8 words per page, 56 page words overall. Complete manuscript checked against current B limits.",
-      "vocabulary": "Current oral preparation covers toes, paddling, bank. All prose and glosses reread for literal, contemporary ESL language and picture support.",
+      "syntax": "8 pages with 55 words. Each page has 5–8 words.",
+      "vocabulary": "Words to discuss before reading include toes, paddling, bank.",
       "knowledge": "One ordinary water movement, without technical force terminology.",
       "progression": "Whole animal, close foot view, spreading, pushing, movement and exit are ordered.",
-      "inference": "Low: readers connect the shown push and movement; the relationship is printed."
+      "inference": "What helps the duck’s feet push against water?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:617996eb4082d0d6",
+      "reviewedTextFingerprint": "fnv1a64:2e3ac46cd5b9c954",
       "categories": {
         "character": {
           "score": 4,
@@ -1340,7 +1340,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-b-07: complete manuscript, preparation and discussion reread; 0 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-07. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -1357,12 +1357,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-b-07: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-07. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -1370,8 +1370,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-07",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -1391,7 +1391,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:f27868406106c244",
       "categories": {
@@ -1421,7 +1421,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-b-08: complete manuscript, preparation and discussion reread; 5 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-08. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -1438,12 +1438,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-b-08: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-08. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -1451,8 +1451,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-08",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -1460,21 +1460,21 @@
   "world-discovery-b-09": {
     "appReadingLevel": "B",
     "rationale": "B uses a repeated concrete grouping pattern with one explicit rule change. Color and size are familiar, all quantities are visible, and the close names the comparison without abstract classification language.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:c5b84fb0d53029bd",
+    "reviewedTextFingerprint": "fnv1a64:592fede47570254d",
     "dimensionObservations": {
-      "syntax": "8 pages; 6–8 words per page, 58 page words overall. Complete manuscript checked against current B limits.",
-      "vocabulary": "Current oral preparation covers sort, group, size. All prose and glosses reread for literal, contemporary ESL language and picture support.",
+      "syntax": "8 pages with 58 words. Each page has 6–8 words.",
+      "vocabulary": "Words to discuss before reading include sort, group, size.",
       "knowledge": "Two familiar attributes of the same six objects; no abstract taxonomy.",
       "progression": "First sort, inspect mixed sizes, recombine, then sort by size.",
-      "inference": "Low: the changed rule and unchanged buttons are stated directly."
+      "inference": "What changed when Zoe sorted again?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:c5b84fb0d53029bd",
+      "reviewedTextFingerprint": "fnv1a64:592fede47570254d",
       "categories": {
         "character": {
           "score": 4,
@@ -1502,7 +1502,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-b-09: complete manuscript, preparation and discussion reread; 0 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-09. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -1519,12 +1519,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-b-09: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-09. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -1532,8 +1532,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-09",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -1553,7 +1553,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:d9c3329fd864c46b",
       "categories": {
@@ -1583,7 +1583,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-b-10: complete manuscript, preparation and discussion reread; 0 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-10. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -1600,12 +1600,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-b-10: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-10. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 38,
@@ -1613,8 +1613,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-b-10",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -1622,21 +1622,21 @@
   "world-discovery-d-01": {
     "appReadingLevel": "D",
     "rationale": "Ten linked events require tracking an old interest, a present interest, a failed space solution and the symbolic use of a drawing. Paired sentences and restrained dialogue support a fair motive inference at App D.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:138cf0934c4669a5",
+    "reviewedTextFingerprint": "fnv1a64:cc7af0f362d812ef",
     "dimensionObservations": {
-      "syntax": "10 pages; 17–20 words per page, 185 page words overall. Complete manuscript checked against current D limits.",
-      "vocabulary": "Current oral preparation covers keepsake, matter, chimney. All prose and glosses reread for literal, contemporary ESL language and picture support.",
+      "syntax": "10 pages with 183 words. Each page has 17–20 words.",
+      "vocabulary": "Words to discuss before reading include keepsake, matter, chimney.",
       "knowledge": "Everyday objects stand for past and present interests.",
       "progression": "A physically successful removal feels incomplete, so a flat representation resolves both needs.",
-      "inference": "Moderate and supported: why the unused train still belongs in Kit’s account of himself."
+      "inference": "Why does Kit put a picture of the train in his box?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:138cf0934c4669a5",
+      "reviewedTextFingerprint": "fnv1a64:cc7af0f362d812ef",
       "categories": {
         "character": {
           "score": 4,
@@ -1664,7 +1664,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-d-01: complete manuscript, preparation and discussion reread; 1 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-01. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -1681,12 +1681,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-d-01: reference, cover and all 10 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-01. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 38,
@@ -1694,8 +1694,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-01",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -1715,7 +1715,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:81cbc20dcfd14659",
       "categories": {
@@ -1745,7 +1745,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-d-02. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-02. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -1762,12 +1762,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-d-02. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-02. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 38,
@@ -1775,8 +1775,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-02",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -1784,21 +1784,21 @@
   "world-discovery-d-03": {
     "appReadingLevel": "D",
     "rationale": "App D follows two linked routes and distinguishes two treatment purposes, with explicit transitions and a return to the original sink. Vocabulary is supported by concrete pipe and destination imagery.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:0289537246f337e4",
+    "reviewedTextFingerprint": "fnv1a64:8e746344373d6627",
     "dimensionObservations": {
-      "syntax": "10 pages; 17–20 words per page, 187 page words overall. Complete manuscript checked against current D limits.",
-      "vocabulary": "Current oral preparation covers treated, sewer, drain, treatment plant. All prose and glosses reread for literal, contemporary ESL language and picture support.",
+      "syntax": "10 pages with 190 words. Each page has 17–20 words.",
+      "vocabulary": "Words to discuss before reading include treated, sewer, drain, treatment plant.",
       "knowledge": "A specific water system is explained in the text; no prior utility knowledge is assumed.",
       "progression": "Source-to-home route, home-to-treatment route, river consequence and synthesis.",
-      "inference": "Moderate integration: connect treatment purpose to the water’s changing state."
+      "inference": "Why do we need to clean water before we drink it and again after we use it?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:0289537246f337e4",
+      "reviewedTextFingerprint": "fnv1a64:8e746344373d6627",
       "categories": {
         "character": {
           "score": 4,
@@ -1826,7 +1826,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-d-03: complete manuscript, preparation and discussion reread; 2 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-03. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -1843,12 +1843,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-d-03: reference, cover and all 10 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-03. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -1856,8 +1856,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-03",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -1865,21 +1865,21 @@
   "world-discovery-d-04": {
     "appReadingLevel": "D",
     "rationale": "App D tracks a seeded magical mechanism, failed force/direction choice, changed viewpoint and two controlled attempts. The concrete repeated pouch state supports a fair spatial inference.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:babf401b100fca28",
+    "reviewedTextFingerprint": "fnv1a64:31f0336f782bb74c",
     "dimensionObservations": {
-      "syntax": "10 pages; 16–20 words per page, 188 page words overall. Complete manuscript checked against current D limits.",
-      "vocabulary": "Current oral preparation covers gust, fork, wedged. All prose and glosses reread for literal, contemporary ESL language and picture support.",
+      "syntax": "10 pages with 184 words. Each page has 15–20 words.",
+      "vocabulary": "Words to discuss before reading include gust, fork, wedged.",
       "knowledge": "One explicitly fictional mechanism, no extra unseeded power.",
       "progression": "Demonstration creates the problem; strong upward release fails; two small aimed releases succeed.",
-      "inference": "Moderate: combine force, direction and viewpoint to explain the changed result."
+      "inference": "Why does the little puff of wind help when the big gust did not?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:babf401b100fca28",
+      "reviewedTextFingerprint": "fnv1a64:31f0336f782bb74c",
       "categories": {
         "character": {
           "score": 4,
@@ -1907,7 +1907,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-d-04: complete manuscript, preparation and discussion reread; 9 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-04. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -1924,12 +1924,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/d04-complete-book-review.json#world-discovery-d-04. Current cover and pages were compared in order. The amended images were checked at full size before and after WebP encoding."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-04. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 38,
@@ -1937,8 +1937,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/d04-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-11/01-10-grounding-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-04",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -1946,21 +1946,21 @@
   "world-discovery-d-05": {
     "appReadingLevel": "D",
     "rationale": "App D uses a model-to-real-world comparison and a reversible change to distinguish related landforms. The reader tracks a boundary and route across several pages; explicit definitions prevent unsupported guessing.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:83c1d70e876c2876",
+    "reviewedTextFingerprint": "fnv1a64:b066e6bbf80f82fb",
     "dimensionObservations": {
-      "syntax": "10 pages; 14–21 words per page, 190 page words overall. Complete manuscript checked against current D limits.",
-      "vocabulary": "Current oral preparation covers peninsula, mainland, island. All prose and glosses reread for literal, contemporary ESL language and picture support.",
+      "syntax": "10 pages with 187 words. Each page has 14–21 words.",
+      "vocabulary": "Words to discuss before reading include peninsula, mainland, island.",
       "knowledge": "Water boundary and land continuity, without a named-map knowledge demand.",
       "progression": "Initial guess, dry-route test, removal, real-world transfer and restored connection.",
-      "inference": "Moderate: retain the defining relation when appearance and size change."
+      "inference": "What must you check before calling a piece of land an island?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:83c1d70e876c2876",
+      "reviewedTextFingerprint": "fnv1a64:b066e6bbf80f82fb",
       "categories": {
         "character": {
           "score": 4,
@@ -1988,7 +1988,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-d-05: complete manuscript, preparation and discussion reread; 1 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-05. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -2005,12 +2005,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-d-05: reference, cover and all 10 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-05. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -2018,8 +2018,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-05",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -2027,21 +2027,21 @@
   "world-discovery-d-06": {
     "appReadingLevel": "D",
     "rationale": "App D links impact, visible landform and a supported relative-age clue. Contrast with Earth adds one explanatory relationship, while repeated concrete crater/rim language supports the ten-page progression.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:aa72de2a8ea3ba74",
+    "reviewedTextFingerprint": "fnv1a64:166886b51723eda2",
     "dimensionObservations": {
-      "syntax": "10 pages; 15–19 words per page, 175 page words overall. Complete manuscript checked against current D limits.",
-      "vocabulary": "Current oral preparation covers impact, crater, rim. All prose and glosses reread for literal, contemporary ESL language and picture support.",
+      "syntax": "10 pages with 169 words. Each page has 10–19 words.",
+      "vocabulary": "Words to discuss before reading include impact, crater, rim.",
       "knowledge": "Impact and surface-change mechanisms are explained; no dates or astronomy facts are assumed.",
       "progression": "Formation, preserved marks, overlap, then explanation of the overlap clue.",
-      "inference": "Moderate: use a broken older edge to establish order of two events."
+      "inference": "Which crater formed later? How can you tell?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:aa72de2a8ea3ba74",
+      "reviewedTextFingerprint": "fnv1a64:166886b51723eda2",
       "categories": {
         "character": {
           "score": 4,
@@ -2069,7 +2069,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-d-06: complete manuscript, preparation and discussion reread; 3 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-06. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -2086,12 +2086,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-d-06: reference, cover and all 10 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-06. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -2099,8 +2099,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-06",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -2120,7 +2120,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:b6fcba015624ba27",
       "categories": {
@@ -2150,7 +2150,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-d-07. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-07. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -2167,12 +2167,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-d-07. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-07. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -2180,8 +2180,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-07",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -2189,21 +2189,21 @@
   "world-discovery-d-08": {
     "appReadingLevel": "D",
     "rationale": "App D sustains a full plant cycle and links visible structures to food supply, pollination and new seeds. Time markers and repeated seed/pod references make the causal sequence explicit.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:8a4830db775d08e6",
+    "reviewedTextFingerprint": "fnv1a64:e688b4f97843ece4",
     "dimensionObservations": {
-      "syntax": "10 pages, 178 words. Pages contain 15–21 words. The revised sentences preserve the book’s D reading demands.",
-      "vocabulary": "Current oral preparation covers seed coat, shoot, pod, pollinated. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
+      "syntax": "10 pages with 176 words. Each page has 14–21 words.",
+      "vocabulary": "Words to discuss before reading include seed coat, shoot, pod, pollinated.",
       "knowledge": "Several plant functions are introduced within an ordered familiar garden example.",
       "progression": "Stored reserves support emergence; leaves and flowers lead to pods and the next seed.",
-      "inference": "Moderate: connect final beans to the opening seed while preserving generation identity."
+      "inference": "How can one of these beans grow into a new plant?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:8a4830db775d08e6",
+      "reviewedTextFingerprint": "fnv1a64:e688b4f97843ece4",
       "categories": {
         "character": {
           "score": 4,
@@ -2231,7 +2231,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-d-08. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-08. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -2248,12 +2248,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-d-08. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-08. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -2261,8 +2261,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-08",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -2270,21 +2270,21 @@
   "world-discovery-d-09": {
     "appReadingLevel": "D",
     "rationale": "App D requires revising an appearance-based prediction using several tests and applying the revised rule to a new object. The category criterion is explicit, with measured qualifications about metals.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:b71cbf8d9395230f",
+    "reviewedTextFingerprint": "fnv1a64:54e3bc9644d2533b",
     "dimensionObservations": {
-      "syntax": "10 pages; 15–20 words per page, 177 page words overall. Complete manuscript checked against current D limits.",
-      "vocabulary": "Current oral preparation covers attract, steel, test. All prose and glosses reread for literal, contemporary ESL language and picture support.",
+      "syntax": "10 pages with 180 words. Each page has 15–22 words.",
+      "vocabulary": "Words to discuss before reading include attract, steel, test.",
       "knowledge": "The text explains the material relation; children do not need a prior list of magnetic metals.",
       "progression": "Prediction, contrasting evidence, further tests, qualified explanation and new test.",
-      "inference": "Moderate: separate appearance, material and observed attraction as different criteria."
+      "inference": "The clip and foil are both shiny. Why are they in different trays?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:b71cbf8d9395230f",
+      "reviewedTextFingerprint": "fnv1a64:54e3bc9644d2533b",
       "categories": {
         "character": {
           "score": 4,
@@ -2312,7 +2312,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-d-09: complete manuscript, preparation and discussion reread; 3 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-09. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -2329,12 +2329,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-d-09: reference, cover and all 10 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-09. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -2342,8 +2342,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-09",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -2351,21 +2351,21 @@
   "world-discovery-d-10": {
     "appReadingLevel": "D",
     "rationale": "The time shift to daytime on page 2 and the return to night make readers link the panel, battery and bulb across several steps. The lit stone and cutaways keep each step concrete.",
-    "reviewedAt": "2026-12-13",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:c0b8aba95afecd4b",
+    "reviewedTextFingerprint": "fnv1a64:24e1d9b5ca3abf03",
     "dimensionObservations": {
-      "syntax": "10 pages with 178 words in all and 15–20 words per page.",
-      "vocabulary": "Current oral preparation covers solar panel, battery, electricity. All prose and glosses reread for literal, contemporary ESL language and picture support.",
+      "syntax": "10 pages with 179 words. Each page has 15–22 words.",
+      "vocabulary": "Words to discuss before reading include solar panel, battery, electricity.",
       "knowledge": "One self-contained light rather than grid engineering; no prior circuit knowledge required.",
       "progression": "Night question, daytime charging, night use, limited charging and care, synthesis.",
-      "inference": "Moderate: explain an effect now using stored energy collected earlier."
+      "inference": "Which part of the garden light saves energy for the night?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-12-13",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:c0b8aba95afecd4b",
+      "reviewedTextFingerprint": "fnv1a64:24e1d9b5ca3abf03",
       "categories": {
         "character": {
           "score": 4,
@@ -2393,7 +2393,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "The time shift to daytime on page 2 and the return to night make readers link the panel, battery and bulb across several steps. The lit stone and cutaways keep each step concrete."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-10. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -2410,12 +2410,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-books.json#world-discovery-d-10. Reference, cover and 10 pages compared with the complete manuscript in sequence."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-10. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-narration-review.json. Automated transcript and signal evidence, with earlier screening reused only for an exact match of clip, role, words and voice."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -2423,8 +2423,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-books.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-d-10",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     },
@@ -2445,7 +2445,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "status": "manuscript-reviewed-media-pending",
       "reviewedTextFingerprint": "fnv1a64:f8172e644ee4417f",
@@ -2476,7 +2476,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-c-01: complete manuscript, preparation and discussion reread; 1 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-01. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -2493,12 +2493,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-c-01: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-01. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 38,
@@ -2506,8 +2506,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-01",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -2527,7 +2527,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "status": "manuscript-reviewed-media-pending",
       "reviewedTextFingerprint": "fnv1a64:56f3115f343b5a80",
@@ -2558,7 +2558,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-c-02: complete manuscript, preparation and discussion reread; 2 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-02. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -2575,12 +2575,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-c-02: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-02. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 37,
@@ -2588,8 +2588,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-02",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -2597,22 +2597,22 @@
   "world-discovery-c-03": {
     "appReadingLevel": "C",
     "rationale": "C supports new ramp/slope vocabulary with direct comparison and explicitly linked test steps. Paired sentences explain one relationship without adding measurement or hidden mechanical concepts.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:75055bcfb7b1cbce",
+    "reviewedTextFingerprint": "fnv1a64:419b7b5682b4af3a",
     "dimensionObservations": {
-      "syntax": "8 pages, 120 words. Pages contain 12–18 words. The revised sentences preserve the book’s C reading demands.",
-      "vocabulary": "Current oral preparation covers ramp, steep, model. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
+      "syntax": "8 pages with 121 words. Each page has 12–18 words.",
+      "vocabulary": "Words to discuss before reading include ramp, steep, model.",
       "knowledge": "A model library and toy cart introduce a single physical comparison.",
       "progression": "Blocked step, short ramp and longer ramp form a controlled visible sequence.",
-      "inference": "The final generalization restates the tested route rather than requiring an unseen cause."
+      "inference": "What made the second ramp easier for Kit to use?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "status": "manuscript-reviewed-media-pending",
-      "reviewedTextFingerprint": "fnv1a64:75055bcfb7b1cbce",
+      "reviewedTextFingerprint": "fnv1a64:419b7b5682b4af3a",
       "categories": {
         "character": {
           "score": 4,
@@ -2640,7 +2640,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-c-03. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-03. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -2657,12 +2657,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-c-03. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-03. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 38,
@@ -2670,8 +2670,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-03",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -2691,7 +2691,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "status": "manuscript-reviewed-media-pending",
       "reviewedTextFingerprint": "fnv1a64:278546839cc2041b",
@@ -2722,7 +2722,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review-r2.json#world-discovery-c-04: complete manuscript, preparation and discussion reread; C04-01 bank gloss is installed as an actual languagePrep word/meaning pair. Printed prose and its reading fingerprint are unchanged."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-04. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -2739,12 +2739,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review-r2.json#world-discovery-c-04: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-04. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 39,
@@ -2752,8 +2752,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review-r2.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-04",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -2761,22 +2761,22 @@
   "world-discovery-c-05": {
     "appReadingLevel": "C",
     "rationale": "C has paired observations, varied sentence shapes and an explicit representation-to-place comparison. Familiar landmarks support map and route vocabulary, with no cardinal-direction or scale burden.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:e821f143d43e6119",
+    "reviewedTextFingerprint": "fnv1a64:734c342a1312d2d8",
     "dimensionObservations": {
-      "syntax": "8 pages, 122 words. Pages contain 14–19 words. The revised sentences preserve the book’s C reading demands.",
-      "vocabulary": "Current oral preparation covers map, route, stands for. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
+      "syntax": "8 pages with 126 words. Each page has 14–21 words.",
+      "vocabulary": "Words to discuss before reading include map, route, stands for.",
       "knowledge": "A map represents an invented enclosed park with a fixed simple layout.",
       "progression": "Orient the map, choose the correct branch, check a landmark and arrive.",
-      "inference": "The reader tracks representation and route continuity, with each check stated."
+      "inference": "How did Kit know which way to go when the path split in two?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "status": "manuscript-reviewed-media-pending",
-      "reviewedTextFingerprint": "fnv1a64:e821f143d43e6119",
+      "reviewedTextFingerprint": "fnv1a64:734c342a1312d2d8",
       "categories": {
         "character": {
           "score": 4,
@@ -2804,7 +2804,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-c-05. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-05. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -2821,12 +2821,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-c-05. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-05. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 37,
@@ -2834,8 +2834,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-05",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -2843,22 +2843,22 @@
   "world-discovery-c-06": {
     "appReadingLevel": "C",
     "rationale": "C gives an observable model, paired short explanations and explicit like/stands-for comparisons. The simple causal link is stated rather than inferred from an unseen astronomical process.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:a6af8ab170b776b6",
+    "reviewedTextFingerprint": "fnv1a64:1970900e420eaad1",
     "dimensionObservations": {
-      "syntax": "8 pages, 109 words. Pages contain 11–16 words. The revised sentences preserve the book’s C reading demands.",
-      "vocabulary": "Current oral preparation covers spins, facing, model. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
+      "syntax": "8 pages with 111 words. Each page has 12–16 words.",
+      "vocabulary": "Words to discuss before reading include spins, facing, model.",
       "knowledge": "One rotating-Earth relationship, with no orbital or seasonal explanation.",
       "progression": "Fading light leads to a model, a dark dot, a returning bright dot and a direct conclusion.",
-      "inference": "A supported analogy is required; no unseen astronomical mechanism must be supplied."
+      "inference": "What made the red dot go dark and then light up again?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "status": "manuscript-reviewed-media-pending",
-      "reviewedTextFingerprint": "fnv1a64:a6af8ab170b776b6",
+      "reviewedTextFingerprint": "fnv1a64:1970900e420eaad1",
       "categories": {
         "character": {
           "score": 4,
@@ -2886,7 +2886,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-c-06. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-06. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -2903,12 +2903,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-c-06. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-06. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 37,
@@ -2916,8 +2916,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-06",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -2937,7 +2937,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "status": "manuscript-reviewed-media-pending",
       "reviewedTextFingerprint": "fnv1a64:68b26b74a6f3ffb7",
@@ -2968,7 +2968,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-c-07: complete manuscript, preparation and discussion reread; 1 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-07. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -2985,12 +2985,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-c-07: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-07. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 38,
@@ -2998,8 +2998,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-07",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -3019,7 +3019,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "status": "manuscript-reviewed-media-pending",
       "reviewedTextFingerprint": "fnv1a64:6fb1780762521897",
@@ -3050,7 +3050,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-c-08: complete manuscript, preparation and discussion reread; 1 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-08. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -3067,12 +3067,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-c-08: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-08. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 37,
@@ -3080,8 +3080,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-08",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -3089,22 +3089,22 @@
   "world-discovery-c-09": {
     "appReadingLevel": "C",
     "rationale": "C supports classification with explicit paired comparisons and a concrete opening misconception. New mammal and feather vocabulary is repeated beside clear features, without a broader taxonomy lecture.",
-    "reviewedAt": "2026-11-09",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:c3790e17565dd510",
+    "reviewedTextFingerprint": "fnv1a64:2dc2eb0db7338a09",
     "dimensionObservations": {
-      "syntax": "8 pages; 11–18 words per page, 108 page words overall. Complete manuscript checked against current C limits.",
-      "vocabulary": "Current oral preparation covers mammal, fur, feathers. All prose and glosses reread for literal, contemporary ESL language and picture support.",
+      "syntax": "8 pages with 108 words. Each page has 10–20 words.",
+      "vocabulary": "Words to discuss before reading include mammal, fur, feathers.",
       "knowledge": "One bird/bat comparison; no claim that all birds fly or that only birds lay eggs.",
       "progression": "Shared flight is tested against body coverings and care of young, then revisited.",
-      "inference": "The reader contrasts movement with body traits, but the grouping conclusion is explicit."
+      "inference": "Why is a bat a mammal even though it flies?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "status": "manuscript-reviewed-media-pending",
-      "reviewedTextFingerprint": "fnv1a64:c3790e17565dd510",
+      "reviewedTextFingerprint": "fnv1a64:2dc2eb0db7338a09",
       "categories": {
         "character": {
           "score": 4,
@@ -3132,7 +3132,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-c-09: complete manuscript, preparation and discussion reread; 0 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-09. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -3149,12 +3149,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-c-09: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-09. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 37,
@@ -3162,8 +3162,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-09",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -3183,7 +3183,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-09",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "status": "manuscript-reviewed-media-pending",
       "reviewedTextFingerprint": "fnv1a64:ee0e89523b775ed2",
@@ -3214,7 +3214,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-c-10: complete manuscript, preparation and discussion reread; 2 exact repaired fields recorded in text-repairs.json. Current source word/sentence and level checks apply."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-10. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -3231,12 +3231,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json#world-discovery-c-10: reference, cover and all 8 pages directly inspected in sequence for anatomy, plausible object contact, identity, style, counts and text/state continuity. Exact installed hashes are bound here and in per-image receipts."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-10. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json: current title/page clips screened, full decode and speech-window signal checked, recognition differences investigated; unchanged word clips require exact historical role/text/hash reuse. Automated evidence is not human listening. Browser evidence is recorded separately."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 37,
@@ -3244,8 +3244,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-09/complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-09/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-c-10",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -3253,21 +3253,21 @@
   "world-discovery-e-01": {
     "appReadingLevel": "E",
     "rationale": "App E requires sustained interpretation of an unspoken wish, a mistaken helpful offer, an explicit self-advocacy turn and a two-part ending. Temporal change from construction to rehearsal to performance is supported through concrete props.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:6501c74092b32a6f",
+    "reviewedTextFingerprint": "fnv1a64:262808a82587ad4c",
     "dimensionObservations": {
-      "syntax": "10 pages, 195 words. Pages contain 18–21 words. The revised sentences preserve the book’s E reading demands.",
-      "vocabulary": "Current oral preparation covers rehearsal, role, scenery. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
+      "syntax": "10 pages with 191 words. Each page has 17–21 words.",
+      "vocabulary": "Words to discuss before reading include rehearsal, role, scenery.",
       "knowledge": "A performance contains construction, practice and acting roles; their compatibility is the theme.",
       "progression": "Unspoken wish, mistaken offer, explicit request, supported rehearsal and public success.",
-      "inference": "Sustained: infer the wish before speech and connect both final successes to the opening label."
+      "inference": "Why did Kit need to say what he wanted, even after Zoe liked his fox voice?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:6501c74092b32a6f",
+      "reviewedTextFingerprint": "fnv1a64:262808a82587ad4c",
       "categories": {
         "character": {
           "score": 4,
@@ -3295,7 +3295,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-01. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-01. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -3312,12 +3312,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-01. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-01. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 38,
@@ -3325,8 +3325,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-01",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -3346,7 +3346,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:1e34488e977fa1df",
       "categories": {
@@ -3376,7 +3376,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-02. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-02. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -3393,12 +3393,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-02. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-02. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 38,
@@ -3406,8 +3406,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-02",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -3415,21 +3415,21 @@
   "world-discovery-e-03": {
     "appReadingLevel": "E",
     "rationale": "App E connects land cover, runoff, pollutants, infiltration and capacity limits across a community system. Conditional language and the overflow exception require synthesis beyond a simple sequence.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:061e5ede2aa9e15a",
+    "reviewedTextFingerprint": "fnv1a64:1d4982f6ce468391",
     "dimensionObservations": {
-      "syntax": "10 pages, 194 words. Pages contain 16–21 words. The revised sentences preserve the book’s E reading demands.",
-      "vocabulary": "Current oral preparation covers runoff, overflow, downspout. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
+      "syntax": "10 pages with 195 words. Each page has 17–21 words.",
+      "vocabulary": "Words to discuss before reading include runoff, overflow, downspout.",
       "knowledge": "A planted drainage system is explained without assuming engineering knowledge.",
       "progression": "Existing route and problem, alternative route, mechanisms, siting, capacity and observed result.",
-      "inference": "Sustained integration: hold benefit and limit together; overflow is planned behavior rather than failure."
+      "inference": "Why does some rainwater soak into the soil while some flows out of the garden?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:061e5ede2aa9e15a",
+      "reviewedTextFingerprint": "fnv1a64:1d4982f6ce468391",
       "categories": {
         "character": {
           "score": 4,
@@ -3457,7 +3457,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-03. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-03. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -3474,12 +3474,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-03. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-03. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -3487,8 +3487,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-03",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -3496,21 +3496,21 @@
   "world-discovery-e-04": {
     "appReadingLevel": "E",
     "rationale": "App E holds a magical condition across two different failures: wrong dimensions and an interrupted boundary. Measuring, waiting off-screen and deliberate final erasure require sustained state and cause tracking.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:6630db3af038fdf2",
+    "reviewedTextFingerprint": "fnv1a64:60686bae883654f0",
     "dimensionObservations": {
-      "syntax": "10 pages, 202 words. Pages contain 18–21 words. The revised sentences preserve the book’s E reading demands.",
-      "vocabulary": "Current oral preparation covers outline, width, continuous. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
+      "syntax": "10 pages with 201 words. Each page has 18–21 words.",
+      "vocabulary": "Words to discuss before reading include outline, width, continuous.",
       "knowledge": "One declared magic rule with ordinary geometry; a rigid sphere prevents an unexplained edgewise solution.",
       "progression": "Seeded opening, dimensional failure, measured revision, interrupted condition, repair and deliberate closure.",
-      "inference": "Sustained: combine width and continuity while tracking Kit in the adjacent unseen room."
+      "inference": "How does Zoe open the chalk door again? How does she close it at the end?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:6630db3af038fdf2",
+      "reviewedTextFingerprint": "fnv1a64:60686bae883654f0",
       "categories": {
         "character": {
           "score": 4,
@@ -3538,7 +3538,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-04. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-04. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -3555,12 +3555,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-04. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-04. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 38,
@@ -3568,30 +3568,30 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-04",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
   },
   "world-discovery-e-05": {
     "appReadingLevel": "E",
-    "rationale": "App E links two simultaneous processes, transport capacity, changing flow and elapsed time. The reader must connect removal and deposition across separate places while retaining the same river bend.",
-    "reviewedAt": "2026-11-22",
+    "rationale": "Readers follow soil around a bend and connect water speed, sediment size and deposition to changes in the bank.",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:d7698f38a67c171d",
+    "reviewedTextFingerprint": "fnv1a64:c48520c077d3d110",
     "dimensionObservations": {
-      "syntax": "10 pages, 190 words. Pages contain 11–22 words. The revised sentences preserve the book’s E reading demands.",
-      "vocabulary": "Current oral preparation covers erosion, sediment, deposition. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
+      "syntax": "10 pages with 187 words. Each page has 11–22 words.",
+      "vocabulary": "Words to discuss before reading include erosion, sediment, deposition.",
       "knowledge": "Transport capacity and bank change are taught through one persistent bend.",
       "progression": "Contrasting banks, material removal/transport/deposition, gradual shift, stronger flow and synthesis.",
-      "inference": "Sustained: connect loss here with buildup elsewhere without assuming equal amounts or instant change."
+      "inference": "Why does one side of the bend lose soil while sand builds up on the other?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:d7698f38a67c171d",
+      "reviewedTextFingerprint": "fnv1a64:c48520c077d3d110",
       "categories": {
         "character": {
           "score": 4,
@@ -3619,7 +3619,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-05. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-05. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -3636,12 +3636,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-05. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-05. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -3649,8 +3649,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-05",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -3658,21 +3658,21 @@
   "world-discovery-e-06": {
     "appReadingLevel": "E",
     "rationale": "Readers switch between the view from Earth and a view from space, then use both to explain a month of changing phases. The diagrams support the distinction between a whole Moon and its visible sunlit part.",
-    "reviewedAt": "2026-12-13",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:9f7fd88263d0353a",
+    "reviewedTextFingerprint": "fnv1a64:9b94922c225f53a6",
     "dimensionObservations": {
-      "syntax": "10 pages with 201 words in all and 18–22 words per page.",
-      "vocabulary": "Current oral preparation covers phase, orbiting, viewpoint. All prose and glosses reread for literal, contemporary ESL language and picture support.",
+      "syntax": "10 pages with 200 words. Each page has 18–22 words.",
+      "vocabulary": "Words to discuss before reading include phase, orbiting, viewpoint.",
       "knowledge": "A whole object and its visible illumination must be kept separate; the needed geometry is supplied.",
       "progression": "Question, invariant sphere/light, changing view, monthly examples and eclipse distinction.",
-      "inference": "Sustained spatial inference: changing visible area does not imply changing shape or Earth’s shadow."
+      "inference": "Why does the Moon look like a thin curve on some nights and a full circle on others?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-12-13",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:9f7fd88263d0353a",
+      "reviewedTextFingerprint": "fnv1a64:9b94922c225f53a6",
       "categories": {
         "character": {
           "score": 4,
@@ -3700,7 +3700,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "Readers switch between the view from Earth and a view from space, then use both to explain a month of changing phases. The diagrams support the distinction between a whole Moon and its visible sunlit part."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-06. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -3717,12 +3717,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-books.json#world-discovery-e-06. Reference, cover and 10 pages compared with the complete manuscript in sequence."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-06. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-narration-review.json. Automated transcript and signal evidence, with earlier screening reused only for an exact match of clip, role, words and voice."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -3730,8 +3730,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-books.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-06",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     },
@@ -3740,21 +3740,21 @@
   "world-discovery-e-07": {
     "appReadingLevel": "E",
     "rationale": "App E links adaptations, feeding, incidental pollen transport and delayed reproduction across night and later-season views. Qualified claims and the distinction between purpose and consequence support a connected ecological explanation.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:74d0cca6e5c8d072",
+    "reviewedTextFingerprint": "fnv1a64:d484996a180f7e61",
     "dimensionObservations": {
-      "syntax": "10 pages, 190 words. Pages contain 16–22 words. The revised sentences preserve the book’s E reading demands.",
-      "vocabulary": "Current oral preparation covers nectar, pollen, pollination. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
+      "syntax": "10 pages with 187 words. Each page has 16–21 words.",
+      "vocabulary": "Words to discuss before reading include nectar, pollen, pollination.",
       "knowledge": "A named bat and cactus example avoids a claim about every bat or flower.",
       "progression": "Night feeding, pollen transfer, delayed seeds/fruit, additional visitors and reciprocal synthesis.",
-      "inference": "Sustained: one action meets an immediate animal need and a different, delayed plant outcome."
+      "inference": "What does the bat get from the flower, and what does the flower gain from the visit?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:74d0cca6e5c8d072",
+      "reviewedTextFingerprint": "fnv1a64:d484996a180f7e61",
       "categories": {
         "character": {
           "score": 4,
@@ -3782,7 +3782,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-07. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-07. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -3799,12 +3799,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-07. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-07. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -3812,8 +3812,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-07",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -3821,21 +3821,21 @@
   "world-discovery-e-08": {
     "appReadingLevel": "E",
     "rationale": "App E integrates multiple body changes, overlapping development and a return across generations. Temporal shifts and careful distinctions between growth, metamorphosis and reproduction require sustained explanation.",
-    "reviewedAt": "2026-11-22",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:258f230f7c5f3994",
+    "reviewedTextFingerprint": "fnv1a64:1a1de521eea8b425",
     "dimensionObservations": {
-      "syntax": "10 pages, 199 words. Pages contain 14–22 words. The revised sentences preserve the book’s E reading demands.",
-      "vocabulary": "Current oral preparation covers gills, froglet, generation. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
+      "syntax": "10 pages with 198 words. Each page has 14–22 words.",
+      "vocabulary": "Words to discuss before reading include gills, froglet, generation.",
       "knowledge": "Common frog scope supports biological accuracy while several body functions are linked.",
       "progression": "Present frog, earlier egg/tadpole, overlapping transformation, habitat change and next generation.",
-      "inference": "Sustained: distinguish growth, repurposed body material and a new individual life cycle."
+      "inference": "Why is changing from a tadpole to a frog more than just growing legs?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:258f230f7c5f3994",
+      "reviewedTextFingerprint": "fnv1a64:1a1de521eea8b425",
       "categories": {
         "character": {
           "score": 4,
@@ -3863,7 +3863,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-08. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-08. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -3880,12 +3880,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-08. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-08. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -3893,8 +3893,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-08",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -3914,7 +3914,7 @@
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
       "reviewedTextFingerprint": "fnv1a64:3f2b7dd15580e93b",
       "categories": {
@@ -3944,7 +3944,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-09. The updated lines retain the public level and use the visible noun, action or supported explanation."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-09. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -3961,12 +3961,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json#world-discovery-e-09. The installed reference, cover and every page were checked against the current text and state in reading order."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-09. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json. Exact new page and isolated-word narration received decode, signal and transcript screening. The same role, text, and bytes bind earlier narration."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -3974,8 +3974,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-complete-book-review.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-11-22/reading-quality/01-10-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-09",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     }
@@ -3983,21 +3983,21 @@
   "world-discovery-e-10": {
     "appReadingLevel": "E",
     "rationale": "The reader uses evidence from several mornings to decide when plants need water. The roots and straw give visible support for the less visible effects of evaporation and hidden moisture.",
-    "reviewedAt": "2026-12-13",
+    "reviewedAt": "2026-12-28",
     "reviewMethod": "codex-full-manuscript-editorial-review",
-    "reviewedTextFingerprint": "fnv1a64:9462a46d9a63135d",
+    "reviewedTextFingerprint": "fnv1a64:56accda810b5e10b",
     "dimensionObservations": {
-      "syntax": "10 pages with 207 words in all and 14–22 words per page.",
-      "vocabulary": "Current oral preparation covers moisture, evaporation, mulch. Revised wording uses familiar U.S. English and explains the subject’s essential terms.",
+      "syntax": "10 pages with 203 words. Each page has 14–22 words.",
+      "vocabulary": "Words to discuss before reading include moisture, evaporation, mulch.",
       "knowledge": "Visible surface, unseen moisture and care decisions are distinct; no fixed schedule is imposed.",
       "progression": "Initial appearance, deeper check, loss mechanism, mulch, later need, slow watering and recheck.",
-      "inference": "Sustained: integrate multiple causes and observations to justify both watering and withholding water."
+      "inference": "Why do the children check the soil under the straw before watering?"
     },
     "editorialScorecard": {
       "authority": "docs/content/STORY_CONTENT_AUTHORING_TEMPLATE.md#9-editorial-scorecard",
-      "reviewedAt": "2026-12-13",
+      "reviewedAt": "2026-12-29",
       "scope": "complete-book",
-      "reviewedTextFingerprint": "fnv1a64:9462a46d9a63135d",
+      "reviewedTextFingerprint": "fnv1a64:56accda810b5e10b",
       "categories": {
         "character": {
           "score": 4,
@@ -4025,7 +4025,7 @@
         },
         "language": {
           "score": 4,
-          "evidence": "The reader uses evidence from several mornings to decide when plants need water. The roots and straw give visible support for the less visible effects of evaporation and hidden moisture."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-10. Full text, vocabulary preparation and discussion checked against the illustrated sequence."
         },
         "voice": {
           "score": 3,
@@ -4042,12 +4042,12 @@
         "illustration": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-books.json#world-discovery-e-10. Reference, cover and 10 pages compared with the complete manuscript in sequence."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-10. The original inspected illustration bytes and the current manuscript are bound together in reading order."
         },
         "audio": {
           "score": 3,
           "status": "reviewed",
-          "evidence": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-narration-review.json. Automated transcript and signal evidence, with earlier screening reused only for an exact match of clip, role, words and voice."
+          "evidence": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json. Current words, titles and reading pages are bound to the cohort inventory and its automated checks."
         }
       },
       "manuscriptSubtotal": 36,
@@ -4055,8 +4055,8 @@
       "openManuscriptDefects": [],
       "openMediaDefects": [],
       "mediaReviewEvidence": {
-        "completeBook": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-books.json",
-        "automatedNarration": "source-art/world-discovery/remediation/2026-12-13/01-10-page-review-narration-review.json",
+        "completeBook": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json#world-discovery-e-10",
+        "automatedNarration": "source-art/world-discovery/remediation/2026-12-29/01-10-edition-voice-narration-review.json",
         "humanListeningObserved": false
       }
     },

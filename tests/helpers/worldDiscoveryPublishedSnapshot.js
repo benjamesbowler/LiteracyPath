@@ -44,7 +44,7 @@ export function collectPublishedWorldDiscoverySnapshot({ mapWordPath = (_word, a
     const card = GUIDED_READING_COVER_RENDITIONS[book.coverImage];
     categories.cards.add(publicFile(card?.src));
     coverRows[book.coverImage] = card;
-    const speech = [...book.pages, { text: book.title, narrationNeedsRebuild: true }].map(page => {
+    const speech = [...book.pages, { bookId: book.id, pageNumber: "title", text: book.title, narrationNeedsRebuild: true }].map(page => {
       const audio = getGuidedReadingPageAudioPath(page);
       categories.pageAudio.add(publicFile(audio));
       const wordAudio = [...new Set(words(page.text))].sort().map(word => {

@@ -10,6 +10,8 @@ import { expectGuidedReadingPageImage, expectPrintedWordsVisible } from './helpe
 import { readBookShelf } from './helpers/bookShelf.js';
 
 const all = [...next, ...bright];
+const runtimeById = new Map(getRuntimeGuidedReadingBooks().map(book => [book.id, book]));
+const street = runtimeById.get('bright-ideas-20');
 const selectedIds = process.env.LP_FOUNDATIONS_BOOK_IDS?.split(',').filter(Boolean);
 if (selectedIds?.some(id => !all.some(book => book.id === id))) throw Error('Unknown LP_FOUNDATIONS_BOOK_IDS value');
 const books = selectedIds ? all.filter(book => selectedIds.includes(book.id)) : all;
@@ -34,7 +36,7 @@ for (const reducedMotion of ['no-preference','reduce']) for (const narrate of [f
     await expectPrintedWordsVisible(reader);
     if(narrate){
       await reader.getByRole('button',{name:'Read page',exact:true}).click();
-      const source=getGuidedReadingPageAudioPath(bright.find(book=>book.id==='bright-ideas-20').pages[0]);
+      const source=getGuidedReadingPageAudioPath(street.pages[0]);
       await expectAudioStarted(page,source);
       await expect.poll(()=>page.evaluate(path=>window.__foundationsAudio.some(audio=>new URL(audio.currentSrc||audio.src).pathname===path&&audio.ended),source.split('?')[0]),{timeout:90_000}).toBe(true);
       await expect(reader.getByRole('button',{name:'Read page',exact:true})).toBeVisible();
@@ -43,10 +45,10 @@ for (const reducedMotion of ['no-preference','reduce']) for (const narrate of [f
     await expect(reader.getByRole('status',{name:'Reading progress'})).toHaveText('Page 2 of 12');
     await card.scrollIntoViewIfNeeded();
     await expectPrintedWordsVisible(reader);
-    const word=reader.getByRole('button',{name:'Get reading help for different',exact:true});
+    const word=reader.getByRole('button',{name:'Get reading help for different',exact:true}).first();
     await word.click();
     await expect(reader.locator('.guided-decoding-support')).toContainText('Reading help 1 of 3');
-    const wordSource=getGuidedReadingWordProductionAudioPath('different');
+    const wordSource=getGuidedReadingWordProductionAudioPath('different',{bookId:street.id,page:street.pages[1]});
     await expectAudioStarted(page,wordSource);
     await expect.poll(()=>page.evaluate(path=>window.__foundationsAudio.some(audio=>new URL(audio.currentSrc||audio.src).pathname===path&&audio.ended),wordSource.split('?')[0])).toBe(true);
     await card.scrollIntoViewIfNeeded();
@@ -220,11 +222,13 @@ for (const size of sizes) for (const book of books) {
       // Real HTML media playback is observed, never stubbed to resolve.
       await page.evaluate(()=>{window.__foundationsAudio=[];});
       await reader.getByRole('button',{name:'Hear this page',exact:true}).click();
-      await expectAudioStarted(page,getGuidedReadingPageAudioPath(readingPage));
+      const livePage = runtimeById.get(book.id).pages[index];
+      expect(livePage.text).toBe(readingPage.text);
+      await expectAudioStarted(page,getGuidedReadingPageAudioPath(livePage));
       const word = words(readingPage.text).at(-1);
       await page.evaluate(()=>{window.__foundationsAudio=[];});
       await reader.getByRole('button',{name:`Get reading help for ${word}`,exact:true}).last().click();
-      await expectAudioStarted(page,getGuidedReadingWordProductionAudioPath(word));
+      await expectAudioStarted(page,getGuidedReadingWordProductionAudioPath(word,{bookId:book.id,page:livePage}));
       await expectPrintedWordsVisible(reader);
       await page.screenshot({path:info.outputPath(`page-${String(index+1).padStart(2,'0')}.png`)});
       if(index===0 && book.pages.length>1){
@@ -301,7 +305,7 @@ if (process.env.LP_FOUNDATIONS_STOOD_CACHE === '1') test('cache-addressed stood 
     await reader.getByRole('button',{name:'Next page',exact:true}).click();
     await expect(reader.getByRole('status',{name:'Reading progress'})).toHaveText(`Page ${current+2} of ${book.pages.length}`);
   }
-  const expected = getGuidedReadingWordProductionAudioPath('stood');
+  const expected = getGuidedReadingWordProductionAudioPath('stood',{bookId:book.id,page:runtimeById.get(book.id).pages[index]});
   expect(expected).toBe('/audio/production/en-US/isolated_word/stood-de8407816c.mp3');
   await page.evaluate(()=>{window.__foundationsAudio=[];});
   await reader.getByRole('button',{name:'Get reading help for stood',exact:true}).click();

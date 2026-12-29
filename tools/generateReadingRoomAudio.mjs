@@ -54,16 +54,23 @@ export function readingRoomAudioSource() {
       assert.equal(digest(row.audio), lock.audioSha256, key);
       assert.ok(lock.recordedAt ? Number.isFinite(Date.parse(lock.recordedAt)) : lock.reusedFrom, key);
       assert.equal(sha(JSON.stringify(row.words.map(digest))), lock.wordSequenceSha256, key);
-      const tokens = tokenizeReadingText(text).map(normalizeLedaAudioText);
+      const printed = tokenizeReadingText(text);
+      const tokens = printed.map(normalizeLedaAudioText);
       assert.equal(row.words.length, tokens.length, key);
       const local = new Map();
       const overrides = {};
       for (const [position, token] of tokens.entries()) {
         const url = row.words[position];
         const relative = url.startsWith(wordDirectory) ? url.slice(wordDirectory.length) : url;
-        // Word taps carry the page and the printed token. A homograph with
-        // two meanings on the same page would require the position as well.
-        if (local.has(token)) assert.equal(local.get(token), relative, key + " " + token);
+        // Keep the name of a capital letter distinct from the article "a"
+        // when both occur on the same printed page.
+        if (local.has(token) && local.get(token) !== relative) {
+          assert.equal(printed[position], "A", key + " " + token);
+          assert.equal(token, "a");
+          assert.ok(printed.slice(0, position).includes("a"));
+          overrides["A"] = relative;
+          continue;
+        }
         local.set(token, relative);
         if (!dictionary.has(token)) dictionary.set(token, relative);
         else if (dictionary.get(token) !== relative) overrides[token] = relative;

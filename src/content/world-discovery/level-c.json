@@ -108,12 +108,12 @@
     "discussion": {
       "oral": {
         "prompt": "How did Kit and Zoe each help the show work?",
-        "listenFor": "Kit built a firm support; Zoe drew the dog and made its bark. Both changed or added something useful."
+        "listenFor": "Kit built a stage that stood up. Zoe drew the dog and made the sound of a bark."
       },
       "visual": {
         "page": 5,
         "prompt": "What keeps Zoe’s paper scene standing?",
-        "lookFor": "The firm block stage behind the paper."
+        "lookFor": "The blocks behind the paper hold it up."
       }
     },
     "levelRationale": "C pairs related sentences, includes concise dialogue and links two visible failed attempts to complementary actions. No hidden inference or abstract claim about talent is needed.",
@@ -237,12 +237,12 @@
     "discussion": {
       "oral": {
         "prompt": "What changed after Kit said he wanted to stop?",
-        "listenFor": "Zoe listened and offered rolling; Kit chose to join and moved closer for his next try."
+        "listenFor": "Zoe showed Kit how to roll the ball instead. Kit tried again from closer to the hoop."
       },
       "visual": {
         "page": 8,
         "prompt": "Where did Kit’s blue ball stop?",
-        "lookFor": "Inside the yellow hoop, beside Zoe’s red ball."
+        "lookFor": "The blue ball stopped inside the yellow hoop, next to Zoe’s red ball."
       }
     },
     "levelRationale": "C uses varied short sentences, compact dialogue and an explicit adjustment to another child’s response. It asks for a small supported motive link while keeping action and prop state clear.",
@@ -264,7 +264,7 @@
   {
     "id": "world-discovery-c-03",
     "number": 3,
-    "title": "A Way Up",
+    "title": "A Ramp for the Cart",
     "topic": "community",
     "type": "nonfiction",
     "appLevel": "C",
@@ -307,7 +307,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "A small cart must reach the model library. A step stands in the way.",
+        "text": "Kit wants to push a cart to the model library. A step blocks the way.",
         "imageBrief": "World Discovery classroom table with a model public library, same afternoon. The library is a plain cream block building on a 4-centimeter platform; no written signs. Kit and Zoe remain beside the model. The red cart with one blue book block sits at the foot of the model library’s raised platform; Kit and Zoe examine the step. Exact state: Cart below platform; no ramp installed.",
         "imageAlt": "The red cart with one blue book block sits at the foot of the model library’s raised platform; Kit and Zoe examine the step.",
         "pageDescription": "The red cart with one blue book block sits at the foot of the model library’s raised platform; Kit and Zoe examine the step.",
@@ -386,7 +386,7 @@
       "visual": {
         "page": 5,
         "prompt": "What stayed the same in both tries?",
-        "lookFor": "The platform height, cart and book load; the longer board changes slope."
+        "lookFor": "The cart carried the same books up to the same step."
       }
     },
     "levelRationale": "C supports new ramp/slope vocabulary with direct comparison and explicitly linked test steps. Paired sentences explain one relationship without adding measurement or hidden mechanical concepts.",
@@ -512,7 +512,7 @@
     "discussion": {
       "oral": {
         "prompt": "Why did Zoe need to wait before making the bridge short?",
-        "listenFor": "The truck had to get off first; shortening early left it without support."
+        "listenFor": "The bridge had to reach the bank until the truck was off. When Zoe made it short too soon, the truck tipped."
       },
       "visual": {
         "page": 8,
@@ -586,7 +586,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "Kit wants to find the pond in the park. He looks at the path map.",
+        "text": "Kit wants to find the pond in the park. He looks at a map of the park.",
         "imageBrief": "World Discovery small enclosed park in daylight. Fixed plan: entrance gate at south/bottom; a straight path reaches one bench at a central fork; right branch passes one tall tree and reaches a kidney-shaped pond at northeast/top-right; left branch ends at a flowerbed. No roads. Kit stands just inside the entrance gate and opens the square park map; the path begins ahead of him. Exact state: Map and real park share the locked route; no pond in immediate foreground.",
         "imageAlt": "Kit stands just inside the entrance gate and opens the square park map; the path begins ahead of him.",
         "pageDescription": "Kit stands just inside the entrance gate and opens the square park map; the path begins ahead of him.",
@@ -649,7 +649,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "Kit looks back at his route. Gate, bench, tree, pond: the small map helped him find a real place.",
+        "text": "Kit traces his walk on the map. He passed the gate, the bench and the tall tree to reach the pond.",
         "imageBrief": "World Discovery small enclosed park in daylight. Fixed plan: entrance gate at south/bottom; a straight path reaches one bench at a central fork; right branch passes one tall tree and reaches a kidney-shaped pond at northeast/top-right; left branch ends at a flowerbed. No roads. High angled view behind Kit shows the pond, tree-side path, bench fork and distant gate in connected order; map rests in his hands. Exact state: All landmarks preserve their relative positions; no new shortcut or branch.",
         "imageAlt": "High angled view behind Kit shows the pond, tree-side path, bench fork and distant gate in connected order; map rests in his hands.",
         "pageDescription": "High angled view behind Kit shows the pond, tree-side path, bench fork and distant gate in connected order; map rests in his hands.",
@@ -659,8 +659,8 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "How did Kit use the map at the fork?",
-        "listenFor": "He matched the bench and paths, then traced the branch that led past the tree to the pond."
+        "prompt": "How did Kit know which way to go when the path split in two?",
+        "listenFor": "At the bench, Kit traced the path to the pond on his map. It went past the tall tree."
       },
       "visual": {
         "page": 7,
@@ -687,7 +687,7 @@
   {
     "id": "world-discovery-c-06",
     "number": 6,
-    "title": "Where Does Daylight Go?",
+    "title": "Why Does Day Turn into Night?",
     "topic": "space",
     "type": "nonfiction",
     "appLevel": "C",
@@ -730,7 +730,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "Zoe watches daylight fade outside. Where does the bright sunshine go?",
+        "text": "Zoe watches the sky grow dark outside. Why does day turn into night?",
         "imageBrief": "World Discovery classroom at early evening; first a view through the window, then a darkened tabletop demonstration. Kit keeps one flashlight fixed at screen left while Zoe rotates one blue-green ball in place at center. Zoe looks through the classroom window at a dimming playground under early evening sky. Exact state: Natural Earth viewpoint; no Moon needed to cause darkness.",
         "imageAlt": "Zoe looks through the classroom window at a dimming playground under early evening sky.",
         "pageDescription": "Zoe looks through the classroom window at a dimming playground under early evening sky.",
@@ -803,8 +803,8 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "What moved in the model to make night and morning at the dot?",
-        "listenFor": "The ball turned while the flashlight stayed still; the dot moved into darkness and back into light."
+        "prompt": "What made the red dot go dark and then light up again?",
+        "listenFor": "The flashlight stayed still. The ball turned, carrying the dot out of the light and back into it."
       },
       "visual": {
         "page": 6,
@@ -940,12 +940,12 @@
     "discussion": {
       "oral": {
         "prompt": "What is the difference between the dam and the lodge?",
-        "listenFor": "The dam slows water and makes the pond; the lodge is the beaver’s home with a dry room."
+        "listenFor": "The dam slows the water and makes a pond. The beaver lives in the lodge."
       },
       "visual": {
         "page": 6,
         "prompt": "Where is the dry room compared with the water?",
-        "lookFor": "Above the pond’s waterline; the entrance tunnel goes below it."
+        "lookFor": "The room is above the water. The tunnel goes down under the water."
       }
     },
     "levelRationale": "C supports two new concrete terms through an explicit contrast and a stepwise cause. Short paired sentences make the underwater entrance/dry room relationship clear without specialist ecosystem vocabulary.",
@@ -1095,12 +1095,12 @@
     "discussion": {
       "oral": {
         "prompt": "Which part of the dragonfly’s life happens under water?",
-        "listenFor": "The egg/young nymph stage; the nymph feeds and grows there before climbing out to become an adult."
+        "listenFor": "The dragonfly starts as an egg. A young dragonfly called a nymph grows in the water. Then it climbs out."
       },
       "visual": {
         "page": 7,
         "prompt": "What has the dragonfly left on the reed?",
-        "lookFor": "Its empty old nymph skin; the adult came out of it."
+        "lookFor": "Its empty skin is still on the reed."
       }
     },
     "levelRationale": "C combines short paired sentences, sequence markers and broader but supported life-cycle vocabulary. The explicit contrast between wingless water stage and winged adult makes the change followable without an unseen pupa.",
@@ -1211,7 +1211,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "A mother bat feeds her baby milk. Bats belong to the mammal group.",
+        "text": "A mother bat feeds her baby milk. Bats are mammals.",
         "imageBrief": "Natural observations of one barn swallow and one little brown bat, using separate close views where needed. Swallow: blue-black upperparts, pale belly, rusty throat and forked tail. Bat: brown body fur, large ears, thin brown wing skin over elongated digits, two wings and two hind legs. In a dim sheltered roost, a mother bat hangs while her tiny pup clings to her body to nurse. Exact state: Natural mammal nursing; no bottle, nest eggs or clothes.",
         "imageAlt": "In a dim sheltered roost, a mother bat hangs while her tiny pup clings to her body to nurse.",
         "pageDescription": "In a dim sheltered roost, a mother bat hangs while her tiny pup clings to her body to nurse.",
@@ -1229,7 +1229,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "Flying tells us how an animal moves. Fur and feathers tell us about its body.",
+        "text": "Look at the bat and the bird again. Which one has fur? Which one has feathers?",
         "imageBrief": "Natural observations of one barn swallow and one little brown bat, using separate close views where needed. Swallow: blue-black upperparts, pale belly, rusty throat and forked tail. Bat: brown body fur, large ears, thin brown wing skin over elongated digits, two wings and two hind legs. The bat and swallow rest separately on appropriate supports: bat hanging, swallow perched; their body coverings remain distinct. Exact state: Comparison no longer depends on flight; both whole bodies visible.",
         "imageAlt": "The bat and swallow rest separately on appropriate supports: bat hanging, swallow perched; their body coverings remain distinct.",
         "pageDescription": "The bat and swallow rest separately on appropriate supports: bat hanging, swallow perched; their body coverings remain distinct.",
@@ -1238,7 +1238,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "Wings help both animals fly. The bat’s fur and milk show why it belongs with mammals, not birds.",
+        "text": "A bat can fly like a bird. It has fur and feeds its babies milk. That makes it a mammal.",
         "imageBrief": "Natural observations of one barn swallow and one little brown bat, using separate close views where needed. Swallow: blue-black upperparts, pale belly, rusty throat and forked tail. Bat: brown body fur, large ears, thin brown wing skin over elongated digits, two wings and two hind legs. Final natural comparison shows the feathered swallow beside its nest and the furred mother bat with her pup in a separate roost inset. Exact state: Clear separate habitats and body evidence; no direct coexistence inside one nest.",
         "imageAlt": "Final natural comparison shows the feathered swallow beside its nest and the furred mother bat with her pup in a separate roost inset.",
         "pageDescription": "Final natural comparison shows the feathered swallow beside its nest and the furred mother bat with her pup in a separate roost inset.",
@@ -1249,12 +1249,12 @@
     "discussion": {
       "oral": {
         "prompt": "Why is a bat a mammal even though it flies?",
-        "listenFor": "It has fur and mothers feed pups milk; flying alone does not define a bird."
+        "listenFor": "Bats have fur, and mother bats feed their babies milk."
       },
       "visual": {
         "page": 3,
         "prompt": "What stretches between the bat’s long finger bones?",
-        "lookFor": "Thin skin forms the wing; there are no feathers."
+        "lookFor": "Thin skin stretches between the bones. There are no feathers."
       }
     },
     "levelRationale": "C supports classification with explicit paired comparisons and a concrete opening misconception. New mammal and feather vocabulary is repeated beside clear features, without a broader taxonomy lecture.",
@@ -1400,12 +1400,12 @@
     "discussion": {
       "oral": {
         "prompt": "How did the apple core help the new plant?",
-        "listenFor": "It broke down into compost over months; that compost was mixed into soil to help it hold water and nutrients."
+        "listenFor": "The apple core broke down into compost. The compost helped the soil hold water and nutrients for the plant."
       },
       "visual": {
         "page": 6,
         "prompt": "How does the finished compost look different from the first scraps?",
-        "lookFor": "Dark crumbly material with no recognizable apple core or fresh fruit pieces."
+        "lookFor": "The compost is dark and crumbly. I can’t see the apple core anymore."
       }
     },
     "levelRationale": "C uses clear time markers, paired explanations and an explicit transformation with support for compost and nutrients. The ordered process avoids the inference that scraps instantly turn into soil.",

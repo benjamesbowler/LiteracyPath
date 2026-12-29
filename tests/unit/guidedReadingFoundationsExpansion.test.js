@@ -8,6 +8,8 @@ import { fingerprintBookReadingText, tokenizeReadingText } from '../../src/utils
 import { requiredNextStepsLessons, declaredNextStepsLessons } from '../../src/data/nextStepsPhonicsLessons.js';
 import { validateSharedReadAloudManuscript } from '../../tools/sharedReadAloudGateLib.mjs';
 
+import edition from "../fixtures/reading-edition-2026-12-29.json" with { type: "json" };
+
 const books = [...next, ...bright];
 const countBy = (rows, key) => rows.reduce((counts, row) => {
   counts[row[key]] = (counts[row[key]] || 0) + 1;
@@ -23,9 +25,30 @@ test('all fifty titles and ordered manuscripts match the current independently f
   assert.equal(next[21].pages[2].text, "I sit with Dad.\nThe net is on the mat.\nThe moth is on a jug!");
   assert.equal(next[21].pages[3].text, "I lift the jug.\n“Go out with me, moth!”");
   const readingText = books.map(book => ({id: book.id, title: book.title, pages: book.pages.map(page => page.text)}));
-  // The eight reviewed edits must account for every byte that changed in the 440 pages.
-  assert.equal(createHash('sha256').update(JSON.stringify(readingText)).digest('hex'), '11160b8ffb9084c16c089315453513f96e9baa86f5a26cde13b904a55007aca3');
+  // Verify the current print against independently registered pages before
+  // reversing every edit and checking the two previous frozen manuscripts.
+  const digest = data => createHash('sha256').update(JSON.stringify(data)).digest('hex');
+  assert.equal(digest(readingText), '085dde494125d6762d9030f7193de4b7da89fd118214c61ae29d6c75aa8fd2bb');
+  assert.equal(digest(readingText), edition.foundations.editionSha256);
+  assert.equal(edition.foundations.changes.length, 26);
   const prior = structuredClone(readingText);
+  for (const change of edition.foundations.changes) {
+    const row = prior.find(book => book.id === change.id);
+    const original = books.find(book => book.id === change.id);
+    assert.equal(fingerprintBookReadingText(original), change.textFingerprint);
+    if (change.title) {
+      assert.equal(row.title, change.title[1]);
+      row.title = change.title[0];
+    }
+    for (const { number, from, to } of change.pages) {
+      assert.equal(row.pages[number - 1], to, change.id);
+      row.pages[number - 1] = from;
+    }
+    const pages = row.pages.map((text, i) => ({ pageNumber: i + 1, text }));
+    assert.equal(fingerprintBookReadingText({ id: row.id, title: row.title, pages }), change.originalFingerprint);
+  }
+  assert.equal(digest(prior), '11160b8ffb9084c16c089315453513f96e9baa86f5a26cde13b904a55007aca3');
+  assert.equal(digest(prior), edition.foundations.historicalSha256);
   prior.find(book => book.id === "next-steps-11").pages[3] = "I see no cup for me.";
   prior.find(book => book.id === "next-steps-16").pages[4] = "I dash to the hut.\nDot is last at the hut.";
   prior.find(book => book.id === "next-steps-17").pages[3] = "I set a cup and a cup\non the mat.";

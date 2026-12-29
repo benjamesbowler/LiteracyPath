@@ -32,9 +32,10 @@
     "limits": "Initial image/state review; full sequence and actual reader framing pending."
   },
   "reviewedManuscriptSource": {
-    "bookId": "world-discovery-a-21",
     "path": "src/content/world-discovery/cohorts/21-30/level-a.json",
-    "sha256": "e95d0ca76ed02b4560385afd0b30bdaac19d03292f4cf363f1cfdeec0eeb1e0c",
-    "evidence": "source-art/world-discovery/remediation/2026-11-10/21-30-accessibility-complete-book-review.json"
+    "bookId": "world-discovery-a-21",
+    "sha256": "0eb984d1159fa8742811e319e52a127e10dcf7db1d793b1e2ceefaf183ed4750",
+    "reviewedAt": "2026-12-29",
+    "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json"
   }
 }

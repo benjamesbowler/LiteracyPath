@@ -282,7 +282,11 @@ test("teacher page notes keep pages 2 and 6, their dates and unmarked accuracy a
   });
 });
 
-for (const [id, title] of [["story-044", "A Bed of Bumps"], ["look-020", "A Print from a Wheel"]]) {
+for (const [id, title, firstImageRevision] of [
+  ["story-044", "Why Does the Leaf Tip?", "ec9f22bd6e04"],
+  ["look-020", "A Print from a Wheel", "9eb01ec2516c"],
+  ["look-231", "Why Do Apple Slices Turn Brown?", "ae9eb71d6def"]
+]) {
   test("Reading Room guest search, narration and word help for " + title, async ({ page }, info) => {
     const recordings = (await import("../../src/content/reading-room/audio.json", { with: { type: "json" } })).default[id];
     const errors = [];
@@ -316,7 +320,7 @@ for (const [id, title] of [["story-044", "A Bed of Bumps"], ["look-020", "A Prin
     await expect(progress).toHaveText(/Page 1 of 8/);
     await expect.poll(() => reader.locator(".guided-page-image").evaluate(image =>
       image.complete && image.naturalWidth > 0 && new URL(image.currentSrc).pathname
-    )).toBe("/guided-reading/reading-room/" + id + "/page-1.webp");
+    )).toBe("/guided-reading/reading-room/" + id + "/page-1." + firstImageRevision + ".webp");
     const more = reader.getByLabel("More reader controls");
     await more.tap();
     await button(reader, "Follow along").tap();

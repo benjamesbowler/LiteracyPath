@@ -4,7 +4,7 @@ export const GUIDED_READING_NARRATION_PROVENANCE = Object.freeze({
   "auditedAudioHashMismatchCount": 0,
   "auditedPageAudioTextMismatchCount": 0,
   "auditedWordSequenceMismatchCount": 0,
-  "corpusSha256": "c3bba3e3b7a1dc09b36b63d3531ecf7798a3094077fca49eda058b0bf9a276ba",
+  "corpusSha256": "f40bdc658cd7b3b4045286d1971abf88b1a449d7ebbdd4a00072337e056aa51b",
   "exactPageAudioByText": Object.freeze({
   "The bun is hot.": "/audio/production/en-US/guided_page/the-bun-is-hot-44b1eb534f.mp3"
 }),

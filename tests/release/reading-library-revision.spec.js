@@ -62,15 +62,25 @@ for (const [width, height] of [[375, 667], [667, 375], [1024, 768]]) {
   });
 }
 
-test("a shared title leaves the edition choice to the reader", async ({ page }) => {
+test("a shared phrase leaves the choice of book to the reader", async ({ page }) => {
   await page.goto(library);
-  await find(page, "Day and Night", 3);
+  await find(page, "the beach", 3);
   await expect(panel(page)).toHaveCount(0);
   await expect(page.locator(".kg-book-card")).toHaveCount(3);
-  for (const label of ["Follow the red dot", "A day at home", "A pond at sunset"]) {
-    await expect(page.locator(".kg-book-title", { hasText: label })).toBeVisible();
+  for (const title of ["Bob and Nan go to the Beach", "Why Does the Wind Blow Toward the Beach?", "Where Did the Beach Go?"]) {
+    await expect(page.locator(".kg-book-title", { hasText: title })).toBeVisible();
   }
-  await page.locator(".kg-book-card", { hasText: "Follow the red dot" }).click();
+  await page.locator(".kg-book-card", { hasText: "Bob and Nan go to the Beach" }).click();
+  const word = reader(page).getByRole("button", { name: "Get reading help for beach", exact: true });
+  await expect(word).toHaveText("beach.");
+});
+
+test("one exact title takes priority while a matching longer title remains selectable", async ({ page }) => {
+  await page.goto(library);
+  await find(page, "Day and Night", 2);
+  await expect(panel(page)).toHaveText("Day and Night");
+  await expect(page.locator(".kg-book-card")).toHaveCount(2);
+  await page.locator(".kg-book-card", { hasText: "Our Town by Day and Night" }).click();
   const word = reader(page).getByRole("button", { name: "Get reading help for dot", exact: true });
   await expect(word).toHaveText("dot?");
 });

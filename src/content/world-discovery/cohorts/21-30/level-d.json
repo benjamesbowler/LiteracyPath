@@ -67,7 +67,7 @@
       },
       {
         "pageNumber": 3,
-        "text": "Parts move inside the engine. That movement passes through other parts of the car and turns its wheels.",
+        "text": "Burning fuel makes hot gases expand. The gases push parts called pistons. The moving pistons help turn the wheels.",
         "imageBrief": "Integrated mechanical diagram of same orange car with engine and simplified connected transmission and drive shafts. Show an inset crank and piston physically connected, plus one curved arrow at the crank and one at a driven wheel. No unsupported floating gears or direct flame at a tire.",
         "imageAlt": "The orange car’s engine connects to parts that turn the wheels. Curved arrows show the engine and a wheel turning.",
         "pageDescription": "The orange car’s engine connects to parts that turn the wheels. Curved arrows show the engine and a wheel turning.",
@@ -77,7 +77,7 @@
       },
       {
         "pageNumber": 4,
-        "text": "After burning fuel, gases leave through an exhaust pipe. Some of these gases add pollution to the air.",
+        "text": "Gases from the engine leave through the exhaust pipe. Some of these gases pollute the air.",
         "imageBrief": "Rear three-quarter close view of orange car on an empty road. Rear exhaust pipe intact and visible; small transparent pale wavy diagram lines emerge from pipe and disperse. They symbolize exhaust gas rather than dense smoke. No pedestrians near the pipe.",
         "imageAlt": "A rear pipe on the orange car releases exhaust gases, shown by faint wavy diagram lines.",
         "pageDescription": "A rear pipe on the orange car releases exhaust gases, shown by faint wavy diagram lines.",
@@ -127,7 +127,7 @@
       },
       {
         "pageNumber": 9,
-        "text": "The electric car has no exhaust pipe. Making cars and producing their energy can still cause pollution.",
+        "text": "The electric car has no exhaust pipe. Factories that make cars and power plants that produce electricity can still cause pollution.",
         "imageBrief": "Two-part factual comparison diagram: teal car viewed from rear with plain closed lower bumper and no exhaust pipe at left; at right one small distant industrial scene with car factory and fuel/electricity supply equipment. A limited pale emission plume comes from an industrial stack, never from the electric car. No rankings, green badges or slogans.",
         "imageAlt": "The teal car has no rear exhaust pipe. A separate picture shows a factory and energy equipment with a plume from an industrial stack.",
         "pageDescription": "The teal car has no rear exhaust pipe. A separate picture shows a factory and energy equipment with a plume from an industrial stack.",
@@ -137,7 +137,7 @@
       },
       {
         "pageNumber": 10,
-        "text": "Fuel and an engine. A battery and a motor. Two different systems give these cars the power to move.",
+        "text": "An engine burns gasoline to turn the wheels of one car. A motor uses electricity to turn the wheels of the other.",
         "imageBrief": "Closing two-part comparison diagram of both complete cars with side cutaways, orange left and teal right. Orange tank connects to engine and drive wheels; teal floor battery connects to motor and drive wheels. Two clean horizontal arrows below point right, showing both can move; no common pipe or wire between cars.",
         "imageAlt": "Cutaways show a fuel tank and engine inside the orange car, and a battery and motor inside the teal car.",
         "pageDescription": "Cutaways show a fuel tank and engine inside the orange car, and a battery and motor inside the teal car.",
@@ -149,15 +149,15 @@
     "discussion": {
       "oral": {
         "prompt": "What gives each car the power to turn its wheels?",
-        "listenFor": "The gasoline car burns fuel in an engine. The all-electric car uses energy from a battery in a motor."
+        "listenFor": "One car burns gasoline in an engine. The other has an electric motor that gets power from a battery."
       },
       "visual": {
         "page": 8,
         "prompt": "What connects this car to the charging post?",
-        "lookFor": "A cable plugged into its charge port. It supplies electricity, not liquid fuel."
+        "lookFor": "A cable connects the car to the charging post."
       }
     },
-    "levelRationale": "The reader follows two power systems and compares their energy stores, wheel-turning parts, replenishment and exhaust. When-clauses, technical concrete nouns and the final production-pollution qualification increase demand beyond C, but the causal chains and referents remain direct. The resulting introductory systems comparison aligns with D Robot/Container and is less inferential than E Wings or the multi-condition E journey choice.",
+    "levelRationale": "The reader follows two different ways to turn a wheel, then compares exhaust gases with the wider sources of pollution.",
     "languagePrep": [
       {
         "word": "gasoline",
@@ -249,7 +249,7 @@
       },
       {
         "pageNumber": 4,
-        "text": "Their names are different, but their land connects. A continent does not always stand alone in the sea.",
+        "text": "North America and South America have different names, but you can trace a path from one to the other across land.",
         "imageBrief": "A finger follows the land connection between the Americas. Same coastline and colors; fingertip does not obscure the narrow connection; no route across water. Clearly place only these map labels on their correct land areas: North America, South America.",
         "imageAlt": "A finger follows the land connection between the Americas.",
         "pageDescription": "A finger follows the land connection between the Americas.",
@@ -299,7 +299,7 @@
       },
       {
         "pageNumber": 9,
-        "text": "The map colors help us follow the names. Earth does not have colored lines drawn across its land.",
+        "text": "The map colors help us find each name. The lines on the map are not drawn on the land.",
         "imageBrief": "The coded map appears beside a globe with natural land and ocean colors. Same geographic features correspond; no political symbols or invented geographic divisions. Clearly place only these map labels on their correct land areas: Africa, Antarctica, Asia, Australia, Europe, North America, South America.",
         "imageAlt": "The coded map appears beside a globe with natural land and ocean colors.",
         "pageDescription": "The coded map appears beside a globe with natural land and ocean colors.",
@@ -320,13 +320,13 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Does a different continent name always mean an ocean lies between the places?",
-        "listenFor": "No. Europe and Asia share land; the Americas connect too."
+        "prompt": "Is there always an ocean between two continents?",
+        "listenFor": "No. Europe and Asia share land. North America and South America are joined by land too."
       },
       "visual": {
         "page": 5,
         "prompt": "Where do these two map colors meet? Is there an ocean there?",
-        "lookFor": "The Europe and Asia colors meet on continuous land."
+        "lookFor": "The colors for Europe and Asia meet on land. There is no ocean between them."
       }
     },
     "levelRationale": "Candidate D: Compare connected and separated land areas on one accurate map, using the seven-continent convention. The connected explanation uses concrete clauses and supported topic words. Independent placement and media review remain pending.",
@@ -480,7 +480,7 @@
       },
       {
         "pageNumber": 10,
-        "text": "Heart to lungs, back to heart, then around the body: blood keeps moving through these connected routes.",
+        "text": "Blood goes from the heart to the lungs and back. The heart pumps it around the body, and it returns again.",
         "imageBrief": "The complete diagram shows the connected lung and body circulation routes. Separate right and left heart paths and accurate direction arrows; no one-chamber shortcut or reversed flow.",
         "imageAlt": "The complete diagram shows the connected lung and body circulation routes.",
         "pageDescription": "The complete diagram shows the connected lung and body circulation routes.",
@@ -521,7 +521,7 @@
   {
     "id": "world-discovery-d-24",
     "number": 24,
-    "title": "Why Does Wind Blow?",
+    "title": "Why Does the Wind Blow Toward the Beach?",
     "topic": "weather and earth",
     "type": "nonfiction",
     "appLevel": "D",
@@ -616,7 +616,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "Higher above the coast, air moves back toward the sea. The air follows a larger turning route.",
+        "text": "High above the beach, the rising air changes direction. It moves back toward the sea.",
         "imageBrief": "An upper arrow points seaward above the low inland arrow. Upper flow right to left; lower flow left to right; enough vertical separation for clarity.",
         "imageAlt": "An upper arrow points seaward above the low inland arrow.",
         "pageDescription": "An upper arrow points seaward above the low inland arrow.",
@@ -626,7 +626,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "Farther over the water, cooler air sinks. This helps complete the moving-air loop.",
+        "text": "Over the water, the air cools and sinks. Near the surface, it moves toward the beach again.",
         "imageBrief": "A downward arrow over the sea connects the high and low routes. Schematic loop: low inland, rising over land, high seaward, sinking over sea.",
         "imageAlt": "A downward arrow over the sea connects the high and low routes.",
         "pageDescription": "A downward arrow over the sea connects the high and low routes.",
@@ -646,7 +646,7 @@
       },
       {
         "pageNumber": 10,
-        "text": "Here, uneven warming helped start a sea breeze. The windsock stretches inland as the cooler air passes.",
+        "text": "Today the land warmed faster than the sea. Cooler air moved in from the sea. That’s a sea breeze.",
         "imageBrief": "Return to the original windsock trailing inland beside the beach. Match opening coastline and wind direction; no visible particle dots in this real scene.",
         "imageAlt": "An orange windsock points inland from the beach, away from the sea.",
         "pageDescription": "An orange windsock points inland from the beach, away from the sea.",
@@ -656,13 +656,13 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "What starts the difference between air over this land and sea?",
-        "listenFor": "The land and sea warm at different rates."
+        "prompt": "What warmed up faster on this sunny day, the land or the sea?",
+        "listenFor": "The land warmed up faster. It heated the air above the beach."
       },
       "visual": {
         "page": 8,
         "prompt": "Which way does air move near the beach?",
-        "lookFor": "From the sea toward land at the surface."
+        "lookFor": "Near the water, air moves from the sea toward the land."
       }
     },
     "levelRationale": "Candidate D: Follow one daytime coast through unequal warming, density differences, rising air and incoming cooler air. The connected explanation uses concrete clauses and supported topic words. Independent placement and media review remain pending.",
@@ -686,7 +686,7 @@
   {
     "id": "world-discovery-d-25",
     "number": 25,
-    "title": "A Bridge Holds the Load",
+    "title": "A Stronger Paper Bridge",
     "topic": "physics and engineering",
     "type": "nonfiction",
     "appLevel": "D",
@@ -789,7 +789,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "The folds make the paper harder to bend downward. The material stayed the same, but its shape changed.",
+        "text": "The children used the same sheet of paper. The folds made it harder for the paper to bend down.",
         "imageBrief": "An end-on comparison shows a flat sheet beside the folded cross-section. Same paper thickness; folded shape has greater depth, not more material.",
         "imageAlt": "An end-on comparison shows a flat sheet beside the folded cross-section.",
         "pageDescription": "An end-on comparison shows a flat sheet beside the folded cross-section.",
@@ -808,7 +808,7 @@
       },
       {
         "pageNumber": 10,
-        "text": "One sheet, one counter, the same gap: folding helped this bridge carry its load with less bending.",
+        "text": "The flat paper bent under the wooden counter. After Zoe folded it, the same paper held the counter with much less bending.",
         "imageBrief": "Kit and Zoe view the successful folded bridge at table height. Exactly two blue blocks, one folded cream sheet and one centered counter; comparison complete.",
         "imageAlt": "Kit and Zoe view the successful folded bridge at table height.",
         "pageDescription": "Kit and Zoe view the successful folded bridge at table height.",
@@ -818,13 +818,13 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "What changed, and what stayed the same?",
-        "listenFor": "The shape changed; the paper, counter, gap and supports stayed the same."
+        "prompt": "What did Zoe change about the bridge? What stayed the same?",
+        "listenFor": "Zoe folded the paper. She used the same sheet, the same blocks and the same counter. The gap stayed the same too."
       },
       "visual": {
         "page": 7,
         "prompt": "Where is the paper supported?",
-        "lookFor": "At the two blocks, with no support in the middle."
+        "lookFor": "The paper rests on the two blocks. There is nothing under the middle."
       }
     },
     "levelRationale": "Candidate D: Compare one flat and then folded sheet while the gap, supports and load stay unchanged. The connected explanation uses concrete clauses and supported topic words. Independent placement and media review remain pending.",
@@ -959,7 +959,7 @@
       },
       {
         "pageNumber": 9,
-        "text": "When its bumper touches again, the same program runs: stop, move back, then turn.",
+        "text": "When the bumper touches the block again, the same program runs. The robot stops, backs up and turns.",
         "imageBrief": "The robot touches the relocated block with its bumper. Same touch event in a visibly new position; no claim that every sensor detects every object.",
         "imageAlt": "The robot touches the relocated block with its bumper.",
         "pageDescription": "The robot touches the relocated block with its bumper.",
@@ -979,7 +979,7 @@
     "discussion": {
       "oral": {
         "prompt": "Does the sensor decide the whole route by itself?",
-        "listenFor": "No. It detects contact; the program tells the robot what to do next."
+        "listenFor": "No. The sensor tells the robot that something pushed the bumper. The program tells it what to do next."
       },
       "visual": {
         "page": 3,
@@ -1067,7 +1067,7 @@
       },
       {
         "pageNumber": 2,
-        "text": "When this crop is ready, a machine cuts the stems and collects the grain.",
+        "text": "When the rice is ready to harvest, a machine cuts the stems and pulls them inside.",
         "imageBrief": "A guarded harvester works through a golden rice field. One adult operator enclosed in cab; children absent; depict one method without implying every farmer uses it.",
         "imageAlt": "A guarded harvester works through a golden rice field.",
         "pageDescription": "A guarded harvester works through a golden rice field.",
@@ -1076,7 +1076,7 @@
       },
       {
         "pageNumber": 3,
-        "text": "The grain must be separated from the stems. This step is called threshing.",
+        "text": "Inside the machine, the grains come off the stems. Separating them like this is called threshing.",
         "imageBrief": "A clear diagram shows grain separated from cut rice stems. Machine mechanism safely enclosed; output grain distinct from straw, no impossible whole-plant flow.",
         "imageAlt": "A clear diagram shows grain separated from cut rice stems.",
         "pageDescription": "A clear diagram shows grain separated from cut rice stems.",
@@ -1153,13 +1153,13 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why does removing the husk not always make rice white?",
-        "listenFor": "Brown rice still has a thin outer bran layer; more milling removes it."
+        "prompt": "Why is the rice still brown when the husk comes off?",
+        "listenFor": "There is still a brown layer around the grain. To make white rice, the mill removes much of that layer too."
       },
       "visual": {
         "page": 6,
         "prompt": "Which part has come away from the grain?",
-        "lookFor": "The tough straw-colored husk, leaving brown rice."
+        "lookFor": "The mill takes off the tough husk. Brown rice is left inside."
       }
     },
     "levelRationale": "Candidate D: Follow one white-rice production route through harvest, separation, drying, milling and cooking. The connected explanation uses concrete clauses and supported topic words. Independent placement and media review remain pending.",
@@ -1217,7 +1217,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "Something has chewed the edge of an oak leaf. Look underneath: a small caterpillar is eating there.",
+        "text": "Something has chewed the edge of an oak leaf. Underneath, a small caterpillar is eating the leaf.",
         "imageBrief": "A green caterpillar clings below an oak leaf with a chewed edge. Rounded lobed oak leaf, believable caterpillar body and legs; no face or teeth added for expression.",
         "imageAlt": "A green caterpillar clings below an oak leaf with a chewed edge.",
         "pageDescription": "A green caterpillar clings below an oak leaf with a chewed edge.",
@@ -1244,7 +1244,7 @@
       },
       {
         "pageNumber": 4,
-        "text": "The bird finds the caterpillar. Now the animal eating the leaf becomes food for another animal.",
+        "text": "The chickadee finds the caterpillar on the leaf and picks it up in its beak.",
         "imageBrief": "The chickadee gently holds the caterpillar in its beak. No blood or torn body; realistic relative scale, one prey item and one beak.",
         "imageAlt": "The chickadee gently holds the caterpillar in its beak.",
         "pageDescription": "The chickadee gently holds the caterpillar in its beak.",
@@ -1271,7 +1271,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "The oak did not feed the chick directly. Its leaves fed the caterpillar that the chick ate.",
+        "text": "First the caterpillar ate an oak leaf. Then the young chickadee ate the caterpillar.",
         "imageBrief": "A simple diagram links oak leaf, caterpillar and chickadee chick. Arrows point from food toward eater; accurate subjects, no claim that oak leaves directly enter the chick.",
         "imageAlt": "A simple diagram links oak leaf, caterpillar and chickadee chick.",
         "pageDescription": "A simple diagram links oak leaf, caterpillar and chickadee chick.",
@@ -1315,7 +1315,7 @@
       "visual": {
         "page": 7,
         "prompt": "Follow the arrows. Which thing is eaten at each step?",
-        "lookFor": "The leaf is eaten by the caterpillar; the caterpillar is eaten by the chick."
+        "lookFor": "The caterpillar eats the leaf. Then the chick eats the caterpillar."
       }
     },
     "levelRationale": "Candidate D: Trace a specific oak–caterpillar–Carolina chickadee feeding connection, then consider what happens when caterpillars are scarce. The connected explanation uses concrete clauses and supported topic words. Independent placement and media review remain pending.",
@@ -1433,7 +1433,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "On Saturday Kit adds two more dollars to his four.",
+        "text": "On Saturday, Kit earns two more play dollars for helping in the shop. He puts them beside his four.",
         "imageBrief": "Kit adds the final two notes to the four beside his jar. Exactly six notes visible, grouped four and two; no unsupported jump in total.",
         "imageAlt": "Kit adds the final two notes to the four beside his jar.",
         "pageDescription": "Kit adds the final two notes to the four beside his jar.",
@@ -1472,12 +1472,12 @@
     "discussion": {
       "oral": {
         "prompt": "Why could Kit buy the ball on Saturday but not Monday?",
-        "listenFor": "He saved six dollars by Saturday; on Monday he had only two."
+        "listenFor": "The ball cost six dollars. Kit had only two on Monday. By Saturday he had saved all six."
       },
       "visual": {
         "page": 8,
         "prompt": "How many groups of two can you see?",
-        "lookFor": "Three groups of two notes, making six dollars."
+        "lookFor": "There are three pairs of one-dollar bills. That makes six dollars."
       }
     },
     "levelRationale": "The reader follows Kit across three days, compares the money he has with the price he needs and understands why he waits. Counting in pairs confirms that he can buy the ball.",
@@ -1500,7 +1500,7 @@
   {
     "id": "world-discovery-d-30",
     "number": 30,
-    "title": "A Satellite Keeps Going",
+    "title": "How a Satellite Orbits Earth",
     "topic": "space and environment",
     "type": "nonfiction",
     "appLevel": "D",
@@ -1569,7 +1569,7 @@
       },
       {
         "pageNumber": 4,
-        "text": "Without Earth's pull, it would continue along a straight path. But gravity keeps changing the direction of its travel.",
+        "text": "Without Earth's pull, it would fly straight on. Gravity pulls it off that straight line and bends its path.",
         "imageBrief": "A straight tangent guide differs from the satellite's curving route. Straight line is explicitly a diagram possibility, not a second real satellite; gravity arrow inward.",
         "imageAlt": "A straight tangent guide differs from the satellite's curving route.",
         "pageDescription": "A straight tangent guide differs from the satellite's curving route.",
@@ -1599,7 +1599,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "That path is an orbit. The satellite is falling around Earth, not floating where gravity cannot reach it.",
+        "text": "This curved path around Earth is called an orbit. Gravity keeps pulling the moving satellite toward Earth.",
         "imageBrief": "A wider diagram shows the complete orbit and inward pull. Gravity remains inward at the craft's new position; no zero-gravity bubble or fixed hovering position.",
         "imageAlt": "A wider diagram shows the complete orbit and inward pull.",
         "pageDescription": "A wider diagram shows the complete orbit and inward pull.",
@@ -1619,7 +1619,7 @@
       },
       {
         "pageNumber": 9,
-        "text": "Engineers choose a path for the satellite's job. They also plan ways to adjust it when needed.",
+        "text": "Follow the path on the engineer’s screen. What keeps the satellite moving in a curve instead of a straight line?",
         "imageBrief": "An engineer studies a simple orbit diagram at a control desk. Plain clothing and unbranded screens, recognizable path with no pseudo-writing; no claim every orbit lasts forever.",
         "imageAlt": "An engineer studies a simple orbit diagram at a control desk.",
         "pageDescription": "An engineer studies a simple orbit diagram at a control desk.",
@@ -1628,7 +1628,7 @@
       },
       {
         "pageNumber": 10,
-        "text": "Forward motion and Earth's pull keep this satellite following a curved route. Around Earth it goes again.",
+        "text": "The satellite keeps moving forward. Earth's pull bends its path, so it goes around Earth time after time.",
         "imageBrief": "Return to the original satellite above the curved horizon. Same two blue panels extended, no continuous flame; position advanced along its orbit, opening question resolved.",
         "imageAlt": "A gray satellite with blue solar panels appears above Earth's curved horizon.",
         "pageDescription": "A gray satellite with blue solar panels appears above Earth's curved horizon.",
@@ -1644,7 +1644,7 @@
       "visual": {
         "page": 5,
         "prompt": "Which arrow shows travel forward, and which points toward Earth?",
-        "lookFor": "The tangent arrow shows forward motion; the inward arrow shows gravity."
+        "lookFor": "The green arrow points forward. The orange arrow points down toward Earth."
       }
     },
     "levelRationale": "Candidate D: Combine forward motion with an inward gravitational pull, then distinguish orbit from escaping gravity or hovering. The connected explanation uses concrete clauses and supported topic words. Independent placement and media review remain pending.",

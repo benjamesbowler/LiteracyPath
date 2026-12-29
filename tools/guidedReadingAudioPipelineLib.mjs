@@ -1,3 +1,4 @@
+import { reviewedReadingTake } from "../src/data/guidedReadingRecordingUpdates.js";
 import readingRoomLocks from "../src/content/reading-room/audioLocks.json" with { type: "json" };
 import { getReadingRoomPageAudioPath } from "../src/data/readingRoomNarration.js";
 import { createHash } from "node:crypto";
@@ -152,9 +153,15 @@ export function collectGuidedReadingPageInventory(books, repositoryRoot) {
         : canonicalVisibleText(page.pageAudioText);
       const pageAudioTextMatches = declaredPageAudioText === null
         || declaredPageAudioText === displayedText;
+      const revised = reviewedReadingTake(page, book.id);
       const resolution = book.narrationProfile === "reading-room"
         ? readingRoomResolution(book.id, page)
-        : resolveGuidedReadingPageAudio(displayedText);
+        : revised === null
+          ? { audioPath: "", transcript: "", origin: "unknown", exactOverride: false }
+        : revised?.audio
+          ? { audioPath: revised.audio, transcript: revised.text, expectedAudioSha256: revised.sha256,
+            origin: "exact_text_override", exactOverride: true }
+          : resolveGuidedReadingPageAudio(displayedText);
       const evidence = audioFileEvidence(repositoryRoot, resolution.audioPath);
       const transcriptMatches = Boolean(resolution.transcript)
         && sameSpokenWords(displayedText, resolution.transcript);
@@ -203,7 +210,7 @@ export function findNormalizedPageTextCollisions(rows, exactOverrides = exactPag
       if (exactTexts.length < 2) return null;
       const overrideTexts = exactTexts.filter(text => Boolean(exactOverrides[text])
         || group.filter(row => row.displayedText === text)
-          .every(row => row.origin === "reading_room_manifest" && row.exactLedaAudioResolves));
+          .every(row => (row.origin === "reading_room_manifest" || (row.exactOverride && row.expectedAudioSha256)) && row.exactLedaAudioResolves));
       // A normalized map can safely own one exact spelling. Every additional exact
       // spelling must be explicitly mapped so object construction cannot silently
       // overwrite punctuation or prosody variants.

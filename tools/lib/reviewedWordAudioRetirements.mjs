@@ -127,6 +127,27 @@ export function verifyReviewedWordAudioContextAdditions(scope, { read, books, co
   return verified;
 }
 
+// Seven other readings of the spellings "bows" and "lends" are independently
+// bound in Home 1.0 (12). They are not new defaults or WD context additions.
+// Keep the complete reviewed list fixed, including both pronunciations of bows.
+export function verifyHomeWordContexts(scope, { read, books, resolve }) {
+  const rows = scope.editionContexts;
+  if (rows === undefined) return [];
+  requireThat(Array.isArray(rows) && hash(JSON.stringify(rows))
+    === "d90ebfae559469b7cc52b6464ba7587525c1c617997ecb45a6b8df046155d98b",
+  "Home word contexts differ from the reviewed edition");
+  for (const { word, context, audioPath, audioSha256 } of rows) {
+    const { bookId, pageNumber, pageText } = context;
+    const pages = books.filter(book => book.id === bookId)
+      .flatMap(book => book.pages.filter(page => page.pageNumber === pageNumber));
+    requireThat(pages.length === 1 && pages[0].text === pageText && tokens(pageText).includes(word),
+      "Home word context differs from the exact reading page");
+    requireThat(resolve(word, { bookId, page: pages[0] }) === audioPath
+      && hash(read("public" + audioPath)) === audioSha256, "Home word recording changed");
+  }
+  return rows;
+}
+
 // Evidence is gathered independently below; this predicate has no filesystem or
 // Git fallback that could turn an unreadable source into proof of absence.
 export function validateReviewedWordAudioRetirement(r, e) {
@@ -194,7 +215,13 @@ export function validateReviewedWordAudioRetirement(r, e) {
         && same(addition.binding, row.context) && tokens(row.context.pageText).includes(r.word)
         && !r.contexts.some(context => same(context, row.context)), "Unverified added word context");
     }
-    requireThat(same([...e.currentOccurrences].sort(), [...retainedContexts, ...additions.map(a => a.binding)].map(contextKey).sort()), "Word now has an unreviewed meaning/context");
+    const edition = e.editionContexts ?? [];
+    requireThat(Array.isArray(edition) && (!edition.length || e.editionContextsVerified === true)
+      && edition.every(row => row.word === r.word && row.audioSha256 !== r.oldSha256
+        && row.audioPath !== r.oldAudioPath && tokens(row.context.pageText).includes(r.word)),
+    "Unexpected Home word evidence");
+    const permitted = [...retainedContexts, ...additions.map(a => a.binding), ...edition.map(row => row.context)];
+    requireThat(same([...e.currentOccurrences].sort(), permitted.map(contextKey).sort()), "Word now has an unreviewed meaning/context");
   } else {
     requireThat(!e.contextAdditions?.length, "Contextual retirement cannot gain default contexts");
     // The duplicate rejected ribbon take must never change the shared bow
@@ -254,6 +281,7 @@ export async function verifyReviewedWordAudioRetirements(root, changedEntries, b
     const contextEvidence = {
       read: safeRead, readHistorical: relative => git(["show", `${scope.sourceRevision}:${relative}`]), books, contextualEntries: contexts
     };
+    const edition = verifyHomeWordContexts(scope, { read: safeRead, books, resolve });
     const withdrawals = verifyReviewedWordAudioContextWithdrawals(scope, contextEvidence);
     const rebindings = verifyReviewedWordAudioContextRebindings(scope, contextEvidence);
     const additions = verifyReviewedWordAudioContextAdditions(scope, { read: safeRead, books, contextualEntries: contexts, resolve });
@@ -297,6 +325,7 @@ export async function verifyReviewedWordAudioRetirements(root, changedEntries, b
               ...(withdrawal ? { withdrawal, withdrawalVerified: true } : {}),
               ...(rebinding ? { rebinding, rebindingVerified: true } : {}) };
           }),
+          editionContexts: edition.filter(row => row.word === r.word), editionContextsVerified: true,
           contextAdditions: [...additions.values()].filter(row => row.oldAudioPath === r.oldAudioPath)
             .map(row => ({ row, binding: row.context, verified: true })),
           historicalWordMapping: priorMap.isolated_word?.[r.word], currentWordMapping: currentMap.isolated_word?.[r.word],

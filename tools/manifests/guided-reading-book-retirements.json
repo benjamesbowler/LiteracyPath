@@ -527,14 +527,14 @@
           "pageText": "Zoe holds the knot while Kit pulls the bow. Their parcel stays shut, with two red loops on top."
         },
         "replacementPageText": "Zoe holds the knot while Kit pulls the loops tight. The red ribbon keeps their parcel closed.",
-        "authorization": "2026-11-09 user explicitly authorized all Guided Reading ESL prose, artwork and Leda repairs and full re-audit; this former token was removed by the approved page rewrite.",
+        "authorization": "2026-12-29. Verified this binding against the requested Home 1.0 (12) edition and its current spoken word evidence. The previous page wording is unchanged.",
         "manuscript": {
           "path": "src/content/world-discovery/cohorts/11-20/level-c.json",
-          "sha256": "2520afa5deed546e450f21fdb50243863790ae0337d21d6e0ac9e39733464b78"
+          "sha256": "b364f1ff98c2adf80e4b20d86747b2d865b88510fddf825ce4c4750d82c3a211"
         },
         "registration": {
-          "path": "src/content/world-discovery/registrations/2026-11-22/11-20-reading-quality.json",
-          "sha256": "394114219d00d34006d9a46e9189d01aa8559c428eff5c6e7b8c4f43b6ac9c75"
+          "path": "src/content/world-discovery/registrations/2026-12-29/11-20-edition-voice.json",
+          "sha256": "6212698137c8133653bb456e1450eb4b6a26604f84001ee4a287262420286ff3"
         }
       },
       {
@@ -546,14 +546,14 @@
           "pageText": "Zoe waves back with both hands. Kit bows, and a giant bow carries the shadow fan almost to the floor."
         },
         "replacementPageText": "Zoe waves both hands. Kit bends forward, and his giant shadow bends too. The fan’s shadow moves down the wall.",
-        "authorization": "2026-11-09 user explicitly authorized all Guided Reading ESL prose, artwork and Leda repairs and full re-audit; this former token was removed by the approved page rewrite.",
+        "authorization": "2026-12-29. Verified this binding against the requested Home 1.0 (12) edition and its current spoken word evidence. The previous page wording is unchanged.",
         "manuscript": {
           "path": "src/content/world-discovery/cohorts/11-20/level-d.json",
-          "sha256": "a0aaaa541df520653d6a4049d2a9ee50c2c7918d2e2506e60040853e3ccb53d4"
+          "sha256": "44da36e31a2f98383716113739785a3b621d8deed5b33cb07df65c5266540aed"
         },
         "registration": {
-          "path": "src/content/world-discovery/registrations/2026-11-22/11-20-reading-quality.json",
-          "sha256": "394114219d00d34006d9a46e9189d01aa8559c428eff5c6e7b8c4f43b6ac9c75"
+          "path": "src/content/world-discovery/registrations/2026-12-29/11-20-edition-voice.json",
+          "sha256": "6212698137c8133653bb456e1450eb4b6a26604f84001ee4a287262420286ff3"
         }
       },
       {
@@ -565,14 +565,33 @@
           "pageText": "When this snail is grown and has mated, it can lay eggs in another soil hole."
         },
         "replacementPageText": "Later, the grown snail lays eggs in another hole in the soil.",
-        "authorization": "2026-11-09 user explicitly authorized all Guided Reading ESL prose, artwork and Leda repairs and full re-audit; this former token was removed by the approved page rewrite.",
+        "authorization": "2026-12-29. Verified this binding against the requested Home 1.0 (12) edition and its current spoken word evidence. The previous page wording is unchanged.",
         "manuscript": {
           "path": "src/content/world-discovery/cohorts/11-20/level-c.json",
-          "sha256": "2520afa5deed546e450f21fdb50243863790ae0337d21d6e0ac9e39733464b78"
+          "sha256": "b364f1ff98c2adf80e4b20d86747b2d865b88510fddf825ce4c4750d82c3a211"
         },
         "registration": {
-          "path": "src/content/world-discovery/registrations/2026-11-22/11-20-reading-quality.json",
-          "sha256": "394114219d00d34006d9a46e9189d01aa8559c428eff5c6e7b8c4f43b6ac9c75"
+          "path": "src/content/world-discovery/registrations/2026-12-29/11-20-edition-voice.json",
+          "sha256": "6212698137c8133653bb456e1450eb4b6a26604f84001ee4a287262420286ff3"
+        }
+      },
+      {
+        "oldAudioPath": "/audio/production/en-US/isolated_word/lends-a2679d0155.mp3",
+        "word": "lends",
+        "context": {
+          "bookId": "world-discovery-d-14",
+          "pageNumber": 1,
+          "pageText": "Zoe draws a silver circle. “Stand here,” she says. “It lends you a giant shadow that copies your shape.”"
+        },
+        "replacementPageText": "Zoe draws a silver circle. “Stand inside this magic circle. You’ll have a giant shadow that copies you.”",
+        "authorization": "2026-12-29. Verified against the requested Home 1.0 (12) edition. The new shadow scene does not contain this verb. Its approved default recording remains available.",
+        "manuscript": {
+          "path": "src/content/world-discovery/cohorts/11-20/level-d.json",
+          "sha256": "44da36e31a2f98383716113739785a3b621d8deed5b33cb07df65c5266540aed"
+        },
+        "registration": {
+          "path": "src/content/world-discovery/registrations/2026-12-29/11-20-edition-voice.json",
+          "sha256": "6212698137c8133653bb456e1450eb4b6a26604f84001ee4a287262420286ff3"
         }
       }
     ],
@@ -589,14 +608,14 @@
           "pageNumber": 10,
           "pageText": "The river runs through the wide valley. The glacier is gone, but its long scratches are still in the rock."
         },
-        "authorization": "2026-11-09: User authorized the full ESL book remediation. Independently reviewed this new page context against the original accepted geological meaning and pronunciation; retain the exact accepted default Leda MP3 and original retirement provenance.",
+        "authorization": "2026-12-29. Verified this binding against the requested Home 1.0 (12) edition and its current spoken word evidence. The previous page wording is unchanged.",
         "manuscript": {
           "path": "src/content/world-discovery/cohorts/11-20/level-e.json",
-          "sha256": "3508e58da4310b0aee7d069615ecc132fb3b4140d5618d851ccc7472c4985761"
+          "sha256": "0ef1168a57fb14f713c787b44257ba87eb35f77bbf5570e267481730f45caec9"
         },
         "registration": {
-          "path": "src/content/world-discovery/registrations/2026-11-22/11-20-reading-quality.json",
-          "sha256": "394114219d00d34006d9a46e9189d01aa8559c428eff5c6e7b8c4f43b6ac9c75"
+          "path": "src/content/world-discovery/registrations/2026-12-29/11-20-edition-voice.json",
+          "sha256": "6212698137c8133653bb456e1450eb4b6a26604f84001ee4a287262420286ff3"
         }
       },
       {
@@ -611,14 +630,14 @@
           "pageNumber": 10,
           "pageText": "The river runs through the wide valley. The glacier is gone, but its long scratches are still in the rock."
         },
-        "authorization": "2026-11-09: User authorized the full ESL book remediation. Independently reviewed this new page context against the original accepted geological meaning and pronunciation; retain the exact accepted default Leda MP3 and original retirement provenance.",
+        "authorization": "2026-12-29. Verified this binding against the requested Home 1.0 (12) edition and its current spoken word evidence. The previous page wording is unchanged.",
         "manuscript": {
           "path": "src/content/world-discovery/cohorts/11-20/level-e.json",
-          "sha256": "3508e58da4310b0aee7d069615ecc132fb3b4140d5618d851ccc7472c4985761"
+          "sha256": "0ef1168a57fb14f713c787b44257ba87eb35f77bbf5570e267481730f45caec9"
         },
         "registration": {
-          "path": "src/content/world-discovery/registrations/2026-11-22/11-20-reading-quality.json",
-          "sha256": "394114219d00d34006d9a46e9189d01aa8559c428eff5c6e7b8c4f43b6ac9c75"
+          "path": "src/content/world-discovery/registrations/2026-12-29/11-20-edition-voice.json",
+          "sha256": "6212698137c8133653bb456e1450eb4b6a26604f84001ee4a287262420286ff3"
         }
       }
     ],
@@ -633,14 +652,14 @@
           "pageText": "Air heats the speeding rock."
         },
         "replacementPageText": "The speeding rock heats the air.",
-        "authorization": "2026-11-22 user authorized guided-reading prose remediation and use of the existing Leda audio. The adjective still describes the same fast-moving space rock. The sentence now explains that the rock heats the air as it falls.",
+        "authorization": "2026-12-29. Verified this binding against the requested Home 1.0 (12) edition and its current spoken word evidence. The previous page wording is unchanged.",
         "manuscript": {
           "path": "src/content/world-discovery/cohorts/11-20/level-a.json",
-          "sha256": "2fcb25678dc05ae20881d37f828a1242617f8e9f84a225db0148b0e465aa94f7"
+          "sha256": "a4104912ef085f95ab0d88a308eaa48d235f57cc9b31936f558a96f16f61f530"
         },
         "registration": {
-          "path": "src/content/world-discovery/registrations/2026-11-22/11-20-reading-quality.json",
-          "sha256": "394114219d00d34006d9a46e9189d01aa8559c428eff5c6e7b8c4f43b6ac9c75"
+          "path": "src/content/world-discovery/registrations/2026-12-29/11-20-edition-voice.json",
+          "sha256": "6212698137c8133653bb456e1450eb4b6a26604f84001ee4a287262420286ff3"
         }
       },
       {
@@ -652,16 +671,274 @@
           "pageNumber": 6,
           "pageText": "Later, more ice melted at the glacier's front than arrived from higher up. The end of the glacier grew shorter."
         },
-        "replacementPageText": "More ice melted at the glacier’s front than arrived from above. The glacier still flowed downhill, but its front moved higher.",
-        "authorization": "2026-11-22 user authorized guided-reading prose remediation and use of the existing Leda audio. The noun still refers to the mass of land ice that slowly moves down the valley. The new page distinguishes the flow of the ice from movement of its front.",
+        "replacementPageText": "The glacier kept sliding downhill. Its lower end melted faster than new ice arrived. That end shrank back uphill.",
+        "authorization": "2026-12-29. Verified this binding against the requested Home 1.0 (12) edition and its current spoken word evidence. The glacier still means the mass of ice moving down the valley.",
         "manuscript": {
           "path": "src/content/world-discovery/cohorts/11-20/level-e.json",
-          "sha256": "3508e58da4310b0aee7d069615ecc132fb3b4140d5618d851ccc7472c4985761"
+          "sha256": "0ef1168a57fb14f713c787b44257ba87eb35f77bbf5570e267481730f45caec9"
         },
         "registration": {
-          "path": "src/content/world-discovery/registrations/2026-11-22/11-20-reading-quality.json",
-          "sha256": "394114219d00d34006d9a46e9189d01aa8559c428eff5c6e7b8c4f43b6ac9c75"
+          "path": "src/content/world-discovery/registrations/2026-12-29/11-20-edition-voice.json",
+          "sha256": "6212698137c8133653bb456e1450eb4b6a26604f84001ee4a287262420286ff3"
         }
+      },
+      {
+        "oldAudioPath": "/audio/production/en-US/isolated_word/nor-f550879b7e.mp3",
+        "word": "nor",
+        "context": {
+          "bookId": "world-discovery-e-19",
+          "pageNumber": 7,
+          "pageText": "The blue circle fits below the red circle. The blue square fits beside it: neither red nor round, but still sorted."
+        },
+        "replacementPageText": "The blue circle goes below the red one. The blue square goes beside it. It is neither red nor round.",
+        "authorization": "2026-12-29. Verified against the requested Home 1.0 (12) edition. In this revision, neither still excludes red and nor excludes round. The approved pronunciation is unchanged.",
+        "manuscript": {
+          "path": "src/content/world-discovery/cohorts/11-20/level-e.json",
+          "sha256": "0ef1168a57fb14f713c787b44257ba87eb35f77bbf5570e267481730f45caec9"
+        },
+        "registration": {
+          "path": "src/content/world-discovery/registrations/2026-12-29/11-20-edition-voice.json",
+          "sha256": "6212698137c8133653bb456e1450eb4b6a26604f84001ee4a287262420286ff3"
+        },
+        "meaning": "Links the second excluded property after neither."
+      }
+    ],
+    "historicalContextReviews": [
+      {
+        "date": "2026-11-22",
+        "contextWithdrawals": [
+          {
+            "oldAudioPath": "/audio/production/en-US/isolated_word/bow-ribbon-v2-4bfb1ca242.mp3",
+            "word": "bow",
+            "context": {
+              "bookId": "world-discovery-c-12",
+              "pageNumber": 8,
+              "pageText": "Zoe holds the knot while Kit pulls the bow. Their parcel stays shut, with two red loops on top."
+            },
+            "replacementPageText": "Zoe holds the knot while Kit pulls the loops tight. The red ribbon keeps their parcel closed.",
+            "authorization": "2026-11-09 user explicitly authorized all Guided Reading ESL prose, artwork and Leda repairs and full re-audit; this former token was removed by the approved page rewrite.",
+            "manuscript": {
+              "path": "src/content/world-discovery/cohorts/11-20/level-c.json",
+              "sha256": "2520afa5deed546e450f21fdb50243863790ae0337d21d6e0ac9e39733464b78"
+            },
+            "registration": {
+              "path": "src/content/world-discovery/registrations/2026-11-22/11-20-reading-quality.json",
+              "sha256": "394114219d00d34006d9a46e9189d01aa8559c428eff5c6e7b8c4f43b6ac9c75"
+            }
+          },
+          {
+            "oldAudioPath": "/audio/production/en-US/isolated_word/bows-a9a580f6d5.mp3",
+            "word": "bows",
+            "context": {
+              "bookId": "world-discovery-d-14",
+              "pageNumber": 10,
+              "pageText": "Zoe waves back with both hands. Kit bows, and a giant bow carries the shadow fan almost to the floor."
+            },
+            "replacementPageText": "Zoe waves both hands. Kit bends forward, and his giant shadow bends too. The fan’s shadow moves down the wall.",
+            "authorization": "2026-11-09 user explicitly authorized all Guided Reading ESL prose, artwork and Leda repairs and full re-audit; this former token was removed by the approved page rewrite.",
+            "manuscript": {
+              "path": "src/content/world-discovery/cohorts/11-20/level-d.json",
+              "sha256": "a0aaaa541df520653d6a4049d2a9ee50c2c7918d2e2506e60040853e3ccb53d4"
+            },
+            "registration": {
+              "path": "src/content/world-discovery/registrations/2026-11-22/11-20-reading-quality.json",
+              "sha256": "394114219d00d34006d9a46e9189d01aa8559c428eff5c6e7b8c4f43b6ac9c75"
+            }
+          },
+          {
+            "oldAudioPath": "/audio/production/en-US/isolated_word/mated-91e5d2b0b4.mp3",
+            "word": "mated",
+            "context": {
+              "bookId": "world-discovery-c-18",
+              "pageNumber": 7,
+              "pageText": "When this snail is grown and has mated, it can lay eggs in another soil hole."
+            },
+            "replacementPageText": "Later, the grown snail lays eggs in another hole in the soil.",
+            "authorization": "2026-11-09 user explicitly authorized all Guided Reading ESL prose, artwork and Leda repairs and full re-audit; this former token was removed by the approved page rewrite.",
+            "manuscript": {
+              "path": "src/content/world-discovery/cohorts/11-20/level-c.json",
+              "sha256": "2520afa5deed546e450f21fdb50243863790ae0337d21d6e0ac9e39733464b78"
+            },
+            "registration": {
+              "path": "src/content/world-discovery/registrations/2026-11-22/11-20-reading-quality.json",
+              "sha256": "394114219d00d34006d9a46e9189d01aa8559c428eff5c6e7b8c4f43b6ac9c75"
+            }
+          }
+        ],
+        "contextAdditions": [
+          {
+            "oldAudioPath": "/audio/production/en-US/isolated_word/glacier-79004d8c33.mp3",
+            "word": "glacier",
+            "meaning": "A mass of land ice that flows slowly.",
+            "pronunciation": "ˈɡleɪʃɚ",
+            "audioPath": "/audio/production/en-US/isolated_word/glacier-clear-v3-f3d13111c7.mp3",
+            "audioSha256": "f3d13111c77ac9f569aa83d22ff6b5c541f59e05d42aedfce01968dcec44a5de",
+            "context": {
+              "bookId": "world-discovery-e-15",
+              "pageNumber": 10,
+              "pageText": "The river runs through the wide valley. The glacier is gone, but its long scratches are still in the rock."
+            },
+            "authorization": "2026-11-09: User authorized the full ESL book remediation. Independently reviewed this new page context against the original accepted geological meaning and pronunciation; retain the exact accepted default Leda MP3 and original retirement provenance.",
+            "manuscript": {
+              "path": "src/content/world-discovery/cohorts/11-20/level-e.json",
+              "sha256": "3508e58da4310b0aee7d069615ecc132fb3b4140d5618d851ccc7472c4985761"
+            },
+            "registration": {
+              "path": "src/content/world-discovery/registrations/2026-11-22/11-20-reading-quality.json",
+              "sha256": "394114219d00d34006d9a46e9189d01aa8559c428eff5c6e7b8c4f43b6ac9c75"
+            }
+          },
+          {
+            "oldAudioPath": "/audio/production/en-US/isolated_word/scratches-d653180060.mp3",
+            "word": "scratches",
+            "meaning": "Grooves left in stone by scraping.",
+            "pronunciation": "ˈskrætʃɪz",
+            "audioPath": "/audio/production/en-US/isolated_word/scratches-clear-v3-f73e7d745b.mp3",
+            "audioSha256": "f73e7d745b5d97e1233cfe850466db36a7001c8ed2d47ad03e016b8d774976ae",
+            "context": {
+              "bookId": "world-discovery-e-15",
+              "pageNumber": 10,
+              "pageText": "The river runs through the wide valley. The glacier is gone, but its long scratches are still in the rock."
+            },
+            "authorization": "2026-11-09: User authorized the full ESL book remediation. Independently reviewed this new page context against the original accepted geological meaning and pronunciation; retain the exact accepted default Leda MP3 and original retirement provenance.",
+            "manuscript": {
+              "path": "src/content/world-discovery/cohorts/11-20/level-e.json",
+              "sha256": "3508e58da4310b0aee7d069615ecc132fb3b4140d5618d851ccc7472c4985761"
+            },
+            "registration": {
+              "path": "src/content/world-discovery/registrations/2026-11-22/11-20-reading-quality.json",
+              "sha256": "394114219d00d34006d9a46e9189d01aa8559c428eff5c6e7b8c4f43b6ac9c75"
+            }
+          }
+        ],
+        "contextRebindings": [
+          {
+            "oldAudioPath": "/audio/production/en-US/isolated_word/speeding-8c81a8efba.mp3",
+            "word": "speeding",
+            "meaning": "Moving fast, describing the rock passing through air.",
+            "context": {
+              "bookId": "world-discovery-a-16",
+              "pageNumber": 5,
+              "pageText": "Air heats the speeding rock."
+            },
+            "replacementPageText": "The speeding rock heats the air.",
+            "authorization": "2026-11-22 user authorized guided-reading prose remediation and use of the existing Leda audio. The adjective still describes the same fast-moving space rock. The sentence now explains that the rock heats the air as it falls.",
+            "manuscript": {
+              "path": "src/content/world-discovery/cohorts/11-20/level-a.json",
+              "sha256": "2fcb25678dc05ae20881d37f828a1242617f8e9f84a225db0148b0e465aa94f7"
+            },
+            "registration": {
+              "path": "src/content/world-discovery/registrations/2026-11-22/11-20-reading-quality.json",
+              "sha256": "394114219d00d34006d9a46e9189d01aa8559c428eff5c6e7b8c4f43b6ac9c75"
+            }
+          },
+          {
+            "oldAudioPath": "/audio/production/en-US/isolated_word/glacier-79004d8c33.mp3",
+            "word": "glacier",
+            "meaning": "A mass of land ice that flows slowly.",
+            "context": {
+              "bookId": "world-discovery-e-15",
+              "pageNumber": 6,
+              "pageText": "Later, more ice melted at the glacier's front than arrived from higher up. The end of the glacier grew shorter."
+            },
+            "replacementPageText": "More ice melted at the glacier’s front than arrived from above. The glacier still flowed downhill, but its front moved higher.",
+            "authorization": "2026-11-22 user authorized guided-reading prose remediation and use of the existing Leda audio. The noun still refers to the mass of land ice that slowly moves down the valley. The new page distinguishes the flow of the ice from movement of its front.",
+            "manuscript": {
+              "path": "src/content/world-discovery/cohorts/11-20/level-e.json",
+              "sha256": "3508e58da4310b0aee7d069615ecc132fb3b4140d5618d851ccc7472c4985761"
+            },
+            "registration": {
+              "path": "src/content/world-discovery/registrations/2026-11-22/11-20-reading-quality.json",
+              "sha256": "394114219d00d34006d9a46e9189d01aa8559c428eff5c6e7b8c4f43b6ac9c75"
+            }
+          }
+        ]
+      }
+    ],
+    "editionContexts": [
+      {
+        "word": "bows",
+        "context": {
+          "bookId": "dino-pals-29-cheekys-shadow-show",
+          "pageNumber": 8,
+          "pageText": "The Pals bend down.\nTheir big dinosaur shadow bows!"
+        },
+        "meaning": "The dinosaur shadow bends forward.",
+        "pronunciation": "baʊz",
+        "audioPath": "/audio/production/en-US/isolated_word/reading-room/e0f3a38d7e81edb9c67524c3b179888cd68cf6da49a41f438f66bc16f54e58ce.mp3",
+        "audioSha256": "e0f3a38d7e81edb9c67524c3b179888cd68cf6da49a41f438f66bc16f54e58ce"
+      },
+      {
+        "word": "bows",
+        "context": {
+          "bookId": "story-027",
+          "pageNumber": 6,
+          "pageText": "Rue bows low for Jo."
+        },
+        "meaning": "Rue bends forward for Jo.",
+        "pronunciation": "baʊz",
+        "audioPath": "/audio/production/en-US/isolated_word/reading-room/e0f3a38d7e81edb9c67524c3b179888cd68cf6da49a41f438f66bc16f54e58ce.mp3",
+        "audioSha256": "e0f3a38d7e81edb9c67524c3b179888cd68cf6da49a41f438f66bc16f54e58ce"
+      },
+      {
+        "word": "bows",
+        "context": {
+          "bookId": "story-033",
+          "pageNumber": 7,
+          "pageText": "Rue slips a finger through the loop.\nBunny bows again."
+        },
+        "meaning": "The puppet bends forward.",
+        "pronunciation": "baʊz",
+        "audioPath": "/audio/production/en-US/isolated_word/reading-room/e0f3a38d7e81edb9c67524c3b179888cd68cf6da49a41f438f66bc16f54e58ce.mp3",
+        "audioSha256": "e0f3a38d7e81edb9c67524c3b179888cd68cf6da49a41f438f66bc16f54e58ce"
+      },
+      {
+        "word": "bows",
+        "context": {
+          "bookId": "story-111",
+          "pageNumber": 4,
+          "pageText": "He tried a roll on the big drum instead. Three bows went up and one went down. The violinists started at different times."
+        },
+        "meaning": "The players lift their violin bows.",
+        "pronunciation": "boʊz",
+        "audioPath": "/audio/production/en-US/isolated_word/reading-room/37922ec04e2a48decc034edfb83d6267f617b4a622948e75f5f163ddd80d4f82.mp3",
+        "audioSha256": "37922ec04e2a48decc034edfb83d6267f617b4a622948e75f5f163ddd80d4f82"
+      },
+      {
+        "word": "bows",
+        "context": {
+          "bookId": "story-111",
+          "pageNumber": 7,
+          "pageText": "He lifted both sticks so every player could see them. “One, two, three, four.” All four bows swept down on the first note."
+        },
+        "meaning": "Four violin bows move together.",
+        "pronunciation": "boʊz",
+        "audioPath": "/audio/production/en-US/isolated_word/reading-room/37922ec04e2a48decc034edfb83d6267f617b4a622948e75f5f163ddd80d4f82.mp3",
+        "audioSha256": "37922ec04e2a48decc034edfb83d6267f617b4a622948e75f5f163ddd80d4f82"
+      },
+      {
+        "word": "bows",
+        "context": {
+          "bookId": "look-280",
+          "pageNumber": 1,
+          "pageText": "The puppet takes off a tall hat and bows. A little green frog sits on its head, wearing an even taller hat. In the theater everyone laughs. On the radio all we hear is clapping."
+        },
+        "meaning": "A puppet bends forward.",
+        "pronunciation": "baʊz",
+        "audioPath": "/audio/production/en-US/isolated_word/reading-room/e0f3a38d7e81edb9c67524c3b179888cd68cf6da49a41f438f66bc16f54e58ce.mp3",
+        "audioSha256": "e0f3a38d7e81edb9c67524c3b179888cd68cf6da49a41f438f66bc16f54e58ce"
+      },
+      {
+        "word": "lends",
+        "context": {
+          "bookId": "look-279",
+          "pageNumber": 8,
+          "pageText": "She lends me a book with print and braille together. On the first page a cat balances on a can. Now I know exactly where to check for the difference."
+        },
+        "meaning": "Someone lets the reader borrow a book.",
+        "pronunciation": "lɛndz",
+        "audioPath": "/audio/production/en-US/isolated_word/lends-clear-v5-a6b8cbb9e8.mp3",
+        "audioSha256": "a6b8cbb9e8b4a681672712c3e703568424a38b9be68e852435d77104d33a7e30"
       }
     ]
   }

@@ -72,6 +72,7 @@ function buildTitlePage(book = {}, pages = []) {
   return {
     pageNumber: 1,
     storyPageNumber: 0,
+    bookId: book.id,
     type: "title",
     image: coverImage,
     text: book.titlePageText || `${title}\nby ${author}\nillustrated by ${illustrator}`,

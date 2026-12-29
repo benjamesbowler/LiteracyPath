@@ -32,9 +32,10 @@
     "limits": "Independent sequence and reader review follow separately."
   },
   "reviewedManuscriptSource": {
-    "bookId": "world-discovery-b-23",
     "path": "src/content/world-discovery/cohorts/21-30/level-b.json",
-    "sha256": "9c6c4cbae80de1689bfdb7292cdc914a3dada053184290c61d30a1f5b85bbc93",
-    "evidence": "source-art/world-discovery/remediation/2026-11-10/21-30-accessibility-complete-book-review.json"
+    "bookId": "world-discovery-b-23",
+    "sha256": "75ac48ec5d0dc12a365c0053bdbe9f4aa6a0c8a7f647480e36a724946f65e195",
+    "reviewedAt": "2026-12-29",
+    "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json"
   }
 }

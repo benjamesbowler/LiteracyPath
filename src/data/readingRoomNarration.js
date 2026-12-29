@@ -31,7 +31,7 @@ export function getReadingRoomWordAudioPath(word, { bookId, page }) {
   const entry = recording(page);
   if (!entry) return "";
   const key = normalizeLedaAudioText(word);
-  const path = entry[1]?.[key] || READING_ROOM_WORDS[key];
+  const path = (word === "A" && entry[1]?.A) || entry[1]?.[key] || READING_ROOM_WORDS[key];
   if (typeof path !== "string") return "";
   return path.startsWith("/") ? path : production + "isolated_word/" + path;
 }

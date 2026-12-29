@@ -258,6 +258,7 @@ function applyGuidedReadingNarrationTruth(book = {}) {
 
       return {
         ...page,
+        bookId: book.id,
         pageAudioText: text,
         narrationNeedsRebuild: !narrationCleared
       };

@@ -68,21 +68,25 @@ test("current context clips bind real source pages and bytes and share resolutio
   assert.deepEqual(remainingBowUses, [], "an actual bow use would still need its exact pronunciation review");
 });
 
-test("word help matches both the performers' bow and the Sunny Hollow ribbon prizes", () => {
+test("word help matches the current performer and the revised dinosaur stories", () => {
   const books = getRuntimeGuidedReadingBooks();
   const stage = "/audio/production/en-US/isolated_word/bow-bend-29621b450a.mp3";
   const ribbon = getGuidedReadingWordProductionAudioPath("bow");
   assert.ok(ribbon && ribbon !== stage);
-  for (const [bookId, numbers, expected] of [
-    ["ja-b-07", [12], stage],
-    ["dino-pals-29-cheekys-shadow-show", [8], stage],
-    ["dino-pals-17-the-sunny-hollow-games", [9, 10, 11, 12], ribbon]
-  ]) {
-    const book = books.find(candidate => candidate.id === bookId);
-    for (const number of numbers) {
-      const page = book.pages.find(candidate => candidate.pageNumber === number);
-      assert.match(page.text, /\bbow\b/i);
-      assert.equal(getGuidedReadingWordProductionAudioPath("bow!", { bookId, page }), expected);
-    }
+  const bookId = "ja-b-07";
+  const page = books.find(book => book.id === bookId).pages.find(item => item.pageNumber === 12);
+  assert.match(page.text, /James and Anna bow together/);
+  assert.equal(getGuidedReadingWordProductionAudioPath("bow!", { bookId, page }), stage);
+  const shadow = books.find(book => book.id === "dino-pals-29-cheekys-shadow-show");
+  const last = shadow.pages.find(item => item.pageNumber === 8);
+  assert.match(last.text, /shadow bows!/);
+  assert.ok(getGuidedReadingWordProductionAudioPath("bows", { bookId: shadow.id, page: last }));
+  const games = books.find(book => book.id === "dino-pals-17-the-sunny-hollow-games");
+  for (const number of [9, 10, 11, 12]) {
+    const prize = games.pages.find(item => item.pageNumber === number);
+    assert.match(prize.text, /\bribbon\b/i);
+    assert.equal(getGuidedReadingWordProductionAudioPath("ribbon", { bookId: games.id, page: prize }), getGuidedReadingWordProductionAudioPath("ribbon"));
   }
+  assert.equal(GUIDED_READING_CONTEXTUAL_WORD_AUDIO.some(row => row.word === "bow"
+    && [games.id, shadow.id].includes(row.bookId)), false);
 });

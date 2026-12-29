@@ -72,7 +72,7 @@ export const READING_ROOM_LEVEL_REVIEWS = Object.freeze(Object.fromEntries(books
   return [book.id, Object.freeze({
     ...lock,
     levelSystem: "literacy-guide-a-h-v1",
-    reviewedAt: "2026-12-15",
+    reviewedAt: "2026-12-28",
     reviewMethod: "codex-full-manuscript-editorial-review",
     rationale: book.review + " " + demand,
     dimensionObservations: Object.freeze({

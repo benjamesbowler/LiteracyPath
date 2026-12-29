@@ -2,7 +2,7 @@
   {
     "id": "world-discovery-b-21",
     "number": 21,
-    "title": "People Power",
+    "title": "How We Make Things Move",
     "topic": "transport",
     "type": "nonfiction",
     "appLevel": "B",
@@ -138,7 +138,7 @@
       "visual": {
         "page": 6,
         "prompt": "Which parts of the oars are in the water?",
-        "lookFor": "The wide blades at the ends; the rower holds the handles inside the boat."
+        "lookFor": "The wide, flat ends of the oars are in the water."
       }
     },
     "levelRationale": "Short paired present-tense clauses follow three familiar bodily actions and their visible movement results. Chain, blade and glide broaden concrete vocabulary, but no specialist force theory or unstated mechanism is required. The final people-power statement supplies the shared comparison explicitly. Upper B is supported by the catalogue’s B swimming-feet and train/mirror sequences; the presence of three vehicles alone does not require C.",
@@ -196,7 +196,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "Earth has five named oceans.\nAre their waters separate?",
+        "text": "Earth has five named oceans.\nCan water flow from one to the next?",
         "imageBrief": "Kit and Zoe look at the globe, Atlantic-facing. Ocean regions are uniformly blue without boundary walls.",
         "imageAlt": "Kit and Zoe look at a globe with green land and blue ocean water.",
         "pageDescription": "Kit and Zoe look at a globe with green land and blue ocean water.",
@@ -225,7 +225,7 @@
       },
       {
         "pageNumber": 4,
-        "text": "Go past Africa into the Indian Ocean.\nThere is no wall.",
+        "text": "Follow the water past Africa.\nNow you are in the Indian Ocean.",
         "imageBrief": "Route arcs through water south of Africa and northward into Indian Ocean; Africa left, India above, Australia right.",
         "imageAlt": "An orange arrow follows water south of Africa, then turns north into the Indian Ocean between Africa and Australia.",
         "pageDescription": "An orange arrow follows water south of Africa, then turns north into the Indian Ocean between Africa and Australia.",
@@ -235,7 +235,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "Pass Australia into the Pacific Ocean.\nThe blue water keeps going.",
+        "text": "Follow the water past Australia.\nNow you are in the Pacific Ocean.",
         "imageBrief": "Route follows open water south of Australia into Pacific, not across Australia or through islands.",
         "imageAlt": "An orange arrow passes south of Australia and New Zealand, then turns north into the Pacific Ocean.",
         "pageDescription": "An orange arrow passes south of Australia and New Zealand, then turns north into the Pacific Ocean.",
@@ -245,7 +245,7 @@
       },
       {
         "pageNumber": 6,
-        "text": "A narrow sea gap leads north.\nIt joins the Arctic Ocean.",
+        "text": "A narrow stretch of water leads north.\nIt joins the Arctic Ocean.",
         "imageBrief": "Accurate northern Pacific/Bering Strait/Arctic close map with unobstructed narrow water passage between Alaska and northeast Asia.",
         "imageAlt": "An orange arrow passes through the narrow sea gap between northeast Asia and Alaska toward the Arctic Ocean.",
         "pageDescription": "An orange arrow passes through the narrow sea gap between northeast Asia and Alaska toward the Arctic Ocean.",
@@ -255,7 +255,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "There are five names on the map.\nWater moves from one part to another.",
+        "text": "Find the five names on the map.\nThe water connects all five oceans.",
         "imageBrief": "Single accurate world map integrates the completed route across named ocean regions, with no separating colored barriers.",
         "imageAlt": "A world map labels the Atlantic, Southern, Indian, Pacific and Arctic Oceans. An orange route stays in blue water and continues across the map’s edges.",
         "pageDescription": "A world map labels the Atlantic, Southern, Indian, Pacific and Arctic Oceans. An orange route stays in blue water and continues across the map’s edges.",
@@ -265,7 +265,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "Zoe traces the water again.\nEarth has one connected ocean.",
+        "text": "Zoe points to the globe.\nAll five oceans join to make one ocean.",
         "imageBrief": "Zoe traces the Atlantic-to-Southern part on the original globe while Kit watches; all water stays blue.",
         "imageAlt": "Zoe points along the orange water route between the Americas and Africa on a globe while Kit watches.",
         "pageDescription": "Zoe points along the orange water route between the Americas and Africa on a globe while Kit watches.",
@@ -275,8 +275,8 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why do five ocean names not mean five separate pools?",
-        "listenFor": "The names mark different parts of the same ocean. Water moves from one part to another."
+        "prompt": "How can water flow from one ocean to another?",
+        "listenFor": "The five oceans join. Water can move between them."
       },
       "visual": {
         "page": 4,
@@ -402,7 +402,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "Thin edges bite.\nWide tops crush and grind.",
+        "text": "The front teeth bite.\nThe back teeth crush and grind.",
         "imageBrief": "One clear child-jaw diagram emphasizes incisors at front and molars behind with their matching small apple pieces.",
         "imageAlt": "A jaw diagram shows thin front teeth and broad back teeth, with one apple piece at the front and smaller pieces on a back tooth.",
         "pageDescription": "A jaw diagram shows thin front teeth and broad back teeth, with one apple piece at the front and smaller pieces on a back tooth.",
@@ -423,12 +423,12 @@
     "discussion": {
       "oral": {
         "prompt": "What did the front teeth do before the back teeth worked?",
-        "listenFor": "They cut off a bite; the back teeth crushed and ground it smaller."
+        "listenFor": "The front teeth cut off a bite of apple."
       },
       "visual": {
         "page": 4,
         "prompt": "How are these back teeth different from thin front teeth?",
-        "lookFor": "The molars have wider chewing tops."
+        "lookFor": "The back teeth have wide tops for chewing."
       }
     },
     "levelRationale": "Candidate B: one familiar bite gives an ordered sequence, with two contrasting shapes and functions. Anatomy nouns are pictured and explained; no advice or generalized digestion survey.",
@@ -563,7 +563,7 @@
       "visual": {
         "page": 6,
         "prompt": "Which place is the air moving toward now?",
-        "lookFor": "Toward the blue bench, in the same direction as the narrow tail."
+        "lookFor": "The air is moving toward the blue bench. The tail points that way."
       }
     },
     "levelRationale": "Candidate B: repeated visible state changes around two fixed landmarks support one observational relationship. No compass points, knots or abstract weather systems are required.",
@@ -697,7 +697,7 @@
     "discussion": {
       "oral": {
         "prompt": "What moved the bright spot while the flashlight stayed still?",
-        "listenFor": "Turning the mirror changed the direction of reflected light."
+        "listenFor": "When the mirror turned, the light bounced in a different direction."
       },
       "visual": {
         "page": 5,
@@ -821,7 +821,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "The red cube is beside the block.\nThe saved picture stays the same.",
+        "text": "Which view came first?\nLook at the red cube.",
         "imageBrief": "Same real side-by-side objects and saved stacked display in one coherent over-shoulder scene.",
         "imageAlt": "Beyond Zoe’s camera, the real red cube sits beside the blue block, while the saved picture still shows the cube on top.",
         "pageDescription": "Beyond Zoe’s camera, the real red cube sits beside the blue block, while the saved picture still shows the cube on top.",
@@ -830,7 +830,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "The photo shows the earlier view.\nIt keeps the red cube on top.",
+        "text": "In the photo the cube is on top.\nKit moved it later.",
         "imageBrief": "Final close-up of saved stacked photograph beside actual side-by-side blocks, both readable without labels.",
         "imageAlt": "The real blocks are side by side next to a camera screen showing their earlier stacked arrangement.",
         "pageDescription": "The real blocks are side by side next to a camera screen showing their earlier stacked arrangement.",
@@ -846,7 +846,7 @@
       "visual": {
         "page": 5,
         "prompt": "Where is the red cube in the saved picture?",
-        "lookFor": "On top of the blue block."
+        "lookFor": "The red cube is on top of the blue block."
       }
     },
     "levelRationale": "Candidate B: a concrete two-object state change supports the distinction between present view and recorded view. One short past-time relationship is carried by visible comparison; independent public-level review needed.",
@@ -947,7 +947,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "The mixture goes into a clean cloth.\nA bowl waits below.",
+        "text": "The grown-up pours the mixture into the cloth.\nA bowl sits below.",
         "imageBrief": "Adult carefully pours cooled-enough mixture into cheesecloth-lined strainer held securely over glass bowl.",
         "imageAlt": "An adult pours curds and liquid into a cloth-lined strainer resting over a glass bowl.",
         "pageDescription": "An adult pours curds and liquid into a cloth-lined strainer resting over a glass bowl.",
@@ -985,12 +985,12 @@
     "discussion": {
       "oral": {
         "prompt": "Which part stayed in the cloth?",
-        "listenFor": "The curds stayed; liquid whey passed through into the bowl."
+        "listenFor": "The curds stayed in the cloth. The liquid whey ran through it."
       },
       "visual": {
         "page": 6,
         "prompt": "Where is the liquid going?",
-        "lookFor": "Through the cloth and strainer into the bowl below."
+        "lookFor": "The liquid drips through the cloth and the strainer into the bowl."
       }
     },
     "levelRationale": "Candidate B: one observed, ordered process with two contrasting material outcomes. Required topic words have concrete visual referents and plain oral definitions.",
@@ -1130,7 +1130,7 @@
       "visual": {
         "page": 5,
         "prompt": "What changed on the twig after the giraffe pulled back?",
-        "lookFor": "Some leaves came off; the thorns stayed on the twig."
+        "lookFor": "Some leaves came off. The thorns stayed on the twig."
       }
     },
     "levelRationale": "Candidate B: one feeding sequence and two observable body-part functions, with ordinary verbs and controlled specialist vocabulary.",
@@ -1206,7 +1206,7 @@
       },
       {
         "pageNumber": 3,
-        "text": "Zoe points to the empty spaces.\nThe cubes do not fill them.",
+        "text": "Zoe points to the gaps.\n“Slide the cubes together,” she says.",
         "imageBrief": "Close view highlights the four real spaces between the five cubes without adding labels or arrows.",
         "imageAlt": "Zoe points to one of the four gaps between five cubes along the book’s edge.",
         "pageDescription": "Zoe points to one of the four gaps between five cubes along the book’s edge.",
@@ -1261,13 +1261,13 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why was five the wrong count for this book’s width?",
-        "listenFor": "The spaces were part of the width but were not covered by cubes. Six touching cubes cover it."
+        "prompt": "Why did Kit need one more cube?",
+        "listenFor": "When the cubes touched, there was still a space at the edge of the book."
       },
       "visual": {
         "page": 5,
         "prompt": "How much space is left after the cubes touch?",
-        "lookFor": "One cube’s width."
+        "lookFor": "There is room for one more cube."
       }
     },
     "levelRationale": "Candidate B: a visible correction to one six-unit measurement supports the concept. Exact counts and unchanged width must be carried by both words and pictures.",
@@ -1289,7 +1289,7 @@
   {
     "id": "world-discovery-b-30",
     "number": 30,
-    "title": "Saturn’s Rings Are Pieces",
+    "title": "What Are Saturn’s Rings Made Of?",
     "topic": "space and environment",
     "type": "nonfiction",
     "appLevel": "B",
@@ -1338,7 +1338,7 @@
       },
       {
         "pageNumber": 2,
-        "text": "From far away the rings look smooth.\nLet’s picture a closer view.",
+        "text": "The rings look smooth from far away.\nLet’s look more closely.",
         "imageBrief": "Move viewpoint toward one near ring section; preserve overall planet/ring geometry and make transition illustrative.",
         "imageAlt": "A closer view of Saturn shows its rings as smooth bands, with no individual pieces visible.",
         "pageDescription": "A closer view of Saturn shows its rings as smooth bands, with no individual pieces visible.",
@@ -1357,7 +1357,7 @@
       },
       {
         "pageNumber": 4,
-        "text": "Some pieces are tiny.\nOthers are much bigger.",
+        "text": "Some pieces are tiny.\nSome are quite large.",
         "imageBrief": "Same particle field includes varied sizes, with scattered small dust and a few larger ice chunks.",
         "imageAlt": "Tiny specks and larger pale ice chunks fill the ring view, with gaps between them.",
         "pageDescription": "Tiny specks and larger pale ice chunks fill the ring view, with gaps between them.",
@@ -1387,7 +1387,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "Far away again the gaps look tiny.\nThe pieces blend into bright rings.",
+        "text": "From far away, the gaps look tiny.\nWe see bright rings again.",
         "imageBrief": "Return outward to complete planet and rings; individual chunks no longer resolvable.",
         "imageAlt": "From a distant view, Saturn’s rings look like smooth bright bands again; their separate pieces are too small to see.",
         "pageDescription": "From a distant view, Saturn’s rings look like smooth bright bands again; their separate pieces are too small to see.",
@@ -1413,7 +1413,7 @@
       "visual": {
         "page": 3,
         "prompt": "What can you see between the ice pieces?",
-        "lookFor": "Dark open spaces; the pieces are not joined into one sheet."
+        "lookFor": "There are dark gaps between the pieces of ice."
       }
     },
     "levelRationale": "Candidate B: a whole-to-close comparison with concrete short descriptions supports one misconception correction; scale is explicit and scientific mechanism is limited to separate orbiting particles.",

@@ -105,12 +105,12 @@
     "discussion": {
       "oral": {
         "prompt": "What did Kit choose after the block slipped?",
-        "listenFor": "He chose to sit and rest, then chose to return for the last block. Stopping briefly did not mean giving up the road."
+        "listenFor": "He sat down to rest. Then he went back to put the last block in the road."
       },
       "visual": {
         "page": 6,
-        "prompt": "What is waiting while Kit rests?",
-        "lookFor": "The last loose block and the one gap in the road; nobody has finished his remaining part for him."
+        "prompt": "What can you see on the rug while Kit rests?",
+        "lookFor": "There is one gap in the road. A loose block lies on the rug beside it."
       }
     },
     "levelRationale": "Candidate B: Short present-tense actions and two dialogue pages track one familiar goal. The pause has an observable consequence and a chosen return; no general medical or learning-style claim is made.",
@@ -237,7 +237,7 @@
       "visual": {
         "page": 7,
         "prompt": "Where did the replacement cracker come from?",
-        "lookFor": "Kit’s yellow box is empty now; the same untouched cracker has moved to Zoe’s plate."
+        "lookFor": "Kit’s yellow box is empty. The whole cracker is on Zoe’s plate."
       }
     },
     "levelRationale": "Candidate B: A concrete object remains the goal throughout; brief dialogue occurs on two pages. Taking, impact, an inadequate attempt and agreed repair are all printed rather than left only to faces.",
@@ -255,7 +255,7 @@
   {
     "id": "world-discovery-b-13",
     "number": 13,
-    "title": "A Letter Finds Zoe",
+    "title": "A Letter for Zoe",
     "topic": "community",
     "type": "nonfiction",
     "appLevel": "B",
@@ -380,7 +380,7 @@
       "visual": {
         "page": 8,
         "prompt": "What shows this is the letter Kit sent?",
-        "lookFor": "The same green star stamp and the red-truck picture seen at the start."
+        "lookFor": "I can see the green star on the stamp and the red truck Kit drew."
       }
     },
     "levelRationale": "Candidate B: Each short page advances one familiar object along a concrete route. Three postal terms are supported orally; syntax remains simple and the ending returns to the opening picture.",
@@ -505,12 +505,12 @@
     "discussion": {
       "oral": {
         "prompt": "Why did Kit swap the cup and cart back?",
-        "listenFor": "The first change affected Zoe’s cup. He restored it, then asked to use a different red object."
+        "listenFor": "He had changed the color of Zoe’s cup. He put it back the way it was and asked to use something else."
       },
       "visual": {
         "page": 8,
         "prompt": "Point to the cart, cup, and paper. What color is each one?",
-        "lookFor": "Cart red, paper blue, cup red; silver clips and green cord never changed."
+        "lookFor": "The cart and the cup are red. The paper is blue."
       }
     },
     "levelRationale": "Candidate B: The same three props carry a reversible rule and a visible social consequence. Two dialogue pages and short color/action clauses keep the causal sequence within B; it is explicitly magic, not a claim about color science.",
@@ -528,7 +528,7 @@
   {
     "id": "world-discovery-b-15",
     "number": 15,
-    "title": "A Pool Left Behind",
+    "title": "A Pool in the Rocks",
     "topic": "geography",
     "type": "nonfiction",
     "appLevel": "B",
@@ -562,7 +562,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "Sea water covers a dip in rock.",
+        "text": "The sea covers a hole in the rock.",
         "imageBrief": "At higher tide, clear seawater extends continuously across the rock shelf and its oval hollow; submerged rim and white vein are visible below the surface. Continuity: Same hollow underwater, connected to sea on every side; boulder stands partly above water.",
         "imageAlt": "At higher tide, clear seawater extends continuously across the rock shelf and its oval hollow; submerged rim and white vein are visible below the surface.",
         "pageDescription": "At higher tide, clear seawater extends continuously across the rock shelf and its oval hollow; submerged rim and white vein are visible below the surface.",
@@ -580,7 +580,7 @@
       },
       {
         "pageNumber": 3,
-        "text": "More rock shows.\nWater stays in the deep dip.",
+        "text": "Water stays in the hole.\nIt makes a little pool.",
         "imageBrief": "Sea level now lies below the lowest part of the hollow’s rim. A still pool remains inside while wet rock is exposed outside. Continuity: Pool has just become isolated; the water has not vanished from the hollow.",
         "imageAlt": "Sea level now lies below the lowest part of the hollow’s rim. A still pool remains inside while wet rock is exposed outside.",
         "pageDescription": "Sea level now lies below the lowest part of the hollow’s rim. A still pool remains inside while wet rock is exposed outside.",
@@ -598,7 +598,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "The pool has rock around its sides.\nThe water stays inside.",
+        "text": "Rock surrounds the pool.\nThe water can’t flow out.",
         "imageBrief": "Close side angle shows the pool surface below a continuous enclosing rock rim. Its lower seaward lip is clearly above the distant sea. Continuity: No invisible drain or opening through rim; hollow itself holds this water.",
         "imageAlt": "Close side angle shows the pool surface below a continuous enclosing rock rim. Its lower seaward lip is clearly above the distant sea.",
         "pageDescription": "Close side angle shows the pool surface below a continuous enclosing rock rim. Its lower seaward lip is clearly above the distant sea.",
@@ -636,15 +636,15 @@
     "discussion": {
       "oral": {
         "prompt": "Why did water stay after the sea moved down the shore?",
-        "listenFor": "The hollow had a bottom and rock sides that held some seawater. Rising tide later covered its rim again."
+        "listenFor": "Some seawater stayed in a dip in the rock. When the tide came in, water covered the edges again."
       },
       "visual": {
         "page": 4,
         "prompt": "What lies between the pool and the sea now?",
-        "lookFor": "A stretch of exposed rock lies between the pool rim and the lower sea waterline."
+        "lookFor": "We can see bare rock between the pool and the sea."
       }
     },
-    "levelRationale": "Candidate B: Short paired observations repeatedly revisit one visible place. The simple holding/connecting relationship is carried by changing water level, with tide and rim prepared orally.",
+    "levelRationale": "The sea fills a hole in the rock. The reader links the falling tide to the small pool left behind.",
     "languagePrep": [
       {
         "word": "tide",
@@ -697,7 +697,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "This robot rolls across Mars.\nIt has six wheels.",
+        "text": "This robot is a Mars rover.\nIt has six wheels.",
         "imageBrief": "Three-quarter wide view establishes the rover on clear rough ground; three near wheels and the three far-side wheel positions are legible. Continuity: One rover, six wheels; gray obstacle lies ahead, not already beneath it.",
         "imageAlt": "Three-quarter wide view establishes the rover on clear rough ground; three near wheels and the three far-side wheel positions are legible.",
         "pageDescription": "Three-quarter wide view establishes the rover on clear rough ground; three near wheels and the three far-side wheel positions are legible.",
@@ -724,7 +724,7 @@
       },
       {
         "pageNumber": 4,
-        "text": "The wheel supports move at their joints.",
+        "text": "Arms hold the wheels.\nThe arms bend at joints.",
         "imageBrief": "Closer view centers the rocker and bogie pivot geometry connecting all three near wheels; wheel height changes without rubbery metal bending. Continuity: Supports rotate at joints, not bend as soft rods; same front-wheel-on-rock moment continued.",
         "imageAlt": "Closer view centers the rocker and bogie pivot geometry connecting all three near wheels; wheel height changes without rubbery metal bending.",
         "pageDescription": "Closer view centers the rocker and bogie pivot geometry connecting all three near wheels; wheel height changes without rubbery metal bending.",
@@ -760,7 +760,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "The wheels rise and fall.\nJoints help the rover cross rough ground.",
+        "text": "The joints let the wheels move\nup and down over rocks.",
         "imageBrief": "Wider final view shows the rover on the flatter patch, with its visible jointed wheel supports and the crossed uneven patch behind. Continuity: Outcome demonstrates the mechanism; no claim of perfectly level body, impossible terrain or human-like robot intention.",
         "imageAlt": "Wider final view shows the rover on the flatter patch, with its visible jointed wheel supports and the crossed uneven patch behind.",
         "pageDescription": "Wider final view shows the rover on the flatter patch, with its visible jointed wheel supports and the crossed uneven patch behind.",
@@ -770,16 +770,16 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "What moved when a wheel went up over the rock?",
-        "listenFor": "The linked supports changed angle at their joints, allowing wheels at different heights to keep contact with uneven ground."
+        "prompt": "What lets one wheel move up over a rock while other wheels stay on the ground?",
+        "listenFor": "The arms bend at their joints, so the wheels can move up and down."
       },
       "visual": {
         "page": 5,
-        "prompt": "Which near wheel is on the rock now?",
-        "lookFor": "The middle wheel; front has passed it and rear has not reached it."
+        "prompt": "Look at the wheels on this side. Which one is on the rock?",
+        "lookFor": "The middle wheel is on the rock. The front wheel has already gone over it."
       }
     },
-    "levelRationale": "Candidate B: Concrete repeated wheel positions support a single physical sequence; no mission history, numerical speed or telecommunications load. Names for front/middle/back are spatially visible.",
+    "levelRationale": "A single rock gives a fixed point for tracking the six wheels. The repeated words for parts and positions help explain what the joints do.",
     "languagePrep": [
       {
         "word": "rover",
@@ -905,12 +905,12 @@
     "discussion": {
       "oral": {
         "prompt": "What helped you decide this was not a twig?",
-        "listenFor": "The six legs, their movement and the feeding mouth; its shape still resembles real twigs."
+        "listenFor": "It has six legs. It takes a step and bites a leaf."
       },
       "visual": {
         "page": 7,
         "prompt": "What changed on the leaf?",
-        "lookFor": "A small bite notch appears at its edge beside the insect’s mouth."
+        "lookFor": "There is a little bite out of the leaf beside the insect’s mouth."
       }
     },
     "levelRationale": "Candidate B: The opening visual puzzle is answered through concrete observations, not a list of animal facts. Repeated familiar body/plant nouns support the limited new terms.",
@@ -1026,7 +1026,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "Now the grown grasshopper can fly.",
+        "text": "The grasshopper spreads its long wings.\nUp it goes!",
         "imageBrief": "Adult grasshopper flies between two nearby grass stems, hind wings spread beneath the narrower forewings and six legs tucked naturally. Continuity: Adult flight stage; no extra insect or merged wings.",
         "imageAlt": "Adult grasshopper flies between two nearby grass stems, hind wings spread beneath the narrower forewings and six legs tucked naturally.",
         "pageDescription": "Adult grasshopper flies between two nearby grass stems, hind wings spread beneath the narrower forewings and six legs tucked naturally.",
@@ -1046,12 +1046,12 @@
     "discussion": {
       "oral": {
         "prompt": "How does the young grasshopper grow wings?",
-        "listenFor": "It eats and grows. It sheds its old skin as it gets bigger, and its wings spread after the last shed."
+        "listenFor": "Small wing pads grow as the grasshopper gets bigger. Its wings open when it sheds its skin for the last time."
       },
       "visual": {
         "page": 5,
         "prompt": "Look at these wing pads. Are they long or short?",
-        "lookFor": "They are short. Compare them with the long wings on page 6."
+        "lookFor": "The wing pads are short. They cover only part of the grasshopper’s back."
       }
     },
     "levelRationale": "Candidate B: One visible change answers the initial inability to fly. Short main clauses avoid a technical definition chain; nymph is oral preparation, while printed wing pads are pictured in context.",
@@ -1181,7 +1181,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "Two groups become three.\nClear view, blurred view, no view.",
+        "text": "Which sheet lets Kit see clearly?\nWhich one blocks all the light?",
         "imageBrief": "Three separated sheets stand on the table, each in front of a different portion of one long red toy car: clear window at left, blurred middle through wax paper, blocked right behind card. Continuity: Three behavior groups now distinct; no false holes in card or translucent depiction of thick card.",
         "imageAlt": "Three separated sheets stand on the table, each in front of a different portion of one long red toy car: clear window at left, blurred middle through wax paper, blocked right behind card.",
         "pageDescription": "Three separated sheets stand on the table, each in front of a different portion of one long red toy car: clear window at left, blurred middle through wax paper, blocked right behind card.",
@@ -1191,8 +1191,8 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why did they put the plastic and wax paper in different groups?",
-        "listenFor": "Both let light through, but clear plastic gave a clear view and wax paper blurred it."
+        "prompt": "Why do the clear plastic and wax paper go together?",
+        "listenFor": "Both let light through. The thick paper blocks it."
       },
       "visual": {
         "page": 4,
@@ -1335,12 +1335,12 @@
     "discussion": {
       "oral": {
         "prompt": "How did they check that the repair worked?",
-        "listenFor": "The grown-up restored the supply; Kit ran and closed the faucet; they waited and saw no new drops."
+        "listenFor": "The grown-up turned the water back on. Kit opened and closed the faucet. They waited, and no more drops fell."
       },
       "visual": {
         "page": 5,
         "prompt": "Who is fixing the faucet, and where is the saved water?",
-        "lookFor": "The grown-up uses the tool with the supply off; the yellow cup remains safely on the counter."
+        "lookFor": "A grown-up is fixing the faucet. The water is in the yellow cup on the counter."
       }
     },
     "levelRationale": "Candidate B: Two short clauses at a time track a practical failed attempt, help-seeking and verified repair. No procedural instruction asks a child to handle plumbing; the visible cup gives meaning to the small leak.",

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "bookId": "meadow-pals-science-01-missing-sandwich",
   "status": "complete",
-  "reviewMethod": "Codex direct visual inspection of all selected source images and all 13 final WebP assets against each exact story page and the established Muddy/Splashy references. Agent visual review; no human visual approval is claimed.",
-  "reviewedAt": "2026-09-13T08:09:01.225Z",
+  "reviewMethod": "Codex direct visual inspection of all selected source images and all 13 final WebP assets against each exact story page and the established Muddy/Splashy references. Agent visual review; no human visual approval is claimed. 29 December 2026. Verified revised captions against the final editorial review. All artwork hashes match the reviewed sequence in edition 12.",
+  "reviewedAt": "2026-12-29",
   "characterReferences": [
     {
       "canonId": "MEADOW-MUDDY",
@@ -31,8 +31,8 @@
     {
       "bookId": "meadow-pals-science-01-missing-sandwich",
       "pageNumber": 1,
-      "displayedText": "Muddy stared at Splashy's picture of a child eating a cheese sandwich.\n\n\"Sandwich in. Poop out? What a waste of a sandwich!\"\n\nSplashy opened the body book wider.\n\n\"Let's follow the food through the digestive system!\"",
-      "textSha256": "23d4fe1b0bbc7c7f536e43198496515dceaa0eebce62621d1bcc6c4df3dc1dff",
+      "displayedText": "Muddy looked at a picture in Splashy’s book. A child was eating a cheese sandwich.\n\n“Does the whole sandwich turn into poop?”\n\nSplashy opened the book wider.\n\n“Let’s follow the food through the digestive system!”",
+      "textSha256": "3daeddc0581cdd25675049b522d2f5699107fcfb0ba82afc7acf24a652a71cd0",
       "imagePath": "/guided-reading/science/missing-sandwich/page-01.webp",
       "imageSha256": "7942c129ee0846593260c7da44d0df68cb1a19549b9e4b1c9d35e19783090892",
       "status": "approved",
@@ -47,8 +47,8 @@
     {
       "bookId": "meadow-pals-science-01-missing-sandwich",
       "pageNumber": 2,
-      "displayedText": "CRUNCH. CHOMP.\n\nTeeth broke the sandwich into small pieces.\n\nSaliva, or spit, made them soft and wet. Tiny helpers called enzymes started breaking down starch in the bread.\n\n\"Spit has a JOB?\" said Muddy.",
-      "textSha256": "bd47cff925d80ccbda4751457eedd4aea940b29128387a647e45b6aed5c40113",
+      "displayedText": "CRUNCH. CHOMP.\n\nTeeth broke the sandwich into small pieces.\n\nSaliva, or spit, made the pieces soft and wet. Enzymes in the saliva began breaking down starch in the bread.\n\n“Spit helps us digest food?” said Muddy.",
+      "textSha256": "a98ae0dd30bbe6486558d1d3030b88fd270fd3a96143f57da7d076aa7806fe04",
       "imagePath": "/guided-reading/science/missing-sandwich/page-02.webp",
       "imageSha256": "45f5c1faaa764fa9acbe2b4ab2f0b9c7615bf032e698a7277ba4fae8fc8009c2",
       "status": "approved",
@@ -63,8 +63,8 @@
     {
       "bookId": "meadow-pals-science-01-missing-sandwich",
       "pageNumber": 3,
-      "displayedText": "GULP!\n\nThe soft mouthful entered the esophagus: a stretchy tube leading to the stomach.\n\nMuscles squeezed it along.\n\n\"A sandwich squeezer!\" said Muddy.\n\nSplashy followed the tube.\n\n\"Squeeze, squeeze... where next?\"",
-      "textSha256": "702066badcc19fc61f82e033b5b3788f659a8d014e1ddc6f331f9a1891984fb6",
+      "displayedText": "GULP!\n\nThe child swallowed. The food went into the esophagus, a stretchy tube that leads to the stomach.\n\nMuscles in the tube squeezed the food along.\n\n“Those muscles push the food down!” said Muddy.\n\nSplashy traced the tube in the picture.\n\n“Where does the food go next?”",
+      "textSha256": "2a20fa59577e778740a0824a5f570ea2d44b25a25bcec8d54846a362ebc8885e",
       "imagePath": "/guided-reading/science/missing-sandwich/page-03.webp",
       "imageSha256": "4c61f7e668e7822aa7abe34f877a147fc8bb5cdc5efe41fdf300672493387de0",
       "status": "approved",
@@ -79,8 +79,8 @@
     {
       "bookId": "meadow-pals-science-01-missing-sandwich",
       "pageNumber": 4,
-      "displayedText": "The stomach churned the food with acid and more enzymes.\n\nSQUELCH.\n\nSoon it looked like thick soup.\n\n\"Mud soup!\" said Muddy.\n\n\"Food soup,\" said Splashy. \"And a special, slimy lining helps protect the stomach.\"",
-      "textSha256": "95118c636fc2227ff20c5f44d2750495565de57eec86fc85c9110dc4343a1ea7",
+      "displayedText": "The stomach mixed the food with acid and more enzymes.\n\nSQUELCH.\n\nSoon the mixture looked like thick soup.\n\n“It looks a bit like mud!” said Muddy.\n\n“It’s still food,” said Splashy. “See that slimy lining? It helps protect the stomach.”",
+      "textSha256": "8ffe07a82e869e6ccc42479d2edd14a79f7b6ac227f815289074f90b5404419a",
       "imagePath": "/guided-reading/science/missing-sandwich/page-04.webp",
       "imageSha256": "add5d42ceb2b430c3f5afa410f5025375519266ca44947e0c1c347c863280701",
       "status": "approved",
@@ -111,8 +111,8 @@
     {
       "bookId": "meadow-pals-science-01-missing-sandwich",
       "pageNumber": 6,
-      "displayedText": "The liver made bile to help digest fats. The pancreas sent more enzymes, those tiny helpers that break down food.\n\nThe small intestine mixed the food with these digestive juices.\n\n\"All that teamwork for one sandwich!\" said Muddy.",
-      "textSha256": "a5b735d7b03508781c5d3a4953d31794a8b00a6a0572c7e75ffdc958ea4c067e",
+      "displayedText": "The liver made bile to help digest fats. The pancreas sent more enzymes to help break down food.\n\nThe small intestine mixed the food with these digestive juices.\n\n“So many parts of the body help digest one sandwich!” said Muddy.",
+      "textSha256": "76d1e723c75eb4cb8f579fbf1fccd37ad3a7b9d5c5915f1bcc2a1d2f1c8b8e42",
       "imagePath": "/guided-reading/science/missing-sandwich/page-06.webp",
       "imageSha256": "4b3fd41efba3b3c7490683dbba98215d2a79f7f3abcbf56c9a50c07c20915332",
       "status": "approved",
@@ -127,8 +127,8 @@
     {
       "bookId": "meadow-pals-science-01-missing-sandwich",
       "pageNumber": 7,
-      "displayedText": "The small intestine's bumpy inner wall absorbed nutrients. That means it took in useful parts from food.\n\nMany nutrients passed into the blood.\n\n\"Hang on!\" said Muddy. \"Lunch is leaving the tube!\"",
-      "textSha256": "9c0861188725a57fd4527ff9b0f3f8233c5e10367a0ff68a96d830215ccb9789",
+      "displayedText": "The bumpy wall inside the small intestine absorbed nutrients. That means it took in useful parts of the food.\n\nMany nutrients passed into the blood.\n\n“Look!” said Muddy. “I can see the nutrients leaving the tube!”",
+      "textSha256": "80d925b7f2cc866ab87a39b18f77294596ad18f510fef8ae3181afe54a23a418",
       "imagePath": "/guided-reading/science/missing-sandwich/page-07.webp",
       "imageSha256": "c5ec2811c8b331f4412cffbb424609911ae0798aedd281abcc488d032163cd76",
       "status": "approved",
@@ -143,8 +143,8 @@
     {
       "bookId": "meadow-pals-science-01-missing-sandwich",
       "pageNumber": 8,
-      "displayedText": "Blood carried nutrients around the child's body.\n\nThe body used them for energy, growing, and repairs.\n\nMuddy tapped the child's running legs.\n\n\"So lunch helps power PLAY!\"\n\nSplashy nodded.\n\n\"But there's still something in the tube...\"",
-      "textSha256": "38cc539f4ab5f367080fcf4d585962223df80d24ad120798b436110a64d9edb3",
+      "displayedText": "Blood carried nutrients around the child’s body.\n\nThe body used them for energy, growth and repair.\n\nMuddy tapped the picture of the child running.\n\n“So lunch gives us energy to play!”\n\nSplashy nodded.\n\n“But some food is still in the tube.”",
+      "textSha256": "cb2d6c2e12050776e673a0fd6bd3485cb84f2dcf2bba4368f68e9627177e920b",
       "imagePath": "/guided-reading/science/missing-sandwich/page-08.webp",
       "imageSha256": "6fceb0a497dd33e8b03032a79dd39e0578933a5b950dcd5e347c430435d58fd5",
       "status": "approved",

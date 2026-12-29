@@ -1,13 +1,13 @@
 export const GUIDED_READING_DISCUSSION_PROMPTS_SCIENCE = Object.freeze({
   "meadow-pals-science-01-missing-sandwich": Object.freeze({
     oral: Object.freeze({
-      prompt: "Muddy thought the whole sandwich became poop. What would you tell him now?",
-      listenFor: "Explains that the body absorbs useful nutrients for energy, growth and repair before the remaining waste leaves."
+      prompt: "Muddy asks if the whole sandwich turns into poop. What would you tell him?",
+      listenFor: "The body takes in nutrients from the sandwich and uses them for energy, growth and repair. The waste that is left becomes poop."
     }),
     visual: Object.freeze({
       page: 7,
-      prompt: "Follow the tiny nutrient shapes on page 7. Where do they go?",
-      lookFor: "Traces the nutrient symbols across the small intestine's inner wall into blood vessels, while the remaining mixture stays in the tube."
+      prompt: "Follow the small shapes that stand for nutrients. Where do they go?",
+      lookFor: "Many nutrients pass through the wall of the small intestine into the blood. The rest of the mixture stays in the tube."
     })
   })
 });

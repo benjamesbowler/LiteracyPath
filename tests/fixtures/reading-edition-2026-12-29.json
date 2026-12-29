@@ -1,0 +1,989 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-29",
+  "scope": "School reading content matched to the final approved reading edition. The 1,000 originally registered books keep their IDs, page numbers and public levels.",
+  "base": "8f833d293ec0d6540c2b7ad6da6c650723b9a776",
+  "sourceReviewSha256": "f4fc3c9bd80611a61eed707ddff9942b139751da573633bb7155488874b2e155",
+  "books": 1000,
+  "changed": 818,
+  "orderedPages": 8365,
+  "allPrintSha256": "44683447299c5d9ed544803cfcc0550368fa2671f5e2b0b11421cb2dd06a284b",
+  "foundations": {
+    "historicalSha256": "11160b8ffb9084c16c089315453513f96e9baa86f5a26cde13b904a55007aca3",
+    "editionSha256": "085dde494125d6762d9030f7193de4b7da89fd118214c61ae29d6c75aa8fd2bb",
+    "changes": [
+      {
+        "id": "next-steps-03",
+        "originalFingerprint": "fnv1a64:d0b57b81b25b42e7",
+        "textFingerprint": "fnv1a64:c178da9c3c7334f7",
+        "reviewedSourceSha256": "6cae89bec9f11203e6e6e3529a17c99f74f1f2d4cf3d3d87eb4e35525accb5a2",
+        "pages": [
+          {
+            "number": 4,
+            "from": "I run.",
+            "to": "I run and tug the rag."
+          }
+        ]
+      },
+      {
+        "id": "next-steps-05",
+        "originalFingerprint": "fnv1a64:91daa9b9559c81c1",
+        "textFingerprint": "fnv1a64:851ee07daa029c29",
+        "reviewedSourceSha256": "28fe7df4644e2b30612c09f50913a3d2b1db63594cf0122c9e9e550329f1f863",
+        "pages": [
+          {
+            "number": 4,
+            "from": "I do not run.\nI sit.",
+            "to": "I do not run.\nI sit at the hut."
+          },
+          {
+            "number": 5,
+            "from": "Dad is at the hut.",
+            "to": "Dad is at the hut!\nCan I tag Dad?"
+          },
+          {
+            "number": 7,
+            "from": "“You can tag me!”",
+            "to": "“Dad, you can tag me!”"
+          }
+        ]
+      },
+      {
+        "id": "next-steps-06",
+        "originalFingerprint": "fnv1a64:5b5f3e7f9be0d49e",
+        "textFingerprint": "fnv1a64:93652e6bed9f5121",
+        "reviewedSourceSha256": "ccdf7ce2e27053521551cec0ec2ddee4bffa1cabc23c595f62ed44a1f16fe8ce",
+        "pages": [
+          {
+            "number": 3,
+            "from": "I dab on my cap.",
+            "to": "I dab my cap."
+          },
+          {
+            "number": 5,
+            "from": "I dab on my cap.",
+            "to": "I dab it. Dot! Dot!"
+          },
+          {
+            "number": 6,
+            "from": "My cap is on me.",
+            "to": "It is me in my cap!"
+          }
+        ]
+      },
+      {
+        "id": "next-steps-07",
+        "originalFingerprint": "fnv1a64:9e1c97900f924fe8",
+        "textFingerprint": "fnv1a64:9a790cf1377c444c",
+        "reviewedSourceSha256": "eec43d49ed2e17fc3f7b963d2d70625dd9250e5ab6d133d2c6dd70ffcc795482",
+        "pages": [
+          {
+            "number": 3,
+            "from": "I see a map.",
+            "to": "I can see a map."
+          },
+          {
+            "number": 6,
+            "from": "I can go to the hut.",
+            "to": "I go to the hut."
+          }
+        ]
+      },
+      {
+        "id": "next-steps-13",
+        "originalFingerprint": "fnv1a64:c7026e6560a266d7",
+        "textFingerprint": "fnv1a64:c934016aee94b512",
+        "reviewedSourceSha256": "9c57165390eb77c5136eb52f7a7423963678de4e2ea53a30ab85713b33d77c28",
+        "pages": [
+          {
+            "number": 1,
+            "from": "I get a cap.\nDot can get a cap.",
+            "to": "I get a cap.\n“Dot, you get the red cap!”"
+          },
+          {
+            "number": 2,
+            "from": "“Tap your cap to the cup!”",
+            "to": "Can I tap my cap to the cup?"
+          },
+          {
+            "number": 3,
+            "from": "I tap my cap.\nIt is at the cup!",
+            "to": "I tap my cap to the cup.\nIs this a win?"
+          },
+          {
+            "number": 4,
+            "from": "“Set your cap on the mat.”",
+            "to": "“My red cap is on the mat.\nSet your cap on the mat!”"
+          },
+          {
+            "number": 5,
+            "from": "I set my cap on the mat.",
+            "to": "I get my cap.\nI set it on the mat."
+          }
+        ]
+      },
+      {
+        "id": "next-steps-14",
+        "originalFingerprint": "fnv1a64:0e0dbb96f0a380b7",
+        "textFingerprint": "fnv1a64:cd147bc70e99bdc4",
+        "reviewedSourceSha256": "915008daa4a2f142b1351c34dd685426d76d366667d557a8be5964522b98b6ce",
+        "pages": [
+          {
+            "number": 7,
+            "from": "“Dad, fan the ship!”",
+            "to": "Dad can fan the ship to me."
+          }
+        ]
+      },
+      {
+        "id": "next-steps-16",
+        "originalFingerprint": "fnv1a64:954b2f047eb79520",
+        "textFingerprint": "fnv1a64:3c761722a27a0a75",
+        "reviewedSourceSha256": "72a8813dcd63b923ee3ce265cf6173bdf0f88bc586f6dd9c92a77b8805d37782",
+        "pages": [
+          {
+            "number": 5,
+            "from": "I dash to the hut. Dot is last.\nI dash to the log.",
+            "to": "Can I dash with Dot?\nI dash to the hut. Dot is last.\nDot and I go to the log."
+          }
+        ]
+      },
+      {
+        "id": "next-steps-17",
+        "originalFingerprint": "fnv1a64:d515fbd7c7a2451c",
+        "textFingerprint": "fnv1a64:5636f7be08507d51",
+        "reviewedSourceSha256": "5ce8c1ca745a26e761b4808d10e8956a97f194e40bb5af20e1895c4ac0cb19b8",
+        "pages": [
+          {
+            "number": 4,
+            "from": "I set the cups on the mat.",
+            "to": "I set a cup on the mat.\nI set a cup to its left."
+          }
+        ]
+      },
+      {
+        "id": "next-steps-21",
+        "originalFingerprint": "fnv1a64:e941f906f4802bc6",
+        "textFingerprint": "fnv1a64:2a5288dfd50a200a",
+        "reviewedSourceSha256": "2a62ea1f543a12178bcb532ed666e4085b318865580be43a84f21881f32b9411",
+        "pages": [
+          {
+            "number": 1,
+            "from": "Dad says, \"Get the rag, Dot!\"",
+            "to": "Dad says, “Get the rag, Dot!”\nCan I tug Dad up?"
+          },
+          {
+            "number": 5,
+            "from": "I have the rag.\nDad says, \"I like to sit!\"",
+            "to": "I get the rag.\n“I like to sit!” says Dad."
+          }
+        ]
+      },
+      {
+        "id": "next-steps-23",
+        "originalFingerprint": "fnv1a64:4f1f6f553d74ec09",
+        "textFingerprint": "fnv1a64:14ea25cad8be9793",
+        "reviewedSourceSha256": "4768e6d2a70dd1bd311b75dd4d8b0543e3865434b73950a25e182bc96e508ee1",
+        "pages": [
+          {
+            "number": 5,
+            "from": "I set the lid on the rug.\nI spin the top.",
+            "to": "I set the lid on the rug.\nI spin the top on the lid."
+          },
+          {
+            "number": 6,
+            "from": "I spin the top fast. Dad and I clap.",
+            "to": "Look at it spin!\nDad and I clap."
+          }
+        ]
+      },
+      {
+        "id": "next-steps-25",
+        "originalFingerprint": "fnv1a64:0d7d7146e37bbf15",
+        "textFingerprint": "fnv1a64:47c164d6c6a44a86",
+        "reviewedSourceSha256": "63b8101f4dcda6f5c70e63e2e34a2ac3a8ffd1e9fad60337e6a0656e5aa61f7f",
+        "pages": [
+          {
+            "number": 1,
+            "from": "Dad and I have a quiz.\n\"What am I?\"\nI flap a rag at Dad.",
+            "to": "Dad and I have a quiz.\nI see Dad with his cup.\n\"What am I?\" I flap a rag."
+          },
+          {
+            "number": 7,
+            "from": "I look at Sam.\nSam is on the mat with a cup\nand felt on his chin.",
+            "to": "I look at Sam. Is that the cup?\nI see felt on his chin."
+          }
+        ]
+      },
+      {
+        "id": "next-steps-26",
+        "originalFingerprint": "fnv1a64:0b84368fc78260e9",
+        "textFingerprint": "fnv1a64:14223b7c6d85bf17",
+        "reviewedSourceSha256": "73cab36639e99ef2a0d3bd96ee5ebca5a8a440cf3b67b090ec20e88b236cac68",
+        "pages": [
+          {
+            "number": 2,
+            "from": "Dot and I go to the gap.",
+            "to": "Dot and I honk for fun.\nDot and I go to the gap."
+          },
+          {
+            "number": 5,
+            "from": "\"Go on, Dot.\" I go to the hut.",
+            "to": "I stop at the hut.\n“Go on, Dot!”"
+          },
+          {
+            "number": 8,
+            "from": "Dot and I go.\nDot and I honk.",
+            "to": "Dot and I go.\nDot and I honk for fun!"
+          }
+        ]
+      },
+      {
+        "id": "bright-ideas-03",
+        "originalFingerprint": "fnv1a64:e6dd5e918b608896",
+        "textFingerprint": "fnv1a64:4cf583bf5664ebf3",
+        "reviewedSourceSha256": "f21db69052c54f1092d110c698cde692df021d95070c112ae0677fcd9e01c5be",
+        "pages": [
+          {
+            "number": 5,
+            "from": "Its hard back covers its soft legs.",
+            "to": "It forms a ball.\nIts hard back covers its soft legs."
+          },
+          {
+            "number": 6,
+            "from": "We wait.\nThe pill bug starts to open.",
+            "to": "We wait. The pill bug starts to uncurl."
+          },
+          {
+            "number": 8,
+            "from": "The little ball can walk again.",
+            "to": "The pill bug walks under the leaf."
+          }
+        ]
+      },
+      {
+        "id": "bright-ideas-07",
+        "originalFingerprint": "fnv1a64:eb3a2980ac31c7fd",
+        "textFingerprint": "fnv1a64:d9050f8ebc990cc2",
+        "reviewedSourceSha256": "7f66b2d68b45abdaf6850e30c6407de1c40883a194e0460e3375da961fb68c78",
+        "pages": [
+          {
+            "number": 4,
+            "from": "The ball hits the border.\nThree pieces scatter.",
+            "to": "The ball hits the pattern. Three pieces scatter."
+          },
+          {
+            "number": 7,
+            "from": "Dot points to the part still in place.",
+            "to": "Dot points to a pebble beside a leaf."
+          },
+          {
+            "number": 9,
+            "from": "The border matches all the way around.",
+            "to": "Now a leaf comes after each pebble again."
+          }
+        ]
+      },
+      {
+        "id": "bright-ideas-09",
+        "originalFingerprint": "fnv1a64:7239572bcc8a6ae5",
+        "textFingerprint": "fnv1a64:f91c48c36c579eb8",
+        "reviewedSourceSha256": "a5406a74a499f16de91798eea2a73d3a472a6655932efbfc38a1452dfda9f172",
+        "pages": [
+          {
+            "number": 9,
+            "from": "Without emptying the gauge, the showers would mix.\nWe could not read the second shower by itself.",
+            "to": "What if Dot left the first five millimeters in the gauge?\nThe next reading would include both showers."
+          }
+        ]
+      },
+      {
+        "id": "bright-ideas-10",
+        "originalFingerprint": "fnv1a64:1efc4b3863027c47",
+        "textFingerprint": "fnv1a64:2ea19945c50a5b26",
+        "reviewedSourceSha256": "b35260f7c9c963cb4f9f46d2c45f2a74e0ecf7652c7c93741e6efee321e7fa0e",
+        "pages": [
+          {
+            "number": 10,
+            "from": "A beak, two feet, and many grass strips make this hanging shelter.\nThe weave holds the shape.",
+            "to": "The bird used its beak and feet to weave the grass.\nNow the grass holds together in a nest."
+          }
+        ]
+      },
+      {
+        "id": "bright-ideas-11",
+        "originalFingerprint": "fnv1a64:d5c3f9d8b26a9a26",
+        "textFingerprint": "fnv1a64:db3a30913ffd4157",
+        "reviewedSourceSha256": "b10e2815bacab43f0194e47b7343936a6ac69b718ffccdcbe50b789ec2b45fdb",
+        "pages": [
+          {
+            "number": 2,
+            "from": "Dot rolls and follows the path.\nAt the fork, an arrow sends her counter around a bend.",
+            "to": "Dot rolls the die. Where the path splits in two, she follows the arrow around a bend."
+          },
+          {
+            "number": 9,
+            "from": "They put both counters back at the start.\nThis time, the same rules can lead either player to the picnic.",
+            "to": "They put both counters back at the start. Now the arrow points toward the picnic."
+          }
+        ]
+      },
+      {
+        "id": "bright-ideas-12",
+        "originalFingerprint": "fnv1a64:d71fd163066bfc29",
+        "textFingerprint": "fnv1a64:d5e956261ea38afd",
+        "reviewedSourceSha256": "f01fec0020573d59f143ef00baca7986d616a6271f9bc7981dba099fd0e6e901",
+        "pages": [
+          {
+            "number": 1,
+            "from": "This smooth bottle began as sand and broken glass.\nHow did those pieces become one clear container?",
+            "to": "This bottle began as sand and pieces of old glass.\nHow did they turn into a bottle?"
+          },
+          {
+            "number": 3,
+            "from": "Clean recycled glass can join the mix.\nThese small glass pieces are called cullet.",
+            "to": "Workers add small pieces of clean glass from old bottles and jars."
+          },
+          {
+            "number": 4,
+            "from": "The ingredients are measured and mixed.\nThe batch goes into a very hot furnace.",
+            "to": "Workers mix everything together.\nThey put the mixture into a very hot oven called a furnace."
+          },
+          {
+            "number": 5,
+            "from": "Heat changes the batch into molten glass.\nMolten means melted and able to flow.",
+            "to": "The heat melts the mixture into glass.\nThe melted glass is hot enough to flow."
+          },
+          {
+            "number": 6,
+            "from": "A machine cuts the molten glass into portions.\nEach glowing portion is called a gob.",
+            "to": "A machine cuts off a piece of hot glass.\nOne piece makes one bottle."
+          },
+          {
+            "number": 7,
+            "from": "The gob enters a mold.\nThe mold gives the bottle its shape.",
+            "to": "The hot glass drops into a mold.\nThe mold gives the bottle its shape."
+          },
+          {
+            "number": 10,
+            "from": "The bottles cool slowly in the oven. This helps keep the glass from cracking. This step is called annealing.",
+            "to": "The glass cools slowly. This helps keep it from cracking."
+          }
+        ]
+      },
+      {
+        "id": "bright-ideas-13",
+        "originalFingerprint": "fnv1a64:6f842b51d6288b7b",
+        "textFingerprint": "fnv1a64:9da8a894026d5a2c",
+        "reviewedSourceSha256": "39278281ca21cc384a7d8d844344175f1ef763402968ef85e7da4b63b64dfe33",
+        "pages": [
+          {
+            "number": 8,
+            "from": "Color is only part of the disguise.\nThe skin can also look smoother or bumpier.",
+            "to": "Look at the skin up close.\nIt can be smooth or full of bumps."
+          },
+          {
+            "number": 12,
+            "from": "The rocks did not grow an eye.\nA living octopus changed the way its body looked.",
+            "to": "The eye belongs to the octopus.\nIts skin matches the colors and bumps of the rocks."
+          }
+        ]
+      },
+      {
+        "id": "bright-ideas-14",
+        "originalFingerprint": "fnv1a64:40fdb45523d3e8df",
+        "textFingerprint": "fnv1a64:8dfb71ec5955655b",
+        "reviewedSourceSha256": "4e10a61c1429d49514d31a7b794480733a3b127b52ea17ca0737d2e46be5d8ee",
+        "pages": [
+          {
+            "number": 4,
+            "from": "Pup noses the empty bowl.\nDot sees the pitcher and remembers Dad’s request. “One second,” she tells Sam.",
+            "to": "Pup nudges the empty bowl with his nose.\nDot remembers the water. “One second,” she tells Sam."
+          },
+          {
+            "number": 10,
+            "from": "“Now I can watch the whole game,” Dot says.\nSam stands up all six pins and returns the sand to one end.",
+            "to": "“Now I can watch the whole game,” Dot says.\nSam sets up all six pins and turns the timer over."
+          }
+        ]
+      },
+      {
+        "id": "bright-ideas-15",
+        "originalFingerprint": "fnv1a64:f2b8f7f8f9e09f7c",
+        "textFingerprint": "fnv1a64:84639e330418f9c5",
+        "reviewedSourceSha256": "93db1c62835ba606e0000ea2cbbf412a7280b6ad567e50a8ee274e3cfd00cd01",
+        "pages": [
+          {
+            "number": 2,
+            "from": "This is one way a footprint can become a fossil.\nMost fresh prints do not last so long.",
+            "to": "Water washes away one print.\nThe other lasts long enough to become a fossil."
+          },
+          {
+            "number": 3,
+            "from": "Ground that is too hard may take no clear print. Very soft mud may fall back into the mark.",
+            "to": "A foot leaves little or no mark on hard ground. In very soft mud, the print can fill in again."
+          },
+          {
+            "number": 5,
+            "from": "More sediment builds above it.\nThe old mark is protected from footsteps and running water at the surface.",
+            "to": "More sand or mud settles on top.\nThese layers of sediment protect the print from footsteps and running water."
+          },
+          {
+            "number": 8,
+            "from": "Much later, wind and water wear away rock above the track.\nPart of the old surface becomes bare.",
+            "to": "Much later, wind and water wear away the rock above the print. Now we can see the footprint again."
+          },
+          {
+            "number": 9,
+            "from": "A scientist finds the mark and records its shape.\nPhotos and measurements help save the evidence.",
+            "to": "A scientist puts a ruler beside the print and takes a photo. The ruler shows how big the print is."
+          },
+          {
+            "number": 10,
+            "from": "Nearby prints form a trackway.\nTheir spacing can give clues about how the animal moved.",
+            "to": "More prints form a row beside the water. This row of footprints is called a trackway."
+          },
+          {
+            "number": 11,
+            "from": "A print does not tell us everything.\nIts shape alone may not identify the exact dinosaur species.",
+            "to": "Which dinosaur made the prints? More than one kind of dinosaur could leave a print like this."
+          },
+          {
+            "number": 12,
+            "from": "The track cannot show the animal’s color.\nThat fact needs other evidence, not a guess from the toes.",
+            "to": "The print shows the shape of the foot.\nScientists need other clues to learn what color the dinosaur was."
+          },
+          {
+            "number": 13,
+            "from": "We can still say that an animal pressed its foot here.\nThe rock keeps evidence of that moment.",
+            "to": "How many toes can you see in the print? Look for three long marks, one for each toe."
+          }
+        ]
+      },
+      {
+        "id": "bright-ideas-16",
+        "originalFingerprint": "fnv1a64:e6197ad873470d1c",
+        "textFingerprint": "fnv1a64:636a6cd80d9ae337",
+        "reviewedSourceSha256": "a7a0033c6da2ab4e99b5d399438b98fcea1dc27ecbfe3955dc6d6bfb4d2d5803",
+        "pages": [
+          {
+            "number": 6,
+            "from": "The operator opens small passages from the upper side.\nThese are water openings, not the wide gates for boats.",
+            "to": "The operator opens small passages. Water can flow into the chamber from the higher canal. Both gates stay closed."
+          },
+          {
+            "number": 12,
+            "from": "Going down uses the opposite change.\nA boat in a closed chamber descends as water drains to the lower side.",
+            "to": "A blue boat enters from the upper canal. The gates close.\nIt floats down as water drains into the lower canal."
+          },
+          {
+            "number": 13,
+            "from": "In either direction, the water must match the next canal section before the exit gates open.",
+            "to": "When can the blue boat leave?\nThe lower gates can open once the water inside is level with the lower canal."
+          },
+          {
+            "number": 14,
+            "from": "The red boat has climbed without leaving the water.\nThe lock changed the water’s height around it.",
+            "to": "The water rose and lifted the red boat. Then the water went down and lowered the blue boat."
+          }
+        ]
+      },
+      {
+        "id": "bright-ideas-17",
+        "originalFingerprint": "fnv1a64:1f295981d88f8c95",
+        "textFingerprint": "fnv1a64:4349cf097bf7faca",
+        "reviewedSourceSha256": "1f5f3dd1eff6f4edc85a792d573b31c772d6ff86fb43d110d9ce22f069e9fd43",
+        "title": [
+          "Whose Sponge Wins?",
+          "Which Sponge Holds More Water?"
+        ],
+        "pages": [
+          {
+            "number": 3,
+            "from": "Sam squeezes his sponge into a cup. More water comes out.\n“Blue wins!” He holds his cup above Dot’s.",
+            "to": "Each child squeezes a sponge into a cup.\nSam’s cup holds more water. “Blue wins!” he says."
+          },
+          {
+            "number": 4,
+            "from": "Dot puts the sponges side by side.\n“Yours had more sponge and more water. What did we really compare?”",
+            "to": "Dot puts the sponges side by side. “Your sponge was bigger, and you gave it more water. Was that fair?”"
+          },
+          {
+            "number": 6,
+            "from": "Dad prepares two fresh pieces of the same size.\nOne is blue and one is yellow; both start dry.",
+            "to": "Dad cuts two fresh pieces of the same size.\nOne is blue and one is yellow. Both start dry."
+          },
+          {
+            "number": 7,
+            "from": "Dot measures the same amount of water into two matching dishes.\nSam checks that neither sample has been dipped yet.",
+            "to": "Dot measures the same amount of water into two matching dishes. Sam checks that both new pieces of sponge are dry."
+          },
+          {
+            "number": 8,
+            "from": "They dip both samples for the same time.\nThen each sample drains above its dish for the same short wait.",
+            "to": "They dip the pieces for the same amount of time. They let them drip for the same amount of time too."
+          },
+          {
+            "number": 14,
+            "from": "“Yellow wins this puddle,” he says.\nDot wipes the other end with blue. “This one can help too.”",
+            "to": "“Yellow for this spill!” says Sam. Dot uses the blue sponge at the other end. “This one can help too.”"
+          }
+        ]
+      },
+      {
+        "id": "bright-ideas-18",
+        "originalFingerprint": "fnv1a64:5b1df3863b217ceb",
+        "textFingerprint": "fnv1a64:3a53a07514d1bea8",
+        "reviewedSourceSha256": "760374f4565fe8b77632179688bfaf2292988097793121a28e4bbc4f130be246",
+        "pages": [
+          {
+            "number": 1,
+            "from": "Wren wanted a bright banner for Fern’s garden. Three covered baskets stood on the table. She liked their red, blue, and yellow ribbons more than the plain string.",
+            "to": "Wren wanted a bright banner for Fern’s garden. Three baskets stood on the table. She liked their red, blue, and yellow ribbons more than the plain string."
+          },
+          {
+            "number": 6,
+            "from": "“I can put them back,” Wren said. She tied yellow on the left basket and red in the middle. Fern kept her planting basket on the ground.",
+            "to": "“I can put them back,” Wren said. She tied yellow on the left basket and red in the middle. Fern waited before taking any seeds."
+          },
+          {
+            "number": 11,
+            "from": "Fern took the correctly marked basket to the pond bed. Wren carried the other two behind her. This time she waited for Fern to show where each belonged.",
+            "to": "Fern took the basket of seeds for the garden beside the pond. Wren carried the other two and waited for Fern to show where each belonged."
+          },
+          {
+            "number": 12,
+            "from": "Back at the table, Wren looked inside the tray she had missed. Plain cloth strips lay inside. She rubbed one between her fingers, then tied it to the empty banner cord.",
+            "to": "Wren went back to the tray Fern had shown her. She rubbed a plain cloth strip between her fingers and tied it to the empty banner cord."
+          }
+        ]
+      },
+      {
+        "id": "bright-ideas-19",
+        "originalFingerprint": "fnv1a64:9a12d22bd00c2c93",
+        "textFingerprint": "fnv1a64:72e0efacbc710d13",
+        "reviewedSourceSha256": "ea8198cb7283f489b03aaa90c5ed9ae3306b9290e454683de17cd40b1a19926f",
+        "title": [
+          "Stone’s Flower in Pieces",
+          "A Flower Made of Stones"
+        ],
+        "pages": [
+          {
+            "number": 1,
+            "from": "A bare patch waited inside the garden gate. Stone wanted to put a flower there that would stay bright after the blossoms fell. Pip brought him a little lump of clay.",
+            "to": "Stone wanted to make a flower for the garden. He wanted one that would last all winter. Pip brought him a little lump of clay."
+          },
+          {
+            "number": 8,
+            "from": "Luna watched Stone replace the slipped petal. “Does the flower have to travel all at once?” she asked. Stone rested one broad finger beside the golden middle.",
+            "to": "Stone put the loose petal back. “Let’s leave the board here,” said Luna. “Carry the pieces through the gate and put them back together inside.”"
+          },
+          {
+            "number": 10,
+            "from": "Pip carried one small petal, and Stone carried the others in two trips. They set the stones beside the patch. The narrow gate stayed clear between every trip.",
+            "to": "Three petals lay beside the golden center. Pip carried one more through the gate. Stone carried the last two petals."
+          },
+          {
+            "number": 11,
+            "from": "Stone knelt outside the patch and placed the petals around the center. From his low view, two looked closer together than the rest. He paused before pressing them down.",
+            "to": "Stone put all six pale stones around the golden one. Two were almost touching. “Are the others too far apart?” he asked."
+          },
+          {
+            "number": 14,
+            "from": "Stone held his broad hands beside the finished flower. Nothing needed pinching, and nothing needed carrying. Pip set the squashed clay flower near it. “A little one for company.”",
+            "to": "Stone looked at the flower he had made with his big hands. Pip set the little clay flower beside it. “Now we have two!”"
+          }
+        ]
+      },
+      {
+        "id": "bright-ideas-20",
+        "originalFingerprint": "fnv1a64:a1a30570eeddc23b",
+        "textFingerprint": "fnv1a64:f41ba8574ef1019e",
+        "reviewedSourceSha256": "e0b4ae03526d97851d2c57ff7437e0ea6beaf8b62ec45169208cc12e99b5e008",
+        "pages": [
+          {
+            "number": 1,
+            "from": "Sam parks a toy bus on a model street. Dot turns a tiny tap, but the model sink stays dry. “Where would real water come from?” she asks. Dad lifts a road panel. Beneath it lie several routes, each going somewhere different.",
+            "to": "Sam drives a toy bus along a model street. Dot turns the tap in a little house. “Where would the water come from in a real house?” she asks. Dad lifts a piece of the road. Under it are pipes and a cable."
+          },
+          {
+            "number": 2,
+            "from": "“This is one example street,” Dad says. “Real streets do not all have the same pipes.” Blue model pipes lead toward the houses. Brown pipes lead away. A gray drain and an orange cable follow other routes. The colors help us track this model; real pipes may look different.",
+            "to": "“Let’s follow the blue pipe,” says Dad. “It brings clean water to the houses. We used different colors so you can see where each pipe goes. Real pipes can be different colors.”"
+          },
+          {
+            "number": 3,
+            "from": "Dot follows a blue pipe back to a small water tower. “In some towns, pumps lift water into a high tank,” Dad explains. “Gravity helps it flow from there through pipes.” Dot traces the route from the tower toward the houses. Water flows down from the tank.",
+            "to": "Dot follows the blue pipe back to a water tower. “How does the water get up there?” she asks. “A pump pushes it up into the tank,” says Dad. “Then it flows down through the pipes.”"
+          },
+          {
+            "number": 4,
+            "from": "The supply pipes branch beneath the street and enter the buildings. Water for drinking has to meet safety standards before people use it. In this example, it comes from a water-treatment plant. “So the tap is near the end of a long route,” Dot says, following the last branch.",
+            "to": "The blue pipe splits into smaller pipes. Dot follows one into the house. “There’s the tap!” she says. “Where was the water before it went into the tower?” Dad points to the place where the town cleans the water."
+          },
+          {
+            "number": 5,
+            "from": "Sam points to the sink’s drain. “Does used water go back that way?” Dad shows him a different pipe. Water from sinks and toilets can enter a sewer. In this street model, the brown sewer carries that used water toward a wastewater-treatment plant, not back to the drinking-water tower.",
+            "to": "“What happens to the water when it goes down the sink?” asks Sam. Dad shows him a brown pipe. “That’s a sewer. It takes used water from sinks and toilets to a different place to be cleaned.”"
+          },
+          {
+            "number": 6,
+            "from": "At the wastewater plant, screens catch large bits of waste. Other steps let solids settle, and tiny living things help break down waste. Treatment also reduces harmful germs. Sam moves his finger from tank to tank. “Used water has a longer journey than I thought.”",
+            "to": "Sam follows the sewer to a row of tanks. First, a screen catches big pieces of waste. In a tank, heavy bits sink to the bottom. Tiny living things help break down some of the waste. Workers also remove harmful germs."
+          },
+          {
+            "number": 7,
+            "from": "Dot finds a grate beside the model curb. “Rain goes here,” she says. In this example, a separate storm pipe carries runoff toward a waterway. Some places combine rainwater and sewage in one system instead. “Another journey,” Dot says, moving her finger from the curb to the little river.",
+            "to": "Dot sees a drain at the side of the road. “What about rain?” she asks. In this model, rain runs into the drain and down a gray pipe to the river. In some towns, rain goes into the sewer too."
+          },
+          {
+            "number": 8,
+            "from": "The orange route has no water in it. It represents an electrical cable. Cables can carry electricity beneath streets to buildings and lights. Elsewhere, wires may run above the ground on poles. “The streetlamp needs a connection too,” Sam says, tracing the cable to its base.",
+            "to": "“Where does the orange pipe go?” asks Sam. “Look closely,” says Dad. “That’s a cable.” Sam follows it to a streetlight. The cable carries electricity to the light."
+          },
+          {
+            "number": 9,
+            "from": "Sam notices a model worker beside a loose road panel. “How do workers find the right pipe?” he asks. “They use maps and special tools,” Dad says. The workers find pipes under the road. They check for leaks and fix broken pipes.",
+            "to": "Sam spots a worker by the road. “How do workers find a broken pipe if they can’t see it?” he asks. “They use maps and special tools to find the pipe,” says Dad. “Then they can dig down and fix it.”"
+          },
+          {
+            "number": 10,
+            "from": "“One big tunnel for everything?” Sam asks. Dot follows the separate model routes. Drinking water comes in, used water goes away, and the cable carries electricity. The cable is separate from the pipes. Dot puts her finger between the blue and brown pipes. There is a gap all along.",
+            "to": "“Which pipe goes to the river?” asks Sam. Dot looks for the drain by the road. She follows the gray pipe all the way to the river. “This one carries rainwater!”"
+          },
+          {
+            "number": 11,
+            "from": "Before replacing the road, Dot traces each route once more. Sam checks the houses, lamp, and curb drain above them. They match each visible object to its hidden connection. Then they lower the panels without moving any pipes. The street looks ordinary again, but now they can explain what it covers.",
+            "to": "Before they put the road back, Sam finds the blue pipe that brings clean water to the house. Dot points to the brown pipe that takes used water away. Together they lower the road over the pipes."
+          },
+          {
+            "number": 12,
+            "from": "Sam drives the bus past the little houses. “Water coming in. Used water going out. Power for the light.” Dot taps the road gently. “All underneath this quiet street.” “Beep, beep!” Sam says. Dot laughs. The model street is quiet underneath, but the bus is not.",
+            "to": "Sam drives the bus past the houses. “You can’t see any of those pipes now,” says Dot. “They’re all under this quiet street.” “Beep, beep!” says Sam. Dot laughs. “It was quiet until that bus came along!”"
+          }
+        ]
+      }
+    ]
+  },
+  "discussionSha256": "d0db9ed35e98386631fa33b4e2bd4ac5049fa53f6855c3e641362e82a5ae3147",
+  "practiceAuditSha256": "1d856a9b7ae5380f53a826679a2d07c43e7351d0f3cf6b231ac5d29f5aeffa73",
+  "teacherCueRefinements": 106,
+  "adaptedDiscussions": 101,
+  "pageWordCount": 140155,
+  "revisedTitleAudioIds": [
+    "bright-ideas-17",
+    "bright-ideas-19",
+    "dino-pals-24-clumsys-steady-bowls",
+    "dino-pals-26-sunnys-two-part-picnic",
+    "first-facts-a-06-baby-animals",
+    "first-facts-a-14-hot-and-cold",
+    "first-facts-a-17-hello-sun",
+    "first-facts-a-19-day-and-night",
+    "first-facts-a-22-staying-healthy",
+    "first-facts-a-23-my-body",
+    "gr-a-28",
+    "gr-a-29",
+    "gr-b-34",
+    "gr-c-37",
+    "gr-c-38",
+    "gr-c-39",
+    "gr-d-45",
+    "gr-e-50",
+    "james-and-anna-01-space",
+    "level-c-nonfiction-03-penguins",
+    "level-c-nonfiction-04-the-moon",
+    "look-008",
+    "look-011",
+    "look-012",
+    "look-019",
+    "look-023",
+    "look-036",
+    "look-039",
+    "look-046",
+    "look-048",
+    "look-051",
+    "look-053",
+    "look-055",
+    "look-056",
+    "look-065",
+    "look-066",
+    "look-067",
+    "look-071",
+    "look-075",
+    "look-076",
+    "look-077",
+    "look-081",
+    "look-083",
+    "look-086",
+    "look-087",
+    "look-089",
+    "look-094",
+    "look-096",
+    "look-099",
+    "look-101",
+    "look-103",
+    "look-105",
+    "look-109",
+    "look-114",
+    "look-115",
+    "look-117",
+    "look-119",
+    "look-120",
+    "look-121",
+    "look-123",
+    "look-124",
+    "look-125",
+    "look-128",
+    "look-129",
+    "look-136",
+    "look-140",
+    "look-141",
+    "look-142",
+    "look-143",
+    "look-144",
+    "look-150",
+    "look-152",
+    "look-153",
+    "look-155",
+    "look-157",
+    "look-159",
+    "look-161",
+    "look-166",
+    "look-167",
+    "look-170",
+    "look-171",
+    "look-173",
+    "look-175",
+    "look-176",
+    "look-178",
+    "look-181",
+    "look-186",
+    "look-187",
+    "look-188",
+    "look-192",
+    "look-193",
+    "look-202",
+    "look-207",
+    "look-209",
+    "look-211",
+    "look-212",
+    "look-213",
+    "look-215",
+    "look-222",
+    "look-223",
+    "look-225",
+    "look-226",
+    "look-228",
+    "look-229",
+    "look-230",
+    "look-231",
+    "look-232",
+    "look-233",
+    "look-234",
+    "look-236",
+    "look-237",
+    "look-238",
+    "look-240",
+    "look-244",
+    "look-245",
+    "look-246",
+    "look-249",
+    "look-252",
+    "look-254",
+    "look-255",
+    "look-259",
+    "look-262",
+    "look-265",
+    "look-269",
+    "look-272",
+    "look-274",
+    "look-275",
+    "look-276",
+    "look-277",
+    "look-278",
+    "look-280",
+    "look-283",
+    "meadow-pals-26-muddys-cool-wall",
+    "meadow-pals-28-woollys-wool-cloud",
+    "meadow-pals-29-shys-pond-rings",
+    "meadow-pals-31-bouncys-hay-lift",
+    "moonwood-tales-c-02",
+    "moonwood-tales-c-10",
+    "moonwood-tales-c-11",
+    "moonwood-tales-c-15",
+    "moonwood-tales-c-26",
+    "moonwood-tales-c-27",
+    "moonwood-tales-c-29",
+    "moonwood-tales-c-30",
+    "moonwood-tales-c-34",
+    "moonwood-tales-c-35",
+    "story-006",
+    "story-008",
+    "story-009",
+    "story-024",
+    "story-038",
+    "story-041",
+    "story-043",
+    "story-044",
+    "story-047",
+    "story-048",
+    "story-053",
+    "story-057",
+    "story-061",
+    "story-063",
+    "story-065",
+    "story-066",
+    "story-071",
+    "story-073",
+    "story-076",
+    "story-079",
+    "story-087",
+    "story-088",
+    "story-089",
+    "story-091",
+    "story-095",
+    "story-097",
+    "story-101",
+    "story-105",
+    "story-107",
+    "story-109",
+    "story-111",
+    "story-113",
+    "story-114",
+    "story-115",
+    "story-117",
+    "story-118",
+    "story-119",
+    "story-120",
+    "story-121",
+    "story-123",
+    "story-125",
+    "story-127",
+    "story-128",
+    "story-129",
+    "story-131",
+    "story-133",
+    "story-134",
+    "story-136",
+    "story-137",
+    "story-139",
+    "story-140",
+    "story-144",
+    "story-145",
+    "story-146",
+    "story-147",
+    "story-148",
+    "story-149",
+    "story-151",
+    "story-152",
+    "story-153",
+    "story-154",
+    "story-155",
+    "story-158",
+    "story-159",
+    "story-160",
+    "story-161",
+    "story-162",
+    "story-163",
+    "story-164",
+    "story-166",
+    "story-167",
+    "story-168",
+    "story-170",
+    "story-171",
+    "story-172",
+    "story-175",
+    "story-176",
+    "story-178",
+    "story-179",
+    "story-180",
+    "story-181",
+    "story-182",
+    "story-183",
+    "story-184",
+    "story-185",
+    "story-186",
+    "story-189",
+    "story-190",
+    "story-191",
+    "story-192",
+    "story-193",
+    "story-194",
+    "story-195",
+    "story-197",
+    "story-198",
+    "story-199",
+    "story-200",
+    "story-201",
+    "story-202",
+    "story-204",
+    "story-205",
+    "story-206",
+    "story-207",
+    "story-208",
+    "story-209",
+    "story-211",
+    "story-215",
+    "story-216",
+    "story-218",
+    "story-219",
+    "story-220",
+    "story-221",
+    "story-222",
+    "story-223",
+    "story-225",
+    "story-226",
+    "story-228",
+    "story-229",
+    "story-231",
+    "story-232",
+    "story-233",
+    "story-235",
+    "story-236",
+    "story-237",
+    "story-240",
+    "story-241",
+    "story-242",
+    "story-243",
+    "story-245",
+    "story-246",
+    "story-247",
+    "story-248",
+    "story-250",
+    "story-251",
+    "story-253",
+    "story-254",
+    "story-255",
+    "story-256",
+    "story-257",
+    "story-258",
+    "story-261",
+    "story-263",
+    "story-264",
+    "story-266",
+    "story-268",
+    "story-269",
+    "story-270",
+    "world-discovery-b-13",
+    "world-discovery-b-15",
+    "world-discovery-b-21",
+    "world-discovery-b-30",
+    "world-discovery-c-03",
+    "world-discovery-c-06",
+    "world-discovery-c-19",
+    "world-discovery-c-26",
+    "world-discovery-d-10",
+    "world-discovery-d-14",
+    "world-discovery-d-17",
+    "world-discovery-d-18",
+    "world-discovery-d-24",
+    "world-discovery-d-25",
+    "world-discovery-d-30",
+    "world-discovery-e-01",
+    "world-discovery-e-06",
+    "world-discovery-e-08",
+    "world-discovery-e-17",
+    "world-discovery-e-19",
+    "world-discovery-e-26"
+  ]
+}

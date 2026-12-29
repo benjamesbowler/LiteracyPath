@@ -4,6 +4,7 @@ import {
   isLedaProductionAudioPath,
   normalizeLedaAudioText
 } from "../../data/ledaProductionAudio.js";
+import { reviewedReadingTake, reviewedReadingWord } from "../../data/guidedReadingRecordingUpdates.js";
 import { GUIDED_READING_LEDA_GAPS } from "../../data/generated/guidedReadingLedaGaps.generated.js";
 import { GUIDED_READING_NARRATION_PROVENANCE } from "../../data/generated/guidedReadingNarrationProvenance.generated.js";
 import { getMeadowPalsSciencePageNarration, getMeadowPalsScienceTitleNarration, getMeadowPalsScienceWordAudioPath } from "../../data/meadowPalsScienceNarration.js";
@@ -47,6 +48,9 @@ export function getGuidedReadingPageAudioPath(page = {}) {
   if (page.narrationProfile === "meadow-science-character-dialogue") {
     return getMeadowPalsSciencePageNarration(page)?.audioPath || "";
   }
+  const reviewed = reviewedReadingTake(page);
+  if (reviewed === null) return "";
+  if (reviewed?.audio) return reviewed.audio;
   const pageText = readablePageText(page);
   const normalizedPageText = normalizeLedaAudioText(pageText);
   const currentLedaAudio = GUIDED_READING_NARRATION_PROVENANCE.exactPageAudioByText?.[pageText]
@@ -85,6 +89,8 @@ export function getGuidedReadingWordProductionAudioPath(word = {}, context = {})
   const rawText = String(word?.text || word || "");
   const readableText = readableWordText(rawText);
   if (context.page?.narrationProfile === "reading-room") return getReadingRoomWordAudioPath(readableText, context);
+  const reviewed = reviewedReadingWord(readableText, context);
+  if (reviewed !== undefined) return reviewed;
   const contextual = getContextualGuidedReadingWordAudioPath(readableText, context);
   if (contextual !== undefined) return contextual;
   return GUIDED_READING_LEDA_GAPS.isolated_word?.[normalizeLedaAudioText(rawText)]

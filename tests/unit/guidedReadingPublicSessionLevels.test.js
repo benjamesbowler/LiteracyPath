@@ -124,6 +124,9 @@ test("current books can be told apart by topic wherever teachers assign reading"
   const choice = await sourceLabels("student-sessions/StudentSessionSetup.jsx");
   const option = choice.elements.find(node => node.openingElement.name.name === "option" && hasPageCount(node));
   const moon = books.find(book => book.id === "level-c-nonfiction-04-the-moon");
-  assert.match(choice.text(option, moon), /The Moon · Rocks and craters/);
-  assert.equal(moon.title, "The Moon");
+  assert.equal(moon.title, "How Do We Study the Moon?");
+  assert.ok(choice.text(option, moon).startsWith(moon.title + " ("));
+  const legacy = { ...moon, title: "The Moon" };
+  assert.match(choice.text(option, legacy), /The Moon · Rocks and craters/);
+  assert.equal(legacy.title, "The Moon");
 });

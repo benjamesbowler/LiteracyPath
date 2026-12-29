@@ -2,26 +2,26 @@
 // placement, with no independent A/B/C decoding claim.
 import { MISSING_SANDWICH_BOOK_ID } from "./meadowPalsScienceIdentity.js";
 export { MISSING_SANDWICH_BOOK_ID } from "./meadowPalsScienceIdentity.js";
-export const MISSING_SANDWICH_MANUSCRIPT_SHA256 = "b97697df8934aad99323939f7569cff512edad205b2daabfefc91bce9ca7d858";
+export const MISSING_SANDWICH_MANUSCRIPT_SHA256 = "ee6722f61b4095ed16a4920c245673cf36c1495dbec1b0810e6a9088ec983f49";
 
 const scenes = [
   {
-    "text": "Muddy stared at Splashy's picture of a child eating a cheese sandwich.\n\n\"Sandwich in. Poop out? What a waste of a sandwich!\"\n\nSplashy opened the body book wider.\n\n\"Let's follow the food through the digestive system!\"",
+    "text": "Muddy looked at a picture in Splashy’s book. A child was eating a cheese sandwich.\n\n“Does the whole sandwich turn into poop?”\n\nSplashy opened the book wider.\n\n“Let’s follow the food through the digestive system!”",
     "pageDescription": "Sunny Meadow Farm, under the oak beside the pond. Muddy and the much smaller Splashy lean over an open, teal-covered picture book on a blue picnic blanket. Its page shows a human child with a sandwich and a simple body diagram. One tiny noseprint sits below Muddy's muddy snout. Keep the meadow and the printed human picture visibly separate.",
-    "scienceNote": "The opening claim is Muddy's mistaken guess; pages 7, 8 and 12 explicitly correct it. The body in the book is human. The animals remain outside it throughout. Do not portray the diagram as Muddy's or Splashy's anatomy."
+    "scienceNote": "Muddy asks what happens to the whole sandwich. Pages 7, 8 and 12 explain how the body uses food. The body in the book is human. The animals remain outside it throughout. Do not portray the diagram as Muddy's or Splashy's anatomy."
   },
   {
-    "text": "CRUNCH. CHOMP.\n\nTeeth broke the sandwich into small pieces.\n\nSaliva, or spit, made them soft and wet. Tiny helpers called enzymes started breaking down starch in the bread.\n\n\"Spit has a JOB?\" said Muddy.",
+    "text": "CRUNCH. CHOMP.\n\nTeeth broke the sandwich into small pieces.\n\nSaliva, or spit, made the pieces soft and wet. Enzymes in the saliva began breaking down starch in the bread.\n\n“Spit helps us digest food?” said Muddy.",
     "pageDescription": "Zoom into the mouth printed in the book. Show rounded teeth, a tongue and a small, chewed mouthful moistened by saliva. A neat inset can enlarge the bread's starch breaking into smaller parts. Muddy reacts from outside the page; Splashy follows the picture. Preserve a visible paper edge to anchor the zoom.",
     "scienceNote": "Chewing breaks food into smaller pieces; salivary enzymes begin starch digestion. Enzymes are molecules, not little people with tools. No whole sandwich enters the throat. Source: S1."
   },
   {
-    "text": "GULP!\n\nThe soft mouthful entered the esophagus: a stretchy tube leading to the stomach.\n\nMuscles squeezed it along.\n\n\"A sandwich squeezer!\" said Muddy.\n\nSplashy followed the tube.\n\n\"Squeeze, squeeze... where next?\"",
+    "text": "GULP!\n\nThe child swallowed. The food went into the esophagus, a stretchy tube that leads to the stomach.\n\nMuscles in the tube squeezed the food along.\n\n“Those muscles push the food down!” said Muddy.\n\nSplashy traced the tube in the picture.\n\n“Where does the food go next?”",
     "pageDescription": "A side view within the book shows the mouth, esophagus and stomach connected. Three successive squeeze marks behind the same small mouthful explain the movement. Muddy and Splashy's gazes follow its direction. Keep the windpipe separate if it appears; show food safely in the esophagus.",
     "scienceNote": "Muscle waves move food; the trip does not depend only on falling downhill. The technical term peristalsis belongs in adult notes, not the main script. Source: S1."
   },
   {
-    "text": "The stomach churned the food with acid and more enzymes.\n\nSQUELCH.\n\nSoon it looked like thick soup.\n\n\"Mud soup!\" said Muddy.\n\n\"Food soup,\" said Splashy. \"And a special, slimy lining helps protect the stomach.\"",
+    "text": "The stomach mixed the food with acid and more enzymes.\n\nSQUELCH.\n\nSoon the mixture looked like thick soup.\n\n“It looks a bit like mud!” said Muddy.\n\n“It’s still food,” said Splashy. “See that slimy lining? It helps protect the stomach.”",
     "pageDescription": "One large cutaway of the stomach dominates the printed page. Curved movement marks show the muscular wall mixing a soft, cloudy food mixture. A thin highlighted lining gives a clear visual home to the protective slime. Muddy's pleased reaction provides the joke; no mud is actually in the body.",
     "scienceNote": "Acid and enzymes work with muscular mixing. The protective layer includes mucus. Show a soft organ, not a cauldron, washing machine or dangerous-looking acid pool. The technical name for the mixture is chyme. Sources: S1, S4."
   },
@@ -31,17 +31,17 @@ const scenes = [
     "scienceNote": "Small refers to its smaller width. Do not add an adult-length measurement to this child's body. The small intestine connects onward to the large intestine; neither is a loose pile of separate tubes. Source: S2."
   },
   {
-    "text": "The liver made bile to help digest fats. The pancreas sent more enzymes, those tiny helpers that break down food.\n\nThe small intestine mixed the food with these digestive juices.\n\n\"All that teamwork for one sandwich!\" said Muddy.",
+    "text": "The liver made bile to help digest fats. The pancreas sent more enzymes to help break down food.\n\nThe small intestine mixed the food with these digestive juices.\n\n“So many parts of the body help digest one sandwich!” said Muddy.",
     "pageDescription": "Zoom to where the stomach meets the first part of the small intestine. Show the liver above and the pancreas behind/below the stomach. Fine, clearly traced ducts carry juices into the intestine. Show the small gallbladder beneath the liver as part of the bile route. Keep the food route visually distinct from the juice routes.",
     "scienceNote": "The liver makes bile; the gallbladder stores and releases it. The pancreas supplies digestive enzymes. Food does not travel through these organs. Bile helps fat digestion; it is not an enzyme. Only liver and pancreas need prominent labels in the child-facing image. Source: S1."
   },
   {
-    "text": "The small intestine's bumpy inner wall absorbed nutrients. That means it took in useful parts from food.\n\nMany nutrients passed into the blood.\n\n\"Hang on!\" said Muddy. \"Lunch is leaving the tube!\"",
+    "text": "The bumpy wall inside the small intestine absorbed nutrients. That means it took in useful parts of the food.\n\nMany nutrients passed into the blood.\n\n“Look!” said Muddy. “I can see the nutrients leaving the tube!”",
     "pageDescription": "A clearly marked magnified inset shows fingerlike villi on the inner wall. Tiny nutrient symbols pass across the lining into small blood vessels; the remaining mixture continues inside the intestine. Use distinct arrow directions. Outside the picture, Muddy lifts his nose from the paper in a sudden \"I've spotted it!\" reaction.",
     "scienceNote": "Keep nutrients microscopic, not whole crumbs or sandwich pieces entering blood. Many nutrients enter blood directly; most absorbed fats first enter lymph vessels. The word \"many\" deliberately avoids claiming a single route for every nutrient. No literal doors, worker characters or faces on organs. Sources: S1, S2."
   },
   {
-    "text": "Blood carried nutrients around the child's body.\n\nThe body used them for energy, growing, and repairs.\n\nMuddy tapped the child's running legs.\n\n\"So lunch helps power PLAY!\"\n\nSplashy nodded.\n\n\"But there's still something in the tube...\"",
+    "text": "Blood carried nutrients around the child’s body.\n\nThe body used them for energy, growth and repair.\n\nMuddy tapped the picture of the child running.\n\n“So lunch gives us energy to play!”\n\nSplashy nodded.\n\n“But some food is still in the tube.”",
     "pageDescription": "The book now shows the same child playing, with a small body inset indicating nutrients moving beyond the intestine. Add simple secondary pictures for growing and tissue repair, clearly separated from the present moment. Muddy taps the printed running legs. Splashy looks back toward the remaining food route. Preserve the faint noseprint from page 5 on that earlier page.",
     "scienceNote": "Nutrients support energy needs, growth and repair. Avoid an instant height increase, a wound vanishing or a sandwich-shaped object inside a leg. The growth/repair pictures represent processes over time. Source: S1."
   },
@@ -68,6 +68,16 @@ const scenes = [
 ];
 
 const imageRoot = "/guided-reading/science/missing-sandwich";
+const revisedPageAudio = Object.freeze({
+  "1": "/audio/production/en-US/meadow_science/missing-sandwich/page-01-67749db52112e93b.mp3",
+  "2": "/audio/production/en-US/meadow_science/missing-sandwich/page-02-b4a98b11ad1d75e3.mp3",
+  "3": "/audio/production/en-US/meadow_science/missing-sandwich/page-03-fcc4ebd350a24411.mp3",
+  "4": "/audio/production/en-US/meadow_science/missing-sandwich/page-04-f8dcc70ead29da8f.mp3",
+  "6": "/audio/production/en-US/meadow_science/missing-sandwich/page-06-084053bec9a7a796.mp3",
+  "7": "/audio/production/en-US/meadow_science/missing-sandwich/page-07-938533e9442c9a27.mp3",
+  "8": "/audio/production/en-US/meadow_science/missing-sandwich/page-08-da2d61f1e3f4cd46.mp3",
+  "11": "/audio/production/en-US/meadow_science/missing-sandwich/page-11-0170ef9d06f47dfb.mp3"
+});
 const audioRoot = "/audio/production/en-US/meadow_science/missing-sandwich";
 const illustrationDescriptions = [
   "Muddy and Splashy open a body book on their blue picnic blanket. A child eating a sandwich appears on the left page, with a separate digestive-organ diagram on the right.",
@@ -125,7 +135,7 @@ export const MEADOW_PALS_SCIENCE_BOOKS = Object.freeze([Object.freeze({
   storyBibleReview: Object.freeze({
     kind: "nonfiction",
     topicQuestion: "Where does a sandwich go, and how does a body use it?",
-    progression: "Follow food from chewing through digestion, absorption, nutrient use and waste removal, while Muddy revises his opening guess.",
+    progression: "Follow food from chewing through digestion, absorption, nutrient use and waste removal, as Muddy finds the answer to his question.",
     synthesis: "The body takes and uses nutrients before the remaining waste leaves; the final noseprint returns the story to its opening picture.",
     canonIds: Object.freeze(["MEADOW-MUDDY", "MEADOW-SPLASHY"]),
     readingPlacement: "Shared reading / adult read-aloud; interest ages 5–7; no A/B/C independent decoding claim.",
@@ -149,7 +159,7 @@ export const MEADOW_PALS_SCIENCE_BOOKS = Object.freeze([Object.freeze({
       image: `${imageRoot}/${pageName}.webp`,
       imageAlt: illustrationDescriptions[index],
       embeddedImageText: "",
-      pageAudioPath: `${audioRoot}/${pageName}.mp3`,
+      pageAudioPath: revisedPageAudio[pageNumber] || `${audioRoot}/${pageName}.mp3`,
       pageAudioText: scene.text,
       narrationProfile: "meadow-science-character-dialogue",
       dialogueSpeakers: Object.freeze(dialogueSpeakers[index]),

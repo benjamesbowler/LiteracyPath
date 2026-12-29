@@ -103,7 +103,7 @@
       },
       {
         "pageNumber": 6,
-        "text": "The air in the bag is warmer and lighter than the air outside. That helps the balloon rise.",
+        "text": "Warm air weighs less than cool air filling the same space. That helps the balloon rise.",
         "imageBrief": "Same full yellow-blue balloon floating above a wide open field, higher than on the previous page. One adult pilot stands securely inside tan basket with hand at the burner control; burner is safely contained under the open mouth. Low ground and trees make height clear. One coherent scene without dots, panels, arrows or cutaways.",
         "imageAlt": "The yellow-and-blue balloon floats above an open field. Its pilot stands in the basket beside the burner control.",
         "pageDescription": "The yellow-and-blue balloon floats above an open field. Its pilot stands in the basket beside the burner control.",
@@ -134,7 +134,7 @@
     "discussion": {
       "oral": {
         "prompt": "How is a helicopter different from a plane?",
-        "listenFor": "Its wing-like blades spin, so it can rise straight up and hover. A plane’s fixed wings move through the air with the plane."
+        "listenFor": "A plane moves forward to lift off. A helicopter’s blades spin so it can go straight up and stay over one spot."
       },
       "visual": {
         "page": 5,
@@ -243,7 +243,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "Kit turns the marked ring until N lines up with the red end. The other letters show directions around it.",
+        "text": "Kit turns the ring until N for north lines up with the red end. The other letters show directions too.",
         "imageBrief": "Kit turns only marked ring while level needle stays directed to tree; N aligned over red tip, E toward gate.",
         "imageAlt": "Kit adjusts the compass ring so N lines up with the red needle tip toward the tree. The gate is to his right.",
         "pageDescription": "Kit adjusts the compass ring so N lines up with the red needle tip toward the tree. The gate is to his right.",
@@ -253,7 +253,7 @@
       },
       {
         "pageNumber": 6,
-        "text": "The gate lies toward E on the compass. Kit faces the gate. The red needle now points to his left.",
+        "text": "E means east. The gate is east of Kit. He faces the gate. The red needle points to his left.",
         "imageBrief": "Over-shoulder Kit faces east gate; compass red tip points left toward north tree; E ahead.",
         "imageAlt": "Kit faces the gate with the compass held flat. The tree and the red needle tip are to his left.",
         "pageDescription": "Kit faces the gate with the compass held flat. The tree and the red needle tip are to his left.",
@@ -263,7 +263,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "He turns back toward the tree. The red needle points ahead again. The gate has not moved.",
+        "text": "Kit turns to face the tree north of him. Now the red end of the needle points straight ahead.",
         "imageBrief": "Kit now faces tree north; gate to right; red needle ahead and aligned N on ring.",
         "imageAlt": "Kit faces the tree again. The compass’s red tip points ahead, and the gate is to his right.",
         "pageDescription": "Kit faces the tree again. The compass’s red tip points ahead, and the gate is to his right.",
@@ -284,12 +284,12 @@
     "discussion": {
       "oral": {
         "prompt": "What stayed pointing the same way when Kit turned?",
-        "listenFor": "The settled red needle still pointed toward local magnetic north."
+        "listenFor": "The red end of the compass needle still pointed toward magnetic north."
       },
       "visual": {
         "page": 6,
         "prompt": "Why does the red needle point left of Kit now?",
-        "lookFor": "Kit faces the east gate, so magnetic north is to his left in this example."
+        "lookFor": "Kit is facing east. North is on his left."
       }
     },
     "levelRationale": "Candidate C: relative viewpoint changes and magnetic-versus-map north require supported connections; simple field landmarks prevent an abstract compass glossary.",
@@ -390,7 +390,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "The elbow bends. The upper arm bone and forearm bones stay firm while their positions change.",
+        "text": "Watch Kit’s hand move closer to his shoulder. His arm bends at the elbow. The bones stay straight.",
         "imageBrief": "Close view of fully flexed but natural elbow; bones keep shape while angle between them becomes smaller.",
         "imageAlt": "The elbow is tightly bent. The straight arm bones meet at a smaller angle without bending along their length.",
         "pageDescription": "The elbow is tightly bent. The straight arm bones meet at a smaller angle without bending along their length.",
@@ -579,13 +579,13 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Is the white cloud itself invisible water vapor?",
-        "listenFor": "No. This visible white cloud is many tiny liquid drops made from cooled vapor."
+        "prompt": "What happens when the air above the lake cools enough?",
+        "listenFor": "Some invisible water vapor turns into tiny drops. Together the drops form a cloud we can see."
       },
       "visual": {
         "page": 4,
         "prompt": "Where are the small drops forming?",
-        "lookFor": "Around tiny specks in the air, shown in an enlarged teaching view."
+        "lookFor": "The drops form around tiny specks in the air."
       }
     },
     "levelRationale": "Candidate C: one supported state-change sequence links ordinary observations to magnified evidence. Necessary terms are explained plainly; no abstract poetic ending or full water-cycle repeat.",
@@ -733,7 +733,7 @@
       "visual": {
         "page": 7,
         "prompt": "Where is the break in this circuit?",
-        "lookFor": "At the yellow wire clip, which is lifted off the bulb connection."
+        "lookFor": "The yellow wire has come loose. Its clip is no longer touching the bulb holder."
       }
     },
     "levelRationale": "Candidate C: controlled comparisons show two different causes of the same failure and one shared rule. Three stable wire colors support the hidden flow relationship.",
@@ -755,7 +755,7 @@
   {
     "id": "world-discovery-c-26",
     "number": 26,
-    "title": "The Stripes on the Box",
+    "title": "The Barcode on a Cereal Box",
     "topic": "technology",
     "type": "nonfiction",
     "appLevel": "C",
@@ -792,7 +792,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "The worker scans a cereal box. Its name and price appear on the screen. How did the stripes help?",
+        "text": "A worker scans the stripes on a cereal box. Its name and price appear on the screen. How?",
         "imageBrief": "Checkout scene: barcode side of cereal box over scanner, worker facing screen, Kit safely beside counter. The only screen words and price are exactly 'Cereal $3'. Render them clearly; no other text.",
         "imageAlt": "A worker holds a cereal box beside a scanner while Kit watches. The checkout screen reads “Cereal $3”.",
         "pageDescription": "A worker holds a cereal box beside a scanner while Kit watches. The checkout screen reads “Cereal $3”.",
@@ -801,7 +801,7 @@
       },
       {
         "pageNumber": 2,
-        "text": "The black bars and white spaces have different widths. The pattern stands for a number for this kind of cereal.",
+        "text": "The striped pattern is called a barcode. Its black bars and white spaces show the number for this kind of cereal.",
         "imageBrief": "Integrated close-up of one consistent linear barcode pattern on the same box, bar/space widths clear.",
         "imageAlt": "The cereal box has a blue circle above a barcode made of black bars and white spaces of different widths.",
         "pageDescription": "The cereal box has a blue circle above a barcode made of black bars and white spaces of different widths.",
@@ -811,7 +811,7 @@
       },
       {
         "pageNumber": 3,
-        "text": "The scanner shines light on the code. Dark bars and white spaces send back different amounts of light.",
+        "text": "The scanner shines light on the barcode. The bars and spaces reflect different amounts of light.",
         "imageBrief": "Scanner window directed at barcode in one natural checkout action; subtle explanatory light arrows only in declared diagram.",
         "imageAlt": "Arrows show light traveling from the scanner to the barcode and reflecting back toward the scanner.",
         "pageDescription": "Arrows show light traveling from the scanner to the barcode and reflecting back toward the scanner.",
@@ -831,7 +831,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "The computer matches the number to a saved record. That record gives the cereal’s name and the store’s price.",
+        "text": "The computer looks up the number on the store’s price list. It finds the cereal’s name and price.",
         "imageBrief": "Worker points to simple product record containing blue-circle box thumbnail and one price box, without invented words. The only screen words and price are exactly 'Cereal $3'. Render them clearly; no other text.",
         "imageAlt": "The worker points to a computer record showing the cereal box and “Cereal $3”.",
         "pageDescription": "The worker points to a computer record showing the cereal box and “Cereal $3”.",
@@ -841,7 +841,7 @@
       },
       {
         "pageNumber": 6,
-        "text": "The store changes the price later. A worker changes the saved record. The stripes on the box can stay the same.",
+        "text": "Later, a worker changes the price on the list. The stripes on the box stay the same.",
         "imageBrief": "Same exact box and barcode beside updated computer record; one clear revised price symbol rather than fake text. The only screen words and price are exactly 'Cereal $4'. Render them clearly; no other text.",
         "imageAlt": "The worker uses the keyboard. The computer record now reads “Cereal $4”, while the box’s barcode remains unchanged.",
         "pageDescription": "The worker uses the keyboard. The computer record now reads “Cereal $4”, while the box’s barcode remains unchanged.",
@@ -850,7 +850,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "The worker scans another box of the same cereal. The same stripes bring up the new price.",
+        "text": "The worker scans another box of the same cereal. The barcode is the same. The screen shows the new price.",
         "imageBrief": "Second identical product box scanned; both same package designs and same barcode pattern visible in controlled composition. The only screen words and price are exactly 'Cereal $4'. Render them clearly; no other text.",
         "imageAlt": "The worker scans a second matching cereal box. Both boxes have the same barcode, and the screen reads “Cereal $4”.",
         "pageDescription": "The worker scans a second matching cereal box. Both boxes have the same barcode, and the screen reads “Cereal $4”.",
@@ -870,15 +870,15 @@
     "discussion": {
       "oral": {
         "prompt": "Does this box need new stripes every time the store changes its price?",
-        "listenFor": "The stripes tell the computer which cereal it is. The shop can change its saved price without changing the stripes."
+        "listenFor": "No. The stripes tell the computer which cereal it is. The store can change the price on its list."
       },
       "visual": {
         "page": 5,
         "prompt": "Where does the computer find the cereal’s price?",
-        "lookFor": "In the saved product record, not by reading a price printed in the stripes."
+        "lookFor": "The computer looks up the cereal’s number on the store’s price list."
       }
     },
-    "levelRationale": "Candidate C: one visible scan is connected to a hidden lookup process, with a price-change comparison testing understanding. Literal numbered labels should only be added after exact visual-reference approval.",
+    "levelRationale": "One cereal box links the pattern, its number and the store price. Repeating the scan after a price change asks readers to separate what stays the same from what can change.",
     "languagePrep": [
       {
         "word": "barcode",
@@ -948,7 +948,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "Zoe sharpens a pencil. Dark material sits inside the wood. How did that thin writing part get there?",
+        "text": "Zoe sharpens a pencil. The dark part inside the wood is called the core. How did it get there?",
         "imageBrief": "Zoe uses a safe enclosed sharpener at table; sharpened red pencil shows dark tip surrounded by pale wood.",
         "imageAlt": "Zoe turns a red pencil in an enclosed sharpener. Wood shavings collect in its clear compartment.",
         "pageDescription": "Zoe turns a red pencil in an enclosed sharpener. Wood shavings collect in its clear compartment.",
@@ -1023,12 +1023,12 @@
     "discussion": {
       "oral": {
         "prompt": "Was the dark core pushed through a finished wooden pencil?",
-        "listenFor": "No. It was placed in a groove and enclosed between wood pieces before shaping."
+        "listenFor": "No. The core went into a groove between two pieces of wood before the pencil was shaped."
       },
       "visual": {
         "page": 4,
         "prompt": "How many cores fit into these five grooves?",
-        "lookFor": "Five cores, one straight core in each groove."
+        "lookFor": "Five cores fit. Each groove holds one."
       }
     },
     "levelRationale": "Candidate C: a familiar object is unpacked through ordered manufacturing steps and reconstructed, with a consistent five-core sample and concrete material roles.",
@@ -1260,7 +1260,7 @@
       },
       {
         "pageNumber": 3,
-        "text": "Fifteen minutes pass. The long hand reaches three. The short hand has moved a little beyond three too.",
+        "text": "It is fifteen minutes past three. The long hand points to three. The short hand has moved just past three.",
         "imageBrief": "Clock at exactly 3:15; blue long hand right at 3, red short hand one-quarter way from 3 toward 4.",
         "imageAlt": "The clock reads 3:15. The blue minute hand points to 3, and the red hour hand is a little beyond 3.",
         "pageDescription": "The clock reads 3:15. The blue minute hand points to 3, and the red hour hand is a little beyond 3.",
@@ -1270,7 +1270,7 @@
       },
       {
         "pageNumber": 4,
-        "text": "After thirty minutes, the long hand reaches six. The short hand sits halfway between three and four.",
+        "text": "It is thirty minutes past three. The long hand points to six. The short hand sits halfway between three and four.",
         "imageBrief": "Clock at exactly 3:30, long hand down at6, short halfway3–4. Paper project more complete below.",
         "imageAlt": "Kit and Zoe’s paper chain is growing. The clock reads 3:30, with the blue hand at 6 and the red hand halfway between 3 and 4.",
         "pageDescription": "Kit and Zoe’s paper chain is growing. The clock reads 3:30, with the blue hand at 6 and the red hand halfway between 3 and 4.",
@@ -1280,7 +1280,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "After forty-five minutes, the long hand reaches nine. The short hand is closer to four now.",
+        "text": "It is forty-five minutes past three. The long hand points to nine. The short hand is closer to four now.",
         "imageBrief": "Clock at exactly3:45, blue long hand left at9, red short hand three-quarters3–4.",
         "imageAlt": "The clock reads 3:45. The blue minute hand points to 9, and the red hour hand is nearly at 4.",
         "pageDescription": "The clock reads 3:45. The blue minute hand points to 9, and the red hour hand is nearly at 4.",
@@ -1290,7 +1290,7 @@
       },
       {
         "pageNumber": 6,
-        "text": "The long hand reaches twelve again. It has made one full turn. Sixty minutes have passed: one hour.",
+        "text": "The long hand reaches twelve again. One full turn takes sixty minutes. That is one hour.",
         "imageBrief": "Clock at exactly4:00, blue minute12, red hour4, paper project completed below.",
         "imageAlt": "Kit and Zoe admire their completed paper chain. The clock reads 4:00, with the blue hand at 12 and the red hand at 4.",
         "pageDescription": "Kit and Zoe admire their completed paper chain. The clock reads 4:00, with the blue hand at 12 and the red hand at 4.",
@@ -1300,7 +1300,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "Look at the short hand. It points to four now. The long hand’s place matches the start, but the time does not.",
+        "text": "Look at the short hand. It pointed to three at the start. Where does it point now?",
         "imageBrief": "Declared comparison diagram places original3:00 and final4:00 clock faces side by side, equal size and identical styles.",
         "imageAlt": "Two clocks compare 3:00 and 4:00. Both blue minute hands point to 12, while the red hour hands point to 3 and 4.",
         "pageDescription": "Two clocks compare 3:00 and 4:00. Both blue minute hands point to 12, while the red hour hands point to 3 and 4.",
@@ -1310,7 +1310,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "The long hand returns to twelve after one hour. The short hand now points to four, showing the later time.",
+        "text": "The long hand points to twelve again. The short hand points to four. Now it’s four o’clock.",
         "imageBrief": "Return to real single clock at4:00 with Kit and Zoe viewing completed paper project.",
         "imageAlt": "Kit and Zoe sit beside the finished paper chain. The clock reads 4:00: its minute hand points to 12 and its hour hand to 4.",
         "pageDescription": "Kit and Zoe sit beside the finished paper chain. The clock reads 4:00: its minute hand points to 12 and its hour hand to 4.",
@@ -1327,10 +1327,10 @@
       "visual": {
         "page": 4,
         "prompt": "Where is the short hand after half an hour?",
-        "lookFor": "Halfway between three and four."
+        "lookFor": "The short hand is halfway between three and four."
       }
     },
-    "levelRationale": "Candidate C: a repeating position must be interpreted through a second changing indicator, supported by exact staged clock diagrams. It teaches one relationship rather than every clock-reading convention.",
+    "levelRationale": "Readers compare two hands at four times and connect a full turn to an hour. Each new position uses the same clock.",
     "languagePrep": [
       {
         "word": "minute",

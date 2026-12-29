@@ -10,9 +10,8 @@ import { GUIDED_READING_DISCUSSION_PROMPTS_WILLOW } from "./guidedReadingDiscuss
 import { GUIDED_READING_DISCUSSION_PROMPTS_SCIENCE } from "./guidedReadingDiscussionPrompts.science.js";
 import { GUIDED_READING_DISCUSSION_PROMPTS_SMALL_STEPS } from "./guidedReadingSmallStepsBooks.js";
 
-// The manuscript supplies the closing question and story or concept sequence.
-// Each picture question was written for its sixth scene, with teacher cues
-// where the image description alone would leave the relevant detail implicit.
+// Each manuscript supplies its discussion question. The teacher cues use
+// evidence from the complete text and the picture on the sixth page.
 const roomDiscussion = Object.fromEntries(books.map(book => {
   const move = discussion[book.id];
   const page = book.pages[5];

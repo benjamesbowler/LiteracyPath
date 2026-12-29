@@ -57,7 +57,7 @@
       },
       {
         "pageNumber": 4,
-        "text": "She adds her two puffs.",
+        "text": "She draws two puffs of hair.",
         "imageBrief": "Zoe draws black hair with exactly two round puffs on the portrait, matching her own hairstyle. Do not yet add a mouth or shirt.",
         "imageAlt": "Zoe gives her drawing two hair puffs.",
         "pageDescription": "Zoe gives her drawing two hair puffs.",
@@ -104,15 +104,15 @@
     "discussion": {
       "oral": {
         "prompt": "What did Zoe add at the end?",
-        "listenFor": "Her smile; she noticed it was missing from her portrait."
+        "listenFor": "Zoe added her smile. She saw it was missing."
       },
       "visual": {
         "page": 8,
         "prompt": "What looks the same in Zoe and her picture?",
-        "lookFor": "Brown eyes, two puffs, yellow shirt and smile."
+        "lookFor": "Zoe and the girl she drew both have brown eyes, two puffs of hair, a yellow shirt and a big smile."
       }
     },
-    "levelRationale": "One concrete five- or six-word clause on each page; repeated she/Zoe plus draws/adds; the missing-and-added smile is explicit. A visible drawing sequence supports the identity inquiry without hidden inference.",
+    "levelRationale": "Zoe draws one part of herself at a time. Her repeated actions and the changing picture make the missing smile easy to spot.",
     "languagePrep": [
       {
         "word": "mirror",
@@ -235,7 +235,7 @@
       "visual": {
         "page": 8,
         "prompt": "Which picture did each child make?",
-        "lookFor": "Zoe made the kite; Kit made the balloon."
+        "lookFor": "Zoe drew the red kite. Kit drew the red balloon."
       }
     },
     "levelRationale": "Concrete short clauses and repeated red/crayon/paper carry a visible social consequence and repair; no dialogue or subordinate clauses. Kit’s blank page makes the change explicit.",
@@ -407,7 +407,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "The bag bites Kit’s sock.",
+        "text": "Kit’s magic bag bites his sock.",
         "imageBrief": "Kit sits on the bedroom rug with one bare left foot, his left shoe beside him. A small green living bag grips the toe of one loose white sock with a blue stripe in its soft mouth.",
         "imageAlt": "A green magic bag bites Kit’s loose sock.",
         "pageDescription": "A green magic bag bites Kit’s loose sock.",
@@ -486,7 +486,7 @@
       "visual": {
         "page": 6,
         "prompt": "What is in the bag’s mouth now?",
-        "lookFor": "The bun, while the sock is on the rug."
+        "lookFor": "The bag has the bun in its mouth. The sock is on the rug."
       }
     },
     "levelRationale": "A visible one-object magical grip supports a short goal/failed attempt/changed attempt sequence. Five-word or shorter clauses, concrete actions and no dialogue keep the language at A.",
@@ -614,12 +614,12 @@
     "discussion": {
       "oral": {
         "prompt": "What could Kit see from the hilltop?",
-        "listenFor": "The whole pond below and the path that led back."
+        "listenFor": "He could see the whole pond and the path back down."
       },
       "visual": {
         "page": 6,
         "prompt": "Where is the pond compared with Kit?",
-        "lookFor": "Below him at the foot of the hill."
+        "lookFor": "The pond is below Kit, at the bottom of the hill."
       }
     },
     "levelRationale": "Short repeated path/pond/Kit sentences with literal up/down/beside relationships; a simple visible route controls the sequence. No map symbols or inferred geographic system.",
@@ -759,12 +759,12 @@
     "discussion": {
       "oral": {
         "prompt": "What hid the Moon for a little while?",
-        "listenFor": "A cloud passed in front of it; the Moon was visible again afterward."
+        "listenFor": "A cloud moved in front of the Moon."
       },
       "visual": {
         "page": 8,
         "prompt": "What shows that it is daytime?",
-        "lookFor": "Bright blue sky, sunlit grass and clear daytime shadows."
+        "lookFor": "The sky is blue. The sun shines on the grass."
       }
     },
     "levelRationale": "One short concrete sentence per page and repeated Moon/cloud words; a visible hide-and-reappear progression supports the single daytime observation without explaining orbital mechanics.",
@@ -906,7 +906,7 @@
       "visual": {
         "page": 4,
         "prompt": "Find the snail’s foot. Where is it?",
-        "lookFor": "Under its head and shell, touching the stone."
+        "lookFor": "The foot is under the snail’s head and shell. It touches the stone."
       }
     },
     "levelRationale": "Concrete six-word-or-shorter clauses use paired out/in actions and repeated snail/shell/foot. The single anatomical movement is visible; specialist taxonomy is absent.",
@@ -1044,7 +1044,7 @@
     "discussion": {
       "oral": {
         "prompt": "What does this chick grow into?",
-        "listenFor": "A hen; this book follows a female chick."
+        "listenFor": "The chick grows into a hen."
       },
       "visual": {
         "page": 6,
@@ -1177,12 +1177,12 @@
     "discussion": {
       "oral": {
         "prompt": "What two ways did the children sort the tiles?",
-        "listenFor": "First by color, then by shape."
+        "listenFor": "First they sorted the tiles by color. Then they sorted them by shape."
       },
       "visual": {
         "page": 7,
         "prompt": "What is the same in each group now?",
-        "lookFor": "Round shapes together; square shapes together; both groups have two colors."
+        "lookFor": "The round tiles are together. The square tiles are together."
       }
     },
     "levelRationale": "Repeated tiles/groups words and concrete red/blue/round/square changes; a two-step visible re-sorting gives the final line meaning. All sentences are six words or fewer without subordination.",
@@ -1309,12 +1309,12 @@
     "discussion": {
       "oral": {
         "prompt": "What did Zoe add to make the box soft?",
-        "listenFor": "A cloth; she used the old box again as a toy bed."
+        "listenFor": "Zoe put a soft cloth in the box."
       },
       "visual": {
         "page": 8,
         "prompt": "What is the bear’s bed made from?",
-        "lookFor": "The same old box and blue cloth."
+        "lookFor": "Zoe made the bed from her old box and a blue cloth."
       }
     },
     "levelRationale": "A concrete object transformation with repeated box/bear words and one simple problem/response. Six-word-or-shorter present-tense clauses and clear final reuse support A.",

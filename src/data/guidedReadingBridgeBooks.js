@@ -115,8 +115,8 @@ export const GUIDED_READING_BRIDGE_BOOKS = Object.freeze([
       ["They look between the animal books next.", "Front view of Zoe and Leo carefully scanning a child-height shelf marked only by animal picture symbols; Leo separates two books while Zoe checks the gap, with no lost book visible."],
       ["They look beside the window seat too.", "Willow Street Library window nook with green cushion: both children lift the cushion edge and check beside the seat; late-afternoon light shows the place is empty and orderly."],
       ["A dry leaf falls from Zoe's bag.", "Close-up of a crisp brown leaf dropping from Zoe's blue book bag onto the library floor; Zoe notices it while Leo recalls the leafy return bench outside."],
-      ["Leo remembers the bench. They ask the librarian.", "Leo points through the glass doors toward the oak return bench under a plane tree; Zoe follows his gaze, holding the leaf and blue bag, making the clue visually explicit."],
-      ["“I found it there!” She hands Zoe her book.", "At the library desk, the librarian offers Zoe the familiar green-covered book found on the outside bench; Leo smiles, and the blue bag remains open to receive it."],
+      ["Leo points outside. “We sat under that tree, on the bench!”", "Leo points through the glass doors toward the oak return bench under a plane tree; Zoe follows his gaze, holding the leaf and blue bag, making the clue visually explicit."],
+      ["“I found your book on that bench!” says the librarian.", "At the library desk, the librarian offers Zoe the familiar green-covered book found on the outside bench; Leo smiles, and the blue bag remains open to receive it."],
       ["Zoe closes the bag with her book inside.", "Resolved close medium view: Zoe slides the green-covered library book fully into the blue bag and closes its flap; Leo and the librarian watch approvingly in the warm library entrance." ]
     ]
   }),
@@ -189,12 +189,12 @@ export const GUIDED_READING_BRIDGE_BOOKS = Object.freeze([
     ),
     rows: [
       ["The wheel squeaks when Zoe pushes the garden cart.", "Illustrated garden path: Zoe pushes an empty low green handcart while its front-left wheel shows gentle squeak motion lines; Samir looks down at the wheel, with no heavy load present."],
-      ["Samir checks for stones caught beside the wheel.", "Samir kneels at a safe distance to look around the stopped cart wheel without touching the axle; Zoe holds the handle steady, and the path around the wheel is clear."],
-      ["Zoe tries again. The wheel squeaks even louder.", "Side view of both children giving the empty cart one careful test push; the same front-left wheel shows stronger motion lines, their faces concerned rather than comic or reckless."],
+      ["Samir checks beside the wheel. No stones.", "Samir kneels at a safe distance to look around the stopped cart wheel without touching the axle; Zoe holds the handle steady, and the path around the wheel is clear."],
+      ["Zoe tries once more. The wheel squeaks even louder.", "Side view of both children giving the empty cart one careful test push; the same front-left wheel shows stronger motion lines, their faces concerned rather than comic or reckless."],
       ["They stop the cart and ask the gardener.", "Zoe and Samir park the cart flat beside the path and raise a hand to the adult community gardener; the adult approaches with a small plain maintenance bottle kept out of children's reach."],
-      ["The gardener drips oil onto the wheel’s axle.", "Close adult-supervised view: the gardener applies one drop of oil to the metal axle while Zoe and Samir stand back watching; wheel, bottle, and hands are mechanically plausible."],
+      ["The gardener oils the axle, the rod the wheel turns on.", "Close adult-supervised view: the gardener applies one drop of oil to the metal axle while Zoe and Samir stand back watching; wheel, bottle, and hands are mechanically plausible."],
       ["The gardener turns the wheel several times.", "The adult gardener safely spins the lifted wheel by hand to spread the oil; the cart is stable and empty, while the children observe from beside the handles."],
-      ["The wheel rolls quietly along the path.", "Zoe gives the cart a gentle test push as the repaired front-left wheel rolls smoothly without motion marks; Samir listens and gives a pleased thumbs-up."],
+      ["Zoe listens as the cart rolls. The squeak is gone!", "Zoe gives the cart a gentle test push as the repaired front-left wheel rolls smoothly without motion marks; Samir listens and gives a pleased thumbs-up."],
       ["Zoe and Samir roll the seedlings down the quiet path.", "Resolved wide view: Zoe and Samir pull the quiet green cart loaded lightly with seedling trays toward the garden beds; the gardener waves, and the repaired wheel stays visually consistent." ]
     ]
   }),
@@ -270,7 +270,7 @@ export const GUIDED_READING_BRIDGE_BOOKS = Object.freeze([
       ["Aunt Mei spoons filling onto the middle of a wrapper.", "Close overhead view of Aunt Mei placing a modest spoonful of vegetable filling in the center of one round wrapper; Zoe watches, and ingredients remain separated in tidy bowls.", "Aunt Mei spoons a small amount of filling onto a round wrapper."],
       ["Zoe adds a heap. Her wrapper will not close.", "Zoe's first wrapper lies open on the tray because a large mound of filling prevents the edges meeting; her expression shows surprise, while Aunt Mei responds calmly.", "Zoe tries to close a wrapper holding too much filling."],
       ["“Just a little,” says Aunt Mei, showing a smaller spoonful.", "Aunt Mei removes extra filling and demonstrates the smaller amount beside Zoe; show both wrappers for a clear comparison and keep the cooking pot distant with another adult.", "Aunt Mei shows Zoe a smaller spoonful of filling."],
-      ["Zoe folds her wrapper and pinches the edges together.", "Close view of Zoe folding the wrapper into a crescent and pinching its curved edge carefully from left to right; filling stays enclosed and Aunt Mei's guiding hand remains nearby.", "Zoe folds a dumpling and pinches its edge closed."],
+      ["Zoe takes some filling out, folds the wrapper and pinches it shut.", "Close view of Zoe folding the wrapper into a crescent and pinching its curved edge carefully from left to right; filling stays enclosed and Aunt Mei's guiding hand remains nearby.", "Zoe folds a dumpling and pinches its edge closed."],
       ["She holds it up. No gaps this time!", "Zoe holds a second fully sealed crescent dumpling up for Aunt Mei to inspect; the smooth unbroken edge is clearly visible, with several family-made dumplings on the tray.", "Zoe holds up a sealed dumpling for Aunt Mei to see."],
       ["Aunt Mei lowers the dumplings into a pot of boiling water.", "Aunt Mei uses a long slotted spoon at the adult stove, fingers outside the steam zone and pot handles inward. Zoe watches with both hands on a separate cool preparation table beside raw crescent dumplings; a clear aisle separates her from the hot station. Keep green cabinets, ordinary plants and established casual clothing, with no festival decorations.", "Aunt Mei cooks dumplings while Zoe watches from a separate table."],
       ["Zoe takes a bite. Her filling stays tucked inside!", "Everyday family dinner: Zoe and relatives share cooked dumplings at one bright table in casual clothes; ordinary plants and kitchen utensils, no ceremonial or festival decoration, symbols or lettering.", "Zoe bites a cooked dumpling while Aunt Mei holds a plate of dumplings."]
@@ -344,11 +344,11 @@ export const GUIDED_READING_BRIDGE_BOOKS = Object.freeze([
       "Water and warmth let the seed open, root, and shoot before careful planting in soil."
     ),
     rows: [
-      ["Ask an adult for a clear jar and bean.", "Illustrated materials view on a low kitchen table: Maya stands beside an adult with one sturdy clear jar, one dry bean, paper towel, and water cup arranged separately; no glass handling alone."],
-      ["Fold paper towel and place it inside.", "Close view of Maya folding clean paper towel and sliding it into the empty jar while the adult steadies the base; all materials match page one and the bean remains outside."],
+      ["Ask an adult for a clear jar and a bean seed.", "Illustrated materials view on a low kitchen table: Maya stands beside an adult with one sturdy clear jar, one dry bean, paper towel, and water cup arranged separately; no glass handling alone."],
+      ["Fold a paper towel and put it inside the jar.", "Close view of Maya folding clean paper towel and sliding it into the empty jar while the adult steadies the base; all materials match page one and the bean remains outside."],
       ["Add water until the paper feels damp.", "Maya pours a small measured amount of water from a child-safe cup into the jar; adult steadies it, paper darkens evenly, and no standing pool forms at the bottom."],
       ["Slide the bean between paper and glass.", "Detailed side view of the adult helping Maya slide the bean between damp paper and the inside wall of the clear jar, keeping the bean fully visible for observation."],
-      ["Stand the jar in warm, indirect light.", "The jar sits securely on the Willow Street kitchen windowsill away from the edge; bright indirect light reaches it through a sheer curtain, while Maya checks its stable position."],
+      ["Put the jar in a warm, bright place away from direct sunlight.", "The jar sits securely on the Willow Street kitchen windowsill away from the edge; bright indirect light reaches it through a sheer curtain, while Maya checks its stable position."],
       ["Check the paper daily and keep it damp.", "Maya touches the top paper with one clean finger while an adult holds a small water dropper nearby; a simple day-to-day sequence is suggested without clocks or written labels."],
       ["The bean grows a root, then a shoot.", "Scientific close view through the jar: the bean coat has opened, one white root points downward, and one pale green shoot curves upward; Maya observes with a magnifier."],
       ["Plant the sprouted bean gently with adult help.", "In the community garden, Maya and an adult tip the rooted bean gently into a small soil pot, root downward and shoot above soil; jar is set safely aside and hands remain careful." ]
@@ -387,23 +387,23 @@ export const GUIDED_READING_BRIDGE_BOOKS = Object.freeze([
     bridgeGenre: "procedure",
     visualTreatment: "willow-street-illustrated",
     cast: ["WILLOW-LEO"],
-    repeatedLanguage: "release",
+    repeatedLanguage: "Mark",
     safetyNote: "An adult handles any cutting; build the ramp low on the floor and use it only for small toys, never for climbing.",
     coverBrief: "Leo holds the red hatchback ready for release at the high end of one rigid cardboard slope on hardwood. Blue over green books support only that end; the low end is taped flat to the floor. The fixed short-haired adult in teal crewneck, navy trousers and gray trainers supervises in the sage playroom with left cubby and right window/cream-and-blue plant pot. No stop markers or text.",
     storyBibleReview: nonfictionReview(
       "How can a child build and test a safe low ramp for toy cars?",
-      "Choose materials, make a low support, secure the slope, clear the path, test, compare, and restore safely.",
+      "Choose strong cardboard, support one end, tape the bottom and clear the path. Let the same car go from two heights and compare its stopping points.",
       "Compare how far the same toy car rolls before and after adding a book under the raised end."
     ),
     rows: [
       ["Ask an adult for strong, flat cardboard.", "Leo and the fixed short-haired adult in teal crewneck, navy trousers and gray trainers examine one rigid board laid flat on hardwood. Blue over green books, paper tape and a red hatchback wait beside it. Same sage playroom, left cubby with blue/yellow bins, right window above cream-and-blue plant pot; no blades or staples."],
       ["Stack two wide books on the floor.", "Leo places the broad blue book on the green book on hardwood; the same adult checks aligned edges. The same board waits flat nearby with tape and red hatchback. Keep the fixed playroom and wardrobe."],
       ["Rest one end of the cardboard on the books.", "Leo and the same adult place the board's high left end on blue-over-green books and its low right end directly on hardwood. One continuous gentle slope, no receiving-end books or attached tape yet. The red hatchback waits beside the tape roll."],
-      ["Tape the ramp so it cannot slide.", "The same adult secures the high board-to-book joint and low board-to-hardwood joint with cream paper tape while Leo watches. Two books only, same board, red hatchback waiting beside the ramp; fingers stay outside the underside."],
-      ["Clear toys away from the landing space.", "Leo puts blocks away to the left while the same adult points to the empty hardwood landing path on the right. Red hatchback waits at the high left end; two-book support and both taped joints stay fixed. No markers yet."],
-      ["Release one car, then mark its stopping point.", "After release without pushing, the same red hatchback rests on hardwood beyond the low end. Leo places a blue counter beside its rear wheel for the first stop. The same adult steadies the blue-over-green stack; ramp, tape, floor and room stay fixed."],
-      ["Add another book. Retape, release again, and mark the car’s stop.", "One yellow book is added under green, below blue, at the high end only. The same board is retaped with low endpoint fixed on hardwood. After the second release from the same top point, Leo marks the same red hatchback's rear wheel with yellow; blue retains the first stop. Same adult, room and surface."],
-      ["Compare both marks to see which roll traveled farther.", "The same side view shows blue at the first stop and yellow beside the red hatchback at its second stop. Leo points to both marks while the same adult discusses the comparison. Three-book blue/green/yellow stack, board, tape, hardwood and stop positions stay fixed."]
+      ["Tape the bottom of the ramp to the floor.", "The same adult secures the high board-to-book joint and low board-to-hardwood joint with cream paper tape while Leo watches. Two books only, same board, red hatchback waiting beside the ramp; fingers stay outside the underside."],
+      ["Clear a path. Put the car at the top.", "Leo puts blocks away to the left while the same adult points to the empty hardwood landing path on the right. Red hatchback waits at the high left end; two-book support and both taped joints stay fixed. No markers yet."],
+      ["Let go without pushing. Mark where the front stops.", "After release without pushing, the same red hatchback rests on hardwood beyond the low end. Leo places a blue counter beside its rear wheel for the first stop. The same adult steadies the blue-over-green stack; ramp, tape, floor and room stay fixed."],
+      ["Keep the bottom taped. Add one book and repeat with that car.", "One yellow book is added under green, below blue, at the high end only. The same board is retaped with low endpoint fixed on hardwood. After the second release from the same top point, Leo marks the same red hatchback's rear wheel with yellow; blue retains the first stop. Same adult, room and surface."],
+      ["Mark the second stop. Which mark is farther from the ramp?", "The same side view shows blue at the first stop and yellow beside the red hatchback at its second stop. Leo points to both marks while the same adult discusses the comparison. Three-book blue/green/yellow stack, board, tape, hardwood and stop positions stay fixed."]
     ]
   }),
   makeBook({
@@ -448,7 +448,7 @@ export const GUIDED_READING_BRIDGE_BOOKS = Object.freeze([
       "Wheat grain is milled into flour, then dough changes through yeast activity and oven heat into bread."
     ),
     rows: [
-      ["Wheat plants grow tall, with grain inside each head.", "Photorealistic close field view at child eye level: ripe golden wheat heads on intact stalks, several kernels visibly enclosed in one naturally opened head, soft morning light, accurate botany."],
+      ["Grain grows in the head at the top of each wheat stem.", "Photorealistic close field view at child eye level: ripe golden wheat heads on intact stalks, several kernels visibly enclosed in one naturally opened head, soft morning light, accurate botany."],
       ["A harvester cuts wheat and gathers the grain.", "Photorealistic wide farm view of a modern combine harvesting ripe wheat, cut stems behind and grain tank visible; safe distant camera, no logos, no child near machinery."],
       ["The grain is cleaned before it reaches the mill.", "Photorealistic industrial food-process close view: whole wheat kernels moving across clean sieves that remove bits of straw and dust; stainless equipment, accurate scale, neutral lighting, no brand marks."],
       ["The grain is ground into soft, pale flour.", "Photorealistic mill detail showing wheat kernels entering rollers and pale flour collecting below in a food-safe bin; mechanical guards in place, no airborne dust cloud or unsafe access."],
@@ -474,12 +474,12 @@ export const GUIDED_READING_BRIDGE_BOOKS = Object.freeze([
       "Rainwater may soak into ground or flow downhill, eventually rejoining waterways and the atmosphere."
     ),
     rows: [
-      ["Rain falls onto roofs, gardens, roads, and rivers.", "Photorealistic neighborhood landscape during moderate rain: droplets visibly reach tiled roofs, planted garden soil, wet road, and a small river in the distance; safe normal weather, no storm damage."],
+      ["Rain falls on roofs, roads, rivers, and soil in garden beds.", "Photorealistic neighborhood landscape during moderate rain: droplets visibly reach tiled roofs, planted garden soil, wet road, and a small river in the distance; safe normal weather, no storm damage."],
       ["Some rainwater soaks slowly into loose garden soil.", "Photorealistic macro view of rain soaking into dark crumbly garden soil around plant roots, with fewer surface puddles; realistic pore texture and diffuse overcast light."],
       ["Some rainwater runs downhill across hard pavement.", "Photorealistic low-angle view of shallow rainwater following the slope of an unbranded pavement toward the curb; flow direction visible through tiny leaves, no dangerous flood depth."],
       ["Roof gutters carry water into pipes or rain barrels.", "Photorealistic house detail: clean roof gutter channels rain into a downpipe that branches to a covered rain barrel, with overflow continuing safely toward drainage; accurate fittings, no labels."],
       ["Street drains guide water away from busy roads.", "Photorealistic curb drain receiving a thin sheet of road runoff while vehicles remain distant; grate openings, curb slope, and water direction mechanically plausible, with no person entering the road."],
-      ["Small streams join wider rivers moving toward the sea.", "Photorealistic aerial-oblique landscape where two narrow streams visibly meet a broader river winding toward a coastal horizon; natural banks, accurate scale, clear connected flow."],
+      ["Some drains lead to streams. Streams flow into rivers.", "Photorealistic aerial-oblique landscape where two narrow streams visibly meet a broader river winding toward a coastal horizon; natural banks, accurate scale, clear connected flow."],
       ["Sunlight warms water, and some rises as vapor.", "Photorealistic calm reservoir after rain under returning sunlight; subtle atmospheric haze rises from the surface without cartoon arrows, with warm light glinting on realistic water."],
       ["Cooling vapor forms clouds that can bring more rain.", "Photorealistic wide sky and landscape: moist air has formed layered rain clouds above the same river basin, with a distant gentle rain shaft completing the cycle plausibly." ]
     ]
@@ -501,10 +501,10 @@ export const GUIDED_READING_BRIDGE_BOOKS = Object.freeze([
     ),
     rows: [
       ["Firefighters check their engine, tools, and safety gear.", "Clean bright cartoon, crisp outlines and smooth flat colors; no paint texture, grain, embossing or lettering. Keep the four established adult crew members, red engine with white roof and stripe, white-brick station with red trim, and quiet lower cream print area. Two firefighters check the engine equipment and breathing gear in the station bay.", "Two firefighters check the engine equipment and breathing gear in the station bay."],
-      ["A dispatcher sends details when someone needs help.", "Clean bright cartoon, crisp outlines and smooth flat colors; no paint texture, grain, embossing or lettering. Keep the four established adult crew members, red engine with white roof and stripe, white-brick station with red trim, and quiet lower cream print area. A firefighter uses the desk radio and points to a wall map.", "A firefighter uses the desk radio and points to a wall map."],
+      ["A dispatcher tells the firefighters where help is needed.", "Clean bright cartoon, crisp outlines and smooth flat colors; no paint texture, grain, embossing or lettering. Keep the four established adult crew members, red engine with white roof and stripe, white-brick station with red trim, and quiet lower cream print area. A firefighter uses the desk radio and points to a wall map.", "A firefighter uses the desk radio and points to a wall map."],
       ["Firefighters pull on protective clothing before they leave.", "Clean bright cartoon, crisp outlines and smooth flat colors; no paint texture, grain, embossing or lettering. Keep the four established adult crew members, red engine with white roof and stripe, white-brick station with red trim, and quiet lower cream print area. The crew puts on tan protective jackets and yellow helmets beside the gear rack.", "The crew puts on tan protective jackets and yellow helmets beside the gear rack."],
       ["The engine carries people, water, hoses, and tools.", "Clean bright cartoon, crisp outlines and smooth flat colors; no paint texture, grain, embossing or lettering. Keep the four established adult crew members, red engine with white roof and stripe, white-brick station with red trim, and quiet lower cream print area. The parked engine has a crew cab and separate compartments for hoses and tools.", "The parked engine has a crew cab and separate compartments for hoses and tools."],
-      ["At emergencies, firefighters work together under one leader.", "Clean bright cartoon, crisp outlines and smooth flat colors; no paint texture, grain, embossing or lettering. Keep the four established adult crew members, red engine with white roof and stripe, white-brick station with red trim, and quiet lower cream print area. The gray-haired leader directs two firefighters holding a flexible hose and nozzle.", "The gray-haired leader directs two firefighters holding a flexible hose and nozzle."],
+      ["On each call, firefighters work as a team with one leader.", "Clean bright cartoon, crisp outlines and smooth flat colors; no paint texture, grain, embossing or lettering. Keep the four established adult crew members, red engine with white roof and stripe, white-brick station with red trim, and quiet lower cream print area. The gray-haired leader directs two firefighters holding a flexible hose and nozzle.", "The gray-haired leader directs two firefighters holding a flexible hose and nozzle."],
       ["They may stop fires, rescue people, or give first aid.", "Clean bright cartoon, crisp outlines and smooth flat colors; no paint texture, grain, embossing or lettering. Keep the four established adult crew members, red engine with white roof and stripe, white-brick station with red trim, and quiet lower cream print area. A firefighter wraps a bandage around a seated adult\u2019s forearm beside a first-aid kit.", "A firefighter wraps a bandage around a seated adult\u2019s forearm beside a first-aid kit."],
       ["Back at the station, every tool is cleaned and checked.", "Clean bright cartoon, crisp outlines and smooth flat colors; no paint texture, grain, embossing or lettering. Keep the four established adult crew members, red engine with white roof and stripe, white-brick station with red trim, and quiet lower cream print area. A firefighter scrubs a coiled hose with a blue brush beside a bucket and floor drain.", "A firefighter scrubs a coiled hose with a blue brush beside a bucket and floor drain."],
       ["Firefighters train often, ready for the next call.", "Clean bright cartoon, crisp outlines and smooth flat colors; no paint texture, grain, embossing or lettering. Keep the four established adult crew members, red engine with white roof and stripe, white-brick station with red trim, and quiet lower cream print area. The crew practices carrying a ladder together in the station yard.", "The crew practices carrying a ladder together in the station yard."]
@@ -518,7 +518,7 @@ export const GUIDED_READING_BRIDGE_BOOKS = Object.freeze([
     visualTreatment: "self-created-photorealistic",
     mediaLicense: "self-created",
     cast: [],
-    repeatedLanguage: "The paper",
+    repeatedLanguage: "Machines",
     coverBrief: "Photorealistic recycling sequence still life: used clean paper, sorted bales, wet pulp, a new paper roll, and finished plain notebooks arranged left to right; cool industrial daylight, realistic fibers, no logos or printed text.",
     storyBibleReview: nonfictionReview(
       "How can used paper become new paper?",
@@ -528,12 +528,12 @@ export const GUIDED_READING_BRIDGE_BOOKS = Object.freeze([
     rows: [
       ["Clean used paper is collected for recycling.", "Photorealistic community recycling point: plain newspapers without legible print, office paper, and cardboard enter a paper-only bin; clean dry materials, adult hands, no food or plastic contamination."],
       ["Workers sort the paper, picking out anything that is not paper.", "Photorealistic sorting conveyor: trained adult workers and mechanical separators remove plastic film and metal objects from mixed paper; guarded machinery, realistic protective equipment, no brand marks."],
-      ["The paper mixes with water to make wet pulp.", "Photorealistic mill pulper seen through a safe viewing panel: paper and water form a thick fibrous slurry under mechanical mixing; accurate vessel, guards, and neutral industrial light."],
+      ["Machines mix paper with water to make a soft pulp.", "Photorealistic mill pulper seen through a safe viewing panel: paper and water form a thick fibrous slurry under mechanical mixing; accurate vessel, guards, and neutral industrial light."],
       ["Screens catch staples, tape, and larger unwanted pieces.", "Photorealistic close process view of wet pulp passing through metal screens while staples and tape fragments collect separately; fiber slurry texture and scale are technically plausible."],
-      ["The pulp is cleaned before making new sheets.", "Photorealistic mill cleaning stage: pale pulp flows through covered pipes and tanks designed to remove inks and tiny dirt; sample jars show cleaner fibers without impossible pure whiteness."],
+      ["Machines clean the pulp and spread it into a thin layer.", "Photorealistic mill cleaning stage: pale pulp flows through covered pipes and tanks designed to remove inks and tiny dirt; sample jars show cleaner fibers without impossible pure whiteness."],
       ["Rollers press water from the thin pulp layer.", "Photorealistic paper machine: an even wet fiber mat travels between broad press rollers as water drains below; safety guards in place, no worker near moving parts."],
       ["Heated rollers dry the long sheet of paper.", "Photorealistic guarded drying section where the continuous paper web passes over large heated cylinders and becomes smooth and dry; realistic tension, scale, and warm industrial light."],
-      ["The old paper is now new boxes, bags, and notebooks.", "Photorealistic final table with unbranded cardboard boxes, plain notebooks, paper bags, and a large recycled paper roll; fiber color remains naturally off-white, no labels or claims printed." ]
+      ["Workers use the new paper to make boxes, bags and notebooks.", "Photorealistic final table with unbranded cardboard boxes, plain notebooks, paper bags, and a large recycled paper roll; fiber color remains naturally off-white, no labels or claims printed." ]
     ]
   }),
   makeBook({
@@ -578,14 +578,14 @@ export const GUIDED_READING_BRIDGE_BOOKS = Object.freeze([
       "Many specialised steps combine words, pictures, paper, ink, and binding into books readers can use."
     ),
     rows: [
-      ["An author writes and revises the book's words.", "Photorealistic adult author's desk: hands revise a printed manuscript with marks kept unreadable, beside notes and a laptop showing blurred lines; natural daylight, no identifiable person or brand."],
-      ["An editor checks the words and makes them easier to understand.", "Photorealistic collaborative desk: editor and author point to the same page proof, discussing one marked paragraph with all text deliberately illegible; respectful professional setting, no logos."],
+      ["An author writes the words, reads them again and makes changes.", "Photorealistic adult author's desk: hands revise a printed manuscript with marks kept unreadable, beside notes and a laptop showing blurred lines; natural daylight, no identifiable person or brand."],
+      ["An editor checks each line and helps us understand the words.", "Photorealistic collaborative desk: editor and author point to the same page proof, discussing one marked paragraph with all text deliberately illegible; respectful professional setting, no logos."],
       ["An illustrator creates pictures for each page.", "Photorealistic artist workspace: adult illustrator paints an original simple woodland scene on paper while eight small thumbnail boxes suggest page planning; tools realistic, art not copying any named style."],
       ["A designer places words and pictures together.", "Photorealistic design monitor and print proofs: adult designer aligns blank text blocks and original illustrations within page margins; interface details unreadable, page order visible through numbered shape tabs only."],
       ["Printing machines press ink onto large paper sheets.", "Photorealistic guarded printing press running large sheets with repeated page layouts; cyan, magenta, yellow, and black units visible, no worker touching moving parts or readable publication content."],
-      ["The printed sheets are folded into page groups.", "Photorealistic bindery line: large printed sheets fold into neat multi-page sections, with one section opened to show correct page sequence; guarded rollers and realistic paper grain."],
-      ["Workers sew or glue the pages together, then add a cover.", "Photorealistic binding close-up: folded sections sewn or glued at the spine, then placed into a plain sturdy cover by adult hands; adhesive controlled and book anatomy mechanically plausible."],
-      ["Finished books travel to libraries, shops, and readers.", "Photorealistic final distribution scene: plain cartons of finished books move from bindery trolley toward a library shelf and bookshop delivery area; one child reads with an adult, no brands or text." ]
+      ["Workers fold the printed sheets to make the pages.", "Photorealistic bindery line: large printed sheets fold into neat multi-page sections, with one section opened to show correct page sequence; guarded rollers and realistic paper grain."],
+      ["Workers sew or glue each set of sheets and add a cover.", "Photorealistic binding close-up: folded sections sewn or glued at the spine, then placed into a plain sturdy cover by adult hands; adhesive controlled and book anatomy mechanically plausible."],
+      ["Finished books travel to shops and libraries. You can read one now.", "Photorealistic final distribution scene: plain cartons of finished books move from bindery trolley toward a library shelf and bookshop delivery area; one child reads with an adult, no brands or text." ]
     ]
   })
 ]);

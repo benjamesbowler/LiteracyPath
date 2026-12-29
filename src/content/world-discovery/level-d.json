@@ -78,7 +78,7 @@
       },
       {
         "pageNumber": 6,
-        "text": "Zoe slides over a drawing card. Kit puts the train beside it and starts with the four blue wheels.",
+        "text": "Zoe gives Kit a card. “Could you draw the train?” Kit starts with the four blue wheels.",
         "imageBrief": "Zoe passes one blank white card to Kit; he draws four blue circles with the train as reference. Exact continuity: One card, one train and one blue pencil; drawing just begun.",
         "imageAlt": "Zoe passes one blank white card to Kit; he draws four blue circles with the train as reference.",
         "pageDescription": "Zoe passes one blank white card to Kit; he draws four blue circles with the train as reference.",
@@ -124,13 +124,13 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why does Kit keep a picture of the train?",
-        "listenFor": "He needs space for the kite but still values the older memory; changing interests do not erase it."
+        "prompt": "Why does Kit put a picture of the train in his box?",
+        "listenFor": "He wants to tell his class about the train. The picture fits beside his kite, but the toy train takes up too much room."
       },
       "visual": {
         "page": 8,
         "prompt": "What went into the box instead of the real train?",
-        "lookFor": "The flat train drawing lies under the sock; the real train stays outside."
+        "lookFor": "The drawing fits under the sock. The toy train stays outside."
       }
     },
     "levelRationale": "Ten linked events require tracking an old interest, a present interest, a failed space solution and the symbolic use of a drawing. Paired sentences and restrained dialogue support a fair motive inference at App D.",
@@ -273,12 +273,12 @@
     "discussion": {
       "oral": {
         "prompt": "Why did Zoe move away? What did Kit do next?",
-        "listenFor": "He thought Zoe needed the game nearer; she needed quiet to finish. He asked, moved blocks and waited."
+        "listenFor": "Zoe needed quiet to finish her picture. Kit moved the blocks and waited."
       },
       "visual": {
         "page": 10,
         "prompt": "What shows that Kit listened?",
-        "lookFor": "He brings no blocks, sits calmly and looks at the picture when invited."
+        "lookFor": "Kit leaves the blocks behind. He sits down to look at the picture."
       }
     },
     "levelRationale": "The reader revises Kit’s assumption using an explicit boundary, a physical consequence and a later conversation. Ten linked dialogue/action pages and a callback support App D without abstract emotion vocabulary.",
@@ -341,7 +341,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "Water pours from a tap. After washing a cup, the used water slips down the drain. Where does it go?",
+        "text": "I wash a cup under the tap. I watch the used water run down the drain. Where does it go?",
         "imageBrief": "A clear stream rinses one blue cup in a white sink, with water flowing toward the open drain. Exact continuity: One cup; tap open; no food or trash in sink.",
         "imageAlt": "A clear stream rinses one blue cup in a white sink, with water flowing toward the open drain.",
         "pageDescription": "A clear stream rinses one blue cup in a white sink, with water flowing toward the open drain.",
@@ -359,7 +359,7 @@
       },
       {
         "pageNumber": 3,
-        "text": "In this town, water comes from a river. It travels to a treatment plant before reaching homes.",
+        "text": "Our town gets water from a river. It goes to a place called a treatment plant to be cleaned.",
         "imageBrief": "Bird’s-eye town view follows a pipe from an upriver intake to the separate drinking-water works. Exact continuity: River-water example only; no universal claim about every town.",
         "imageAlt": "Bird’s-eye town view follows a pipe from an upriver intake to the separate drinking-water works.",
         "pageDescription": "Bird’s-eye town view follows a pipe from an upriver intake to the separate drinking-water works.",
@@ -422,7 +422,7 @@
       },
       {
         "pageNumber": 10,
-        "text": "At the sink, two pipes show two different routes: treated water coming in and used water going out.",
+        "text": "Now I know what the two pipes do. One brings clean water in. The other takes used water away.",
         "imageBrief": "Return to the sink cutaway with both complete separate routes visible below the kitchen floor. Exact continuity: Cup now clean and on counter; tap closed; blue incoming and gray outgoing paths remain separate.",
         "imageAlt": "Two separate pipes connect the sink: a blue incoming water pipe reaches the tap and a gray outgoing pipe leads from the drain.",
         "pageDescription": "Two separate pipes connect the sink: a blue incoming water pipe reaches the tap and a gray outgoing pipe leads from the drain.",
@@ -432,13 +432,13 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why does the water pass through different plants before and after the sink?",
-        "listenFor": "Incoming water is treated for drinking; used water contains waste and needs treatment before its next destination."
+        "prompt": "Why do we need to clean water before we drink it and again after we use it?",
+        "listenFor": "One plant cleans water for us to drink. The other removes waste from water we have used."
       },
       "visual": {
         "page": 10,
         "prompt": "Follow each pipe. Which reaches the tap, and which begins at the drain?",
-        "lookFor": "The incoming water route reaches the tap. The outgoing water route begins at the drain below the sink."
+        "lookFor": "One pipe brings water to the tap. The other takes water away from the drain."
       }
     },
     "levelRationale": "App D follows two linked routes and distinguishes two treatment purposes, with explicit transitions and a return to the original sink. Vocabulary is supported by concrete pipe and destination imagery.",
@@ -503,7 +503,7 @@
       },
       {
         "pageNumber": 2,
-        "text": "When Zoe opens the bag again, the saved wind rushes out. Kit’s loose kite lifts from the grass.",
+        "text": "Zoe opens the bag. The wind rushes out and lifts Kit’s kite off the grass.",
         "imageBrief": "A gust from the open pouch lifts the red kite a short distance while its spool rests on grass. Exact continuity: First demonstration empties pouch; kite has one short white tail and attached string.",
         "imageAlt": "A gust from the open pouch lifts the red kite a short distance while its spool rests on grass.",
         "pageDescription": "A gust from the open pouch lifts the red kite a short distance while its spool rests on grass.",
@@ -512,7 +512,7 @@
       },
       {
         "pageNumber": 3,
-        "text": "The kite catches in the tree’s low fork. Kit pulls the string, but the red paper presses against a twig.",
+        "text": "The kite gets stuck between two low branches. Kit pulls the string, but the red paper catches on a twig.",
         "imageBrief": "Red kite is wedged between two low branches; Kit gently pulls its string from the ground. Exact continuity: Children remain grounded; kite not torn; pouch empty in Zoe’s hand.",
         "imageAlt": "Red kite is wedged between two low branches; Kit gently pulls its string from the ground.",
         "pageDescription": "Red kite is wedged between two low branches; Kit gently pulls its string from the ground.",
@@ -530,7 +530,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "She opens the bag wide. Whoosh! The kite jumps higher and sticks deeper in the fork.",
+        "text": "She opens the bag wide. Whoosh! The wind pushes the kite farther between the branches.",
         "imageBrief": "An upward gust pushes the red kite farther into the same fork while Zoe holds the pouch below. Exact continuity: Failed attempt worsens wedge; kite still low enough to reach from opposite ground position.",
         "imageAlt": "An upward gust pushes the red kite farther into the same fork while Zoe holds the pouch below.",
         "pageDescription": "An upward gust pushes the red kite farther into the same fork while Zoe holds the pouch below.",
@@ -585,13 +585,13 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why does Zoe’s smaller puff work after her large gust fails?",
-        "listenFor": "She changes position, uses the clear gap and releases less wind in the direction that frees the kite."
+        "prompt": "Why does the little puff of wind help when the big gust did not?",
+        "listenFor": "The big gust pushed the kite farther in. Zoe walked around the tree and aimed a little puff through the gap behind the kite."
       },
       "visual": {
         "page": 7,
         "prompt": "Where is the opening that lets the kite escape?",
-        "lookFor": "The branch gap behind the kite aligns with the small outward puff."
+        "lookFor": "The opening is between the branches, just behind the kite."
       }
     },
     "levelRationale": "App D tracks a seeded magical mechanism, failed force/direction choice, changed viewpoint and two controlled attempts. The concrete repeated pouch state supports a fair spatial inference.",
@@ -666,7 +666,7 @@
       },
       {
         "pageNumber": 2,
-        "text": "The strip joins the large piece of land. A tiny toy can walk along it without crossing water.",
+        "text": "The strip joins the smaller piece to the mainland. Kit can move a toy across it without touching the water.",
         "imageBrief": "Zoe moves one yellow toy person along the raised clay strip from mainland toward the rounded lobe. Exact continuity: Toy stays on dry clay; same water height.",
         "imageAlt": "Zoe moves one yellow toy person along the raised clay strip from mainland toward the rounded lobe.",
         "pageDescription": "Zoe moves one yellow toy person along the raised clay strip from mainland toward the rounded lobe.",
@@ -684,7 +684,7 @@
       },
       {
         "pageNumber": 4,
-        "text": "Zoe traces the water’s edge with one finger above the tray. Her finger cannot go around the land in a circle.",
+        "text": "Zoe follows the edge of the water with her finger. She has to stop at the strip of clay.",
         "imageBrief": "Zoe’s fingertip hovers just above the shoreline near the narrow strip, showing where a water route is blocked. Exact continuity: Finger not carving clay; toy remains on lobe; no arrows or text.",
         "imageAlt": "Zoe’s fingertip hovers just above the shoreline near the narrow strip, showing where a water route is blocked.",
         "pageDescription": "Zoe’s fingertip hovers just above the shoreline near the narrow strip, showing where a water route is blocked.",
@@ -729,7 +729,7 @@
       },
       {
         "pageNumber": 9,
-        "text": "A real peninsula may be very wide. Look for the land connection, not just the shape of its tip.",
+        "text": "A real peninsula can be wide or narrow. Check whether land joins it to the mainland.",
         "imageBrief": "Elevated coastal landscape shows a broad peninsula connected to mainland behind, with sea wrapping around the tip. Exact continuity: Continuous land connection visible; neutral geography, no flags or labels.",
         "imageAlt": "Elevated coastal landscape shows a broad peninsula connected to mainland behind, with sea wrapping around the tip.",
         "pageDescription": "Elevated coastal landscape shows a broad peninsula connected to mainland behind, with sea wrapping around the tip.",
@@ -749,12 +749,12 @@
     "discussion": {
       "oral": {
         "prompt": "What must you check before calling a piece of land an island?",
-        "listenFor": "Water must surround it on every side; size or a rounded tip alone is insufficient."
+        "listenFor": "Check that water goes all the way around it."
       },
       "visual": {
         "page": 6,
         "prompt": "Can you trace water all the way around the small land shape?",
-        "lookFor": "A continuous water ring separates the clay island from the mainland."
+        "lookFor": "Yes. Water separates the clay island from the rest of the land."
       }
     },
     "levelRationale": "App D uses a model-to-real-world comparison and a reversible change to distinguish related landforms. The reader tracks a boundary and route across several pages; explicit definitions prevent unsupported guessing.",
@@ -828,7 +828,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "Look closely at the Moon. Many round hollows mark its surface. What punched those holes?",
+        "text": "Look at the Moon. Can you see the round hollows on its surface? How did they form?",
         "imageBrief": "Gray Moon shown large against black space with several clear circular craters and dark plains. Exact continuity: No face, cheese holes or stars visible through Moon; craters are surface depressions.",
         "imageAlt": "Gray Moon shown large against black space with several clear circular craters and dark plains.",
         "pageDescription": "Gray Moon shown large against black space with several clear circular craters and dark plains.",
@@ -864,7 +864,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "Some craters are small. Others are much wider than a city. Not every crash leaves the same-sized mark.",
+        "text": "Some craters are small. Others are wider than a city.",
         "imageBrief": "A broad crater landscape contains one large crater and several much smaller nearby craters. Exact continuity: Natural relative crater variation; no city placed on Moon for scale.",
         "imageAlt": "A broad crater landscape contains one large crater and several much smaller nearby craters.",
         "pageDescription": "A broad crater landscape contains one large crater and several much smaller nearby craters.",
@@ -919,8 +919,8 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "What tells us which of the two overlapping craters formed later?",
-        "listenFor": "The smaller crater cuts the older rim; the interrupted edge, not size alone, is evidence."
+        "prompt": "Which crater formed later? How can you tell?",
+        "listenFor": "The smaller crater formed later. It cuts through the edge of the bigger crater."
       },
       "visual": {
         "page": 8,
@@ -1090,7 +1090,7 @@
       "visual": {
         "page": 4,
         "prompt": "Which lines curl around, and which run toward the middle?",
-        "lookFor": "Sticky spiral circles around; straighter spokes lead toward center."
+        "lookFor": "The sticky line curls around in a spiral. The straighter lines run toward the middle."
       }
     },
     "levelRationale": "App D connects structure, function and a multistep prey-capture sequence. Supported terms frame, spokes, sticky and silk introduce relationships without turning natural predation into a character story.",
@@ -1171,7 +1171,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "This dry bean is a seed. Inside its coat is a tiny plant. It needs water and warmth to grow.",
+        "text": "Inside this bean is a tiny plant. A thin layer called the seed coat covers the bean.",
         "imageBrief": "Large educational cutaway of one cream bean seed shows the tiny embryo between two thick seed halves. Exact continuity: Diagram magnified; no fully formed miniature flowering plant inside.",
         "imageAlt": "Large educational cutaway of one cream bean seed shows the tiny embryo between two thick seed halves.",
         "pageDescription": "Large educational cutaway of one cream bean seed shows the tiny embryo between two thick seed halves.",
@@ -1216,7 +1216,7 @@
       },
       {
         "pageNumber": 6,
-        "text": "Later, small flowers open among the leaves. Each flower has parts that can help form seeds.",
+        "text": "Later, small flowers open among the leaves. Each flower makes tiny grains called pollen.",
         "imageBrief": "The same bush bean now carries several small white pea-shaped flowers among green leaves. Exact continuity: Explicit later growth; flowers naturally attached; no pods yet at featured flower.",
         "imageAlt": "The same bush bean now carries several small white pea-shaped flowers among green leaves.",
         "pageDescription": "The same bush bean now carries several small white pea-shaped flowers among green leaves.",
@@ -1225,7 +1225,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "After a flower is pollinated, a pod can grow. The new seeds develop inside it.",
+        "text": "When pollen reaches the right part of a flower, a pod can grow. The new seeds grow inside it.",
         "imageBrief": "Close view shows a small green pod developing beneath the withered remains of one white bean flower. Exact continuity: One chosen flower-to-pod progression; no requirement for a bee in every bean flower.",
         "imageAlt": "Close view shows a small green pod developing beneath the withered remains of one white bean flower.",
         "pageDescription": "Close view shows a small green pod developing beneath the withered remains of one white bean flower.",
@@ -1234,7 +1234,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "The pod grows longer. Look closely: the beans inside make small bumps along its sides.",
+        "text": "The pod grows longer. The beans inside it make little bumps along the sides.",
         "imageBrief": "A mature green bean pod hangs from the same plant, showing several gentle seed bulges. Exact continuity: Seeds enclosed; no transparent actual pod unless explicit cutaway used.",
         "imageAlt": "A mature green bean pod hangs from the same plant, showing several gentle seed bulges.",
         "pageDescription": "A mature green bean pod hangs from the same plant, showing several gentle seed bulges.",
@@ -1268,7 +1268,7 @@
       "visual": {
         "page": 8,
         "prompt": "What makes the bumps along this pod?",
-        "lookFor": "The developing beans, which are seeds, inside it."
+        "lookFor": "The little beans growing inside the pod are seeds."
       }
     },
     "levelRationale": "App D sustains a full plant cycle and links visible structures to food supply, pollination and new seeds. Time markers and repeated seed/pod references make the causal sequence explicit.",
@@ -1362,7 +1362,7 @@
       },
       {
         "pageNumber": 4,
-        "text": "Both objects are metal, but only the steel clip moved. Being shiny was not enough to tell them apart.",
+        "text": "Both objects are shiny metals. Only the clip moved. Kit puts the clip in one tray and the foil in the other.",
         "imageBrief": "Clip rests in left tray and foil ball in right tray, both visibly metallic. Exact continuity: One object per tray; no printed labels; same finish not a universal rule.",
         "imageAlt": "Clip rests in left tray and foil ball in right tray, both visibly metallic.",
         "pageDescription": "Clip rests in left tray and foil ball in right tray, both visibly metallic.",
@@ -1427,12 +1427,12 @@
     "discussion": {
       "oral": {
         "prompt": "The clip and foil are both shiny. Why are they in different trays?",
-        "listenFor": "Both foil and steel looked shiny, but only the steel objects were attracted by the magnet."
+        "listenFor": "The magnet pulls the steel clip. It doesn’t pull the foil."
       },
       "visual": {
         "page": 10,
         "prompt": "Which shiny object did the magnet not pull?",
-        "lookFor": "The aluminum foil stays with the objects that were not pulled."
+        "lookFor": "The magnet didn’t pull the aluminum foil."
       }
     },
     "levelRationale": "App D requires revising an appearance-based prediction using several tests and applying the revised rule to a new object. The category criterion is explicit, with measured qualifications about metals.",
@@ -1454,7 +1454,7 @@
   {
     "id": "world-discovery-d-10",
     "number": 10,
-    "title": "Sunlight After Sunset",
+    "title": "Why the Garden Light Shines at Night",
     "topic": "caring for our world",
     "type": "nonfiction",
     "appLevel": "D",
@@ -1522,7 +1522,7 @@
       },
       {
         "pageNumber": 4,
-        "text": "The Sun moves across the sky while the battery charges. The lamp does not need to shine in daylight.",
+        "text": "As the day goes by, the battery charges. The lamp does not need to shine in daylight.",
         "imageBrief": "Afternoon view of same lamp on path, panel sunny and LED off; shrub shadow falls away from panel. Exact continuity: Single moment; no multiple suns; battery remains inside.",
         "imageAlt": "Afternoon view of same lamp on path, panel sunny and LED off; shrub shadow falls away from panel.",
         "pageDescription": "Afternoon view of same lamp on path, panel sunny and LED off; shrub shadow falls away from panel.",
@@ -1540,7 +1540,7 @@
       },
       {
         "pageNumber": 6,
-        "text": "That is why the lamp can glow without sunlight. Energy collected earlier is being used now.",
+        "text": "Now the lamp can shine in the dark. It uses energy the battery stored during the day.",
         "imageBrief": "Nighttime cutaway shows the enclosed battery connected to the lit LED beneath the dark panel. Exact continuity: No arrows needed; electrical route visible; panel not producing at night.",
         "imageAlt": "Nighttime cutaway shows the enclosed battery connected to the lit LED beneath the dark panel.",
         "pageDescription": "Nighttime cutaway shows the enclosed battery connected to the lit LED beneath the dark panel.",
@@ -1549,7 +1549,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "The battery stores only some energy. If little sunlight reaches the panel, the lamp may shine for a shorter time.",
+        "text": "Leaves shade part of the panel. With less sunlight, the battery may store less energy. The lamp may shine for fewer hours.",
         "imageBrief": "A daylight view of the same garden light shows the shrub’s shadow covering most of its top panel while the surrounding path is sunlit. Exact continuity: One daytime cause of weak charging; lamp off in daylight; no nighttime shadow falsely shown as blocked sunlight.",
         "imageAlt": "A daylight view of the same garden light shows the shrub’s shadow covering most of its top panel while the surrounding path is sunlit.",
         "pageDescription": "A daylight view of the same garden light shows the shrub’s shadow covering most of its top panel while the surrounding path is sunlit.",
@@ -1586,13 +1586,13 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Which part lets the light use daytime energy after sunset?",
-        "listenFor": "The rechargeable battery stores energy; the solar panel converts light but does not store it itself."
+        "prompt": "Which part of the garden light saves energy for the night?",
+        "listenFor": "The battery stores energy during the day. After dark it powers the lamp."
       },
       "visual": {
         "page": 6,
         "prompt": "What connects the battery to the glowing lamp?",
-        "lookFor": "The enclosed wires complete the route to the LED."
+        "lookFor": "Red and black wires run from the green battery to the light below it."
       }
     },
     "levelRationale": "App D tracks a three-part energy system across a flashback and evening return. Concrete parts and explicit time markers support the distinction between converting energy and storing it.",
