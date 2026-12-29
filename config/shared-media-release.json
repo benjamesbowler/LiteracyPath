@@ -1,31 +1,55 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 4,
   "provider": "cloudflare-static-free",
   "enabled": true,
   "cohorts": {
-    "words": {
-      "origin": "https://c37e2261-literacy-media-words.benjamesbowler.workers.dev",
-      "manifestSha256": "b76149531049d57ef70243ecda993ee359d9aa599066c9855366df0acf756b69",
-      "files": 13865,
-      "bytes": 359332291
+    "words-a": {
+      "origin": "https://40484eeb-literacy-media-words-a.benjamesbowler.workers.dev",
+      "manifestSha256": "63b259b405ec92974858e15750d29a9f51a5636c3b7ccee35d79e8b06708df08",
+      "files": 10120,
+      "bytes": 207954176
+    },
+    "words-b": {
+      "origin": "https://e83b8a63-literacy-media-words-b.benjamesbowler.workers.dev",
+      "manifestSha256": "3e0accda9d0208542f148eddd3f72283b174dc476192b7240ef1fc8ef7ec8f24",
+      "files": 10434,
+      "bytes": 222279904
     },
     "speech": {
-      "origin": "https://599dbc5b-literacy-media-speech.benjamesbowler.workers.dev",
-      "manifestSha256": "d22cf89e19274db1f503484d35a8142d4be46b44ca4463ce50348c64be3dd2a9",
-      "files": 14403,
-      "bytes": 922389728
+      "origin": "https://4707f6db-literacy-media-speech.benjamesbowler.workers.dev",
+      "manifestSha256": "41c335fa36855c9f9ad463565931cbe26441f98d3cf05e3765051cffa4f72971",
+      "files": 15234,
+      "bytes": 941539614
     },
-    "stories": {
-      "origin": "https://7318e6b2-literacy-media-stories.benjamesbowler.workers.dev",
-      "manifestSha256": "81cedb7e281f4df9b60a8fcc8b49f293cf81412523bc1a7c9631a5254fa66ddc",
-      "files": 13202,
-      "bytes": 476963914
+    "stories-a": {
+      "origin": "https://1c7e917f-literacy-media-stories-a.benjamesbowler.workers.dev",
+      "manifestSha256": "238a8a0956e3afe4db021579d0034ebbb9adccefb04477ad864f96c1100a8587",
+      "files": 9830,
+      "bytes": 406751548
+    },
+    "stories-b": {
+      "origin": "https://a48610e5-literacy-media-stories-b.benjamesbowler.workers.dev",
+      "manifestSha256": "12a786507f6861ae091adb8aaf4f65d692ceb412edb6bb6729c1aefc6f0776de",
+      "files": 16298,
+      "bytes": 1075070813
+    },
+    "readers": {
+      "origin": "https://5e02d607-literacy-media-readers.benjamesbowler.workers.dev",
+      "manifestSha256": "afbb4bc3bbdf28fa9e444d286131ec7d8c3d26d88e8f93484b9c45618fab2617",
+      "files": 11143,
+      "bytes": 1623964168
+    },
+    "app": {
+      "origin": "https://39850a10-literacy-media-app.benjamesbowler.workers.dev",
+      "manifestSha256": "08f4324f3ada9af73b4cc9418dc17b706f636af17ea3815055774bf0ca5d79a4",
+      "files": 987,
+      "bytes": 138802380
     },
     "art": {
-      "origin": "https://e00ba331-literacy-media-art.benjamesbowler.workers.dev",
-      "manifestSha256": "ce37ccfb5b7b9bdd0c6dc0a5c82a1924a878d25158d78ba04e4f8c4e78662d51",
-      "files": 18708,
-      "bytes": 1997949598
+      "origin": "https://5d63cfdf-literacy-media-art.benjamesbowler.workers.dev",
+      "manifestSha256": "8293e071dd3b0b823406088cc75a3345394e77d59d539065652eabf5f60b320d",
+      "files": 17325,
+      "bytes": 1576328834
     }
   }
 }

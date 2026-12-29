@@ -3,7 +3,7 @@ import test from 'node:test';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import { COHORTS, MAX_ASSET_BYTES, MAX_COHORT_FILES, MANIFEST_PATH, mediaCohort, validateRelease } from '../../infra/shared-media/protocol.mjs';
+import { COHORTS, cohortsForVersion, MAX_ASSET_BYTES, MAX_COHORT_FILES, MANIFEST_PATH, mediaCohort, validateRelease } from '../../infra/shared-media/protocol.mjs';
 import { planSharedMedia, planSharedMediaPruning, stageSharedMedia, stripPublishedMedia, verifyPublishedMedia, sha256 } from '../../tools/lib/sharedMediaPublisher.mjs';
 import { sharedMediaVercelConfig } from '../../tools/lib/sharedMediaConfig.mjs';
 
@@ -33,14 +33,14 @@ async function fixture(run) {
 }
 
 function publication(plan) {
-  const release = { schemaVersion: 2, provider: 'cloudflare-static-free', enabled: true, cohorts: {} };
-  for (const cohort of COHORTS) release.cohorts[cohort] = {
+  const release = { schemaVersion: plan.schemaVersion, provider: 'cloudflare-static-free', enabled: true, cohorts: {} };
+  for (const cohort of cohortsForVersion(plan.schemaVersion)) release.cohorts[cohort] = {
     origin: `https://12345678-literacy-media-${cohort}.example.workers.dev`,
     manifestSha256: plan.cohorts[cohort].manifestSha256, files: plan.cohorts[cohort].files.length
   };
   return { release, fetchImpl: async url => {
     const parsed = new URL(url);
-    const cohort = COHORTS.find(name => parsed.hostname.startsWith(`12345678-literacy-media-${name}.`));
+    const cohort = cohortsForVersion(plan.schemaVersion).find(name => parsed.hostname.startsWith(`12345678-literacy-media-${name}.`));
     if (parsed.pathname === MANIFEST_PATH) return new Response(plan.cohorts[cohort].body);
     const file = plan.files.find(file => file.pathname === decodeURIComponent(parsed.pathname) && file.cohort === cohort);
     return file ? new Response(await fs.readFile(file.file)) : new Response('Not found', { status: 404 });
@@ -100,6 +100,9 @@ test('planner and staging preserve source, use bounded static-only collections a
   assert.equal(await fs.readFile(path.join(f.publicRoot, video), 'utf8'), 'native movie');
   const catalog = await fs.readFile(path.join(staging, 'words/assets', MANIFEST_PATH), 'utf8');
   assert.equal(sha256(catalog), plan.cohorts.words.manifestSha256);
+  await fs.writeFile(path.join(staging, 'words/assets', paths[0]), 'staging is independent');
+  assert.equal(await fs.readFile(path.join(f.distRoot, paths[0]), 'utf8'), 'media 0');
+  assert.equal(await fs.readFile(path.join(f.publicRoot, paths[0]), 'utf8'), 'media 0');
 }));
 
 test('build removes only byte-matched published copies and keeps new/changed media usable locally', async () => fixture(async f => {
@@ -196,4 +199,66 @@ test('every published asset is independently byte-verified; corrupted cloud cont
   const corrupted = async url => url.endsWith(MANIFEST_PATH) ? fetchImpl(url) : new Response('corrupt');
   await assert.rejects(verifyPublishedMedia(plan, release, { fetchImpl: corrupted }), /differ|size/);
   assert.ok((await fs.stat(path.join(f.distRoot, paths[0]))).isFile());
+}));
+
+
+test('v3 separates readers and built app assets, verifies every byte and preserves v2 routing', async () => fixture(async f => {
+  await f.write('/guided-reading/world-discovery/book/page.webp', 'reader');
+  await f.write('/assets/main-123.js', 'console.log("app")');
+  await f.write('/assets/main-123.css', 'body{color:black}');
+  const plan = await planSharedMedia({ ...f, schemaVersion: 3 });
+  assert.equal(plan.files.find(x => x.pathname.endsWith('page.webp')).cohort, 'readers');
+  assert.equal(plan.files.find(x => x.pathname.endsWith('.js')).cohort, 'app');
+  const pub = publication(plan);
+  assert.equal(validateRelease(pub.release), true);
+  const verified = await verifyPublishedMedia(plan, pub.release, { fetchImpl: pub.fetchImpl });
+  assert.equal(verified.verified, 7);
+  const config = sharedMediaVercelConfig({ rewrites: [{ source: '/(.*)', destination: '/index.html' }] }, pub.release);
+  for (const file of plan.files) {
+    const route = config.routes.find(x => x.dest?.startsWith('https:') && new RegExp(x.src).test(file.pathname));
+    assert.equal(file.pathname.replace(new RegExp(route.src), route.dest), pub.release.cohorts[file.cohort].origin + file.pathname);
+    assert.ok(config.routes.indexOf(route) > config.routes.findIndex(x => x.handle === 'filesystem'));
+    assert.ok(route.transforms.some(x => x.target.key === 'authorization' && x.op === 'delete'));
+  }
+  await f.write('/assets/main-123.js', 'new app, not published');
+  const current = await planSharedMediaPruning({ ...f, schemaVersion: 3 });
+  await stripPublishedMedia(current, pub.release, pub.fetchImpl);
+  assert.equal(await fs.readFile(path.join(f.distRoot, 'assets/main-123.js'), 'utf8'), 'new app, not published');
+  await assert.rejects(fs.stat(path.join(f.distRoot, 'assets/main-123.css')), { code: 'ENOENT' });
+  assert.equal(await fs.readFile(path.join(f.publicRoot, 'assets/main-123.css'), 'utf8'), 'body{color:black}');
+  assert.equal(mediaCohort('/guided-reading/world-discovery/book/page.webp'), 'art');
+  assert.throws(() => mediaCohort('/assets/main.js'), /Invalid public/);
+}));
+
+test('v4 shards growing word and story collections with identical routing and independent verification', async () => fixture(async f => {
+  const samples = ['Apple', 'map', 'Nose', 'zebra', '1', '%25', '猫'];
+  for (const family of ['isolated_word', 'guided_page', 'supplemental', 'story_page', 'comprehension']) {
+    for (const name of samples) await f.write(`/audio/production/en-US/${family}/${name}.mp3`, `${family}:${name}`);
+  }
+  await f.write('/guided-reading/new/page.webp', 'new reader');
+  await f.write('/assets/current.js', 'current app');
+  await f.write('/learn-decks/cycle-01/lesson-03/lesson.pptx', 'classroom deck');
+  const plan = await planSharedMedia({ ...f, schemaVersion: 4 });
+  const pub = publication(plan);
+  assert.equal(validateRelease(pub.release), true);
+  assert.equal(plan.files.find(file => file.pathname.endsWith('.pptx')).cohort, 'art');
+  assert.equal((await verifyPublishedMedia(plan, pub.release, { fetchImpl: pub.fetchImpl })).verified, plan.files.length);
+  const config = sharedMediaVercelConfig({ rewrites: [{ source: '/(.*)', destination: '/index.html' }] }, pub.release);
+  for (const file of plan.files) {
+    const route = config.routes.find(row => row.dest?.startsWith('https:') && new RegExp(row.src).test(file.pathname));
+    assert.ok(route, file.pathname);
+    assert.equal(file.pathname.replace(new RegExp(route.src), route.dest), pub.release.cohorts[file.cohort].origin + file.pathname);
+    assert.ok(config.routes.indexOf(route) > config.routes.findIndex(row => row.handle === 'filesystem'));
+    assert.ok(route.transforms.some(row => row.target.key === 'cookie' && row.op === 'delete'));
+  }
+  for (const family of ['isolated_word', 'guided_page', 'supplemental', 'story_page', 'comprehension']) {
+    const prefix = family === 'isolated_word' ? 'words' : 'stories';
+    assert.equal(mediaCohort(`/audio/production/en-US/${family}/Apple.mp3`, 4), `${prefix}-a`);
+    assert.equal(mediaCohort(`/audio/production/en-US/${family}/Nose.mp3`, 4), `${prefix}-b`);
+  }
+  await f.write('/audio/production/en-US/isolated_word/cat.mp3', 'unpublished update');
+  await stripPublishedMedia(await planSharedMediaPruning({ ...f, schemaVersion: 4 }), pub.release, pub.fetchImpl);
+  assert.equal(await fs.readFile(path.join(f.distRoot, paths[0]), 'utf8'), 'unpublished update');
+  await assert.rejects(fs.stat(path.join(f.distRoot, 'guided-reading/new/page.webp')), { code: 'ENOENT' });
+  assert.equal(await fs.readFile(path.join(f.publicRoot, 'guided-reading/new/page.webp'), 'utf8'), 'new reader');
 }));

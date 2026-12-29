@@ -1,5 +1,6 @@
 {
   "installCommand": "npm ci --include=dev --no-audit --no-fund",
+  "ignoreCommand": "node tools/ignoreUnchangedDeployment.mjs",
   "buildCommand": "npm run check:security-remediation && npm run build && npm run check:public-source-maps",
   "rewrites": [
     {

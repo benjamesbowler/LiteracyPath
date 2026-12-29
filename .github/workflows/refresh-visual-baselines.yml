@@ -24,6 +24,7 @@ on:
           - phonics-menu
           - skills-trail
           - teacher-simplicity
+          - storage-regression
       ipad_assessment_only:
         description: UI chrome only — verify the changed Home and current phonics contract, plus iPad assessment clarity and collection
         required: false
@@ -49,6 +50,15 @@ on:
         required: false
         default: false
         type: boolean
+      storage_phase:
+        description: Storage verification only — full, unit contracts, or final build after verified media publication
+        required: false
+        default: full
+        type: choice
+        options:
+          - full
+          - unit
+          - build
       phonics_layout_only:
         description: Phonics only — verify a CSS follow-up and remaining device gates after source and playthrough checks
         required: false
@@ -56,11 +66,12 @@ on:
         type: boolean
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}${{ inputs.scope == 'storage-regression' && format('-storage-{0}', inputs.storage_phase) || '' }}
   cancel-in-progress: true
 
 jobs:
   refresh:
+    if: inputs.scope != 'storage-regression'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -478,6 +489,36 @@ jobs:
       - name: Stop local Supabase
         if: always() && inputs.scope != 'teacher-simplicity' && steps.audit-supabase-cli.outcome == 'success'
         run: supabase stop --no-backup
+
+  storage-regression:
+    if: inputs.scope == 'storage-regression'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Free unused SDK space on this disposable hosted runner
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - name: Install pinned audio verification tools
+        run: bash tools/installFullUnitFfmpeg.sh
+      - name: Verify all unit contracts
+        if: inputs.storage_phase != 'build'
+        run: |
+          export PATH="${RUNNER_TEMP}/literacy-verification-ffmpeg-8.1.2/bin:${PATH}"
+          node --test --test-concurrency=4 tests/unit/*.test.js
+      - run: npm run lint -- --max-warnings=0
+      - run: npm run build
+        if: inputs.storage_phase != 'unit'
+      - run: npm run check:repo-hygiene
+      # This public-repository job uses a standard free runner. Keep proof in
+      # job logs; do not upload large artifacts or create a build cache.
 
   phonics-regression:
     if: inputs.scope == 'phonics-overhaul' && !inputs.verify_only
