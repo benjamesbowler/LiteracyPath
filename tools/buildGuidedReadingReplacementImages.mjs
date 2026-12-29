@@ -50,6 +50,33 @@ export async function reviewedSiblingImageDeliveries() {
     if (!observation?.trim()) throw Error("Missing sequence review for " + path);
     if (path.startsWith("/guided-reading/")) images.push({path, sha256});
   }
+  // Derive versioned delivery paths from the registered edition. The earlier
+  // school art has different pixels even where the canonical URL stayed fixed.
+  const record = await fs.readFile(path.join(root, "source-art/guided-reading-remediation/2026-12-29/book-art.json"));
+  if (hash(record) !== "8e2b5964bc6943bd03d85dd06e2e2d4e5641d7e9d4b8a340220fbc2954315333") {
+    throw Error("The approved 29 December picture inventory changed");
+  }
+  const { assets } = JSON.parse(record);
+  const expanded = new Map();
+  for (const row of assets) {
+    if (!/^[a-f0-9]{64}$/.test(row.sha256) || !/^[a-f0-9]{64}$/.test(row.reviewSha256) || row.bytes <= 0) {
+      throw Error("Incomplete reading art record for " + row.path);
+    }
+    if (row.pixel) {
+      const expected = "/guided-reading/reading-room/" + row.book + "/" + (row.ordinal ? "page-" + row.ordinal : "cover") + ".webp";
+      if (row.path !== expected || !row.inspected || !/^(look|story)-[0-9]{3}$/.test(row.book)) throw Error("Incorrect picture binding " + row.path);
+      const ordinals = expanded.get(row.book) || [];
+      ordinals.push(row.ordinal);
+      expanded.set(row.book, ordinals);
+    } else if (!/^[a-f0-9]{64}$/.test(row.previous) || row.previous === row.sha256) {
+      throw Error("Missing prior picture identity for " + row.path);
+    }
+    images.push({path: row.path, sha256: row.sha256});
+  }
+  if (assets.length !== 4981 || expanded.size !== 553 ||
+    [...expanded.values()].some(pages => pages.join(",") !== "0,1,2,3,4,5,6,7,8")) {
+    throw Error("Incomplete 29 December reading art");
+  }
   if (new Set(images.map(image => image.path)).size !== images.length) throw Error("Duplicate sibling image review path");
   return images.sort((left, right) => left.path.localeCompare(right.path));
 }

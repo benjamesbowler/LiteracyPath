@@ -4,7 +4,7 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   "bob-and-nan-01": Object.freeze({
     oral: Object.freeze({
       prompt: "What changes when Bob and Nan find each other?",
-      listenFor: "Bob and Nan each ran alone. Now they run together, rest and ask for another run."
+      listenFor: "They each ran alone. Now they run and rest together. They both have a running pal."
     }),
     visual: Object.freeze({
       page: 7,
@@ -20,7 +20,7 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
     visual: Object.freeze({
       page: 7,
       prompt: "What can Bob and Nan see from here that they could not see on the swings?",
-      lookFor: "The park spread out below the hill, beyond the trees."
+      lookFor: "They can see the whole park below them."
     })
   }),
   "bob-and-nan-03-fluff": Object.freeze({
@@ -58,13 +58,13 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   }),
   "bob-and-nan-06-zoo": Object.freeze({
     oral: Object.freeze({
-      prompt: "How do Nan and Bob keep track of the animals during their zoo visit?",
-      listenFor: "Describes the picture card filling up as they find the lion, parrot, fish, frog, gorilla, and elephant."
+      prompt: "What helps Bob and Nan find all six animals?",
+      listenFor: "They look at the pictures on their zoo card."
     }),
     visual: Object.freeze({
       page: 8,
-      prompt: "What proves that Nan and Bob completed their animal search?",
-      lookFor: "Locates all six checked animal icons on the card they hold near the zoo exit."
+      prompt: "What shows you that Nan and Bob found all six animals?",
+      lookFor: "There is a green check mark beside each animal on their card."
     })
   }),
   "bob-and-nan-07-birthday": Object.freeze({
@@ -80,13 +80,13 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   }),
   "bob-and-nan-08-sick": Object.freeze({
     oral: Object.freeze({
-      prompt: "What do Nan and Bob do while their bodies get well again?",
-      listenFor: "Retells their sleep, drinking water, and two days of rest before they can run with Fluff again."
+      prompt: "What do Bob and Nan do while they are sick?",
+      listenFor: "They rest in bed for two days and have warm drinks."
     }),
     visual: Object.freeze({
       page: 4,
-      prompt: "Which clues make this look like a restful moment for Nan and Fluff?",
-      lookFor: "Sees Nan asleep under her blanket with Fluff curled up nearby."
+      prompt: "What are Nan and Fluff doing?",
+      lookFor: "Nan is asleep under her blanket. Fluff is curled up nearby."
     })
   }),
   "bob-and-nan-09-read": Object.freeze({
@@ -102,13 +102,13 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   }),
   "bob-and-nan-10-vet": Object.freeze({
     oral: Object.freeze({
-      prompt: "Why do Nan and Bob take Fluff to the vet, and how does the visit help?",
-      listenFor: "Links Fluff's sore leg to the vet's check, medicine, and rest before he runs again weeks later."
+      prompt: "Why does Fluff go to the vet, and how does the visit help?",
+      listenFor: "Fluff’s sore leg still hurts after a rest. The vet checks his leg and gives him medicine. After more rest, Fluff can run again."
     }),
     visual: Object.freeze({
       page: 5,
-      prompt: "How are the vet and the children helping Fluff feel safe during the check?",
-      lookFor: "Observes the vet gently examining the raised paw while Nan and Bob remain close."
+      prompt: "What does the vet do while Nan and Bob stay close to Fluff?",
+      lookFor: "The vet gently holds Fluff’s paw."
     })
   }),
   "james-and-anna-01-space": Object.freeze({
@@ -118,8 +118,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
     }),
     visual: Object.freeze({
       page: 3,
-      prompt: "Which parts of Anna's drawing will guide the rocket build?",
-      lookFor: "Identifies the planned wings and pointed nose cone on the paper in front of Anna."
+      prompt: "Which parts of the rocket did Anna draw?",
+      lookFor: "Anna has drawn two wings and a pointy nose."
     })
   }),
   "james-and-anna-02-chips": Object.freeze({
@@ -147,12 +147,12 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   "james-and-anna-04-dentist": Object.freeze({
     oral: Object.freeze({
       prompt: "What helps James and Anna get through their dental checks?",
-      listenFor: "Mom comes with them; the fish and book occupy them while waiting. James breathes in, and the dentist sings during Anna’s check."
+      listenFor: "Mom goes in with them. Both children take a breath, and the dentist sings while Anna opens wide."
     }),
     visual: Object.freeze({
       page: 9,
       prompt: "How does James look after his checkup?",
-      lookFor: "Contrasts his excited, relieved expression with Anna still waiting for her turn."
+      lookFor: "James is smiling as he runs back to Anna. She is still waiting for her turn."
     })
   }),
   "james-and-anna-05-tree-house": Object.freeze({
@@ -180,18 +180,18 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   "ja-b-07": Object.freeze({
     oral: Object.freeze({
       prompt: "How does Anna help James when he forgets what to say?",
-      listenFor: "Explains how her steady thumbs-up prompts a deep breath and the roar he practised."
+      listenFor: "Anna smiles and gives him a thumbs-up. James takes a deep breath and roars."
     }),
     visual: Object.freeze({
       page: 9,
       prompt: "What does Anna do to help James?",
-      lookFor: "Uses James's frozen expression and Anna's calm eye contact and raised thumb."
+      lookFor: "Anna looks at James, smiles and gives him a thumbs-up."
     })
   }),
   "ja-b-08": Object.freeze({
     oral: Object.freeze({
       prompt: "How do James and Anna help put things right after the chase?",
-      listenFor: "James holds Bella’s lead to keep the pets out of the bed while Anna supports the bent flowers."
+      listenFor: "James holds Bella’s leash to keep her away from the flowers. Anna props up the bent stems."
     }),
     visual: Object.freeze({
       page: 10,
@@ -201,30 +201,30 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   }),
   "ja-b-09": Object.freeze({
     oral: Object.freeze({
-      prompt: "Which piece of Anna's advice finally helps James ride without falling?",
-      listenFor: "Explains that James looks ahead, pedals through the wobble, and gains balance."
+      prompt: "What does James do to keep his bike steady?",
+      listenFor: "He looks ahead and keeps both hands on the handlebars."
     }),
     visual: Object.freeze({
       page: 6,
-      prompt: "At what moment does James realise he is truly riding the bike?",
-      lookFor: "Finds his forward gaze, stiff arms, moving red bike, and expression changing into joy."
+      prompt: "Look at James on his bike. What tells you he is enjoying the ride?",
+      lookFor: "He looks ahead and smiles as he rides."
     })
   }),
   "ja-b-10": Object.freeze({
     oral: Object.freeze({
-      prompt: "How do they deal with the night noise and the damage to the tent?",
-      listenFor: "They stay inside and Dad checks the fox outside. In the morning Anna patches the place Chips chewed."
+      prompt: "What do the children do when they hear the fox? How does Anna fix the tent in the morning?",
+      listenFor: "They stay in the tent while Dad goes outside. In the morning Anna puts a patch over the hole Chips chewed."
     }),
     visual: Object.freeze({
       page: 14,
       prompt: "What stops Chips from spoiling Anna’s repair?",
-      lookFor: "Dad holds Chips’s lead while Anna presses the patch over the hole."
+      lookFor: "Dad holds Chips’s leash while Anna presses the patch over the hole."
     })
   }),
   "ab-c-01": Object.freeze({
     oral: Object.freeze({
       prompt: "What changes Aiden's mind about Grade 1 during his first day?",
-      listenFor: "Connects Betty's joke, Mom's note, the number puzzles, a correct answer, and the science activity."
+      listenFor: "Betty makes him laugh when his pen slips. He earns a star for a right answer. He has fun watching the woodlouse."
     }),
     visual: Object.freeze({
       page: 7,
@@ -234,30 +234,30 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   }),
   "ab-c-02": Object.freeze({
     oral: Object.freeze({
-      prompt: "Why does Aiden sell the foam sword but keep Nelly the elephant?",
-      listenFor: "Recognises that he can let Rosa enjoy one forgotten toy while the old elephant still carries personal meaning."
+      prompt: "What did Aiden and Betty buy with the money from the sale? Which toy did Aiden keep?",
+      listenFor: "They bought a reading tent. Aiden kept Nelly, his toy elephant, to take into the tent."
     }),
     visual: Object.freeze({
       page: 13,
       prompt: "What tells you how Aiden feels about Nelly?",
-      lookFor: "Aiden hugs the toy elephant close beside the reading tent."
+      lookFor: "He holds his toy elephant close to his chest with both arms."
     })
   }),
   "ab-c-03": Object.freeze({
     oral: Object.freeze({
       prompt: "How does Betty’s rainy-day plan change their trip?",
-      listenFor: "Her map joins the beach, harbor and lighthouse into a route they follow. Aiden wants to keep the map at the end."
+      listenFor: "Betty draws a map while it rains. When the rain stops, she leads the family from the beach to the harbor and the lighthouse."
     }),
     visual: Object.freeze({
       page: 10,
-      prompt: "What makes the lighthouse view feel much larger than the cottage beach?",
-      lookFor: "Ranges across curving bays, distant headlands, the fishing village, and silver sea at the horizon."
+      prompt: "What does the family see when they look down from the lighthouse?",
+      lookFor: "They can see the beach, the little harbor and the coast stretching far into the distance."
     })
   }),
   "ab-c-04": Object.freeze({
     oral: Object.freeze({
-      prompt: "How can you tell Socks is beginning to trust his new home?",
-      listenFor: "He starts curled in the carrier. Later he approaches the children for a stroke and settles close to Aiden drawing."
+      prompt: "What does Socks do when he starts to feel safe in his new home?",
+      listenFor: "At first Socks stays curled up in his carrier. Later he lets the children pet him. He rests near Aiden as the boy draws."
     }),
     visual: Object.freeze({
       page: 5,
@@ -267,8 +267,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   }),
   "ab-c-05": Object.freeze({
     oral: Object.freeze({
-      prompt: "Which drawing helps Aiden guess where Socks might be? How did Socks get there?",
-      listenFor: "Aiden remembers the warm radiator. The gap under the side gate and pawprints at the cat flap show how Socks got inside."
+      prompt: "Which drawing helped Aiden guess where Socks might be? How did Socks get there?",
+      listenFor: "The drawing of the radiator gave Aiden the idea. Socks could squeeze under the gate. His muddy pawprints showed he went through Mrs. Obi’s cat flap."
     }),
     visual: Object.freeze({
       page: 12,
@@ -300,19 +300,19 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   }),
   "ab-c-08": Object.freeze({
     oral: Object.freeze({
-      prompt: "What happens when Aiden’s request to stop does not stop Marcus?",
-      listenFor: "Aiden and Betty tell Miss Okafor. She says Aiden did nothing wrong, speaks to Marcus, and checks on Aiden all week."
+      prompt: "What did Aiden and Betty do when Marcus kept calling Aiden names?",
+      listenFor: "They went together to tell Miss Okafor. She listened, spoke to Marcus and checked on Aiden."
     }),
     visual: Object.freeze({
       page: 13,
-      prompt: "How can you tell Aiden has someone listening to him here?",
+      prompt: "Who is listening to Aiden? What is that person doing?",
       lookFor: "Miss Okafor kneels beside Aiden, faces him, and gives him her attention."
     })
   }),
   "ab-c-09": Object.freeze({
     oral: Object.freeze({
       prompt: "How does Betty's experience help Aiden worry less about losing his tooth?",
-      listenFor: "Notes her explanation, calm handling of her own tooth, brief discomfort, and smile at the new gap."
+      listenFor: "Betty shows him the gap in her smile. She tells him it only hurt for a second."
     }),
     visual: Object.freeze({
       page: 11,
@@ -322,30 +322,30 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   }),
   "ab-c-10": Object.freeze({
     oral: Object.freeze({
-      prompt: "What question does Aiden bring away from the castle, and how does he answer it?",
-      listenFor: "He wonders what the dark room was used for. A book reveals a food storeroom, so he adds barrels to his drawing."
+      prompt: "What did Aiden want to know about the dark room? How did he find out?",
+      listenFor: "He wanted to know what the room was for. A picture in a book showed him that people stored food there."
     }),
     visual: Object.freeze({
       page: 13,
       prompt: "How is Aiden using the book to finish his own drawing?",
-      lookFor: "The open reference book shows the food storeroom; Aiden adds barrels to his separate castle drawing."
+      lookFor: "Aiden looks at the barrels in the book and draws barrels in his own picture of the castle."
     })
   }),
   "dino-pals-01-chompys-big-lunch": Object.freeze({
     oral: Object.freeze({
       prompt: "How is Chompy's tummy different at the beginning and the end?",
-      listenFor: "Connects the repeated morning rumble with Sunny sharing her lunch and the quiet tummy at night."
+      listenFor: "His tummy rumbles in the morning. Sunny shares her fruit with him. By bedtime his tummy is quiet."
     }),
     visual: Object.freeze({
       page: 6,
-      prompt: "How does Chompy look after eating berries, leaves, and Sunny's lunch?",
-      lookFor: "Notices his rounded tummy and relaxed face after the rumbling finally stops."
+      prompt: "How does Chompy look after Sunny shares her fruit with him?",
+      lookFor: "His tummy is round and he looks relaxed."
     })
   }),
   "dino-pals-02-sunnys-rainy-day": Object.freeze({
     oral: Object.freeze({
-      prompt: "How does Sunny change the other Dino Pals' idea of a rainy day?",
-      listenFor: "Compares the three friends sheltering under leaves with their choice to enter after Sunny makes a small splash."
+      prompt: "What did Sunny do when her friends frowned?",
+      listenFor: "She stopped jumping and tapped the water gently. Her friends stepped in."
     }),
     visual: Object.freeze({
       page: 6,
@@ -356,29 +356,29 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   "dino-pals-03-dozy-wont-wake-up": Object.freeze({
     oral: Object.freeze({
       prompt: "Why does Chompy's idea wake Dozy when the loud calls do not?",
-      listenFor: "Explains that the smell of hot berry buns catches sleepy Dozy's attention."
+      listenFor: "Dozy smells the hot berry buns. He sniffs and opens one eye."
     }),
     visual: Object.freeze({
       page: 7,
-      prompt: "Which small changes show that Dozy has finally noticed the picnic lunch?",
-      lookFor: "Finds Dozy sniffing and opening one eye toward the food."
+      prompt: "What has changed about Dozy’s face?",
+      lookFor: "One eye is open. Small curved lines by his nose show him sniffing."
     })
   }),
   "dino-pals-04-grumpy-needs-help": Object.freeze({
     oral: Object.freeze({
-      prompt: "What changes Grumpy's mind about accepting help with the rock?",
-      listenFor: "When Grumpy pulls, the rock sinks deeper. He needs help to push it from the side."
+      prompt: "Why does Grumpy ask his friends to push the rock?",
+      listenFor: "When Grumpy pulls, the rock sinks deeper. His friends can push it to one side."
     }),
     visual: Object.freeze({
       page: 7,
-      prompt: "Who pushes the rock when Grumpy calls for help?",
-      lookFor: "Sunny and Dozy push together while the others watch. Grumpy’s tail springs free."
+      prompt: "How do Grumpy’s friends free his tail?",
+      lookFor: "Two friends push the rock to one side. Grumpy can lift his tail again."
     })
   }),
   "dino-pals-05-bossy-makes-a-plan": Object.freeze({
     oral: Object.freeze({
       prompt: "Why does Bossy change the picnic jobs?",
-      listenFor: "Names the trouble with the first jobs and explains how the Pals show jobs they can do."
+      listenFor: "Chompy eats the berries. Wiggly scatters the leaves. Dozy falls asleep. They need different jobs."
     }),
     visual: Object.freeze({
       page: 7,
@@ -388,30 +388,30 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   }),
   "dino-pals-06-bouncy-bumps-into-everything": Object.freeze({
     oral: Object.freeze({
-      prompt: "How does Bouncy turn repeated accidents into a safer choice?",
-      listenFor: "Connects Bouncy helping clear each mess with checking the path and choosing an empty field for the final bounce."
+      prompt: "Where does Bouncy choose to bounce after the accidents?",
+      listenFor: "Bouncy helps clear up each mess. Then he checks where he will land and finds an empty field."
     }),
     visual: Object.freeze({
       page: 8,
-      prompt: "Why is the wide meadow a better bouncing place than the busy paths?",
-      lookFor: "Sees open ground around Bouncy and space for him to watch each landing."
+      prompt: "Why can Bouncy bounce safely in this empty field?",
+      lookFor: "There is space all around him. He can see where he will land."
     })
   }),
   "dino-pals-07-wigglys-messy-day": Object.freeze({
     oral: Object.freeze({
       prompt: "How do Wiggly and Dozy make room for the long tail?",
-      listenFor: "Describes Wiggly apologizing to Fancy, Dozy marking a wide space, and slow swishes inside the stones."
+      listenFor: "Dozy marks a wide space with stones. Wiggly swishes the tail slowly inside the ring."
     }),
     visual: Object.freeze({
       page: 8,
       prompt: "How do the bright stones help Wiggly move without bumping nearby things?",
-      lookFor: "Uses the ring of stones to show the full amount of room the long tail needs."
+      lookFor: "They show Wiggly how much room the tail needs."
     })
   }),
   "dino-pals-08-zippy-slows-down": Object.freeze({
     oral: Object.freeze({
       prompt: "How does slowing down help Zippy find the way home?",
-      listenFor: "Explains how recognizing the blue flowers and walking slowly lead Zippy back to the bent tree and the route home."
+      listenFor: "Zippy sees the three blue flowers that mark the turn. He walks slowly past them to the bent tree and finds his way home."
     }),
     visual: Object.freeze({
       page: 5,
@@ -421,8 +421,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   }),
   "dino-pals-09-honkys-inside-voice": Object.freeze({
     oral: Object.freeze({
-      prompt: "When is Honky's big voice unhelpful, and when does everyone need it?",
-      listenFor: "Contrasts leaves shaken onto breakfast with the loud call through rain that brings the meal into the cave."
+      prompt: "When does Honky’s loud voice cause trouble? When does it help?",
+      listenFor: "At breakfast his loud call makes leaves fall on the fruit. When it rains, everyone can hear him call them into the cave."
     }),
     visual: Object.freeze({
       page: 7,
@@ -432,35 +432,35 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   }),
   "dino-pals-10-cheekys-prank-goes-wrong": Object.freeze({
     oral: Object.freeze({
-      prompt: "How does slipping in his own mud help Cheeky rethink the pranks?",
-      listenFor: "Connects Cheeky and Fancy slipping with helping her up, scrubbing the rock, and asking both friends what makes them laugh."
+      prompt: "What does Cheeky do after he slips in the mud too?",
+      listenFor: "He helps Fancy up, cleans the rock and asks his friends what makes them laugh."
     }),
     visual: Object.freeze({
       page: 3,
-      prompt: "How can you tell that Wiggly does not like the hat over his eyes?",
-      lookFor: "Contrasts Cheeky's laugh with Wiggly's covered eyes and unhappy reaction."
+      prompt: "What does Wiggly do when the hat covers his eyes?",
+      lookFor: "The leaf covers Wiggly’s eyes and he frowns. Only Cheeky laughs."
     })
   }),
   "dino-pals-11-shys-secret-gift": Object.freeze({
     oral: Object.freeze({
       prompt: "What do the Pals do after they find out who left the gifts?",
-      listenFor: "Connects the secret presents with a gift from every Pal waiting for Shy the next morning."
+      listenFor: "The next morning, every Pal leaves a gift for Shy."
     }),
     visual: Object.freeze({
       page: 9,
-      prompt: "Which clues let Sunny know who has been leaving gifts on the rock?",
-      lookFor: "Spots two small mint-green feet and a grass bracelet appearing from behind the rock."
+      prompt: "What can Sunny see on the rock and just behind it?",
+      lookFor: "A grass bracelet lies on the rock. Two little green feet stick out behind it."
     })
   }),
   "dino-pals-12-fancys-bad-day": Object.freeze({
     oral: Object.freeze({
       prompt: "How do Fancy and Wiggly flatten the folded leaf fan?",
-      listenFor: "Explains that Wiggly brings water, Fancy wets the leaves, and her own tail presses the damp fold flat."
+      listenFor: "Wiggly brings water. Fancy wets the leaves and presses them flat with her tail."
     }),
     visual: Object.freeze({
       page: 10,
       prompt: "What does Fancy do after wetting the folded leaves?",
-      lookFor: "Finds Fancy pressing the damp fan against the rock with her tail; Wiggly does not press it for her."
+      lookFor: "She uses her tail to press the wet fan against the rock."
     })
   }),
   "dino-pals-13-clumsy-to-the-rescue": Object.freeze({
@@ -476,63 +476,63 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   }),
   "dino-pals-14-what-is-flappy": Object.freeze({
     oral: Object.freeze({
-      prompt: "How does Flappy reach the nest even though flapping straight up does not work?",
-      listenFor: "Links claws gripping the ground and bark with climbing up, then gliding down from a higher branch."
+      prompt: "How does Flappy reach the nest when he can’t fly straight up?",
+      listenFor: "Flappy grips the bark with his claws and climbs to a higher branch. Then he glides down into the nest."
     }),
     visual: Object.freeze({
       page: 12,
       prompt: "Where does Flappy glide from to reach the nest?",
-      lookFor: "Traces the short downward glide from the branch above into the nest."
+      lookFor: "He glides down from the branch above the nest."
     })
   }),
   "dino-pals-15-sneezy-and-the-waterfall": Object.freeze({
     oral: Object.freeze({
-      prompt: "How does the sneeze that usually causes trouble become exactly what the waterfall needs?",
-      listenFor: "Relates Sneezy's powerful blast to scattering the rock blockage and releasing the stream."
+      prompt: "How does Sneezy get the water flowing again?",
+      listenFor: "His sneeze blows away the loose rocks that blocked the stream."
     }),
     visual: Object.freeze({
       page: 11,
-      prompt: "Which changes show the force and result of Sneezy's enormous sneeze?",
-      lookFor: "Sees the rocks flying away from the blockage as the trapped water begins to rush through."
+      prompt: "When Sneezy sneezes, how do the rocks and the water move?",
+      lookFor: "The rocks fly away and the water rushes through the gap."
     })
   }),
   "dino-pals-16-chompy-and-grumpys-day-out": Object.freeze({
     oral: Object.freeze({
-      prompt: "What does Grumpy's last call about the berries tell us about his day with Chompy?",
-      listenFor: "Uses the better-berries invitation to explain how Grumpy chooses to share after rescuing Chompy."
+      prompt: "How does Grumpy help Chompy again after the rescue?",
+      listenFor: "Grumpy tells Chompy where to find the best berries, even after stopping his rest to help him."
     }),
     visual: Object.freeze({
       page: 9,
-      prompt: "How does Grumpy's club tail work as a rescue tool for Chompy?",
-      lookFor: "Shows the tail lowered into the ditch, Chompy gripping it, and Grumpy pulling upward."
+      prompt: "How does Grumpy get Chompy out of the ditch?",
+      lookFor: "Grumpy lowers his tail into the ditch. Chompy holds on and Grumpy pulls him out."
     })
   }),
   "dino-pals-17-the-sunny-hollow-games": Object.freeze({
     oral: Object.freeze({
       prompt: "Why does Bossy need more than one space for winners?",
-      listenFor: "Names different Pals winning different games and connects them with the change from one winner to a winner for each game."
+      listenFor: "Each game has a winner. Zippy wins the race and Bouncy jumps the farthest."
     }),
     visual: Object.freeze({
       page: 7,
       prompt: "What has Shy done with the pebbles?",
-      lookFor: "Points to the neat row as a different kind of success from running, jumping or honking."
+      lookFor: "Shy has put the pebbles in a neat row."
     })
   }),
   "dino-pals-18-dozys-wonderful-dream": Object.freeze({
     oral: Object.freeze({
       prompt: "What makes Dozy's last cloud bed better than the earlier clouds?",
-      listenFor: "Explains how the solid rock stops the thin cloud bed from drifting, sagging or bouncing; Sunny can rest beside Dozy."
+      listenFor: "The rock stays still under the soft cloud. Now Dozy and Sunny can rest side by side."
     }),
     visual: Object.freeze({
       page: 8,
       prompt: "Where does the golden stream lead Dozy?",
-      lookFor: "Follows the golden water toward the solid rocky peak below the drifting clouds."
+      lookFor: "The golden stream leads downhill toward a rocky peak."
     })
   }),
   "dino-pals-19-zippys-race": Object.freeze({
     oral: Object.freeze({
-      prompt: "What does Zippy do differently on the morning after the race?",
-      listenFor: "Contrasts five tiring practice loops with one easy lap and stopping beside Sunny."
+      prompt: "How does Zippy change his practice the morning after the race?",
+      listenFor: "Before the race he runs five laps and then one more. The next morning he runs one easy lap and stops beside Sunny."
     }),
     visual: Object.freeze({
       page: 10,
@@ -543,45 +543,45 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   "dino-pals-20-the-big-storm": Object.freeze({
     oral: Object.freeze({
       prompt: "Pick one Dino Pal. How does that friend help before the storm?",
-      listenFor: "Listen for one job and how it helps. Honky calls the scattered Pals back, or Shy leads them to shelter in Cozy Cave."
+      listenFor: "Honky calls the Pals back together. Shy shows them the way to Cozy Cave."
     }),
     visual: Object.freeze({
       page: 11,
       prompt: "What stays dry inside the cave while rain falls outside?",
-      lookFor: "Contrasts the rain outside with the sheltered Pals and Dozy's dry blue pillow."
+      lookFor: "The Pals and Dozy’s blue pillow stay dry inside the cave."
     })
   }),
   "dino-pals-21-fancys-moonleaf-arch": Object.freeze({
     oral: Object.freeze({
       prompt: "What does Fancy change after the first moonleaf arch falls in the breeze?",
-      listenFor: "Replaces rolling round bases with Grumpy's flat stones, lowers the curve, and secures the leaves with grass knots."
+      listenFor: "Fancy uses flat stones, makes the arch lower and ties the leaves with grass."
     }),
     visual: Object.freeze({
       page: 5,
-      prompt: "Why should Grumpy's stones hold the arch more steadily than Fancy's first three?",
-      lookFor: "Compares the broad flat stones staying in a row with the earlier round ones that rolled apart."
+      prompt: "Why do the flat stones work better?",
+      lookFor: "The first stones rolled apart. The flat stones stay in a row."
     })
   }),
   "dino-pals-22-shys-sinking-path": Object.freeze({
     oral: Object.freeze({
-      prompt: "How do tiny beetles give Shy a safe route for the heavy berry baskets?",
-      listenFor: "Explains that their dry tracks curve around the deep mud, so Shy marks the same detour."
+      prompt: "How did Shy find dry ground?",
+      listenFor: "He saw beetles walk around the mud and followed them."
     }),
     visual: Object.freeze({
       page: 7,
-      prompt: "How will the yellow leaves keep the basket carriers away from the sinking stone?",
-      lookFor: "Traces the bright marked curve along firm ground around the muddy patch."
+      prompt: "How can the friends carrying baskets get around the mud?",
+      lookFor: "They can follow the yellow leaves around the mud."
     })
   }),
   "dino-pals-23-flappys-fern-delivery": Object.freeze({
     oral: Object.freeze({
-      prompt: "Why can Flappy carry the roof fern straight after changing its shape?",
-      listenFor: "Relates rolling and tying the broad leaf into a narrow bundle to reducing the wind's push and clearing his view."
+      prompt: "How does rolling up the fern help Flappy carry it?",
+      listenFor: "The narrow bundle catches less wind. Flappy can see past it and fly straight to the cave."
     }),
     visual: Object.freeze({
       page: 3,
       prompt: "What does the wind do to Flappy and the wide fern?",
-      lookFor: "Notices the broad fern catching the wind and carrying Flappy around with it."
+      lookFor: "Wind catches the fern on both sides and spins Flappy around."
     })
   }),
   "dino-pals-24-clumsys-steady-bowls": Object.freeze({
@@ -597,46 +597,46 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
   }),
   "dino-pals-25-sneezys-seed-cloud": Object.freeze({
     oral: Object.freeze({
-      prompt: "Why does dampness solve the seed-fluff problem better than another sneeze?",
-      listenFor: "Contrasts dry fluff bursting wider with wet seeds sticking to the stream stone and broad leaf."
+      prompt: "Why does the wet leaf work better than a sneeze?",
+      listenFor: "The sneeze scattered the fluff. The fluff sticks to a wet leaf."
     }),
     visual: Object.freeze({
       page: 5,
-      prompt: "Which clue gives Sneezy a new idea for gathering the airborne seeds?",
-      lookFor: "Finds a small patch of matching white fluff held still on the damp stone beside the stream."
+      prompt: "What does Sneezy spot by the stream?",
+      lookFor: "Some fluff is stuck to a wet rock by the stream."
     })
   }),
   "dino-pals-26-sunnys-two-part-picnic": Object.freeze({
     oral: Object.freeze({
       prompt: "How does Sunny keep Grumpy cool and Chompy's berries warm?",
-      listenFor: "Uses the clear boundary on Big Flat Rock to give Grumpy cool shade and Chompy sun-warmed berries."
+      listenFor: "Grumpy gets the shady part of the rock. The berries stay in the sun."
     }),
     visual: Object.freeze({
       page: 5,
       prompt: "Where is the sunny part of the rock? Where is the shade?",
-      lookFor: "Identifies the sharp line separating the bright sunny surface from the fern's cool shadow."
+      lookFor: "The fern casts a shadow on part of the rock. The rest is in the sun."
     })
   }),
   "dino-pals-27-bossys-three-paths": Object.freeze({
     oral: Object.freeze({
-      prompt: "Why does Bossy add more ways across the pool?",
-      listenFor: "Zippy can hop over the first gaps, but Grumpy needs closer stones. The branch and edge path give other ways across."
+      prompt: "Why does Bossy add more stones to the path?",
+      listenFor: "Grumpy cannot step across the wide gaps. With more stones, the gaps are small enough for him."
     }),
     visual: Object.freeze({
       page: 6,
-      prompt: "How can each crossing option suit a different Dino Pal?",
-      lookFor: "Distinguishes close-set stones, one stable branch, and a shallow pool edge as separate routes."
+      prompt: "What two things can the Dino Pals use to cross the water?",
+      lookFor: "The stones are close together across the pool. A long branch crosses near the front."
     })
   }),
   "dino-pals-28-honkys-echo-tunnel": Object.freeze({
     oral: Object.freeze({
-      prompt: "How does Honky make the echo test more useful after the huge call confuses every tunnel?",
-      listenFor: "Describes testing one branch at a time with short notes, then combining the soft reply with cool moving air."
+      prompt: "Why does Honky call softly into one tunnel at a time?",
+      listenFor: "His loud call came back from every tunnel. Now he can hear which tunnel has the faintest echo."
     }),
     visual: Object.freeze({
       page: 7,
-      prompt: "Which two signs identify the open branch that reaches the stream?",
-      lookFor: "Finds faint echo lines inside the tunnel and a fern moving in the air from it."
+      prompt: "What clues make Honky think this tunnel might lead to the stream?",
+      lookFor: "There are faint echo lines in the tunnel, and the fern moves in the air blowing out."
     })
   }),
   "dino-pals-29-cheekys-shadow-show": Object.freeze({
@@ -646,8 +646,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_SERIES = Object.freeze({
     }),
     visual: Object.freeze({
       page: 7,
-      prompt: "How do three Pals combine their shapes into one pretend dinosaur?",
-      lookFor: "Finds Cheeky holding the branch ears, Fancy adding back plates, and Wiggly adding a long tail."
+      prompt: "How do the three friends make one big dinosaur shadow?",
+      lookFor: "Cheeky holds up branches for ears. The plates come from Fancy’s back. The long tail belongs to Wiggly."
     })
   }),
   "dino-pals-30-dozy-stops-the-melon": Object.freeze({

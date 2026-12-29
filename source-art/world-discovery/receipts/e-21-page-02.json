@@ -63,9 +63,10 @@
     "independentFinalSequenceReview": "pending"
   },
   "reviewedManuscriptSource": {
-    "bookId": "world-discovery-e-21",
     "path": "src/content/world-discovery/cohorts/21-30/level-e.json",
-    "sha256": "d005e0676eef7c8ed0183c85b2b3f6bca15ba1939cb71ebca672d6d06493b7ca",
-    "evidence": "source-art/world-discovery/remediation/2026-11-11/transport-complete-book-review.json"
+    "bookId": "world-discovery-e-21",
+    "sha256": "a2701d8d95d1a3475b3f77461ecb885638c1723b720c499dbc6d98bf357a695e",
+    "reviewedAt": "2026-12-29",
+    "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json"
   }
 }

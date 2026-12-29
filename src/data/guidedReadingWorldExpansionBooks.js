@@ -206,7 +206,7 @@ function createBook(definition) {
 
 const books = [
   {
-    world: "meadow", bookNumber: 26, id: "meadow-pals-26-muddys-cool-wall", title: "Muddy's Cool Wall",
+    world: "meadow", bookNumber: 26, id: "meadow-pals-26-muddys-cool-wall", title: "Shade for Muddy’s Pool",
     theme: "testing sun-dried mud blocks to shade a wallow", cast: ["muddy"], canonIds: ["MEADOW-MUDDY"], location: "the mud wallow beside Sunny Meadow's stone wall at late morning",
     storyPromise: "Muddy must shade his wallow before noon warms it, but his wet mud wall will not stand.",
     storySpine: "Muddy wants a cool wallow, but wet blocks slump, so he dries a second set before stacking a shade wall.",
@@ -215,11 +215,11 @@ const books = [
     duplicateAudit: "Distinct from bath and splash stories: the engine is material drying and load-bearing construction, not cleanliness or considerate water play.",
     targetSkills: ["material-change", "problem-solution"], sightWords: ["the", "a", "he", "into", "his", "one"],
     pages: [
-      ["Muddy wants a cool mud pool.", "Muddy stands in a small sunlit wallow and studies the hot open edge."],
-      ["He stacks wet mud blocks.", "Muddy carefully stacks three visibly wet rectangular mud blocks beside the pool."],
-      ["The wet wall slumps.", "The wet blocks slump into one low heap while Muddy steps back in surprise."],
-      ["Sunshine warms the open pool.", "The fallen wall lies flat and bright noon sunshine reaches the whole pool."],
-      ["Muddy dries new blocks.", "Muddy lays separate fresh mud blocks in a tidy sunlit row to harden."],
+      ["The sun makes Muddy’s pool hot.", "Muddy stands in a small sunlit wallow and studies the hot open edge."],
+      ["He stacks wet blocks for shade.", "Muddy carefully stacks three visibly wet rectangular mud blocks beside the pool."],
+      ["The wet blocks fall down.", "The wet blocks slump into one low heap while Muddy steps back in surprise."],
+      ["Sunlight warms the pool.", "The fallen wall lies flat and bright noon sunshine reaches the whole pool."],
+      ["Muddy lets the new blocks dry.", "Muddy lays separate fresh mud blocks in a tidy sunlit row to harden."],
       ["He stacks the hard blocks.", "The visibly dry firm blocks stack into a short stable wall under Muddy's hooves."],
       ["The wall shades the pool.", "The completed wall casts one clear shadow across half the wallow."],
       ["Muddy sinks into cool mud.", "Muddy relaxes contentedly in the shaded half with the intact dry wall beside him."]
@@ -246,7 +246,7 @@ const books = [
     ]
   },
   {
-    world: "meadow", bookNumber: 28, id: "meadow-pals-28-woollys-wool-cloud", title: "Woolly's Wool Cloud",
+    world: "meadow", bookNumber: 28, id: "meadow-pals-28-woollys-wool-cloud", title: "Woolly Makes a Cloud",
     theme: "using sticky mud to hold a shed-wool picture", cast: ["woolly", "muddy"], canonIds: ["MEADOW-WOOLLY", "MEADOW-MUDDY"], location: "a simple craft board beside the red barn in breezy daylight",
     storyPromise: "Woolly must finish a wool cloud picture before the breeze rises, but every loose piece blows away.",
     storySpine: "Woolly arranges shed wool into a cloud, but wind scatters it, so Muddy's thin mud layer becomes a natural paste.",
@@ -255,8 +255,8 @@ const books = [
     duplicateAudit: "Distinct from baking, parties and garden growth: the engine is a tactile two-material art process.",
     targetSkills: ["art-process", "materials"], sightWords: ["a", "the", "she", "down", "every", "her"],
     pages: [
-      ["Woolly wants to make a cloud.", "Woolly studies a clean low wooden board with a simple cloud shape laid in loose shed wool."],
-      ["She gathers wool for the board.", "Woolly gathers only loose shed wool into a small neat pile; her coat remains full."],
+      ["Woolly makes a cloud picture.", "Woolly studies a clean low wooden board with a simple cloud shape laid in loose shed wool."],
+      ["She puts wool on a board.", "Woolly gathers only loose shed wool into a small neat pile; her coat remains full."],
       ["Wind blows wool off the board.", "A breeze lifts the loose wool pieces away from the bare board in different directions."],
       ["Woolly chases the loose wool.", "Woolly trots after the last drifting pieces beside the barn."],
       ["Muddy spreads mud on the board.", "Muddy uses one hoof to spread a thin even mud layer over the same board."],
@@ -266,7 +266,7 @@ const books = [
     ]
   },
   {
-    world: "meadow", bookNumber: 29, id: "meadow-pals-29-shys-pond-rings", title: "Shy's Pond Rings",
+    world: "meadow", bookNumber: 29, id: "meadow-pals-29-shys-pond-rings", title: "Rings on the Pond",
     theme: "patient observation reveals a hidden pond frog", cast: ["shy"], canonIds: ["MEADOW-SHY", "MEADOW-LOCAL-29-GREEN-FROG"], location: "the quiet duck pond bank with tall grass and one loose pebble",
     storyPromise: "Shy must discover what makes rings on the pond before they fade, but her first step scares it away.",
     storySpine: "Shy follows mysterious pond rings, but a loose stone stops them, so she waits behind grass and sees the frog emerge.",
@@ -281,7 +281,7 @@ const books = [
       ["Plop! Shy knocks a stone in.", "Shy accidentally knocks a small pebble from the bank into the pond."],
       ["The pond goes still.", "The pond surface becomes completely still while Shy pauses and watches."],
       ["Shy waits behind tall grass.", "Shy sits quietly concealed behind tall grass with a clear view of the water."],
-      ["A green frog pops up.", "One small ordinary green frog surfaces at the exact center of new ripples."],
+      ["A frog pops up. More rings!", "One small ordinary green frog surfaces at the exact center of new ripples."],
       ["Shy sees the frog leap!", "The frog makes one lively leap above the water as Shy watches from her hiding place."]
     ]
   },
@@ -306,7 +306,7 @@ const books = [
     ]
   },
   {
-    world: "meadow", bookNumber: 31, id: "meadow-pals-31-bouncys-hay-lift", title: "Bouncy's Hay Lift",
+    world: "meadow", bookNumber: 31, id: "meadow-pals-31-bouncys-hay-lift", title: "Bouncy Stacks the Hay",
     theme: "controlling spring height to stack one hay bale", cast: ["bouncy", "woolly"], canonIds: ["MEADOW-BOUNCY", "MEADOW-WOOLLY"], location: "the red barn's low hay stack in clear afternoon light",
     storyPromise: "Bouncy must place the final hay bale on Woolly's stack, but her biggest spring sends it too far.",
     storySpine: "Bouncy uses a full spring to lift hay, overshoots the stack, then compresses both springs for one controlled bounce.",
@@ -317,12 +317,12 @@ const books = [
     pages: [
       ["Bouncy stacks hay for Woolly.", "Meadow Bouncy the yellow spring-legged lamb places hay beside Woolly's nearly complete stack."],
       ["One bale must go on top.", "One empty top position is clearly visible above the stack while Bouncy looks upward."],
-      ["Bouncy springs with one bale.", "Bouncy holds one small bale and extends both coil legs with both feet visible."],
-      ["Whoops! The bale flies past.", "The bale arcs beyond the stack while Bouncy lands safely on two attached feet."],
+      ["Bouncy jumps high with the bale.", "Bouncy holds one small bale and extends both coil legs with both feet visible."],
+      ["The bale flies over the stack!", "The bale arcs beyond the stack while Bouncy lands safely on two attached feet."],
       ["It lands inside the cart.", "The intact bale lands in an empty wooden hay cart behind the stack."],
-      ["Bouncy presses her springs down.", "Bouncy deliberately compresses both coil legs equally beside the recovered bale."],
-      ["Now she makes a small bounce.", "One short controlled bounce lifts the bale directly above the stack."],
-      ["The last bale fits!", "The bale rests squarely on the stable stack as Bouncy and Woolly inspect it."]
+      ["Bouncy gets the bale back.", "Bouncy deliberately compresses both coil legs equally beside the recovered bale."],
+      ["Now she makes a small jump.", "One short controlled bounce lifts the bale directly above the stack."],
+      ["The bale lands on the stack!", "The bale rests squarely on the stable stack as Bouncy and Woolly inspect it."]
     ]
   },
   {
@@ -337,11 +337,11 @@ const books = [
     pages: [
       ["Tiny finds a big oval berry.", "Very small Tiny stands beside one oval red berry several times his body size."],
       ["He rolls it toward home.", "Tiny pushes the giant berry along the gentle hill path toward the big oak."],
-      ["Its wide side hits a root.", "The wide side of the berry stops against one raised oak root."],
+      ["It gets stuck between two roots.", "The wide side of the berry stops against one raised oak root."],
       ["Tiny pushes with both paws.", "Tiny braces both paws against the berry while it remains blocked by the root."],
       ["Whoops! It rolls back downhill.", "The berry rolls a short safe distance backward as Tiny steps aside."],
       ["Tiny props it with a pebble.", "Tiny places one flat pebble behind the berry to prevent another rollback."],
-      ["Tiny turns the berry. It fits!", "Tiny rotates the oval berry so its narrow end faces the root gap."],
+      ["Tiny turns it. It slips through!", "Tiny rotates the oval berry so its narrow end faces the root gap."],
       ["Tiny rolls the berry home!", "Tiny and the giant berry arrive home beside the big oak before dusk."]
     ]
   },
@@ -355,13 +355,13 @@ const books = [
     duplicateAudit: "Distinct from climbing and rescues by force: the engine is ordinary beetle behavior and an indirect habitat-shaped solution.",
     targetSkills: ["animal-behavior", "care"], sightWords: ["a", "the", "it", "one", "he", "through"],
     pages: [
-      ["A beetle waits on the path.", "One small shiny ordinary beetle stands in the center of a broad farm path."],
-      ["Brave wants to help the beetle.", "Small yellow chick Brave studies the beetle and the flower meadow across the path."],
+      ["Flowers grow across the path.", "One small shiny ordinary beetle stands in the center of a broad farm path."],
+      ["A beetle heads for the flowers.", "Small yellow chick Brave studies the beetle and the flower meadow across the path."],
       ["Brave taps the beetle.", "Brave gives the beetle shell one very gentle beak nudge."],
       ["The beetle stops and stays still.", "The beetle stands completely still after Brave's tap while Brave looks concerned."],
-      ["Brave builds a leaf tunnel.", "Brave arches overlapping green leaves into a shaded tunnel across the path."],
-      ["He waits by the far end.", "Brave sits clear of the tunnel entrance and patiently watches."],
-      ["The beetle walks out.", "The uncurled beetle walks through the shaded leaf tunnel toward flowers."],
+      ["Brave makes a tunnel of leaves.", "Brave arches overlapping green leaves into a shaded tunnel across the path."],
+      ["Brave steps back and waits.", "Brave sits clear of the tunnel entrance and patiently watches."],
+      ["The beetle walks through the tunnel.", "The uncurled beetle walks through the shaded leaf tunnel toward flowers."],
       ["It gets to the flowers!", "The beetle reaches the flower edge while Brave remains safely beside the path."]
     ]
   },
@@ -376,8 +376,8 @@ const books = [
     targetSkills: ["light-shadow", "observation"], sightWords: ["the", "at", "he", "one", "his", "in"],
     pages: [
       ["Grumpy puts lunch in the shade.", "Grumpy places one closed lunch basket in the big oak's cool morning shadow."],
-      ["He marks the shady edge.", "Grumpy marks the edge of the oak's shade with one pale stone."],
-      ["The sun warms his lunch.", "The oak shadow has moved beyond the basket and warm light touches its lid."],
+      ["He marks the shade with stones.", "Grumpy marks the edge of the oak's shade with one pale stone."],
+      ["The shade moves. His lunch warms.", "The oak shadow has moved beyond the basket and warm light touches its lid."],
       ["Grumpy drags lunch into the shade.", "Grumpy pulls the same basket into the shadow's new position."],
       ["Soon the shade moves again.", "The shadow edge moves past a second time while Grumpy watches closely."],
       ["The trunk is in the shade.", "Grumpy pauses beside the shaded trunk; the stone marks lie beyond the moving edge of shade."],
@@ -395,12 +395,12 @@ const books = [
     duplicateAudit: "Distinct from spilled food and baking messes: the engine is wheel shape, rotation and a concrete mechanical repair.",
     targetSkills: ["shape", "repair"], sightWords: ["a", "the", "one", "she", "every", "her"],
     pages: [
-      ["Giggly pulls a flower cart.", "Giggly pulls a small cart holding eight upright potted meadow flowers."],
+      ["Eight flowers ride in Giggly’s cart.", "Giggly pulls a small cart holding eight upright potted meadow flowers."],
       ["Bump! The broken wheel thumps.", "One wooden wheel has a clearly missing curved section and bumps on its flat edge."],
       ["Giggly pulls even faster.", "Giggly increases speed while the damaged wheel jolts the cart more sharply."],
       ["Flowers bounce onto soft grass.", "All eight pots tumble safely onto grass without breaking while the cart stops."],
       ["Giggly stops. What went wrong?", "Giggly pauses beside the broken wheel and studies its flat edge."],
-      ["Giggly fits the new wheel.", "Giggly aligns one smooth round wood slice on the empty axle."],
+      ["Giggly fits a new wheel.", "Giggly aligns one smooth round wood slice on the empty axle."],
       ["Giggly puts the flowers back.", "The repaired round wheel turns smoothly with all eight pots upright again."],
       ["All eight flowers arrive!", "Giggly arrives at the red barn with eight intact flowers and the round wheel visible."]
     ]
@@ -419,7 +419,7 @@ const books = [
       ["Fancy wants a moonleaf arch before sunset.", "Fancy arranges purple moon-shaped leaves and long branches beside Big Flat Rock; sun is lowering."],
       ["She balances long branches on three round stones.", "Three visibly round base stones support a tall narrow branch arch while Fancy adjusts it."],
       ["Whoosh! Wind shakes the branches. The stones roll. The arch falls.", "The branches shake in the wind, the round stones roll apart, and the arch falls against the grass."],
-      ["Fancy looks at the stones. “Our arch needs flat feet!”", "Fancy crouches thoughtfully beside separated leaves, branches and rolling stones."],
+      ["“These round stones roll away,” says Fancy.\n“We need flat stones!”", "Fancy crouches thoughtfully beside separated leaves, branches and rolling stones."],
       ["Grumpy brings three flat stones. They stay still.", "Low heavy Grumpy pushes three broad flat stones into a stable row."],
       ["Wiggly bends two branches into a low curve.", "Pale-blue Wiggly uses his long body carefully to bend two branches over the bases."],
       ["Fancy ties each moonleaf with a strong grass knot.", "Fancy secures each purple leaf with visible grass knots on the low arch."],
@@ -463,11 +463,11 @@ const books = [
       ["He rolls the wide fern into a narrow bundle.", "Flappy rolls the same intact fern lengthwise into a tight narrow cylinder."],
       ["Wiggly ties it with one long grass loop.", "Wiggly secures the rolled fern with one visible long grass tie."],
       ["The rolled fern hangs below. Flappy glides straight to Cozy Cave.", "Flappy makes a straight low glide with the narrow bundle hanging beneath him."],
-      ["Rain taps the fern over the cave entrance. Not a drop gets inside!", "The opened fern forms a small awning at Cozy Cave. Flappy and Wiggly stand dry beneath it while rain continues beyond the entrance."]
+      ["They untie the fern and spread it out.\nThe rain stays outside!", "The opened fern forms a small awning at Cozy Cave. Flappy and Wiggly stand dry beneath it while rain continues beyond the entrance."]
     ]
   },
   {
-    world: "dino", bookNumber: 24, id: "dino-pals-24-clumsys-steady-bowls", title: "Clumsy's Steady Bowls",
+    world: "dino", bookNumber: 24, id: "dino-pals-24-clumsys-steady-bowls", title: "Clumsy Carries Four Bowls",
     theme: "carrying bowls safely and choosing flat ground", cast: ["clumsy"], canonIds: ["DINO-CLUMSY"], location: "the long meadow route from the stream to Big Flat Rock",
     storyPromise: "Clumsy must place four water bowls before the games begin, but carrying them stacked sends every bowl rolling.",
     storySpine: "Clumsy loses a tall stack of bowls on a turn, finds where they stopped, and brings them back one at a time.",
@@ -478,7 +478,7 @@ const books = [
     pages: [
       ["Clumsy must set out four water bowls before the games.", "Tall Clumsy stands by four clean empty bowls of visibly different widths near the stream."],
       ["He stacks all four bowls on his back.", "Four nested but unstable bowls sit high across Clumsy's back as he starts walking."],
-      ["Clatter! One turn sends every bowl downhill.", "All four bowls roll harmlessly apart on grass after Clumsy turns."],
+      ["Clatter! Clumsy turns.\nAll four bowls roll downhill.", "All four bowls roll harmlessly apart on grass after Clumsy turns."],
       ["Clumsy follows. Where does each bowl stop?", "Clumsy observes four bowls stopped at different terrain features down the slope."],
       ["The big bowl sits on Big Flat Rock.", "The widest bowl sits on top of Big Flat Rock."],
       ["The small bowls are stuck between the roots.", "The smaller bowls nest securely in separate shallow spaces between roots."],
@@ -507,7 +507,7 @@ const books = [
     ]
   },
   {
-    world: "dino", bookNumber: 26, id: "dino-pals-26-sunnys-two-part-picnic", title: "Sunny's Two-Part Picnic",
+    world: "dino", bookNumber: 26, id: "dino-pals-26-sunnys-two-part-picnic", title: "A Picnic in Sun and Shade",
     theme: "using the edge of shade to meet two temperature needs", cast: ["sunny", "grumpy", "chompy"], canonIds: ["DINO-SUNNY", "DINO-GRUMPY", "DINO-CHOMPY"], location: "Big Flat Rock where one sharp fern shadow divides warm and cool ground",
     storyPromise: "Sunny must seat Grumpy and Chompy for lunch before noon, but one shaded spot makes Chompy's berries cold and damp.",
     storySpine: "Sunny puts both friends in deep shade, satisfying only Grumpy, then divides the picnic along the sun-and-shade line.",
@@ -520,9 +520,9 @@ const books = [
       ["Grumpy wants shade. Chompy wants warm berries.", "Grumpy points toward cool fern shade while Chompy holds a bowl of berries toward sunlight."],
       ["Sunny moves both mats beneath one thick fern.", "Sunny moves both mats and the berry bowl fully under dense fern shade."],
       ["Grumpy cools down. Chompy's berries stay cool.", "Grumpy rests comfortably while Chompy examines visibly cool dewy berries."],
-      ["Sunny spots the sharp line between sun and shade.", "Sunny looks at a crisp boundary dividing sunlit and shaded halves of the rock."],
-      ["She leaves Grumpy’s mat in the shade.", "Grumpy's mat sits completely within the cool shaded half with clear personal space."],
-      ["Chompy warms berries on the sunny half.", "Chompy's berry bowl sits in warm sunlight on the connected other half."],
+      ["Part of the rock is in the sun.", "Sunny looks at a crisp boundary dividing sunlit and shaded halves of the rock."],
+      ["Grumpy’s mat stays in the shade.\nSunny moves Chompy’s into the sun.", "Grumpy's mat sits completely within the cool shaded half with clear personal space."],
+      ["Chompy’s berries warm up on the rock.", "Chompy's berry bowl sits in warm sunlight on the connected other half."],
       ["“One for you, Sunny,” says Chompy.", "Chompy offers Sunny a red berry from the sunny side of the rock. Grumpy rests on the green mat in the shade."],
     ]
   },
@@ -538,12 +538,12 @@ const books = [
     pages: [
       ["Bossy makes a stone path across Muddy Puddle Pool.", "Bossy holds her leaf clipboard beside a row of eight equally spaced stepping stones."],
       ["Zippy hops from stone to stone without a splash.", "Zippy crosses the regular gaps easily with his rainbow scarf fixed in place."],
-      ["Grumpy reaches the middle. He cannot step farther.", "Low heavy Grumpy pauses safely on a broad middle stone before a gap too wide for him."],
+      ["Grumpy stops in the middle.\nThe gap is too wide for him.", "Low heavy Grumpy pauses safely on a broad middle stone before a gap too wide for him."],
       ["Zippy waits on the bank. Grumpy stares at the gap.", "Zippy waits on the far bank while Grumpy looks at the gap ahead of his stone."],
-      ["Bossy watches Grumpy step. Grumpy needs the stones closer together.", "Bossy records measured test steps from differently sized Pals on her carried clipboard."],
-      ["They add close stones, a branch, and a path along the edge.", "Three clearly different routes use close stones, one stable branch and the shallow edge."],
-      ["Bossy draws all three paths on the clipboard.", "Bossy's leaf clipboard carries three simple non-letter route diagrams matching the crossings."],
-      ["Grumpy steps across. Zippy hops. No one splashes!", "Grumpy, Zippy and other varied Pals use different dry routes successfully."],
+      ["Bossy watches Grumpy try.\nThe stones are too far apart.", "Bossy records measured test steps from differently sized Pals on her carried clipboard."],
+      ["Grumpy goes back. Bossy adds more stones.\nZippy lays a branch across the pool.", "Three clearly different routes use close stones, one stable branch and the shallow edge."],
+      ["Bossy draws the closer stones, the branch\nand the path around the pool.", "Bossy's leaf clipboard carries three simple non-letter route diagrams matching the crossings."],
+      ["Grumpy crosses the stones. Honky walks along\nthe branch. Zippy runs around!", "Grumpy, Zippy and other varied Pals use different dry routes successfully."],
     ]
   },
   {
@@ -562,8 +562,8 @@ const books = [
       ["BOOM! His call bounces back from every tunnel. These sounds are echoes.", "Visible vibration ripples rebound chaotically from every visible tunnel mouth as Honky covers his ears."],
       ["Honky tries a short, soft call at each tunnel.", "Honky tests one branch at a time with a brief controlled note."],
       ["Two tunnels boom back at him. He tries the last one.", "Closed tunnel mouths show tight returning ripple patterns against visible end walls."],
-      ["A faint echo. A fern stirs in cool air from the stream.", "One open tunnel shows a faint receding ripple and cool air lifting a fern toward Honky."],
-      ["Honky returns from the stream. He marks the tunnel with a bright stone.", "Honky places one bright stone at the airy branch then safely walks back toward Cozy Cave."],
+      ["A faint echo. A fern stirs.\nCool air blows out of this tunnel.", "One open tunnel shows a faint receding ripple and cool air lifting a fern toward Honky."],
+      ["“The stream might be this way!”\nHonky marks the tunnel with a bright stone.", "Honky places one bright stone at the airy branch then safely walks back toward Cozy Cave."],
     ]
   },
   {
@@ -582,8 +582,8 @@ const books = [
       ["He waves and waves. Only tiny shadows reach the screen.", "Only tiny shadows appear at the bottom of the screen while Cheeky waves behind it."],
       ["Then the sun sinks lower. Long shadows stretch across the hill.", "Cheeky studies long clear tree shadows stretching from the western hill."],
       ["Cheeky turns the screen toward the low sun.", "Cheeky moves the same screen to face the low amber sun."],
-      ["Fancy adds back plates. Wiggly adds a long tail.", "Cheeky, Fancy and Wiggly combine readable silhouettes with Fancy's plates and Wiggly's long tail."],
-      ["The big dino shadow takes a bow!", "One huge playful dinosaur silhouette bows on the screen before a delighted seated audience."],
+      ["The plates on Fancy’s back cast shadows.\nSo does Wiggly’s tail.", "Cheeky, Fancy and Wiggly combine readable silhouettes with Fancy's plates and Wiggly's long tail."],
+      ["The Pals bend down.\nTheir big dinosaur shadow bows!", "One huge playful dinosaur silhouette bows on the screen before a delighted seated audience."],
     ]
   },
   {
@@ -598,11 +598,11 @@ const books = [
     pages: [
       ["Dozy guards one round melon for lunch.", "Dozy stands beside one large round melon on the upper meadow with his blue pillow."],
       ["He props it against his blue pillow.", "The melon rests against the clearly visible blue pillow on sloped grass."],
-      ["Dozy stretches. The melon bumps his pillow.", "Dozy stretches gently as the melon begins pushing the pillow downhill."],
-      ["Bump, bump! Both roll down the long meadow.", "The round melon and blue pillow roll together down a broad safe grassy slope."],
-      ["Zippy tries to stop the melon. His tap sends it faster!", "Zippy reaches the melon and accidentally taps it faster while his scarf streams behind."],
-      ["The pillow catches in a dip. Dozy scrambles after it.", "Dozy takes a calm diagonal route toward a visible narrow dip below the rolling objects."],
-      ["He spreads the pillow across the dip and waits.", "Dozy retrieves and lays the blue pillow securely across the dip before the melon arrives."],
+      ["Dozy stretches and bumps the melon.\nIt knocks the pillow loose.", "Dozy stretches gently as the melon begins pushing the pillow downhill."],
+      ["Bump, bump! The melon and the pillow\nroll down the grassy hill.", "The round melon and blue pillow roll together down a broad safe grassy slope."],
+      ["Zippy taps the melon to stop it.\nNow it rolls even faster!", "Zippy reaches the melon and accidentally taps it faster while his scarf streams behind."],
+      ["The pillow stops in a low spot.\nDozy runs past the melon.", "Dozy takes a calm diagonal route toward a visible narrow dip below the rolling objects."],
+      ["He spreads the pillow there and waits.", "Dozy retrieves and lays the blue pillow securely across the dip before the melon arrives."],
       ["The melon lands on Dozy's pillow. Dozy lands there too.", "The melon rests on the blue pillow. Dozy settles his head beside it while Zippy watches."],
     ]
   },

@@ -52,7 +52,7 @@ export function collectWorldDiscoveryCohortAudio(books) {
     audio.set(audioPath, entry);
   }
   for (const book of books) for (const page of [...book.pages, { pageNumber: "title", text: book.title }]) {
-    record(getGuidedReadingPageAudioPath({ ...page, narrationNeedsRebuild: true }), "page_or_title", page.text);
+    record(getGuidedReadingPageAudioPath({ ...page, bookId: book.id, narrationNeedsRebuild: true }), "page_or_title", page.text);
     for (const word of words(page.text)) record(getGuidedReadingWordProductionAudioPath(word, { bookId: book.id, page }), "word", word);
   }
   return audio;

@@ -123,7 +123,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "Long ago, animals pulled carts on land. Oars and sails moved boats across water. Journeys depended on muscle or wind.",
+        "text": "Long ago, animals pulled carts. People rowed boats with oars, or they used sails so the wind could move their boats.",
         "imageBrief": "Three clearly separated historical transport scenes in reading order, all fully framed: UPPER LEFT a healthy bay horse in coherent harness pulls a brown wooden wagon with an adult driver and two seated passengers along a dirt road; UPPER RIGHT an adult in a small wooden rowing boat moves two oars that pivot in opposite-side rowlocks on calm river water; LOWER WIDE PANEL a modest single-masted wooden sailing boat with a filled cream sail and an adult sailor moves on open water. Each scene has its own correct ground or water surface. Plain practical historical clothing, no engines, dates, named cast, flags or symbols. Show actual cart, paddle/oar and sail mechanisms rather than a route board or generic modern children.",
         "imageAlt": "A horse pulls a wagon on a road. A person rows a small boat, and a sail moves another boat across water.",
         "pageDescription": "A horse pulls a wagon on a road. A person rows a small boat, and a sail moves another boat across water.",
@@ -163,7 +163,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "People took to the air in propeller planes. Later, passenger jets carried larger groups across oceans at higher speeds.",
+        "text": "People flew in planes with propellers. Later, passenger jets carried larger groups across oceans at higher speeds.",
         "imageBrief": "Two clearly separated aircraft scenes: LEFT a cream early single-propeller biplane flying over fields; RIGHT a white modern twin-engine passenger jet with teal tail flying above the ocean. Each aircraft has one fuselage, correctly attached wings, one tail and complete tips. They are examples from different periods and different scales, not flying in formation. No countries, routes, time claims, writing or logos in the art.",
         "imageAlt": "An early propeller biplane flies above fields. A modern passenger jet flies above the ocean in a separate scene.",
         "pageDescription": "An early propeller biplane flies above fields. A modern passenger jet flies above the ocean in a separate scene.",
@@ -183,7 +183,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "This electric bicycle adds motor power when its rider pedals. A cargo bike has space for shopping or a child's seat.",
+        "text": "This bike has an electric motor. It adds power as you pedal. A cargo bike can hold bags or a child's seat.",
         "imageBrief": "Two separated modern bicycle views: LEFT a helmeted adult in plain clothes pedals a blue step-through electric bicycle on a cycle path; a compact battery and small crank-drive motor are attached realistically to the frame. RIGHT an orange two-wheel long-tail cargo bicycle is safely stationary beside the path, with a clearly attached empty child seat with straps and footrests on its extended rear rack and a secured shopping bag in its front carrier. Show complete bicycle wheels, chains, pedals and sensible frame geometry. The child seat is empty, no child riding an adult electric bicycle and no unsafe stacked load. No logos or text.",
         "imageAlt": "An adult pedals an electric bicycle. A separate cargo bicycle has shopping space and an empty child seat.",
         "pageDescription": "An adult pedals an electric bicycle. A separate cargo bicycle has shopping space and an empty child seat.",
@@ -193,7 +193,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "Engineers are testing cars that use cameras and sensors to guide them. They must work safely before more people can use them.",
+        "text": "Engineers test cars that use cameras and sensors to steer. Each car must be safe for people to use.",
         "imageBrief": "A plain white prototype passenger car with a teal trim is on a closed, fenced test track. A small camera behind the windshield and one compact roof sensor are visibly mounted on this same car. An adult safety driver wearing a seat belt sits at the steering wheel; a separate adult engineer in ordinary work clothes monitors a plain laptop from behind a protective barrier outside the lane. Orange cones define the empty test lane. This is supervised testing, not an unattended family car on a public street. No named cast, false sensor light rays, futuristic hover wheels, street crowds or text.",
         "imageAlt": "An engineer monitors a camera-and-sensor car on a fenced test track. A safety driver sits at the steering wheel.",
         "pageDescription": "An engineer monitors a camera-and-sensor car on a fenced test track. A safety driver sits at the steering wheel.",
@@ -202,7 +202,7 @@
       },
       {
         "pageNumber": 9,
-        "text": "Engineers also test electric aircraft. Lighter batteries could help these planes carry more people farther before they need to charge.",
+        "text": "Engineers test electric planes too. A lighter battery storing the same amount of energy could help the same plane fly farther.",
         "imageBrief": "A small white-and-orange experimental electric propeller aircraft stands completely on its landing gear at a test hangar. One nose-mounted electric motor and propeller, one fuselage, a correctly attached pair of wings and one tail are coherent and fully framed. An adult engineer in plain work clothes weighs one compact rectangular battery module on a low workshop scale beside the parked plane; a second closed matching battery module rests on a trolley. A charging cable is connected to the aircraft on the other side, clear of the propellers and walking area. This is a plausible test aircraft, not a guaranteed future airliner or a vehicle already carrying crowds. No labels, digits, logos or open unsafe electrical parts.",
         "imageAlt": "An engineer weighs a battery beside a parked experimental electric plane. The aircraft is connected to a charger.",
         "pageDescription": "An engineer weighs a battery beside a parked experimental electric plane. The aircraft is connected to a charger.",
@@ -211,7 +211,7 @@
       },
       {
         "pageNumber": 10,
-        "text": "From muscle and wind to engines and batteries, power has changed vehicles. Future designs must still carry people and goods safely.",
+        "text": "A horse can pull a cart. An electric motor can power a bus. What powers the vehicles you ride in?",
         "imageBrief": "Three clearly separated comparison scenes answering the book's progression: LEFT the bay horse pulls the brown wagon along a dirt road; CENTER the teal modern electric bus stands at its depot charger with a properly connected cable; RIGHT the white-and-orange experimental electric aircraft is parked at its test hangar while the same engineer checks a closed battery module on a trolley beside it. Give each scene its own appropriate surface and complete safely framed subjects. Keep the prototype visibly in testing rather than carrying public passengers. This final comparison shows muscle-powered travel, present electric transport, and a design still being developed. No generic park collage, road map, speed race, floating vehicle, text, arrows, flags or logos.",
         "imageAlt": "A horse-drawn wagon, a present-day electric bus and an experimental electric aircraft appear in separate scenes. An engineer checks the aircraft battery.",
         "pageDescription": "A horse-drawn wagon, a present-day electric bus and an experimental electric aircraft appear in separate scenes. An engineer checks the aircraft battery.",
@@ -222,16 +222,16 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Choose a vehicle from the past, one used today and one being tested. What gives each one power? What job does each vehicle do?",
-        "listenFor": "Examples can connect muscle/wind to cart or boat, fuel and steam/engines to train/car/ship/aircraft, electricity to train/car/bus/e-bike, and testing to automated guidance or suitable lighter aircraft batteries. A prototype is not promised to become everybody's next vehicle."
+        "prompt": "How did people move boats before there were engines? How do engines help now?",
+        "listenFor": "People rowed with oars or used the wind and sails. An engine can turn a propeller even when there is no wind."
       },
       "visual": {
         "page": 9,
-        "prompt": "Why is this plane at a test hangar? What is the engineer checking beside it?",
-        "lookFor": "The plane is an experimental design. The engineer is checking a battery's weight; suitable lighter batteries could leave more carrying capacity or support longer journeys. The image is testing, not ordinary passenger service."
+        "prompt": "What is the engineer weighing beside the plane? Why does its weight matter?",
+        "lookFor": "The engineer is weighing a battery. A lighter battery that stores just as much energy could help the plane fly farther."
       }
     },
-    "levelRationale": "Proposed public E: a sustained connected explanation shifts from past-tense examples to present systems and then conditional future possibilities. The reader links the same power-and-carrying inquiry across land, water and air; contrasts wires with stored battery energy and earlier muscle/wind; and interprets testing, must and could without treating a prototype as an inevitable future. Sentences remain short and explicit, with matched diagrams and oral preparation, so this is lower E rather than F. It is broader and more temporally integrated than D Gasoline and Electric Cars, while carrying fewer interacting forces and technical relations than E How Wings Lift a Plane. Production slot E is preserved independently of this fresh exact-text review.",
+    "levelRationale": "Different vehicles introduce several sources of power. The final question asks the reader to apply those examples to a familiar journey.",
     "languagePrep": [
       {
         "word": "vehicle",
@@ -389,7 +389,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "Brazil has a different large river: the Amazon. Thick rainforest grows beside many of its waterways.",
+        "text": "The Amazon River flows through Brazil. Thick rainforest grows along much of the river.",
         "imageBrief": "Brazilian Amazon daylight river view: broad brown water with a curving narrower tributary, dense green broadleaf rainforest on both banks. No invented waterfall, jungle temple, exotic costume figure or whole-country outline filled only with trees.",
         "imageAlt": "A broad Amazon waterway curves between dense green rainforest on both banks.",
         "pageDescription": "A broad Amazon waterway curves between dense green rainforest on both banks.",
@@ -407,7 +407,7 @@
       },
       {
         "pageNumber": 9,
-        "text": "A mountain, a desert, a forest, a city: a country can have different places inside it.",
+        "text": "Think about Japan. Mount Fuji and the busy streets of Tokyo look very different. Both are in the same country.",
         "imageBrief": "Three paired-picture comparison diagram, one pair per country. Japan pair repeats miniature mountain and Tokyo scenes; Egypt pair shows desert and Nile farms; Brazil pair shows Amazon forest and Rio coast. Each pair sits inside one simple separate frame; all six scenes distinct and legible. No flags, labels or mixed landmarks.",
         "imageAlt": "Three pairs compare places within each country: Japan’s mountain and city, Egypt’s desert and Nile fields, and Brazil’s forest and coast.",
         "pageDescription": "Three pairs compare places within each country: Japan’s mountain and city, Egypt’s desert and Nile fields, and Brazil’s forest and coast.",
@@ -429,12 +429,12 @@
     "discussion": {
       "oral": {
         "prompt": "Can one picture show every kind of place in a country? What did these countries help us notice?",
-        "listenFor": "No. The examples show different places inside each country: mountains and city, dry land and river fields, forest and built-up coast."
+        "listenFor": "No. One country can have both mountains and cities. Another can have dry land as well as green fields."
       },
       "visual": {
         "page": 6,
         "prompt": "How does the land beside the river differ from the land farther away?",
-        "lookFor": "Green fields and homes line the Nile; dry tan land lies beyond them. Water helps the crops grow."
+        "lookFor": "Green fields and homes line the Nile. Farther from the water the land is dry."
       }
     },
     "levelRationale": "Three explicitly paired examples show different landscapes and settlements within Japan, Egypt and Brazil, then state that one country contains different kinds of places. Readers hold nested country/place relationships and several proper names, supporting D, but the wording supplies every contrast and the synthesis. There is no E-level status exception, conditional choice, temporal shift or sustained causal inference. The demands align with D Continents and remain below E City, Town or Village; proper-name load alone does not justify E.",
@@ -604,13 +604,13 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why do messages come back after Zoe moves her hands?",
-        "listenFor": "Touch tells her that the ball has reached her fingers and helps her adjust."
+        "prompt": "How does Zoe know when the ball touches her fingers?",
+        "listenFor": "Nerves carry messages from her fingers to her brain. Then she can change her grip."
       },
       "visual": {
         "page": 3,
         "prompt": "Where do the messages from her eyes go?",
-        "lookFor": "Along optic nerves to her brain."
+        "lookFor": "Messages travel along nerves from her eyes to her brain."
       }
     },
     "levelRationale": "Candidate E: Follow a deliberate ball-catching action through sight, brain processing, movement and touch feedback. The connected explanation uses concrete clauses and supported topic words. Independent placement and media review remain pending.",
@@ -772,13 +772,13 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why can rock move slowly for a long time before an earthquake?",
-        "listenFor": "The plates keep pushing while the fault is stuck. When the rock slips, energy spreads out in waves."
+        "prompt": "What happens when the plates keep moving but part of a fault is stuck?",
+        "listenFor": "The rock slowly changes shape and energy builds up. When the stuck part slips, waves carry that energy through the rock."
       },
       "visual": {
         "page": 6,
         "prompt": "What changed in the stripe across the rock?",
-        "lookFor": "Its two parts are offset after the blocks slipped."
+        "lookFor": "The two parts of the stripe no longer line up. The part on the left is higher."
       }
     },
     "levelRationale": "Candidate E: Use one sideways-slipping fault to connect slow motion, stuck rock, stored strain, sudden slip and spreading waves. The connected explanation uses concrete clauses and supported topic words. Independent placement and media review remain pending.",
@@ -853,7 +853,7 @@
       },
       {
         "pageNumber": 2,
-        "text": "As the plane moves forward, air flows around its wings. Both the upper and lower wing surfaces affect that moving air.",
+        "text": "Air flows over and under the wings as the plane flies forward.",
         "imageBrief": "Air flows around an accurate wing section. Leading edge left, trailing edge right; air arrows left to right above and below; no paired particles arriving together.",
         "imageAlt": "Air flows around an accurate wing section.",
         "pageDescription": "Air flows around an accurate wing section.",
@@ -873,7 +873,7 @@
       },
       {
         "pageNumber": 4,
-        "text": "This upward part of the air's force is called lift. Most lift on this plane comes from its wings.",
+        "text": "We call this upward push lift. The wings give the plane most of its lift.",
         "imageBrief": "The plane has a clear upward lift arrow near its wings. Steady level flight; arrow is a diagram mark, no rope or invisible platform holding plane.",
         "imageAlt": "The plane has a clear upward lift arrow near its wings.",
         "pageDescription": "The plane has a clear upward lift arrow near its wings.",
@@ -883,7 +883,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "Air pressure also helps us describe that force. Air pushes on every side of the wing, but not equally.",
+        "text": "Air pushes against the top and bottom of the wing. We call this push air pressure.",
         "imageBrief": "Small pressure arrows point inward toward both wing surfaces. Arrows perpendicular to local surface; none point outward as if pressure pulls; pressure varies across the surface.",
         "imageAlt": "Small pressure arrows point inward toward both wing surfaces.",
         "pageDescription": "Small pressure arrows point inward toward both wing surfaces.",
@@ -903,7 +903,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "Pressure differences and air turning happen together. They describe the same lift, not two separate forces to add.",
+        "text": "The air moves down as it passes the wing. At the same time, the air pushes the wing up.",
         "imageBrief": "One wing diagram combines the downward airflow with the same single upward force arrow. Only one net lift arrow; no duplicated force, no equal travel-time particles or claim air must reunite.",
         "imageAlt": "One wing diagram combines the downward airflow with the same single upward force arrow.",
         "pageDescription": "One wing diagram combines the downward airflow with the same single upward force arrow.",
@@ -913,7 +913,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "Gravity pulls the plane downward. In steady, level flight, lift balances the plane's weight.",
+        "text": "Gravity pulls the plane down. When the plane flies straight and level, the upward push balances its weight.",
         "imageBrief": "One upward lift arrow and one downward weight arrow have equal length. Plane horizontal and steady; arrows opposed, no upward acceleration implied.",
         "imageAlt": "One upward lift arrow and one downward weight arrow have equal length.",
         "pageDescription": "One upward lift arrow and one downward weight arrow have equal length.",
@@ -933,7 +933,7 @@
       },
       {
         "pageNumber": 10,
-        "text": "The plane keeps moving through air. Its wings change the airflow, and the air's force helps support the plane.",
+        "text": "Watch the plane fly past. Its wings push air down, and the air pushes the wings up.",
         "imageBrief": "Return to the white plane in steady flight with restrained downward wake marks. Same aircraft and direction; no force diagram clutter, no additional source of lift introduced.",
         "imageAlt": "A white plane flies above fields, with curved blue lines showing air moving downward behind its wing.",
         "pageDescription": "A white plane flies above fields, with curved blue lines showing air moving downward behind its wing.",
@@ -943,16 +943,16 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Are pressure differences and turned air two separate lifts?",
-        "listenFor": "No. They describe the same interaction between air and wing."
+        "prompt": "Which way do the wings push the air, and which way does the air push the wings?",
+        "listenFor": "The wings push air down. The air pushes the wings up."
       },
       "visual": {
         "page": 8,
         "prompt": "What do the matching arrows show?",
-        "lookFor": "Lift balances weight during steady level flight."
+        "lookFor": "The upward push on the plane balances its weight as it flies level."
       }
     },
-    "levelRationale": "Candidate E: Connect relative airflow, turned air and pressure differences to lift, then compare lift and weight in steady level flight. The connected explanation uses concrete clauses and supported topic words. Independent placement and media review remain pending.",
+    "levelRationale": "Readers must relate air pressure, downward air movement, lift and weight to explain how the plane stays level.",
     "languagePrep": [
       {
         "word": "lift",
@@ -973,7 +973,7 @@
   {
     "id": "world-discovery-e-26",
     "number": 26,
-    "title": "A Message Crosses the Internet",
+    "title": "How a Picture Travels over the Internet",
     "topic": "technology",
     "type": "nonfiction",
     "appLevel": "E",
@@ -1014,7 +1014,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "Zoe sends Kit a picture of her paper boat. Their devices are in different homes. How does the picture reach his screen?",
+        "text": "Zoe sends Kit a picture of her paper boat. Kit is at his own home. How does the picture reach his screen?",
         "imageBrief": "Zoe selects one red paper boat picture on her tablet. One picture ready to send, no private messages or names shown; ordinary home setting.",
         "imageAlt": "Zoe selects one red paper boat picture on her tablet.",
         "pageDescription": "Zoe selects one red paper boat picture on her tablet.",
@@ -1023,7 +1023,7 @@
       },
       {
         "pageNumber": 2,
-        "text": "The picture is stored as data. The device can turn that data into signals that other equipment can carry.",
+        "text": "Zoe’s tablet stores the picture as information called data. It turns the data into signals it can send.",
         "imageBrief": "The tablet image appears beside a simple patterned data model. Mark model through composition, not literal picture pieces; no readable binary code needed.",
         "imageAlt": "The tablet image appears beside a simple patterned data model.",
         "pageDescription": "The tablet image appears beside a simple patterned data model.",
@@ -1033,7 +1033,7 @@
       },
       {
         "pageNumber": 3,
-        "text": "The data travels in small groups called packets. Each packet has information that helps it reach the right destination.",
+        "text": "The tablet sends the data in small groups called packets. Each has an address that helps it reach the right place.",
         "imageBrief": "Several abstract packet tiles carry small destination markers beside the tablet. Tiles are teaching symbols, not physical objects or miniature photographs; same marker repeated for this destination.",
         "imageAlt": "Several abstract packet tiles carry small destination markers beside the tablet.",
         "pageDescription": "Several abstract packet tiles carry small destination markers beside the tablet.",
@@ -1053,7 +1053,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "The router connects to the internet provider's network. From there, other routers pass the packets onward through connected links.",
+        "text": "The router links to the internet provider's network. The packets pass from one router to the next.",
         "imageBrief": "A simple route runs from home router to provider equipment and onward routers. Cables join equipment; router nodes visibly connected; no floating cloud presented as the destination.",
         "imageAlt": "A simple route runs from home router to provider equipment and onward routers.",
         "pageDescription": "A simple route runs from home router to provider equipment and onward routers.",
@@ -1073,7 +1073,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "Packets can follow different routes through a network. The receiving equipment uses their information to put the data together correctly.",
+        "text": "Packets can take different routes through the network. Information in the packets helps put the pieces back in order.",
         "imageBrief": "Two connected paths carry packet symbols toward the same destination route. No isolated links; reordered symbols join one sequence at the receiving side; paths are illustrative.",
         "imageAlt": "Two connected paths carry packet symbols toward the same destination route.",
         "pageDescription": "Two connected paths carry packet symbols toward the same destination route.",
@@ -1093,7 +1093,7 @@
       },
       {
         "pageNumber": 9,
-        "text": "His laptop uses the received data to show the picture. The red boat appears on his screen.",
+        "text": "Kit’s laptop puts the data together. A red paper boat appears on his screen.",
         "imageBrief": "Kit looks at the matching red paper boat picture. Picture matches Zoe’s original exactly; no physical paper boat arrives through a wire.",
         "imageAlt": "Kit looks at the matching red paper boat picture.",
         "pageDescription": "Kit looks at the matching red paper boat picture.",
@@ -1102,7 +1102,7 @@
       },
       {
         "pageNumber": 10,
-        "text": "The picture traveled in small packets of data. Kit’s laptop put the data together and showed the boat.",
+        "text": "Follow the picture from Zoe’s tablet to Kit’s laptop. Which parts of its trip used Wi-Fi?",
         "imageBrief": "A final simple route links the two devices through the server and routers. One coherent diagram with wired and local wireless sections clearly distinct; original picture visible at both ends.",
         "imageAlt": "A final simple route links the two devices through the server and routers.",
         "pageDescription": "A final simple route links the two devices through the server and routers.",
@@ -1113,16 +1113,16 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Does a tiny paper boat travel inside the cable?",
-        "listenFor": "No. Coded data travels, and the receiving device uses it to display the picture."
+        "prompt": "How does Kit’s laptop show the picture Zoe sent?",
+        "listenFor": "It receives the data over Wi-Fi and puts the pieces back together to show the picture."
       },
       "visual": {
         "page": 8,
         "prompt": "Which part of this final connection is wireless?",
-        "lookFor": "The connection between Kit’s router and laptop."
+        "lookFor": "Kit’s laptop connects to the router without a wire."
       }
     },
-    "levelRationale": "Candidate E: Follow one picture through data packets, local Wi-Fi, routers, a messaging server and the receiving device. The connected explanation uses concrete clauses and supported topic words. Independent placement and media review remain pending.",
+    "levelRationale": "A familiar picture travels as data. Readers trace the packets through several devices, distinguish Wi-Fi from the rest of the network and explain how the picture appears again.",
     "languagePrep": [
       {
         "word": "data",
@@ -1185,7 +1185,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "This shirt began with cotton plants. Inside their ripe, open bolls, soft fibers grew around the seeds.",
+        "text": "This shirt began on a cotton plant. When a seed pod called a boll opens, it reveals soft fibers around the seeds.",
         "imageBrief": "An open cotton boll reveals white fibers around dark seeds. Recognizable dry boll segments; no wool, feathers or cloth growing from the plant.",
         "imageAlt": "An open cotton boll reveals white fibers around dark seeds.",
         "pageDescription": "An open cotton boll reveals white fibers around dark seeds.",
@@ -1285,7 +1285,7 @@
       "visual": {
         "page": 5,
         "prompt": "Which way do the two sets of yarn cross?",
-        "lookFor": "One set runs across the other, alternating over and under."
+        "lookFor": "One set of threads runs up and down. The other goes across, passing over one thread and under the next."
       }
     },
     "levelRationale": "A sustained account follows fibers through spinning, weaving, dyeing and sewing. The final magnification asks readers to recognize the starting material after several changes of scale.",
@@ -1410,7 +1410,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "Some plants can live with little light. Others need more light to grow well. The forest does not suit every plant equally.",
+        "text": "Some young plants grow well in the shade. Other plants need more sunlight than they can get beneath these leaves.",
         "imageBrief": "Two different young plants appear in shade and a brighter gap. Illustrative comparison, no unsourced species label or claim that every shaded plant is dying.",
         "imageAlt": "Two different young plants appear in shade and a brighter gap.",
         "pageDescription": "Two different young plants appear in shade and a brighter gap.",
@@ -1454,7 +1454,7 @@
       "visual": {
         "page": 8,
         "prompt": "Why is this patch of ground brighter?",
-        "lookFor": "The fallen tree left an opening in the canopy."
+        "lookFor": "The fallen tree left a gap in the leaves above. Sunlight reaches the ground through the gap."
       }
     },
     "levelRationale": "Candidate E: Follow sunlight through a tropical canopy, connect leaf food-making with animals, then show shade and a changing canopy gap. The connected explanation uses concrete clauses and supported topic words. Independent placement and media review remain pending.",
@@ -1598,7 +1598,7 @@
       },
       {
         "pageNumber": 9,
-        "text": "The shirt still needs to dry. The tools have changed, but cleaning, rinsing and removing extra water remain part of washday.",
+        "text": "When the woman takes the shirt out of the washer, it still feels damp. Back on the line it goes!",
         "imageBrief": "The adult hangs the same damp yellow shirt on the line again. Same two pegs and blue pocket, machine visible through doorway, no claim it came out fully dry.",
         "imageAlt": "The adult hangs the same damp yellow shirt on the line again.",
         "pageDescription": "The adult hangs the same damp yellow shirt on the line again.",
@@ -1607,7 +1607,7 @@
       },
       {
         "pageNumber": 10,
-        "text": "She turned the handle to squeeze out water. The washer spun the shirt to do the same job.",
+        "text": "On one washday, two rollers squeezed out the water. What did the washing machine do to get water out?",
         "imageBrief": "The woman stands beside the washboard and its rollers. The yellow shirt hangs between the washboard and the washing machine. Modern neutral setting; no ranking of people or suggestion everyone once or now uses the same method.",
         "imageAlt": "The woman stands beside the washboard and its rollers. The yellow shirt hangs between the washboard and the washing machine.",
         "pageDescription": "The woman stands beside the washboard and its rollers. The yellow shirt hangs between the washboard and the washing machine.",
@@ -1618,7 +1618,7 @@
     "discussion": {
       "oral": {
         "prompt": "Which jobs happen in both methods?",
-        "listenFor": "Cleaning, rinsing and removing extra water, followed by drying."
+        "listenFor": "Both ways clean the clothes, rinse them, get the extra water out and dry them."
       },
       "visual": {
         "page": 4,

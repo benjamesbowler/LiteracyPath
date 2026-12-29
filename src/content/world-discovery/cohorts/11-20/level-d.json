@@ -76,7 +76,7 @@
       },
       {
         "pageNumber": 6,
-        "text": "Zoe lifts the paper sun. “I liked the rain,” she says. “It made a puddle big enough to jump in.”",
+        "text": "Zoe lifts the paper sun off her drawing. “There’s my cloud!” she says. “I’m keeping the rain.”",
         "imageBrief": "Zoe lifts the unglued paper sun away, exposing the original gray cloud to Kit.",
         "imageAlt": "Zoe lifts the unglued paper sun away, exposing the original gray cloud to Kit.",
         "pageDescription": "Zoe lifts the unglued paper sun away, exposing the original gray cloud to Kit.",
@@ -127,8 +127,8 @@
       },
       "visual": {
         "page": 8,
-        "prompt": "Which details now help explain why Zoe liked this day?",
-        "lookFor": "The rain cloud and rain connect to the puddle, splashes and jumping boots."
+        "prompt": "What did Zoe draw to show why she liked the rain?",
+        "lookFor": "She drew boots splashing in a puddle under a rain cloud."
       }
     },
     "levelRationale": "Candidate D: Zoe revises a concrete choice after noticing a mismatch between her memory and someone else's preference. Dialogue, a reversible failed change and the restored picture carry an internal decision across linked pages. Independent placement remains pending.",
@@ -224,7 +224,7 @@
       },
       {
         "pageNumber": 6,
-        "text": "He looks at the torn edge. “What do you want to keep?” Zoe points around the hole. “All this space.”",
+        "text": "“Shall I take the patch off?” asks Kit. “Yes, please,” says Zoe. “Then let’s fix just the torn part.”",
         "imageBrief": "Kit holds the loose patch corner clear while Zoe traces the intended rectangular opening beneath it.",
         "imageAlt": "Kit holds the loose patch corner clear while Zoe traces the intended rectangular opening beneath it.",
         "pageDescription": "Kit holds the loose patch corner clear while Zoe traces the intended rectangular opening beneath it.",
@@ -271,12 +271,12 @@
     "discussion": {
       "oral": {
         "prompt": "What does Kit do differently before moving the bed?",
-        "listenFor": "He asks what Zoe wants and waits for a specific request instead of deciding the model is wrong."
+        "listenFor": "He asks Zoe what she wants him to do and waits for her answer."
       },
       "visual": {
         "page": 8,
         "prompt": "Where is the repair, and what stays open?",
-        "lookFor": "A taped strip supports the torn rim; it does not cover the viewing hole."
+        "lookFor": "A strip of tape holds the torn edge in place. They can still see through the hole."
       }
     },
     "levelRationale": "Candidate D: an initially helpful intention causes a visible loss, then a failed undoing creates a second concrete problem. Readers connect different interpretations of the opening to a changed approach and an earned repair. Independent placement remains pending.",
@@ -430,12 +430,12 @@
     "discussion": {
       "oral": {
         "prompt": "Why might a crossing use a light, a sound, and a vibrating arrow?",
-        "listenFor": "People can receive the same walk message through different senses; the signal still does not replace checking traffic."
+        "listenFor": "People can see the light, hear the ticking or feel the arrow move. These signals tell them when they may cross. They must still check the traffic."
       },
       "visual": {
         "page": 3,
         "prompt": "Where does the raised arrow point?",
-        "lookFor": "Along this crosswalk toward the opposite curb, matching the route the people intend to take."
+        "lookFor": "It points across the street along the white stripes."
       }
     },
     "levelRationale": "Candidate D: a bounded observation compares three forms of one signal and distinguishes locating, waiting and crossing. The final caution corrects a causal misconception without introducing traffic-engineering detail. Independent placement remains pending.",
@@ -457,7 +457,7 @@
   {
     "id": "world-discovery-d-14",
     "number": 14,
-    "title": "The Borrowed Shadow",
+    "title": "Kit’s Giant Shadow",
     "topic": "fantasy",
     "type": "fiction",
     "appLevel": "D",
@@ -487,7 +487,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "Zoe draws a silver circle. “Stand here,” she says. “It lends you a giant shadow that copies your shape.”",
+        "text": "Zoe draws a silver circle. “Stand inside this magic circle. You’ll have a giant shadow that copies you.”",
         "imageBrief": "Zoe finishes the silver floor circle while Kit waits outside; pale wall blank.",
         "imageAlt": "Zoe finishes the silver floor circle while Kit waits outside; pale wall blank.",
         "pageDescription": "Zoe finishes the silver floor circle while Kit waits outside; pale wall blank.",
@@ -523,7 +523,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "Kit grabs at the air. On the wall, the shadow’s fist passes right through the fan.",
+        "text": "Kit reaches into the air. The shadow’s hand moves across the fan, but the fan stays on the chair.",
         "imageBrief": "Kit closes empty hand while flat shadow overlaps the real fan without contact.",
         "imageAlt": "Kit closes empty hand while flat shadow overlaps the real fan without contact.",
         "pageDescription": "Kit closes empty hand while flat shadow overlaps the real fan without contact.",
@@ -550,7 +550,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "Zoe brings him the real fan. When Kit holds it up, a dark fan grows above the giant hand.",
+        "text": "Zoe brings him the fan. When Kit holds it up, the shadow of the fan appears on the wall.",
         "imageBrief": "Zoe passes short fan handle to Kit inside circle; shadow includes fan outline for first time.",
         "imageAlt": "Zoe passes short fan handle to Kit inside circle; shadow includes fan outline for first time.",
         "pageDescription": "Zoe passes short fan handle to Kit inside circle; shadow includes fan outline for first time.",
@@ -559,7 +559,7 @@
       },
       {
         "pageNumber": 9,
-        "text": "Kit sweeps his arm. The tiny red fan waves, and its enormous shadow sails across the wall.",
+        "text": "Kit waves the little red fan. Its huge shadow moves across the wall.",
         "imageBrief": "Kit waves real fan from inside circle; giant silhouette copies same arm and semicircular fan shape.",
         "imageAlt": "Kit waves real fan from inside circle; giant silhouette copies same arm and semicircular fan shape.",
         "pageDescription": "Kit waves real fan from inside circle; giant silhouette copies same arm and semicircular fan shape.",
@@ -578,8 +578,8 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why does the fan move at the end but not when the shadow first reaches for it?",
-        "listenFor": "Kit holds and moves the real fan; the magic copies its outline but cannot pick up real objects."
+        "prompt": "Who moves the fan at the end? Why can’t the shadow do it?",
+        "listenFor": "The shadow can’t pick things up. Kit moves the fan with his hand."
       },
       "visual": {
         "page": 8,
@@ -729,7 +729,7 @@
       },
       {
         "pageNumber": 10,
-        "text": "Wind moves the sand one grain at a time. Over many windy days, the dune moves across the ground.",
+        "text": "If the wind keeps blowing the same way, will the steep edge get closer to the rock or farther away?",
         "imageBrief": "Final broad view of the shifted dune and fixed foreground rock; sparse left-to-right grain flow continues.",
         "imageAlt": "Final broad view of the shifted dune and fixed foreground rock; sparse left-to-right grain flow continues.",
         "pageDescription": "Final broad view of the shifted dune and fixed foreground rock; sparse left-to-right grain flow continues.",
@@ -740,12 +740,12 @@
     "discussion": {
       "oral": {
         "prompt": "How does wind make the dune move?",
-        "listenFor": "Wind carries grains up one side; grains slide and settle on the other, so repeated transfers move the dune."
+        "listenFor": "Wind blows grains of sand up one side. They slide down the other side. Little by little the dune moves."
       },
       "visual": {
         "page": 8,
-        "prompt": "Which feature helps us compare the dune's old and new positions?",
-        "lookFor": "The same notched bedrock outcrop stays fixed while the steep edge has shifted relative to it."
+        "prompt": "How can you tell the dune has moved? Compare the dark rock and the steep side of the dune.",
+        "lookFor": "The dark rock stayed in place. The steep side of the dune is farther from it now."
       }
     },
     "levelRationale": "Candidate D: a ten-step concrete mechanism connects particle movement with a larger landform change. The stable reference rock supports comparison across time; specialist labels such as saltation and repose are omitted. Independent placement remains pending.",
@@ -804,7 +804,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "The full Moon rises bright and round. Later, a dark curved edge begins to cover its face.",
+        "text": "The full Moon rises bright and round. Later, a curved shadow begins to cover it.",
         "imageBrief": "Earthbound view of full Moon just entering the darker shadow; thin curved dark area at lower left.",
         "imageAlt": "Earthbound view of full Moon just entering the darker shadow; thin curved dark area at lower left.",
         "pageDescription": "Earthbound view of full Moon just entering the darker shadow; thin curved dark area at lower left.",
@@ -843,7 +843,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "Soon the whole Moon is inside the darkest part. It may look rusty red instead of disappearing.",
+        "text": "Soon Earth’s shadow covers the whole Moon. This is a total lunar eclipse. The Moon may look rusty red.",
         "imageBrief": "Earthbound Moon entirely within total eclipse, dim copper-red with recognizable surface markings.",
         "imageAlt": "Earthbound Moon entirely within total eclipse, dim copper-red with recognizable surface markings.",
         "pageDescription": "Earthbound Moon entirely within total eclipse, dim copper-red with recognizable surface markings.",
@@ -852,7 +852,7 @@
       },
       {
         "pageNumber": 6,
-        "text": "Sunlight passes through the air around Earth. More red light than blue reaches the Moon.",
+        "text": "Some sunlight bends through the air around Earth and reaches the Moon. More red light gets through than blue.",
         "imageBrief": "Diagram shows a few red-orange light paths skimming Earth's atmosphere and bending toward Moon inside shadow.",
         "imageAlt": "Diagram shows a few red-orange light paths skimming Earth's atmosphere and bending toward Moon inside shadow.",
         "pageDescription": "Diagram shows a few red-orange light paths skimming Earth's atmosphere and bending toward Moon inside shadow.",
@@ -871,7 +871,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "More of its face returns to sunlight. At last, the round Moon shines brightly again.",
+        "text": "Sunlight reaches more and more of the Moon. At last, the round Moon shines brightly again.",
         "imageBrief": "Bright full Moon now outside shadow above same rooftop.",
         "imageAlt": "Bright full Moon now outside shadow above same rooftop.",
         "pageDescription": "Bright full Moon now outside shadow above same rooftop.",
@@ -890,7 +890,7 @@
       },
       {
         "pageNumber": 10,
-        "text": "Earth blocked sunlight from reaching the Moon. The Moon looked bright again when it moved out of Earth’s shadow.",
+        "text": "Earth blocked direct sunlight. As the Moon moved out of Earth’s shadow, the full Moon shone brightly again.",
         "imageBrief": "Return to opening rooftop view with intact bright full Moon and faint explanatory Earth-shadow diagram inset.",
         "imageAlt": "Return to opening rooftop view with intact bright full Moon and faint explanatory Earth-shadow diagram inset.",
         "pageDescription": "Return to opening rooftop view with intact bright full Moon and faint explanatory Earth-shadow diagram inset.",
@@ -902,12 +902,12 @@
     "discussion": {
       "oral": {
         "prompt": "Why does the Moon become bright again after this eclipse?",
-        "listenFor": "It continues moving until Earth's shadow no longer blocks the direct sunlight reaching it."
+        "listenFor": "The Moon moves out of Earth’s shadow. Sunlight shines on it again."
       },
       "visual": {
         "page": 6,
         "prompt": "Does the light pass through Earth or around it?",
-        "lookFor": "The few red-orange rays pass through the thin surrounding air and bend toward the Moon; none goes through the solid planet."
+        "lookFor": "The light bends through the air around Earth and reaches the Moon."
       }
     },
     "levelRationale": "Candidate D: a sustained visible change is linked to one spatial cause. Familiar light/shadow language supports eclipse and filtered light; the phase comparison prevents a misconception without teaching orbital calculations. Independent placement remains pending.",
@@ -929,7 +929,7 @@
   {
     "id": "world-discovery-d-17",
     "number": 17,
-    "title": "Windows in a Wing",
+    "title": "A Butterfly with Clear Wings",
     "topic": "animals",
     "type": "nonfiction",
     "appLevel": "D",
@@ -980,7 +980,7 @@
       },
       {
         "pageNumber": 2,
-        "text": "This is a glasswing butterfly. The clear patch is a real part of its wing, not an empty hole.",
+        "text": "This is a glasswing butterfly. Its wing is clear in the middle. The leaf shows through it.",
         "imageBrief": "Closer view reveals a continuous clear membrane bounded by brown edge and veins.",
         "imageAlt": "Closer view reveals a continuous clear membrane bounded by brown edge and veins.",
         "pageDescription": "Closer view reveals a continuous clear membrane bounded by brown edge and veins.",
@@ -1053,7 +1053,7 @@
       },
       {
         "pageNumber": 10,
-        "text": "Look at the leaf through the clear wing. The wing is still there, even when we can see through it.",
+        "text": "The butterfly is back on the green leaf. Can you see the leaf through the wing, between those dark veins?",
         "imageBrief": "Return to leaf-backed wing composition, real membrane subtly catches one edge highlight without obscuring transparency.",
         "imageAlt": "Return to leaf-backed wing composition, real membrane subtly catches one edge highlight without obscuring transparency.",
         "pageDescription": "Return to leaf-backed wing composition, real membrane subtly catches one edge highlight without obscuring transparency.",
@@ -1064,12 +1064,12 @@
     "discussion": {
       "oral": {
         "prompt": "Why can the same clear patch look green and then pale pink?",
-        "listenFor": "Different backgrounds can be seen through it; the butterfly is not changing that patch into the background."
+        "listenFor": "The wing is clear. We can see the green leaf or the pink flower behind it."
       },
       "visual": {
         "page": 8,
         "prompt": "Which parts are still easy to see?",
-        "lookFor": "The dark body, antennae, brown wing edges and dark veins remain visible."
+        "lookFor": "We can still see the butterfly’s dark body, antennae and brown wing edges."
       }
     },
     "levelRationale": "Candidate D: the reader tracks the same body part through a controlled change of background and distinguishes transparent material from absence. Paired explanations and supported counterexamples earn more demand than a simple animal label book. Independent placement remains pending.",
@@ -1091,7 +1091,7 @@
   {
     "id": "world-discovery-d-18",
     "number": 18,
-    "title": "A Crab Leaves Its Old Coat",
+    "title": "A New Shell for a Blue Crab",
     "topic": "life cycles",
     "type": "nonfiction",
     "appLevel": "D",
@@ -1133,7 +1133,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "A young blue crab grows inside a hard covering. That covering protects it, but it cannot stretch enough as the crab grows.",
+        "text": "A young blue crab has a hard shell. The shell protects the crab, but it cannot stretch enough as the crab grows.",
         "imageBrief": "Young blue crab beside flat stone, all ten limbs anatomically arranged; covering firm.",
         "imageAlt": "Young blue crab beside flat stone, all ten limbs anatomically arranged; covering firm.",
         "pageDescription": "Young blue crab beside flat stone, all ten limbs anatomically arranged; covering firm.",
@@ -1142,7 +1142,7 @@
       },
       {
         "pageNumber": 2,
-        "text": "Under the old covering, a new one begins to form. For now, the new covering is soft.",
+        "text": "A new shell begins to form under the old one. For now, the new shell is soft.",
         "imageBrief": "Simple cutaway at one small rear-shell section reveals a thin new soft layer beneath old shell.",
         "imageAlt": "Simple cutaway at one small rear-shell section reveals a thin new soft layer beneath old shell.",
         "pageDescription": "Simple cutaway at one small rear-shell section reveals a thin new soft layer beneath old shell.",
@@ -1161,7 +1161,7 @@
       },
       {
         "pageNumber": 4,
-        "text": "It backs out, drawing its legs and claws free. The old covering stays behind on the estuary floor.",
+        "text": "The crab backs out, pulling its legs and claws free. The old shell stays on the bottom beside a stone.",
         "imageBrief": "Crab partially backward out of split old covering; freed rear paddles and emerging limbs visible.",
         "imageAlt": "Crab partially backward out of split old covering; freed rear paddles and emerging limbs visible.",
         "pageDescription": "Crab partially backward out of split old covering; freed rear paddles and emerging limbs visible.",
@@ -1170,7 +1170,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "Now two crab shapes lie beside the stone. One is a living crab. The other is an empty covering.",
+        "text": "Now two crab shapes lie beside the stone. One is a living crab. The other is its empty shell.",
         "imageBrief": "Wide comparison of newly emerged crab and complete empty exuvia with rear split obvious.",
         "imageAlt": "Wide comparison of newly emerged crab and complete empty exuvia with rear split obvious.",
         "pageDescription": "Wide comparison of newly emerged crab and complete empty exuvia with rear split obvious.",
@@ -1179,7 +1179,7 @@
       },
       {
         "pageNumber": 6,
-        "text": "The soft crab takes in water, which helps its new covering expand. There is more room for its growing body.",
+        "text": "The crab takes in water. Its new shell expands while it is still soft, leaving more room for the crab to grow.",
         "imageBrief": "Living crab slightly expanded beside smaller discarded covering; natural water surrounds both.",
         "imageAlt": "Living crab slightly expanded beside smaller discarded covering; natural water surrounds both.",
         "pageDescription": "Living crab slightly expanded beside smaller discarded covering; natural water surrounds both.",
@@ -1188,7 +1188,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "While the covering is soft, the crab is easier to hurt. It stays sheltered among the grass.",
+        "text": "The soft shell gives the crab less protection. It stays hidden among the grass.",
         "imageBrief": "Soft crab partly concealed by eelgrass; discarded shell remains by gray stone farther back.",
         "imageAlt": "Soft crab partly concealed by eelgrass; discarded shell remains by gray stone farther back.",
         "pageDescription": "Soft crab partly concealed by eelgrass; discarded shell remains by gray stone farther back.",
@@ -1197,7 +1197,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "Its new covering hardens. The crab has a hard shell again.",
+        "text": "The new shell hardens. It can protect the crab again.",
         "imageBrief": "Same sheltered crab later, shell appears firmer and characteristic olive-blue; grass landmarks fixed.",
         "imageAlt": "Same sheltered crab later, shell appears firmer and characteristic olive-blue; grass landmarks fixed.",
         "pageDescription": "Same sheltered crab later, shell appears firmer and characteristic olive-blue; grass landmarks fixed.",
@@ -1206,7 +1206,7 @@
       },
       {
         "pageNumber": 9,
-        "text": "The crab moves out to find food. As this young crab keeps growing, it will need to shed again.",
+        "text": "The crab comes out to find food. As it grows, it will need to shed this shell too.",
         "imageBrief": "Crab walks from grass toward a small natural food item on estuary floor.",
         "imageAlt": "Crab walks from grass toward a small natural food item on estuary floor.",
         "pageDescription": "Crab walks from grass toward a small natural food item on estuary floor.",
@@ -1225,16 +1225,16 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why does a growing crab need to leave its old covering?",
-        "listenFor": "Its hard covering cannot stretch enough; a new soft one can expand and then harden."
+        "prompt": "Why does a growing crab need a new shell?",
+        "listenFor": "The old shell cannot stretch enough as the crab grows. The new shell can expand before it hardens."
       },
       "visual": {
         "page": 5,
-        "prompt": "Which crab-shaped thing is empty, and what clue helps you tell?",
-        "lookFor": "The old covering has an open rear split and no living animal inside; the other form is the newly emerged crab."
+        "prompt": "Which shape is the empty shell? How can you tell?",
+        "lookFor": "The pale shell on the right is open at the back. The crab on the left has blue legs and two eyes."
       }
     },
-    "levelRationale": "Candidate D: one bounded developmental change is told through sequential cause and contrast, with a final inference about two similar-looking forms. Molt is supported by concrete covering language; mating and larval stages are excluded. Independent placement remains pending.",
+    "levelRationale": "Readers follow a crab through a sequence of changes, connecting the soft shell to a temporary need for shelter and the hard shell to protection.",
     "languagePrep": [
       {
         "word": "molt",
@@ -1296,7 +1296,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "A red tomato and a green pea pod sit on the table. Which one is a fruit?",
+        "text": "Here’s a tomato and a pea pod. Could they both be fruits? Let’s open them and look for seeds.",
         "imageBrief": "One intact tomato at left and one closed six-pea pod at right on cream tabletop.",
         "imageAlt": "One intact tomato at left and one closed six-pea pod at right on cream tabletop.",
         "pageDescription": "One intact tomato at left and one closed six-pea pod at right on cream tabletop.",
@@ -1341,7 +1341,7 @@
       },
       {
         "pageNumber": 6,
-        "text": "A pea and its pod have different jobs. The seed holds a tiny new plant; the pod surrounds the seeds.",
+        "text": "Inside each pea is a tiny plant. The pod grows around the peas and protects them.",
         "imageBrief": "One pea lifted beside its opened pod, which now holds five; simple pea cross-section inset shows embryo.",
         "imageAlt": "One pea lifted beside its opened pod, which now holds five; simple pea cross-section inset shows embryo.",
         "pageDescription": "One pea lifted beside its opened pod, which now holds five; simple pea cross-section inset shows embryo.",
@@ -1389,12 +1389,12 @@
     "discussion": {
       "oral": {
         "prompt": "Why can a pea pod be a fruit even though a pea is a seed?",
-        "listenFor": "The words name different parts; the pod is the fruit around the individual seeds."
+        "listenFor": "The pod is the fruit. The peas inside it are the seeds."
       },
       "visual": {
         "page": 7,
         "prompt": "How many separate seeds belong to this pod?",
-        "lookFor": "Six total: five remain inside the opened pod and one rests on the dish."
+        "lookFor": "There are six seeds. Five are in the pod and one is on the dish."
       }
     },
     "levelRationale": "Candidate D: comparison develops a nested part-whole relationship, correcting the plausible idea that the whole pod is one seed. Several linked explanations and stable examples support botanical vocabulary without encyclopedic categories. Independent placement remains pending.",
@@ -1519,7 +1519,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "Light sent into the sky can make stars harder to see. A shield helps keep this lamp's light closer to home.",
+        "text": "Light shining up into the sky can make stars harder to see. The shield blocks some of that light.",
         "imageBrief": "Wide house view with downward lamp and naturally dark sky; faint distant town skyglow remains.",
         "imageAlt": "Wide house view with downward lamp and naturally dark sky; faint distant town skyglow remains.",
         "pageDescription": "Wide house view with downward lamp and naturally dark sky; faint distant town skyglow remains.",
@@ -1537,7 +1537,7 @@
       },
       {
         "pageNumber": 10,
-        "text": "The porch lamp is off. A light shines inside the upstairs room. The path stays dark.",
+        "text": "Earlier, the shield kept the light on the path. Now only the upstairs room needs light. Can you see its bright window?",
         "imageBrief": "Final quiet exterior: lamp off, dark hedge and path, softly lit closed house window interior.",
         "imageAlt": "Final quiet exterior: lamp off, dark hedge and path, softly lit closed house window interior.",
         "pageDescription": "Final quiet exterior: lamp off, dark hedge and path, softly lit closed house window interior.",
@@ -1553,7 +1553,7 @@
       "visual": {
         "page": 6,
         "prompt": "Where is the light landing now?",
-        "lookFor": "On the path below the shield, with less direct light reaching the hedge and upper window."
+        "lookFor": "Most of the light falls on the path. Less reaches the hedge and the window."
       }
     },
     "levelRationale": "Candidate D: a concrete before-and-after sequence connects lamp design, direction, usefulness and timing. The reader tracks what changes and what stays the same; the scope remains one fixture rather than a wide ecology lecture. Independent placement remains pending.",

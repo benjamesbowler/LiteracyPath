@@ -15,7 +15,7 @@ const reviews = Object.assign({}, ...WORLD_DISCOVERY_REGISTERED_COHORTS.map(coho
 // Select a real title-only word so a page's word check cannot accidentally
 // satisfy the title-word assertion. Nothing on disk is changed by these tests.
 const fixture = getRuntimeGuidedReadingBooks().filter(book => sources.has(book.id)).map(book => {
-  const title = { pageNumber: "title", text: book.title, narrationNeedsRebuild: true };
+  const title = { bookId: book.id, pageNumber: "title", text: book.title, narrationNeedsRebuild: true };
   const pageWords = new Set(book.pages.flatMap(page => tokens(page.text).map(word => getGuidedReadingWordProductionAudioPath(word, { bookId: book.id, page }))));
   const titleWordPath = tokens(book.title).map(word => getGuidedReadingWordProductionAudioPath(word, { bookId: book.id, page: title })).find(audioPath => audioPath && !pageWords.has(audioPath));
   return { book, titlePath: getGuidedReadingPageAudioPath(title), titleWordPath };

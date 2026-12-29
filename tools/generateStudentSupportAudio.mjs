@@ -55,7 +55,7 @@ if (bookTitles) {
     const audio = book.narrationProfile === "reading-room"
       ? getGuidedReadingPageAudioPath({ bookId: book.id, pageNumber: 0, narrationProfile: book.narrationProfile, text: book.title })
       : getMeadowPalsScienceTitleNarration(book)?.audioPath
-      || getGuidedReadingPageAudioPath({text: book.title})
+      || getGuidedReadingPageAudioPath({bookId: book.id, pageNumber: 0, text: book.title})
       || getLedaInstructionAudioPath(book.title)
       || getLedaWordAudioPath(book.title);
     if (book.narrationProfile === "reading-room" && !audio) throw new Error("Unbound Reading Room title " + book.id);

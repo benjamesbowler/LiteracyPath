@@ -25,7 +25,7 @@ export const secondRead = new Map([
     listen: "Trace the line to the last word. What happened to the page under Wren’s feet?",
     compare: "How do Wren and Stone solve a problem with size in different ways?",
     pairId: "bright-ideas-19",
-    pairTitle: "Stone’s Flower in Pieces"
+    pairTitle: "A Flower Made of Stones"
   }],
   ["moonwood-tales-c-06", {
     page: 6,
@@ -49,7 +49,7 @@ export const secondRead = new Map([
     listen: "Let a child show the difference between pulling the ring and pressing the latch.",
     compare: "What might someone learn from Burrow’s chalk drawing many years later?",
     pairId: "moonwood-tales-c-15",
-    pairTitle: "Burrow and Luna and the Old Secret"
+    pairTitle: "How Hollow Oak Began"
   }],
   ["moonwood-tales-c-09", {
     page: 10,
@@ -57,7 +57,7 @@ export const secondRead = new Map([
     listen: "Find two useful things he does without casting a spell. What does the cloth change?",
     compare: "When does Spark’s magic help even though it wears off?",
     pairId: "moonwood-tales-c-34",
-    pairTitle: "Spark's Ten-Count Hook"
+    pairTitle: "Spark Makes a Lantern Hook"
   }],
   ["moonwood-tales-c-15", {
     page: 10,
@@ -73,7 +73,7 @@ export const secondRead = new Map([
     listen: "Compare what is on the sleeves with what is under the leaves. Ask which clue leads to a living plant.",
     compare: "How is finding the seeds like working out what Fern’s plant wants?",
     pairId: "moonwood-tales-c-02",
-    pairTitle: "Fern Grows Too Much"
+    pairTitle: "Fern’s Plant Keeps Growing"
   }],
   ["moonwood-tales-c-22", {
     page: 8,
@@ -97,7 +97,7 @@ export const secondRead = new Map([
     listen: "Invite a prediction. Compare it with what happens when Fern taps the ground instead.",
     compare: "Why does finishing a song work at Hollow Oak but seem risky here?",
     pairId: "moonwood-tales-c-02",
-    pairTitle: "Fern Grows Too Much"
+    pairTitle: "Fern’s Plant Keeps Growing"
   }],
   ["moonwood-tales-c-29", {
     page: 8,
@@ -105,7 +105,7 @@ export const secondRead = new Map([
     listen: "Ask a child to point to the one thing Wren puts in. What would happen if the knot came loose?",
     compare: "Wren puts things together. Why does Stone have to take his flower apart?",
     pairId: "bright-ideas-19",
-    pairTitle: "Stone’s Flower in Pieces"
+    pairTitle: "A Flower Made of Stones"
   }],
   ["moonwood-tales-c-34", {
     page: 5,
@@ -129,7 +129,7 @@ export const secondRead = new Map([
     listen: "Try moving six counters and a middle one. What has to stay the same when you put the flower back together?",
     compare: "Wren makes one bundle. Why is one big load a problem for Stone?",
     pairId: "moonwood-tales-c-29",
-    pairTitle: "Wren's One-Object Pocket"
+    pairTitle: "Ten Berries in a Magic Pocket"
   }],
   ["bright-ideas-20", {
     page: 5,

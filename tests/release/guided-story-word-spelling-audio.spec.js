@@ -44,21 +44,23 @@ test("Guided Reading word taps use contextual recorded sounds, never letter name
 
 test("Guided Reading splits em-dash neighbours into separate audible word buttons", async ({ page }) => {
   await page.addInitScript(captureAudioPlayback);
-  await page.goto("/preview/guided-reading-preview.html?book=ja-b-06");
+  await page.goto("/preview/guided-reading-preview.html?book=ab-c-03");
 
   const reader = page.getByRole("region", { name: /full-screen reader/ });
-  await reader.getByRole("button", { name: "Next page", exact: true }).click();
-  await reader.getByRole("button", { name: "Next page", exact: true }).click();
+  for (let n = 2; n <= 4; n++) {
+    await reader.getByRole("button", { name: "Next page", exact: true }).click();
+    await expect(reader.getByRole("status", { name: "Reading progress" })).toHaveText(new RegExp("^Page " + n + " of "));
+  }
 
-  const five = reader.getByRole("button", { name: "Get reading help for five", exact: true }).last();
-  const safe = reader.getByRole("button", { name: "Get reading help for safe", exact: true });
-  await expect(five).toBeVisible();
-  await expect(safe).toBeVisible();
-  await expect(reader.getByRole("button", { name: /five—safe/i })).toHaveCount(0);
+  const first = reader.getByRole("button", { name: "Get reading help for window", exact: true });
+  const second = reader.getByRole("button", { name: "Get reading help for and", exact: true });
+  await expect(first).toBeVisible();
+  await expect(second).toBeVisible();
+  await expect(reader.getByRole("button", { name: /window—and/i })).toHaveCount(0);
 
-  await safe.click();
+  await second.click();
   await expect.poll(() => page.evaluate(() => window.__childReadingAudioSources.at(-1) || ""))
-    .toContain("/audio/production/en-US/isolated_word/safe-");
+    .toContain("/audio/production/en-US/isolated_word/and-5ed9ded057.mp3");
 });
 
 test("Story Quest word taps repeat the word; spelling is an explicit separate choice", async ({ page }) => {

@@ -2,7 +2,7 @@
   {
     "id": "world-discovery-e-01",
     "number": 1,
-    "title": "More Than the Builder",
+    "title": "Kit Wants to Play the Fox",
     "topic": "identity",
     "type": "fiction",
     "appLevel": "E",
@@ -69,7 +69,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "Kit tries the voice on her signal. Then he stops. There is more he wants to say than one surprised noise.",
+        "text": "When Zoe knocks, Kit makes the surprised sound. He wants to say all the fox’s lines, too.",
         "imageBrief": "Kit lowers the fox puppet after one rehearsal cue while Zoe holds the rabbit at the stage opening. Exact continuity: Kit’s pause, not an angry outburst; curtain remains attached.",
         "imageAlt": "Kit lowers the fox puppet after one rehearsal cue while Zoe holds the rabbit at the stage opening.",
         "pageDescription": "Kit lowers the fox puppet after one rehearsal cue while Zoe holds the rabbit at the stage opening.",
@@ -275,13 +275,13 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "What did each child want from the ending, and how did they include both ideas?",
-        "listenFor": "Zoe wanted the tired dog to rest; Kit wanted a joke. They prepared the ball surprise before the dog rests."
+        "prompt": "How did Kit and Zoe fit both their ideas into the ending?",
+        "listenFor": "Kit wanted a joke. Zoe wanted the dog to rest. The dog sits on the ball and jumps up. Then it curls up beside the ball."
       },
       "visual": {
         "page": 8,
-        "prompt": "What change makes the surprise happen for a reason?",
-        "lookFor": "They put the ball in the bed before the sleepy dog sits down."
+        "prompt": "Where did they put the ball so the dog would sit on it?",
+        "lookFor": "They draw the ball in the bed before the dog sits down."
       }
     },
     "levelRationale": "App E sustains two perspectives, reciprocal changes to shared work and a story-within-a-story. Readers infer why each child removes a page before the dialogue reveals their different intentions.",
@@ -405,16 +405,16 @@
       },
       {
         "pageNumber": 7,
-        "text": "The garden must suit its place. Workers check the soil and plan a safe route for water that cannot soak in.",
+        "text": "Workers check the soil and the garden plan. The plan shows a stone outlet where extra water can flow out.",
         "imageBrief": "Two adult planners examine a small soil sample beside a shape-only site plan of the garden and separate overflow path. The woman has deep brown skin, short black curls, navy shirt and gray trousers; the man has fair skin, short brown hair, green shirt and tan trousers. Exact continuity: One dry planning scene at the same site; no readable text; adults handle the soil sample; layout matches the garden seen elsewhere.",
-        "imageAlt": "Two adult planners examine a small soil sample beside a shape-only site plan of the garden and separate overflow path. The woman has deep brown skin, short black curls, navy shirt and gray trousers; the man has fair skin, short brown hair, green shirt and tan trousers.",
-        "pageDescription": "Two adult planners examine a small soil sample beside a shape-only site plan of the garden and separate overflow path. The woman has deep brown skin, short black curls, navy shirt and gray trousers; the man has fair skin, short brown hair, green shirt and tan trousers.",
+        "imageAlt": "Two people check the soil and a plan beside the rain garden.",
+        "pageDescription": "Two people check the soil and a plan beside the rain garden.",
         "state": "One dry planning scene at the same site; no readable text; adults handle the soil sample; layout matches the garden seen elsewhere.",
         "embeddedImageText": ""
       },
       {
         "pageNumber": 8,
-        "text": "During heavy rain, extra water leaves through that route. The garden cannot hold all the rainwater.",
+        "text": "During heavy rain, the garden cannot hold all the water. Some runs through the stone outlet toward the stream.",
         "imageBrief": "Full garden has shallow surface water spilling through a designed low stone outlet toward a drainage swale. Exact continuity: Overflow avoids building and footpath; not a broken garden wall.",
         "imageAlt": "Full garden has shallow surface water spilling through a designed low stone outlet toward a drainage swale.",
         "pageDescription": "Full garden has shallow surface water spilling through a designed low stone outlet toward a drainage swale.",
@@ -432,7 +432,7 @@
       },
       {
         "pageNumber": 10,
-        "text": "Rainwater from the roof flows into the garden. Some soaks into the soil. Extra water flows out through the stone outlet.",
+        "text": "Trace the route from the roof to the stream. Where can rainwater slow down and soak into the soil now?",
         "imageBrief": "Wide final view links roof, downspout, garden, overflow swale and stream in one coherent landscape. Exact continuity: System route intact; no arrows, labels or suggestion untreated runoff is drinking water.",
         "imageAlt": "Wide final view links roof, downspout, garden, overflow swale and stream in one coherent landscape.",
         "pageDescription": "Wide final view links roof, downspout, garden, overflow swale and stream in one coherent landscape.",
@@ -520,7 +520,7 @@
       },
       {
         "pageNumber": 3,
-        "text": "She wipes away the small door and draws a tall, narrow rectangle. When the last line joins, the puppet room appears.",
+        "text": "Zoe draws a tall, narrow door. As she joins the last two lines, a doorway opens into the puppet room.",
         "imageBrief": "Zoe finishes the last corner of a new tall, narrow silver rectangle, revealing the same adjacent puppet room. The wiped-away small demonstration rectangle leaves no intact outline. Exact continuity: Old small door explicitly wiped away; one active magic doorway; blue curtain beyond; new opening remains narrower than the paper sphere.",
         "imageAlt": "Zoe finishes the last corner of a new tall, narrow silver rectangle, revealing the same adjacent puppet room. The wiped-away small demonstration rectangle leaves no intact outline.",
         "pageDescription": "Zoe finishes the last corner of a new tall, narrow silver rectangle, revealing the same adjacent puppet room. The wiped-away small demonstration rectangle leaves no intact outline.",
@@ -593,13 +593,13 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "How does Zoe use the same rule to fix the closed doorway and then close it on purpose?",
-        "listenFor": "An unbroken outline opens it; she repairs the gap to reopen and later deliberately breaks the outline after both return."
+        "prompt": "How does Zoe open the chalk door again? How does she close it at the end?",
+        "listenFor": "She fills the gap in the chalk line to open the door. When they are both back, she wipes away the chalk to close it."
       },
       "visual": {
         "page": 8,
         "prompt": "Which small detail explains why the door disappeared?",
-        "lookFor": "A missing piece in the chalk line breaks the outline."
+        "lookFor": "There is a small gap in the chalk line."
       }
     },
     "levelRationale": "App E holds a magical condition across two different failures: wrong dimensions and an interrupted boundary. Measuring, waiting off-screen and deliberate final erasure require sustained state and cause tracking.",
@@ -686,7 +686,7 @@
       },
       {
         "pageNumber": 3,
-        "text": "Here, faster water presses against the bank. Bits of soil fall into the flow, leaving the edge farther back.",
+        "text": "Here the water moves fast. It washes soil off the bank and carries it away.",
         "imageBrief": "Outer bank has a small fresh notch at waterline and loose soil entering the river. Exact continuity: Same bank retreating gradually; no child near unstable edge.",
         "imageAlt": "Outer bank has a small fresh notch at waterline and loose soil entering the river.",
         "pageDescription": "Outer bank has a small fresh notch at waterline and loose soil entering the river.",
@@ -695,7 +695,7 @@
       },
       {
         "pageNumber": 4,
-        "text": "The river carries this loose material, called sediment. Fine grains travel in the water; heavier pieces may roll below.",
+        "text": "We call the bits of soil and sand in the river sediment. Bigger pieces can roll along the bottom.",
         "imageBrief": "Underwater cutaway shows fine suspended sediment and a few small pebbles rolling along the bed. Exact continuity: Cutaway explanatory; grains enlarged enough to see without implying pebble-sized silt.",
         "imageAlt": "Underwater cutaway shows fine suspended sediment and a few small pebbles rolling along the bed.",
         "pageDescription": "Underwater cutaway shows fine suspended sediment and a few small pebbles rolling along the bed.",
@@ -713,7 +713,7 @@
       },
       {
         "pageNumber": 6,
-        "text": "Leaving sediment behind is called deposition. On the inside of this bend, sand collects into a shallow bar.",
+        "text": "When the river drops sand, we call it deposition. Here the sand piles up on the inside of the bend.",
         "imageBrief": "Pale sandbar occupies inside of bend with a damp edge and a few settled pebbles. Exact continuity: Same bar as opening; growth gradual, no instant dry island.",
         "imageAlt": "Pale sandbar occupies inside of bend with a damp edge and a few settled pebbles.",
         "pageDescription": "Pale sandbar occupies inside of bend with a damp edge and a few settled pebbles.",
@@ -722,7 +722,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "Over time, the outside edge wears back while the inside bar grows. The curve of the river slowly shifts.",
+        "text": "The river takes soil from the outside of the bend and leaves sand on the inside. The bend slowly moves.",
         "imageBrief": "Wider view after elapsed months shows larger inner sandbar and farther-back outer bank, tree still fixed beyond it. Exact continuity: Same tree anchors comparison; no duplicate ghost river or unlabeled overlay.",
         "imageAlt": "Wider view after elapsed months shows larger inner sandbar and farther-back outer bank, tree still fixed beyond it.",
         "pageDescription": "Wider view after elapsed months shows larger inner sandbar and farther-back outer bank, tree still fixed beyond it.",
@@ -731,7 +731,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "A heavy flow can move larger pieces than a gentle flow. After a storm, the bank and bar may change more quickly.",
+        "text": "Fast water can move bigger pieces of soil. After a storm, the bank and the strip of sand may change more quickly.",
         "imageBrief": "Higher brownish river flow carries pebbles along bank; grass above water and fixed tree establish location. Exact continuity: Storm effect is possible, not every flood identical; no humans in floodwater.",
         "imageAlt": "Higher brownish river flow carries pebbles along bank; grass above water and fixed tree establish location.",
         "pageDescription": "Higher brownish river flow carries pebbles along bank; grass above water and fixed tree establish location.",
@@ -740,7 +740,7 @@
       },
       {
         "pageNumber": 9,
-        "text": "When the water drops, fresh sand remains. The river has not simply taken land away; it has left material in new places.",
+        "text": "As the water drops, fresh sand comes into view. The river has moved soil from one spot to the next.",
         "imageBrief": "Lower river level reveals new damp sand on inside bar and a newly exposed outer-bank face. Exact continuity: Sediment retained after flood; no claim equal amounts everywhere.",
         "imageAlt": "Lower river level reveals new damp sand on inside bar and a newly exposed outer-bank face.",
         "pageDescription": "Lower river level reveals new damp sand on inside bar and a newly exposed outer-bank face.",
@@ -759,8 +759,8 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "How are the steep bank and sandy bar connected?",
-        "listenFor": "Water erodes and carries sediment, then deposits some where flow slows; removal and buildup reshape the same bend."
+        "prompt": "Why does one side of the bend lose soil while sand builds up on the other?",
+        "listenFor": "Fast water carries soil away from the outside bank. Slower water lets sand settle on the inside."
       },
       "visual": {
         "page": 10,
@@ -768,7 +768,7 @@
         "lookFor": "The outside bank has worn away. Sand has built up on the inside of the bend."
       }
     },
-    "levelRationale": "App E links two simultaneous processes, transport capacity, changing flow and elapsed time. The reader must connect removal and deposition across separate places while retaining the same river bend.",
+    "levelRationale": "Readers follow soil around a bend and connect water speed, sediment size and deposition to changes in the bank.",
     "languagePrep": [
       {
         "word": "erosion",
@@ -787,7 +787,7 @@
   {
     "id": "world-discovery-e-06",
     "number": 6,
-    "title": "The Moon Has Not Shrunk",
+    "title": "Why Does the Moon Look Different?",
     "topic": "space",
     "type": "nonfiction",
     "appLevel": "E",
@@ -834,7 +834,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "One evening, the Moon looks like a thin curved slice. Later, it looks round and bright. Has part of it disappeared?",
+        "text": "Tonight I see a thin curve of light on the Moon. A few nights ago I could hardly see the Moon.",
         "imageBrief": "Single evening-sky view shows a thin bright lunar crescent with its full dark circular outline faintly visible. Exact continuity: One Moon only; no literal cutout or bitten edge.",
         "imageAlt": "Single evening-sky view shows a thin bright lunar crescent with its full dark circular outline faintly visible.",
         "pageDescription": "Single evening-sky view shows a thin bright lunar crescent with its full dark circular outline faintly visible.",
@@ -915,7 +915,7 @@
       },
       {
         "pageNumber": 10,
-        "text": "These changing views are called phases. Earth’s shadow makes a lunar eclipse, a different event. Ordinary phases come from our changing viewpoint.",
+        "text": "We call these changing views phases. As the Moon moves around Earth, we see more or less of its sunlit half.",
         "imageBrief": "Space view shows Sun direction, Earth and Moon off exact alignment, with a clear sightline toward partly illuminated Moon. Exact continuity: No eclipse shown; whole sphere and sunlit half remain; final diagram reinforces viewpoint, not shadow covering.",
         "imageAlt": "Space view shows Sun direction, Earth and Moon off exact alignment, with a clear sightline toward partly illuminated Moon.",
         "pageDescription": "Space view shows Sun direction, Earth and Moon off exact alignment, with a clear sightline toward partly illuminated Moon.",
@@ -925,13 +925,13 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "What changes during the Moon’s ordinary phases, and what stays the same?",
-        "listenFor": "The Moon stays round. As it orbits Earth, we see different amounts of its sunlit half. A lunar eclipse happens when the Moon moves into Earth’s shadow."
+        "prompt": "Why does the Moon look like a thin curve on some nights and a full circle on others?",
+        "listenFor": "The Moon stays round. As it moves around Earth, we see different amounts of the half lit by the Sun."
       },
       "visual": {
         "page": 7,
         "prompt": "What tells you the Moon is still whole when only half looks bright?",
-        "lookFor": "The dark half completes the round disk; light and dark divide its visible face."
+        "lookFor": "The dark half and the bright half make a whole circle."
       }
     },
     "levelRationale": "App E coordinates two viewpoints, a sunlit hemisphere and a month-long orbital sequence. The distinction between actual shape, visible illumination and eclipse requires supported conceptual inference.",
@@ -993,7 +993,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "When the desert grows dark, a saguaro flower opens. A bat is coming for a meal, but not to catch an insect.",
+        "text": "At night a flower opens on a tall desert cactus called a saguaro. What will the bat find inside?",
         "imageBrief": "Creamy white flower opens high on a saguaro cactus against a dark desert sky; a small bat approaches. Exact continuity: Natural cactus flowers near stem top; no moon face or anthropomorphic cactus.",
         "imageAlt": "Creamy white flower opens high on a saguaro cactus against a dark desert sky; a small bat approaches.",
         "pageDescription": "Creamy white flower opens high on a saguaro cactus against a dark desert sky; a small bat approaches.",
@@ -1112,7 +1112,7 @@
   {
     "id": "world-discovery-e-08",
     "number": 8,
-    "title": "A Frog Changes Its Way of Life",
+    "title": "From Tadpole to Frog",
     "topic": "life cycles",
     "type": "nonfiction",
     "appLevel": "E",
@@ -1225,7 +1225,7 @@
       },
       {
         "pageNumber": 9,
-        "text": "When breeding time comes, adults return to water. New eggs begin another generation, not the same frog’s life all over again.",
+        "text": "Adult frogs return to the pond to breed. The females lay eggs, and a new group of tadpoles will hatch.",
         "imageBrief": "Two adult common frogs are near a fresh egg clump in pond shallows during a later breeding season. Exact continuity: Adults natural mating context without explicit anatomy; new eggs distinct generation.",
         "imageAlt": "Two adult common frogs are near a fresh egg clump in pond shallows during a later breeding season.",
         "pageDescription": "Two adult common frogs are near a fresh egg clump in pond shallows during a later breeding season.",
@@ -1249,8 +1249,8 @@
       },
       "visual": {
         "page": 6,
-        "prompt": "Find the froglet’s tail. What is still attached to its body?",
-        "lookFor": "A smaller attached tail stub remains; there is no separate discarded tail."
+        "prompt": "How much of the froglet’s tail can you still see?",
+        "lookFor": "A short tail still sticks out behind the froglet."
       }
     },
     "levelRationale": "App E integrates multiple body changes, overlapping development and a return across generations. Temporal shifts and careful distinctions between growth, metamorphosis and reproduction require sustained explanation.",
@@ -1440,7 +1440,7 @@
       "visual": {
         "page": 3,
         "prompt": "Where does the whale take in air?",
-        "lookFor": "At the blowholes on top of its head above the surface."
+        "lookFor": "The whale takes in air through the blowholes on top of its head."
       }
     },
     "levelRationale": "App E weighs multiple classification criteria, rejects two tempting single-clue rules and introduces a concrete exception. Cross-page comparison and qualification carry more conceptual load than simply naming features.",
@@ -1522,7 +1522,7 @@
       },
       {
         "pageNumber": 2,
-        "text": "The gardener helps them check below the surface. The soil underneath is darker and still damp. The top did not tell everything.",
+        "text": "The gardener helps them check under the dry top layer. The soil underneath is darker and still damp.",
         "imageBrief": "Adult gardener uses a blunt trowel to open a small shallow inspection hole away from the plant stem; children see damp soil below. Exact continuity: Avoid damaged roots; adult does digging; dry surface and damp lower soil contrast.",
         "imageAlt": "Adult gardener uses a blunt trowel to open a small shallow inspection hole away from the plant stem; children see damp soil below.",
         "pageDescription": "Adult gardener uses a blunt trowel to open a small shallow inspection hole away from the plant stem; children see damp soil below.",
@@ -1540,7 +1540,7 @@
       },
       {
         "pageNumber": 4,
-        "text": "Some soil water escapes into the air as invisible vapor. This change is evaporation, and sun and wind can speed it up.",
+        "text": "Water in the soil turns into an invisible gas called water vapor. This is evaporation. Sunshine and wind can speed it up.",
         "imageBrief": "Sunny garden scene shows exposed soil and leaves moving in a light breeze; no visible steam rising from ordinary ground. Exact continuity: Water vapor explicitly invisible; no decorative arrows mistaken for vapor.",
         "imageAlt": "Sunny garden scene shows exposed soil and leaves moving in a light breeze; no visible steam rising from ordinary ground.",
         "pageDescription": "Sunny garden scene shows exposed soil and leaves moving in a light breeze; no visible steam rising from ordinary ground.",
@@ -1610,7 +1610,7 @@
       "visual": {
         "page": 9,
         "prompt": "What do they find beneath the straw, and what do they do next?",
-        "lookFor": "Damp dark soil; they leave the watering can at the gate."
+        "lookFor": "The soil is dark and damp. They leave the watering can at the gate."
       }
     },
     "levelRationale": "App E connects observation, hidden soil moisture, evaporation, mulch and conditional watering decisions across several days. The ending depends on checking evidence rather than following a fixed routine.",

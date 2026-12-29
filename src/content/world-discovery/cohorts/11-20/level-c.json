@@ -68,7 +68,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "He taps three fingers. “Mat, cups, ball.” Then he says it again, with a little beat.",
+        "text": "Zoe taps a finger for each thing. “Mat, cups, ball.” Kit copies the beat on his fingers.",
         "imageBrief": "Kit taps his fingers as Zoe watches. Her picture is on the table. The cups and ball are on the grass outside. The card is on the table as Kit makes his spoken list. The mat remains on the shelf.",
         "imageAlt": "Kit taps his fingers as Zoe watches. Her picture is on the table. The cups and ball are on the grass outside.",
         "pageDescription": "Kit taps his fingers as Zoe watches. Her picture is on the table. The cups and ball are on the grass outside.",
@@ -106,12 +106,12 @@
     "discussion": {
       "oral": {
         "prompt": "What did Kit change when trying to remember the picnic things?",
-        "listenFor": "He changed from trying to hold the picture in his head to saying and checking a short list. This helped him with this job."
+        "listenFor": "Kit tried saying the list aloud. Then he checked the things he had brought."
       },
       "visual": {
         "page": 6,
         "prompt": "Which picnic things are outside? Which thing is still inside?",
-        "lookFor": "Two cups and the red ball are outside; the blue mat remains on the indoor shelf."
+        "lookFor": "Two cups and the red ball are outside. The blue mat is still on the shelf."
       }
     },
     "levelRationale": "Candidate C: Paired sentences, brief dialogue and a small inference about an omitted object add demand beyond B. The story makes no fixed learning-style or memory-performance claim; it depicts one child choosing a method for one task.",
@@ -233,12 +233,12 @@
     "discussion": {
       "oral": {
         "prompt": "Why did saying “by the pot” louder not help?",
-        "listenFor": "There were two pots. Kit needed which pot and where it was, not simply louder words."
+        "listenFor": "There were two pots. Kit needed to know which one Zoe meant."
       },
       "visual": {
         "page": 5,
         "prompt": "Which details make Zoe’s new direction useful?",
-        "lookFor": "The pot is small, yellow and on the shelf, unlike the tall blue one at the window."
+        "lookFor": "Zoe tells Kit to look for the small yellow pot on the shelf."
       }
     },
     "levelRationale": "Candidate C: Two similar locations create a fair information gap, repaired by a specific question and confirmation. The page sequence supports inference without concealing the ribbon’s true position.",
@@ -362,7 +362,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "Farmers grew these carrots, brought them here, and put them on the table. Now people can buy them.",
+        "text": "The farmer brought these carrots to the market in a crate. Now Kit is taking some home in a bag.",
         "imageBrief": "View across the now working stall: carrot bunches on table, familiar empty crate underneath, Kit carrying the bag beside his adult. Continuity: Closing view echoes opening table with changed state; no unsupported claim that every market item is locally grown.",
         "imageAlt": "View across the now working stall: carrot bunches on table, familiar empty crate underneath, Kit carrying the bag beside his adult.",
         "pageDescription": "View across the now working stall: carrot bunches on table, familiar empty crate underneath, Kit carrying the bag beside his adult.",
@@ -439,7 +439,7 @@
       },
       {
         "pageNumber": 2,
-        "text": "Kit wants it to find his page by itself. He draws an arrow path across a long strip of paper.",
+        "text": "Kit wants it to find his page by itself. He draws a row of arrows on a long paper strip.",
         "imageBrief": "Kit lays a continuous paper strip into the open book at right and draws six separated arrowheads along one continuous pencil shaft. The fourth points right and the fifth points back left toward it; all remaining arrows point onward to the book. Continuity: No blank gaps between active arrows; fourth/fifth make the local trap; the final arrow leads directly to blank book paper.",
         "imageAlt": "Kit lays a continuous paper strip into the open book at right and draws six touching arrows. The fourth points right and the fifth points back left toward it; all remaining arrows point onward to the book.",
         "pageDescription": "Kit lays a continuous paper strip into the open book at right and draws six touching arrows. The fourth points right and the fifth points back left toward it; all remaining arrows point onward to the book.",
@@ -484,7 +484,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "The bookmark slides over the new arrow and onto Kit’s page. This time, it stops on the page.",
+        "text": "The bookmark follows the new arrow onto Kit’s page. It stops where there are no more arrows.",
         "imageBrief": "Bookmark crosses from strip onto the open picture page, which is blank of arrows beyond the strip’s end. Kit holds his hands away. Continuity: The last drawn arrow ends directly at blank book page; moving onto that blank paper stops the bookmark under the original rule.",
         "imageAlt": "Bookmark crosses from strip onto the open picture page, which is blank of arrows beyond the strip’s end. Kit holds his hands away.",
         "pageDescription": "Bookmark crosses from strip onto the open picture page, which is blank of arrows beyond the strip’s end. Kit holds his hands away.",
@@ -503,8 +503,8 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why did starting the bookmark again not solve the problem?",
-        "listenFor": "It reached the same backward arrow and got trapped again. Kit had to change that arrow, not just restart the bookmark."
+        "prompt": "Why did the bookmark get stuck again when Kit started it over?",
+        "listenFor": "It came to the same arrow pointing the wrong way. Kit had to draw a new arrow pointing toward the book."
       },
       "visual": {
         "page": 5,
@@ -571,7 +571,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "Dark rock covers this old lava flow. It once moved. How did flowing lava become solid ground?",
+        "text": "This dark rock was once hot lava. How did the flowing lava become solid ground?",
         "imageBrief": "Present-day view of a dark tongue-shaped basalt flow with rope-like folds, set below the low gray ridge. No glow or active eruption appears in this opening later-time view. Continuity: Opening shows final solid surface; next page deliberately looks back to formation.",
         "imageAlt": "Present-day view of a dark tongue-shaped basalt flow with rope-like folds, set below the low gray ridge. No glow or active eruption appears in this opening later-time view.",
         "pageDescription": "Present-day view of a dark tongue-shaped basalt flow with rope-like folds, set below the low gray ridge. No glow or active eruption appears in this opening later-time view.",
@@ -607,7 +607,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "It is still very hot under the dark crust.",
+        "text": "Look at the crack in the crust. The lava beneath it is still so hot that it glows.",
         "imageBrief": "Return to ordinary surface view: a fresh crack in the dark crust reveals orange-red lava below; the same ridge is behind it. Continuity: Crack reveals retained heat; do not depict a safe cool walking surface or fire burning from fuel.",
         "imageAlt": "Return to ordinary surface view: a fresh crack in the dark crust reveals orange-red lava below; the same ridge is behind it.",
         "pageDescription": "Return to ordinary surface view: a fresh crack in the dark crust reveals orange-red lava below; the same ridge is behind it.",
@@ -645,12 +645,12 @@
     "discussion": {
       "oral": {
         "prompt": "Why can lava be dark on top and still hot inside?",
-        "listenFor": "The outside cools and forms a crust first; heat inside takes longer to escape."
+        "listenFor": "The outside cools first and forms a crust. The lava inside cools more slowly."
       },
       "visual": {
         "page": 6,
-        "prompt": "What is different from the earlier cutaway?",
-        "lookFor": "The solid outer layer is thicker, but a smaller hot center remains."
+        "prompt": "What has changed inside the lava?",
+        "lookFor": "The hard layer has grown thicker. The hot part in the middle has grown smaller."
       }
     },
     "levelRationale": "Candidate C: One time sequence and repeated outside/inside contrast support a connected explanation. Specialist vocabulary is limited to lava and crust, with cutaways explicitly supporting the relationship.",
@@ -792,12 +792,12 @@
     "discussion": {
       "oral": {
         "prompt": "What makes the pale dust tail different from the comet’s center?",
-        "listenFor": "The center is a small frozen body; the long tail is loose dust spread through space and reflecting sunlight."
+        "listenFor": "The center is a small, solid lump of ice and dust. The tail is loose dust spread out in space."
       },
       "visual": {
         "page": 6,
         "prompt": "Which part is small and solid, and which part spreads out?",
-        "lookFor": "Small dark center compared with the long, diffuse pale dust tail."
+        "lookFor": "The dark center is small and solid. The pale tail spreads out behind it."
       }
     },
     "levelRationale": "Candidate C: one question contrasts a solid center with a visible loose-dust tail. Short paired clauses connect warming, dust release, reflected light and fading; gas-tail types, ion physics and a second solar-wind mechanism are excluded from child print.",
@@ -933,12 +933,12 @@
     "discussion": {
       "oral": {
         "prompt": "How did the stone help the otter get food?",
-        "listenFor": "The otter used it to help break the clam shell and reach food; it was an object used for a job."
+        "listenFor": "The otter hit the clam against the stone. The shell cracked and the otter could reach the food inside."
       },
       "visual": {
         "page": 6,
-        "prompt": "What changed after another strike?",
-        "lookFor": "A crack appeared in the same clam shell; the stone stayed underneath as the hard striking surface."
+        "prompt": "What happened when the otter hit the clam against the stone again?",
+        "lookFor": "A crack opened in the shell. The stone is still under the clam."
       }
     },
     "levelRationale": "Eight short scenes follow an otter using a stone to open a clam. Repeated nouns and the contrast between two strikes prepare the final link from an action to the word tool.",
@@ -1085,7 +1085,7 @@
       "visual": {
         "page": 3,
         "prompt": "What is already on the hatchling’s back?",
-        "lookFor": "Its own small spiral shell; it has not found or put on a separate empty shell."
+        "lookFor": "The baby snail already has its own tiny shell."
       }
     },
     "levelRationale": "Candidate C: The familiar snail is examined through a new egg/growth inquiry. Temporal language and a shell-exchange misconception require supported links across pages without using dense reproductive terminology.",
@@ -1107,7 +1107,7 @@
   {
     "id": "world-discovery-c-19",
     "number": 19,
-    "title": "Gone or Still There?",
+    "title": "Salt and Sand in Water",
     "topic": "classification",
     "type": "nonfiction",
     "appLevel": "C",
@@ -1212,7 +1212,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "Salt can spread through water without visible grains. Sand stays in grains, even after stirring.",
+        "text": "The salt mixes into the water until we cannot see the grains. We can still see the grains of sand.",
         "imageBrief": "Kit holds the clear salt-water cup while Zoe points to the settled sand cup; the dish of recovered salt remains between them. Continuity: Evidence for two different behaviors is present together; no unsupported microscope particle diagram.",
         "imageAlt": "Kit holds the clear salt-water cup while Zoe points to the settled sand cup; the dish of recovered salt remains between them.",
         "pageDescription": "Kit holds the clear salt-water cup while Zoe points to the settled sand cup; the dish of recovered salt remains between them.",
@@ -1221,7 +1221,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "Salt dissolves in water. Sand does not. We can sort them into two groups.",
+        "text": "The salt dissolved in the water. The sand sank to the bottom. Both are still there!",
         "imageBrief": "Final table arrangement groups the salt scoop, clear solution and recovered crystals on blue side, with sand scoop and settled sand cup on green side. Continuity: Grouping based on observed behavior, not color or object size; no new substances introduced.",
         "imageAlt": "Final table arrangement groups the salt scoop, clear solution and recovered crystals on blue side, with sand scoop and settled sand cup on green side.",
         "pageDescription": "Final table arrangement groups the salt scoop, clear solution and recovered crystals on blue side, with sand scoop and settled sand cup on green side.",
@@ -1232,12 +1232,12 @@
     "discussion": {
       "oral": {
         "prompt": "How did they find out that the salt had not simply vanished?",
-        "listenFor": "They let water from a little salt solution evaporate without heating; salt crystals remained in the dish."
+        "listenFor": "They left some salt water in a dish. The water dried up and they could see the salt again."
       },
       "visual": {
         "page": 6,
         "prompt": "What is left after the water has dried away?",
-        "lookFor": "Small white salt crystals in the shallow dish; the dish was filled from the salt-water cup."
+        "lookFor": "Tiny white salt crystals are left in the dish."
       }
     },
     "levelRationale": "Candidate C: Paired sentences link an observation, a question and a confirming test. Two explicit behavior groups keep the new dissolving concept concrete; evaporation is shown as water drying without requiring particle theory.",
@@ -1304,7 +1304,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "This fallen log lies beside the path. Kit lifts one end to clear the ground.",
+        "text": "Kit and Zoe are picking up litter on the path. Kit lifts one end of a fallen log beside it.",
         "imageBrief": "Kit gently raises one end of the short log at the garden edge; Zoe kneels beside the fern. A blue wrapper lies separately on the path. Continuity: Log is beside, not blocking, the walking route; three woodlice beneath are not crushed or picked up.",
         "imageAlt": "Kit gently raises one end of the short log at the garden edge; Zoe kneels beside the fern. A blue wrapper lies separately on the path.",
         "pageDescription": "Kit gently raises one end of the short log at the garden edge; Zoe kneels beside the fern. A blue wrapper lies separately on the path.",
@@ -1358,7 +1358,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "They put the wrapper from the path into a bag. The log stays beside the fern.",
+        "text": "Zoe holds a bag open. Kit puts a blue wrapper from the path inside. The log stays beside the fern.",
         "imageBrief": "Zoe holds the small litter bag open while Kit places the blue wrapper inside. The restored log sits outside the now clear path. Continuity: Wrapper removed, log retained; no additional rubbish or felled tree cleanup introduced.",
         "imageAlt": "Zoe holds the small litter bag open while Kit places the blue wrapper inside. The restored log sits outside the now clear path.",
         "pageDescription": "Zoe holds the small litter bag open while Kit places the blue wrapper inside. The restored log sits outside the now clear path.",
@@ -1378,12 +1378,12 @@
     "discussion": {
       "oral": {
         "prompt": "Why did the children leave the log but remove the wrapper?",
-        "listenFor": "The log provided food and damp cover for animals; the discarded wrapper was litter on the walking route."
+        "listenFor": "The log gives woodlice food and a cool, damp home. The wrapper is litter on the path."
       },
       "visual": {
         "page": 7,
         "prompt": "Which part has changed, and which part stayed in place?",
-        "lookFor": "The blue wrapper has gone into the litter bag; the log remains moss-up beside the fern."
+        "lookFor": "Kit puts the blue wrapper in the bag. The log stays beside the fern."
       }
     },
     "levelRationale": "Candidate C: A visible discovery leads to a changed practical choice. The short connected explanation adds a clear cause—woodlice’s moisture needs—without a generic conservation slogan.",

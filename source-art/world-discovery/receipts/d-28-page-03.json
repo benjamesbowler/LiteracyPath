@@ -36,8 +36,8 @@
   "reviewedManuscriptSource": {
     "path": "src/content/world-discovery/cohorts/21-30/level-d.json",
     "bookId": "world-discovery-d-28",
-    "sha256": "3c2e6cc917a58188eb48cc6051e33e0eee987654036d49eae53af629a43d846d",
-    "reviewedAt": "2026-11-22",
-    "evidence": "source-art/world-discovery/remediation/2026-11-22/reading-quality/21-30-complete-book-review.json"
+    "sha256": "1078d7f53cc64ddce470e0f29a88c7c54da0c047f0ff453247d3e33c86177643",
+    "reviewedAt": "2026-12-29",
+    "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json"
   }
 }

@@ -115,8 +115,8 @@
       },
       "visual": {
         "page": 4,
-        "prompt": "Who is already sitting and who is still getting on?",
-        "lookFor": "The woman with glasses is seated; the man is in the aisle and the braided woman is at the doorway."
+        "prompt": "Look at the three people on the bus. Who is sitting down and who is still getting on?",
+        "lookFor": "The woman with glasses is sitting down. The man is in the aisle. The woman with braids is at the door."
       }
     },
     "levelRationale": "Eight short present-tense clauses with one concrete inquiry: How does one bus carry people between stops? The sequence uses directly stated actions or observations, no dialogue or hidden motive. Public A remains a proposed assignment until independent full-text review.",
@@ -187,7 +187,7 @@
       },
       {
         "pageNumber": 3,
-        "text": "Some land hides at the back.",
+        "text": "More land is on the back.",
         "imageBrief": "View from slightly above and to the side so the spherical shape and unseen curved rear are clear. Kit reaches around behind the globe, with hand on its far side. Keep Americas visible on front; do not use a transparent globe.",
         "imageAlt": "Kit reaches around to the side of the globe hidden from the front.",
         "pageDescription": "Kit reaches around to the side of the globe hidden from the front.",
@@ -243,12 +243,12 @@
     "discussion": {
       "oral": {
         "prompt": "Why did Kit turn the globe?",
-        "listenFor": "To see land on the far side; the first land came back after he turned it all the way around."
+        "listenFor": "Kit wanted to see the land on the other side."
       },
       "visual": {
         "page": 7,
         "prompt": "Where did you see this land before?",
-        "lookFor": "The outline matches the Americas-facing opening; the globe has turned back to its starting view."
+        "lookFor": "We saw it on the first page. The globe has turned all the way around."
       }
     },
     "levelRationale": "Eight short present-tense clauses with one concrete inquiry: How can turning a globe reveal the land hidden at its back? The sequence uses directly stated actions or observations, no dialogue or hidden motive. Public A remains a proposed assignment until independent full-text review.",
@@ -382,12 +382,12 @@
     "discussion": {
       "oral": {
         "prompt": "What happens to Zoe’s chest as she breathes in and out?",
-        "listenFor": "It gets a little bigger on the breath in and a little smaller on the breath out; air moves into and out of the lungs."
+        "listenFor": "Her chest gets a little bigger as air goes into her lungs. It gets a little smaller as the air comes out."
       },
       "visual": {
         "page": 7,
         "prompt": "Follow the arrows. Is air going in or coming out?",
-        "lookFor": "Arrows go from the lungs up the windpipe and out through the nose."
+        "lookFor": "The arrows point up from her lungs and out through her nose."
       }
     },
     "levelRationale": "Eight short present-tense clauses with one concrete inquiry: How does a child’s chest change during a normal breath in and out? The sequence uses directly stated actions or observations, no dialogue or hidden motive. Public A remains a proposed assignment until independent full-text review.",
@@ -519,12 +519,12 @@
     "discussion": {
       "oral": {
         "prompt": "Where did the water in the dish come from?",
-        "listenFor": "From the melting ice. Nobody poured water into the dish."
+        "listenFor": "The ice melted into water."
       },
       "visual": {
         "page": 4,
         "prompt": "What has changed since the first page?",
-        "lookFor": "The ice is smaller and liquid water surrounds it in the same dish."
+        "lookFor": "The ice cube is smaller. There is water around it."
       }
     },
     "levelRationale": "Eight short present-tense clauses with one concrete inquiry: Where does the water around a melting ice cube come from? The sequence uses directly stated actions or observations, no dialogue or hidden motive. Public A remains a proposed assignment until independent full-text review.",
@@ -654,12 +654,12 @@
     "discussion": {
       "oral": {
         "prompt": "How did Kit stop the drum’s sound?",
-        "listenFor": "He rested his hand on the top and stopped its movement; another tap made it sound again."
+        "listenFor": "He put his hand flat on the drum. The top stopped moving and the sound stopped."
       },
       "visual": {
         "page": 5,
         "prompt": "What is touching the top of the drum?",
-        "lookFor": "Kit’s flat right hand is resting on it; it is not shown tapping or lifting."
+        "lookFor": "Kit has his hand flat on top of the drum."
       }
     },
     "levelRationale": "Eight short present-tense clauses with one concrete inquiry: What happens to a drum’s sound when a hand stops its top moving? The sequence uses directly stated actions or observations, no dialogue or hidden motive. Public A remains a proposed assignment until independent full-text review.",
@@ -795,12 +795,12 @@
     "discussion": {
       "oral": {
         "prompt": "Where is the button and where does the sound come from?",
-        "listenFor": "The button is outside; the paired bell makes the sound inside."
+        "listenFor": "The button is outside. The bell rings inside."
       },
       "visual": {
         "page": 4,
         "prompt": "Which way does the arrow go?",
-        "lookFor": "From the outside button to the bell inside; it shows the message and is not a real visible wire."
+        "lookFor": "It points from the button outside to the bell inside."
       }
     },
     "levelRationale": "Eight short present-tense clauses with one concrete inquiry: How can a button outside make a sound inside a home? The sequence uses directly stated actions or observations, no dialogue or hidden motive. Public A remains a proposed assignment until independent full-text review.",
@@ -941,12 +941,12 @@
     "discussion": {
       "oral": {
         "prompt": "What changes when this popcorn seed pops?",
-        "listenFor": "Its coat splits and the inside expands into a bigger puffy piece."
+        "listenFor": "The hard coat splits and the soft inside puffs out."
       },
       "visual": {
         "page": 7,
         "prompt": "Which shape shows the seed before it pops?",
-        "lookFor": "The small golden shape; the large cream shape is its popped result, both shown at the same scale."
+        "lookFor": "The little gold seed is the one that has not popped yet. The big white piece has popped."
       }
     },
     "levelRationale": "Eight short present-tense clauses with one concrete inquiry: How does a small popcorn seed become a large puffy piece? The sequence uses directly stated actions or observations, no dialogue or hidden motive. Public A remains a proposed assignment until independent full-text review.",
@@ -1039,7 +1039,7 @@
       },
       {
         "pageNumber": 5,
-        "text": "We cannot see the scent.",
+        "text": "A scent is a smell.",
         "imageBrief": "Natural macro view of the fixed route between nest and leaf. The first ant is near the nest; three workers wait just inside its entrance. No dotted trail, colored marks, glow or scent cloud is visible anywhere. The same pebble and fallen leaf keep the route recognizable.",
         "imageAlt": "The ground has no visible colored trail between the nest and leaf.",
         "pageDescription": "The ground has no visible colored trail between the nest and leaf.",
@@ -1078,13 +1078,13 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "How do the other ants find the sweet drop in this book?",
-        "listenFor": "They follow scent left on the route by another ant. These ants can also use other clues; this example focuses on scent."
+        "prompt": "How do the other ants find the sweet drop?",
+        "listenFor": "They follow the smell left by the first ant."
       },
       "visual": {
         "page": 6,
         "prompt": "Where are the three ants on the dotted trail going?",
-        "lookFor": "They are going toward the sweet drop on the leaf. The dots show the scent they follow. The ant by the nest faces the other way."
+        "lookFor": "They are going to the sweet drop on the leaf. The dots show the scent trail."
       }
     },
     "levelRationale": "Eight short present-tense clauses with one concrete inquiry: How can a scent trail help other ants reach food? The sequence uses directly stated actions or observations, no dialogue or hidden motive. Public A remains a proposed assignment until independent full-text review.",
@@ -1221,7 +1221,7 @@
       "visual": {
         "page": 8,
         "prompt": "How many equal pieces make the long strip?",
-        "lookFor": "Two equal rectangles meet along one edge to make the original strip."
+        "lookFor": "The two halves fit together to make one long strip."
       }
     },
     "levelRationale": "Eight short present-tense clauses with one concrete inquiry: How can folding and matching show that two pieces are halves of one strip? The sequence uses directly stated actions or observations, no dialogue or hidden motive. Public A remains a proposed assignment until independent full-text review.",
@@ -1351,12 +1351,12 @@
     "discussion": {
       "oral": {
         "prompt": "What moves the bag in different parts of this book?",
-        "listenFor": "Wind moves it across the grass; flowing water carries it along the stream."
+        "listenFor": "The wind blows it across the grass. Water carries it down the stream."
       },
       "visual": {
         "page": 8,
         "prompt": "Where is the bag now compared with the first page?",
-        "lookFor": "The one bag has reached the stream, farther from the street where it began."
+        "lookFor": "The bag started on the grass beside the street. Now it is in the stream."
       }
     },
     "levelRationale": "Eight short present-tense clauses with one concrete inquiry: How can a loose bag move from a street into a stream? The sequence uses directly stated actions or observations, no dialogue or hidden motive. Public A remains a proposed assignment until independent full-text review.",

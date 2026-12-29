@@ -361,7 +361,7 @@ const MANUSCRIPTS = deepFreeze([
       "visual": {
         "page": 4,
         "prompt": "Point to the part of Cat that does not fit on the mat.",
-        "lookFor": "Cat's hindquarters extend beyond the red mat onto the wooden floor beside Sam."
+        "lookFor": "Part of Cat’s bottom hangs over the mat."
       }
     }
   },
@@ -1029,7 +1029,7 @@ const MANUSCRIPTS = deepFreeze([
         "note": "Fully regular within the declared VC/CVC scope; U.S. short-vowel pronunciation."
       }
     ],
-    "reviewedTextFingerprint": "fnv1a64:062d684321e7cc62",
+    "reviewedTextFingerprint": "fnv1a64:e387e77cb0e63db7",
     "narrator": "Sam, first person.",
     "cast": [
       "SMALL-SAM",
@@ -1120,7 +1120,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 7,
-        "text": "My hat is a box!",
+        "text": "My box is not big.\nMy box is my hat!",
         "imageBrief": "Sam wears the small open box lightly as a silly hat with face completely visible; Pup remains settled in the big box. Preserve two boxes only.",
         "state": {
           "smallBox": "on Sam's head as hat",
@@ -1138,9 +1138,10 @@ const MANUSCRIPTS = deepFreeze([
       "visual": {
         "page": 6,
         "prompt": "Point to the space that shows Pup fits in this box.",
-        "lookFor": "There is room around Pup inside the open big box; Pup is comfortably seated."
+        "lookFor": "Pup sits in the big box with room on each side."
       }
-    }
+    },
+    "reviewedAt": "2026-12-28"
   },
   {
     "id": "small-steps-04",
@@ -1341,7 +1342,7 @@ const MANUSCRIPTS = deepFreeze([
         "note": "Initial y is consonant /j/; this is a genuine food-reaction utterance."
       }
     ],
-    "reviewedTextFingerprint": "fnv1a64:ba3695acb62fdcdb",
+    "reviewedTextFingerprint": "fnv1a64:de06c20be4f528a4",
     "narrator": "Dot, first person; three pages of brief speech/reaction.",
     "cast": [
       "SMALL-DOT",
@@ -1414,7 +1415,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 5,
-        "text": "“Dad, cut the bun.”",
+        "text": "“Dad, cut the bun!”",
         "imageBrief": "Dot points toward the bun; Dad cuts it into exactly two halves with the small table knife.",
         "state": {
           "bun": "cut into two halves",
@@ -1425,7 +1426,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 6,
-        "text": "I fan the bun.",
+        "text": "I fan the cut bun.",
         "imageBrief": "Dot fans the two bun halves; Dad has set the knife aside. Time passes through the action, not a new location.",
         "state": {
           "bun": "two halves cooling",
@@ -1467,7 +1468,8 @@ const MANUSCRIPTS = deepFreeze([
         "prompt": "What is Dad changing about the bun?",
         "lookFor": "The same single bun is being cut into two halves on its plate."
       }
-    }
+    },
+    "reviewedAt": "2026-12-28"
   },
   {
     "id": "small-steps-05",
@@ -1766,10 +1768,26 @@ const MANUSCRIPTS = deepFreeze([
         "firstCycle": 12,
         "type": "regular",
         "note": "Fully regular within the declared VC/CVC scope; U.S. short-vowel pronunciation."
+      },
+      {
+        "word": "hop",
+        "graphemes": [
+          "h",
+          "o",
+          "p"
+        ],
+        "sounds": [
+          "h",
+          "ɑ",
+          "p"
+        ],
+        "firstCycle": 11,
+        "type": "regular",
+        "note": "CVC, with /h/ from Cycle 6, short o from Cycle 5 and /p/ from Cycle 11. The hen jumps down from Dot’s lap."
       }
     ],
-    "reviewedTextFingerprint": "fnv1a64:9ecd9361f17c2013",
-    "reviewedAt": "2026-11-22",
+    "reviewedTextFingerprint": "fnv1a64:f4e8c30104ec13ff",
+    "reviewedAt": "2026-12-28",
     "narrator": "Dot, first person.",
     "cast": [
       "SMALL-DOT",
@@ -1832,7 +1850,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 4,
-        "text": "The hen is on the rug.",
+        "text": "Hop! The hen is on the rug.",
         "imageBrief": "Hen has hopped down safely onto the low floor mat; Dot's hands open without chasing it. No long fall or frantic bird.",
         "state": {
           "hen": "on floor mat",
@@ -1888,13 +1906,13 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "What did Dot and the vet do differently after the hen hopped down?",
-        "listenFor": "They sat lower and waited. Dot tapped her lap, and the hen came to her."
+        "prompt": "How does Dot get the hen back on her lap?",
+        "listenFor": "Dot sits down with Dad and taps her lap. The hen comes back."
       },
       "visual": {
         "page": 5,
         "prompt": "What changed about where Dot and Dad are sitting?",
-        "lookFor": "They are now on the floor at the hen's level rather than above it on the bench."
+        "lookFor": "They got off the bench and sat on the floor near the hen."
       }
     }
   },
@@ -2334,8 +2352,8 @@ const MANUSCRIPTS = deepFreeze([
       },
       "visual": {
         "page": 6,
-        "prompt": "Point to the evidence that their tug worked.",
-        "lookFor": "The blue lid is separate from the open jam pot."
+        "prompt": "What shows you that the pot is open?",
+        "lookFor": "Dad is holding the blue lid above the jam pot."
       }
     }
   },
@@ -2779,7 +2797,7 @@ const MANUSCRIPTS = deepFreeze([
       "visual": {
         "page": 6,
         "prompt": "Point to what Sam removed from the bag.",
-        "lookFor": "The one oversized log is on the green mat; the hat and mug remain in the bag."
+        "lookFor": "Sam put the log on the green mat."
       }
     }
   },
@@ -3195,12 +3213,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "Why did Sam give Dad the big hat?",
-        "listenFor": "On pages 2–3 the big hat slips over Sam’s eyes. Compare the fit on pages 5–7, when Dad wears the hat and Sam takes the cap."
+        "listenFor": "The big hat fell off when Sam ran. Dad can wear the big hat, and Sam’s cap stays on when he runs."
       },
       "visual": {
         "page": 7,
-        "prompt": "Point to Sam's cap. What shows that it fits?",
-        "lookFor": "Sam wears the small cap with eyes clear; Dad wears the large brimmed hat. Compare with the slipping hat on page 2."
+        "prompt": "Point to Sam’s cap. Why does it fit him better than the big hat?",
+        "lookFor": "The cap stays on as Sam runs. On page 2 he had to hold the big hat, and on page 3 it was on the rug."
       }
     }
   },
@@ -3594,12 +3612,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "What changes so the cat can rest again?",
-        "listenFor": "Follow the cat on pages 2–7. It wakes during the chat, moves into a box and naps again once the children shut the shop quietly."
+        "listenFor": "The cat gets into a box. Sam and Dot close the shop quietly, and the cat falls asleep."
       },
       "visual": {
         "page": 4,
-        "prompt": "How is the cat different from page 2? What has just happened?",
-        "lookFor": "It is upright and awake rather than curled asleep; Sam and Dot were chatting beside it on page 3."
+        "prompt": "What is the cat doing now? How is that different from page 2?",
+        "lookFor": "The cat was curled up asleep. Now it is sitting up, wide awake."
       }
     }
   },
@@ -4108,13 +4126,13 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "What does Sam do after the chip lands in mud?",
-        "listenFor": "Pages 2–5 trace the muddy chip to the bin. He eats a new chip from a dish."
+        "prompt": "How does Sam deal with the muddy chip?",
+        "listenFor": "Sam puts the muddy chip in the bin. He gets a new chip from the dish."
       },
       "visual": {
         "page": 6,
         "prompt": "Where is the little bit of chip? What makes the picture funny?",
-        "lookFor": "The fragment is on Sam's chin rather than in the blue dish. Sam and Dot notice the harmless mix-up."
+        "lookFor": "A bit of chip is stuck to Sam’s chin. It looks as if he is using his chin as a dish!"
       }
     }
   },
@@ -4570,12 +4588,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "How does Sam fix the fish?",
-        "listenFor": "Track the two pieces through pages 3–6. He puts the leg back in the box and gives the fish a thin fin."
+        "listenFor": "He puts the leg back in the box and gives the fish a thin fin."
       },
       "visual": {
         "page": 3,
         "prompt": "Which part looks wrong on the fish? Point to the part that could replace it.",
-        "lookFor": "The yellow leg is attached; the blue fin lies unused beside it. Both must be clearly visible."
+        "lookFor": "The yellow leg looks wrong. Sam can use the blue fin on the table."
       }
     }
   },
@@ -4944,12 +4962,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "What does Sam change so the ball stays put?",
-        "listenFor": "Compare pages 2–3 with 5–6. He moves the ball from the rim to the inside of the tin."
+        "listenFor": "He moves the ball from the rim of the tin to the inside."
       },
       "visual": {
         "page": 5,
         "prompt": "Where is the ball now? Compare this with page 2.",
-        "lookFor": "Its red surface is below the rim inside the tin. Earlier it sat on the edge and fell."
+        "lookFor": "The red ball is inside the tin. On page 2 it was on the edge."
       }
     }
   },
@@ -5433,12 +5451,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "Why does the pig dig more?",
-        "listenFor": "The pig cannot sit in the little pit. Pages 2–5 show how digging makes enough room to rest."
+        "listenFor": "The pig needs a bigger pit to sit in."
       },
       "visual": {
         "page": 3,
         "prompt": "What shows that the pit is too small?",
-        "lookFor": "The pig cannot settle its body inside; part of its body remains outside the narrow shallow hollow."
+        "lookFor": "Part of the pig still sticks out."
       }
     }
   },
@@ -5760,7 +5778,7 @@ const MANUSCRIPTS = deepFreeze([
         "note": "Whole word taught in Cycle6; o represents /u/ here, not short /ɑ/. Connected speech can reduce to /tə/."
       }
     ],
-    "reviewedTextFingerprint": "fnv1a64:57bb276a8ca1fc82",
+    "reviewedTextFingerprint": "fnv1a64:835572914f06a6f1",
     "narrator": "SMALL-DOT",
     "cast": [
       "SMALL-SAM",
@@ -5832,7 +5850,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 5,
-        "text": "The dot is on a log!",
+        "text": "I look for a dot on the map.\nThe dot is on a log!",
         "imageBrief": "Close view of Dot looking carefully at the map and pointing to its one red dot on the hollow-log icon. The hut icon remains separate. This page refers to the pictured map, not a new red mark on the real log. No printed words.",
         "state": {
           "Dot": "checking the clue",
@@ -5866,14 +5884,15 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "What helps Dot find the cap after looking in the hut?",
-        "listenFor": "After the empty hut, watch Dot’s route through pages 4–7. She leaves the hut, checks the dot on the map and runs to the log for her cap."
+        "listenFor": "Dot sees a red dot on the log on her map. She runs to the log and finds the cap."
       },
       "visual": {
         "page": 5,
-        "prompt": "Where did Dot look first? Point to the place marked on her map.",
-        "lookFor": "Dot tried the hut first. The red dot marks the log. Look back at pages 1–2. Did you spot the cap before Dot did?"
+        "prompt": "Where did Dot look first? Where does the red dot tell her to look next?",
+        "lookFor": "She looked in the hut first. The red dot marks the log."
       }
-    }
+    },
+    "reviewedAt": "2026-12-28"
   },
   {
     "id": "small-steps-15",
@@ -6336,12 +6355,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "Why does Sam dip the rag in the tub after the first rub?",
-        "listenFor": "The rag is dry and the mud stays on Pup. Sam wets the same rag, then rubs the mud off onto it."
+        "listenFor": "The dry rag did not get the mud off. Sam dipped it in the water to get it wet."
       },
       "visual": {
         "page": 6,
-        "prompt": "Compare this cloth and Pup’s side with page 3. What shows that Sam’s new try is working?",
-        "lookFor": "The wet cloth takes on the brown mud while Pup’s clean fur appears; it is the same cloth and the same roomy tub."
+        "prompt": "What changes as the pup is wiped with the wet rag?",
+        "lookFor": "There is brown mud on the rag now. More of the pup’s white fur shows."
       }
     }
   },
@@ -6858,12 +6877,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "What does Dot change after the cup misses the ball?",
-        "listenFor": "She uses the red net. Its broad basket holds the ball so she can lift it out and play with Dad."
+        "listenFor": "She scoops up the ball with the red net."
       },
       "visual": {
         "page": 5,
         "prompt": "Look at the net and compare it with the cup on page 3. Why does this tool help?",
-        "lookFor": "The wide mesh basket reaches under and holds the one blue ball; the small cup missed it."
+        "lookFor": "The net is wide enough to fit under the ball and hold it."
       }
     }
   },
@@ -7287,13 +7306,13 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "What does Sam do differently after tugging fails?",
-        "listenFor": "He tips the little play-log so the van can come out through the other opening. Then the van can roll again."
+        "prompt": "Tugging does not work. What does the child try instead?",
+        "listenFor": "He tips the log. The van rolls out of the other end."
       },
       "visual": {
         "page": 8,
         "prompt": "Where did the van finally park? Find that place in the opening picture too.",
-        "lookFor": "The same tiny red van is on Dad’s brown shoe, which was already beside the end of the toy path on page 1."
+        "lookFor": "The van is on Dad’s brown shoe. You can see the shoe by the path on the first page."
       }
     }
   },
@@ -7738,12 +7757,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "Why does Dot change from rubbing to using a wet rag?",
-        "listenFor": "Rubbing spreads the ink. The wet rag picks the ink up when she dabs; the mat becomes clean and the rag becomes pink."
+        "listenFor": "Rubbing spreads the ink. The wet rag picks up the ink when Dot dabs the mat."
       },
       "visual": {
         "page": 6,
         "prompt": "What in the picture shows that dabbing is working?",
-        "lookFor": "The mat is becoming cream again while the damp cloth takes on the pink ink; it is the same mat, not a new one."
+        "lookFor": "The pink ink is coming off the mat and turning the wet rag pink."
       }
     }
   },
@@ -7788,6 +7807,21 @@ const MANUSCRIPTS = deepFreeze([
         "word": "the",
         "cycle": 2,
         "reason": "Cycle 2 taught whole word; e is unstressed /ə/. The /ði/ spoken variant before a vowel is also the same taught whole word, never a general e rule."
+      },
+      {
+        "word": "for",
+        "cycle": 12,
+        "reason": "Whole word taught in Cycle12; r-controlled or /ɔɹ/ is not part of the regular code contract. Connected speech may reduce to /fɚ/."
+      },
+      {
+        "word": "says",
+        "cycle": 16,
+        "reason": "Whole-word ay represents /ɛ/ and final s represents /z/. Explicit HFW first introduced in Cycle 16."
+      },
+      {
+        "word": "out",
+        "cycle": 19,
+        "reason": "Whole-word ou represents /aʊ/. Explicit HFW first introduced in Cycle 19."
       }
     ],
     "wordRecords": [
@@ -8062,10 +8096,54 @@ const MANUSCRIPTS = deepFreeze([
         "firstCycle": 2,
         "type": "exception",
         "note": "Cycle 2 taught whole word; e is unstressed /ə/. The /ði/ spoken variant before a vowel is also the same taught whole word, never a general e rule."
+      },
+      {
+        "word": "for",
+        "graphemes": [
+          "f",
+          "or"
+        ],
+        "sounds": [
+          "f",
+          "ɔɹ"
+        ],
+        "firstCycle": 12,
+        "type": "exception",
+        "note": "Whole word taught in Cycle12; r-controlled or /ɔɹ/ is not part of the regular code contract. Connected speech may reduce to /fɚ/."
+      },
+      {
+        "word": "says",
+        "graphemes": [
+          "s",
+          "ay",
+          "s"
+        ],
+        "sounds": [
+          "s",
+          "ɛ",
+          "z"
+        ],
+        "firstCycle": 16,
+        "type": "exception",
+        "note": "Whole-word ay represents /ɛ/ and final s represents /z/. Explicit HFW first introduced in Cycle 16."
+      },
+      {
+        "word": "out",
+        "graphemes": [
+          "ou",
+          "t"
+        ],
+        "sounds": [
+          "aʊ",
+          "t"
+        ],
+        "firstCycle": 19,
+        "type": "exception",
+        "note": "Whole-word ou represents /aʊ/. Explicit HFW first introduced in Cycle 19."
       }
     ],
-    "reviewedAt": "2026-12-13",
-    "reviewedTextFingerprint": "fnv1a64:0f0f891aa6bbf573",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:1133ab73e443273d",
     "narrator": "SMALL-SAM",
     "cast": [
       "SMALL-SAM",
@@ -8095,7 +8173,7 @@ const MANUSCRIPTS = deepFreeze([
     "pages": [
       {
         "pageNumber": 1,
-        "text": "I sing a song.",
+        "text": "I sing a song for Dad.",
         "imageBrief": "Sam sings in the living room. Dad listens from the rug; Cat lies comfortably nearby. The small unheated pan and open empty cardboard box are visible from the start.",
         "state": {
           "location": "Comfortable daylight living room with one pale-blue rug. Dad and Cat are present from page 1; one open cardboard box stays at the side of the rug.",
@@ -8125,7 +8203,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 3,
-        "text": "The cat is in a box.",
+        "text": "Bang! The cat is in a box.",
         "imageBrief": "Cat has retreated into the open box, ears angled back naturally; Dad turns toward Sam. Sam notices the response. The pan remains in his hands and the box is never shut.",
         "state": {
           "location": "Comfortable daylight living room with one pale-blue rug. Dad and Cat are present from page 1; one open cardboard box stays at the side of the rug.",
@@ -8140,7 +8218,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 4,
-        "text": "“Hush, pan! Sing, Sam, sing!”",
+        "text": "Dad says, “Hush, Sam! Sing the song!”",
         "imageBrief": "Dad gently raises one open palm and asks for the song instead of the pan noise. Sam pauses with the pan lowered. Cat stays in the open box. Avoid an angry or shaming adult pose.",
         "state": {
           "location": "Comfortable daylight living room with one pale-blue rug. Dad and Cat are present from page 1; one open cardboard box stays at the side of the rug.",
@@ -8170,7 +8248,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 6,
-        "text": "I sing the song.",
+        "text": "I sing the song.\nThe cat is out!",
         "imageBrief": "Sam sings without touching the pan. Dad listens comfortably and Cat steps out of the box toward the pan. Keep one pan and one cat, with natural paws and no music-note lettering.",
         "state": {
           "location": "Comfortable daylight living room with one pale-blue rug. Dad and Cat are present from page 1; one open cardboard box stays at the side of the rug.",
@@ -8216,13 +8294,13 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "How can you tell that Sam’s first performance bothered the others, and what does he change?",
-        "listenFor": "Cat hides and Dad says “Hush.” Sam puts down the pan and sings; Dad joins and Cat comes back out."
+        "prompt": "What does Sam do after Dad says “Hush”?",
+        "listenFor": "Sam puts the pan down and sings. The cat comes out. Then Dad sings with Sam."
       },
       "visual": {
         "page": 8,
-        "prompt": "Compare Cat here with Cat on page 3. What tells you the situation has changed?",
-        "lookFor": "Cat is relaxed on the silent pan instead of hiding inside the box; Sam has stopped banging and is singing with Dad."
+        "prompt": "Where is the cat now? Where was it when Sam banged on the pan?",
+        "lookFor": "The cat is sitting on the pan now. It was hiding in the box."
       }
     }
   },

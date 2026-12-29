@@ -28,7 +28,7 @@ function spokenWords(value = "") {
 
 export function expectedScienceSpeakerWords(page = {}) {
   let dialogueIndex = 0;
-  return (String(page.text || "").match(/"[^"]*"|[^"]+/g) || []).flatMap(part => {
+  return (String(page.text || "").replace(/[“”]/g, '"').match(/"[^"]*"|[^"]+/g) || []).flatMap(part => {
     const speaker = part.startsWith('"')
       ? page.dialogueSpeakers?.[dialogueIndex++]
       : "narrator";

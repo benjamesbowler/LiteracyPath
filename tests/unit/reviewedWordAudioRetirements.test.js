@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { tmpdir } from "node:os";
-import { validateReviewedWordAudioRetirement, verifyReviewedWordAudioRetirements, verifyReviewedWordAudioContextWithdrawals, verifyReviewedWordAudioContextAdditions, verifyReviewedWordAudioContextRebindings } from "../../tools/lib/reviewedWordAudioRetirements.mjs";
+import { verifyHomeWordContexts, validateReviewedWordAudioRetirement, verifyReviewedWordAudioRetirements, verifyReviewedWordAudioContextWithdrawals, verifyReviewedWordAudioContextAdditions, verifyReviewedWordAudioContextRebindings } from "../../tools/lib/reviewedWordAudioRetirements.mjs";
 import { stableWorldDiscoveryJson, worldDiscoveryCohortIds, worldDiscoveryInputFingerprint } from "../../src/data/worldDiscoveryCohortContract.js";
 
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -343,4 +343,20 @@ test("an unlisted or unverified extra occurrence cannot enter the retirement all
   assert.throws(() => validateReviewedWordAudioRetirement(f.r, f.e), /unreviewed meaning\/context/);
   const g = additionFixture(); g.apply(); g.e.contextAdditions[0].verified = false;
   assert.throws(() => validateReviewedWordAudioRetirement(g.r, g.e), /Unverified added/);
+});
+
+test("the seven edition contexts retain the approved verb, violin and lending recordings", async () => {
+  const { getRuntimeGuidedReadingBooks } = await import("../../src/utils/guidedReading/runtimeBooks.js");
+  const { getGuidedReadingWordProductionAudioPath: resolve } = await import("../../src/utils/guidedReading/readAloudPolicy.js");
+  const read = name => fs.readFileSync(path.resolve(name));
+  const scope = JSON.parse(read("tools/manifests/guided-reading-book-retirements.json")).isolatedWordSupersessions;
+  const evidence = { read, books: getRuntimeGuidedReadingBooks(), resolve };
+  const rows = verifyHomeWordContexts(scope, evidence);
+  assert.equal(rows.length, 7);
+  assert.equal(new Set(rows.map(r => r.audioSha256)).size, 3);
+  const sub = scope.editionContexts.slice(1);
+  assert.throws(() => verifyHomeWordContexts({ editionContexts: sub }, evidence));
+  assert.throws(() => verifyHomeWordContexts(scope, { ...evidence, books: [] }));
+  assert.throws(() => verifyHomeWordContexts(scope, { ...evidence, read: () => Buffer.from("other recording") }));
+  assert.throws(() => verifyHomeWordContexts(scope, { ...evidence, resolve: () => rows[0].audioPath }));
 });

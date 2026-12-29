@@ -133,9 +133,13 @@ test("food and ramp procedures expose every safety and comparison step to reader
 
   const ramp = GUIDED_READING_BRIDGE_BOOKS.find(book => book.title === "Build a Cardboard Ramp");
   assert.match(ramp.pages[2].text, /one end.*cardboard.*books/iu);
-  assert.match(ramp.pages[5].text, /release.*mark.*stop/iu);
-  assert.match(ramp.pages[6].text, /add another book.*retape.*release again.*mark.*stop/iu);
-  assert.match(ramp.pages[7].text, /compare.*both marks/iu);
+  assert.deepEqual(ramp.pages.slice(3).map(page => page.text), [
+    "Tape the bottom of the ramp to the floor.",
+    "Clear a path. Put the car at the top.",
+    "Let go without pushing. Mark where the front stops.",
+    "Keep the bottom taped. Add one book and repeat with that car.",
+    "Mark the second stop. Which mark is farther from the ramp?"
+  ]);
 });
 
 test("fiction review evidence matches reader-visible setbacks and resolutions", () => {

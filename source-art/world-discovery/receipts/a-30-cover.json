@@ -31,9 +31,10 @@
     "note": "Directly inspected native: single airborne pale yellow two-handle bag with lower-right notch, continuous street-left/verge/tree/stream-right landscape. All bag edges and fork tips comfortably inset after camera pullback; trunk grounded and continues naturally through top, no extra litter or text."
   },
   "reviewedManuscriptSource": {
-    "bookId": "world-discovery-a-30",
     "path": "src/content/world-discovery/cohorts/21-30/level-a.json",
-    "sha256": "f9ec508c059ddf7bc839efb70dfb744ce32989e7c1fecee092e761c78496361a",
-    "evidence": "source-art/world-discovery/cohorts/21-30/a30-teaching-cue-revalidation.json"
+    "bookId": "world-discovery-a-30",
+    "sha256": "2282bd4450bc78eb6e1c48cde520999b44185eb1368fa986dbaa239587f71217",
+    "reviewedAt": "2026-12-29",
+    "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json"
   }
 }

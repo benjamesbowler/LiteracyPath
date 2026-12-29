@@ -64,7 +64,7 @@ for (const viewport of [{ width: 768, height: 1024 }, { width: 320, height: 568 
           const word = words(readingPage.text).at(-1);
           await page.evaluate(() => { window.__smallStepsAudio = []; });
           await reader.getByRole("button", { name: `Get reading help for ${word}`, exact: true }).last().click();
-          const wordPath = getGuidedReadingWordProductionAudioPath(word).split("?")[0];
+          const wordPath = getGuidedReadingWordProductionAudioPath(word, { bookId: book.id, page: readingPage }).split("?")[0];
           expect(wordPath).not.toBe("");
           await expect.poll(() => page.evaluate(path => window.__smallStepsAudio.some(audio =>
             new URL(audio.currentSrc || audio.src).pathname === path && audio.currentTime > 0 && !audio.error

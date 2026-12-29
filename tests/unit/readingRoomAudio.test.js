@@ -50,14 +50,14 @@ test("shelf, story, normalized title and offset pages keep the exact edition nar
       }
     }
   }
-  assert.equal(taps, 92830);
-  assert.equal([...variants.values()].filter(paths => paths.size > 1).length, 83);
+  assert.equal(taps, 93658);
+  assert.equal([...variants.values()].filter(paths => paths.size > 1).length, 121);
 });
 
 test("text changes and incorrect page context cannot silently substitute the shared Leda dictionary", () => {
   const book = books.find(item => item.id === "story-010");
   const page = book.pages[3];
-  assert.equal(page.text, "Splashy jumps in.");
+  assert.equal(page.text, "Splashy jumps into the water.");
   assert.ok(getGuidedReadingPageAudioPath(page));
   const stale = { ...page, text: "Splashy jumps out." };
   assert.equal(getGuidedReadingPageAudioPath(stale), "");
@@ -68,4 +68,17 @@ test("text changes and incorrect page context cannot silently substitute the sha
   assert.equal(getGuidedReadingPageAudioPath(edited.pages[3]), "");
   const title = normalizeReadableBook(book).pages[0];
   assert.equal(getGuidedReadingPageAudioPath({ ...title, text: "Another Title" }), "");
+});
+
+test("a capital A page plays both the article and the name of the letter", () => {
+  const book = books.find(row => row.id === "look-220");
+  const page = normalizeReadableBook(book).pages[7];
+  const words = tokenizeReadingText(page.text);
+  assert.equal(words.filter(w => w === "a").length, 1);
+  assert.equal(words.at(-1), "A");
+  const tap = text => getGuidedReadingWordProductionAudioPath({ text }, { bookId: book.id, page });
+  assert.ok(tap("A") && tap("a"));
+  assert.notEqual(tap("A"), tap("a"));
+  assert.equal(tap("A"), audio[book.id][7].words.at(-1));
+  assert.equal(tap("a"), audio[book.id][7].words[words.indexOf("a")]);
 });

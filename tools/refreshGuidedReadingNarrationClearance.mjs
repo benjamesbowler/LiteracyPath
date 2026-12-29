@@ -3,6 +3,8 @@ import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { usesCharacterNarration } from "../src/data/sharedReadAloudContracts.js";
+import { auditScienceReadAloudNarration } from "./meadowPalsScienceGateLib.mjs";
 import { guidedReadingBooks } from "../src/data/guidedReadingBooks.js";
 import {
   buildGuidedReadingAudioInventory,
@@ -16,8 +18,18 @@ const outputPath = path.join(
 );
 const writeClearance = process.argv.includes("--write");
 // The Reading Room has separate, page-specific receipts and runtime clearance.
+// Dialogue requires a separate speaker and recording check. Never register
+// an ordinary narrator's reading as clearance for a named character.
+const science = auditScienceReadAloudNarration(guidedReadingBooks, repositoryRoot);
+const characterFailures = science.pages.filter(page =>
+  page.narrationNeedsRebuild || !page.exactNarrationResolves || !page.pageAudioTextMatches
+);
+if (science.failures.length || characterFailures.length) {
+  console.error(stableStringify({ failures: science.failures, characterFailures }, 2));
+  process.exit(1);
+}
 const inventory = buildGuidedReadingAudioInventory(
-  guidedReadingBooks.filter(book => book.narrationProfile !== "reading-room"), repositoryRoot
+  guidedReadingBooks.filter(book => book.narrationProfile !== "reading-room" && !usesCharacterNarration(book)), repositoryRoot
 );
 
 const preflightFailed = Boolean(
@@ -67,6 +79,7 @@ console.log(stableStringify({
   voice: inventory.voice,
   activeBooks: inventory.activeBookCount,
   activePages: inventory.livePageCount,
+  characterPagesVerifiedSeparately: science.pages.length,
   preflightPassed: !preflightFailed,
   pageAudioTextMismatchCount: inventory.pageAudioTextMismatchCount,
   unresolvedNormalizedCollisionCount: inventory.unresolvedNormalizedCollisionCount,

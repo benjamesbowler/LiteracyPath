@@ -36,9 +36,10 @@
     "limits": "Independent sequence and reader review follow separately."
   },
   "reviewedManuscriptSource": {
-    "bookId": "world-discovery-b-30",
     "path": "src/content/world-discovery/cohorts/21-30/level-b.json",
-    "sha256": "22519974030f9bd4b168c1d5cc1444643681d60d128873e4b17fb21a08472051",
-    "evidence": "source-art/world-discovery/remediation/2026-11-10/b30-description-us-spelling-review.json"
+    "bookId": "world-discovery-b-30",
+    "sha256": "3d10d8282aeb8027423dfd490d1cf38e6ca4fdf0151c2b88480563ec1acf7f42",
+    "reviewedAt": "2026-12-29",
+    "evidence": "source-art/world-discovery/remediation/2026-12-29/complete-book-review.json"
   }
 }

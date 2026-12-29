@@ -53,7 +53,13 @@ test("phonics eligibility, supported-reading mode and teacher level overrides do
 test("short specialist nonfiction is distinguished from longer but simpler narrative", () => {
   const cave = getBookTextAnalysis(books.find(book => book.id === "level-c-nonfiction-09-caves"));
   const shopping = getBookTextAnalysis(books.find(book => book.id === "james-and-anna-03-shopping"));
-  assert.ok(cave.metrics.wordCount < shopping.metrics.wordCount);
+  const flower = getBookTextAnalysis(books.find(book => book.id === "level-c-nonfiction-05-how-seeds-grow"));
+  const game = getBookTextAnalysis(books.find(book => book.id === "bright-ideas-11"));
+  assert.equal(flower.appReadingLevel, "F");
+  assert.equal(game.appReadingLevel, "D");
+  assert.deepEqual([flower, shopping, cave, game].map(book => book.metrics.wordCount), [110, 129, 148, 153]);
+  assert.ok(flower.metrics.wordCount < shopping.metrics.wordCount);
+  assert.ok(cave.metrics.wordCount < game.metrics.wordCount);
   assert.equal(cave.appReadingLevel, "F");
   assert.equal(shopping.appReadingLevel, "D");
   assert.match(cave.rationale, /stalactites/);

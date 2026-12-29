@@ -76,7 +76,7 @@
       },
       {
         "pageNumber": 6,
-        "text": "She tries a pear slice.",
+        "text": "She tries a soft pear slice.",
         "imageBrief": "Zoe lifts one pear wedge and takes a small bite. Pale juicy flesh and green skin distinguish it from the breadstick. Her bread pieces remain visible on the plum plate.",
         "imageAlt": "Zoe tastes a pear slice.",
         "pageDescription": "Zoe tastes a pear slice.",
@@ -105,12 +105,12 @@
     "discussion": {
       "oral": {
         "prompt": "Why did Zoe try the pear?",
-        "listenFor": "She wanted a soft bite after trying the crunchy breadstick. Her choice can differ from Kit’s."
+        "listenFor": "The breadstick was crunchy. Zoe wanted something soft."
       },
       "visual": {
         "page": 8,
         "prompt": "What did each child choose?",
-        "lookFor": "Zoe has a pear wedge; Kit has a breadstick. Their plates and choices are different."
+        "lookFor": "Zoe chose a slice of pear. Kit chose a breadstick."
       }
     },
     "levelRationale": "Eight single present-tense clauses of four to six words. Repeated Zoe/she plus picks/tries/takes makes the preference change explicit; food and action are directly visible. No dialogue or implied moral.",
@@ -236,7 +236,7 @@
       "visual": {
         "page": 3,
         "prompt": "Where is Zoe compared with Kit?",
-        "lookFor": "Zoe is farther back by the bench; Kit is nearer the bend."
+        "lookFor": "Kit is near the bend. Zoe is still back by the bench."
       }
     },
     "levelRationale": "Eight simple present-tense lines, each at most six words. The physical gap, wait, reunion and changed stride make the social cause and repair visible without inference-heavy dialogue.",
@@ -373,7 +373,7 @@
       "visual": {
         "page": 6,
         "prompt": "Where are the children while they check?",
-        "lookFor": "They are still on the sidewalk beside their grown-up, before stepping into the crossing."
+        "lookFor": "They are still on the sidewalk with a grown-up."
       }
     },
     "levelRationale": "Eight concrete present-tense lines of five or six words. One crossing unfolds in visible sequence; repeated we/our anchors the shared community route. The grown-up and traffic checks are explicit.",
@@ -439,7 +439,7 @@
       },
       {
         "pageNumber": 3,
-        "text": "His folded paper becomes a wheel.",
+        "text": "Kit folds it. A magic wheel!",
         "imageBrief": "Show one magical transformation at the fold between Kit’s hands: the folded first sheet becomes the huge solid yellow wheel. Use a few crisp flat sparkle marks, not a second duplicate wheel. The sheet itself is disappearing into the object.",
         "imageAlt": "The folded drawing becomes a huge wheel.",
         "pageDescription": "The folded drawing becomes a huge wheel.",
@@ -495,15 +495,15 @@
     "discussion": {
       "oral": {
         "prompt": "Why did Kit draw another wheel?",
-        "listenFor": "The first wheel was too big to fit; his second drawing made a smaller wheel."
+        "listenFor": "The first wheel was too big. Kit drew a smaller one to fit the wagon."
       },
       "visual": {
         "page": 8,
         "prompt": "Where is the first wheel now?",
-        "lookFor": "The huge wheel still leans against the wall while the wagon uses the smaller replacement."
+        "lookFor": "The big wheel leans against the wall."
       }
     },
-    "levelRationale": "Eight single present-tense clauses of four to six words. Big/small and fit/not fit are directly pictured. The folding rule appears before its successful reuse; no dialogue or complex explanation is required.",
+    "levelRationale": "The visible fold and the new wheel connect two very short clauses. Kit shows how the paper changes, with each movement pictured.",
     "languagePrep": [
       {
         "word": "folds",
@@ -624,12 +624,12 @@
     "discussion": {
       "oral": {
         "prompt": "What moves back down the beach?",
-        "listenFor": "The water from the wave; the shell in this example stays on the wet sand."
+        "listenFor": "The water runs back down the beach. The shell stays on the wet sand."
       },
       "visual": {
         "page": 6,
         "prompt": "How can you see where the water went?",
-        "lookFor": "The darker wet sand surrounds the shell above the current water edge."
+        "lookFor": "The wet sand around the shell is darker than the dry sand."
       }
     },
     "levelRationale": "Eight short present-tense clauses of five or six words. Repeated water/sand/shell and a fixed visual landmark support the ordered wave observation. No technical wave or tide vocabulary is required in the reading text.",
@@ -758,12 +758,12 @@
     "discussion": {
       "oral": {
         "prompt": "Was the bright streak a star falling?",
-        "listenFor": "No. It came from a small space rock entering Earth’s air; the distant stars stayed in the sky."
+        "listenFor": "No. A small rock made the streak as it came into Earth’s air. The stars stayed in the sky."
       },
       "visual": {
         "page": 8,
         "prompt": "What is still in the sky?",
-        "lookFor": "The stars remain, but the meteor’s brief streak has gone."
+        "lookFor": "The stars still shine. The bright streak is gone."
       }
     },
     "levelRationale": "Eight single clauses of five or six words with concrete verbs shine/flashes/enters/heats/fades. Meteor is the one supported topic word. The return to the same star field makes the distinction visible.",
@@ -830,7 +830,7 @@
     "pages": [
       {
         "pageNumber": 1,
-        "text": "This crab needs a bigger shell.",
+        "text": "This hermit crab needs more room.",
         "imageBrief": "Introduce the hermit crab wearing its small brown shell near the slate stone. Its front body protrudes farther than a comfortably withdrawn position; keep the soft abdomen inside. Empty gray and cream shells are farther ahead.",
         "imageAlt": "A hermit crab wears a small brown shell.",
         "pageDescription": "A hermit crab wears a small brown shell.",
@@ -904,12 +904,12 @@
     "discussion": {
       "oral": {
         "prompt": "Why did the crab leave its old shell?",
-        "listenFor": "It needed more room as it grew; it found and checked a larger empty shell."
+        "listenFor": "The crab grew too big for its shell. It found a bigger one."
       },
       "visual": {
         "page": 8,
         "prompt": "Which shell has the crab now?",
-        "lookFor": "The larger cream shell. The brown and gray shells behind it are empty."
+        "lookFor": "The crab is in the big cream shell."
       }
     },
     "levelRationale": "Eight concrete present-tense lines of five or six words. Repeated shell/crab plus small/bigger/empty/inside provides explicit comparison and sequence. The scientific name is confined to production metadata.",
@@ -1039,12 +1039,12 @@
     "discussion": {
       "oral": {
         "prompt": "Why did the butterfly hang still before flying?",
-        "listenFor": "Its wings needed to expand and become firm after it came out of the chrysalis."
+        "listenFor": "Its wings needed time to open up and get strong."
       },
       "visual": {
         "page": 4,
         "prompt": "How have the wings changed?",
-        "lookFor": "They are much larger and less folded than when the butterfly first emerged."
+        "lookFor": "The wings have opened out. They look much bigger now."
       }
     },
     "levelRationale": "Eight single present-tense lines of four to six words. One closely pictured change proceeds from soft to firm wings. Butterfly/chrysalis/folded are supported orally and visually; no full-cycle terminology list or abstract timescale.",
@@ -1152,7 +1152,7 @@
       },
       {
         "pageNumber": 7,
-        "text": "These two things feel smooth.",
+        "text": "Two rough things. Two smooth things.",
         "imageBrief": "Overhead view makes the grouping exact: rectangular brick with irregular bark left, long spoon with oval pebble right. Zoe points at the two differently shaped objects on the right mat without moving them.",
         "imageAlt": "Each group contains different shapes.",
         "pageDescription": "Each group contains different shapes.",
@@ -1171,16 +1171,16 @@
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why do the spoon and pebble share a group?",
-        "listenFor": "Both selected objects feel smooth even though their shapes and materials differ."
+        "prompt": "Why do the spoon and the pebble go together?",
+        "listenFor": "They both feel smooth."
       },
       "visual": {
         "page": 7,
         "prompt": "Find the spoon and pebble. How are their shapes different?",
-        "lookFor": "The long spoon and oval pebble have different shapes but share the yellow mat."
+        "lookFor": "The spoon is long. The pebble is oval."
       }
     },
-    "levelRationale": "Eight single clauses of four to six words. Repeated feels rough/smooth and explicit groups support classification by one concrete property. The two-property contrast is pictured, not dependent on reading a chart.",
+    "levelRationale": "The two textures are named and repeated. Readers match each pair to a feeling and compare the two groups.",
     "languagePrep": [
       {
         "word": "rough",
@@ -1304,12 +1304,12 @@
     "discussion": {
       "oral": {
         "prompt": "What did Kit do when he still felt hungry?",
-        "listenFor": "He took more. When he felt full, the untouched crackers stayed in the tin for later."
+        "listenFor": "He took two more crackers."
       },
       "visual": {
         "page": 6,
         "prompt": "Which food can be saved for later?",
-        "lookFor": "The untouched crackers still inside the blue tin, separate from Kit’s used plate."
+        "lookFor": "Kit can save the crackers in the blue tin."
       }
     },
     "levelRationale": "Eight explicit present-tense lines of four to six words. Takes/eats/more/still recur in a concrete portion-and-storage sequence. Counting is visible support; the book gives no required portion size or clean-plate rule.",

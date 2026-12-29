@@ -103,12 +103,12 @@
     "discussion": {
       "oral": {
         "prompt": "What did Kit change when the button got stuck?",
-        "listenFor": "He turned it on edge and worked it through instead of pushing it flat."
+        "listenFor": "Kit turned the button on its edge and slid it through the hole."
       },
       "visual": {
         "page": 8,
         "prompt": "What can Kit do now?",
-        "lookFor": "All three buttons are fastened on the same bag."
+        "lookFor": "Kit can close his own bag. All three buttons are done up."
       }
     },
     "levelRationale": "B uses first-person repeated action, short paired sentences and an explicit physical adjustment. Edge and through have visible support; the completed skill answers the opening want.",
@@ -203,7 +203,7 @@
       },
       {
         "pageNumber": 6,
-        "text": "Zoe taps. Kit listens with still hands.",
+        "text": "Zoe taps. Kit listens without playing his drum.",
         "imageBrief": "World Discovery classroom music corner in afternoon light; Kit and Zoe sit facing each other on low stools. Zoe plays while Kit keeps his hands on his knees and watches. Exact state: Only Zoe plays; Kit waits.",
         "imageAlt": "Zoe plays while Kit keeps his hands on his knees and watches.",
         "pageDescription": "Zoe plays while Kit keeps his hands on his knees and watches.",
@@ -237,7 +237,7 @@
       "visual": {
         "page": 6,
         "prompt": "Where are Kit’s hands while Zoe plays the drum?",
-        "lookFor": "Zoe plays; Kit’s hands rest on his knees."
+        "lookFor": "Kit rests both hands on his knees."
       }
     },
     "levelRationale": "B uses short present-tense actions, controlled dialogue on two pages and a visible pause that repairs an interruption. Repeated tapping/listening changes roles rather than repeating an unchanged event.",
@@ -365,12 +365,12 @@
     "discussion": {
       "oral": {
         "prompt": "Why did Kit return the book first?",
-        "listenFor": "Kit’s book goes back today. Returning it and checking it in lets Zoe borrow it on her own card."
+        "listenFor": "Kit returns the book. Now Zoe can borrow it with her own library card."
       },
       "visual": {
         "page": 6,
         "prompt": "Who is borrowing the book now?",
-        "lookFor": "Zoe presents her own card and receives the same green book."
+        "lookFor": "Zoe shows her card and gets the green book."
       }
     },
     "levelRationale": "B has a single familiar lending sequence, repeated book and Kit/Zoe references and controlled short dialogue on two pages. Borrow and return are supported by concrete transfers, without procedural detail.",
@@ -634,12 +634,12 @@
     "discussion": {
       "oral": {
         "prompt": "How does the little stream reach the sea?",
-        "listenFor": "It joins the larger river, which carries the water down through the valley to its mouth."
+        "listenFor": "The stream flows into a wide river. The river carries the water to the sea."
       },
       "visual": {
         "page": 8,
-        "prompt": "Now follow the water from the hill. Where does it go after the bridge?",
-        "lookFor": "The stream joins the river, which flows under the stone bridge and out to sea."
+        "prompt": "Follow the water from the hill. Where does it go after the bridge?",
+        "lookFor": "The river flows under the stone bridge and out to sea."
       }
     },
     "levelRationale": "B uses concrete place words and one continuous journey. A final question asks the reader to find the stream again in a wider view.",
@@ -778,12 +778,12 @@
     "discussion": {
       "oral": {
         "prompt": "Why do the prints last so long on the Moon?",
-        "listenFor": "There is no ordinary wind or rain to wear them away; the book does not say forever."
+        "listenFor": "There is no wind or rain on the Moon to wear the prints away."
       },
       "visual": {
         "page": 4,
-        "prompt": "Which picture is on Earth? What shows you?",
-        "lookFor": "Rain, wet brown soil, plants and a gray sky identify the comparison scene."
+        "prompt": "How can you tell this picture shows Earth?",
+        "lookFor": "Rain falls on the muddy print. Plants grow beside it."
       }
     },
     "levelRationale": "The short two-sentence pattern and visible footprint comparison fit B. Moon and dust are concrete; cause is explicitly given by familiar rain/wind words rather than abstract atmosphere vocabulary.",
@@ -912,7 +912,7 @@
       },
       {
         "pageNumber": 8,
-        "text": "Wide feet for water. Feet for land too.",
+        "text": "She uses those feet to walk too.",
         "imageBrief": "One natural female mallard on a clear shallow pond in daylight; mottled brown plumage, orange-brown feet, blue wing patch edged white; no clothes or human expressions. The duck stands on the bank beside the pond, one webbed foot clearly visible and the water route behind her. Exact state: One animal has completed the pond crossing; feet support it on land.",
         "imageAlt": "The duck stands on the bank beside the pond, one webbed foot clearly visible and the water route behind her.",
         "pageDescription": "The duck stands on the bank beside the pond, one webbed foot clearly visible and the water route behind her.",
@@ -923,12 +923,12 @@
     "discussion": {
       "oral": {
         "prompt": "What helps the duck’s feet push against water?",
-        "listenFor": "Skin between spread toes makes a wide surface for paddling."
+        "listenFor": "Skin joins the duck’s toes. When the toes spread out, the foot works like a paddle."
       },
       "visual": {
         "page": 3,
         "prompt": "Find the skin between the toes.",
-        "lookFor": "Webbing connects the three front toes; the small rear toe is separate."
+        "lookFor": "Skin joins the three front toes. The little toe at the back is separate."
       }
     },
     "levelRationale": "B follows one visible body part through a simple action and outcome. Short clauses and repeated foot/feet/water support the few topic words, with no technical force vocabulary.",
@@ -1070,7 +1070,7 @@
       "visual": {
         "page": 2,
         "prompt": "How does the larva look different from the adult?",
-        "lookFor": "Long dark body and no wings; it is not a tiny spotted adult."
+        "lookFor": "The larva has a long, dark body. It has no wings."
       }
     },
     "levelRationale": "B presents an ordered life cycle in short clauses. Larva and pupa name the two visible young stages and are explained in simple language. Feeding, shedding and color changes connect the steps.",
@@ -1155,7 +1155,7 @@
       },
       {
         "pageNumber": 4,
-        "text": "Two color groups. Big and small are mixed.",
+        "text": "Each color group has big and small buttons.",
         "imageBrief": "World Discovery classroom table in daylight; Zoe sorts six large craft buttons on a pale blue mat. Top view clearly shows a red tray group and a blue tray group, each containing different button sizes. Exact state: No button moves; color rule is complete.",
         "imageAlt": "Top view clearly shows a red tray group and a blue tray group, each containing different button sizes.",
         "pageDescription": "Top view clearly shows a red tray group and a blue tray group, each containing different button sizes.",
@@ -1202,12 +1202,12 @@
     "discussion": {
       "oral": {
         "prompt": "What changed when Zoe sorted again?",
-        "listenFor": "First the rule was color; then it was size. The same six buttons stayed in use."
+        "listenFor": "Zoe sorted the same six buttons by color first and then by size."
       },
       "visual": {
         "page": 8,
-        "prompt": "Which group has both red and blue buttons?",
-        "lookFor": "Both groups contain both colors; size is the rule now."
+        "prompt": "Can you find red and blue buttons in both groups?",
+        "lookFor": "Yes. The big buttons are on the left and the small ones are on the right. Each group has both colors."
       }
     },
     "levelRationale": "B uses a repeated concrete grouping pattern with one explicit rule change. Color and size are familiar, all quantities are visible, and the close names the comparison without abstract classification language.",
@@ -1340,12 +1340,12 @@
     "discussion": {
       "oral": {
         "prompt": "Why did Kit’s second fix work?",
-        "listenFor": "The sewn patch closed the hole; folding the torn corner did not. He could keep using the same bag."
+        "listenFor": "The patch was sewn over the hole. This time the blocks stayed inside."
       },
       "visual": {
         "page": 8,
         "prompt": "Find the part that keeps the blocks inside.",
-        "lookFor": "The stitched blue patch over the original torn lower corner."
+        "lookFor": "The blue patch covers the hole near the bottom of the bag."
       }
     },
     "levelRationale": "B follows one failed fix and one concrete repair, with familiar objects and short paired sentences. Reuse is shown by the same bag and blocks rather than an abstract environmental moral.",

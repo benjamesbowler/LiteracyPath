@@ -379,12 +379,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "Where is the hat at the end? Where is the tin?",
-        "listenFor": "The hat is in the tin; the tin is on Dad’s lap. Accept pointing first, then model both prepositions."
+        "listenFor": "The hat is in the tin. The tin is on Dad’s lap."
       },
       "visual": {
         "page": 5,
         "prompt": "Look at the tin’s rim. Is any of the hat above it?",
-        "lookFor": "The whole hat lies inside the opening, below the rim rather than resting on top of it."
+        "lookFor": "No. The whole hat fits inside the tin."
       }
     },
     "levelRationale": "Six single-line pages, each at most six words; concrete repeated position frames and visible comparisons. No dialogue. Final nested relation is discussed orally rather than adding print.",
@@ -906,7 +906,7 @@ const MANUSCRIPTS = deepFreeze([
       "visual": {
         "page": 5,
         "prompt": "What shows why the mat is still a hot place to sit?",
-        "lookFor": "The mat is in bright direct sunlight, while the hut has shade."
+        "lookFor": "The sun shines on the mat. The hut is in the shade."
       }
     },
     "levelRationale": "Eight brief single-line pages use familiar first-person action and one concrete cause. A repeated feeling changes after a visible change of place; no dialogue or complex syntax.",
@@ -1255,7 +1255,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 4,
-        "text": "I run.",
+        "text": "I run and tug the rag.",
         "imageBrief": "Clean, clear, bright cartoon with crisp continuous outlines and flat colors; simple cel shading only. No painterly marks, paper/canvas texture, patchy daubs, embossing, fuzzy edges or generated lettering. Keep Small Steps canon faces, proportions, clothing and animal markings. Landscape composition with all important action fully visible. Sam begins running across the clear floor, holding the rag low so its far end slides along the ground. Cat turns toward the moving rag.",
         "imageAlt": "Sam runs across the floor with the yellow rag trailing behind him. Cat crouches on the rug.",
         "state": {
@@ -1322,13 +1322,13 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "How does Sam get Cat to play?",
-        "listenFor": "A small tug does not work. Sam runs with the rag, and Cat follows it."
+        "prompt": "How does the boy get the cat to run?",
+        "listenFor": "He runs and pulls the rag. The cat runs after it."
       },
       "visual": {
         "page": 6,
-        "prompt": "What shows that Cat has joined the game?",
-        "lookFor": "Cat has left the rug and is on the yellow rag beside Sam."
+        "prompt": "What shows that the cat has joined the game?",
+        "lookFor": "The cat has left the rug. Now it is lying on the yellow rag beside the boy."
       }
     },
     "levelRationale": "Six single-line pages with familiar actions, repeated cat/on frames and a concrete action payoff. The change from sitting to following is supported directly by the illustrations.",
@@ -1360,9 +1360,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Read the lines without guessing from the picture. Afterward, compare the first tug with the running game and retell the change.",
       "fluency": "Reread the two cat-on-rug lines smoothly, then give the final rag ending a playful landing."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:d0b57b81b25b42e7",
-    "reviewedManuscriptSha256": "399b69f33d4e6c8e09f8be4857e3b72c39941e5e018e4ca359e8c7ed9cf3e76f",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:c178da9c3c7334f7",
+    "reviewedManuscriptSha256": "f2ee9a34d34cbf13e544f516759ca34c101c51b18f1584fcb17c270b9517bfcd",
     "readingBandProfile": "standard",
     "additionalPrerequisites": []
   },
@@ -1730,8 +1730,8 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "What does Sam try, and what do Sam and Dad do together at the end?",
-        "listenFor": "Sam first hums alone, then offers a hug. They end humming together."
+        "prompt": "What does Sam do for Dad? What do they do together at the end?",
+        "listenFor": "Sam hums and gives Dad a hug. Then they hum together."
       },
       "visual": {
         "page": 3,
@@ -2141,7 +2141,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 4,
-        "text": "I do not run.\nI sit.",
+        "text": "I do not run.\nI sit at the hut.",
         "imageBrief": "Clean, clear, bright cartoon with crisp continuous outlines and flat colors; simple cel shading only. No painterly marks, paper/canvas texture, patchy daubs, embossing, fuzzy edges or generated lettering. Keep Small Steps canon faces, proportions, clothing and animal markings. Landscape composition with all important action fully visible. Sam sits on the low bench next to the path, looking toward the hut’s return corner. Dad continues around the same loop.",
         "imageAlt": "Sam sits on the bench beside the hut while Dad runs around its far side.",
         "state": {
@@ -2163,7 +2163,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 5,
-        "text": "Dad is at the hut.",
+        "text": "Dad is at the hut!\nCan I tag Dad?",
         "imageBrief": "Clean, clear, bright cartoon with crisp continuous outlines and flat colors; simple cel shading only. No painterly marks, paper/canvas texture, patchy daubs, embossing, fuzzy edges or generated lettering. Keep Small Steps canon faces, proportions, clothing and animal markings. Landscape composition with all important action fully visible. Dad comes around the hut’s corner toward the bench. Sam leans forward, ready to stand beside the route; no hidden ambush.",
         "imageAlt": "Dad comes around the hut toward the bench. Sam turns toward him and leans forward.",
         "state": {
@@ -2207,7 +2207,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 7,
-        "text": "“You can tag me!”",
+        "text": "“Dad, you can tag me!”",
         "imageBrief": "Clean, clear, bright cartoon with crisp continuous outlines and flat colors; simple cel shading only. No painterly marks, paper/canvas texture, patchy daubs, embossing, fuzzy edges or generated lettering. Keep Small Steps canon faces, proportions, clothing and animal markings. Landscape composition with all important action fully visible. Sam steps away from Dad and gestures back toward himself, inviting Dad’s turn to chase. Show Sam as the speaker, with no speech lettering.",
         "imageAlt": "Sam points to himself while facing Dad on the garden path.",
         "state": {
@@ -2252,12 +2252,12 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "What does Sam do differently to tag Dad?",
-        "listenFor": "He stops chasing and waits beside Dad’s route. After tagging Dad, he gives Dad a turn."
+        "prompt": "How does the child finally tag Dad?",
+        "listenFor": "The child stops running and waits at the hut. Dad comes close enough to tag."
       },
       "visual": {
         "page": 5,
-        "prompt": "Why is the bench a useful place for Sam to wait?",
+        "prompt": "Why is the bench a good place to wait for Dad?",
         "lookFor": "Dad’s path around the hut passes right beside the bench."
       }
     },
@@ -2290,9 +2290,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Decode the printed action, then trace Dad’s route in the pictures. Ask the child to explain Sam’s change and the final role swap.",
       "fluency": "Pause naturally between the two short sentences. Read the invitation with friendly excitement, not speed."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:91daa9b9559c81c1",
-    "reviewedManuscriptSha256": "94ad50d5c7b6d3f2108dbba7275c63601ce8259be9df4f071a9137855473345e",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:851ee07daa029c29",
+    "reviewedManuscriptSha256": "89a98519fd43472c69621a827e32500e942ff03370f11d121bd7c5917d2a6d8e",
     "readingBandProfile": "standard",
     "additionalPrerequisites": []
   },
@@ -2630,7 +2630,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 3,
-        "text": "I dab on my cap.",
+        "text": "I dab my cap.",
         "imageBrief": "Clean, clear, bright cartoon with crisp continuous outlines and flat colors; simple cel shading only. No painterly marks, paper/canvas texture, patchy daubs, embossing, fuzzy edges or generated lettering. Keep Small Steps canon faces, proportions, clothing and animal markings. Landscape composition with all important action fully visible. Dot presses the painted cloth corner onto the front-left panel of the paper cap, making the first round red dot.",
         "imageAlt": "Dot dabs the white paper cap with the blue rag. One red dot is on the front.",
         "state": {
@@ -2676,7 +2676,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 5,
-        "text": "I dab on my cap.",
+        "text": "I dab it. Dot! Dot!",
         "imageBrief": "Clean, clear, bright cartoon with crisp continuous outlines and flat colors; simple cel shading only. No painterly marks, paper/canvas texture, patchy daubs, embossing, fuzzy edges or generated lettering. Keep Small Steps canon faces, proportions, clothing and animal markings. Landscape composition with all important action fully visible. Dot presses the same cloth corner onto the front-right panel, making the second red dot. The first dot remains unchanged.",
         "imageAlt": "Dot dabs a second red dot onto the paper cap. One red dot is on each side of the front band.",
         "state": {
@@ -2699,7 +2699,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 6,
-        "text": "My cap is on me.",
+        "text": "It is me in my cap!",
         "imageBrief": "Clean, clear, bright cartoon with crisp continuous outlines and flat colors; simple cel shading only. No painterly marks, paper/canvas texture, patchy daubs, embossing, fuzzy edges or generated lettering. Keep Small Steps canon faces, proportions, clothing and animal markings. Landscape composition with all important action fully visible. After the paint has dried, Dot wears the white paper cap with exactly two red dots. The rag and paint pot remain on the mat; Dot’s hands and normal clothes are clean.",
         "imageAlt": "Dot wears the white paper cap with two red dots. The blue rag and paint pot are on the table.",
         "state": {
@@ -2723,8 +2723,8 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "How does Dot make the marks on her cap?",
-        "listenFor": "She dips the cloth in paint, dabs the cap, and repeats the action."
+        "prompt": "How does Dot make the dots on her cap?",
+        "listenFor": "She dips the rag in paint and dabs her cap again and again."
       },
       "visual": {
         "page": 4,
@@ -2765,9 +2765,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Read each step, then explain dip and dab with empty-hand gestures. Retell the process in order. If making a cap later, use washable paint and let it dry before wearing.",
       "fluency": "Reread I dab on my cap as the same useful action with a new mark each time; pause at each full stop."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:5b5f3e7f9be0d49e",
-    "reviewedManuscriptSha256": "beee5d545e5be74edf481a9145d01c4a7d9f1837a3afcba28c00539cc07e53b4",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:93652e6bed9f5121",
+    "reviewedManuscriptSha256": "12462aae4f87ca0a09ca630a35baf13b406355cc32041462b21bc0ecd98c87d0",
     "readingBandProfile": "standard",
     "additionalPrerequisites": []
   },
@@ -3061,7 +3061,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 3,
-        "text": "I see a map.",
+        "text": "I can see a map.",
         "imageBrief": "Clean, clear, bright cartoon with crisp continuous outlines and flat colors; simple cel shading only. No painterly marks, paper/canvas texture, patchy daubs, embossing, fuzzy edges or generated lettering. Keep Small Steps canon faces, proportions, clothing and animal markings. Landscape composition with all important action fully visible. Sam opens the cream map card toward the viewer. It shows exactly the blue hut icon, tan log icon and curved path in the same spatial arrangement as the garden.",
         "imageAlt": "Sam holds a map showing a log, a winding path, and a blue hut. The same log and hut are beside him.",
         "state": {
@@ -3124,7 +3124,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 6,
-        "text": "I can go to the hut.",
+        "text": "I go to the hut.",
         "imageBrief": "Clean, clear, bright cartoon with crisp continuous outlines and flat colors; simple cel shading only. No painterly marks, paper/canvas texture, patchy daubs, embossing, fuzzy edges or generated lettering. Keep Small Steps canon faces, proportions, clothing and animal markings. Landscape composition with all important action fully visible. Sam follows the curved path and arrives at the open hut, holding the map. The log remains at the far end behind him; both icons remain unchanged on the card.",
         "imageAlt": "Sam reaches the blue hut, holding his map.",
         "state": {
@@ -3147,7 +3147,7 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "How do the pictures on the map help Sam?",
-        "listenFor": "They stand for the real hut and log, and the path connects their places."
+        "listenFor": "The map shows Sam the log, the hut and the path to the hut."
       },
       "visual": {
         "page": 4,
@@ -3192,9 +3192,9 @@ const MANUSCRIPTS = deepFreeze([
         "checked": "2026-10-29"
       }
     ],
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:9e1c97900f924fe8",
-    "reviewedManuscriptSha256": "8b3786df033a31c203a3855b9faa53677cf7a3a7f6f517b0dc7b0e2a4edde230",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:9a790cf1377c444c",
+    "reviewedManuscriptSha256": "2044b8e85c7cad4b3f1ab95348dff519cb227e6bcd2fd1b9718b650aaae5e481",
     "readingBandProfile": "standard",
     "additionalPrerequisites": []
   },
@@ -3810,12 +3810,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "What helps Sam work out what is in the box?",
-        "listenFor": "The shape does not move, then he finds the tag and lifts out the hat."
+        "listenFor": "Sam sees a tag. He pulls it and finds his hat."
       },
       "visual": {
         "page": 5,
-        "prompt": "Which small detail gives Sam a new clue?",
-        "lookFor": "A fabric loop tag sticks out from the folded shape."
+        "prompt": "What can Sam see sticking out inside the box?",
+        "lookFor": "A little white tag sticks out."
       }
     },
     "levelRationale": "A question opens the search, then a tag provides a concrete clue and two short sentences reveal where the hat and the cat end up. The small identity inference and brief dialogue support B.",
@@ -6608,7 +6608,7 @@ const MANUSCRIPTS = deepFreeze([
     "pages": [
       {
         "pageNumber": 1,
-        "text": "I get a cap.\nDot can get a cap.",
+        "text": "I get a cap.\n“Dot, you get the red cap!”",
         "imageBrief": "Clean, clear, bright cartoon with crisp continuous outlines and flat colors; simple cel shading only. No painterly marks, paper/canvas texture, patchy daubs, embossing, fuzzy edges or generated lettering. Keep Small Steps canon faces, proportions, clothing and animal markings. Landscape composition with all important action fully visible. Sam takes the tan toy bottle cap and Dot takes the red one. The blue start mat and white upright target cup lie between them.",
         "imageAlt": "Sam holds a tan bottle cap, and Dot holds a red one. A blue mat and a white cup are on the floor.",
         "state": {
@@ -6631,7 +6631,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 2,
-        "text": "“Tap your cap to the cup!”",
+        "text": "Can I tap my cap to the cup?",
         "imageBrief": "Clean, clear, bright cartoon with crisp continuous outlines and flat colors; simple cel shading only. No painterly marks, paper/canvas texture, patchy daubs, embossing, fuzzy edges or generated lettering. Keep Small Steps canon faces, proportions, clothing and animal markings. Landscape composition with all important action fully visible. Dot gestures from the blue starting mat toward the cup, explaining the game. Her red cap rests on the mat; Sam holds his tan cap.",
         "imageAlt": "Dot gestures toward the white cup while her red cap rests on the blue mat. Sam holds his tan cap.",
         "state": {
@@ -6654,7 +6654,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 3,
-        "text": "I tap my cap.\nIt is at the cup!",
+        "text": "I tap my cap to the cup.\nIs this a win?",
         "imageBrief": "Clean, clear, bright cartoon with crisp continuous outlines and flat colors; simple cel shading only. No painterly marks, paper/canvas texture, patchy daubs, embossing, fuzzy edges or generated lettering. Keep Small Steps canon faces, proportions, clothing and animal markings. Landscape composition with all important action fully visible. Sam taps the tan cap from a position ahead of the mat, close to the cup; show his hand and the cap arriving against the cup. Dot’s red cap stays on the mat. The shorter start must be visually clear.",
         "imageAlt": "Sam taps his tan cap beside the cup, far beyond the blue mat. Dot's red cap remains on the mat.",
         "state": {
@@ -6677,7 +6677,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 4,
-        "text": "“Set your cap on the mat.”",
+        "text": "“My red cap is on the mat.\nSet your cap on the mat!”",
         "imageBrief": "Clean, clear, bright cartoon with crisp continuous outlines and flat colors; simple cel shading only. No painterly marks, paper/canvas texture, patchy daubs, embossing, fuzzy edges or generated lettering. Keep Small Steps canon faces, proportions, clothing and animal markings. Landscape composition with all important action fully visible. Dot points back to the blue mat, then at Sam’s tan cap beside the cup. She speaks calmly; Sam looks at the shared starting place.",
         "imageAlt": "Dot points to the blue mat. Sam looks back at her while his tan cap stays beside the cup.",
         "state": {
@@ -6700,7 +6700,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 5,
-        "text": "I set my cap on the mat.",
+        "text": "I get my cap.\nI set it on the mat.",
         "imageBrief": "Clean, clear, bright cartoon with crisp continuous outlines and flat colors; simple cel shading only. No painterly marks, paper/canvas texture, patchy daubs, embossing, fuzzy edges or generated lettering. Keep Small Steps canon faces, proportions, clothing and animal markings. Landscape composition with all important action fully visible. Sam picks up his tan cap and sets it beside Dot’s red cap on the same blue mat. Cup remains in its original place.",
         "imageAlt": "Sam sets his tan cap beside Dot's red cap on the blue mat. The white cup stands farther along the floor.",
         "state": {
@@ -6793,13 +6793,13 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why does Sam take another turn from the mat?",
-        "listenFor": "His first start was too close. Starting both caps on the same mat gives each child the same chance."
+        "prompt": "Why does Dot ask the boy to put his cap on the mat?",
+        "listenFor": "Dot’s red cap is already on the mat. Now both caps start in the same place."
       },
       "visual": {
         "page": 7,
-        "prompt": "Which cap reaches the cup after the fair start?",
-        "lookFor": "Dot’s red cap touches the cup; Sam’s tan cap remains on the mat."
+        "prompt": "Which cap reaches the cup when both children start on the mat?",
+        "lookFor": "Dot’s red cap touches the cup. The boy’s tan cap is still on the mat."
       }
     },
     "levelRationale": "Eight pages with simple sentences, a concrete rule and a small fairness inference. Four dialogue pages meet the B maximum of half the book; the longest page has thirteen words.",
@@ -6835,9 +6835,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Decode the print, teach this as the exact Cycle 14 exception, then use the starting positions to explain why Sam tries again. Ask for the fair-start cause, not a memorized moral.",
       "fluency": "Distinguish the speakers through gentle expression. Pause at the two-sentence contrast on page 7 and make the final congratulations sound friendly."
     },
-    "reviewedAt": "2026-11-22",
-    "reviewedTextFingerprint": "fnv1a64:c7026e6560a266d7",
-    "reviewedManuscriptSha256": "aaca33782b68d3587ff6936d36ea926070aaad1b44d2cefe3fc5f72b5c5fcbf3",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:c934016aee94b512",
+    "reviewedManuscriptSha256": "123ac8922a732bc197db4fdf0bc64f4c2aecd8e0d76e56e042e2ad4fa55d384b",
     "readingBandProfile": "standard",
     "additionalPrerequisites": []
   },
@@ -6888,6 +6888,16 @@ const MANUSCRIPTS = deepFreeze([
         "word": "the",
         "cycle": 2,
         "reason": "Whole-word HFW from Cycle 2; voiced th and unstressed schwa are not yet available as general code. Every occurrence precedes a consonant sound."
+      },
+      {
+        "word": "to",
+        "cycle": 6,
+        "reason": "Whole word taught in Cycle6; o represents /u/ here, not short /ɑ/. Connected speech can reduce to /tə/."
+      },
+      {
+        "word": "me",
+        "cycle": 9,
+        "reason": "Exact HFW introduced in Cycle 9; e represents long e, not the later short-e correspondence. Teach this whole word only."
       }
     ],
     "wordRecords": [
@@ -7144,6 +7154,34 @@ const MANUSCRIPTS = deepFreeze([
         "firstCycle": 9,
         "type": "regular",
         "note": "Fully regular within the declared VC/CVC scope; U.S. short-vowel pronunciation."
+      },
+      {
+        "word": "to",
+        "graphemes": [
+          "t",
+          "o"
+        ],
+        "sounds": [
+          "t",
+          "u"
+        ],
+        "firstCycle": 6,
+        "type": "exception",
+        "note": "Whole word taught in Cycle6; o represents /u/ here, not short /ɑ/. Connected speech can reduce to /tə/."
+      },
+      {
+        "word": "me",
+        "graphemes": [
+          "m",
+          "e"
+        ],
+        "sounds": [
+          "m",
+          "iː"
+        ],
+        "firstCycle": 9,
+        "type": "exception",
+        "note": "Exact HFW introduced in Cycle 9; e represents long e, not the later short-e correspondence. Teach this whole word only."
       }
     ],
     "storyBibleReview": {
@@ -7306,7 +7344,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 7,
-        "text": "“Dad, fan the ship!”",
+        "text": "Dad can fan the ship to me.",
         "imageBrief": "Clean, clear, bright cartoon with crisp continuous outlines and flat colors; simple cel shading only. No painterly marks, paper/canvas texture, patchy daubs, embossing, fuzzy edges or generated lettering. Keep Small Steps canon faces, proportions, clothing and animal markings. Landscape composition with all important action fully visible. Dad now holds the same blue fan and fans the ship back across the water toward Sam. Sam speaks and waits with open hands; no second fan.",
         "imageAlt": "Dad fans the ship toward Sam, who waits with open hands.",
         "state": {
@@ -7353,8 +7391,8 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why does the ship move after Sam changes its position?",
-        "listenFor": "It is floating in the water instead of resting on the dry rim, so the fan can push it across."
+        "prompt": "Why can Sam move the ship with the fan now?",
+        "listenFor": "The ship is floating. The air from the fan pushes it across the water."
       },
       "visual": {
         "page": 4,
@@ -7395,9 +7433,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Read both failed attempts and the placement change. Ask the child to explain where the ship was before and after. The final pass back connects the solution with shared play.",
       "fluency": "Read the repeated rim lines with gentle anticipation; pause at the change and use lively voices for the two invitations."
     },
-    "reviewedAt": "2026-11-22",
-    "reviewedTextFingerprint": "fnv1a64:0e0dbb96f0a380b7",
-    "reviewedManuscriptSha256": "9651706bf99b151b2f4d145c560b16aeace39608f5274cde15097dbda633495b",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:cd147bc70e99bdc4",
+    "reviewedManuscriptSha256": "a71a7925616ebd4767012c0571e7ab3b756df381b6e381835f477b231189ea22",
     "readingBandProfile": "standard",
     "additionalPrerequisites": []
   },
@@ -8006,7 +8044,7 @@ const MANUSCRIPTS = deepFreeze([
       "visual": {
         "page": 5,
         "prompt": "What shows that Sam is making room for Dot’s turn?",
-        "lookFor": "He lowers his jet, looks at Dot and makes an inviting gesture."
+        "lookFor": "Sam lowers his jet and looks at Dot."
       }
     },
     "levelRationale": "Eight short pages include four dialogue pages, clear speaker changes and a concrete social consequence. A final shared conversation returns to the opening with both children participating, and the combined toys make the change concrete.",
@@ -8104,6 +8142,11 @@ const MANUSCRIPTS = deepFreeze([
         "word": "to",
         "cycle": 6,
         "reason": "Final o represents /u/ in the careful reading model. Explicit HFW first introduced in Cycle 6."
+      },
+      {
+        "word": "go",
+        "cycle": 5,
+        "reason": "Exact HFW introduced in Cycle 5. Long o is not the short-o correspondence; this whole word also precedes regular g in Cycle 10. No general long-vowel or g rule follows."
       }
     ],
     "wordRecords": [
@@ -8582,6 +8625,20 @@ const MANUSCRIPTS = deepFreeze([
         "firstCycle": 15,
         "type": "regular",
         "note": "Reviewed U.S. pronunciation using only these taught correspondences; any adjacent consonants additionally require the book’s named blending lessons. Final s is /s/ only when written in this record."
+      },
+      {
+        "word": "go",
+        "graphemes": [
+          "g",
+          "o"
+        ],
+        "sounds": [
+          "ɡ",
+          "oʊ"
+        ],
+        "firstCycle": 5,
+        "type": "exception",
+        "note": "Exact HFW introduced in Cycle 5. Long o is not the short-o correspondence; this whole word also precedes regular g in Cycle 10. No general long-vowel or g rule follows."
       }
     ],
     "storyBibleReview": {
@@ -8662,7 +8719,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 5,
-        "text": "I dash to the hut. Dot is last.\nI dash to the log.",
+        "text": "Can I dash with Dot?\nI dash to the hut. Dot is last.\nDot and I go to the log.",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. Sam has dashed back to the hut and stands there. Dot is still approaching behind. The contrast with their shared arrival is visible.",
         "imageAlt": "Sam reaches the hut while Dot is still running.",
         "state": {
@@ -8722,7 +8779,7 @@ const MANUSCRIPTS = deepFreeze([
       "visual": {
         "page": 4,
         "prompt": "What is different about the way the children reach the log?",
-        "lookFor": "Sam is hopping on one leg; Dot is running, and they arrive beside each other."
+        "lookFor": "Sam hops on one foot and Dot runs. They reach the log together."
       }
     },
     "levelRationale": "C: the child compares repeated trials, interprets contrasting outcomes, and reads an explicit if-clause before Sam applies his new rule.",
@@ -8754,9 +8811,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “What did Sam change to make the race work for both of them?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 4 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
-    "reviewedAt": "2026-12-13",
-    "reviewedTextFingerprint": "fnv1a64:954b2f047eb79520",
-    "reviewedManuscriptSha256": "1f128fdfec3613f0036e91085bcfa31b9ae42d5cb4ab5f8710af407b2ee98f1e",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:3c761722a27a0a75",
+    "reviewedManuscriptSha256": "8db21b6c8ebae6d0f3588804af505a20da9037a2a940d9acbe35954ca5068ff1",
     "type": "fiction",
     "readingBandProfile": "standard",
     "readingMode": "decodable",
@@ -8808,6 +8865,11 @@ const MANUSCRIPTS = deepFreeze([
         "word": "the",
         "cycle": 2,
         "reason": "Final e is unstressed schwa. Explicit HFW first introduced in Cycle 2."
+      },
+      {
+        "word": "to",
+        "cycle": 6,
+        "reason": "The whole word is introduced in Cycle 6. The letter o represents /u/ here and may reduce to schwa in connected speech."
       }
     ],
     "wordRecords": [
@@ -9062,6 +9124,54 @@ const MANUSCRIPTS = deepFreeze([
         "firstCycle": 16,
         "type": "regular",
         "note": "Reviewed U.S. pronunciation using only these taught correspondences; any adjacent consonants additionally require the book’s named blending lessons. Final s is /s/ only when written in this record."
+      },
+      {
+        "word": "to",
+        "graphemes": [
+          "t",
+          "o"
+        ],
+        "sounds": [
+          "t",
+          "u"
+        ],
+        "firstCycle": 6,
+        "type": "exception",
+        "note": "The whole word is introduced in Cycle 6. The letter o represents /u/ here and may reduce to schwa in connected speech."
+      },
+      {
+        "word": "its",
+        "graphemes": [
+          "i",
+          "t",
+          "s"
+        ],
+        "sounds": [
+          "ɪ",
+          "t",
+          "s"
+        ],
+        "firstCycle": 3,
+        "type": "regular",
+        "note": "VCC with the short i from Cycle 3. Blend both final sounds, /t/ and /s/, using the required final consonant lesson."
+      },
+      {
+        "word": "left",
+        "graphemes": [
+          "l",
+          "e",
+          "f",
+          "t"
+        ],
+        "sounds": [
+          "l",
+          "ɛ",
+          "f",
+          "t"
+        ],
+        "firstCycle": 12,
+        "type": "regular",
+        "note": "CVCC with the short e from Cycle 12. The final consonant lesson supports blending /f/ and /t/ without omitting either."
       }
     ],
     "storyBibleReview": {
@@ -9142,7 +9252,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 4,
-        "text": "I set the cups on the mat.",
+        "text": "I set a cup on the mat.\nI set a cup to its left.",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. Dot places two inverted red cups side by side on the mat. The third cup waits to one side.",
         "imageAlt": "Dot puts two cups beside each other.",
         "state": {
@@ -9183,12 +9293,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "What did Dot change after the cups fell?",
-        "listenFor": "She used two cups at the bottom and one across the top instead of one narrow column."
+        "listenFor": "She put two cups side by side. Then she put one cup on top."
       },
       "visual": {
         "page": 5,
         "prompt": "Which cups hold up the top cup?",
-        "lookFor": "The two cups beside each other support the cup across their tops."
+        "lookFor": "The two cups at the bottom hold it up."
       }
     },
     "levelRationale": "B: a single construction problem, one observed failure and one changed arrangement, carried by short present-tense sentences.",
@@ -9220,9 +9330,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “What did Dot change after the cups fell?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 5 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
-    "reviewedAt": "2026-12-13",
-    "reviewedTextFingerprint": "fnv1a64:d515fbd7c7a2451c",
-    "reviewedManuscriptSha256": "f47f22c40a770b6e0570be1e8e51559c571c96edfa1a616d8855d1af6f6e948e",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:5636f7be08507d51",
+    "reviewedManuscriptSha256": "bd187363b7404877489967a6e87363a960cc62273fe690330d41536e0a2cb90c",
     "type": "fiction",
     "readingBandProfile": "standard",
     "readingMode": "decodable",
@@ -9847,12 +9957,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "Which clue helped Dad change his answer?",
-        "listenFor": "Seeing the fin showed that the red shape was a fish rather than a cap."
+        "listenFor": "Dad saw the fin. Then he knew the red shape was a fish."
       },
       "visual": {
         "page": 4,
-        "prompt": "What shape sticks out of Sam’s red piece? Show Dad.",
-        "lookFor": "The pointed fin belongs to the felt fish."
+        "prompt": "What part of the fish can Dad see?",
+        "lookFor": "He can see the red fin sticking out of the box."
       }
     },
     "levelRationale": "B, revised from planned C: one partial-view clue and one corrected guess form a complete six-page story. More pages would pad this small arc.",
@@ -11442,12 +11552,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "What helped Sam choose the right puzzle piece?",
-        "listenFor": "He looked at where the red path crossed the edge and matched its continuation."
+        "listenFor": "He chose the piece that kept the red path going."
       },
       "visual": {
         "page": 5,
         "prompt": "Show where the red path joins across the two pieces.",
-        "lookFor": "The red line meets at the shared edge instead of ending at a mismatched place."
+        "lookFor": "The red lines meet where the two pieces touch."
       }
     },
     "levelRationale": "B: short present-tense actions and a visible red-path matching strategy lead from pieces that do not fit to a completed map and one invitation to play again. Fit it in/fit in more bits keep natural grammar within the existing line/page profile; decoding scope is judged separately.",
@@ -11517,11 +11627,6 @@ const MANUSCRIPTS = deepFreeze([
         "word": "a",
         "cycle": 2,
         "reason": "Unstressed article uses schwa. Explicit HFW first introduced in Cycle 2."
-      },
-      {
-        "word": "have",
-        "cycle": 18,
-        "reason": "Whole-word ve aligns /v/ and the silent final e. Explicit HFW first introduced in Cycle 18."
       },
       {
         "word": "i",
@@ -11685,22 +11790,6 @@ const MANUSCRIPTS = deepFreeze([
         "firstCycle": 10,
         "type": "regular",
         "note": "Reviewed U.S. pronunciation using only these taught correspondences; any adjacent consonants additionally require the book’s named blending lessons. Final s is /s/ only when written in this record."
-      },
-      {
-        "word": "have",
-        "graphemes": [
-          "h",
-          "a",
-          "ve"
-        ],
-        "sounds": [
-          "h",
-          "æ",
-          "v"
-        ],
-        "firstCycle": 18,
-        "type": "exception",
-        "note": "Whole-word ve aligns /v/ and the silent final e. Explicit HFW first introduced in Cycle 18."
       },
       {
         "word": "i",
@@ -11941,7 +12030,7 @@ const MANUSCRIPTS = deepFreeze([
     "pages": [
       {
         "pageNumber": 1,
-        "text": "Dad says, \"Get the rag, Dot!\"",
+        "text": "Dad says, “Get the rag, Dot!”\nCan I tug Dad up?",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. Dad sits on the green mat and offers one end of the orange cloth to Dot. Dot holds the opposite end, ready to try. Sam watches nearby.",
         "imageAlt": "Dad holds a cloth for Dot to tug.",
         "state": {
@@ -11993,7 +12082,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 5,
-        "text": "I have the rag.\nDad says, \"I like to sit!\"",
+        "text": "I get the rag.\n“I like to sit!” says Dad.",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. Dad has released the cloth and sits comfortably back on the mat. Dot holds the cloth while Sam smiles beside her.",
         "imageAlt": "Dot holds the cloth while Dad sits back on the mat.",
         "state": {
@@ -12058,9 +12147,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “What changed when Sam joined Dot?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 4 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
-    "reviewedAt": "2026-12-13",
-    "reviewedTextFingerprint": "fnv1a64:e941f906f4802bc6",
-    "reviewedManuscriptSha256": "3501e860ae9ae5e4e736f14b1293109e4c7a2b0623c6a22a8e73867a8af1db94",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:2a5288dfd50a200a",
+    "reviewedManuscriptSha256": "43b49910dffb18492e0d3302dbc697578593b81e1bcd3bbc836de924370c5c61",
     "type": "fiction",
     "readingBandProfile": "standard",
     "readingMode": "decodable",
@@ -12702,12 +12791,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "How did Sam get the moth outside after the net failed?",
-        "listenFor": "He carried the jug the moth was resting on and then gave it space."
+        "listenFor": "He carried the jug outside with the moth on it."
       },
       "visual": {
         "page": 4,
         "prompt": "What is Sam holding, and where is the moth?",
-        "lookFor": "He holds the jug by its handle; the moth rests on the rim, separate from his hands."
+        "lookFor": "Sam holds the handle of the jug. The moth sits on the rim."
       }
     },
     "levelRationale": "C: a failed plan leads to a new interpretation of an animal’s position, a gentle transport sequence and a return that resolves both animal and prop locations.",
@@ -13263,7 +13352,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 5,
-        "text": "I set the lid on the rug.\nI spin the top.",
+        "text": "I set the lid on the rug.\nI spin the top on the lid.",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. The blue lid lies flat and stable on the rug. Dot releases the yellow top in a fresh spin on its smooth surface.",
         "imageAlt": "Dot spins the top on the lid.",
         "state": {
@@ -13276,7 +13365,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 6,
-        "text": "I spin the top fast. Dad and I clap.",
+        "text": "Look at it spin!\nDad and I clap.",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. The top spins upright on the lid with a clear motion arc. Dot and Dad clap while keeping hands away from it.",
         "imageAlt": "Dot and Dad clap beside the spinning top.",
         "state": {
@@ -13303,13 +13392,13 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why did Dot change the surface under the top?",
-        "listenFor": "The rug caught the top, while the flat lid let it spin."
+        "prompt": "Why does Dot try spinning the top on a lid?",
+        "listenFor": "The rug is uneven. The lid is flat, so the top can keep spinning."
       },
       "visual": {
         "page": 4,
-        "prompt": "What difference can you see between the two surfaces Dot is comparing?",
-        "lookFor": "The rug has raised tufts; the lid is smooth and flat."
+        "prompt": "How is the lid different from the rug?",
+        "lookFor": "The rug is bumpy. The lid is smooth and flat."
       }
     },
     "levelRationale": "B: two rug attempts establish a spinning problem; an explicit uneven/flat surface contrast leads to a lid and a visible repeatable spin. I spin the top fast states the outcome naturally with this manuscript’s already reviewed words; phonics prerequisites remain separate.",
@@ -13348,9 +13437,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “Why did Dot change the surface under the top?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 4 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:4f1f6f553d74ec09",
-    "reviewedManuscriptSha256": "961bab28fa3ddf02d155d13a32816fd489b3300642ea46050154edd830beef26",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:14ea25cad8be9793",
+    "reviewedManuscriptSha256": "7ba18abb65e81308389ada1e1fbacc78ba25674cc7bc14768eb24e2f5e633d86",
     "type": "fiction",
     "readingBandProfile": "standard",
     "readingMode": "decodable",
@@ -13923,12 +14012,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "What did Dot notice that helped Sam?",
-        "listenFor": "The mask’s chin was on top; Sam needed to turn the mask the right way up."
+        "listenFor": "Dot saw that the mask was upside down. Its chin was at the top."
       },
       "visual": {
         "page": 4,
         "prompt": "Show the mask’s chin. Where does your own chin go?",
-        "lookFor": "The pointed chin is above Sam’s forehead; it should be below his face."
+        "lookFor": "The mask’s chin is above Sam’s forehead. It should be down by his own chin."
       }
     },
     "levelRationale": "B, revised from planned C: a single visible orientation mistake, a specific clue and one corrective action make a complete short arc.",
@@ -14731,7 +14820,7 @@ const MANUSCRIPTS = deepFreeze([
     "pages": [
       {
         "pageNumber": 1,
-        "text": "Dad and I have a quiz.\n\"What am I?\"\nI flap a rag at Dad.",
+        "text": "Dad and I have a quiz.\nI see Dad with his cup.\n\"What am I?\" I flap a rag.",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. Dot flaps the cream rag in front of seated Dad. Dad’s blue cup rests by his chair; the red ball and brown felt patch are on the low craft table. Sam watches.",
         "imageAlt": "Dot flaps a cloth while Dad and Sam watch.",
         "state": {
@@ -14809,7 +14898,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 7,
-        "text": "I look at Sam.\nSam is on the mat with a cup\nand felt on his chin.",
+        "text": "I look at Sam. Is that the cup?\nI see felt on his chin.",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. A closer view shows Sam resting with the blue cup and brown felt beard patch against his chin. Dot studies these specific clues.",
         "imageAlt": "Sam leans back with a blue cup and a pretend beard. Dot leans closer while Dad watches.",
         "state": {
@@ -14836,13 +14925,13 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why did Dot think Sam was pretending to be Dad?",
-        "listenFor": "He used Dad’s resting pose, blue cup and a felt beard."
+        "prompt": "What does Sam do to look like Dad?",
+        "listenFor": "Sam holds Dad’s cup and has a piece of felt on his chin like Dad’s beard."
       },
       "visual": {
         "page": 7,
         "prompt": "Which two objects help you work out who Sam is pretending to be?",
-        "lookFor": "Dad’s blue cup and the brown felt patch used as a beard."
+        "lookFor": "Sam is holding Dad’s blue cup. The brown felt on his chin looks like Dad’s beard."
       }
     },
     "levelRationale": "C: three connected rounds require readers to compare misleading and useful clues, follow changing speakers and interpret a prepared imitation joke.",
@@ -14874,9 +14963,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “Why did Dot think Sam was pretending to be Dad?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 7 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
-    "reviewedAt": "2026-11-22",
-    "reviewedTextFingerprint": "fnv1a64:0d7d7146e37bbf15",
-    "reviewedManuscriptSha256": "44f2effaa27d3d59e7a995db023619c59c5383ca9952c0831aeab23509c9bd80",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:47c164d6c6a44a86",
+    "reviewedManuscriptSha256": "cb6c0610a7f4319ff2545a556e01369d294f2a6b2486409096aca4893a762419",
     "type": "fiction",
     "readingBandProfile": "standard",
     "readingMode": "decodable",
@@ -14950,6 +15039,11 @@ const MANUSCRIPTS = deepFreeze([
         "word": "to",
         "cycle": 6,
         "reason": "Final o represents /u/ in the careful reading model. Explicit HFW first introduced in Cycle 6."
+      },
+      {
+        "word": "for",
+        "cycle": 12,
+        "reason": "Whole word taught in Cycle12; r-controlled or /ɔɹ/ is not part of the regular code contract. Connected speech may reduce to /fɚ/."
       }
     ],
     "wordRecords": [
@@ -15326,6 +15420,68 @@ const MANUSCRIPTS = deepFreeze([
         "firstCycle": 12,
         "type": "regular",
         "note": "Reviewed U.S. pronunciation using only these taught correspondences; any adjacent consonants additionally require the book’s named blending lessons. Final s is /s/ only when written in this record."
+      },
+      {
+        "word": "for",
+        "graphemes": [
+          "f",
+          "or"
+        ],
+        "sounds": [
+          "f",
+          "ɔɹ"
+        ],
+        "firstCycle": 12,
+        "type": "exception",
+        "note": "Whole word taught in Cycle12; r-controlled or /ɔɹ/ is not part of the regular code contract. Connected speech may reduce to /fɚ/."
+      },
+      {
+        "word": "fun",
+        "graphemes": [
+          "f",
+          "u",
+          "n"
+        ],
+        "sounds": [
+          "f",
+          "ʌ",
+          "n"
+        ],
+        "firstCycle": 9,
+        "type": "regular",
+        "note": "Reviewed U.S. pronunciation using only these taught correspondences; any adjacent consonants additionally require the book’s named blending lessons. Final s is /s/ only when written in this record."
+      },
+      {
+        "word": "stop",
+        "graphemes": [
+          "s",
+          "t",
+          "o",
+          "p"
+        ],
+        "sounds": [
+          "s",
+          "t",
+          "ɑ",
+          "p"
+        ],
+        "firstCycle": 11,
+        "type": "regular",
+        "note": "Reviewed U.S. pronunciation using only these taught correspondences; any adjacent consonants additionally require the book’s named blending lessons. Final s is /s/ only when written in this record."
+      },
+      {
+        "word": "at",
+        "graphemes": [
+          "a",
+          "t"
+        ],
+        "sounds": [
+          "æ",
+          "t"
+        ],
+        "firstCycle": 2,
+        "type": "regular",
+        "note": "Fully regular within the declared VC/CVC scope; U.S. short-vowel pronunciation."
       }
     ],
     "storyBibleReview": {
@@ -15368,7 +15524,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 2,
-        "text": "Dot and I go to the gap.",
+        "text": "Dot and I honk for fun.\nDot and I go to the gap.",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. The two ride-ons approach opposite sides of the same gateway slowly. The hut and inside parking space are visible on Sam’s left.",
         "imageAlt": "The children approach the gate from opposite sides.",
         "state": {
@@ -15407,7 +15563,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 5,
-        "text": "\"Go on, Dot.\" I go to the hut.",
+        "text": "I stop at the hut.\n“Go on, Dot!”",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. Sam moves the van aside toward the hut parking space and gestures for Dot to go. Dot waits at the gateway.",
         "imageAlt": "Sam moves his van beside the hut and waves Dot through.",
         "state": {
@@ -15446,7 +15602,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 8,
-        "text": "Dot and I go.\nDot and I honk.",
+        "text": "Dot and I go.\nDot and I honk for fun!",
         "imageBrief": "Clean, clear, bright cartoon picture-book illustration with strong clear outlines and flat colors. Use the current clean Small Steps cast master. No painted, embossed, patchy, gouache, canvas or paper texture; no lettering inside the image. The children are on opposite sides after passing: Dot inside near the hut, Sam just outside. They smile, press their toy horns and wave to one another.",
         "imageAlt": "Sam and Dot press the horns on their toy vehicles on opposite sides of the open gate.",
         "state": {
@@ -15460,13 +15616,13 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "What helped both vehicles get through?",
-        "listenFor": "Sam moved aside, so they could go through one at a time. Honking did not make the gap bigger."
+        "prompt": "How did Sam and Dot both get through the gap?",
+        "listenFor": "Sam stopped by the hut. Dot drove through first. Then Sam went through."
       },
       "visual": {
         "page": 5,
         "prompt": "Where did Sam move his van? What space is clear now?",
-        "lookFor": "Beside the hut; the gateway is clear for Dot’s bus."
+        "lookFor": "Sam moved his van beside the hut. Dot can drive her bus through the gate."
       }
     },
     "levelRationale": "B: one narrow-gap problem, unhelpful honking and an explicit turn-taking solution unfold in short present-tense clauses. The final Dot and I honk uses ordinary complete wording; the gap and movement demands remain the same.",
@@ -15505,9 +15661,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Give the child time to read. If they get stuck, point to each spelling and blend the sounds together. Reread the line. Now look at the picture and ask, “What helped both vehicles get through?” Record what the child read independently and where they needed help.",
       "fluency": "Reread the page 5 passage with attention to its punctuation and the actual scene. Invite a smoother second reading that preserves every printed word, then check the explanation against the picture."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:0b84368fc78260e9",
-    "reviewedManuscriptSha256": "7511bb5511746d6095897ea0cbd0a42a7f4dea2c38950f6a441d316259dacc44",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:14223b7c6d85bf17",
+    "reviewedManuscriptSha256": "55000e1cfedb15e30bf93bb35ab7fa6c19f3656fd96d776cfcc14a993123e873",
     "type": "fiction",
     "readingBandProfile": "standard",
     "readingMode": "decodable",
@@ -16380,12 +16536,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "Why did Sam grin when he looked again at the bug?",
-        "listenFor": "He recognized the felt bug he had made and realized Dad had returned the same joke."
+        "listenFor": "He saw his own felt bug. Dad had played the same trick on him."
       },
       "visual": {
         "page": 6,
-        "prompt": "What shows that this is Sam’s craft bug?",
-        "lookFor": "It is the same flat red felt shape with the same legs and antennae, not a living bug."
+        "prompt": "What do you recognize on the bug Sam made?",
+        "lookFor": "It has the same red body, little legs and two feelers as the bug Sam cut out."
       }
     },
     "levelRationale": "C: the reader follows a failed plan, a reversed surprise and a reinterpretation of the same prop; the ending turns the shared joke into a new use.",
@@ -17080,12 +17236,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "What did Sam do after Dot stopped fetching things?",
-        "listenFor": "He got a bun for Dot as well as himself, and they shared the tasks and snack."
+        "listenFor": "He got a bun for Dot and one for himself. They shared the work and the snack."
       },
       "visual": {
         "page": 5,
         "prompt": "What is different about Sam’s hands and feet now?",
-        "lookFor": "He is standing and carrying both buns instead of sitting and pointing for Dot to work."
+        "lookFor": "Sam is standing up. He carries a bun in each hand."
       }
     },
     "levelRationale": "C: the child must track a social boundary and an action-based repair across dialogue and past-tense narration, then interpret the playful transfer of the hat.",
@@ -17682,7 +17838,7 @@ const MANUSCRIPTS = deepFreeze([
       "visual": {
         "page": 5,
         "prompt": "Which cup is still covered, and what is Pup doing there?",
-        "lookFor": "The red cup is covered; Pup’s nose is close to its lid as he sniffs."
+        "lookFor": "Pup has his nose close to the lid of the red cup."
       }
     },
     "levelRationale": "B: a concrete two-choice search changes from the first selection to smell, with one consistent concealed object and a clear reward.",

@@ -3,13 +3,13 @@
 export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   "gr-a-26": Object.freeze({
     oral: Object.freeze({
-      prompt: "How would caring for the fish differ from caring for the rabbit?",
-      listenFor: "Clean water and suitable food for the fish; hay and hopping space for the rabbit."
+      prompt: "What does a pet fish need? What does a rabbit need?",
+      listenFor: "A fish needs clean water and fish food. A rabbit needs hay and room to hop."
     }),
     visual: Object.freeze({
       page: 4,
-      prompt: "What does this picture show about the space a pet bird needs?",
-      lookFor: "The bird, its perch, and the open room around it for flying."
+      prompt: "What can the bird do in this big space?",
+      lookFor: "The bird has room to spread its wings and fly."
     })
   }),
   "gr-a-27": Object.freeze({
@@ -19,19 +19,19 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
     }),
     visual: Object.freeze({
       page: 6,
-      prompt: "Which plants and animals can you see in the sunlight?",
+      prompt: "Name a plant and an animal in the sunlight.",
       lookFor: "The child and rabbit are beside flowers and strawberry plants. A bird and a butterfly are nearby."
     })
   }),
   "gr-a-28": Object.freeze({
     oral: Object.freeze({
       prompt: "Which colors from the book might you find outdoors on a clear day?",
-      listenFor: "Examples such as blue sky, yellow Sun, green grass, or white clouds."
+      listenFor: "I might see a blue sky, a yellow Sun, green grass and white clouds."
     }),
     visual: Object.freeze({
       page: 6,
       prompt: "Point to something red, blue, green, yellow, and white.",
-      lookFor: "Red apple, blue sky, green leaves or grass, yellow Sun or flowers, and white cloud or flowers."
+      lookFor: "The apple is red. The sky is blue, the leaves are green, the Sun is yellow and the cloud is white."
     })
   }),
   "gr-a-29": Object.freeze({
@@ -42,40 +42,40 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
     visual: Object.freeze({
       page: 5,
       prompt: "How are the child’s hands helping build the tower?",
-      lookFor: "One hand places the red block; the other steadies the tower."
+      lookFor: "One hand adds the red block. The other holds the tower steady."
     })
   }),
   "gr-b-31": Object.freeze({
     oral: Object.freeze({
-      prompt: "How does the world change from fall through winter and back to spring?",
-      listenFor: "Leaves change and fall, cold brings frost or snow, then buds and rain return."
+      prompt: "How does this tree change from fall to winter to spring?",
+      listenFor: "Its leaves change color and fall. In winter the branches are bare. In spring new buds open."
     }),
     visual: Object.freeze({
       page: 5,
       prompt: "What changes on the tree as you follow it through the four seasons?",
-      lookFor: "Buds or blossoms, full green leaves, colored leaves, and bare winter branches."
+      lookFor: "Buds open in spring. The leaves grow green in summer and change color in fall. The branches are bare in winter."
     })
   }),
   "gr-b-32": Object.freeze({
     oral: Object.freeze({
       prompt: "How are these fruits different, and how do they begin?",
-      listenFor: "They differ in feel and appearance; each fruit develops from a flower."
+      listenFor: "The fruits look and feel different. Each one grows from a flower."
     }),
     visual: Object.freeze({
       page: 6,
       prompt: "How can you see fruit growing from a flower on this branch?",
-      lookFor: "The branch shows flowers beside developing fruit."
+      lookFor: "Tiny fruits grow beside the flowers."
     })
   }),
   "gr-b-33": Object.freeze({
     oral: Object.freeze({
       prompt: "Why would a builder choose a ruler before cutting a piece of wood?",
-      listenFor: "The ruler checks the needed length before a saw makes the cut."
+      listenFor: "The builder uses the ruler to check how long the wood is before cutting it."
     }),
     visual: Object.freeze({
       page: 3,
       prompt: "Where does the wrench grip the nut?",
-      lookFor: "The two jaws at the open end of the wrench grip the flat sides of the nut on the bolt."
+      lookFor: "The open end of the wrench fits around the flat sides of the nut."
     })
   }),
   "gr-b-34": Object.freeze({
@@ -91,13 +91,13 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   }),
   "gr-b-35": Object.freeze({
     oral: Object.freeze({
-      prompt: "How do a doctor and a firefighter help people in different situations?",
-      listenFor: "A doctor cares for someone who is sick; a firefighter responds to a blaze."
+      prompt: "How does a doctor help people? What does a firefighter do?",
+      listenFor: "A doctor helps people who are sick. A firefighter puts out fires."
     }),
     visual: Object.freeze({
       page: 3,
-      prompt: "What equipment shows how the firefighter can tackle the fire?",
-      lookFor: "The firefighter's hose and the nearby fire truck."
+      prompt: "How is the firefighter putting out the fire?",
+      lookFor: "The firefighter is spraying water on the flames with a hose."
     })
   }),
   "gr-c-37": Object.freeze({
@@ -124,8 +124,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   }),
   "gr-c-39": Object.freeze({
     oral: Object.freeze({
-      prompt: "How can a flat shape appear on a solid object?",
-      listenFor: "A solid object's face or outline can look like a circle, square, or other flat shape."
+      prompt: "Which shape can you trace around the book cover?",
+      listenFor: "You can trace a rectangle."
     }),
     visual: Object.freeze({
       page: 3,
@@ -141,13 +141,13 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
     visual: Object.freeze({
       page: 2,
       prompt: "Where do land and sea meet?",
-      lookFor: "The curved coastline separates green land and blue water."
+      lookFor: "The green land meets the blue water along the sandy beach."
     })
   }),
   "gr-d-43": Object.freeze({
     oral: Object.freeze({
-      prompt: "Which healthy habits care for your body while you are awake and asleep?",
-      listenFor: "Food, water, washing, brushing, active play, and enough sleep all contribute."
+      prompt: "What does the child do each day to stay healthy?",
+      listenFor: "The child washes, eats different foods, drinks water, brushes teeth, plays and sleeps."
     }),
     visual: Object.freeze({
       page: 4,
@@ -158,51 +158,51 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   "gr-d-44": Object.freeze({
     oral: Object.freeze({
       prompt: "How is a nest different from a whole habitat?",
-      listenFor: "A nest shelters eggs and chicks; a habitat includes food, water and shelter."
+      listenFor: "A nest keeps eggs and chicks safe. The bird’s habitat is the whole area where it finds food, water and shelter."
     }),
     visual: Object.freeze({
       page: 6,
       prompt: "What different shelter places can you find in this woodland?",
-      lookFor: "A bird nest, tree hollow and ground-level sheltered spaces form parts of the wider habitat."
+      lookFor: "There is a nest, a hole in a tree and places to hide near the ground."
     })
   }),
   "gr-d-45": Object.freeze({
     oral: Object.freeze({
-      prompt: "Which is closer to Earth: our Moon or the other stars?",
-      listenFor: "Our Moon is nearby compared with other stars."
+      prompt: "Which is closer to Earth, the Moon or the stars?",
+      listenFor: "The Moon is closer. The stars are much farther away."
     }),
     visual: Object.freeze({
       page: 5,
       prompt: "Where is this spacecraft compared with Earth?",
-      lookFor: "The spacecraft and person inside it are shown above nearby Earth."
+      lookFor: "It is flying above Earth."
     })
   }),
   "gr-e-46": Object.freeze({
     oral: Object.freeze({
-      prompt: "Why might a lizard seek a sunny rock before moving or hunting?",
-      listenFor: "A reptile uses warmth from the Sun to help its body become active."
+      prompt: "Why might a lizard sit on a sunny rock before it moves?",
+      listenFor: "The Sun warms the lizard’s body. That warmth helps it move."
     }),
     visual: Object.freeze({
       page: 5,
       prompt: "How does this lizard use the sunlit rock?",
-      lookFor: "Its body lies still and exposed on the warm, bright stone."
+      lookFor: "The lizard lies in the sunshine on a rock."
     })
   }),
   "gr-e-47": Object.freeze({
     oral: Object.freeze({
-      prompt: "How does growing change more than just size?",
-      listenFor: "Tadpoles grow legs and become frogs; caterpillars become butterflies."
+      prompt: "How can an animal’s shape change as it grows?",
+      listenFor: "A tadpole grows legs and becomes a frog. A caterpillar changes into a butterfly."
     }),
     visual: Object.freeze({
       page: 6,
       prompt: "How do these living things change as they grow bigger?",
-      lookFor: "The plant gets taller and gains leaves; the tadpole develops legs and a frog body."
+      lookFor: "The plant grows taller and has more leaves. The tadpole grows legs and turns into a frog."
     })
   }),
   "gr-e-48": Object.freeze({
     oral: Object.freeze({
       prompt: "What makes two magnets pull together or push apart?",
-      listenFor: "Opposite poles attract, but matching poles repel one another."
+      listenFor: "A north pole and a south pole pull together. Two north poles push apart."
     }),
     visual: Object.freeze({
       page: 2,
@@ -212,52 +212,52 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   }),
   "gr-e-49": Object.freeze({
     oral: Object.freeze({
-      prompt: "How would your clothing choice change between a rainy walk and bedtime?",
-      listenFor: "Rain boots keep feet dry outdoors; pajamas suit sleeping indoors."
+      prompt: "What would you wear to walk in the rain? What would you wear to bed?",
+      listenFor: "I would wear rain boots for the walk. I would wear pajamas to bed."
     }),
     visual: Object.freeze({
       page: 3,
-      prompt: "What shows that these boots are useful in wet weather?",
+      prompt: "What is keeping these feet dry?",
       lookFor: "The child wears tall rain boots while splashing through a puddle."
     })
   }),
   "gr-e-50": Object.freeze({
     oral: Object.freeze({
       prompt: "What could your hand tell you if you stroked the dog?",
-      listenFor: "The dog’s fur might feel soft or warm. Invite a comparison with the smooth stone."
+      listenFor: "I might feel how soft and warm the fur is."
     }),
     visual: Object.freeze({
       page: 5,
-      prompt: "Which contact in the picture could give the child a touch clue?",
-      lookFor: "The child's hand rests directly on the pet's soft fur."
+      prompt: "What is the child touching with each hand?",
+      lookFor: "One hand strokes the dog’s fur. The other rests on a smooth stone."
     })
   }),
   "first-facts-level-a-01-colors": Object.freeze({
     oral: Object.freeze({
       prompt: "What else in the book could go with the blue cup?",
-      listenFor: "The bag is blue too. Invite another pair, such as the red ball and hat."
+      listenFor: "The blue bag could go with the blue cup."
     }),
     visual: Object.freeze({
       page: 5,
-      prompt: "How do the cat and bat show the same color in different shapes?",
-      lookFor: "One black shape has fur and paws; the other has outstretched wings."
+      prompt: "What color are the cat and the bat? Which one has wings?",
+      lookFor: "Both are black. The cat has paws and the bat has wings."
     })
   }),
   "first-facts-level-a-02-farm-animals": Object.freeze({
     oral: Object.freeze({
       prompt: "How would the farm sound if all these animals called at once?",
-      listenFor: "A mixture of oinks, clucks, moos, woofs, quacks, and meows."
+      listenFor: "I would hear a pig oink, a hen cluck, a cow moo, a dog woof, a duck quack and a cat meow."
     }),
     visual: Object.freeze({
       page: 5,
-      prompt: "What shape are the duck’s bill and feet?",
-      lookFor: "The duck's broad bill, feathered body, and webbed feet."
+      prompt: "What do you notice about the duck’s bill and feet?",
+      lookFor: "The duck has a wide orange bill and two flat orange feet."
     })
   }),
   "first-facts-level-a-03-big-and-little": Object.freeze({
     oral: Object.freeze({
       prompt: "Is the dog big next to the bug? Would it look big next to an elephant?",
-      listenFor: "Size words depend on which two things are being compared."
+      listenFor: "The dog looks big next to the bug. It would look small next to an elephant."
     }),
     visual: Object.freeze({
       page: 4,
@@ -268,7 +268,7 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   "first-facts-level-a-04-water": Object.freeze({
     oral: Object.freeze({
       prompt: "How do people and animals use water in the book?",
-      listenFor: "People drink, wash, and play; fish, ducks, and frogs live or move in it."
+      listenFor: "People drink water, wash and play in it. The fish, ducks and frogs swim in it."
     }),
     visual: Object.freeze({
       page: 6,
@@ -279,12 +279,12 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   "first-facts-level-a-05-the-sky": Object.freeze({
     oral: Object.freeze({
       prompt: "What might you see in the sky by day, and what appears at night?",
-      listenFor: "The Sun, birds, clouds, or a jet by day; the Moon and stars at night."
+      listenFor: "By day you might see the Sun, birds, clouds or a jet. At night you might see the Moon and stars."
     }),
     visual: Object.freeze({
       page: 5,
       prompt: "What tells you this cloud is floating high above the ground?",
-      lookFor: "The cloud hangs alone in open sky with land far beneath it."
+      lookFor: "There is lots of blue sky between the cloud and the hills."
     })
   }),
   "first-facts-level-a-06-animals-can": Object.freeze({
@@ -294,19 +294,19 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
     }),
     visual: Object.freeze({
       page: 4,
-      prompt: "How are the bird's wings arranged for flying?",
-      lookFor: "Both wings spread outward while the bird is above the ground."
+      prompt: "How does the bird hold its wings as it flies?",
+      lookFor: "The bird spreads both wings out wide."
     })
   }),
   "first-facts-level-a-07-bugs": Object.freeze({
     oral: Object.freeze({
       prompt: "What can small creatures do above and below the ground?",
-      listenFor: "Some fly, crawl, or hide above ground; ants and worms dig through soil."
+      listenFor: "Some bugs fly, crawl or hide above the ground. Ants and worms dig in the soil."
     }),
     visual: Object.freeze({
       page: 4,
-      prompt: "Which marks in the soil reveal the worm's underground path?",
-      lookFor: "A narrow tunnel curves through the earth around the worm."
+      prompt: "Where does the worm dig?",
+      lookFor: "The worm digs a tunnel under the grass."
     })
   }),
   "first-facts-level-a-08-my-pet": Object.freeze({
@@ -316,7 +316,7 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
     }),
     visual: Object.freeze({
       page: 7,
-      prompt: "What shows that the dog is ready for a game?",
+      prompt: "Why do you think this dog wants to play?",
       lookFor: "The child holds the ball. The dog bends its front legs and looks ready to chase it."
     })
   }),
@@ -327,30 +327,30 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
     }),
     visual: Object.freeze({
       page: 3,
-      prompt: "Which visible part of the fire warns you that it is very hot?",
-      lookFor: "Bright flames rise from the burning material."
+      prompt: "Look inside the fireplace. What rises above the logs?",
+      lookFor: "Bright flames rise above the logs."
     })
   }),
   "first-facts-level-a-10-shapes": Object.freeze({
     oral: Object.freeze({
-      prompt: "Which objects have round or square outlines?",
-      listenFor: "The ball and wheel look round; the box lid is square."
+      prompt: "Which things look round? What is square on the box?",
+      listenFor: "The ball and the wheel look round. The lid of the box is square."
     }),
     visual: Object.freeze({
       page: 2,
-      prompt: "Which part of the box looks square?",
-      lookFor: "The upright lid has a square outline."
+      prompt: "Point to the square part of this box.",
+      lookFor: "The lid standing beside the box is square."
     })
   }),
   "first-facts-level-a-11-at-the-farm": Object.freeze({
     oral: Object.freeze({
       prompt: "Whose call was “Moo!”? What can that animal eat?",
-      listenFor: "The cow says moo and eats hay. A child can answer with a sound, a word or a point."
+      listenFor: "The cow says “Moo!” It can eat hay."
     }),
     visual: Object.freeze({
       page: 5,
       prompt: "Which part is hay and which part is growing grass?",
-      lookFor: "Dry bundled hay lies beside green grass rooted in the field."
+      lookFor: "The dry hay is in a bundle. The green grass is growing in the field."
     })
   }),
   "first-facts-level-a-12-in-the-sea": Object.freeze({
@@ -366,8 +366,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   }),
   "first-facts-level-a-13-fruit": Object.freeze({
     oral: Object.freeze({
-      prompt: "How could you sort these fruits by size, shape, or color?",
-      listenFor: "The reader uses details such as round, small, red, purple, or orange."
+      prompt: "Which fruits could you put together because they are round?",
+      listenFor: "I could put the apple, the orange and the grape together. They are all round."
     }),
     visual: Object.freeze({
       page: 5,
@@ -383,24 +383,24 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
     visual: Object.freeze({
       page: 2,
       prompt: "Where do the roots go after they leave the bottom of the trunk?",
-      lookFor: "They spread downward and sideways beneath the soil line."
+      lookFor: "The roots spread down and out through the soil."
     })
   }),
   "first-facts-level-a-15-baby-animals": Object.freeze({
     oral: Object.freeze({
       prompt: "What looks the same on a baby animal and its parent?",
-      listenFor: "Features such as fur, wool, feathers, paws, or hooves still show its animal kind."
+      listenFor: "A kitten and a cat both have fur and paws."
     }),
     visual: Object.freeze({
       page: 3,
       prompt: "What does the sleeping kitten do with its paws?",
-      lookFor: "The orange kitten is curled up with its eyes closed and its head resting on its white paws."
+      lookFor: "The kitten rests its head on its white paws."
     })
   }),
   "first-facts-level-a-16-fast-and-slow": Object.freeze({
     oral: Object.freeze({
       prompt: "Which things move fast? Which animals move slowly?",
-      listenFor: "The vehicles belong to the fast group, while the three animals move slowly."
+      listenFor: "The car, bus and jet can move fast. The snail, worm and turtle move slowly."
     }),
     visual: Object.freeze({
       page: 3,
@@ -410,35 +410,35 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   }),
   "first-facts-level-a-17-a-seed-grows": Object.freeze({
     oral: Object.freeze({
-      prompt: "What happens between the seed resting in soil and the flower opening?",
-      listenFor: "Rain wets it, a root descends, a shoot rises, then leaves and a bud form."
+      prompt: "What grows before the flower opens?",
+      listenFor: "A root grows down and a shoot grows up. Then leaves and a bud grow."
     }),
     visual: Object.freeze({
       page: 4,
       prompt: "Which way is the new shoot growing?",
-      lookFor: "A green tip pokes up above the soil in the pot. A child can point up to show which way it grows."
+      lookFor: "The green shoot is growing up out of the soil."
     })
   }),
   "first-facts-level-a-18-my-body": Object.freeze({
     oral: Object.freeze({
       prompt: "Which body parts help you notice things, and which help you move?",
-      listenFor: "Eyes, ears, and nose notice; hands clap and feet run."
+      listenFor: "My eyes see, my ears hear and my nose smells. I can clap my hands and run with my feet."
     }),
     visual: Object.freeze({
       page: 5,
       prompt: "What position are the child's hands in as they clap?",
-      lookFor: "Two palms face each other and meet in front of the body."
+      lookFor: "The child’s palms touch in front."
     })
   }),
   "first-facts-level-a-19-day-and-night": Object.freeze({
     oral: Object.freeze({
       prompt: "What changes in the sky when day ends and night begins?",
-      listenFor: "The Sun sets, darkness arrives, and the Moon and stars become visible."
+      listenFor: "The Sun sets. The sky gets dark, and we can see the Moon and stars."
     }),
     visual: Object.freeze({
       page: 4,
-      prompt: "Where is the Sun moving as the daytime scene ends?",
-      lookFor: "The Sun drops toward the horizon beneath a changing evening sky."
+      prompt: "Where is the Sun as the day ends?",
+      lookFor: "The Sun is low in the sky, just above the hills."
     })
   }),
   "first-facts-level-a-20-space": Object.freeze({
@@ -448,30 +448,30 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
     }),
     visual: Object.freeze({
       page: 5,
-      prompt: "What can you see around Saturn?",
+      prompt: "What surrounds Saturn?",
       lookFor: "Wide, bright rings form bands around the planet."
     })
   }),
   "first-facts-a-01-look-at-the-colors": Object.freeze({
     oral: Object.freeze({
-      prompt: "What did you notice when one color appeared on two very different things?",
-      listenFor: "Color can match even when the objects, plants, or animals have different forms."
+      prompt: "What can be the same about two things that look very different?",
+      listenFor: "They can be the same color. A fox and a pumpkin can both be orange."
     }),
     visual: Object.freeze({
       page: 5,
       prompt: "Where does orange appear on the fox and on the pumpkin?",
-      lookFor: "Orange covers the fox's fur and the pumpkin's rounded skin."
+      lookFor: "The fox’s fur is orange. The outside of the pumpkin is orange too."
     })
   }),
   "first-facts-a-02-the-four-seasons": Object.freeze({
     oral: Object.freeze({
       prompt: "How do a squirrel and people get ready for colder weather?",
-      listenFor: "The squirrel stores nuts; people put on warm coats and hats."
+      listenFor: "The squirrel hides nuts for winter. People put on warm coats and hats."
     }),
     visual: Object.freeze({
       page: 6,
       prompt: "What is the squirrel doing among the fallen leaves?",
-      lookFor: "It is near the ground with nuts, storing food."
+      lookFor: "The squirrel is hiding nuts for winter."
     })
   }),
   "first-facts-a-03-little-seeds-grow": Object.freeze({
@@ -492,19 +492,19 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
     }),
     visual: Object.freeze({
       page: 3,
-      prompt: "How do the twigs and grass reveal a wind we cannot see?",
-      lookFor: "Stems, blades, and small branches all bend in the same direction."
+      prompt: "What is moving in the wind?",
+      lookFor: "The grass and twigs all bend the same way."
     })
   }),
   "first-facts-a-05-flowers-and-trees": Object.freeze({
     oral: Object.freeze({
-      prompt: "What happens to these trees in winter?",
-      listenFor: "Some trees lose their leaves, while pines stay green through the cold."
+      prompt: "What happens to the leaves on these trees in the fall?",
+      listenFor: "Some trees drop their leaves. Pine trees stay green."
     }),
     visual: Object.freeze({
       page: 4,
-      prompt: "Point to the petals. Point to the stem and its thorns.",
-      lookFor: "Colored petals cluster at the top while pointed thorns line the green stem."
+      prompt: "What colors can you find on the roses? Follow a stem up to the petals.",
+      lookFor: "The stems are green. The petals are pink, yellow, red, white and orange."
     })
   }),
   "first-facts-a-06-baby-animals": Object.freeze({
@@ -514,19 +514,19 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
     }),
     visual: Object.freeze({
       page: 6,
-      prompt: "What about the young horse's body helps you recognize a foal?",
-      lookFor: "Long slender legs, small hooves, a mane, and a horse-shaped head."
+      prompt: "Which horse is the foal? What helped you decide?",
+      lookFor: "The foal is the smaller horse. It has long, thin legs and little hooves."
     })
   }),
   "first-facts-a-07-animals-on-the-farm": Object.freeze({
     oral: Object.freeze({
-      prompt: "How do the farm animals meet different needs or do different work?",
-      listenFor: "Examples include grazing, cooling in mud, laying eggs, pulling loads, and paddling."
+      prompt: "What does the cow eat? How does the pig stay cool? What can the horse do?",
+      listenFor: "The cow eats grass. The pig rolls in mud to cool down. The horse can pull a heavy load."
     }),
     visual: Object.freeze({
       page: 3,
       prompt: "What shows how the mud could cool this pig?",
-      lookFor: "Wet mud coats or surrounds the pig's body instead of only its feet."
+      lookFor: "Wet mud covers much of the pig’s body."
     })
   }),
   "first-facts-a-08-animals-in-the-ocean": Object.freeze({
@@ -537,29 +537,29 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
     visual: Object.freeze({
       page: 3,
       prompt: "What shows how whales come up for air?",
-      lookFor: "The blue whale is at the water surface with a visible blow above it."
+      lookFor: "The whale has come up to the surface. A puff rises above it."
     })
   }),
   "first-facts-a-09-animals-at-night": Object.freeze({
     oral: Object.freeze({
-      prompt: "How do night animals find prey when darkness makes seeing harder?",
-      listenFor: "Owls use dim-light vision, bats use echoes, and foxes listen and smell."
+      prompt: "How do owls, bats and foxes find food at night?",
+      listenFor: "Owls can see movement in dim light. Bats listen for echoes. Foxes listen and sniff."
     }),
     visual: Object.freeze({
       page: 2,
-      prompt: "Which features help the owl watch for movement in the dim scene?",
-      lookFor: "Large forward-facing eyes stand out against the dark surroundings."
+      prompt: "What helps the owl see when there is little light?",
+      lookFor: "The owl has two big eyes that face forward."
     })
   }),
   "first-facts-a-10-bugs-all-around-us": Object.freeze({
     oral: Object.freeze({
       prompt: "Where can small creatures find food and shelter around these flowers?",
-      listenFor: "Among flowers and leaves, in underground nests, in soil and around stones."
+      listenFor: "They can find food or shelter among the flowers and leaves, under the ground and near stones."
     }),
     visual: Object.freeze({
       page: 5,
       prompt: "What is inside the ant nest?",
-      lookFor: "Ants and their young occupy chambers below ground."
+      lookFor: "Ants and their young live in little rooms under the ground."
     })
   }),
   "first-facts-a-11-pets-we-love": Object.freeze({
@@ -569,14 +569,14 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
     }),
     visual: Object.freeze({
       page: 6,
-      prompt: "Where in this enclosure could the hamster dig and explore?",
-      lookFor: "Deep loose bedding or soil gives the hamster room to burrow and explore."
+      prompt: "Where can the hamster dig?",
+      lookFor: "The hamster can dig down into the soft bedding."
     })
   }),
   "first-facts-a-12-shapes-everywhere": Object.freeze({
     oral: Object.freeze({
       prompt: "How can looking at an object from one side help us find a flat shape?",
-      listenFor: "A wheel looks circular from the side; window and door outlines show flat shapes."
+      listenFor: "When I look at a wheel from the side, I see a circle."
     }),
     visual: Object.freeze({
       page: 1,
@@ -587,23 +587,23 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   "first-facts-a-13-big-and-small": Object.freeze({
     oral: Object.freeze({
       prompt: "What could you put beside the mouse to make it look big?",
-      listenFor: "A tiny insect or a seed would make the mouse look big. Accept other examples smaller than a mouse."
+      listenFor: "A seed or a tiny bug would make the mouse look big."
     }),
     visual: Object.freeze({
       page: 1,
-      prompt: "Which parts of the elephant make the nearby mouse appear tiny?",
+      prompt: "What looks very big on the elephant beside the little mouse?",
       lookFor: "The elephant's tall legs and broad body tower over the mouse."
     })
   }),
   "first-facts-a-14-hot-and-cold": Object.freeze({
     oral: Object.freeze({
-      prompt: "How can you stay safe near things that are hot or cold?",
-      listenFor: "Stay back from fire, let hot food cool, and ask an adult before touching extremes."
+      prompt: "What should you do near a fire or a bowl of hot soup?",
+      listenFor: "Stay back from the fire. Wait for the soup to cool. Ask an adult for help."
     }),
     visual: Object.freeze({
       page: 4,
-      prompt: "What suggests that this food should cool before anyone tastes it?",
-      lookFor: "The adult puts the hot dish on the table using thick oven mitts. The child waits with her hands away from the dish."
+      prompt: "Why might this bowl be hot?",
+      lookFor: "The adult wears thick oven mitts to carry the bowl. The child keeps her hands away."
     })
   }),
   "first-facts-a-15-things-that-float-and-sink": Object.freeze({
@@ -613,14 +613,14 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
     }),
     visual: Object.freeze({
       page: 4,
-      prompt: "What can you see above the water as the boat floats?",
-      lookFor: "The rim of the boat and the two round pieces it carries are above the water. The bottom of the boat dips below the surface."
+      prompt: "Show me what stays above the water as the boat floats.",
+      lookFor: "The rim and the two round pieces stay above the water. The boat dips below the surface at its base."
     })
   }),
   "first-facts-a-16-push-and-pull": Object.freeze({
     oral: Object.freeze({
-      prompt: "How can a push or pull change an object's movement?",
-      listenFor: "A force can start motion, stop it, change direction, or bring something closer."
+      prompt: "How did the girl move the ball and the wagon?",
+      listenFor: "She pushed the ball away and pulled the wagon."
     }),
     visual: Object.freeze({
       page: 5,
@@ -635,19 +635,19 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
     }),
     visual: Object.freeze({
       page: 5,
-      prompt: "Which changes in the evening scene show sunlight fading?",
-      lookFor: "The Sun nears the horizon, shadows lengthen, and the sky becomes less bright."
+      prompt: "Why do you think evening is near?",
+      lookFor: "The Sun is low in the sky. The sky is turning orange, and the shadows are long."
     })
   }),
   "first-facts-a-18-the-moon": Object.freeze({
     oral: Object.freeze({
       prompt: "Why can gray Moon rocks look bright to us?",
-      listenFor: "Sunlight reflects from the surface toward Earth."
+      listenFor: "Sunlight bounces off the Moon’s rocks and reaches our eyes."
     }),
     visual: Object.freeze({
       page: 6,
       prompt: "What does the sunlit ground look like around the astronaut?",
-      lookFor: "The exposed ground is gray and rocky with lit areas and shadows."
+      lookFor: "The ground is gray and rocky. I can see bright patches and dark shadows."
     })
   }),
   "first-facts-a-19-day-and-night": Object.freeze({
@@ -664,29 +664,29 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   "first-facts-a-20-my-five-senses": Object.freeze({
     oral: Object.freeze({
       prompt: "How might your senses work together when you step outside today?",
-      listenFor: "A combined example using sight, sound, smell, taste, touch, or temperature."
+      listenFor: "I might see the leaves and hear the wind blowing through them."
     }),
     visual: Object.freeze({
       page: 2,
       prompt: "What colors and shapes can the child see?",
-      lookFor: "There is a red pyramid, a green cylinder and a blue cube. Accept pointing or a description of a shape, such as the blue box."
+      lookFor: "The pyramid is red. The cylinder is green. The cube is blue."
     })
   }),
   "first-facts-a-21-how-i-grow": Object.freeze({
     oral: Object.freeze({
       prompt: "What helps this child grow and learn new movements?",
-      listenFor: "Practice and help, along with food, play and sleep."
+      listenFor: "The child eats, plays and sleeps. Someone helps the child practice new ways to move."
     }),
     visual: Object.freeze({
       page: 2,
       prompt: "What does the baby use to crawl before learning to stand?",
-      lookFor: "Hands and knees support the baby learning to crawl across the floor."
+      lookFor: "The baby crawls on hands and knees."
     })
   }),
   "first-facts-a-22-staying-healthy": Object.freeze({
     oral: Object.freeze({
       prompt: "What do you do each day to help your body stay healthy?",
-      listenFor: "Food, water, movement, hygiene, tooth care, and sleep support different body needs."
+      listenFor: "I drink water, play, brush my teeth and get plenty of sleep."
     }),
     visual: Object.freeze({
       page: 3,
@@ -708,7 +708,7 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   "first-facts-a-24-rocks-and-pebbles": Object.freeze({
     oral: Object.freeze({
       prompt: "How can large rocks become small smooth pebbles?",
-      listenFor: "Water wears and rubs rock, and smaller pieces collect in streams."
+      listenFor: "Small pieces break off big rocks. Water rolls them against other rocks, which rubs them smooth."
     }),
     visual: Object.freeze({
       page: 5,
@@ -718,23 +718,23 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   }),
   "first-facts-a-25-water-everywhere": Object.freeze({
     oral: Object.freeze({
-      prompt: "Where can you find water on Earth, both nearby and from space?",
-      listenFor: "Rain, rivers, drinking water, gardens, oceans and clouds."
+      prompt: "Where can you see water close to home? Where can you see it in a picture of Earth from space?",
+      listenFor: "I can see water in my glass at home. From space I can see oceans and clouds."
     }),
     visual: Object.freeze({
       page: 9,
       prompt: "Which colors help you find water in this view of Earth?",
-      lookFor: "Blue oceans and white clouds are visible."
+      lookFor: "The oceans are blue and the clouds are white."
     })
   }),
   "level-c-nonfiction-01-bees": Object.freeze({
     oral: Object.freeze({
-      prompt: "How can one honeybee visit help both its hive and a garden plant?",
-      listenFor: "The bee gathers nectar for honey while carrying pollen that helps fruit develop."
+      prompt: "How does a honeybee help its hive and the plants it visits?",
+      listenFor: "The bee collects nectar to make honey. It carries pollen from flower to flower, which can help fruit grow."
     }),
     visual: Object.freeze({
       page: 3,
-      prompt: "Where can you see yellow pollen on this bee?",
+      prompt: "Point to the yellow pollen on this bee.",
       lookFor: "A yellow clump stands out on the bee’s back leg beside the purple flowers."
     })
   }),
@@ -745,8 +745,8 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
     }),
     visual: Object.freeze({
       page: 4,
-      prompt: "Which parts of the eruption are being thrown high rather than flowing downhill?",
-      lookFor: "A rising ash cloud carries dark rock fragments and gas above the crater."
+      prompt: "What is flying up from the volcano?",
+      lookFor: "A cloud of ash rises above the volcano. Dark bits of rock fly up too."
     })
   }),
   "level-c-nonfiction-03-penguins": Object.freeze({
@@ -757,18 +757,18 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
     visual: Object.freeze({
       page: 8,
       prompt: "Compare the penguins against the water behind each one.",
-      lookFor: "A dark back is against darker water, while a pale belly is seen toward brighter surface light."
+      lookFor: "The dark back blends in with the dark water. The pale belly blends in with the light near the surface."
     })
   }),
   "level-c-nonfiction-04-the-moon": Object.freeze({
     oral: Object.freeze({
       prompt: "What are different ways people learn about the Moon?",
-      listenFor: "Watching it, comparing its size, noticing its effects, visiting and studying returned rocks."
+      listenFor: "People watch the Moon from Earth. Astronauts have been there and brought back rocks to study."
     }),
     visual: Object.freeze({
       page: 7,
       prompt: "What is the scientist studying, and where did it come from?",
-      lookFor: "A Moon-rock sample is handled in an enclosed laboratory cabinet; astronauts brought samples back."
+      lookFor: "The scientist is studying a rock that astronauts brought back from the Moon."
     })
   }),
   "level-c-nonfiction-05-how-seeds-grow": Object.freeze({
@@ -785,7 +785,7 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   "level-c-nonfiction-06-spiders": Object.freeze({
     oral: Object.freeze({
       prompt: "How do an orb-weaver and a jumping spider catch insects differently?",
-      listenFor: "One senses prey trapped in silk; the other watches, creeps close, and pounces."
+      listenFor: "An orb-weaver catches insects in a web. A jumping spider creeps up on an insect and jumps on it."
     }),
     visual: Object.freeze({
       page: 3,
@@ -796,7 +796,7 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   "level-c-nonfiction-07-under-the-ocean": Object.freeze({
     oral: Object.freeze({
       prompt: "How do sunlight and pressure change deeper in the ocean?",
-      listenFor: "Sunlight fades and pressure increases with depth."
+      listenFor: "The deeper you go, the less sunlight there is. The water presses harder."
     }),
     visual: Object.freeze({
       page: 6,
@@ -806,13 +806,13 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
   }),
   "level-c-nonfiction-08-butterflies": Object.freeze({
     oral: Object.freeze({
-      prompt: "How do the four life stages begin again?",
-      listenFor: "An adult female lays new eggs on milkweed, beginning another egg-caterpillar-chrysalis-butterfly cycle."
+      prompt: "How does the butterfly’s life cycle start again?",
+      listenFor: "A butterfly lays eggs on a milkweed plant. New caterpillars will hatch from the eggs."
     }),
     visual: Object.freeze({
       page: 9,
       prompt: "Where is the new egg attached?",
-      lookFor: "The tiny pale egg is against the underside of a milkweed leaf beneath the female butterfly."
+      lookFor: "The egg is on the underside of a milkweed leaf."
     })
   }),
   "level-c-nonfiction-09-caves": Object.freeze({
@@ -823,7 +823,7 @@ export const GUIDED_READING_DISCUSSION_PROMPTS_CORE = Object.freeze({
     visual: Object.freeze({
       page: 9,
       prompt: "Which part of this wall was changed by people?",
-      lookFor: "The painted animal outline is a human-made mark on the rock."
+      lookFor: "People painted the animal on the stone wall."
     })
   }),
   "level-c-nonfiction-10-frogs": Object.freeze({

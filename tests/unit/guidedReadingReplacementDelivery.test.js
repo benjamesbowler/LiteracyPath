@@ -143,8 +143,14 @@ test("five replaced books and the accepted sibling repairs deliver exact full-re
   const additional = await reviewedSiblingImageDeliveries();
   const continuity = JSON.parse(await fs.readFile(new URL("../../source-art/guided-reading-remediation/2026-12-13/continuity.json", import.meta.url)));
   assert.equal(continuity.length, 56);
-  assert.equal(additional.length, 43 + continuity.length);
-  assert.equal(rows.length, 94 + continuity.length);
+  const edition = JSON.parse(await fs.readFile(new URL("../../source-art/guided-reading-remediation/2026-12-29/book-art.json", import.meta.url)));
+  assert.equal(edition.assets.length, 4981);
+  assert.equal(edition.assets.filter(a => a.ordinal === 0).length, 553);
+  assert.equal(edition.assets.filter(a => a.ordinal > 0).length, 4428);
+  const reviewed = new Map(additional.map(row => [row.path, row.sha256]));
+  for (const {path, sha256} of edition.assets) assert.equal(reviewed.get(path), sha256, path);
+  assert.equal(additional.length, 43 + continuity.length + edition.assets.length);
+  assert.equal(rows.length, 94 + continuity.length + edition.assets.length);
   for (const image of continuity) {
     assert.notEqual(image.sha256, image.previousSha256);
     assert.equal(additional.find(row => row.path === image.path)?.sha256, image.sha256, image.path);

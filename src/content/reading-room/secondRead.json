@@ -5,7 +5,7 @@
     "listen": "The bricks warm in the sunlight. The white fringe stays longer in the middle of the lawn.",
     "compare": "Where would you put a thermometer to check the grass and the bench?",
     "pairId": "look-228",
-    "pairTitle": "The Hot Seat"
+    "pairTitle": "Which Cushion Gets Warmer?"
   },
   "look-170": {
     "page": 5,
@@ -13,7 +13,7 @@
     "listen": "The high fold has a slope on each side. A bead rolls down its own side.",
     "compare": "Where does the land send water in two directions, and where does water cut a new route?",
     "pairId": "look-275",
-    "pairTitle": "The Lake That Used to Be a Bend"
+    "pairTitle": "How a River Bend Became a Lake"
   },
   "look-171": {
     "page": 3,
@@ -29,7 +29,7 @@
     "listen": "The clay has shrunk as it dried. A narrow gap shows where its edge used to be.",
     "compare": "What happens to the clay as water leaves it and to the wood as water enters it?",
     "pairId": "look-226",
-    "pairTitle": "The Afternoon the Door Stuck"
+    "pairTitle": "Why Won’t the Door Close?"
   },
   "look-173": {
     "page": 7,
@@ -53,7 +53,7 @@
     "listen": "Match the little hook at the end of the lightning branch in both photographs.",
     "compare": "How can the same sound arrive late in a field and come back to you in a hall?",
     "pairId": "look-254",
-    "pairTitle": "Why the Hall Swallows Words"
+    "pairTitle": "Why Did I Hear “Goat” Instead of “Coat”?"
   },
   "look-176": {
     "page": 5,
@@ -61,7 +61,7 @@
     "listen": "The muddy water left a thin brown layer on top of the pale one.",
     "compare": "Why can a lower layer give a clue to an earlier time in both the jar and the kitchen?",
     "pairId": "look-274",
-    "pairTitle": "The Kitchen Under the Floor"
+    "pairTitle": "Was There a Kitchen Under the Floor?"
   },
   "look-177": {
     "page": 7,
@@ -69,7 +69,7 @@
     "listen": "The bank rises gently. It takes four blocks across to change height by one.",
     "compare": "How could you use the slope of a beach or a hump of sand to predict which land will show first?",
     "pairId": "look-171",
-    "pairTitle": "An Island at Four O’Clock"
+    "pairTitle": "Where Did the Sand Go?"
   },
   "look-178": {
     "page": 3,
@@ -77,7 +77,7 @@
     "listen": "All three school gardens had green fences. The class needs a clue that singles one out.",
     "compare": "How would a round window or a new clock help match an old photograph to a place or time?",
     "pairId": "look-276",
-    "pairTitle": "Can We Date This Photograph?"
+    "pairTitle": "When Was This Photograph Taken?"
   },
   "look-179": {
     "page": 7,
@@ -85,7 +85,7 @@
     "listen": "The bicycle by the bakery marks the narrow lane visible from that end of the square.",
     "compare": "How could turning a model or a plan help you find the lane and the garden?",
     "pairId": "look-178",
-    "pairTitle": "A School Before the Playground"
+    "pairTitle": "What Was Here Before the Playground?"
   },
   "look-180": {
     "page": 5,
@@ -117,7 +117,7 @@
     "listen": "Walking there and back takes all twenty beats before the actor changes a thing.",
     "compare": "Which small parts of the costume change and the relay could be missed when keeping time?",
     "pairId": "look-272",
-    "pairTitle": "Who Timed the Handoffs?"
+    "pairTitle": "Three Missing Seconds in a Race"
   },
   "look-184": {
     "page": 5,
@@ -173,7 +173,7 @@
     "listen": "Move it toward the handle. The same push starts the stick more slowly with the ring far out.",
     "compare": "Which parts travel through an arc when the bat swings and the pin opens?",
     "pairId": "look-188",
-    "pairTitle": "Squeeze Here to Open There"
+    "pairTitle": "How a Clothespin Opens and Closes"
   },
   "look-191": {
     "page": 7,
@@ -189,7 +189,7 @@
     "listen": "It swings around until it is behind the red dot again and can follow it.",
     "compare": "How does a wheel change direction, and how does a cheetah keep its balance on a turn?",
     "pairId": "look-211",
-    "pairTitle": "The Tail That Steers a Turn"
+    "pairTitle": "How a Cheetah Turns"
   },
   "look-193": {
     "page": 5,
@@ -205,7 +205,7 @@
     "listen": "Both pairs span six spaces while held out. Wait to see what happens when the hands let go.",
     "compare": "What changes in the soap loop without making the thread much longer, and what changes in the rubber?",
     "pairId": "look-193",
-    "pairTitle": "A Circle Made by Soap"
+    "pairTitle": "How Soap Film Makes a Circle"
   },
   "look-195": {
     "page": 7,
@@ -221,7 +221,7 @@
     "listen": "Every corner of this regular pentagon is equally wide. Each one overlaps a neighbor.",
     "compare": "What shapes fit neatly inside the square wall, and which shapes fight for the same space on the floor?",
     "pairId": "look-187",
-    "pairTitle": "Why Is the Roof a Triangle?"
+    "pairTitle": "Why Put Triangles in a Shed?"
   },
   "look-197": {
     "page": 7,
@@ -229,7 +229,7 @@
     "listen": "Pair the two sides of five and the two sides of four. Ten and eight meet at the last corner.",
     "compare": "What can a plan from above tell you about garden edges and stacks of cubes? What can’t it tell you?",
     "pairId": "look-202",
-    "pairTitle": "Which Tower Was It?"
+    "pairTitle": "Where Are the Two Hidden Cubes?"
   },
   "look-198": {
     "page": 5,
@@ -237,7 +237,7 @@
     "listen": "Four slices go to the first four people. The last two at the long table get none.",
     "compare": "Why is a cup useful for counting bread shares and a name useful for counting soup orders?",
     "pairId": "look-186",
-    "pairTitle": "The Day the Kitchen Count Changed"
+    "pairTitle": "Six Fewer School Lunches"
   },
   "look-199": {
     "page": 3,
@@ -245,7 +245,7 @@
     "listen": "A hop then a spring visits step one. A spring then a hop visits step two. Both finish on three.",
     "compare": "When does changing the order give a new path or a new pair but leave the same total?",
     "pairId": "look-269",
-    "pairTitle": "The Game with Two Dice"
+    "pairTitle": "Why Does Seven Keep Winning?"
   },
   "look-200": {
     "page": 7,
@@ -261,7 +261,7 @@
     "listen": "Four of the eight slices show stars and only one shows a leaf. The larger share offers more chances.",
     "compare": "What would you count to find the likelier result on a wheel and with two dice?",
     "pairId": "look-269",
-    "pairTitle": "The Game with Two Dice"
+    "pairTitle": "Why Does Seven Keep Winning?"
   },
   "look-202": {
     "page": 5,
@@ -277,7 +277,7 @@
     "listen": "If the other two balance, the heavier bead must be the one left out. A tilt singles out a pan instead.",
     "compare": "What does a level balance rule out, and what does the drawing from above rule out?",
     "pairId": "look-202",
-    "pairTitle": "Which Tower Was It?"
+    "pairTitle": "Where Are the Two Hidden Cubes?"
   },
   "look-204": {
     "page": 7,
@@ -293,7 +293,7 @@
     "listen": "The same tag reaches the second reader farther upstream after passing the lower one.",
     "compare": "Why can we follow one salmon for years but have trouble counting sparrows in a single day?",
     "pairId": "look-233",
-    "pairTitle": "Did the Birds Come Twice?"
+    "pairTitle": "Did We Count the Same Birds Twice?"
   },
   "look-206": {
     "page": 7,
@@ -309,7 +309,7 @@
     "listen": "White fur stands out against the dark rock but blends into the snow.",
     "compare": "When does a different background change how easy it is to see a white tail or a white sail?",
     "pairId": "look-259",
-    "pairTitle": "When White Paint Looks Blue"
+    "pairTitle": "When White Paper Looks Blue"
   },
   "look-208": {
     "page": 3,
@@ -317,7 +317,7 @@
     "listen": "Follow the straight waggle run repeated between the loops. Its direction carries the clue.",
     "compare": "Which details must a bee keep in its dance and a mapmaker keep in a drawing to help others find the way?",
     "pairId": "look-249",
-    "pairTitle": "A City Drawn with Straight Lines"
+    "pairTitle": "Which Map Do We Need?"
   },
   "look-209": {
     "page": 5,
@@ -325,7 +325,7 @@
     "listen": "The hairs on the curved legs comb tiny bits of food from the water.",
     "compare": "How do the barnacle’s legs and the fish’s mouth each collect something tiny in the water?",
     "pairId": "look-212",
-    "pairTitle": "A Home in a Bubble"
+    "pairTitle": "A Fish Builds a Bubble Nest"
   },
   "look-210": {
     "page": 5,
@@ -341,7 +341,7 @@
     "listen": "The paws push in a new direction and the body begins to lean into the curve.",
     "compare": "Which part of a cart and which part of a cheetah swing back into line after a turn?",
     "pairId": "look-192",
-    "pairTitle": "The Wobble in the Shopping Cart"
+    "pairTitle": "Why Does the Cart Wheel Swing Around?"
   },
   "look-212": {
     "page": 7,
@@ -405,7 +405,7 @@
     "listen": "Both strips have three peaks in the same time. The taller peaks show the louder sound.",
     "compare": "How could we draw a sound that gets louder each time the microphone picks it up?",
     "pairId": "look-255",
-    "pairTitle": "The Microphone That Hears Itself"
+    "pairTitle": "Why Did the Microphone Squeal?"
   },
   "look-220": {
     "page": 7,
@@ -421,7 +421,7 @@
     "listen": "The line to the bottom of the screen is blocked. Part of the picture would be hidden.",
     "compare": "Where could you move to see over a head at the movies or above a cloud on the mountain?",
     "pairId": "look-173",
-    "pairTitle": "Where the Mountain Went"
+    "pairTitle": "What Hid the Top of the Mountain?"
   },
   "look-222": {
     "page": 5,
@@ -445,7 +445,7 @@
     "listen": "Neither jar has a drink to spill. The different temperatures help test whether a cold surface matters.",
     "compare": "Where was the water just before drops appeared on the jar and beneath the clear cover?",
     "pairId": "look-229",
-    "pairTitle": "Can Salt Climb into the Air?"
+    "pairTitle": "Does the Salt Stay in the Tray?"
   },
   "look-225": {
     "page": 7,
@@ -469,7 +469,7 @@
     "listen": "Both still showed twenty degrees. The result did not depend on which sensor touched each surface.",
     "compare": "Why swap sensors on the floor but covers on the bench?",
     "pairId": "look-228",
-    "pairTitle": "The Hot Seat"
+    "pairTitle": "Which Cushion Gets Warmer?"
   },
   "look-228": {
     "page": 7,
@@ -485,7 +485,7 @@
     "listen": "Tiny beads gather underneath. The slope leads them to a low point above the cup.",
     "compare": "How do the slopes on a cover and a hill guide water to different places?",
     "pairId": "look-170",
-    "pairTitle": "The Hill That Divides the Rain"
+    "pairTitle": "Rain on Two Sides of a Hill"
   },
   "look-230": {
     "page": 7,
@@ -501,7 +501,7 @@
     "listen": "The cover came loose there. Air could reach that part of the cut apple.",
     "compare": "How do the bakers and the cook use more than one sample to find out what changes food?",
     "pairId": "look-232",
-    "pairTitle": "The Dough That Outgrew Its Jar"
+    "pairTitle": "Which Dough Will Rise?"
   },
   "look-232": {
     "page": 5,
@@ -509,7 +509,7 @@
     "listen": "Tiny holes showed against the glass. Bubbles were already forming inside the dough.",
     "compare": "Which first clues appear at the edge of an apple slice and against the glass of a dough jar?",
     "pairId": "look-231",
-    "pairTitle": "The Brown Patch on the Fruit"
+    "pairTitle": "Why Do Apple Slices Turn Brown?"
   },
   "look-233": {
     "page": 5,
@@ -541,7 +541,7 @@
     "listen": "Choosing the patch with the most flowers would favor places already rich in flowers.",
     "compare": "What could you miss by looking only at the brightest flowers or the worms near the surface?",
     "pairId": "look-237",
-    "pairTitle": "The Morning the Worms Moved"
+    "pairTitle": "Where Did We Find the Worms?"
   },
   "look-237": {
     "page": 5,
@@ -549,7 +549,7 @@
     "listen": "Shade reached the middle while most visible worms stayed at the damp end. The two clues now come apart.",
     "compare": "Which surprising patch of shade makes you rethink the worms or the striped apples?",
     "pairId": "look-238",
-    "pairTitle": "Two Harvests on One Tree"
+    "pairTitle": "Two Kinds of Apples on One Tree"
   },
   "look-238": {
     "page": 3,
@@ -557,7 +557,7 @@
     "listen": "A striped apple hangs in the shade just above a green one in full sun.",
     "compare": "Why should we check where a fruit or a bud grows before deciding what sunshine has done?",
     "pairId": "look-240",
-    "pairTitle": "A Calendar Made of Buds"
+    "pairTitle": "When Did the Buds Open?"
   },
   "look-239": {
     "page": 5,
@@ -565,7 +565,7 @@
     "listen": "The tip drew a loop while still missing the dot by a fingernail’s width.",
     "compare": "How could dots on two pictures help us follow the path of a growing tip and a turning wheel?",
     "pairId": "look-192",
-    "pairTitle": "The Wobble in the Shopping Cart"
+    "pairTitle": "Why Does the Cart Wheel Swing Around?"
   },
   "look-240": {
     "page": 7,
@@ -581,7 +581,7 @@
     "listen": "The joined layers swell by different amounts. They bend together and take the painted tip with them.",
     "compare": "What changes when water reaches a pine cone scale and the wood in a door?",
     "pairId": "look-226",
-    "pairTitle": "The Afternoon the Door Stuck"
+    "pairTitle": "Why Won’t the Door Close?"
   },
   "look-242": {
     "page": 5,
@@ -589,7 +589,7 @@
     "listen": "They record seven trips out. A toad could have made more than one trip.",
     "compare": "How could one visitor account for more than one tunnel trip or more than one ticket?",
     "pairId": "look-246",
-    "pairTitle": "A Stadium That Fills Twice"
+    "pairTitle": "Eighteen Tickets, Twelve Seats"
   },
   "look-243": {
     "page": 7,
@@ -621,7 +621,7 @@
     "listen": "The seats can be used again. Leaving the first counters would make both crowds seem to be present together.",
     "compare": "When might adding two counts give too many people in the stands or too many birds on the rail?",
     "pairId": "look-233",
-    "pairTitle": "Did the Birds Come Twice?"
+    "pairTitle": "Did We Count the Same Birds Twice?"
   },
   "look-247": {
     "page": 5,
@@ -629,7 +629,7 @@
     "listen": "The doors open at ten past three. It is fifteen past when they reach the gate, five minutes later.",
     "compare": "Which minutes between rides or seconds between runners are easy to forget?",
     "pairId": "look-272",
-    "pairTitle": "Who Timed the Handoffs?"
+    "pairTitle": "Three Missing Seconds in a Race"
   },
   "look-248": {
     "page": 7,
@@ -685,7 +685,7 @@
     "listen": "Some sound travels straight to the listener. Other sound takes a longer path after bouncing off hard surfaces.",
     "compare": "Which journey takes longer for sound in the hall and for thunder at the two cameras?",
     "pairId": "look-175",
-    "pairTitle": "A Flash Before the Boom"
+    "pairTitle": "Why Do We Hear Thunder Later?"
   },
   "look-255": {
     "page": 5,
@@ -693,7 +693,7 @@
     "listen": "An arrow through the air leads from the speaker back to the microphone. The equipment can send the sound out again.",
     "compare": "How is a sound sent back through a microphone different from one bouncing off a wall?",
     "pairId": "look-254",
-    "pairTitle": "Why the Hall Swallows Words"
+    "pairTitle": "Why Did I Hear “Goat” Instead of “Coat”?"
   },
   "look-256": {
     "page": 3,
@@ -733,7 +733,7 @@
     "listen": "Under red light both pieces look red. The color difference that showed under white light nearly disappears.",
     "compare": "How could you check whether the cloth or sail itself has changed color?",
     "pairId": "look-259",
-    "pairTitle": "When White Paint Looks Blue"
+    "pairTitle": "When White Paper Looks Blue"
   },
   "look-261": {
     "page": 5,
@@ -741,7 +741,7 @@
     "listen": "It travels up to the opening and keeps going upward, so the flowerpot appears high on the screen.",
     "compare": "Where does light go straight through a hole, and where must it turn twice to reach a viewer?",
     "pairId": "look-262",
-    "pairTitle": "The Extra Dancer in the Mirror"
+    "pairTitle": "One Scarf and Three Reflections"
   },
   "look-262": {
     "page": 7,
@@ -773,7 +773,7 @@
     "listen": "The visits were spaced apart. The first shadow could have appeared between visits.",
     "compare": "Which moments could slip between visits to a sundial or a tree with opening buds?",
     "pairId": "look-240",
-    "pairTitle": "A Calendar Made of Buds"
+    "pairTitle": "When Did the Buds Open?"
   },
   "look-266": {
     "page": 5,
@@ -813,7 +813,7 @@
     "listen": "Each bead fills a gap between marks. The first and last marks show the outside ends.",
     "compare": "Where should you look for the spaces that matter on a ruler and along a race strip?",
     "pairId": "look-272",
-    "pairTitle": "Who Timed the Handoffs?"
+    "pairTitle": "Three Missing Seconds in a Race"
   },
   "look-271": {
     "page": 3,
@@ -837,7 +837,7 @@
     "listen": "The order describes blue bowls with white waves. A little curling line sits beside it.",
     "compare": "What can a workshop order and a cargo list tell us that a picture alone cannot?",
     "pairId": "look-277",
-    "pairTitle": "What Can a Photograph Prove?"
+    "pairTitle": "What Can We See in the Photo?"
   },
   "look-274": {
     "page": 5,
@@ -845,7 +845,7 @@
     "listen": "The trench cuts through the dark patch. The burned ground was already there when the stones went in.",
     "compare": "Where could digging disturb the order of layers that we see so clearly in a jar?",
     "pairId": "look-176",
-    "pairTitle": "The Stone with Three Stripes"
+    "pairTitle": "Three Layers in a Cliff"
   },
   "look-275": {
     "page": 5,
@@ -853,7 +853,7 @@
     "listen": "A new channel across the narrow neck joins the two sides of the long loop.",
     "compare": "How does rising water change a route through the river bend or across the sand to the rocks?",
     "pairId": "look-171",
-    "pairTitle": "An Island at Four O’Clock"
+    "pairTitle": "Where Did the Sand Go?"
   },
   "look-276": {
     "page": 7,
@@ -861,7 +861,7 @@
     "listen": "The pier opened only in summer. The aunt would have eaten ice cream even in winter.",
     "compare": "Which clues in the pier and harbor pictures could tempt us to guess more than we know?",
     "pairId": "look-277",
-    "pairTitle": "What Can a Photograph Prove?"
+    "pairTitle": "What Can We See in the Photo?"
   },
   "look-277": {
     "page": 5,
@@ -877,7 +877,7 @@
     "listen": "The last sound lasts until the rope hits the ground, giving the jumper time to get out.",
     "compare": "How does a singer use a long sound and a drummer use silence to keep a place in music?",
     "pairId": "look-222",
-    "pairTitle": "The Music in a Rest"
+    "pairTitle": "Four Quiet Beats"
   },
   "look-279": {
     "page": 7,
@@ -901,7 +901,7 @@
     "listen": "The reader has found the paw and still has time to guess before the next page reveals the dog.",
     "compare": "Where would you pause so the paw gives a clue and the tall hat still holds a surprise?",
     "pairId": "look-280",
-    "pairTitle": "How Do You Hear a Silent Joke?"
+    "pairTitle": "A Puppet Joke on the Radio"
   },
   "look-282": {
     "page": 5,
@@ -909,7 +909,7 @@
     "listen": "The menu lists what was offered. Almost all the pears went back, so few were eaten.",
     "compare": "Which extra record could help us check a guess about fruit in the lunchroom or at the harbor?",
     "pairId": "look-277",
-    "pairTitle": "What Can a Photograph Prove?"
+    "pairTitle": "What Can We See in the Photo?"
   },
   "look-283": {
     "page": 7,
@@ -917,7 +917,7 @@
     "listen": "Someone might have drawn a plan for the corner before putting the new bricks in place.",
     "compare": "How could you use features still in the ground to check the order of changes in both gardens?",
     "pairId": "look-178",
-    "pairTitle": "A School Before the Playground"
+    "pairTitle": "What Was Here Before the Playground?"
   },
   "story-154": {
     "page": 5,
@@ -925,7 +925,7 @@
     "listen": "Find the little blue skate in the empty space. Ask whose plans Kit changed when he moved the hour.",
     "compare": "Kit can turn the clock back. What does Zoe have to put back so both children get a say?",
     "pairId": "story-162",
-    "pairTitle": "The Last Word in the Dictionary"
+    "pairTitle": "Zoe Crosses Out “No”"
   },
   "story-155": {
     "page": 8,
@@ -933,7 +933,7 @@
     "listen": "Trace the first ride all the way to Pip’s mitten. Imagine where a faster ride might end.",
     "compare": "What holds up Wren’s hill? How does Liv make her hills stand without a book?",
     "pairId": "story-158",
-    "pairTitle": "Send More Hills"
+    "pairTitle": "Paper Hills for Grandpa’s Train"
   },
   "story-156": {
     "page": 4,
@@ -941,7 +941,7 @@
     "listen": "Look past the green stripes. Find a mark that a brand-new striped chair would be missing.",
     "compare": "Which tiny detail helps Luna match a thread as closely as Jun matches the chair?",
     "pairId": "story-159",
-    "pairTitle": "Moths Eat Mondays"
+    "pairTitle": "The Holes in Wren’s Calendar"
   },
   "story-157": {
     "page": 3,
@@ -949,7 +949,7 @@
     "listen": "Go back to the root where Pip helped Burrow. Listen for the word that tells us they have been here before.",
     "compare": "What comes back into view when Glimmer takes a short turn underground?",
     "pairId": "story-161",
-    "pairTitle": "Two Miles of Dragon"
+    "pairTitle": "The Paper Dragon Parade"
   },
   "story-158": {
     "page": 7,
@@ -957,7 +957,7 @@
     "listen": "Let a child fold an imaginary tab, then flatten it for the envelope. What will Grandpa see when he opens it?",
     "compare": "Liv sends instructions to Grandpa. What directions does Wren give Stone to get the hill she needs?",
     "pairId": "story-155",
-    "pairTitle": "First Snow on the Ceiling"
+    "pairTitle": "A Hill for Wren’s Sled"
   },
   "story-159": {
     "page": 8,
@@ -973,7 +973,7 @@
     "listen": "Follow the pencil as the train goes by. Compare the long line with what happened to the pencil earlier.",
     "compare": "Zoe’s words get stuck in both stories. How does she get Kit’s attention each time?",
     "pairId": "story-162",
-    "pairTitle": "The Last Word in the Dictionary"
+    "pairTitle": "Zoe Crosses Out “No”"
   },
   "story-161": {
     "page": 3,
@@ -989,7 +989,7 @@
     "listen": "Find what she needs the black ink for. Listen to the offer she makes right after saying no.",
     "compare": "What can Kit give up so Zoe gets time on the ice, just as she helps him draw a road?",
     "pairId": "story-154",
-    "pairTitle": "The Town That Borrowed Tomorrow"
+    "pairTitle": "Half an Hour to Skate"
   },
   "story-163": {
     "page": 3,
@@ -997,7 +997,7 @@
     "listen": "Follow the white fountain. Compare its movement with the two puffs Eve sees later.",
     "compare": "What makes Bo mistake a ferry for a whale? What helps Bess spot the ferry in the fog?",
     "pairId": "story-164",
-    "pairTitle": "A Cloud at My Window"
+    "pairTitle": "Finding the Ferry in the Fog"
   },
   "story-164": {
     "page": 5,
@@ -1005,7 +1005,7 @@
     "listen": "Sketch the first two lights. Add the rows as Bess counts and see what shape appears.",
     "compare": "Jun waits for more lights. What does Eve wait to see a second time near the rocks?",
     "pairId": "story-163",
-    "pairTitle": "Half Past Whale"
+    "pairTitle": "Will We See a Whale?"
   },
   "story-165": {
     "page": 7,
@@ -1013,7 +1013,7 @@
     "listen": "Read her question with a scared voice, then an eager one. See which voice fits the grins on the last page.",
     "compare": "When is it fun for Rue to stay hidden, and when does she want everyone to see her?",
     "pairId": "story-167",
-    "pairTitle": "Ink for the Invisible"
+    "pairTitle": "The Missing Actor in the Photo"
   },
   "story-166": {
     "page": 3,
@@ -1021,7 +1021,7 @@
     "listen": "Follow the little fish from the glass to the spot above Kit and Zoe. Ask what it can see now.",
     "compare": "Zoe paints a tower and Stone lifts the model. Whose feet end up high in each story?",
     "pairId": "story-155",
-    "pairTitle": "First Snow on the Ceiling"
+    "pairTitle": "A Hill for Wren’s Sled"
   },
   "story-167": {
     "page": 5,
@@ -1037,7 +1037,7 @@
     "listen": "Ask what Mina notices with her nose. Go back to the shadow that made the other loaf look good enough to eat.",
     "compare": "Mina uses her nose when two loaves look alike. Which part of his body does Bo trust when he needs the right thunder?",
     "pairId": "story-181",
-    "pairTitle": "Store Your Thunder Here"
+    "pairTitle": "How Bo Makes Thunder"
   },
   "story-169": {
     "page": 4,
@@ -1045,7 +1045,7 @@
     "listen": "Listen for when Jo picked up her pencil. Which copy tells us what the actors planned to do?",
     "compare": "Jo added a mark after the show. What small mark was already there before Izzy ran her race?",
     "pairId": "story-175",
-    "pairTitle": "One Hundred and Six"
+    "pairTitle": "Why Did Izzy’s Number Change?"
   },
   "story-170": {
     "page": 4,
@@ -1053,7 +1053,7 @@
     "listen": "Fit the pole to a dent with your finger. Look ahead to what the crew had already unloaded.",
     "compare": "Burrow uses a map for the dragon and a pole by the boat. How does each help him plan a path?",
     "pairId": "story-161",
-    "pairTitle": "Two Miles of Dragon"
+    "pairTitle": "The Paper Dragon Parade"
   },
   "story-171": {
     "page": 5,
@@ -1061,7 +1061,7 @@
     "listen": "Make the little squeak Bo tried. Ask what animal the audience might picture before seeing Fig’s foot.",
     "compare": "Bo wants people to hear the real cat. How does Cheeky make birds think they hear someone who has walked away?",
     "pairId": "story-180",
-    "pairTitle": "Understudy for a Scarecrow"
+    "pairTitle": "What Made the Birds Fly Away?"
   },
   "story-172": {
     "page": 4,
@@ -1069,7 +1069,7 @@
     "listen": "Try whispering Rue’s secret slowly, then rushing it. Think about why Eve watched the film twice.",
     "compare": "What do the neighbors miss in Cal’s movie? How does slowing down help both audiences?",
     "pairId": "story-171",
-    "pairTitle": "The Cat Who Rented a Roar"
+    "pairTitle": "A Sound for Fig’s Movie"
   },
   "story-173": {
     "page": 5,
@@ -1077,7 +1077,7 @@
     "listen": "Follow the pencil and the bed separately. Try saying the house rule as if you were the bed.",
     "compare": "Which magic rule listens to what children say, and which one depends on what they spell?",
     "pairId": "story-176",
-    "pairTitle": "The Name Above the Shop"
+    "pairTitle": "The Missing C in COATS"
   },
   "story-174": {
     "page": 8,
@@ -1085,7 +1085,7 @@
     "listen": "Find the foal’s first meal. Ask how Jun can show there are two horses with only one name on his list.",
     "compare": "What does Jun record with a hoofprint? What does Wren record with a silver moon?",
     "pairId": "story-159",
-    "pairTitle": "Moths Eat Mondays"
+    "pairTitle": "The Holes in Wren’s Calendar"
   },
   "story-175": {
     "page": 8,
@@ -1093,7 +1093,7 @@
     "listen": "Turn an imaginary photo until the number looks right. Which way are Izzy’s feet pointing now?",
     "compare": "What does Izzy want her picture to show? What matters most to Rue in hers?",
     "pairId": "story-167",
-    "pairTitle": "Ink for the Invisible"
+    "pairTitle": "The Missing Actor in the Photo"
   },
   "story-176": {
     "page": 4,
@@ -1101,7 +1101,7 @@
     "listen": "Say “coats” and “oats” slowly. Trace the dusty space where the first sound used to be.",
     "compare": "What can Kit put back with one letter, and what does Zoe need two letters to bring back?",
     "pairId": "story-162",
-    "pairTitle": "The Last Word in the Dictionary"
+    "pairTitle": "Zoe Crosses Out “No”"
   },
   "story-177": {
     "page": 5,
@@ -1109,7 +1109,7 @@
     "listen": "Keep two fingers on pretend keys. Slide the rest across them and listen for the extra notes in the story.",
     "compare": "What does putting feet on a bench do for the music? What does putting a train on a rug do for Zoe?",
     "pairId": "story-160",
-    "pairTitle": "Please Feed the Mailbox"
+    "pairTitle": "The Magic Mailbox and the Noisy Train"
   },
   "story-178": {
     "page": 3,
@@ -1125,7 +1125,7 @@
     "listen": "Follow Stone’s shoulder as he sets down the tray. Show with your hand how something can get between a light and a table.",
     "compare": "Pip moves a table to catch moonlight. What must Zoe move to let the sea breeze in safely?",
     "pairId": "story-166",
-    "pairTitle": "Don’t Open the Sea"
+    "pairTitle": "The Magic Window by the Sea"
   },
   "story-180": {
     "page": 4,
@@ -1133,7 +1133,7 @@
     "listen": "Pause at the deep breath. Ask what Honky has actually done by the time the birds take off.",
     "compare": "How could you use Cheeky’s shells and Bo’s sheet to make a storm with footsteps in it?",
     "pairId": "story-181",
-    "pairTitle": "Store Your Thunder Here"
+    "pairTitle": "How Bo Makes Thunder"
   },
   "story-181": {
     "page": 5,
@@ -1149,7 +1149,7 @@
     "listen": "Think back to the big dog Bo imagined. Ask what the audience at Pier Hall will picture when the recording plays.",
     "compare": "A washing machine can give a stage dog a snore. Why does a lion make a poor voice for Fig?",
     "pairId": "story-171",
-    "pairTitle": "The Cat Who Rented a Roar"
+    "pairTitle": "A Sound for Fig’s Movie"
   },
   "story-183": {
     "page": 4,
@@ -1157,7 +1157,7 @@
     "listen": "Pause just before Cal puts the piece back. Count the pieces on the board and the one he has picked up.",
     "compare": "What does the view from the balcony tell Bess about Cal? What does a side view tell her about Art?",
     "pairId": "story-193",
-    "pairTitle": "Portrait of a Stranger"
+    "pairTitle": "Who Stood at the Finish Line?"
   },
   "story-184": {
     "page": 7,
@@ -1165,7 +1165,7 @@
     "listen": "Follow the fold of blue silk under the fin. Show with one hand what will go up when the fin moves.",
     "compare": "How could Rue and Cal make an audience feel a splash and hear a storm without using any water?",
     "pairId": "story-185",
-    "pairTitle": "Three Minutes to Curtain"
+    "pairTitle": "Three Minutes of Pretend Rain"
   },
   "story-185": {
     "page": 6,
@@ -1173,7 +1173,7 @@
     "listen": "Think about the picnic waiting backstage. Ask what the people out front can still hear.",
     "compare": "Cal waits for the last drop and Bo waits for the first. What does each drop tell someone to do?",
     "pairId": "story-181",
-    "pairTitle": "Store Your Thunder Here"
+    "pairTitle": "How Bo Makes Thunder"
   },
   "story-186": {
     "page": 7,
@@ -1189,7 +1189,7 @@
     "listen": "Imagine slipping in the wedge. Show what would happen to the cradle at the other end of the board.",
     "compare": "Who gets a quiet rest because Kit puts down the wedge? Who needs Fern to leave the hedge alone?",
     "pairId": "story-189",
-    "pairTitle": "Outgrown"
+    "pairTitle": "The Nest by the Garden Gate"
   },
   "story-188": {
     "page": 4,
@@ -1197,7 +1197,7 @@
     "listen": "Trace the soup along the ladle. Think back to what Pip counted on the stairs.",
     "compare": "Pip follows orange spots and Burrow follows round dents. What made each trail?",
     "pairId": "story-170",
-    "pairTitle": "Footprints by Appointment"
+    "pairTitle": "Boot Prints by the Boat"
   },
   "story-189": {
     "page": 8,
@@ -1213,7 +1213,7 @@
     "listen": "Hum the two notes together. Let one child be Grandpa and another be Liv, then try it the way Grandpa did it alone.",
     "compare": "Liv hears a boat and Bo imagines a dog. Which everyday sounds give them those ideas?",
     "pairId": "story-182",
-    "pairTitle": "Something Under Elm Street"
+    "pairTitle": "Bo Records a Strange Hum"
   },
   "story-191": {
     "page": 8,
@@ -1221,7 +1221,7 @@
     "listen": "Follow the rail across the fold. Find where the boots are waiting the next morning.",
     "compare": "What trouble starts when Zoe rubs out a sum? What trouble starts when she crosses out a word?",
     "pairId": "story-162",
-    "pairTitle": "The Last Word in the Dictionary"
+    "pairTitle": "Zoe Crosses Out “No”"
   },
   "story-192": {
     "page": 7,
@@ -1229,7 +1229,7 @@
     "listen": "Pretend to slide Pip’s screen in front of the lamp. Compare the two stripes when the lantern is covered.",
     "compare": "What blocks the light in each room? Which light keeps shining on the wall when Pip tries his test?",
     "pairId": "story-179",
-    "pairTitle": "The Moon Pays Rent"
+    "pairTitle": "Sorting Seeds by Moonlight"
   },
   "story-193": {
     "page": 5,
@@ -1237,7 +1237,7 @@
     "listen": "Follow the patch from one race to the next. Ask which foot you would look at in another picture.",
     "compare": "How does a patch on Art’s shoe help Bess in much the same way as a thread on Izzy’s shirt?",
     "pairId": "story-175",
-    "pairTitle": "One Hundred and Six"
+    "pairTitle": "Why Did Izzy’s Number Change?"
   },
   "story-194": {
     "page": 7,
@@ -1261,7 +1261,7 @@
     "listen": "Read Mina’s first words again. Ask her to tell Tess what happened at the grocery on Friday.",
     "compare": "Why is Tess surprised to see Mina vote for a pickle, and Mina surprised to see Tess with a pickle book?",
     "pairId": "story-204",
-    "pairTitle": "Five Minutes Behind My Sister"
+    "pairTitle": "Why Did We Pick the Same Books?"
   },
   "story-197": {
     "page": 8,
@@ -1277,7 +1277,7 @@
     "listen": "Hum a little piece of the thank-you song. Ask whose turn it might be to carry the tune now.",
     "compare": "Eve helps fit a song into a walk and a secret into a ride. Where does each performance begin?",
     "pairId": "story-172",
-    "pairTitle": "The Slowest Elevator in Space"
+    "pairTitle": "A Rocket Ride in the Elevator"
   },
   "story-199": {
     "page": 3,
@@ -1285,7 +1285,7 @@
     "listen": "Turn from February 28 to March 1 with Jun. Ask whether a person gets older in a year that skips the 29th.",
     "compare": "Wren and Jun both look for missing days. What happened to Monday, and why is February 29 so hard to find?",
     "pairId": "story-159",
-    "pairTitle": "Moths Eat Mondays"
+    "pairTitle": "The Holes in Wren’s Calendar"
   },
   "story-200": {
     "page": 7,
@@ -1293,7 +1293,7 @@
     "listen": "Tap the table once and listen to the reply in the story. Invite a child to give the root a new beat to copy.",
     "compare": "What sound does the root copy for Pip, and what sound do the stones make louder for Fern?",
     "pairId": "story-205",
-    "pairTitle": "Room for the Ocean"
+    "pairTitle": "One Drop for Fern’s Song"
   },
   "story-201": {
     "page": 5,
@@ -1301,7 +1301,7 @@
     "listen": "Read the two wishes in Kit’s voice. Think about how many times he has seen that yawning bear.",
     "compare": "Kit asks for extra time twice. When does he want to give some back, and when does he just want the story to end?",
     "pairId": "story-154",
-    "pairTitle": "The Town That Borrowed Tomorrow"
+    "pairTitle": "Half an Hour to Skate"
   },
   "story-202": {
     "page": 3,
@@ -1309,7 +1309,7 @@
     "listen": "Imagine calling for just one dragon. Look for something that would tell you which silver hood to point to.",
     "compare": "What small detail helps you pick out Glimmer? Which detail helps Bess pick out Art in a crowd?",
     "pairId": "story-193",
-    "pairTitle": "Portrait of a Stranger"
+    "pairTitle": "Who Stood at the Finish Line?"
   },
   "story-203": {
     "page": 6,
@@ -1317,7 +1317,7 @@
     "listen": "Try calling out “That one!” after two quick pretend rings. Ask how Pip could tell which cord you meant.",
     "compare": "Pip waits for Stone’s call. Whose voice tells Bo that the song has reached the next door?",
     "pairId": "story-198",
-    "pairTitle": "Parcel at the Top"
+    "pairTitle": "A Song for the Mail Carrier"
   },
   "story-204": {
     "page": 4,
@@ -1325,7 +1325,7 @@
     "listen": "Compare the order the sisters arrive on Monday and Friday. What can Mina watch from the shelf with Eve?",
     "compare": "Mina watches from a shelf and Bess watches a replay from above. What new thing can each girl see?",
     "pairId": "story-183",
-    "pairTitle": "Yesterday, Aisle Seat"
+    "pairTitle": "Did Cal Add an Extra Piece?"
   },
   "story-205": {
     "page": 3,
@@ -1349,7 +1349,7 @@
     "listen": "Hold one hand like a brim above the other. Follow the shower as Zoe bends over the square.",
     "compare": "What does Zoe need to move above the beans? What does she need to move above the sea?",
     "pairId": "story-166",
-    "pairTitle": "Don’t Open the Sea"
+    "pairTitle": "The Magic Window by the Sea"
   },
   "story-208": {
     "page": 8,
@@ -1365,7 +1365,7 @@
     "listen": "Follow Izzy’s twenty strides. Look for a child to connect the open space with the passes she missed on Tuesday.",
     "compare": "Who brings practice to Izzy, and who brings a place to rest to the people on Eve’s walk?",
     "pairId": "story-241",
-    "pairTitle": "Our Seats Are Somewhere Else"
+    "pairTitle": "A Place to Rest"
   },
   "story-210": {
     "page": 8,
@@ -1381,7 +1381,7 @@
     "listen": "Try making two little toots at different times. Matching the horn sounds lets Cal play the same moment from both banks.",
     "compare": "How does a bus horn help Cal check the time, and a voice help Bo check which way the tape runs?",
     "pairId": "story-270",
-    "pairTitle": "When the Band Played Backward"
+    "pairTitle": "The Recording That Played Backward"
   },
   "story-212": {
     "page": 3,
@@ -1397,7 +1397,7 @@
     "listen": "Trace the crunchy outside corners with a finger. Ask which pieces a cousin would want to swap.",
     "compare": "Mina has four corners and Liv has two seats beside Grandpa. How does each girl make room for more people to share?",
     "pairId": "story-269",
-    "pairTitle": "Table for Ten, Please"
+    "pairTitle": "Who Can Sit Beside Grandpa?"
   },
   "story-214": {
     "page": 7,
@@ -1405,7 +1405,7 @@
     "listen": "Give two possible reasons for the silence. Turn the page and count the children who appear.",
     "compare": "Where would you have to look to spot the striped towel? Where would you have to look to spot the yellow beak?",
     "pairId": "story-237",
-    "pairTitle": "Noon in the Bird Blind"
+    "pairTitle": "Where Is That Bird?"
   },
   "story-215": {
     "page": 4,
@@ -1413,7 +1413,7 @@
     "listen": "Follow the bright shape until it crosses the shaded stripe. Match that stripe to the warm part of the tray.",
     "compare": "What moves the patch of light in the bakery, and what breaks up the picture of a roof on the water?",
     "pairId": "story-233",
-    "pairTitle": "Paint Me a Lake"
+    "pairTitle": "Why Does the Roof Look Wavy?"
   },
   "story-216": {
     "page": 8,
@@ -1421,7 +1421,7 @@
     "listen": "Find the three scarves on the earlier page. Let children show how six travelers could wear them.",
     "compare": "Which tiny costume details help you guess what will happen onstage with the travelers and with Rue?",
     "pairId": "story-254",
-    "pairTitle": "Winter in the Costume Room"
+    "pairTitle": "Paper Snow for Rue’s Dance"
   },
   "story-217": {
     "page": 6,
@@ -1429,7 +1429,7 @@
     "listen": "Look for the wave back to the winner. Invite children to suggest what that player might be saying with a hand.",
     "compare": "What do the waving hands in the chess film and Nell’s little lean in the porch film help explain?",
     "pairId": "story-250",
-    "pairTitle": "The Fifth Singer"
+    "pairTitle": "The Extra Sound on the Recording"
   },
   "story-218": {
     "page": 5,
@@ -1437,7 +1437,7 @@
     "listen": "Find the shape that matches a window across the street. Ask why the same stamp might appear on three labels.",
     "compare": "What do the bakery order and the bottle slip each explain that the first set of numbers leaves out?",
     "pairId": "story-258",
-    "pairTitle": "Keep the Change"
+    "pairTitle": "Why Did Dad Give Back Four Dollars?"
   },
   "story-219": {
     "page": 3,
@@ -1453,7 +1453,7 @@
     "listen": "Ask what each child did with the red fish kite. Try writing a headline that gives both children credit.",
     "compare": "How can one kite need two tickets while two people at the concert can share one program?",
     "pairId": "story-223",
-    "pairTitle": "How Many Is Everybody?"
+    "pairTitle": "One Program for Each Family"
   },
   "story-221": {
     "page": 8,
@@ -1469,7 +1469,7 @@
     "listen": "Imagine showing the grandparents a pear-colored wall. Ask which memory that color would match.",
     "compare": "How could you fit both walls of the inn in one picture, and both foxes in one picture?",
     "pairId": "story-268",
-    "pairTitle": "Foxes in the Family Album"
+    "pairTitle": "One Fox or Two?"
   },
   "story-223": {
     "page": 6,
@@ -1485,7 +1485,7 @@
     "listen": "Use a finger to follow the cart’s path both times. The wheel changes sides while the cart still heads for the same door.",
     "compare": "How do a rolling marble and three drawings of puddles help the children find low spots?",
     "pairId": "story-235",
-    "pairTitle": "Queen of the Empty Lot"
+    "pairTitle": "A Dry Place to Play Ball"
   },
   "story-225": {
     "page": 8,
@@ -1493,7 +1493,7 @@
     "listen": "Return to the row of white triangles Eve saw through her lens. Ask what a quick look from above might miss.",
     "compare": "What does the black card help Eve see, and what does the dark screen help Izzy see?",
     "pairId": "story-229",
-    "pairTitle": "Midday at Bat"
+    "pairTitle": "Where Is the Ball?"
   },
   "story-226": {
     "page": 6,
@@ -1501,7 +1501,7 @@
     "listen": "Trace the curve that Bo followed on the map. Notice what the children moved away from when they stepped toward each other.",
     "compare": "Where would you stand to catch Eve’s whisper? Where does Tess ask Mina to listen for her last note?",
     "pairId": "story-242",
-    "pairTitle": "Both Ends of the Violin"
+    "pairTitle": "Can You Hear the Last Note?"
   },
   "story-227": {
     "page": 8,
@@ -1509,7 +1509,7 @@
     "listen": "Compare the edge of the old photo with the middle of the new one. Welcome ideas about who might keep the second print.",
     "compare": "How do the letters in a collar and the red stitches on a bag help two children find someone from the past?",
     "pairId": "story-236",
-    "pairTitle": "The Baker’s Other Signature"
+    "pairTitle": "The Mark on the Loaf"
   },
   "story-228": {
     "page": 3,
@@ -1517,7 +1517,7 @@
     "listen": "Listen for the moon-shaped window. Follow that shape to the place where Hal waves.",
     "compare": "Jun finds three names for one place. Mina hears one name for two fish. What can they each draw to clear things up?",
     "pairId": "story-255",
-    "pairTitle": "Eleven O’Clock at the Fish Market"
+    "pairTitle": "Which Fish Was in the Soup?"
   },
   "story-229": {
     "page": 8,
@@ -1525,7 +1525,7 @@
     "listen": "Recall Cal’s idea that having an audience made her nervous. Ask what she can show him now that the screen is up.",
     "compare": "Which white things are hard to see in these stories? How does changing what’s behind them help?",
     "pairId": "story-225",
-    "pairTitle": "Snow in the Greenhouse"
+    "pairTitle": "What’s on the Leaves?"
   },
   "story-230": {
     "page": 5,
@@ -1533,7 +1533,7 @@
     "listen": "Find the patch where the swings stand today. Listen for what is missing there while the gate tree is already growing.",
     "compare": "How do several years of class pictures and a row of dated beach photos help each child check a first guess?",
     "pairId": "story-221",
-    "pairTitle": "No Beach in February"
+    "pairTitle": "Where Did the Beach Go?"
   },
   "story-231": {
     "page": 4,
@@ -1541,7 +1541,7 @@
     "listen": "Let children act out lifting the dish. Ask how the stone dish could help the little star get such a high number.",
     "compare": "What do the biscuit judges change before weighing again, and what does Izzy change before racing again?",
     "pairId": "story-246",
-    "pairTitle": "Please Count My Left Hand"
+    "pairTitle": "A Fair Race with Blocks"
   },
   "story-232": {
     "page": 4,
@@ -1549,7 +1549,7 @@
     "listen": "Tap a finger, then give your other hand a little shake. Ask what Eve would expect the bed to do after another knock.",
     "compare": "What does Dad do to quiet the bed at night, and what does he do to bring the attic waves back early?",
     "pairId": "story-245",
-    "pairTitle": "The Attic Ocean"
+    "pairTitle": "What’s That Noise Upstairs?"
   },
   "story-233": {
     "page": 8,
@@ -1557,7 +1557,7 @@
     "listen": "Compare the neat red tiles with the curling ribbon. Let a child tell what Flint did between the two views.",
     "compare": "If Flint holds his paddle still and the neighbor stops turning the blind, what will each child see next?",
     "pairId": "story-215",
-    "pairTitle": "Melted at Two"
+    "pairTitle": "Why Did the Chocolate Curls Melt?"
   },
   "story-234": {
     "page": 7,
@@ -1565,7 +1565,7 @@
     "listen": "Go back to the old floor plan. Let children describe which part of the room survived when the builders took out a wall.",
     "compare": "What is left of room eight for Liv to find, and what is left of the dance floor for Bess to find?",
     "pairId": "story-266",
-    "pairTitle": "Beyond the Last Fence"
+    "pairTitle": "Where Was Nell’s Ticket Window?"
   },
   "story-235": {
     "page": 5,
@@ -1597,7 +1597,7 @@
     "listen": "Follow a drop from the low corner of the roof to the bench. Ask what shakes it loose.",
     "compare": "Where was the water hiding before it appeared on Aiden’s sleeve and inside Pip’s jar?",
     "pairId": "story-251",
-    "pairTitle": "Clear Skies Inside"
+    "pairTitle": "Mist Inside the Jar"
   },
   "story-239": {
     "page": 4,
@@ -1605,7 +1605,7 @@
     "listen": "Imagine moving the ball before the umpire stretches the string. Ask what the two chalk marks could still tell you.",
     "compare": "The umpire pulls a string straight and Betty bends hers. What is each person trying to follow?",
     "pairId": "story-253",
-    "pairTitle": "The Wrong Winner"
+    "pairTitle": "Two Prizes for Sunflowers"
   },
   "story-240": {
     "page": 2,
@@ -1621,7 +1621,7 @@
     "listen": "Listen for the woman who knows about the runaway rolls and the neighbor who wants to hear the ending. Count the newcomers.",
     "compare": "How do borrowed chairs and two soccer cones help people join in when they might have missed out?",
     "pairId": "story-209",
-    "pairTitle": "Extra Time for Izzy"
+    "pairTitle": "Where Can Izzy Practice?"
   },
   "story-242": {
     "page": 3,
@@ -1629,7 +1629,7 @@
     "listen": "Ask whose violin filled the room. Listen for a reason to try something else before buying a bigger one.",
     "compare": "What does Tess watch on her violin and on the music fence to find out why a note sounds wrong?",
     "pairId": "story-256",
-    "pairTitle": "Tuning Day at the Playground"
+    "pairTitle": "The Buzzing Music Fence"
   },
   "story-243": {
     "page": 5,
@@ -1637,7 +1637,7 @@
     "listen": "Ask children to describe what happens as the dough slips off the spoon. Match the little point to the bird in the guide.",
     "compare": "How does a beak help Bo make a pretend bird, and a tail help Mina find a real fish?",
     "pairId": "story-255",
-    "pairTitle": "Eleven O’Clock at the Fish Market"
+    "pairTitle": "Which Fish Was in the Soup?"
   },
   "story-244": {
     "page": 6,
@@ -1645,7 +1645,7 @@
     "listen": "Follow the second cane back to Jun’s bed. Let Mina explain how she could pick his berries while staying on her own side.",
     "compare": "Where do the berry canes go as they cross the fence, and where does the yarn go as it crosses the loom?",
     "pairId": "story-257",
-    "pairTitle": "An Extra Yard of Cloth"
+    "pairTitle": "Why Did Mina Run Out of Yarn?"
   },
   "story-245": {
     "page": 8,
@@ -1653,7 +1653,7 @@
     "listen": "Imagine Dad takes his shower at six tomorrow. Invite children to suggest a new name for Bo’s recording.",
     "compare": "What makes the inn sound like an ocean in the morning and feel like a ship at night?",
     "pairId": "story-232",
-    "pairTitle": "The Midnight Voyage"
+    "pairTitle": "Why Is the Bed Shaking?"
   },
   "story-246": {
     "page": 7,
@@ -1661,7 +1661,7 @@
     "listen": "Read each column aloud. Notice that the lead changes sides, then add the two times for each player.",
     "compare": "Whose score gets a boost from where the blocks start? Which biscuit gets a boost from its dish?",
     "pairId": "story-231",
-    "pairTitle": "The Biscuit That Broke the Scale"
+    "pairTitle": "Which Dog Biscuit Weighs the Most?"
   },
   "story-247": {
     "page": 7,
@@ -1677,7 +1677,7 @@
     "listen": "Listen for the knock when the box tips. Ask which part Gil has checked and where Rue should listen next.",
     "compare": "What bumps together inside the crate and outside the bedroom to make two mysterious knocks?",
     "pairId": "story-232",
-    "pairTitle": "The Midnight Voyage"
+    "pairTitle": "Why Is the Bed Shaking?"
   },
   "story-249": {
     "page": 7,
@@ -1717,7 +1717,7 @@
     "listen": "Let Aiden explain what his pole showed and Betty explain what her string showed. Ask for a prize name for each result.",
     "compare": "How could a straight ruler miss part of a sunflower stem or part of a row of yarn?",
     "pairId": "story-257",
-    "pairTitle": "An Extra Yard of Cloth"
+    "pairTitle": "Why Did Mina Run Out of Yarn?"
   },
   "story-254": {
     "page": 7,
@@ -1725,7 +1725,7 @@
     "listen": "Find the loop again. Ask why Rue might want to wait until the very last turn before she pulls it.",
     "compare": "What makes the audience see winter in July, and what keeps six tiny travelers warm on a snowy road?",
     "pairId": "story-216",
-    "pairTitle": "A Suitcase Full of Winter"
+    "pairTitle": "Six Tiny Coats in a Suitcase"
   },
   "story-255": {
     "page": 6,
@@ -1733,7 +1733,7 @@
     "listen": "Go back to Dad’s picture and trace the edge of the tail. Ask which of the two shapes it matches.",
     "compare": "Which familiar name could send a shopper home with a different fish, and which old name could make a visitor miss the bus stop?",
     "pairId": "story-228",
-    "pairTitle": "One Bus, Three Names"
+    "pairTitle": "Three Names for One Street"
   },
   "story-256": {
     "page": 8,
@@ -1749,7 +1749,7 @@
     "listen": "Have a finger travel over and under pretend threads. Compare that path with a straight trip across the loom.",
     "compare": "What does Mina learn by straightening a thread that Betty learns by laying out her string?",
     "pairId": "story-253",
-    "pairTitle": "The Wrong Winner"
+    "pairTitle": "Two Prizes for Sunflowers"
   },
   "story-258": {
     "page": 4,
@@ -1757,7 +1757,7 @@
     "listen": "Follow the four bottles to the separate slip. Ask a child to use four pretend quarters to show the extra dollar.",
     "compare": "What does Tess have to count besides the shopping, and what does Mina have to check besides the basket sales?",
     "pairId": "story-218",
-    "pairTitle": "Three Baskets Short"
+    "pairTitle": "Three Missing Baskets of Strawberries"
   },
   "story-259": {
     "page": 6,
@@ -1765,7 +1765,7 @@
     "listen": "Ask who made the stitches and how small she was then. Imagine Liv introducing that part of the blanket to a visitor.",
     "compare": "What was Nell doing between customers at the ticket window, and where can Bess find that window years later?",
     "pairId": "story-266",
-    "pairTitle": "Beyond the Last Fence"
+    "pairTitle": "Where Was Nell’s Ticket Window?"
   },
   "story-260": {
     "page": 5,
@@ -1773,7 +1773,7 @@
     "listen": "Try tapping out left, right, left. Look for the same nick on every heel and ask what one boot could do.",
     "compare": "Which marks make Cal think of one boot used over and over, and which marks show Betty two different foxes?",
     "pairId": "story-268",
-    "pairTitle": "Foxes in the Family Album"
+    "pairTitle": "One Fox or Two?"
   },
   "story-261": {
     "page": 4,
@@ -1781,7 +1781,7 @@
     "listen": "Return to the roof window. Ask whether the stars have moved or Burrow has changed where he is looking from.",
     "compare": "How do the pines help Burrow turn his map the right way, and how do the flowers help Bess turn her picture?",
     "pairId": "story-266",
-    "pairTitle": "Beyond the Last Fence"
+    "pairTitle": "Where Was Nell’s Ticket Window?"
   },
   "story-262": {
     "page": 3,
@@ -1789,7 +1789,7 @@
     "listen": "Compare the quiet night with the moment Bo plays. Ask what you would expect to see if someone had been eating there overnight.",
     "compare": "Why does Bo try different notes in the tower but try the same panel at two different volumes in the park?",
     "pairId": "story-256",
-    "pairTitle": "Tuning Day at the Playground"
+    "pairTitle": "The Buzzing Music Fence"
   },
   "story-263": {
     "page": 5,
@@ -1805,7 +1805,7 @@
     "listen": "Compare the hill with the level path beside the beach. Ask where the group could walk farther in the same time.",
     "compare": "Where would you put a bench on Jun’s trail, and where would you put a chair on Eve’s tour?",
     "pairId": "story-241",
-    "pairTitle": "Our Seats Are Somewhere Else"
+    "pairTitle": "A Place to Rest"
   },
   "story-265": {
     "page": 6,
@@ -1813,7 +1813,7 @@
     "listen": "Let Betty and Aiden each explain when they marked the score. Ask which button should go back in the tin.",
     "compare": "Why are two marks for one catch a mistake while two tickets for one kite make sense?",
     "pairId": "story-220",
-    "pairTitle": "A Ticket for the Wind"
+    "pairTitle": "Twelve Tickets and Six Kites"
   },
   "story-266": {
     "page": 8,
@@ -1829,7 +1829,7 @@
     "listen": "Count the tables on both sides of the hall. Imagine each cook lifting the lid of a separate pot.",
     "compare": "If you count only the cooks or only the families, what else must you find out before you know how many bowls or programs to bring?",
     "pairId": "story-223",
-    "pairTitle": "How Many Is Everybody?"
+    "pairTitle": "One Program for Each Family"
   },
   "story-268": {
     "page": 8,
@@ -1837,7 +1837,7 @@
     "listen": "Ask what the wide picture proves about the two older foxes. Welcome questions about which foxes might appear years later.",
     "compare": "When do two pictures help Tess see the whole story, and when does one wide picture help Aiden more?",
     "pairId": "story-222",
-    "pairTitle": "Yellow House, Green House"
+    "pairTitle": "What Color Was the Inn?"
   },
   "story-269": {
     "page": 8,
@@ -1853,6 +1853,6 @@
     "listen": "Look for the little jump he remembers. Read on to check where it turns up when the tape runs the other way.",
     "compare": "Which sound helps Bo put the march back in order, and which sound helps Cal line up the two recordings at the pond?",
     "pairId": "story-211",
-    "pairTitle": "Rush Hour for Frogs"
+    "pairTitle": "Can You Hear the Frogs?"
   }
 }

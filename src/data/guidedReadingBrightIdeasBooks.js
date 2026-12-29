@@ -119,12 +119,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "How did Dot make the leaf’s lines show?",
-        "listenFor": "Leaf under paper; crayon rubbed on top; matching lines appeared."
+        "listenFor": "She put the leaf under the paper and rubbed a crayon over the paper."
       },
       "visual": {
         "page": 8,
         "prompt": "What matches on the leaf and paper?",
-        "lookFor": "Central line, side branches and outside shape."
+        "lookFor": "Both have the same shape, a line down the middle and smaller lines going out to the sides."
       }
     },
     "levelRationale": "One concrete clause per page, recurring leaf/paper/lines, and a visible ordered process. Raised and rubbing merit oral meaning support without raising the simple printed syntax.",
@@ -269,12 +269,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "Why did Sam turn the puppet?",
-        "listenFor": "Dot could see only its back; turning revealed its face."
+        "listenFor": "Dot could only see the back of the puppet. Sam turned it so she could see its face."
       },
       "visual": {
         "page": 3,
         "prompt": "Which part can Dot see?",
-        "lookFor": "Plain sock back faces Dot; eyes face Sam."
+        "lookFor": "Dot can see the back of the sock. The eyes face Sam."
       }
     },
     "levelRationale": "Highly controlled present-tense clauses and repeated concrete nouns support one perspective change and an immediate physical payoff.",
@@ -386,7 +386,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 5,
-        "text": "Its hard back covers its soft legs.",
+        "text": "It forms a ball.\nIts hard back covers its soft legs.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A shaded patch of damp leaf litter beside an old garden log, at close animal scale. The pill bug forms a tight gray ball beside the twig. Exact state: Legs inside; one continuous shell of segments.",
         "imageAlt": "The pill bug forms a tight gray ball beside the twig.",
         "state": "Legs inside; one continuous shell of segments.",
@@ -395,7 +395,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 6,
-        "text": "We wait.\nThe pill bug starts to open.",
+        "text": "We wait. The pill bug starts to uncurl.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A shaded patch of damp leaf litter beside an old garden log, at close animal scale. The pill bug slowly unfolds beside the fallen twig. Exact state: Twig and leaf fixed.",
         "imageAlt": "The pill bug begins to open beside the fallen twig.",
         "state": "Twig and leaf fixed.",
@@ -413,7 +413,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 8,
-        "text": "The little ball can walk again.",
+        "text": "The pill bug walks under the leaf.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A shaded patch of damp leaf litter beside an old garden log, at close animal scale. The pill bug walks back beneath the leaf. Exact state: Walking form returns; no human face or clothing.",
         "imageAlt": "The pill bug walks back under the brown leaf.",
         "state": "Walking form returns; no human face or clothing.",
@@ -429,7 +429,7 @@ const MANUSCRIPTS = deepFreeze([
       "visual": {
         "page": 5,
         "prompt": "Where have the legs gone?",
-        "lookFor": "Inside the curled body, not detached or vanished."
+        "lookFor": "The pill bug has tucked its legs inside the ball."
       }
     },
     "levelRationale": "Short present-tense sentences with changing subjects and simple cause/consequence. Soft/hard and curling require a modest contrast beyond A.",
@@ -465,9 +465,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Read the sequence and explain the change from walking to a ball and back.",
       "fluency": "Reread pages 4–8 with a brief pause after We wait."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:e6dd5e918b608896",
-    "reviewedManuscriptSha256": "6e4bfa799888166213e146ce0217cf613a7bbc3ae5961ba939ef2aed950e9400",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:4cf583bf5664ebf3",
+    "reviewedManuscriptSha256": "f39a31af32385b7f853f1365b61e7cdc3745942c7859afc68a2ceed5a0b3061a",
     "readingMode": "predictable-levelled",
     "additionalPrerequisites": []
   },
@@ -576,12 +576,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "What made the separate rings become a chain?",
-        "listenFor": "Each open strip went through the previous ring before its ends were joined."
+        "listenFor": "They put each strip through a ring before joining the ends of the strip."
       },
       "visual": {
         "page": 5,
         "prompt": "How are the two rings held together?",
-        "lookFor": "One loop passes through the other; edges are not simply touching."
+        "lookFor": "One ring goes through the other."
       }
     },
     "levelRationale": "Short present-tense narration uses one or two sentences per page and a concrete failed attempt followed by repair. The reader follows how passing a strip through another ring produces a connected chain.",
@@ -751,12 +751,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "How can the same strap hold shut and open again?",
-        "listenFor": "Hooks catch loops when pressed, then release when peeled."
+        "listenFor": "When we press the strips together, the hooks catch the loops. We can pull them apart again."
       },
       "visual": {
         "page": 6,
         "prompt": "What is holding the two surfaces together?",
-        "lookFor": "Curved hooks caught through soft loops."
+        "lookFor": "The little hooks curl through the loops."
       }
     },
     "levelRationale": "Short sentences name the parts of a familiar strap. Readers connect the close-up hooks and loops to the whole strap, then track how pulling releases it and pressing closes it again. The change of scale and reversible cause support App C.",
@@ -933,12 +933,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "Why is the towel useful for wiping the tray?",
-        "listenFor": "It takes in water; the umbrella’s tested surface lets drops roll off."
+        "listenFor": "The towel soaks up the water."
       },
       "visual": {
         "page": 6,
         "prompt": "Where is the water on this page?",
-        "lookFor": "In the towel’s growing damp patch."
+        "lookFor": "The wet patch on the towel is getting bigger."
       }
     },
     "levelRationale": "B-sized print supports App C comparative inference: drops persist in two different states and the final generalization is limited to tested fabrics.",
@@ -1042,7 +1042,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 4,
-        "text": "The ball hits the border.\nThree pieces scatter.",
+        "text": "The ball hits the pattern. Three pieces scatter.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A dry garden path beside a small square flower bed in afternoon light. The ball scatters two pebbles and one leaf from the corner. Exact state: Exactly three displaced pieces; nine remain.",
         "imageAlt": "The ball scatters two pebbles and one leaf from the corner.",
         "state": "Exactly three displaced pieces; nine remain.",
@@ -1069,7 +1069,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 7,
-        "text": "Dot points to the part still in place.",
+        "text": "Dot points to a pebble beside a leaf.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A dry garden path beside a small square flower bed in afternoon light. Dot points to an undisturbed pebble-leaf pair. Exact state: Clue precedes repair.",
         "imageAlt": "Dot points to an undisturbed pebble-leaf pair.",
         "state": "Clue precedes repair.",
@@ -1087,7 +1087,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 9,
-        "text": "The border matches all the way around.",
+        "text": "Now a leaf comes after each pebble again.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A dry garden path beside a small square flower bed in afternoon light. Dot checks the complete alternating border with Sam. Exact state: No remaining damage or incorrect pair.",
         "imageAlt": "Dot and Sam check the completed alternating border.",
         "state": "No remaining damage or incorrect pair.",
@@ -1107,7 +1107,7 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "What helped Sam put the pieces back correctly?",
-        "listenFor": "The intact part showed the repeat; he followed pebble then leaf."
+        "listenFor": "Dot showed him a pebble beside a leaf. Sam put a leaf after each pebble."
       },
       "visual": {
         "page": 6,
@@ -1153,9 +1153,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Read and retell the accident, wrong repair and useful clue without guessing words from the pattern picture.",
       "fluency": "Reread page 2 rhythmically, then read page 6 slowly enough to hear the mismatch."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:eb3a2980ac31c7fd",
-    "reviewedManuscriptSha256": "3ea5a33b129d80734c8bd37b2f5ee6fd686e0b147acbaa2823ebd8cd8cbeb028",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:d9050f8ebc990cc2",
+    "reviewedManuscriptSha256": "f17bf46669bbd37d9fa1aed2b5ac45d243b79faf10d5136ef789ce7bad17ca78",
     "readingMode": "predictable-levelled",
     "additionalPrerequisites": []
   },
@@ -1287,13 +1287,13 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "Follow the squeeze. What happens between the lever and wheel?",
-        "listenFor": "Lever pulls cable; arms bring pads to rim; friction slows wheel."
+        "prompt": "What happens when Sam squeezes the brake lever?",
+        "listenFor": "The cable pulls the brake arms together. The pads rub against the rim and slow the wheel."
       },
       "visual": {
         "page": 5,
         "prompt": "Are the pads touching the tire or the rim?",
-        "lookFor": "Pads contact the metal rim below the rubber tire."
+        "lookFor": "The pads press on the metal rim just below the rubber tire."
       }
     },
     "levelRationale": "Compact C print carries a four-part mechanism, spatial reference and the new term friction. Repeated causal observation and release/retest make App D appropriate.",
@@ -1449,7 +1449,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 9,
-        "text": "Without emptying the gauge, the showers would mix.\nWe could not read the second shower by itself.",
+        "text": "What if Dot left the first five millimeters in the gauge?\nThe next reading would include both showers.",
         "imageBrief": "Explanatory reset view: the tube is empty and Dad has the two readings and one blue pencil. This is not a third measurement. Clean bright outlined flat cartoon, preserving the accepted scale and gauge master.",
         "imageAlt": "Dot indicates the empty gauge while Dad holds the two recorded amounts, five and ten.",
         "state": "Explanatory reset view: the tube is empty and Dad has the two readings and one blue pencil. This is not a third measurement.",
@@ -1469,12 +1469,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "Why did Dot empty the gauge after the first reading?",
-        "listenFor": "So the next amount represented only the second shower."
+        "listenFor": "Dot wanted to measure just the rain from the second shower."
       },
       "visual": {
         "page": 7,
-        "prompt": "What must the water level line up with?",
-        "lookFor": "The ten-millimeter mark on the same upright gauge."
+        "prompt": "Which mark does the water reach after the second shower?",
+        "lookFor": "The water reaches the ten-millimeter mark."
       }
     },
     "levelRationale": "An explicit two-event comparison requires measurement vocabulary, retained numbers and a counterfactual about mixed readings, within short C sentences.",
@@ -1515,9 +1515,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Read the two measurements and explain which shower left more, using the text rather than a guessed picture height.",
       "fluency": "Reread pages 5–8 with clear pauses after each measurement."
     },
-    "reviewedAt": "2026-12-13",
-    "reviewedTextFingerprint": "fnv1a64:7239572bcc8a6ae5",
-    "reviewedManuscriptSha256": "377371cb6b1caa82f4af71dafe2c43ebf416e5db326e79c07e82bd95a00b9e27",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:f91c48c36c579eb8",
+    "reviewedManuscriptSha256": "07c73dd122f1d59f3108f141180cbb679728f64dfa13c62d87a294b534e1eedb",
     "readingMode": "predictable-levelled",
     "additionalPrerequisites": []
   },
@@ -1643,7 +1643,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 10,
-        "text": "A beak, two feet, and many grass strips make this hanging shelter.\nThe weave holds the shape.",
+        "text": "The bird used its beak and feet to weave the grass.\nNow the grass holds together in a nest.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. One leafy tree beside grass in sub-Saharan Africa during the village weaver’s breeding season. The completed woven nest hangs from its original branch with the male beside it. Exact state: Same nest and lower entrance; useful synthesis rather than universal claim.",
         "imageAlt": "The male weaver perches beside the completed hanging nest.",
         "state": "Same nest and lower entrance; useful synthesis rather than universal claim.",
@@ -1654,12 +1654,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "What holds the grass strips together in the nest?",
-        "listenFor": "They pass around and through other strips; the nest is woven and attached to the branch."
+        "listenFor": "The bird weaves each strip over and under other strips of grass."
       },
       "visual": {
         "page": 7,
         "prompt": "Where is the way into this nest?",
-        "lookFor": "An opening underneath, leading up into the enclosed chamber."
+        "lookFor": "The opening is at the bottom. It leads up into the nest."
       }
     },
     "levelRationale": "Close construction steps, growth over time and specialized weaving/entrance vocabulary require linked spatial explanation beyond App C, while print remains compact.",
@@ -1700,9 +1700,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Read how one strip becomes part of a whole nest; explain why these pages need this order.",
       "fluency": "Reread pages 3–6 in smooth action phrases, slowing to clarify over and under."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:1efc4b3863027c47",
-    "reviewedManuscriptSha256": "83eb157020172f7d952c0d9762e698e6ab30bf1585d47ba51b7478d13c63985e",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:2ea19945c50a5b26",
+    "reviewedManuscriptSha256": "f13996edad765311ac000e7d23e96ead64f9a3702ab954b91204dd549d5e1fd4",
     "readingMode": "predictable-levelled",
     "additionalPrerequisites": []
   },
@@ -1746,7 +1746,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 2,
-        "text": "Dot rolls and follows the path.\nAt the fork, an arrow sends her counter around a bend.",
+        "text": "Dot rolls the die. Where the path splits in two, she follows the arrow around a bend.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. Sam and Dot sit at the oak playroom table with a homemade board game. Dot moves the blue counter from the fork onto a curved return path. Exact state: Arrow points back to space five, not finish branch.",
         "imageAlt": "Dot moves the blue counter from the fork onto a curved return path.",
         "state": "Arrow points back to space five, not finish branch.",
@@ -1809,7 +1809,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 9,
-        "text": "They put both counters back at the start.\nThis time, the same rules can lead either player to the picnic.",
+        "text": "They put both counters back at the start. Now the arrow points toward the picnic.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. Sam and Dot sit at the oak playroom table with a homemade board game. Both counters restart side by side after the correction. Exact state: No player keeps an unfair lead.",
         "imageAlt": "Both counters restart side by side after the correction.",
         "state": "No player keeps an unfair lead.",
@@ -1828,13 +1828,13 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why could a bigger roll not fix the first game?",
-        "listenFor": "The arrow always sent counters back; the route, not the die, needed changing."
+        "prompt": "Why did the players keep going back, even after a big roll?",
+        "listenFor": "Every time they reached the arrow, it sent them back. Even a big roll took them the same way."
       },
       "visual": {
         "page": 7,
         "prompt": "Which branch would let a player finish?",
-        "lookFor": "The forward branch toward the picnic, rather than the return loop."
+        "lookFor": "The path that goes straight to the picnic lets them finish."
       }
     },
     "levelRationale": "Varied dialogue and a fair diagram clue sustain a ten-step causal investigation. Reader must reject a luck explanation and track a changed rule.",
@@ -1875,9 +1875,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Read the failed rolls and traced route, then explain the change that makes the finish reachable.",
       "fluency": "Reread Sam’s first confident line and final Again? with their different meanings."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:d5c3f9d8b26a9a26",
-    "reviewedManuscriptSha256": "7096a90cb7627787438d1cbcb8538384dfad81b0bd7ab274da1adb3e9cd9eed7",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:db3a30913ffd4157",
+    "reviewedManuscriptSha256": "46bd868c9e8f3eb2f285565ae00ff116675a694ae4c6e255b48cb71ec50f55f4",
     "readingMode": "predictable-levelled",
     "additionalPrerequisites": []
   },
@@ -1922,7 +1922,7 @@ const MANUSCRIPTS = deepFreeze([
     "pages": [
       {
         "pageNumber": 1,
-        "text": "This smooth bottle began as sand and broken glass.\nHow did those pieces become one clear container?",
+        "text": "This bottle began as sand and pieces of old glass.\nHow did they turn into a bottle?",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. An illustrated container-glass factory sequence, ending at a kitchen table; all factory workers are adults behind appropriate barriers. A clear bottle stands beside separate small displays of sand, minerals and glass pieces. Exact state: Diagrammatic comparison, not ingredients inside finished bottle.",
         "imageAlt": "A clear bottle stands beside separate small displays of sand, minerals and glass pieces.",
         "state": "Diagrammatic comparison, not ingredients inside finished bottle.",
@@ -1940,7 +1940,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 3,
-        "text": "Clean recycled glass can join the mix.\nThese small glass pieces are called cullet.",
+        "text": "Workers add small pieces of clean glass from old bottles and jars.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. An illustrated container-glass factory sequence, ending at a kitchen table; all factory workers are adults behind appropriate barriers. Clean glass fragments move toward a measured batch beside the raw ingredients. Exact state: Cullet safely contained; no children handling shards.",
         "imageAlt": "Clean glass fragments move toward a measured batch beside the raw ingredients.",
         "state": "Cullet safely contained; no children handling shards.",
@@ -1949,7 +1949,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 4,
-        "text": "The ingredients are measured and mixed.\nThe batch goes into a very hot furnace.",
+        "text": "Workers mix everything together.\nThey put the mixture into a very hot oven called a furnace.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. An illustrated container-glass factory sequence, ending at a kitchen table; all factory workers are adults behind appropriate barriers. Measured materials enter an enclosed industrial furnace. Exact state: No finished bottle yet; adults behind barrier.",
         "imageAlt": "Measured materials enter an enclosed industrial furnace.",
         "state": "No finished bottle yet; adults behind barrier.",
@@ -1958,7 +1958,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 5,
-        "text": "Heat changes the batch into molten glass.\nMolten means melted and able to flow.",
+        "text": "The heat melts the mixture into glass.\nThe melted glass is hot enough to flow.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. An illustrated container-glass factory sequence, ending at a kitchen table; all factory workers are adults behind appropriate barriers. A cutaway reveals glowing molten glass inside the furnace. Exact state: Illustrated cutaway, enclosed real equipment outside.",
         "imageAlt": "A cutaway reveals glowing molten glass inside the furnace.",
         "state": "Illustrated cutaway, enclosed real equipment outside.",
@@ -1967,7 +1967,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 6,
-        "text": "A machine cuts the molten glass into portions.\nEach glowing portion is called a gob.",
+        "text": "A machine cuts off a piece of hot glass.\nOne piece makes one bottle.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. An illustrated container-glass factory sequence, ending at a kitchen table; all factory workers are adults behind appropriate barriers. One molten glass gob drops into the forming machine. Exact state: Only one tracked gob emphasized; no hand-held cutting.",
         "imageAlt": "One molten glass gob drops into the forming machine.",
         "state": "Only one tracked gob emphasized; no hand-held cutting.",
@@ -1976,7 +1976,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 7,
-        "text": "The gob enters a mold.\nThe mold gives the bottle its shape.",
+        "text": "The hot glass drops into a mold.\nThe mold gives the bottle its shape.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. An illustrated container-glass factory sequence, ending at a kitchen table; all factory workers are adults behind appropriate barriers. A cutaway mold holds the forming glass. Exact state: Same future bottle outline; mold remains closed during forming.",
         "imageAlt": "A cutaway mold holds the forming glass.",
         "state": "Same future bottle outline; mold remains closed during forming.",
@@ -2003,7 +2003,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 10,
-        "text": "The bottles cool slowly in the oven. This helps keep the glass from cracking. This step is called annealing.",
+        "text": "The glass cools slowly. This helps keep it from cracking.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. An illustrated container-glass factory sequence, ending at a kitchen table; all factory workers are adults behind appropriate barriers. A row of identical bottles passes along the cooling tunnel toward its cooler end. Exact state: No visible stress cracks as normal outcome.",
         "imageAlt": "A row of identical bottles passes along the cooling tunnel toward its cooler end.",
         "state": "No visible stress cracks as normal outcome.",
@@ -2032,12 +2032,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "Why is making a bottle more than pouring sand into a shape?",
-        "listenFor": "Ingredients must melt, be formed hollow, cool under control and be checked."
+        "listenFor": "The ingredients have to melt first. The glass has to be shaped, cooled slowly and checked."
       },
       "visual": {
         "page": 8,
         "prompt": "Where will the drink fit?",
-        "lookFor": "Inside the hollow space, not inside a solid lump of glass."
+        "lookFor": "The drink goes in the empty space inside the bottle."
       }
     },
     "levelRationale": "Twelve linked transformations, unfamiliar process terms and distinctions between material, shape and controlled cooling create App E explanatory demands despite compact C pages.",
@@ -2078,9 +2078,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Read one transformation at a time; explain what changes and what has not yet happened.",
       "fluency": "Reread the closing spread. Pause briefly after the first sentence to connect how the mold shapes the glass with what the bottle can do."
     },
-    "reviewedAt": "2026-11-22",
-    "reviewedTextFingerprint": "fnv1a64:d71fd163066bfc29",
-    "reviewedManuscriptSha256": "b9c89fde286de4eacc965b21a39dd754c40a92fd3a7b2768305edf2644894abb",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:d5e956261ea38afd",
+    "reviewedManuscriptSha256": "4cc33e061f57a58f0b2b44c1a8bb075914c83cdd98fcc5df5b95126a02be0b40",
     "readingMode": "predictable-levelled",
     "additionalPrerequisites": []
   },
@@ -2194,7 +2194,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 8,
-        "text": "Color is only part of the disguise.\nThe skin can also look smoother or bumpier.",
+        "text": "Look at the skin up close.\nIt can be smooth or full of bumps.",
         "imageBrief": "The octopus rests beside a rock with rounded bumps raised on its skin.",
         "imageAlt": "The octopus rests beside a rock with rounded bumps raised on its skin.",
         "state": "The octopus rests beside a rock with rounded bumps raised on its skin.",
@@ -2230,7 +2230,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 12,
-        "text": "The rocks did not grow an eye.\nA living octopus changed the way its body looked.",
+        "text": "The eye belongs to the octopus.\nIts skin matches the colors and bumps of the rocks.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A cool rocky northeast Pacific seabed; one giant Pacific octopus is followed at a respectful distance. The octopus lifts an arm away from the opening rocks, revealing itself. Exact state: Gentle factual payoff; rocks remain faceless.",
         "imageAlt": "The octopus lifts an arm away from the opening rocks, revealing itself.",
         "state": "Gentle factual payoff; rocks remain faceless.",
@@ -2240,13 +2240,13 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "What changes, and what stays the same, when this octopus hides?",
-        "listenFor": "Color and skin texture change; it remains the same eight-armed animal."
+        "prompt": "How does the octopus hide? What can you still see among the rocks?",
+        "listenFor": "The colors and bumps on its skin match the rocks. We can still spot an eye and a curling arm."
       },
       "visual": {
         "page": 11,
-        "prompt": "Which visible details belong to the animal rather than the rock?",
-        "lookFor": "An eye and curling arm connect to the hidden body."
+        "prompt": "Which parts of the octopus can you still see?",
+        "lookFor": "You can see one eye and a curling arm."
       }
     },
     "levelRationale": "An observation-to-microscopic-mechanism-to-whole progression requires sustained referents, scale shifts and inference. Technical ideas are explained with short clauses, supporting App E.",
@@ -2287,9 +2287,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Read the whole-to-part explanation, then explain why an outline can be harder to follow.",
       "fluency": "Reread pages 5–8 slowly, grouping each cause with its result."
     },
-    "reviewedAt": "2026-11-22",
-    "reviewedTextFingerprint": "fnv1a64:6f842b51d6288b7b",
-    "reviewedManuscriptSha256": "aeef1e5e65647a1bc07aea854d4b357f97727f2ec9f6c6ee1aba76192020cac1",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:9da8a894026d5a2c",
+    "reviewedManuscriptSha256": "38889de22e8359449084fafa8ef8f3aabf8552f23fc6e1a10d28413f6be037ea",
     "readingMode": "predictable-levelled",
     "additionalPrerequisites": []
   },
@@ -2355,7 +2355,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 4,
-        "text": "Pup noses the empty bowl.\nDot sees the pitcher and remembers Dad’s request. “One second,” she tells Sam.",
+        "text": "Pup nudges the empty bowl with his nose.\nDot remembers the water. “One second,” she tells Sam.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. The same home on one afternoon: playroom adjoining a kitchen with a view of the fenced yard. Pup nudges the empty bowl while Dot looks toward the kitchen pitcher. Exact state: Visible care reminder, no speaking puppy.",
         "imageAlt": "Pup nudges the empty bowl while Dot looks toward the kitchen pitcher.",
         "state": "Visible care reminder, no speaking puppy.",
@@ -2409,7 +2409,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 10,
-        "text": "“Now I can watch the whole game,” Dot says.\nSam stands up all six pins and returns the sand to one end.",
+        "text": "“Now I can watch the whole game,” Dot says.\nSam sets up all six pins and turns the timer over.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. The same home on one afternoon: playroom adjoining a kitchen with a view of the fenced yard. Dot returns to her scoring place while Sam resets pins and timer. Exact state: Fresh equal start; no lost turn hidden.",
         "imageAlt": "Dot returns to her scoring place while Sam resets pins and timer.",
         "state": "Fresh equal start; no lost turn hidden.",
@@ -2437,8 +2437,8 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why was guessing Sam’s score not a solution?",
-        "listenFor": "Dot had not seen the turn; she needed to admit it, finish the other job and agree to restart."
+        "prompt": "Why couldn’t Dot tell Sam his score?",
+        "listenFor": "She missed his turn while she went to get water for Pup. Sam had already stood the pins up again."
       },
       "visual": {
         "page": 6,
@@ -2484,9 +2484,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Read and keep track of both unfinished jobs; retell the moment Dot tells the truth and what happens next.",
       "fluency": "Use different phrasing for Sam’s question, Dot’s admission and her clear later statement."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:40fdb45523d3e8df",
-    "reviewedManuscriptSha256": "749596d83ccdbffc8ab2a5caf4f2ed7dc5fc6d8308662fa00a23ebef2cb717bf",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:8dfb71ec5955655b",
+    "reviewedManuscriptSha256": "2a5f01164ca079d51e1819b8604835156fe58816b20f05cfd5c0d08f7c2e10cf",
     "readingMode": "predictable-levelled",
     "additionalPrerequisites": []
   },
@@ -2545,7 +2545,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 2,
-        "text": "This is one way a footprint can become a fossil.\nMost fresh prints do not last so long.",
+        "text": "Water washes away one print.\nThe other lasts long enough to become a fossil.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A scientifically informed illustrative sequence from an ancient muddy shore through layered sediment to a present-day exposed rock surface. The new three-toed print sits beside another mark partly washed away. Exact state: One possible preservation route, not an inevitable life cycle.",
         "imageAlt": "The new three-toed print sits beside another mark partly washed away.",
         "state": "One possible preservation route, not an inevitable life cycle.",
@@ -2554,7 +2554,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 3,
-        "text": "Ground that is too hard may take no clear print. Very soft mud may fall back into the mark.",
+        "text": "A foot leaves little or no mark on hard ground. In very soft mud, the print can fill in again.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A scientifically informed illustrative sequence from an ancient muddy shore through layered sediment to a present-day exposed rock surface. A simple comparison shows hard ground and slumped mud beside a clear print. Exact state: Three substrate examples clearly separate; no false same-print state.",
         "imageAlt": "A simple comparison shows hard ground and slumped mud beside a clear print.",
         "state": "Three substrate examples clearly separate; no false same-print state.",
@@ -2572,7 +2572,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 5,
-        "text": "More sediment builds above it.\nThe old mark is protected from footsteps and running water at the surface.",
+        "text": "More sand or mud settles on top.\nThese layers of sediment protect the print from footsteps and running water.",
         "imageBrief": "A side cutaway shows a shallow footprint depression under new layers, with a separate top-view inset of its three toes. The footprint is a depression in a horizontal sedimentary surface. A shallow side section plus separate top-view inset identifies the three-toed shape; never represent it standing vertically through strata.",
         "imageAlt": "A side cutaway shows a shallow footprint depression under new layers, with a separate top-view inset of its three toes.",
         "state": "The footprint is a depression in a horizontal sedimentary surface. A shallow side section plus separate top-view inset identifies the three-toed shape; never represent it standing vertically through strata.",
@@ -2599,7 +2599,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 8,
-        "text": "Much later, wind and water wear away rock above the track.\nPart of the old surface becomes bare.",
+        "text": "Much later, wind and water wear away the rock above the print. Now we can see the footprint again.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A scientifically informed illustrative sequence from an ancient muddy shore through layered sediment to a present-day exposed rock surface. Erosion uncovers one edge of the track-bearing layer. Exact state: Removed upper layers; no human digging required.",
         "imageAlt": "Erosion uncovers one edge of the track-bearing layer.",
         "state": "Removed upper layers; no human digging required.",
@@ -2608,7 +2608,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 9,
-        "text": "A scientist finds the mark and records its shape.\nPhotos and measurements help save the evidence.",
+        "text": "A scientist puts a ruler beside the print and takes a photo. The ruler shows how big the print is.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A scientifically informed illustrative sequence from an ancient muddy shore through layered sediment to a present-day exposed rock surface. An adult scientist photographs the footprint with a scale beside it. Exact state: No chiseling or child collection; scale not placed over track.",
         "imageAlt": "An adult scientist photographs the footprint with a scale beside it.",
         "state": "No chiseling or child collection; scale not placed over track.",
@@ -2617,7 +2617,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 10,
-        "text": "Nearby prints form a trackway.\nTheir spacing can give clues about how the animal moved.",
+        "text": "More prints form a row beside the water. This row of footprints is called a trackway.",
         "imageBrief": "Several three-toed prints form a trackway across the same rock surface. Several prints form a narrow trackway; no claim of a specific gait or exact stride is certified by the illustration.",
         "imageAlt": "Several three-toed prints form a trackway across the same rock surface.",
         "state": "Several prints form a narrow trackway; no claim of a specific gait or exact stride is certified by the illustration.",
@@ -2626,7 +2626,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 11,
-        "text": "A print does not tell us everything.\nIts shape alone may not identify the exact dinosaur species.",
+        "text": "Which dinosaur made the prints? More than one kind of dinosaur could leave a print like this.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A scientifically informed illustrative sequence from an ancient muddy shore through layered sediment to a present-day exposed rock surface. The scientist compares the measured print with several plain foot-shape drawings. Exact state: No falsely certain named species identification.",
         "imageAlt": "The scientist compares the measured print with several plain foot-shape drawings.",
         "state": "No falsely certain named species identification.",
@@ -2635,7 +2635,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 12,
-        "text": "The track cannot show the animal’s color.\nThat fact needs other evidence, not a guess from the toes.",
+        "text": "The print shows the shape of the foot.\nScientists need other clues to learn what color the dinosaur was.",
         "imageBrief": "Two differently colored hypothetical dinosaur silhouettes appear above the same three-toed footprint.",
         "imageAlt": "Two differently colored hypothetical dinosaur silhouettes appear above the same three-toed footprint.",
         "state": "Two differently colored hypothetical dinosaur silhouettes appear above the same three-toed footprint.",
@@ -2644,7 +2644,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 13,
-        "text": "We can still say that an animal pressed its foot here.\nThe rock keeps evidence of that moment.",
+        "text": "How many toes can you see in the print? Look for three long marks, one for each toe.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A scientifically informed illustrative sequence from an ancient muddy shore through layered sediment to a present-day exposed rock surface. Close view of the footprint links its deep toe marks to the original step shape. Exact state: Same print preserved; body appearance left uncertain.",
         "imageAlt": "Close view of the footprint links its deep toe marks to the original step shape.",
         "state": "Same print preserved; body appearance left uncertain.",
@@ -2664,12 +2664,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "What can the footprint tell us, and what can it not tell us by itself?",
-        "listenFor": "It records a step and may give movement clues; it cannot show color or always name the exact species."
+        "listenFor": "We can see where the animal stepped. The print can’t tell us what color the animal was."
       },
       "visual": {
         "page": 5,
         "prompt": "What protects the old print here?",
-        "lookFor": "New layers cover the marked surface while preserving its shape."
+        "lookFor": "New layers cover the footprint and keep its shape."
       }
     },
     "levelRationale": "Conditional preservation, geological time, trace/body distinction and limits of inference require specialist understanding across fourteen compact pages. These relationships earn App F without pretending the text is cumulatively decodable.",
@@ -2684,9 +2684,9 @@ const MANUSCRIPTS = deepFreeze([
         "words": [
           "step",
           "print",
-          "track"
+          "trackway"
         ],
-        "model": "Blend step: /s/ /t/ /ɛ/ /p/; print: /p/ /r/ /ɪ/ /n/ /t/; track: /t/ /r/ /æ/ /k/. Keep each consonant audible without inserting extra vowel sounds; ck spells /k/. Frequent-word support: In could, ou spells /ʊ/ and l is silent. In the, th spells /ð/; model its natural sentence vowel, often /ə/. In that, th spells /ð/."
+        "model": "Blend step /s/ /t/ /ɛ/ /p/ and print /p/ /r/ /ɪ/ /n/ /t/. Split trackway into track and way. Blend /t/ /r/ /æ/ /k/, then /w/ /eɪ/. Join the two parts. In track, ck spells /k/. In could, ou spells /ʊ/ and l is silent. In the and that, th spells /ð/."
       },
       "highFrequencyWords": [
         "could",
@@ -2710,9 +2710,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Read the possible sequence, then sort one supported conclusion from one unanswered question.",
       "fluency": "Reread may, can and could accurately; do not turn qualified facts into certainties."
     },
-    "reviewedAt": "2026-11-22",
-    "reviewedTextFingerprint": "fnv1a64:f2b8f7f8f9e09f7c",
-    "reviewedManuscriptSha256": "005de1ae1a8701abfe321d2f03b09947233d4bbcfee9e7842282d30dbb325b96",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:84639e330418f9c5",
+    "reviewedManuscriptSha256": "169cec9ee942ec95596253b070a4ca68910a2ffcd2b36a833fbeaae571feaf13",
     "readingMode": "predictable-levelled",
     "additionalPrerequisites": []
   },
@@ -2802,7 +2802,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 6,
-        "text": "The operator opens small passages from the upper side.\nThese are water openings, not the wide gates for boats.",
+        "text": "The operator opens small passages. Water can flow into the chamber from the higher canal. Both gates stay closed.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A simplified working canal lock viewed from the side and above, with the lower reach consistently left and upper reach right. A clear cutaway shows upper-side small passages opening below water. Exact state: Lower passages shut; all boat gates shut.",
         "imageAlt": "A clear cutaway shows upper-side small passages opening below water.",
         "state": "Lower passages shut; all boat gates shut.",
@@ -2856,7 +2856,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 12,
-        "text": "Going down uses the opposite change.\nA boat in a closed chamber descends as water drains to the lower side.",
+        "text": "A blue boat enters from the upper canal. The gates close.\nIt floats down as water drains into the lower canal.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A simplified working canal lock viewed from the side and above, with the lower reach consistently left and upper reach right. A clearly separate explanatory cutaway shows a blue example boat descending. Exact state: New boat explicitly example; closed boat gates; lower passages open.",
         "imageAlt": "A clearly separate explanatory cutaway shows a blue example boat descending.",
         "state": "New boat explicitly example; closed boat gates; lower passages open.",
@@ -2865,7 +2865,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 13,
-        "text": "In either direction, the water must match the next canal section before the exit gates open.",
+        "text": "When can the blue boat leave?\nThe lower gates can open once the water inside is level with the lower canal.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A simplified working canal lock viewed from the side and above, with the lower reach consistently left and upper reach right. Two small comparison views show equal surfaces beside an upper exit and a lower exit. Exact state: Both diagrams separate; no combined impossible gate state.",
         "imageAlt": "Two small comparison views show equal surfaces beside an upper exit and a lower exit.",
         "state": "Both diagrams separate; no combined impossible gate state.",
@@ -2874,7 +2874,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 14,
-        "text": "The red boat has climbed without leaving the water.\nThe lock changed the water’s height around it.",
+        "text": "The water rose and lifted the red boat. Then the water went down and lowered the blue boat.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A simplified working canal lock viewed from the side and above, with the lower reach consistently left and upper reach right. The red boat travels along the upper canal with the lock behind. Exact state: Original boat successfully higher; causal answer complete.",
         "imageAlt": "The red boat travels along the upper canal with the lock behind.",
         "state": "Original boat successfully higher; causal answer complete.",
@@ -2885,12 +2885,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "What raises the red boat before the upper gates open?",
-        "listenFor": "Water entering the chamber raises its surface and the floating boat until the upper levels match."
+        "listenFor": "Water flows in from the higher canal. As the water rises, it lifts the floating boat."
       },
       "visual": {
         "page": 7,
-        "prompt": "Which opening admits water, and which gates stay closed?",
-        "lookFor": "Small upper passages admit water; both wide boat gates stay shut."
+        "prompt": "Where does the water come in? Which gates stay closed?",
+        "lookFor": "Water flows through small openings on the right. The big gates at both ends stay shut."
       }
     },
     "levelRationale": "Several water and gate states, two kinds of openings, matched water levels and reversed operation demand sustained mechanism tracking. Compact printed clauses support App F with adult vocabulary preparation.",
@@ -2931,16 +2931,16 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Read with the lower/upper orientation fixed; explain which state must change before the next action.",
       "fluency": "Reread pages 5–10, grouping each condition with the action it permits."
     },
-    "reviewedAt": "2026-11-22",
-    "reviewedTextFingerprint": "fnv1a64:e6197ad873470d1c",
-    "reviewedManuscriptSha256": "ffdaa1e7f611f2f074346b7dbeadb16adf3a6702b6fe214a76d3e5ac79cb921b",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:636a6cd80d9ae337",
+    "reviewedManuscriptSha256": "f5a74ab3b276e411eb5fbdb874ffd134a127a4737f79d09f97dbe4ecdeae4f7a",
     "readingMode": "predictable-levelled",
     "additionalPrerequisites": []
   },
   {
     "id": "bright-ideas-17",
     "number": 17,
-    "title": "Whose Sponge Wins?",
+    "title": "Which Sponge Holds More Water?",
     "type": "fiction",
     "appLevel": "F",
     "level": "C",
@@ -2988,7 +2988,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 3,
-        "text": "Sam squeezes his sponge into a cup. More water comes out.\n“Blue wins!” He holds his cup above Dot’s.",
+        "text": "Each child squeezes a sponge into a cup.\nSam’s cup holds more water. “Blue wins!” he says.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. The kitchen craft table on a dry afternoon, with a low waterproof testing tray. Sam shows a fuller collected-water cup than Dot’s. Exact state: First apparent result only; not universal material claim.",
         "imageAlt": "Sam shows a fuller collected-water cup than Dot’s.",
         "state": "First apparent result only; not universal material claim.",
@@ -2997,7 +2997,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 4,
-        "text": "Dot puts the sponges side by side.\n“Yours had more sponge and more water. What did we really compare?”",
+        "text": "Dot puts the sponges side by side. “Your sponge was bigger, and you gave it more water. Was that fair?”",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. The kitchen craft table on a dry afternoon, with a low waterproof testing tray. Dot aligns the unequal sponges and points to the differently filled starting dishes. Exact state: Ambiguity recognized; no instant corrected result.",
         "imageAlt": "Dot aligns the unequal sponges and points to the differently filled starting dishes.",
         "state": "Ambiguity recognized; no instant corrected result.",
@@ -3015,7 +3015,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 6,
-        "text": "Dad prepares two fresh pieces of the same size.\nOne is blue and one is yellow; both start dry.",
+        "text": "Dad cuts two fresh pieces of the same size.\nOne is blue and one is yellow. Both start dry.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. The kitchen craft table on a dry afternoon, with a low waterproof testing tray. Dad presents fresh equal-sized rectangular samples. Exact state: Identical length, width and thickness; cutting already adult-completed.",
         "imageAlt": "Dad presents fresh equal-sized rectangular samples.",
         "state": "Identical length, width and thickness; cutting already adult-completed.",
@@ -3024,7 +3024,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 7,
-        "text": "Dot measures the same amount of water into two matching dishes.\nSam checks that neither sample has been dipped yet.",
+        "text": "Dot measures the same amount of water into two matching dishes. Sam checks that both new pieces of sponge are dry.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. The kitchen craft table on a dry afternoon, with a low waterproof testing tray. Dot pours equal measured water into identical dishes while Sam checks dry samples. Exact state: Only material differs; ample water available.",
         "imageAlt": "Dot pours equal measured water into identical dishes while Sam checks dry samples.",
         "state": "Only material differs; ample water available.",
@@ -3033,7 +3033,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 8,
-        "text": "They dip both samples for the same time.\nThen each sample drains above its dish for the same short wait.",
+        "text": "They dip the pieces for the same amount of time. They let them drip for the same amount of time too.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. The kitchen craft table on a dry afternoon, with a low waterproof testing tray. Both samples rest in the dishes while one shared timer runs. Exact state: Equal soak and drain duration; one depicted moment.",
         "imageAlt": "Both samples rest in the dishes while one shared timer runs.",
         "state": "Equal soak and drain duration; one depicted moment.",
@@ -3087,7 +3087,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 14,
-        "text": "“Yellow wins this puddle,” he says.\nDot wipes the other end with blue. “This one can help too.”",
+        "text": "“Yellow for this spill!” says Sam. Dot uses the blue sponge at the other end. “This one can help too.”",
         "imageBrief": "Sam wipes the left end with yellow while Dot wipes the right with blue; the result paper remains face down. The result paper is deliberately turned face down after page11; its plain back remains visible through tidying. Both real collecting cups retain qualitatively more water for yellow; artwork does not assert numerical volumes.",
         "imageAlt": "Sam wipes the left end with yellow while Dot wipes the right with blue; the result paper remains face down.",
         "state": "The result paper is deliberately turned face down after page11; its plain back remains visible through tidying. Both real collecting cups retain qualitatively more water for yellow; artwork does not assert numerical volumes.",
@@ -3097,13 +3097,13 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why did they change their first claim, and what did they keep the same in the new test?",
-        "listenFor": "First trial mixed size and water amount; later trials controlled sample size, starting dryness, water, soak/drain time and squeezing."
+        "prompt": "How did Sam and Dot make their second test fair?",
+        "listenFor": "They used dry pieces of the same size, measured equal amounts of water and gave both pieces the same time to soak and drip."
       },
       "visual": {
         "page": 6,
-        "prompt": "What has changed from the first comparison?",
-        "lookFor": "Fresh dry sponge samples have matching dimensions."
+        "prompt": "How are the two new pieces Dad is holding different from the first pair on the table?",
+        "lookFor": "The new blue and yellow pieces are the same size. The first blue sponge was much bigger than the yellow one."
       }
     },
     "levelRationale": "Reader distinguishes a confounded observation from a controlled comparison, follows repeated trials and interprets a deliberately limited conclusion. This sustained evidence reasoning earns App F; it is not a universal sponge experiment result.",
@@ -3144,9 +3144,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Read the first claim and revised conclusion, then explain which evidence justified the change.",
       "fluency": "Reread Dot’s questions with natural questioning stress; keep this and our in the conclusion audible."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:1f295981d88f8c95",
-    "reviewedManuscriptSha256": "d6e163786b03c7ffd51e9014f014ee0f0a6aa32f176666e2c6a9559180943064",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:4349cf097bf7faca",
+    "reviewedManuscriptSha256": "3b2d61ed18cd42a3aa406f62aa46556606810c196d2aab6cab4f7b2e4b0d2fb7",
     "readingMode": "predictable-levelled",
     "additionalPrerequisites": []
   },
@@ -3185,7 +3185,7 @@ const MANUSCRIPTS = deepFreeze([
     "pages": [
       {
         "pageNumber": 1,
-        "text": "Wren wanted a bright banner for Fern’s garden. Three covered baskets stood on the table. She liked their red, blue, and yellow ribbons more than the plain string.",
+        "text": "Wren wanted a bright banner for Fern’s garden. Three baskets stood on the table. She liked their red, blue, and yellow ribbons more than the plain string.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve the approved original Moonwood character identities and proportions, including smooth-skinned Stone rather than the rocky expansion model. Stone is 2–3 times Pip height; Fern has green skin and frond hair; Luna has navy/slate feathers, a cream face and chest, golden eyes, natural feather wings and yellow talons, without eyeglasses. Landscape, no generated lettering. Fern’s garden table beneath Hollow Oak in one dry late afternoon; three covered seed baskets stay in fixed left-to-right positions. Wren studies three ribbon-tied baskets on Fern’s garden table. Exact state: Left red, middle blue, right yellow; lids closed; banner cord bare. Wren is a small child witch with curly brown hair, green eyes, a plain navy pointed hat with one brown band and a plain dark navy robe with sewn taupe patches. No gold stars, gold trim or decorative gem clasp.",
         "imageAlt": "Wren studies three ribbon-tied baskets on Fern’s garden table.",
         "state": "Left red, middle blue, right yellow; lids closed; banner cord bare.",
@@ -3230,7 +3230,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 6,
-        "text": "“I can put them back,” Wren said. She tied yellow on the left basket and red in the middle. Fern kept her planting basket on the ground.",
+        "text": "“I can put them back,” Wren said. She tied yellow on the left basket and red in the middle. Fern waited before taking any seeds.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve the approved original Moonwood character identities and proportions, including smooth-skinned Stone rather than the rocky expansion model. Stone is 2–3 times Pip height; Fern has green skin and frond hair; Luna has navy/slate feathers, a cream face and chest, golden eyes, natural feather wings and yellow talons, without eyeglasses. Landscape, no generated lettering. Fern’s garden table beneath Hollow Oak in one dry late afternoon; three covered seed baskets stay in fixed left-to-right positions. Wren attaches two markers in the wrong order while Fern waits. Exact state: Left yellow, middle red, right unmarked; blue still on banner cord. Wren is a small child witch with curly brown hair, green eyes, a plain navy pointed hat with one brown band and a plain dark navy robe with sewn taupe patches. No gold stars, gold trim or decorative gem clasp.",
         "imageAlt": "Wren attaches two markers in the wrong order while Fern waits.",
         "state": "Left yellow, middle red, right unmarked; blue still on banner cord.",
@@ -3275,7 +3275,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 11,
-        "text": "Fern took the correctly marked basket to the pond bed. Wren carried the other two behind her. This time she waited for Fern to show where each belonged.",
+        "text": "Fern took the basket of seeds for the garden beside the pond. Wren carried the other two and waited for Fern to show where each belonged.",
         "imageBrief": "Fern carries the red basket toward the pond bed; Wren carries the blue and yellow baskets behind. Pip has set down his pencil and turned the drawing face down. After using the drawing to restore the markers on10, Pip puts down his pencil and turns the one paper face down on11; the same blank back remains visible12–14. Seed baskets first move on11, red by pond left and blue/yellow beside right beds. Wren is a small child witch with curly brown hair, green eyes, a plain navy pointed hat with one brown band and a plain dark navy robe with sewn taupe patches. No gold stars, gold trim or decorative gem clasp.",
         "imageAlt": "Fern carries the red basket toward the pond bed; Wren carries the blue and yellow baskets behind. Pip has set down his pencil and turned the drawing face down.",
         "state": "After using the drawing to restore the markers on10, Pip puts down his pencil and turns the one paper face down on11; the same blank back remains visible12–14. Seed baskets first move on11, red by pond left and blue/yellow beside right beds.",
@@ -3284,7 +3284,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 12,
-        "text": "Back at the table, Wren looked inside the tray she had missed. Plain cloth strips lay inside. She rubbed one between her fingers, then tied it to the empty banner cord.",
+        "text": "Wren went back to the tray Fern had shown her. She rubbed a plain cloth strip between her fingers and tied it to the empty banner cord.",
         "imageBrief": "Wren knots a plain cream strip onto the bare cord while all three colored markers remain on their seed baskets in the garden. After using the drawing to restore the markers on10, Pip puts down his pencil and turns the one paper face down on11; the same blank back remains visible12–14. Seed baskets first move on11, red by pond left and blue/yellow beside right beds. Wren is a small child witch with curly brown hair, green eyes, a plain navy pointed hat with one brown band and a plain dark navy robe with sewn taupe patches. No gold stars, gold trim or decorative gem clasp.",
         "imageAlt": "Wren knots a plain cream strip onto the bare cord while all three colored markers remain on their seed baskets in the garden.",
         "state": "After using the drawing to restore the markers on10, Pip puts down his pencil and turns the one paper face down on11; the same blank back remains visible12–14. Seed baskets first move on11, red by pond left and blue/yellow beside right beds.",
@@ -3312,13 +3312,13 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "Why was guessing the ribbon order different from using Pip’s drawing?",
-        "listenFor": "Guessing could restore the wrong information; the earlier drawing recorded the exact unchanged positions."
+        "prompt": "Why did Wren use Pip’s drawing to put the ribbons back?",
+        "listenFor": "She guessed the wrong order. Pip drew each basket before she moved the ribbons, so she could see exactly where each ribbon belonged."
       },
       "visual": {
         "page": 9,
         "prompt": "What helps Wren match the drawing to the real table?",
-        "lookFor": "The crooked root beside the left basket anchors the order."
+        "lookFor": "The crooked root is beside the basket on the left. Pip drew a red ribbon on that basket."
       }
     },
     "levelRationale": "Fourteen connected paragraphs, three voices, permission versus assumption, lost information and evidence-based restoration sustain inference across an extended read-together story. Every clue is seeded before use.",
@@ -3359,16 +3359,16 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Read together without pre-explaining the mistake. Retell the permission, wrong assumption, failed guess and checked repair.",
       "fluency": "Pause at Wren’s failure to answer on page 7, then let the checked repair paragraphs flow in linked phrases."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:5b1df3863b217ceb",
-    "reviewedManuscriptSha256": "23969de820b0e2cc5e22449c2139df773b91c574fa60afcef540ae8e6810ecd2",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:3a53a07514d1bea8",
+    "reviewedManuscriptSha256": "ef75edd24a8be200feeb0361b1b7bf1bae34c779f63590f40b571bd11a455263",
     "readingMode": "supported-read-together",
     "additionalPrerequisites": []
   },
   {
     "id": "bright-ideas-19",
     "number": 19,
-    "title": "Stone’s Flower in Pieces",
+    "title": "A Flower Made of Stones",
     "type": "fiction",
     "appLevel": "G",
     "level": "C",
@@ -3398,7 +3398,7 @@ const MANUSCRIPTS = deepFreeze([
     "pages": [
       {
         "pageNumber": 1,
-        "text": "A bare patch waited inside the garden gate. Stone wanted to put a flower there that would stay bright after the blossoms fell. Pip brought him a little lump of clay.",
+        "text": "Stone wanted to make a flower for the garden. He wanted one that would last all winter. Pip brought him a little lump of clay.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve the approved original Moonwood character identities and proportions, including smooth-skinned Stone rather than the rocky expansion model. Stone is 2–3 times Pip height, with smooth pale-gray skin and an orange rope-belt tunic; Fern has green skin and frond hair; Luna has navy/slate feathers, a cream face and chest, golden eyes, natural feather wings and yellow talons, without eyeglasses. Landscape, no generated lettering. A dry clearing beside Hollow Oak, a narrow garden gate and one bare circular soil patch beyond it in late afternoon. Stone and Pip look through the narrow gate toward a bare patch. Exact state: Original smooth giant Stone 2–3 times Pip; clay introduced.",
         "imageAlt": "Pip brings clay to Stone beside the open garden gate.",
         "state": "Original smooth giant Stone 2–3 times Pip; clay introduced.",
@@ -3461,7 +3461,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 8,
-        "text": "Luna watched Stone replace the slipped petal. “Does the flower have to travel all at once?” she asked. Stone rested one broad finger beside the golden middle.",
+        "text": "Stone put the loose petal back. “Let’s leave the board here,” said Luna. “Carry the pieces through the gate and put them back together inside.”",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve the approved original Moonwood character identities and proportions, including smooth-skinned Stone rather than the rocky expansion model. Stone is 2–3 times Pip height, with smooth pale-gray skin and an orange rope-belt tunic; Fern has green skin and frond hair; Luna has navy/slate feathers, a cream face and chest, golden eyes, natural feather wings and yellow talons, without eyeglasses. Landscape, no generated lettering. A dry clearing beside Hollow Oak, a narrow garden gate and one bare circular soil patch beyond it in late afternoon. Luna observes while Stone returns the slipped petal beside the center. Exact state: Question prompts Stone, not an omniscient solution command.",
         "imageAlt": "Stone replaces a petal while Luna watches and Pip waits by the clear gate.",
         "state": "Question prompts Stone, not an omniscient solution command.",
@@ -3479,7 +3479,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 10,
-        "text": "Pip carried one small petal, and Stone carried the others in two trips. They set the stones beside the patch. The narrow gate stayed clear between every trip.",
+        "text": "Three petals lay beside the golden center. Pip carried one more through the gate. Stone carried the last two petals.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve the approved original Moonwood character identities and proportions, including smooth-skinned Stone rather than the rocky expansion model. Stone is 2–3 times Pip height, with smooth pale-gray skin and an orange rope-belt tunic; Fern has green skin and frond hair; Luna has navy/slate feathers, a cream face and chest, golden eyes, natural feather wings and yellow talons, without eyeglasses. Landscape, no generated lettering. A dry clearing beside Hollow Oak, a narrow garden gate and one bare circular soil patch beyond it in late afternoon. Pip carries one pale stone while Stone brings others through the clear gate. Exact state: Transport sequence explicit; total six petals, no duplicates.",
         "imageAlt": "Pip and Stone carry the last petal stones to the garden patch.",
         "state": "Transport sequence explicit; total six petals, no duplicates.",
@@ -3488,7 +3488,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 11,
-        "text": "Stone knelt outside the patch and placed the petals around the center. From his low view, two looked closer together than the rest. He paused before pressing them down.",
+        "text": "Stone put all six pale stones around the golden one. Two were almost touching. “Are the others too far apart?” he asked.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve the approved original Moonwood character identities and proportions, including smooth-skinned Stone rather than the rocky expansion model. Stone is 2–3 times Pip height, with smooth pale-gray skin and an orange rope-belt tunic; Fern has green skin and frond hair; Luna has navy/slate feathers, a cream face and chest, golden eyes, natural feather wings and yellow talons, without eyeglasses. Landscape, no generated lettering. A dry clearing beside Hollow Oak, a narrow garden gate and one bare circular soil patch beyond it in late afternoon. Stone kneels and examines the six stones spaced around the golden center. Exact state: Six petals arrived; two crowded, no count change.",
         "imageAlt": "Stone checks the uneven spaces between the petal stones.",
         "state": "Six petals arrived; two crowded, no count change.",
@@ -3515,7 +3515,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 14,
-        "text": "Stone held his broad hands beside the finished flower. Nothing needed pinching, and nothing needed carrying. Pip set the squashed clay flower near it. “A little one for company.”",
+        "text": "Stone looked at the flower he had made with his big hands. Pip set the little clay flower beside it. “Now we have two!”",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve the approved original Moonwood character identities and proportions, including smooth-skinned Stone rather than the rocky expansion model. Stone is 2–3 times Pip height, with smooth pale-gray skin and an orange rope-belt tunic; Fern has green skin and frond hair; Luna has navy/slate feathers, a cream face and chest, golden eyes, natural feather wings and yellow talons, without eyeglasses. Landscape, no generated lettering. A dry clearing beside Hollow Oak, a narrow garden gate and one bare circular soil patch beyond it in late afternoon. Stone rests his hands beside the large stone flower while Pip places the failed small clay flower nearby. Exact state: Original clay callback; two flowers distinct; repair and goal complete.",
         "imageAlt": "Pip places the small clay flower beside Stone’s finished flower.",
         "state": "Original clay callback; two flowers distinct; repair and goal complete.",
@@ -3526,12 +3526,12 @@ const MANUSCRIPTS = deepFreeze([
     "discussion": {
       "oral": {
         "prompt": "How did Stone change the plan after the gate stopped him?",
-        "listenFor": "He moved the parts separately and assembled the flower in its final place; he also cleared the path."
+        "listenFor": "He carried the pieces through the gate one at a time. Then he put the flower together and cleared the path."
       },
       "visual": {
         "page": 6,
         "prompt": "What would happen if Stone tipped the board farther?",
-        "lookFor": "The loose stone petals could slide; keeping it flat matters."
+        "lookFor": "The loose stone petals could slide off."
       }
     },
     "levelRationale": "Extended paragraphs link two different scale failures, an affected companion, transport state and a perspective check. Sustained object tracking and three-character inference support G read-together placement.",
@@ -3572,9 +3572,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Read together, tracking the seven stone pieces and explaining why assembling at the destination works.",
       "fluency": "Reread the gate scene with urgency in Pip’s warning, then slow for Stone’s careful rearrangement."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:9a12d22bd00c2c93",
-    "reviewedManuscriptSha256": "06caf96e74877bf7bb79bdf71cd86565d437c17b63329e7e23a50a5114c5da4a",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:72e0efacbc710d13",
+    "reviewedManuscriptSha256": "d4633fcb63aef8b12301de60165228addcf5cfd516d4ca464f3aa454440eec72",
     "readingMode": "supported-read-together",
     "additionalPrerequisites": []
   },
@@ -3663,7 +3663,7 @@ const MANUSCRIPTS = deepFreeze([
     "pages": [
       {
         "pageNumber": 1,
-        "text": "Sam parks a toy bus on a model street. Dot turns a tiny tap, but the model sink stays dry. “Where would real water come from?” she asks. Dad lifts a road panel. Beneath it lie several routes, each going somewhere different.",
+        "text": "Sam drives a toy bus along a model street. Dot turns the tap in a little house. “Where would the water come from in a real house?” she asks. Dad lifts a piece of the road. Under it are pipes and a cable.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A community discovery room with a large removable-top street model; Sam, Dot and Dad remain beside the model throughout. Dad lifts one model road panel while Sam parks a toy bus and Dot points to the model sink. Exact state: Display model, not live plumbing; routes partly revealed; no real open service shaft.",
         "imageAlt": "Dad lifts the center road panel while Sam parks the red bus and Dot touches the model faucet.",
         "state": "The center panel is in Dad's hands. All six shoes stand on the floor. The blue supply, brown drain, gray rainwater pipe and orange cable stay separate.",
@@ -3672,7 +3672,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 2,
-        "text": "“This is one example street,” Dad says. “Real streets do not all have the same pipes.” Blue model pipes lead toward the houses. Brown pipes lead away. A gray drain and an orange cable follow other routes. The colors help us track this model; real pipes may look different.",
+        "text": "“Let’s follow the blue pipe,” says Dad. “It brings clean water to the houses. We used different colors so you can see where each pipe goes. Real pipes can be different colors.”",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A community discovery room with a large removable-top street model; Sam, Dot and Dad remain beside the model throughout. The open model shows four separated color-coded routes beneath the road. Exact state: Blue supply/brown sewer/gray storm/orange cable distinct; no crossed joined systems.",
         "imageAlt": "The open street model reveals four separate colored routes beneath the houses and road.",
         "state": "One center panel lies aside at the back right. The red bus stays on the left road. Dad explains while Dot looks beside the right-house sink.",
@@ -3681,7 +3681,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 3,
-        "text": "Dot follows a blue pipe back to a small water tower. “In some towns, pumps lift water into a high tank,” Dad explains. “Gravity helps it flow from there through pipes.” Dot traces the route from the tower toward the houses. Water flows down from the tank.",
+        "text": "Dot follows the blue pipe back to a water tower. “How does the water get up there?” she asks. “A pump pushes it up into the tank,” says Dad. “Then it flows down through the pipes.”",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A community discovery room with a large removable-top street model; Sam, Dot and Dad remain beside the model throughout. Dot traces the blue supply route from the tower to the two model houses. Exact state: Tower elevated; model pump on source side; no sewer connection to tower.",
         "imageAlt": "Dot points to the blue water tower; a cutaway in the small treatment building reveals a pump inside.",
         "state": "Dot stands on the left and Sam on the right. The explanatory cutaway reveals the existing building's pump, without adding an external pump. The center panel remains aside at back right.",
@@ -3690,7 +3690,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 4,
-        "text": "The supply pipes branch beneath the street and enter the buildings. Water for drinking has to meet safety standards before people use it. In this example, it comes from a water-treatment plant. “So the tap is near the end of a long route,” Dot says, following the last branch.",
+        "text": "The blue pipe splits into smaller pipes. Dot follows one into the house. “There’s the tap!” she says. “Where was the water before it went into the tower?” Dad points to the place where the town cleans the water.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A community discovery room with a large removable-top street model; Sam, Dot and Dad remain beside the model throughout. Dot follows a branch of the blue network into the model sink. Exact state: One supply source/treatment route; no claim all water sources need identical treatment.",
         "imageAlt": "Dot points to the right-house sink at the end of the blue water-supply branch.",
         "state": "Sam is back on the left and Dot on the right. The treatment-building door is closed, hiding the pump inside. Blue supply and brown drain remain visibly separate.",
@@ -3699,7 +3699,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 5,
-        "text": "Sam points to the sink’s drain. “Does used water go back that way?” Dad shows him a different pipe. Water from sinks and toilets can enter a sewer. In this street model, the brown sewer carries that used water toward a wastewater-treatment plant, not back to the drinking-water tower.",
+        "text": "“What happens to the water when it goes down the sink?” asks Sam. Dad shows him a brown pipe. “That’s a sewer. It takes used water from sinks and toilets to a different place to be cleaned.”",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A community discovery room with a large removable-top street model; Sam, Dot and Dad remain beside the model throughout. Dad shows Sam the separate brown drain route beneath the model sink. Exact state: Brown route leaves house independently; blue supply remains separate.",
         "imageAlt": "Sam follows the sink drain while Dad points to its separate brown pipe.",
         "state": "Dot stands left and Sam right. The brown drain runs from the right sink toward the same two covered wastewater tanks. The red bus and spare road panel remain in place.",
@@ -3708,7 +3708,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 6,
-        "text": "At the wastewater plant, screens catch large bits of waste. Other steps let solids settle, and tiny living things help break down waste. Treatment also reduces harmful germs. Sam moves his finger from tank to tank. “Used water has a longer journey than I thought.”",
+        "text": "Sam follows the sewer to a row of tanks. First, a screen catches big pieces of waste. In a tank, heavy bits sink to the bottom. Tiny living things help break down some of the waste. Workers also remove harmful germs.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A community discovery room with a large removable-top street model; Sam, Dot and Dad remain beside the model throughout. The brown route reaches a model wastewater plant with several simple treatment sections. Exact state: No direct untreated reuse connection; no promised total removal of everything.",
         "imageAlt": "Sam traces the route between two covered wastewater tanks shown with front cutaway windows.",
         "state": "The first tank's front cutaway shows screening and settling; the second shows aeration bubbles. Both tank lids stay on. No extra tank or joined blue and brown route is introduced.",
@@ -3717,7 +3717,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 7,
-        "text": "Dot finds a grate beside the model curb. “Rain goes here,” she says. In this example, a separate storm pipe carries runoff toward a waterway. Some places combine rainwater and sewage in one system instead. “Another journey,” Dot says, moving her finger from the curb to the little river.",
+        "text": "Dot sees a drain at the side of the road. “What about rain?” she asks. In this model, rain runs into the drain and down a gray pipe to the river. In some towns, rain goes into the sewer too.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A community discovery room with a large removable-top street model; Sam, Dot and Dad remain beside the model throughout. Dot traces the gray curb-drain pipe to a model waterway. Exact state: Separate example retained; combined system described, not mixed into same illustration.",
         "imageAlt": "Dot points to the curb grate and its separate gray pipe leading toward the model river.",
         "state": "Dot stands right, Sam left. Dot has one pointing hand and one other arm; no extra hand. The blue, brown and orange routes remain distinct.",
@@ -3726,7 +3726,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 8,
-        "text": "The orange route has no water in it. It represents an electrical cable. Cables can carry electricity beneath streets to buildings and lights. Elsewhere, wires may run above the ground on poles. “The streetlamp needs a connection too,” Sam says, tracing the cable to its base.",
+        "text": "“Where does the orange pipe go?” asks Sam. “Look closely,” says Dad. “That’s a cable.” Sam follows it to a streetlight. The cable carries electricity to the light.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A community discovery room with a large removable-top street model; Sam, Dot and Dad remain beside the model throughout. Sam traces the orange cable from the power connection to the model streetlamp. Exact state: Cable solid insulated line; no water channel or visible electrical sparks.",
         "imageAlt": "Sam points beside the orange cable where it enters the streetlamp base.",
         "state": "One orange cable leads from the lower-left power box to the same front-left lamp. Dot and Dad watch; the red bus remains on the left road.",
@@ -3735,7 +3735,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 9,
-        "text": "Sam notices a model worker beside a loose road panel. “How do workers find the right pipe?” he asks. “They use maps and special tools,” Dad says. The workers find pipes under the road. They check for leaks and fix broken pipes.",
+        "text": "Sam spots a worker by the road. “How do workers find a broken pipe if they can’t see it?” he asks. “They use maps and special tools to find the pipe,” says Dad. “Then they can dig down and fix it.”",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A community discovery room with a large removable-top street model; Sam, Dot and Dad remain beside the model throughout. Dad shows a simple route plan beside a model maintenance worker and a loose road panel. Exact state: Children remain at safe display; no real digging, open trench or operational tool use.",
         "imageAlt": "Dad shows a four-row route plan beside a tiny model worker in a yellow hardhat.",
         "state": "Dad holds the single plan with two hands. Its four rows show blue water, brown drainage, gray rainwater and orange electricity with picture icons. Sam points to it. The worker first appears on the back-right green model grass.",
@@ -3744,16 +3744,16 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 10,
-        "text": "“One big tunnel for everything?” Sam asks. Dot follows the separate model routes. Drinking water comes in, used water goes away, and the cable carries electricity. The cable is separate from the pipes. Dot puts her finger between the blue and brown pipes. There is a gap all along.",
+        "text": "“Which pipe goes to the river?” asks Sam. Dot looks for the drain by the road. She follows the gray pipe all the way to the river. “This one carries rainwater!”",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A community discovery room with a large removable-top street model; Sam, Dot and Dad remain beside the model throughout. Dot points to separated supply, sewer and cable routes under the same road corridor. Exact state: No single combined utility tube; each route remains attached to its intended endpoint.",
-        "imageAlt": "Dot places her pointing fingertip in the tan gap between the blue supply pipe and brown drainpipe.",
+        "imageAlt": "The family looks at the pipes in the model street.",
         "state": "Her fingertip touches neither pipe. The plan now lies face down, blank back visible, at the back left of the table. The worker and spare road panel remain at the back right; the center road gap is empty.",
-        "pageDescription": "Dot places her pointing fingertip in the tan gap between the blue supply pipe and brown drainpipe.",
+        "pageDescription": "The family looks at the pipes in the model street.",
         "embeddedImageText": ""
       },
       {
         "pageNumber": 11,
-        "text": "Before replacing the road, Dot traces each route once more. Sam checks the houses, lamp, and curb drain above them. They match each visible object to its hidden connection. Then they lower the panels without moving any pipes. The street looks ordinary again, but now they can explain what it covers.",
+        "text": "Before they put the road back, Sam finds the blue pipe that brings clean water to the house. Dot points to the brown pipe that takes used water away. Together they lower the road over the pipes.",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A community discovery room with a large removable-top street model; Sam, Dot and Dad remain beside the model throughout. Sam and Dot replace the road panels after checking the model endpoints. Exact state: All networks stay fixed; final panel partly lifted for visible continuity.",
         "imageAlt": "Sam and Dot lower the single center road panel back into its gap.",
         "state": "The plan stays face down at back left. The worker stays on back-right green model grass. Both children use natural hands to lower the same panel; there is no second spare panel.",
@@ -3762,7 +3762,7 @@ const MANUSCRIPTS = deepFreeze([
       },
       {
         "pageNumber": 12,
-        "text": "Sam drives the bus past the little houses. “Water coming in. Used water going out. Power for the light.” Dot taps the road gently. “All underneath this quiet street.” “Beep, beep!” Sam says. Dot laughs. The model street is quiet underneath, but the bus is not.",
+        "text": "Sam drives the bus past the houses. “You can’t see any of those pipes now,” says Dot. “They’re all under this quiet street.” “Beep, beep!” says Sam. Dot laughs. “It was quiet until that bus came along!”",
         "imageBrief": "Use the built-in image generator. Clean, clear, bright cartoon illustration with crisp consistent outlines, simple flat colors and readable shapes. No embossed relief, patchy or daubed paint, painterly/gouache effects, canvas grain, paper texture or simulated brushwork. Preserve locked Small Steps character identities, clothes and proportions, translating the rendering to this clean cartoon style. Landscape, full composition with action inset; no generated text, labels, numbers or pseudo-writing. A community discovery room with a large removable-top street model; Sam, Dot and Dad remain beside the model throughout. Sam drives the toy bus along the reassembled street while Dot points toward the model sink. Exact state: Road whole; lamp and houses in original places; model tap remains a model, not magically live.",
         "imageAlt": "Sam drives the red bus along the closed road while Dot taps its gray surface.",
         "state": "All three road panels form a continuous top surface. The model's front cutaway still reveals four separate routes. The worker remains on back-right green grass and the plan stays face down at back left.",
@@ -3772,13 +3772,13 @@ const MANUSCRIPTS = deepFreeze([
     ],
     "discussion": {
       "oral": {
-        "prompt": "Choose one thing above the street and explain its hidden connection. Why must we keep the routes separate?",
-        "listenFor": "Supply brings water, sewer carries used water away, storm route carries runoff in this example, cable carries power; different jobs and destinations."
+        "prompt": "Where do the blue and brown pipes take water in this model?",
+        "listenFor": "The blue pipes bring clean water to the houses. The brown pipes take used water away to be cleaned."
       },
       "visual": {
         "page": 10,
-        "prompt": "Which routes pass near one another without joining?",
-        "lookFor": "Blue water, brown sewer and orange cable share space beneath the road but remain separate."
+        "prompt": "Start at the drain by the road. Which pipe goes to the river?",
+        "lookFor": "The gray pipe runs down from the drain and across to the river. It passes the brown pipe without joining it."
       }
     },
     "levelRationale": "Twelve sustained paragraphs combine dialogue, four invisible systems, model-versus-reality caveats and cross-page synthesis. The sustained investigation warrants supported H shared reading, with no independent C placement or decodability claim.",
@@ -3823,9 +3823,9 @@ const MANUSCRIPTS = deepFreeze([
       "connectedReading": "Read together in short sections. Let the child read selected printed words and sentences, then explain one complete route with its start and destination.",
       "fluency": "Reread one paragraph at a time, grouping explanations into meaning units. Narration or word help remains supported practice, not evidence of independent reading."
     },
-    "reviewedAt": "2026-11-09",
-    "reviewedTextFingerprint": "fnv1a64:a1a30570eeddc23b",
-    "reviewedManuscriptSha256": "670fc3df5f9ac2ae65faf13d75b18784d17b68df53c653233205abaa3927c741",
+    "reviewedAt": "2026-12-28",
+    "reviewedTextFingerprint": "fnv1a64:f41ba8574ef1019e",
+    "reviewedManuscriptSha256": "9a566c1634a037101b336515e21ed57256a24079b2d1318109b5aa7de0bb03fa",
     "readingMode": "supported-read-together",
     "additionalPrerequisites": []
   }

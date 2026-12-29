@@ -5,10 +5,10 @@ import { MISSING_SANDWICH_BOOK_ID } from "./meadowPalsScienceIdentity.js";
 export const SHARED_READ_ALOUD_CONTRACTS = Object.freeze({
   "bright-ideas-20": Object.freeze({
     title: "Beneath Our Street", expectedPages: 12,
-    manuscriptSha256: "670fc3df5f9ac2ae65faf13d75b18784d17b68df53c653233205abaa3927c741",
+    manuscriptSha256: "9a566c1634a037101b336515e21ed57256a24079b2d1318109b5aa7de0bb03fa",
     maximumPageWords: 53, maximumSentenceWords: 21, maximumPageSentences: 10,
-    narrationProfile: "leda", reviewDate: "2026-11-09",
-    reviewEvidence: "Complete-manuscript and picture-sequence re-audit; concrete ESL repairs to water movement, pipe repair and the separate-route conclusion. Factual distinctions and teaching support retained; Foundations Expansion content Bible."
+    narrationProfile: "leda", reviewDate: "2026-12-29",
+    reviewEvidence: "Reviewed all twelve pages against the exact edition manuscript. The model traces clean water, wastewater, rainwater and electricity separately. Sam follows the cable to the streetlight and Dot identifies the drain to the river. The source registration and prior manuscript are pinned in tests/fixtures/reading-edition-2026-12-29.json."
   })
 });
 

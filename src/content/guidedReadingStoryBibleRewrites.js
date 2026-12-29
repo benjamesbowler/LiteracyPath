@@ -46,9 +46,9 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Bob runs alone.",
       "Nan wants a running pal.",
       "Nan runs alone.",
-      "Run with me?",
-      "Rest with me?",
-      "Run again?"
+      "Bob and Nan run together.",
+      "Bob and Nan rest together.",
+      "Two happy running pals!"
     ]
   }),
   "bob-and-nan-02-park": fictionReview({
@@ -118,11 +118,11 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     resolution: "They find the frog and elephant, completing the card.",
     pages: [
       "Their zoo card shows six animals.",
-      "Bob spots a big cat.",
-      "Nan spots a red bird.",
+      "Bob spots a lion.",
+      "Nan spots a red parrot.",
       "They spot the big fish.",
       "Nan finds the hidden frog.",
-      "Bob spots the big ape.",
+      "Bob spots a gorilla.",
       "They spot the big elephant.",
       "They spot all six animals!"
     ]
@@ -153,7 +153,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Bob rests in bed.",
       "Nan feels sick too.",
       "Nan falls asleep beside Fluff.",
-      "Mom brings them water.",
+      "Mom brings two warm drinks.",
       "They rest for two days.",
       "Soon they feel stronger.",
       "Now they run with Fluff!"
@@ -168,11 +168,11 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Nan has a red book.",
       "Bob cannot read it yet.",
       "Nan points to the first letter.",
-      "Bob sounds out cat.",
-      "The cat naps.",
+      "Bob sounds out the word cat.",
+      "Bob reads about a sleeping cat.",
       "Bob jumps up with the book!",
       "They practice each day.",
-      "Fluff naps as they read."
+      "Nan and Bob read. Fluff naps."
     ]
   }),
   "bob-and-nan-10-vet": fictionReview({
@@ -183,11 +183,11 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     pages: [
       "Fluff has a sore leg.",
       "Rest does not help.",
-      "They take Fluff to the vet.",
+      "Mom takes Fluff to the vet.",
       "Fluff sits on the table.",
       "The vet checks his leg.",
       "Fluff gets his medicine.",
-      "The vet says Fluff must rest.",
+      "The vet orders more rest.",
       "Weeks pass. Fluff runs again!"
     ]
   }),
@@ -220,7 +220,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Woolly listens for more.",
       "A bug goes buzz.",
       "Woolly listens again.",
-      "Hungry goes moo.",
+      "Hungry the cow goes moo.",
       "Woolly takes a slow breath.",
       "She lies in the straw.",
       "Woolly falls asleep."
@@ -254,7 +254,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Clucky tells Bouncy to stop.",
       "Bouncy spills Clucky's eggs. They roll.",
       "Bouncy fetches water and gathers eggs.",
-      "Bouncy hops around her friends."
+      "Now Bouncy hops past her friends."
     ]
   }),
   "meadow-pals-05-grumpy-gets-a-surprise": fictionReview({
@@ -267,7 +267,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Grumpy does not want noise.",
       "He pushes the hats away.",
       "He hides from the crowd.",
-      "His friends wait by the barn.",
+      "His friends wait quietly.",
       "Tiny brings a small cake.",
       "Grumpy tries one bite.",
       "He asks for one more bite.",
@@ -287,8 +287,8 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Sleepy stays in bed.",
       "Bouncy shakes the bell.",
       "Sleepy still snores.",
-      "Noisy lets out a loud call.",
-      "Sleepy smells hot toast.",
+      "Noisy calls out loudly.",
+      "Sleepy smells toast and wakes up!",
       "Sleepy sits down for breakfast."
     ]
   }),
@@ -403,8 +403,8 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     pages: [
       "Splashy finds a small puddle.",
       "Splashy wants a big splash.",
-      "Splashy jumps in.",
       "Splashy jumps up high.",
+      "Splash! Mud flies everywhere.",
       "Grumpy gets wet. He scowls.",
       "Clucky's hat drips. She frowns.",
       "Splashy dries Grumpy and the hat.",
@@ -422,7 +422,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Speedy runs past the pond.",
       "Speedy runs past the hill.",
       "Speedy misses the home path.",
-      "No one is there to help.",
+      "Which path leads home?",
       "Speedy cannot find home.",
       "Speedy stops and listens.",
       "Tiny calls from home.",
@@ -477,7 +477,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "They pass the barn.",
       "They pass the pond.",
       "They pass the hill.",
-      "The turn is behind them!",
+      "They miss the turn!",
       "They stop and turn.",
       "They finish together."
     ]
@@ -489,14 +489,14 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     resolution: "Noisy sees his friends frown and waits quietly.",
     pages: [
       "The sky is dark.",
-      "Noisy starts the day too soon.",
-      "Noisy lets out a loud call.",
+      "Noisy wakes up too early.",
+      "Noisy calls out loudly.",
       "Three friends wake up.",
       "Sleepy stays in bed.",
       "Noisy calls once more.",
       "Sleepy peeks with one eye.",
       "The sky is still dark.",
-      "Four frowns. Noisy waits for dawn."
+      "They frown. Noisy waits for dawn."
     ]
   }),
   "meadow-pals-19-tiny-and-brave-go-on-an-adventure": fictionReview({
@@ -563,8 +563,8 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "He jumps over one big log.",
       "His legs feel tired.",
       "Sleepy stops for one breath.",
-      "He rests before the last lap.",
-      "Sleepy wins the race!"
+      "One last lap. Sleepy feels ready!",
+      "He runs on and wins!"
     ]
   }),
   "meadow-pals-23-giggly-and-clucky-bake-a-cake": fictionReview({
@@ -581,7 +581,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Giggly wipes it up.",
       "They mix and bake the cake.",
       "Flat! Too little flour?",
-      "This time they measure the flour.",
+      "They measure flour and bake again.",
       "A tall cake to share!"
     ]
   }),
@@ -593,11 +593,11 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     resolution: "Tiny finds Grumpy's garden and beams when Grumpy shares it.",
     pages: [
       "Grumpy goes out at dawn.",
-      "Tiny asks where he went.",
+      "Where is Grumpy?",
       "Woolly does not know.",
       "Clucky does not know.",
-      "Bouncy does not know.",
-      "Tiny takes the path.",
+      "Bouncy shrugs too.",
+      "Tiny follows Grumpy’s tracks.",
       "Grumpy grows green plants.",
       "He wets the soil.",
       "Weeks pass. His friends see flowers!",
@@ -619,7 +619,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Shy hides by the barn.",
       "Cuddly finds Shy.",
       "Grumpy sits far off.",
-      "The friends make less noise.",
+      "Noisy taps the drum softly.",
       "Shy and Grumpy join the party."
     ]
   }),
@@ -634,7 +634,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "A fish needs clean water. It needs fish food, too.",
       "A pet bird needs room to fly.",
       "A rabbit needs hay to eat and room to hop.",
-      "A dog needs a walk. Does a fish?"
+      "The dog and the cat need food.\nWhich one needs a walk?"
     ]
   }),
   "gr-a-27": nonfictionReview({
@@ -651,6 +651,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     ]
   }),
   "gr-a-28": nonfictionReview({
+    title: "What Color Is It?",
     topicQuestion: "Which colors can we spot in familiar things?",
     progression: "The pages pair five colors with qualified, visible examples before inviting a new search.",
     synthesis: "The reader can transfer the color words to objects nearby.",
@@ -660,10 +661,11 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "The Sun can look yellow from Earth.",
       "Fresh grass can look green.",
       "Clouds can look bright white.",
-      "Look around. Which colors can you spot?"
+      "Find the red apple.\nWhat color are its leaves?"
     ]
   }),
   "gr-a-29": nonfictionReview({
+    title: "How I Use My Body",
     topicQuestion: "What can these parts of my body help me do?",
     progression: "The pages move from seeing, hearing and smelling to eating, speaking, holding and making.",
     synthesis: "The child uses both hands to build a tower, then washes them at the sink.",
@@ -673,7 +675,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "My nose helps me smell.",
       "My mouth helps me eat and speak.",
       "I use both hands to stack the blocks.",
-      "Now I wash my hands with soap and water."
+      "I rub my hands together.\nSoap and water get them clean."
     ]
   }),
   "gr-b-31": nonfictionReview({
@@ -698,8 +700,8 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "A ripe banana feels soft and tastes sweet.",
       "Grapes grow together in bunches.",
       "An orange has a bright, bumpy peel.",
-      "These fruits look different. How does a fruit begin?",
-      "A fruit grows from a flower."
+      "Which of these fruits grow from flowers?",
+      "All of them!\nAn apple grows from part of a flower."
     ]
   }),
   "gr-b-33": nonfictionReview({
@@ -711,21 +713,22 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "A saw cuts wood.",
       "A wrench turns nuts and bolts.",
       "A drill makes holes.",
-      "A ruler shows how long something is.",
+      "How long is the wood?\nA ruler helps us find out.",
       "Each tool has a job. Adults help us use tools safely."
     ]
   }),
   "gr-b-34": nonfictionReview({
+    title: "Our Town by Day and Night",
     topicQuestion: "Why does the same town have day and night?",
     progression: "A red dot marks the town. A playground in daylight and a beach at sunset show the change on the ground.",
     synthesis: "As Earth turns, the town moves out of sunlight and back into it.",
     pages: [
       "See the red dot? It marks our town.",
       "Our playground is in the sunlight. It’s day!",
-      "Watch the dot as Earth turns.",
+      "Earth turns. Watch the red dot!",
       "Earth turns our town away from the Sun.",
       "At the beach, the Sun sets. Night begins.",
-      "Where is the dot now? Back in the sunlight!"
+      "Earth keeps turning all night.\nNow the dot is back in sunlight!"
     ]
   }),
   "gr-b-35": nonfictionReview({
@@ -737,11 +740,12 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "A doctor helps sick people.",
       "A firefighter puts out fires.",
       "A teacher helps kids learn.",
-      "Police officers help when a road is unsafe.",
-      "People do different jobs to help us."
+      "A branch blocks the road.\nPolice officers keep cars away.",
+      "Who cooks our meals?\nWho helps us learn?"
     ]
   }),
   "gr-c-37": nonfictionReview({
+    title: "Three Forms of Water",
     level: "B",
     topicQuestion: "Where can we find water, and what forms can it take?",
     progression: "Compare liquid, solid and vapor, then recognize liquid water used by plants and animals before bringing the three forms together.",
@@ -749,38 +753,40 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     pages: [
       "Liquid water pours and flows.",
       "Cold can freeze water into ice.",
-      "Warmth can turn water into invisible vapor.",
+      "The Sun warms the water.\nSome turns into invisible water vapor.",
       "Plants take in liquid water through their roots.",
       "People and other animals drink liquid water.",
       "Ice, liquid water, and vapor are water in different forms."
     ]
   }),
   "gr-c-38": nonfictionReview({
+    title: "Can You Guess?",
     level: "B",
     topicQuestion: "How do our five senses collect information?",
     progression: "Each page connects one sense organ or body system to its job.",
     synthesis: "The five senses work together while we learn.",
     pages: [
-      "Eyes help us see light and color.",
-      "Ears help us hear sounds.",
-      "Our nose helps us smell.",
-      "Our tongue helps us taste.",
-      "Our skin helps us feel rough and smooth things.",
-      "Our five senses work together. They help us learn."
+      "I see bright wings by a flower.\nWhat has wings like that?",
+      "I hear a song in the tree.\nCan you find the singer?",
+      "I smell something sweet.\nWhich flower is right by my nose?",
+      "I take a bite.\nWhich red fruit am I tasting?",
+      "One feels smooth. One feels rough.\nWhich one is the pine cone?",
+      "Your turn! Close your eyes and listen.\nWhat can you hear?"
     ]
   }),
   "gr-c-39": nonfictionReview({
+    title: "Find the Shapes Around You",
     level: "B",
     topicQuestion: "How can flat shapes appear in everyday objects?",
     progression: "Each page looks closely at the flat face or outline of one solid object.",
     synthesis: "Flat shapes can be found on solid things all around us.",
     pages: [
-      "Look at the wheel. Its face is a circle.",
-      "This sign has a square face.",
+      "Trace the circle around the wheel.",
+      "This sign is square.",
       "Trace the edges of this roof. Can you see a triangle?",
       "This book cover is a rectangle.",
       "This egg has an oval outline.",
-      "Look for flat shapes on things."
+      "What other shapes can you find around you?"
     ]
   }),
   "gr-d-42": nonfictionReview({
@@ -793,8 +799,8 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Blue water meets green land along the coast.",
       "High peaks rise from the land.",
       "Deep oceans cover much of Earth.",
-      "Many large areas of land have forests.",
-      "Mountains, oceans, forests, and this little park are all parts of Earth."
+      "Trees grow in great forests.\nThey grow in our little park too.",
+      "Our park is part of Earth.\nSo are the mountains and oceans."
     ]
   }),
   "gr-d-43": nonfictionReview({
@@ -820,13 +826,14 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     pages: [
       "A nest is a shelter for eggs and chicks.",
       "A den is a shelter for a bear.",
-      "A pond has food and hiding places for fish.",
+      "This pond is a habitat for fish.\nIt has water, food and shelter.",
       "A burrow gives a rabbit a place to hide.",
-      "A spider's web catches food.",
-      "A habitat has food, water, and shelter. A nest is just one part."
+      "Animals need food, too.\nThis spider catches food in its web.",
+      "This whole place is the rabbit’s habitat.\nFind the rabbit’s shelter here."
     ]
   }),
   "gr-d-45": nonfictionReview({
+    title: "What Is Close to Earth?",
     level: "B",
     topicQuestion: "What is near Earth, and what lies farther away in space?",
     progression: "Relate the Sun, Earth and Moon, compare distant stars with spacecraft near Earth, and close by distinguishing nearby Moon from farther planets and stars.",
@@ -835,9 +842,9 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "The Sun is our nearest star.",
       "Earth travels around the Sun.",
       "The Moon circles Earth again and again.",
-      "Other stars lie far beyond our Sun.",
-      "Astronauts can travel around Earth in a spacecraft.",
-      "Our Moon is nearby. Other planets and stars are much farther away."
+      "Look up at night.\nThose stars are far from Earth.",
+      "This spacecraft flies around Earth.\nIt is closer to us than the Moon.",
+      "Our Moon is close to us.\nOther planets and stars are far beyond it."
     ]
   }),
   "gr-e-46": nonfictionReview({
@@ -851,7 +858,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Snakes are reptiles with no legs.",
       "A turtle's shell helps protect its body.",
       "Many lizards sit in warm, sunny places.",
-      "Warm sun helps a reptile move and hunt."
+      "Sunlight warms these reptiles.\nThe warmth helps them move."
     ]
   }),
   "gr-e-47": nonfictionReview({
@@ -879,8 +886,8 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "It pulls on some kinds of metal.",
       "It does not pull on wood.",
       "It does not pull on glass.",
-      "A north pole and a south pole pull together.",
-      "Two north poles push apart."
+      "Bring two magnets close.\nThe north and south poles pull together.",
+      "Turn one magnet around.\nNow the two north poles push apart."
     ]
   }),
   "gr-e-49": nonfictionReview({
@@ -889,26 +896,27 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     progression: "Each page pairs a garment with a visible condition or purpose.",
     synthesis: "Different clothes fit different weather and activities.",
     pages: [
-      "A sun hat shades my face.",
-      "My warm coat keeps my body warm.",
-      "Rain boots keep my feet dry.",
-      "Mittens keep my hands warm.",
-      "Pajamas are clothes for sleeping.",
-      "We wear jackets to play outside."
+      "On sunny days my hat shades me.",
+      "My coat keeps out the cold.",
+      "I splash in a puddle.\nMy boots keep my feet dry.",
+      "I make a snowman.\nMy mittens keep my hands warm.",
+      "What do we wear at bedtime?\nThis boy wears soft pajamas.",
+      "Now he’s ready for a cool day.\nHe wears a jacket to play outside."
     ]
   }),
   "gr-e-50": nonfictionReview({
+    title: "How Do You Know?",
     level: "B",
     topicQuestion: "How do our senses help us explore?",
     progression: "Each page gives one sense a concrete contrast or detail to discover.",
     synthesis: "The five senses work together during exploration.",
     pages: [
-      "My eyes find colors and shapes.",
-      "I hear loud and soft sounds with my ears.",
-      "My nose helps me smell flowers.",
-      "My tongue helps me taste food.",
-      "My skin helps me feel what I touch.",
-      "I use my senses to learn about the things around me."
+      "Look at the rainbow.\nHow many colors can you see?",
+      "I hear a bird sing.\nI can make music on my drum too.",
+      "I smell a flower.\nWhat else here might smell good?",
+      "I taste a strawberry.\nSome taste sweet and some taste sour.",
+      "I stroke my dog.\nI can feel soft fur under my hand.",
+      "I see and smell the flowers.\nWhich two senses do I use?"
     ]
   }),
 
@@ -924,7 +932,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Fresh grass looks green. This frog has green skin.",
       "This fox has orange fur. This pumpkin is orange, too.",
       "These grapes look purple. Lavender flowers can look purple.",
-      "Look around. Which colors can you find?"
+      "Look around you.\nWhat two things are the same color?"
     ]
   }),
   "first-facts-a-02-the-four-seasons": nonfictionReview({
@@ -971,7 +979,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Gray clouds can hide the Sun.",
       "Lightning lights the sky. Then thunder booms.",
       "Sunlight and raindrops can make a rainbow.",
-      "Weather can change. What do you see now?"
+      "Rain and wind are kinds of weather.\nWhat’s the weather like today?"
     ]
   }),
   "first-facts-a-05-flowers-and-trees": nonfictionReview({
@@ -984,13 +992,14 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "This sunflower grows tall with bright yellow petals.",
       "Daisies can have white petals and gold centers.",
       "Roses come in many colors. Their stems may have thorns.",
-      "Roots hold the tree in place and take in water.",
+      "This tree has roots too.\nThey hold it up and take in water.",
       "Some trees drop their leaves each fall.",
       "Pine trees stay green through the cold months.",
       "Flowers and trees need light, water, and room to grow."
     ]
   }),
   "first-facts-a-06-baby-animals": nonfictionReview({
+    title: "What Is a Baby Duck Called?",
     topicQuestion: "What are young animals called and how do they change?",
     progression: "Each page names one young animal and a visible feature or action.",
     synthesis: "The ending gathers growth without assigning universal colors or textures.",
@@ -1001,8 +1010,8 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "A young chicken is called a chick.",
       "A young sheep is called a lamb.",
       "A young horse is called a foal.",
-      "A young duck is called a duckling.",
-      "A chick grows into a chicken. A lamb grows into a sheep."
+      "A young duck is called a duckling.\nWhich other baby has a beak?",
+      "Find the duckling beside the duck.\nFind the chick beside the hen."
     ]
   }),
   "first-facts-a-07-animals-on-the-farm": nonfictionReview({
@@ -1017,7 +1026,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "A hen lays eggs.",
       "A horse can pull a heavy load.",
       "This duck paddles across the pond.",
-      "Each farm animal needs food, water, shelter, and care."
+      "Which animal swims in the pond?\nWhich one rolls in mud to cool off?"
     ]
   }),
   "first-facts-a-08-animals-in-the-ocean": nonfictionReview({
@@ -1032,7 +1041,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "A crab's hard shell guards its soft body.",
       "A seahorse curls its tail around plants.",
       "Dolphins breathe air and often swim in groups.",
-      "Ocean animals move, hide, and breathe in many ways."
+      "Ocean animals move, breathe, and protect themselves\nin many ways."
     ]
   }),
   "first-facts-a-09-animals-at-night": nonfictionReview({
@@ -1040,9 +1049,9 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     progression: "An opening question leads through sight, echoes, smell and hearing used after dark.",
     synthesis: "Darkness is an active time for many nocturnal animals.",
     pages: [
-      "It is night. Which animals wake up?",
+      "How do these animals find food at night?",
       "Owls spot movement in dim light.",
-      "A bat finds insects by listening to echoes of the sounds it makes.",
+      "A bat makes sounds.\nIt listens for echoes to find insects.",
       "Hedgehogs sniff for insects after dark.",
       "Foxes listen and sniff for small animals to catch.",
       "These animals look for food at night."
@@ -1060,7 +1069,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Some ladybugs eat tiny insects called aphids.",
       "Ants keep their young in underground nests.",
       "Earthworms tunnel through the soil below the plants.",
-      "A snail glides over a stone on one broad foot.",
+      "Back above ground, a snail glides\nover a stone on one broad foot.",
       "Above ground and below, small creatures find food and shelter here."
     ]
   }),
@@ -1070,7 +1079,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     progression: "The pages compare the food, movement, space, water and health needs of several familiar pets.",
     synthesis: "Good care changes to fit the animal rather than following one rule for every pet.",
     pages: [
-      "Dogs need play, exercise, and rest.",
+      "Dogs need exercise and rest.\nThey can run and play.",
       "Dogs need food, clean water, and regular care.",
       "Cats need food, play, and quiet places.",
       "Rabbits need hay, shelter, company, and room.",
@@ -1089,7 +1098,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "A square has four equal sides and four square corners. This window looks square.",
       "A triangle has three straight sides. This roof looks like a triangle.",
       "A rectangle has four straight sides and four square corners. This door looks rectangular.",
-      "A star shape has points. This one has five.",
+      "Find the star in her hand.\nCan you count all five points?",
       "An oval is round and stretched. This egg outline looks oval.",
       "Now look around. Which flat shapes can you find?"
     ]
@@ -1108,6 +1117,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     ]
   }),
   "first-facts-a-14-hot-and-cold": nonfictionReview({
+    title: "Which Is Hotter?",
     topicQuestion: "Which things have higher or lower temperatures?",
     progression: "The pages compare sunlight, fire, ice, food and water, then connect temperature words to safe touch.",
     synthesis: "Hot and cold describe temperature, and extreme temperatures can hurt.",
@@ -1115,10 +1125,10 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Sunlight can feel warm on our skin.",
       "Fire feels hot from far away. Stay back.",
       "Ice and snow feel very cold.",
-      "Hot food needs time to cool.",
+      "The soup is hot.\nWe wait for it to cool.",
       "Cool water can feel good on a hot day.",
       "Hot and cold tell us about temperature.",
-      "Ask an adult before touching something very hot or cold."
+      "Which is hotter, the soup or the water?\nAsk an adult. Do not touch."
     ]
   }),
   "first-facts-a-15-things-that-float-and-sink": nonfictionReview({
@@ -1132,7 +1142,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "A leaf may float. A coin sinks.",
       "Even a heavy, hollow boat can float.",
       "This wooden ball floats. This metal ball sinks.",
-      "Pick two things with an adult. See which floats and which sinks.",
+      "Pick two things with an adult.\nDo they float or sink?",
       "Heavy things can float. Light things can sink."
     ]
   }),
@@ -1147,21 +1157,21 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "A push sends this swing up.",
       "A pull opens this zipper.",
       "A magnet pulls this steel paper clip.",
-      "Pushes and pulls can start, stop, or turn things."
+      "The girl can push the ball.\nShe can pull the wagon."
     ]
   }),
   "first-facts-a-17-hello-sun": nonfictionReview({
-    title: "Watching the Sun Safely",
+    title: "Sunlight Through the Day",
     topicQuestion: "Why does the Sun seem to cross our sky?",
     progression: "The pages move from the Sun and its light through morning, midday and evening before safe viewing and Earth's rotation.",
     synthesis: "Earth turns, so the Sun only seems to cross our sky; safe watching never means staring.",
     pages: [
       "The Sun is the star closest to Earth.",
-      "Its light brightens and warms our world.",
+      "The Sun gives us light and warmth.",
       "Earth turns, and morning sunlight reaches us.",
       "The day often feels warmest after midday.",
       "Earth keeps turning. Evening sunlight fades.",
-      "Never stare at the Sun. Its light can hurt your eyes.",
+      "Never look directly at the Sun.\nIts light can hurt your eyes.",
       "Earth turns, so the Sun only seems to cross our sky."
     ]
   }),
@@ -1174,22 +1184,23 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Its rocky surface reflects sunlight back to us.",
       "A crescent shows a thin curve of the Moon’s sunlit side.",
       "At full Moon, we see a round, sunlit side.",
-      "The Moon travels around Earth.",
-      "Astronauts saw gray ground when they walked on the Moon.",
+      "The Moon goes around Earth.\nWe see different amounts of its sunlit side.",
+      "The Sun shines on the gray ground.\nThe astronaut casts a shadow.",
       "By day or night, moonlight is reflected sunlight."
     ]
   }),
   "first-facts-a-19-day-and-night": nonfictionReview({
+    title: "Why Is It Night Here?",
     topicQuestion: "Can I tell it’s night just by looking for the Moon?",
     progression: "A child wakes, plays and sees the house grow dark. The Moon appears in two skies over the same tree.",
     synthesis: "Sunlight reaches the house again in the morning. The Moon can be visible by day or by night.",
     pages: [
       "The Sun lights one half of Earth.",
       "Sunlight fills my room. I stretch and get up.",
-      "Earth turns while I play.",
+      "I play. Earth keeps turning.",
       "Earth turns my house away from the Sun. Now it’s night.",
       "I see the Moon at night. Sometimes I see it by day, too!",
-      "While it’s night here, it’s daytime somewhere else.",
+      "It’s night here.\nIt’s daytime somewhere else.",
       "My window fills with light again. Good morning!"
     ]
   }),
@@ -1198,14 +1209,14 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     progression: "An opening question leads through sight, hearing, smell, taste and touch before the senses combine.",
     synthesis: "The five senses work together and give the reader new things to notice.",
     pages: [
-      "How do I learn about the world around me?",
-      "My eyes help me see colors and shapes.",
-      "My ears help me hear sounds.",
+      "How do I use my five senses?",
+      "My eyes help me see the blocks.\nI see red, green and blue.",
+      "Outside, I hear the wind chimes.",
       "My nose helps me smell the leaves.",
       "My tongue helps me taste the fruit.",
-      "I can feel if something is warm, cold, rough, or smooth.",
-      "My senses work together every day.",
-      "What can you see, hear, smell, taste, or feel?"
+      "I touch the pine cone.\nMy skin helps me feel the bumps.",
+      "I see the fruit with my eyes.\nI taste it with my tongue.",
+      "Is a pine cone rough or smooth?\nHow can you tell?"
     ]
   }),
   "first-facts-a-21-how-i-grow": nonfictionReview({
@@ -1220,11 +1231,11 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Now I can run, jump, and play.",
       "I can build with blocks and talk.",
       "I need food, play, and sleep to help me grow.",
-      "We learn to walk and talk at different times."
+      "I am taller now!\nWe all grow at different speeds."
     ]
   }),
   "first-facts-a-22-staying-healthy": nonfictionReview({
-    title: "Healthy Habits",
+    title: "How Do We Stay Healthy?",
     topicQuestion: "Which everyday habits can support health?",
     progression: "The pages move through food, water, active play, clean hands, tooth care and sleep.",
     synthesis: "Small healthy habits build their effect through daily repetition.",
@@ -1239,18 +1250,19 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     ]
   }),
   "first-facts-a-23-my-body": nonfictionReview({
+    title: "What Can My Body Do?",
     topicQuestion: "Which body parts help one child act and sense?",
     progression: "Notice the jobs of brain, hands, stomach, feet and senses, use arms for balance, then protect skin and head for outdoor play.",
     synthesis: "The child uses her senses, balances and gets ready for a ride with sunscreen and a helmet.",
     pages: [
-      "My brain is inside my head. It helps me think.",
-      "My arms and hands reach, clap, and hold.",
+      "My brain helps me think.\nWhat else can my body do?",
+      "I reach out with my arms.\nI clap my hands.",
       "My stomach helps break down food.",
-      "My legs and feet carry me.",
+      "My legs and feet help me kick.",
       "My eyes see. My ears hear. My nose smells.",
       "I spread my arms to help me balance.",
       "I rub sunscreen on my skin.",
-      "I fasten my helmet. I’m ready to ride."
+      "My hands fasten my helmet.\nMy legs are ready to pedal!"
     ]
   }),
   "first-facts-a-24-rocks-and-pebbles": nonfictionReview({
@@ -1259,12 +1271,12 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     synthesis: "Rocks vary in size and preserve visible signs of change; moving water wears larger rocks into smaller pieces.",
     pages: [
       "A rock can be huge or small.",
-      "A pebble is a small piece of rock.",
-      "Moving water can rub a pebble smooth.",
-      "People build roads and walls with rock.",
-      "This fossil shows the shape of a shell from long ago.",
-      "Collect loose rocks only where an adult says it is safe.",
-      "Water wears down big rocks. Small pebbles collect in streams."
+      "Small pieces can break off big rocks.\nA pebble is a small rock.",
+      "Water rolls pebbles against other rocks.\nThis can rub the pebbles smooth.",
+      "Look at the big rocks in this wall.\nCan you see any rounded edges?",
+      "This rock holds a fossil.\nA shell left its shape long ago.",
+      "Ask an adult for a safe spot.\nPick up only loose rocks there.",
+      "Look at the stream.\nCan you spot big rocks and smooth pebbles?"
     ]
   }),
   "first-facts-a-25-water-everywhere": nonfictionReview({
@@ -1278,7 +1290,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "People need clean water to drink.",
       "We also use water to wash.",
       "Water helps gardens and crops grow.",
-      "Water can be liquid, ice, or invisible vapor.",
+      "The pitcher holds liquid water.\nThe ice cubes are frozen water.",
       "We can collect rainwater for plants.",
       "See the blue oceans and white clouds? Both hold water."
     ]
@@ -1295,7 +1307,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Worker bees sip flower nectar and gather dusty pollen.",
       "Back at the hive, workers turn the sweet nectar into honey.",
       "As a bee visits flowers, pollen brushes onto its body.",
-      "The bee carries pollen to the next flower. Later, fruit can grow.",
+      "Pollen can rub onto the sticky part of another flower of the same kind. This is pollination. Fruit may grow later.",
       "Worker bees gather nectar from thousands of flowers to make honey.",
       "More blooming plants give hungry bees more places to feed.",
       "Which bees made the honey? The honeybees did. They carried pollen from flower to flower, too."
@@ -1310,15 +1322,15 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Magma can rise through cracks and openings called vents.",
       "Magma is called lava after it comes out of a volcano. Some lava flows slowly.",
       "Other eruptions blast ash, rocks, and gases high into the air.",
-      "Repeated underwater eruptions can build new volcanic islands.",
-      "Old volcanic rock breaks down into soil rich in minerals.",
-      "Volcanoes can form on land or on the ocean floor.",
-      "Scientists watch small earthquakes, gases, and moving ground for warning signs.",
-      "Lava can cover the ground we see now. When it cools, it becomes new rock."
+      "Lava cools into rock. Underwater, layer after layer of rock can build up until an island rises above the waves.",
+      "Over time, old volcanic rock breaks down. It helps form soil rich in minerals where plants can grow.",
+      "Look at the two close views. One volcano rises from the ocean floor. The other stands on land.",
+      "Will another eruption change the land? Scientists check for clues such as small earthquakes and changes in the ground.",
+      "Look at the island and the rocky shore. Each new flow of lava can cool into another layer of rock."
     ]
   }),
   "level-c-nonfiction-03-penguins": nonfictionReview({
-    title: "Emperor Penguins and Their Relatives",
+    title: "An Emperor Penguin Family",
     topicQuestion: "How do emperor penguins survive and how do other penguin species differ?",
     progression: "The sequence follows swimming anatomy, Antarctic conditions, egg care, chicks, diving, colonies, countershading and warmer-climate species.",
     synthesis: "The ending places emperor adaptations within a diverse penguin family.",
@@ -1328,13 +1340,14 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "A father holds one egg on his feet. A fold of skin keeps it warm.",
       "The fathers huddle close for warmth while the mothers hunt at sea.",
       "When the mothers return, both parents feed and warm their chicks.",
-      "Emperors dive deep and steer with their flippers to catch fish.",
-      "In a noisy colony, special calls help each family find one another.",
-      "Seen from above, a dark back blends into deep water. From below, a pale belly blends into the bright surface.",
-      "Not every penguin lives on ice. Some make their homes on warmer coasts."
+      "To catch fish for the family, an emperor penguin dives deep. Its strong flippers help it steer underwater.",
+      "Back on the ice, how does a parent find its chick among so many others? They know each other’s calls.",
+      "What helps a penguin hide underwater? Its dark back matches the deep water. Its pale belly matches the light above.",
+      "These other penguins live on a rocky coast, far from the ice. Like emperor penguins, they use their wings to swim."
     ]
   }),
   "level-c-nonfiction-04-the-moon": nonfictionReview({
+    title: "How Do We Study the Moon?",
     sourcePageNumbers: [1, 8, 2, 3, 6, 4, 5, 7, 9],
     topicQuestion: "How can we learn about the Moon from Earth and from visiting its surface?",
     progression: "Measure size, observe reflected light and changing phases, notice tides, inspect craters, follow a historic visit and study returned rock samples.",
@@ -1362,7 +1375,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "A root usually grows out first. It takes in water from the soil.",
       "A shoot reaches light and opens its first leaves.",
       "The leaves use sunlight, water, and air to make food. This is photosynthesis.",
-      "Bees and butterflies carry pollen from flower to flower. This is called pollination.",
+      "The bean plant grows flowers. Bees and butterflies can carry pollen from flower to flower. This is called pollination.",
       "After pollination, new seeds grow inside the pods on this bean plant.",
       "Wind, water, and animals carry some seeds to new places.",
       "Plant a seed in soil. Add water and watch a new plant grow."
@@ -1373,15 +1386,15 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     progression: "The sequence compares anatomy, silk production, web types, hunting, sensing, feeding, reproduction and ecological roles.",
     synthesis: "The ending connects spider anatomy, senses and silk to hunting, egg care and a garden web.",
     pages: [
-      "A spider has eight legs and two body sections—but no wings. How does it catch flying insects?",
+      "A spider has eight legs and two body sections. It has no wings. How can it catch a flying insect?",
       "Silk comes out through tiny parts called spinnerets at the back of the spider's body.",
-      "An orb-weaver spins a round web. Straight threads reach out from the middle. A spiral thread joins them.",
+      "An orb-weaver spins a spiral across straight threads. A flying insect can get caught in this round web.",
       "Other spiders make flat sheets, deep funnels, or loose tangles.",
-      "A jumping spider needs no web. It watches, creeps, and pounces.",
-      "A web spider feels trapped prey tugging on the silk.",
-      "The spider bites its prey, then wraps it tightly in silk.",
-      "A mother spider may wrap her eggs in a silk sac.",
-      "That garden web may catch insects before they reach the tomatoes."
+      "A jumping spider hunts without a web. It watches an insect land on a leaf, creeps close and pounces.",
+      "Back in the round web, a winged insect is caught near the edge. It struggles. The spider feels the threads shake.",
+      "The spider reaches the insect. It wraps its catch in silk. The silk covers the wings.",
+      "Silk can hold more than food. This mother spider has wrapped her eggs in a ball of silk.",
+      "A jumping spider can pounce when an insect lands. This garden spider can catch one in silk while it flies."
     ]
   }),
   "level-c-nonfiction-07-under-the-ocean": nonfictionReview({
@@ -1389,15 +1402,15 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     progression: "Introduce ocean layers, begin with shallow reefs, descend into darker and deeper water, then compare deep-ocean darkness with sunlit plankton near the surface.",
     synthesis: "The ending returns to the vast portion of ocean still unobserved.",
     pages: [
-      "Oceans cover most of Earth. Sunlight gets weaker deeper in the water.",
+      "Oceans cover most of Earth. Deep down, less light gets through the water.",
       "The ocean has layers. Let's begin in the sunlit water near the surface.",
       "Many animals live on coral reefs in warm, sunlit water.",
-      "Tiny coral animals build hard skeletons. Over time, many skeletons together can form a reef.",
-      "Below 200 meters, very little light reaches the water. The deeper we go, the more the water presses on us.",
-      "Deeper down, sunlight cannot reach the water. Some fish make their own light. This is called bioluminescence.",
+      "Tiny coral animals build hard skeletons. The skeletons build up in layers and can form a reef.",
+      "Below 200 meters, we see very little sunlight. The deeper we go, the more the water presses on us.",
+      "Farther down, there’s no sunlight at all. Some fish make their own light. This is called bioluminescence.",
       "The Mariana Trench reaches nearly eleven kilometers below sea level.",
-      "Far above, tiny plankton float in sunlight. Some make food and release oxygen, just as land plants do.",
-      "Special underwater vehicles carry people or cameras into the deep ocean."
+      "Back near the surface, tiny plankton float in sunlight. Some use it to make food. No sunlight reaches the deepest water.",
+      "How can we see in such dark water? We send down small submarines with bright lights and cameras."
     ]
   }),
   "level-c-nonfiction-08-butterflies": nonfictionReview({
@@ -1422,15 +1435,15 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     progression: "The sequence covers cave types, limestone dissolution, passages, mineral deposits, columns, bats, cave specialists and ancient art.",
     synthesis: "Alongside stone formations and living animals, caves can preserve visible marks left by people long ago.",
     pages: [
-      "Water, waves, and flowing lava can each make a cave. What might we find inside?",
-      "Rainwater can turn a little acidic as it seeps through soil. Over time, the water dissolves rock called limestone.",
+      "Moving water and flowing lava can form caves. Let’s explore a limestone cave. What shapes and signs of life might we find?",
+      "Rainwater can become slightly acidic as it seeps through soil. Over time, it can dissolve a rock called limestone.",
       "Drop by drop, small cracks can grow into rooms and winding passages.",
       "Water drops leave tiny bits of minerals on the ceiling. These build long points called stalactites.",
       "More drops leave minerals on the floor. These build points called stalagmites.",
       "Joined stalactites and stalagmites form stone columns.",
-      "Some bats rest in caves by day, then fly out at dusk.",
-      "Some cave animals are pale, with tiny eyes or none at all.",
-      "Animals are not the only visitors. People painted creatures on some cave walls thousands of years ago."
+      "What lives inside a cave? Some bats rest here during the day and fly out at dusk.",
+      "Even the dark water can be home to animals. Some cave fish are pale, with tiny eyes or none at all.",
+      "Look at this animal painted on the wall. Thousands of years ago, people painted pictures of animals in caves like this one."
     ]
   }),
   "level-c-nonfiction-10-frogs": nonfictionReview({
@@ -1443,7 +1456,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "In spring, a female lays a clump of eggs. Soft jelly covers the eggs.",
       "Tadpoles hatch with tails and gills, but no legs.",
       "Back legs grow first. Front legs follow as the tail shrinks.",
-      "Now it is a froglet. It climbs out but stays near water.",
+      "This little frog is called a froglet. It climbs out of the pond but stays near the water.",
       "The little frog grows. Soon it can flick out its sticky tongue and catch an insect.",
       "A frog can breathe through its moist skin as well as its lungs.",
       "Among the damp leaves, can you find the grown frogs?",
@@ -1476,7 +1489,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "A dog says woof.",
       "A duck says quack.",
       "A cat says meow.",
-      "Farm animals make many sounds."
+      "Moo! Can you find the cow?"
     ]
   }),
   "first-facts-level-a-03-big-and-little": nonfictionReview({
@@ -1490,7 +1503,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Big tree. Little seed.",
       "Big sun. Little moon.",
       "Big hat. Little cap.",
-      "Things can be big or little."
+      "Which animal is little?"
     ]
   }),
   "first-facts-level-a-04-water": nonfictionReview({
@@ -1504,7 +1517,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Fish swim in water.",
       "Ducks swim in water.",
       "Frogs hop into water.",
-      "All living things need water."
+      "Who needs water in this picture?"
     ]
   }),
   "first-facts-level-a-05-the-sky": nonfictionReview({
@@ -1515,10 +1528,10 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "The Sun shines above us.",
       "The Moon glows at night.",
       "Stars shine at night.",
-      "A bird flies above us.",
-      "A cloud floats above us.",
+      "A bird flies in daylight.",
+      "A cloud drifts slowly by.",
       "A jet flies very fast.",
-      "Look up at the wide sky."
+      "What moves faster than the cloud?"
     ]
   }),
   "first-facts-level-a-06-animals-can": nonfictionReview({
@@ -1530,9 +1543,9 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "A cat can jump.",
       "A fish can swim.",
       "A bird can fly.",
-      "A frog can hop.",
-      "A worm can dig.",
-      "I can move too!"
+      "A frog can jump too.",
+      "A worm can dig without legs.",
+      "I can jump like the frog!"
     ]
   }),
   "first-facts-level-a-07-bugs": nonfictionReview({
@@ -1541,13 +1554,13 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     progression: "The pages introduce insects and a worm through observable behaviors.",
     synthesis: "The ending gathers them accurately as small creatures nearby.",
     pages: [
-      "A little bug can fly.",
-      "A bee can sting.",
-      "An ant can dig.",
-      "A worm digs through soil.",
-      "A bug can hide.",
-      "A bug can crawl.",
-      "Small creatures live all around us."
+      "A bug flies over the flowers.",
+      "A bee visits a flower.",
+      "An ant digs in the soil.",
+      "A worm digs in the soil.",
+      "A bug hides on a leaf.",
+      "A bug crawls on a log.",
+      "Which two dig in the soil?"
     ]
   }),
   "first-facts-level-a-08-my-pet": nonfictionReview({
@@ -1559,10 +1572,10 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "This dog needs a soft bed.",
       "This cat needs quiet to rest.",
       "This fish needs clean water.",
-      "A bird sits on a perch.",
+      "This bird needs a perch.",
       "This rabbit needs space to hop.",
       "This dog likes a gentle pat.",
-      "Now this dog wants to play."
+      "This dog needs time to play."
     ]
   }),
   "first-facts-level-a-09-hot-and-cold": nonfictionReview({
@@ -1574,9 +1587,9 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "Ice feels cold.",
       "Fire is very hot.",
       "Snow feels very cold.",
-      "Soup can be hot.",
-      "Milk can be cold.",
-      "Hot and cold feel different."
+      "My soup is hot.",
+      "My milk is cold.",
+      "Which is hot? Which is cold?"
     ]
   }),
   "first-facts-level-a-10-shapes": nonfictionReview({
@@ -1585,12 +1598,12 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     synthesis: "The ending asks the reader to find another shape.",
     pages: [
       "A ball looks round.",
-      "The lid is a square.",
+      "The box lid is a square.",
       "The door is a rectangle.",
-      "This pie slice looks triangular.",
-      "Shapes are all around us.",
+      "This slice looks like a triangle.",
+      "Find the circle on the wall.",
       "This wheel looks like a circle.",
-      "Which shape can you find?"
+      "Can you find a green triangle?"
     ]
   }),
   "first-facts-level-a-11-at-the-farm": nonfictionReview({
@@ -1613,12 +1626,12 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     synthesis: "The final page connects the movement pattern to people.",
     pages: [
       "A fish swims with its tail.",
-      "A shark can swim fast.",
+      "A shark uses its tail too.",
       "A crab crawls sideways.",
-      "A whale can swim far.",
-      "A seal swims and dives.",
+      "A whale swims with its tail.",
+      "A seal swims with its flippers.",
       "A turtle swims with its flippers.",
-      "People can swim too!"
+      "I kick my legs to swim!"
     ]
   }),
   "first-facts-level-a-13-fruit": nonfictionReview({
@@ -1626,13 +1639,13 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     progression: "The examples compare taste, texture, size, shape and color.",
     synthesis: "The ending gathers different fruits by their bright colors.",
     pages: [
-      "A red apple is sweet.",
-      "A ripe banana feels soft.",
-      "A purple plum is small.",
-      "An orange is round.",
-      "A grape is small and round.",
-      "Fruit can be big or small.",
-      "Fruit can be many colors."
+      "This red apple is round.",
+      "This yellow banana is long.",
+      "This purple plum is small.",
+      "This orange is round too.",
+      "This grape is small and round.",
+      "A big apple. A little plum.",
+      "Which fruit is long and yellow?"
     ]
   }),
   "first-facts-level-a-14-the-tree": nonfictionReview({
@@ -1642,12 +1655,12 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     synthesis: "The ending returns to the complete living tree.",
     pages: [
       "The tree grows tall.",
-      "Roots grow under the ground.",
+      "Roots take in water.",
       "The trunk holds up the branches.",
       "Branches reach toward the sky.",
       "Green leaves catch sunlight.",
       "Red apples grow on branches.",
-      "These parts help the tree grow."
+      "Water and sunlight help apples grow."
     ]
   }),
   "first-facts-level-a-15-baby-animals": nonfictionReview({
@@ -1661,7 +1674,7 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
       "This little puppy can run.",
       "This little cub has brown fur.",
       "This little calf drinks milk.",
-      "Baby animals grow bigger."
+      "Which baby has wool?"
     ]
   }),
   "first-facts-level-a-16-fast-and-slow": nonfictionReview({
@@ -1725,13 +1738,13 @@ export const GUIDED_READING_STORY_BIBLE_REWRITES = Object.freeze({
     progression: "The pages introduce the Moon, Sun, Earth, Mars, Saturn and distant stars.",
     synthesis: "The ending places those objects in a vast shared setting.",
     pages: [
-      "The Moon looks round.",
+      "The Moon goes around Earth.",
       "The Sun is a hot star.",
-      "We live on planet Earth.",
+      "Earth goes around the Sun.",
       "Mars is a rocky planet.",
       "Wide rings circle Saturn.",
-      "Many stars are far away.",
-      "Space has stars and many planets."
+      "Stars shine far out in space.",
+      "These planets circle the Sun."
     ]
   })
 });

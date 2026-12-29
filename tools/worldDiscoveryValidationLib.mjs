@@ -293,7 +293,7 @@ export async function validateRelease(books, reviews, narrationReports) {
       || card.deliverySha256 !== cardDigest || imageReviews.get(card?.src)?.sha256 !== cardDigest) {
       failures.push(`${book.id}: current reviewed card cover is missing`);
     }
-    const speechPages = [...book.pages, { pageNumber: "title", text: book.title, narrationNeedsRebuild: true }];
+    const speechPages = [...book.pages, { bookId: book.id, pageNumber: "title", text: book.title, narrationNeedsRebuild: true }];
     for (const page of speechPages) {
       const audioPath = getGuidedReadingPageAudioPath(page);
       expectNarration(audioPath, "page_or_title", page.text);
