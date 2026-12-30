@@ -1224,6 +1224,41 @@ for (const profile of STUDENT_DEVICE_PROFILES) {
   });
 }
 
+for (const profile of STUDENT_DEVICE_PROFILES.filter(({ family }) => ["small-phone", "tablet"].includes(family))) {
+  test(`A3.6 Story Quest switches illustrated clues in place at ${profile.id}`, async ({ page }) => {
+    const route = CHILD_SURFACE_ROUTES.find(candidate => candidate.id === "story-quests");
+    const shelf = await openChildSurface(page, route, profile);
+    await (await showStoryQuestCard(page, shelf.locator(".kg-quest-open").filter({ hasText: "A Quiet Hello" }))).click();
+    const reader = page.locator(".story-quest-reader");
+    await reader.getByRole("button", { name: "Next", exact: true }).click();
+    await showStoryQuestReaderPane(reader, "Explore");
+    const clue = reader.locator(".story-quest-clue-card");
+    const image = clue.locator("img");
+    const jump = reader.getByRole("button", { name: "Watch Shy jump" });
+    const barn = reader.getByRole("button", { name: "Listen at the barn" });
+    await jump.press("Enter");
+    await expect(jump).toBeFocused();
+    await expect(jump).toHaveAttribute("aria-pressed", "true");
+    await expect(reader.getByText("Both feet leave the ground!")).toBeInViewport({ ratio: 1 });
+    await expectRequiredImageReady(page, image, profile.id);
+    await expect(clue).toHaveCSS("animation-name", "none");
+    await expect(clue).toBeInViewport({ ratio: 1 });
+    const firstCrop = await image.evaluate(node => node.style.transform);
+    await barn.click();
+    await expect(jump).toHaveAttribute("aria-pressed", "false");
+    await expect(barn).toHaveAttribute("aria-pressed", "true");
+    await expect(reader.getByText("That hello could fill the whole barn!")).toBeInViewport({ ratio: 1 });
+    await expectRequiredImageReady(page, image, profile.id);
+    await expect(clue).toBeInViewport({ ratio: 1 });
+    expect(await image.evaluate(node => node.style.transform)).not.toBe(firstCrop);
+    const hear = reader.getByRole("button", { name: "Hear what you found" });
+    await expect(hear).toBeEnabled();
+    await expect(hear).toBeInViewport({ ratio: 1 });
+    await expect(reader).toHaveAttribute("data-page-id", "p04_call_shy");
+    await expectNoHorizontalOverflow(page, profile.id);
+  });
+}
+
 test("A3.6 required Story Quest image readiness waits for a delayed image and rejects a failed image", async ({ page }) => {
   // This opens the full shelf twice and intentionally waits for a failed
   // readiness assertion. Give both cold boots room on a shared runner.

@@ -25,6 +25,7 @@ export function createLetterLeapMotion() {
         let sample = previous.get(actor);
         if (!sample) { sample = {}; previous.set(actor, sample); }
         for (const key of ACTOR_FIELDS) sample[key] = actor[key];
+        if (actor === state.player) sample.onGround = actor.onGround;
       }
     },
     frame(state, alpha) {
@@ -37,7 +38,14 @@ export function createLetterLeapMotion() {
       let output = outputs.get(actor);
       if (!output) { output = {}; outputs.set(actor, output); }
       Object.assign(output, actor);
-      interpolateArcadeMotion(previous.get(actor), actor, alpha, output, ACTOR_FIELDS);
+      const start = previous.get(actor);
+      interpolateArcadeMotion(start, actor, alpha, output, ACTOR_FIELDS);
+      if (actor === priorPlayer && start && start.onGround !== actor.onGround && Number.isFinite(alpha) && alpha < 1) {
+        // Positions are still between steps. Wait for contact before squashing,
+        // but apply the launch impulse as soon as the rider leaves the surface.
+        if (actor.onGround || alpha <= 0) output.onGround = start.onGround;
+        else output.vy = actor.vy;
+      }
       return output;
     },
   };

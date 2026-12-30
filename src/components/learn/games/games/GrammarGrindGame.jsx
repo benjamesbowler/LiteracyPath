@@ -924,8 +924,8 @@ function startGame(mount, opts) {
   graphicsNotice.setAttribute('role','status');overlay.appendChild(graphicsNotice);
   const movementControls = overlay.querySelectorAll('[data-gg-btn]');
   let presented = false;
-  // The fallback renderer replaces the canvas, not the keyboard. Keep only
-  // physical keys that are still down when the replacement frame appears.
+  // An action can have several owners, including a finger and a keyboard key.
+  // Releasing one owner must not cancel another still-held input.
   const heldKeys = new Map();
   let changingRenderer = false;
   const setMovementReady = ready => {
@@ -952,6 +952,8 @@ function startGame(mount, opts) {
     }
     changingRenderer = presented;
     graphicsLoading = true;
+    // The handoff disables the pads. Keep only physical keyboard holds.
+    for (const source of heldKeys.keys()) if (source.startsWith("pad:")) heldKeys.delete(source);
     const active = new Set(heldKeys.values());
     for (const key of Object.keys(keys)) {
       if (!active.has(key === "jumpPressed" ? "jump" : key)) keys[key] = false;
@@ -2063,21 +2065,33 @@ function startGame(mount, opts) {
   function bindButton(name, key) {
     const button = overlay.querySelector(`[data-gg-btn="${name}"]`);
     if (!button) return;
+    const prefix = `pad:${key}:`;
+    const sourceId = event => prefix + (event.pointerId ?? event.key);
     const down = event => {
       event.preventDefault();
-      if (event.repeat || paused || completed || assetsLoading) return;
+      if (event.repeat || paused || completed || !presented || document.hidden || assetsLoading || graphicsLoading) return;
       if (event.pointerId !== undefined) button.setPointerCapture?.(event.pointerId);
+      heldKeys.set(sourceId(event), key);
       button.style.transform = "translateY(2px) scale(.98)";
       setKey(key, true);
     };
+    const release = source => {
+      // Ignore duplicate capture loss and delayed releases from before a pause.
+      if (!heldKeys.delete(source)) return;
+      if (![...heldKeys.keys()].some(id => id.startsWith(prefix))) button.style.transform = "";
+      if (![...heldKeys.values()].includes(key)) setKey(key, false);
+    };
     const up = event => {
-      event?.preventDefault?.();
-      button.style.transform = "";
-      setKey(key, false);
+      event.preventDefault();
+      release(sourceId(event));
     };
     button.addEventListener("keydown", event => { if ([" ", "Enter"].includes(event.key)) down(event); });
     button.addEventListener("keyup", event => { if ([" ", "Enter"].includes(event.key)) up(event); });
-    button.addEventListener("blur", up);
+    button.addEventListener("blur", () => {
+      // Only keyboard activation belongs to focus. A touch still owns capture.
+      release(prefix + " ");
+      release(prefix + "Enter");
+    });
     button.addEventListener("pointerdown", down);
     button.addEventListener("pointerup", up);
     button.addEventListener("pointercancel", up);

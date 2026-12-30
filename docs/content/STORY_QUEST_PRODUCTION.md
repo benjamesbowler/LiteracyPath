@@ -42,7 +42,13 @@ previous exposure/completion remains history, not a mastery claim.
 - Choices have separate hear and select controls. Hearing never selects a path.
 - Optional encounters expose controls and reveals to touch, keyboard and audio.
   An image focus ring or detail supports a reveal. The written and spoken
-  feedback describes the same clue.
+  feedback describes the same clue. Explore enlarges the target in a 4:3 card
+  and uses the action icon if the location or image is unavailable. Check edge
+  crops and both actions with reduced motion enabled.
+  The shipped CSS works offline. To verify its curve, set `PAPERCRAFT_DIR` to
+  the local [Papercraft](https://github.com/xikhar/papercraft/tree/d47993ebd53cb26e9ea9ad8af4a145ef8bfe033b)
+  directory containing `assets/lib` and run `node tools/buildQuestClueMotion.mjs --check`.
+  Omit `--check` only to regenerate the curve.
 - The child sees their scene position; vocabulary exposure is retained for
   reporting and never used as a story-completion bar or a mastery score.
 - The ending retains its illustration and prose after Finish. A replay invitation

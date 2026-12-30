@@ -95,8 +95,16 @@ async function enlargeText(page) {
       element.style.setProperty("font-size", `${font * 2}px`, "important");
       element.style.setProperty("line-height", Number.isFinite(line) ? `${line * 2}px` : "normal", "important");
     }
+    // The shelf repaginates after ResizeObserver sees the larger heading.
+    // Measure every original label while attached, then recheck the current
+    // page after reflow. Detached nodes have no computed font size.
+    const measure = ({ element, font }) => ({
+      element: element.className, text: element.textContent.trim().slice(0, 40),
+      before: font, after: parseFloat(getComputedStyle(element).fontSize)
+    });
+    const applied = initial.map(measure);
     await Promise.all(initial.flatMap(({ element }) => element.getAnimations()).map(animation => animation.finished.catch(() => {})));
-    return initial.map(({ element, font }) => ({ element: element.className, text: element.textContent.trim().slice(0, 40), before: font, after: parseFloat(getComputedStyle(element).fontSize) }));
+    return initial.map((row, index) => row.element.isConnected ? measure(row) : applied[index]);
   });
 }
 
@@ -281,9 +289,15 @@ test(`keyboard focus keeps the last book fully painted through late cover decodi
   await page.goto("/preview/child-surfaces.html?surface=reading-library");
   await page.evaluate(() => document.fonts.ready);
   if (textScale === 2) {
+    const title = page.locator(".kg-book-card .kg-book-title").first();
+    const titleSize = await title.evaluate(element => parseFloat(getComputedStyle(element).fontSize));
     const enlarged = await enlargeText(page);
     expect(enlarged.length).toBeGreaterThan(20);
     expect(enlarged.filter(value => !Number.isFinite(value.after) || Math.abs(value.after - value.before * 2) >= .1)).toEqual([]);
+    await expect(page.locator(".kg-books")).toHaveAttribute("data-large-labels", "true");
+    await expect(page.locator(".kg-book-card")).toHaveCount(1);
+    await expect(page.locator(".kg-books")).toHaveAttribute("data-book-pages", String(getRuntimeGuidedReadingBooks().length));
+    await expect(title).toHaveCSS("font-size", `${titleSize * textScale}px`);
   }
   const card = page.locator(".kg-book-card").last(), cover = card.locator(".kg-book-cover");
   const focusGeometry = () => card.evaluate(element => {
@@ -301,11 +315,15 @@ test(`keyboard focus keeps the last book fully painted through late cover decodi
   });
   await card.evaluate(element => element.focus({ preventScroll: true }));
   await expect(card).toBeFocused();
+  await expect(card).toHaveCSS("outline-offset", "-3px");
+  await expect(card).toHaveCSS("outline-width", "3px");
   await expect.poll(async () => (await focusGeometry()).failures).toEqual([]);
   await expect(cover.locator("img")).toHaveAttribute("data-waiting-for-decode", "true");
   await expect(cover).toHaveAttribute("data-book-cover-state", "loading");
   const loading = await focusGeometry(), loadingCover = await cover.boundingBox();
   expect(loadingCover.height).toBeGreaterThan(0);
+  await expect(cover).toBeInViewport({ ratio: 1 });
+  await expect(cover.locator(".kg-book-cover-fallback-art svg")).toBeVisible();
   await page.evaluate(() => { window.holdBookDecodes = false; window.releaseBookDecodes.splice(0).forEach(release => release()); });
   await expect(cover).toHaveAttribute("data-book-cover-state", "ready");
   await expect(cover.locator(".kg-book-cover-fallback-art")).toBeHidden();

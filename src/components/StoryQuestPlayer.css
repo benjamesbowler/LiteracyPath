@@ -468,7 +468,7 @@
 .story-quest-play-head, .story-quest-play-reveal {
   display: flex; align-items: center; gap: 9px; min-width: 0;
 }
-.story-quest-play-head > svg, .story-quest-play-reveal > svg, .story-quest-play-action > svg {
+.story-quest-play-head > svg, .story-quest-play-action > svg {
   flex: none; color: var(--quest-accent);
 }
 .story-quest-play-head p, .story-quest-play-reveal p {
@@ -492,16 +492,29 @@
   padding: 3px 0 0; border-top: 1px solid var(--quest-line);
   font-size: 16px; font-weight: 600; line-height: 1.42;
 }
-.story-quest-play-reveal > svg { animation: quest-reveal-sparkle 275ms ease-out; }
-.story-quest-play-detail {
-  display: none; position: relative; overflow: hidden; flex: 0 0 52px; aspect-ratio: 1;
-  border: 1px solid var(--quest-line); border-radius: 13px; background: #fff;
+/* The crease stays on the page. Only the rigid illustration turns, so
+   speech, text and the learner's controls remain stable during the reveal. */
+.story-quest-clue-base {
+  position: relative; align-self: center; flex: 0 0 auto; width: clamp(52px, 10cqw, 104px);
+  aspect-ratio: 4 / 3; margin-block: 3px 5px; pointer-events: none;
 }
-.story-quest-play-detail img { position: absolute; left: 50%; top: 50%; width: 390%; max-width: none; }
-@keyframes quest-reveal-sparkle {
-  from { transform: scale(.55) rotate(-20deg); opacity: 0; }
-  to { transform: scale(1) rotate(0); opacity: 1; }
+.story-quest-clue-base::before {
+  content: ""; position: absolute; inset: auto 2% -3px; height: 7px;
+  border-radius: 60%; background: #23376338;
 }
+.story-quest-clue-card {
+  position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
+  transform-origin: bottom center; border-radius: 9px 9px 3px 3px;
+  background: #fff; color: var(--quest-accent);
+  box-shadow: 0 0 0 1px var(--quest-line), 0 2px 0 #fff, 0 3px 0 var(--quest-line);
+}
+.story-quest-clue-card::after {
+  content: ""; position: absolute; inset: 0; border: 2px solid #fff; border-radius: inherit;
+}
+.story-quest-clue-card img {
+  position: absolute; left: 50%; top: 50%; width: 300%; height: 225%; max-width: none; max-height: none;
+}
+:is([data-motion="reduced"], [data-reduced-motion="true"]) .story-quest-clue-card { animation: none; }
 .story-quest-reader .story-quest-decision { display: grid; gap: 6px; min-width: 0; align-content: end; }
 .story-quest-decision-heading { display: flex; align-items: center; gap: 10px; }
 .story-quest-reader .story-quest-choice-prompt { flex: 1; margin: 0; font: 600 18px/1.4 var(--lp-font-ui); color: #18263E; }
@@ -589,8 +602,6 @@
 .story-quest-reader:not([data-pane="choices"]) .story-quest-decision,
 .story-quest-reader:not([data-pane="endings"]) .story-quest-endings { display: none; }
 .story-quest-reader:where(:not([data-pane="picture"]):not([data-pane="explore"])) .story-quest-image-stage { display: none; }
-.story-quest-reader .story-quest-play-detail { display: block; }
-.story-quest-play-reveal:has(.story-quest-play-detail) > svg { display: none; }
 .story-quest-reader .story-quest-play,
 .story-quest-reader .story-quest-decision { margin: 0; }
 .story-quest-reader .story-quest-choice-grid { gap: 6px; }
@@ -623,7 +634,7 @@
   .story-quest-reader .story-quest-audio-button { padding: 8px; }
   .story-quest-audio-label, .story-quest-word-hint { display: none; }
   .story-quest-reader .story-quest-play { padding-block: 5px; gap: 4px; }
-  .story-quest-reader .story-quest-play-detail { flex-basis: 36px; height: 36px; }
+  .story-quest-reader .story-quest-clue-base { width: 44px; }
 }
 @container quest-reader (min-width: 480px) and (max-height: 370px) {
   .story-quest-reader .story-quest-play { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
@@ -644,8 +655,7 @@
   .story-quest-art-column { display: grid; min-height: 0; min-width: 0; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
   .story-quest-copy-column { display: grid; min-height: 0; min-width: 0; align-content: center; gap: 8px; }
   .story-quest-reader[data-pane] :is(.story-quest-read-row, .story-quest-play, .story-quest-decision, .story-quest-endings) { display: grid; }
-  .story-quest-reader .story-quest-play-detail, .story-quest-panes { display: none; }
-  .story-quest-play-reveal:has(.story-quest-play-detail) > svg { display: block; }
+  .story-quest-panes { display: none; }
   .story-quest-reader .story-quest-choice-grid { grid-template-columns: minmax(0, 1fr); }
   .story-quest-reader-complete .story-quest-choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -678,7 +688,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .story-quest-reader .story-quest-image-stage,
-  .story-quest-play-reveal > svg,
+  .story-quest-clue-card,
   .story-quest-illustration-focus { animation: none; }
   .story-quest-reader .story-quest-choice-button:active { transform: none; }
 }

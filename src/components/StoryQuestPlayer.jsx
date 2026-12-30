@@ -17,6 +17,8 @@ import { spellingAudioPaths, wordSrc } from "../utils/questAudio.js";
 import { storyQuestDecisionText, storyQuestEndingCountText, storyQuestEndingText, storyQuestPlayText } from "../data/storyQuestReaderCopy.js";
 import { StoryQuestSpeaker } from "./StoryQuestSpeaker.jsx";
 import { ImmersiveReader } from "./guided-reading/ImmersiveReader.jsx";
+import { storyQuestClueCentre } from "../utils/storyQuestClue.js";
+import "./questClueMotion.generated.css";
 import "./StoryQuestPlayer.css";
 
 function tokenizeStoryQuestLine(line = "") {
@@ -126,6 +128,22 @@ function speechPath(text) {
 
 const ACTION_ICONS = { look: Eye, listen: Ear, help: HandHeart, move: Footprints, wait: Hourglass, touch: HandTap };
 
+function ClueCard({ action, imageUrl }) {
+  const [failed, setFailed] = useState(false);
+  const centre = storyQuestClueCentre(action.target);
+  const Icon = ACTION_ICONS[action.icon] || Sparkle;
+  return (
+    <span className="story-quest-clue-base" aria-hidden="true">
+      <span className="story-quest-clue-card">
+        {centre && imageUrl && !failed
+          ? <img src={imageUrl} alt="" onError={() => setFailed(true)}
+              style={{ transform: `translate(-${centre[0]}%, -${centre[1]}%)` }} />
+          : <Icon weight="duotone" size={24} />}
+      </span>
+    </span>
+  );
+}
+
 function SceneActions({ play, active, imageUrl, onHear, onAct }) {
   const instructions = storyQuestPlayText(play);
 
@@ -153,12 +171,7 @@ function SceneActions({ play, active, imageUrl, onHear, onAct }) {
       <div className="story-quest-play-feedback" aria-live="polite">
         {active && (
           <div className="story-quest-play-reveal" key={active.label}>
-            <Sparkle size={20} weight="fill" aria-hidden="true" />
-            {active.target && (
-              <span className="story-quest-play-detail" aria-hidden="true">
-                <img src={imageUrl} alt="" style={{ transform: `translate(-${active.target[0]}%, -${active.target[1]}%)` }} />
-              </span>
-            )}
+            <ClueCard action={active} imageUrl={imageUrl} />
             <p>{active.reveal}</p>
             <button className="story-quest-hear" type="button" aria-label="Hear what you found"
               onClick={() => onHear(active.reveal)} disabled={!speechPath(active.reveal)}><StoryQuestSpeaker /></button>
